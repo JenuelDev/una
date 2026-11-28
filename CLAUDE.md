@@ -1074,6 +1074,20 @@ weight, another font, at or above the reference — is a plain `Icon`.
 - **An `OverlayPortal` child gets the overlay's `MediaQuery` padding, not
   its trigger's** (Flutter 3.50): under a scaffold's bar, the bar's height.
   A popover's content removes it (`popover_padding_test.dart`).
+- **Flutter's `VelocityTracker` reads a slow frame as a stopped finger.**
+  A gap of more than 40 ms between two moves ends its sample window, and
+  a browser delivers one move a frame, so in Safari on a phone (and in
+  the iOS Simulator's Safari, at about 25 Hz) every release had no speed:
+  a back swipe let go short of the middle sprang back, a flick dismissed
+  no sheet. A drag below the fling distance (the hit slop over the last
+  ~100 ms) also reports no speed. Every drag here that decides on its
+  release speed uses a `Release*GestureRecognizer`
+  (`lib/src/utils/release_velocity.dart`, internal): its
+  `ReleaseVelocityTracker` measures the last 100 ms of movement whatever
+  the gaps and calls the finger still only when it rested 80 ms before
+  the lift. A new one does too. The back swipe decides as iOS does —
+  moving towards leaving leaves, moving back stays, held still the middle
+  decides — with `minFlingDistance`/`minFlingVelocity` at 0.
 - **A loop that only ever `await`s a synchronously-completed future never
   returns to the event loop.** Dart drains the *whole* microtask queue before
   taking the next event, so such a loop freezes the app outright: no frames,

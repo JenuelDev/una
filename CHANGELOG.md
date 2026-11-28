@@ -858,6 +858,16 @@ was measured from (Strand, until it moved), is its own repository,
   Mac's trackpad swipe back too — in a browser the page claims the
   scroll, so Chrome no longer goes back through its history instead.
   The page below moves in step with the finger, not on the push's curve.
+- **A back swipe let go short of the middle no longer bounces back** while
+  it is still moving: as on iOS, moving towards leaving it leaves, moving
+  back it stays, and only a finger held still is judged by the middle.
+  It needed the speed to be measured at all: Flutter's velocity tracker
+  takes a gap of more than 40 ms between moves for a stopped finger, and
+  a browser delivers one move a frame, so in Safari on a phone every
+  release read as still. The back swipe, sheets, drawers, swipe actions,
+  toasts and `TabBarView` now measure the release over the last stretch
+  of the movement whatever the gaps, and call the finger stopped only
+  when it rested before lifting.
 - **A Liquid Glass bar's glass stays in place between pages and turns
   into the next one's**, as iOS 26's does, while the title goes with its
   page. The toolbar is a hero tagged with its navigator whose

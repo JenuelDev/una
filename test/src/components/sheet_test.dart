@@ -829,6 +829,23 @@ void main() {
       expect(find.byType(Sheet), findsNothing);
     });
 
+    testWidgets('a fling over slow frames still closes it', (tester) async {
+      // A browser delivers one move a frame: at 45 ms a frame Flutter's own
+      // tracker took every gap for a stopped finger and saw no fling.
+      await _open(tester, builder: sheet);
+      final gesture = await tester.createGesture();
+      await gesture.down(tester.getCenter(find.text('Title')));
+      var t = Duration.zero;
+      for (var i = 0; i < 4; i++) {
+        t += const Duration(milliseconds: 45);
+        await gesture.moveBy(const Offset(0, 35), timeStamp: t);
+        await tester.pump(const Duration(milliseconds: 45));
+      }
+      await gesture.up(timeStamp: t + const Duration(milliseconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.byType(Sheet), findsNothing);
+    });
+
     testWidgets('a PopScope that refuses sends it back up', (tester) async {
       await _open(
         tester,

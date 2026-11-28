@@ -13,6 +13,7 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/back_edge_claims.dart';
 import 'package:una/src/utils/entrance.dart';
+import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/route_on_top.dart';
 
 /// The page route `UnaApp` uses by default.
@@ -230,6 +231,10 @@ class UnaPageRoute<T> extends PageRoute<T> {
     controller.value = (controller.value - fraction).clamp(0.0, 1.0);
   }
 
+  /// The speed, in widths a second, below which a release counts as held
+  /// still: the jitter of a lifting finger.
+  static const _releaseSpeed = .1;
+
   /// Lets go of the page, moving at [velocity] widths a second towards
   /// leaving.
   void _swipeEnd(double velocity) {
@@ -237,8 +242,14 @@ class UnaPageRoute<T> extends PageRoute<T> {
     final navigator = _gestureNavigator!;
     final controller = this.controller!;
     final value = controller.value;
-    // A flick decides; without one, whichever side of the middle it is on.
-    final leave = isCurrent && (velocity > 1 || (velocity >= -1 && value < .5));
+    // As iOS decides: still moving towards leaving when let go, it leaves,
+    // however short the way it came; moving back, it stays; held still,
+    // whichever side of the middle it is on. Asking for a flick of a
+    // width a second made an unhurried swipe spring back.
+    final leave =
+        isCurrent &&
+        (velocity > _releaseSpeed ||
+            (velocity >= -_releaseSpeed && value < .5));
     final motion = _motion ?? Motion.none;
     // Critically damped: an overshoot past either end is clamped and would
     // only hold the route back from finishing.
@@ -982,13 +993,18 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
 /// A drag that takes a page back: sideways towards [towardsLeaving] only,
 /// so a drag the other way is left to whatever else wants it, and never
 /// started by a tap, even when nothing else is listening.
-class _BackSwipeRecognizer extends HorizontalDragGestureRecognizer {
+class _BackSwipeRecognizer extends ReleaseHorizontalDragGestureRecognizer {
   _BackSwipeRecognizer({
     required this.towardsLeaving,
     super.debugOwner,
     super.supportedDevices,
   }) {
     onlyAcceptDragOnThreshold = true;
+    // Any movement at the release counts, not only a fling: below the
+    // fling distance a recognizer reports no speed at all, and an
+    // unhurried swipe let go short of the middle sprang back.
+    minFlingDistance = 0;
+    minFlingVelocity = 0;
   }
 
   /// 1 when leaving is towards the right, -1 towards the left.

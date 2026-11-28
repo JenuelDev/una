@@ -25,6 +25,7 @@ import 'package:una/src/utils/expanded_actions_theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/haptics.dart';
 import 'package:una/src/utils/position.dart';
+import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/route_theme.dart';
 import 'package:una/src/utils/separated_iterable.dart';
 import 'package:una/src/utils/shadow.dart';
@@ -1194,22 +1195,22 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
       behavior: handle ? HitTestBehavior.opaque : null,
       gestures: <Type, GestureRecognizerFactory>{
         if (_side.isVertical)
-          VerticalDragGestureRecognizer:
+          ReleaseVerticalDragGestureRecognizer:
               GestureRecognizerFactoryWithHandlers<
-                VerticalDragGestureRecognizer
+                ReleaseVerticalDragGestureRecognizer
               >(
-                () => VerticalDragGestureRecognizer(
+                () => ReleaseVerticalDragGestureRecognizer(
                   debugOwner: this,
                   supportedDevices: devices,
                 ),
                 configure,
               )
         else
-          HorizontalDragGestureRecognizer:
+          ReleaseHorizontalDragGestureRecognizer:
               GestureRecognizerFactoryWithHandlers<
-                HorizontalDragGestureRecognizer
+                ReleaseHorizontalDragGestureRecognizer
               >(
-                () => HorizontalDragGestureRecognizer(
+                () => ReleaseHorizontalDragGestureRecognizer(
                   debugOwner: this,
                   supportedDevices: devices,
                 ),

@@ -13,6 +13,7 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/haptics.dart';
+import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/spring.dart';
 
 /// One action behind a row of [SwipeActions].
@@ -723,7 +724,7 @@ enum _Slot { row, left, right }
 /// A horizontal drag that only competes for a direction the row can go in,
 /// so a row with nothing on one side leaves that swipe to a page view or a
 /// horizontal list around it.
-class _SwipeRecognizer extends HorizontalDragGestureRecognizer {
+class _SwipeRecognizer extends ReleaseHorizontalDragGestureRecognizer {
   _SwipeRecognizer({super.debugOwner})
     : super(
         supportedDevices: const {

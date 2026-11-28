@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/shadow.dart';
 
 // The drawer of a `Scaffold`: the route it is shown in and the gestures that
@@ -389,11 +390,11 @@ class DrawerPanel extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               gestures: {
                 if (onDragUpdate != null)
-                  HorizontalDragGestureRecognizer:
+                  ReleaseHorizontalDragGestureRecognizer:
                       GestureRecognizerFactoryWithHandlers<
-                        HorizontalDragGestureRecognizer
+                        ReleaseHorizontalDragGestureRecognizer
                       >(
-                        () => HorizontalDragGestureRecognizer(
+                        () => ReleaseHorizontalDragGestureRecognizer(
                           debugOwner: this,
                           supportedDevices: drawerDragDevices,
                         ),
@@ -631,11 +632,11 @@ class DrawerEdgeDragArea extends StatelessWidget {
       behavior: HitTestBehavior.translucent,
       excludeFromSemantics: true,
       gestures: {
-        HorizontalDragGestureRecognizer:
+        ReleaseHorizontalDragGestureRecognizer:
             GestureRecognizerFactoryWithHandlers<
-              HorizontalDragGestureRecognizer
+              ReleaseHorizontalDragGestureRecognizer
             >(
-              () => HorizontalDragGestureRecognizer(
+              () => ReleaseHorizontalDragGestureRecognizer(
                 debugOwner: this,
                 supportedDevices: drawerDragDevices,
               ),

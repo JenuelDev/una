@@ -429,6 +429,80 @@ void main() {
       }
     });
 
+    testWidgets('let go still moving towards leaving, it leaves however '
+        'short the way; turned back, it stays, as on iOS', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        _phone(tester);
+        await tester.pumpWidget(_app());
+        await tester.pump(const Duration(milliseconds: 300));
+
+        // An unhurried quarter of the way, still moving when let go.
+        await _push(tester);
+        await tester.timedDragFrom(
+          const Offset(150, 400),
+          const Offset(110, 0),
+          const Duration(milliseconds: 700),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(_page), findsNothing);
+
+        // The same over slow frames, a move every 45 ms, as a browser
+        // delivers them while frames are slow.
+        await _push(tester);
+        final slow = await tester.createGesture();
+        await slow.down(const Offset(150, 400));
+        var s = Duration.zero;
+        for (var i = 0; i < 6; i++) {
+          s += const Duration(milliseconds: 45);
+          await slow.moveBy(const Offset(18, 0), timeStamp: s);
+          await tester.pump(const Duration(milliseconds: 45));
+        }
+        await slow.up(timeStamp: s + const Duration(milliseconds: 5));
+        await tester.pumpAndSettle();
+        expect(find.byKey(_page), findsNothing);
+
+        // Rested before lifting: held still, so the middle decides.
+        await _push(tester);
+        final rested = await tester.createGesture();
+        await rested.down(const Offset(150, 400));
+        var r = Duration.zero;
+        for (var i = 0; i < 6; i++) {
+          r += const Duration(milliseconds: 16);
+          await rested.moveBy(const Offset(18, 0), timeStamp: r);
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        await tester.pump(const Duration(milliseconds: 300));
+        await rested.up(timeStamp: r + const Duration(milliseconds: 300));
+        await tester.pumpAndSettle();
+        expect(find.byKey(_page), findsOneWidget);
+
+        // Past the middle, then back a little before letting go.
+        await _push(tester);
+        final gesture = await tester.createGesture();
+        await gesture.down(const Offset(100, 400));
+        var t = Duration.zero;
+        Future<void> step(double dx) async {
+          t += const Duration(milliseconds: 16);
+          await gesture.moveBy(Offset(dx, 0), timeStamp: t);
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+
+        for (var i = 0; i < 12; i++) {
+          await step(20);
+        }
+        for (var i = 0; i < 4; i++) {
+          await step(-8);
+        }
+        await gesture.up(timeStamp: t + const Duration(milliseconds: 8));
+        await tester.pumpAndSettle();
+        expect(find.byKey(_page), findsOneWidget);
+        expect(_painted(tester, find.byKey(_page)).offset.dx, 0);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
     testWidgets('under the finger the page below moves in step with it', (
       tester,
     ) async {

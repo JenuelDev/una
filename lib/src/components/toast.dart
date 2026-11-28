@@ -21,6 +21,7 @@ import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/dismiss_shortcut.dart';
 import 'package:una/src/utils/overlay_insets.dart';
 import 'package:una/src/utils/pop_in.dart';
+import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/spring.dart';
 
@@ -1277,11 +1278,11 @@ class _ToastSlot extends StatelessWidget {
                   child: RawGestureDetector(
                     behavior: HitTestBehavior.opaque,
                     gestures: {
-                      PanGestureRecognizer:
+                      ReleasePanGestureRecognizer:
                           GestureRecognizerFactoryWithHandlers<
-                            PanGestureRecognizer
+                            ReleasePanGestureRecognizer
                           >(
-                            () => PanGestureRecognizer(
+                            () => ReleasePanGestureRecognizer(
                               // Every pointer: a toast has no close
                               // button, and a mouse or a trackpad
                               // swipes it away as a finger does.

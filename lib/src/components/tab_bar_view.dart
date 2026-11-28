@@ -8,6 +8,7 @@ import 'package:una/src/components/tabs.dart';
 import 'package:una/src/theme/components/layout.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/spring.dart';
 
 /// The pages that go with a `TabBar`: the page of the selected tab, which a
@@ -213,7 +214,7 @@ class _TabPagesState extends State<TabPages> with TickerProviderStateMixin {
   double _direction = 1;
 
   final _keys = <GlobalKey>[];
-  HorizontalDragGestureRecognizer? _recognizer;
+  ReleaseHorizontalDragGestureRecognizer? _recognizer;
 
   /// Whether a finger has hold of the pages, or they are settling after it
   /// let go.
@@ -314,8 +315,8 @@ class _TabPagesState extends State<TabPages> with TickerProviderStateMixin {
     _dragRecognizer.addPointerPanZoom(event);
   }
 
-  HorizontalDragGestureRecognizer get _dragRecognizer => _recognizer ??=
-      HorizontalDragGestureRecognizer(
+  ReleaseHorizontalDragGestureRecognizer get _dragRecognizer => _recognizer ??=
+      ReleaseHorizontalDragGestureRecognizer(
           debugOwner: this,
           // A finger, a pen or two fingers on a trackpad. A mouse
           // drags to select.
