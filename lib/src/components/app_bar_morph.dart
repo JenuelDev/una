@@ -32,8 +32,8 @@ import 'package:una/src/utils/backdrop.dart';
 // lands with the page, swelling like gel on the way; a button both have
 // holds still, one that changes blurs away as its successor sharpens in.
 // A capsule only one page has materializes or dissolves. Under a back
-// swipe the chrome holds still until the swipe is let go, then
-// cross-fades over what is left of the way.
+// swipe the same choreography follows the finger, back and forth, and the
+// spring the page is let go on.
 
 /// What the glass of a toolbar is made of, for the flight to the next
 /// page's: its parts as the page gave them, before they were put on
@@ -365,33 +365,15 @@ class _BarFlight extends StatefulWidget {
 }
 
 class _BarFlightState extends State<_BarFlight> {
-  late Listenable _clock;
+  // Whether a swipe drives the flight: then the glass follows the finger,
+  // back and forth, and the spring it lets go on.
+  late final bool _swiped = widget.navigator.userGestureInProgress;
 
-  // Where the top page was when a back swipe was let go and committed.
-  double? _released;
-
-  @override
-  void initState() {
-    super.initState();
-    _clock = Listenable.merge([
-      widget.top.animation,
-      widget.navigator.userGestureInProgressNotifier,
-    ]);
-  }
-
-  /// The flight's progress, and whether it is a plain cross-fade.
-  (double, bool) _progress() {
+  /// The flight's progress: 0 on the page being left, 1 on the page being
+  /// entered.
+  double _progress() {
     final a = widget.top.animation!.value;
-    if (widget.push) return (a, false);
-    if (widget.navigator.userGestureInProgress) {
-      // Held under the finger: the swipe may yet be let go back.
-      if (widget.top.isActive) return (0, false);
-      // Let go towards the page below: a cross-fade over the rest of the
-      // way, as iOS 26 does after a swipe.
-      final released = _released ??= a;
-      return (released <= 0 ? 1 : (1 - a / released).clamp(0.0, 1.0), true);
-    }
-    return (1 - a, _released != null);
+    return widget.push ? a : 1 - a;
   }
 
   @override
@@ -399,13 +381,19 @@ class _BarFlightState extends State<_BarFlight> {
     final motion = Motion.of(context);
     final spring = motion.bouncy.curve;
     return AnimatedBuilder(
-      animation: _clock,
+      animation: widget.top.animation!,
       builder: (context, _) {
-        final (q, fade) = _progress();
-        final plain = fade || motion.reduced;
+        final q = _progress();
+        final plain = motion.reduced;
         final from = widget.from;
         final to = widget.to;
-        final shape = plain ? q : spring.transform(_Choreography.morph(q));
+        // Under a finger the shape eases without the spring's overshoot,
+        // which would wobble with every move of the finger.
+        final shape = plain
+            ? q
+            : _swiped
+            ? Curves.easeInOut.transform(_Choreography.morph(q))
+            : spring.transform(_Choreography.morph(q));
         return AppBarToolbar(
           height: lerpDouble(from.height, to.height, shape.clamp(0.0, 1.0))!,
           leading: _cluster(

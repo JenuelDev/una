@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -29,10 +30,14 @@ import 'package:una/src/utils/route_on_top.dart';
 ///
 /// ## Going back with a gesture
 ///
-/// On iOS and macOS the page can be dragged away from its start edge — the
-/// left, in a left-to-right layout; on a Mac with the mouse as well. It
-/// follows the finger; let go past the middle, or flick it, and it leaves,
-/// otherwise it springs back. On Android the
+/// On iOS and macOS the page can be swiped away towards its end side — the
+/// right, in a left-to-right layout: with a finger from anywhere on the
+/// page, as on iOS 26 (anything on it that drags sideways itself is asked
+/// first), from the start edge with a Mac's mouse, and with two fingers
+/// on a Mac's trackpad. The page under it moves in step. It follows the
+/// finger; let go past the middle, or flick it, and it leaves, otherwise
+/// it springs back. In Safari on an iPhone the very edge of the screen is
+/// the browser's own history swipe, which a page cannot take. On Android the
 /// system's predictive back gesture is previewed: the page shrinks a little
 /// with rounded corners while the finger is down, and leaves when the
 /// gesture is committed. Neither is offered to a [fullscreenDialog], to the
@@ -59,8 +64,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
 
   /// Whether the page can be taken back with a gesture.
   ///
-  /// Null follows the platform: the swipe from the start edge on iOS and
-  /// macOS, and
+  /// Null follows the platform: the swipe back on iOS and macOS, and
   /// the preview of the predictive back gesture wherever the system reports
   /// one (Android). True also offers the edge swipe on every other
   /// platform; false switches both off, and the system's back then pops
@@ -74,7 +78,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
   @protected
   Widget buildContent(BuildContext context) => builder(context);
 
-  /// Whether a drag from the start edge takes this page back.
+  /// Whether a swipe takes this page back.
   bool get _swipes =>
       !fullscreenDialog && (backGesture ?? _isApple(defaultTargetPlatform));
 
@@ -471,7 +475,11 @@ class UnaPageRoute<T> extends PageRoute<T> {
         opacity: fade,
         child: _PageShift(
           progress: progress,
-          covered: animations.covered,
+          // Under a swipe the page below moves in step with the finger,
+          // not on the push's curve.
+          covered: slides && (navigator?.userGestureInProgress ?? false)
+              ? secondaryAnimation
+              : animations.covered,
           slide: slide,
           rise: rise,
           giveWay: giveWay,
@@ -653,11 +661,19 @@ class _FadeInBy extends Animatable<double> {
   double transform(double t) => end <= 0 ? 1 : (t / end).clamp(0.0, 1.0);
 }
 
-/// Listens for the gestures that take a [UnaPageRoute] back: a drag
-/// from the start edge, and the system's predictive back.
+/// Listens for the gestures that take a [UnaPageRoute] back: a swipe
+/// towards the end side, and the system's predictive back.
 ///
-/// It is the outermost widget of the transition, so the strip that catches
-/// the drag stays at the edge of the screen while the page moves.
+/// A finger or a pen swipes back from anywhere on the page, as on iOS 26;
+/// anything under it that drags sideways itself (a scroller, a slider, a
+/// row with swipe actions) is deeper and is asked first. A mouse on a Mac
+/// drags from the start edge, as Material's route there takes it, and two
+/// fingers on a Mac's trackpad swipe back as they do in the system's
+/// apps — in a browser too, where the page claims the scroll so the
+/// browser does not go back through its history by itself.
+///
+/// It is the outermost widget of the transition, so where it listens
+/// stays put while the page moves.
 class _BackGestureDetector extends StatefulWidget {
   const _BackGestureDetector({
     required this.route,
@@ -678,10 +694,14 @@ class _BackGestureDetector extends StatefulWidget {
 
 class _BackGestureDetectorState extends State<_BackGestureDetector>
     with WidgetsBindingObserver {
-  /// How wide the strip along the start edge is that starts a swipe.
+  /// How wide the strip along the start edge is that starts a mouse's
+  /// swipe.
   static const _edgeWidth = 20.0;
 
-  HorizontalDragGestureRecognizer? _recognizer;
+  // The edge's swipe is asked before anything on the page, the page's
+  // after everything on it.
+  _BackSwipeRecognizer? _edgeRecognizer;
+  _BackSwipeRecognizer? _pageRecognizer;
 
   /// The scaffold around this page's navigator, whose drawer would
   /// otherwise take the start edge: a shell's route never pops, so it
@@ -714,7 +734,9 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
   void dispose() {
     _edgeClaims?.remove(_claimsEdge);
     WidgetsBinding.instance.removeObserver(this);
-    _recognizer?.dispose();
+    _edgeRecognizer?.dispose();
+    _pageRecognizer?.dispose();
+    _scrollIdle?.cancel();
     // The navigator may not be told while the tree is being torn down.
     final route = widget.route;
     if (route._phase == _BackPhase.swipe) {
@@ -763,28 +785,155 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
 
   double get _width => math.max(context.size?.width ?? 1, 1);
 
-  void _handlePointerDown(PointerDownEvent event) {
-    final route = widget.route;
-    if (!route.isCurrent || !route.popGestureEnabled) return;
-    final recognizer = _recognizer ??=
-        HorizontalDragGestureRecognizer(
-            debugOwner: this,
-            // A finger or a pen; on a Mac the mouse too, as Material's
-            // route there takes it. Elsewhere a mouse drags to select, and
-            // a trackpad swipe is the system's.
-            supportedDevices: {
-              PointerDeviceKind.touch,
-              PointerDeviceKind.stylus,
-              PointerDeviceKind.invertedStylus,
-              if (defaultTargetPlatform == TargetPlatform.macOS)
-                PointerDeviceKind.mouse,
-            },
-          )
-          ..onStart = ((_) => widget.route._swipeStart())
-          ..onUpdate = _handleUpdate
-          ..onEnd = _handleEnd
-          ..onCancel = (() => widget.route._swipeEnd(0));
-    recognizer.addPointer(event);
+  bool get _mac => defaultTargetPlatform == TargetPlatform.macOS;
+
+  bool get _canSwipe =>
+      widget.route.isCurrent && widget.route.popGestureEnabled;
+
+  _BackSwipeRecognizer _recognizer(Set<PointerDeviceKind> devices) =>
+      _BackSwipeRecognizer(
+          towardsLeaving: () => _towardsLeaving,
+          debugOwner: this,
+          supportedDevices: devices,
+        )
+        ..onStart = ((_) => widget.route._swipeStart())
+        ..onUpdate = _handleUpdate
+        ..onEnd = _handleEnd
+        ..onCancel = (() => widget.route._swipeEnd(0));
+
+  // A finger or a pen; on a Mac the mouse too, as Material's route there
+  // takes it. Elsewhere a mouse drags to select.
+  _BackSwipeRecognizer get _edgeSwipe => _edgeRecognizer ??= _recognizer({
+    PointerDeviceKind.touch,
+    PointerDeviceKind.stylus,
+    PointerDeviceKind.invertedStylus,
+    if (_mac) PointerDeviceKind.mouse,
+  });
+
+  // A finger or a pen; on a Mac two fingers on the trackpad too, as the
+  // system's apps take them. Elsewhere a trackpad swipe is the system's.
+  _BackSwipeRecognizer get _pageSwipe => _pageRecognizer ??= _recognizer({
+    PointerDeviceKind.touch,
+    PointerDeviceKind.stylus,
+    PointerDeviceKind.invertedStylus,
+    if (_mac) PointerDeviceKind.trackpad,
+  });
+
+  void _handleEdgeDown(PointerDownEvent event) {
+    if (!_canSwipe) return;
+    if (event.kind == PointerDeviceKind.mouse && !_mac) return;
+    _edgeSwipe.addPointer(event);
+  }
+
+  void _handlePageDown(PointerDownEvent event) {
+    // A mouse drags to select text and to move things: only from the
+    // edge. At the edge the edge's swipe has it.
+    if (!_canSwipe || event.kind == PointerDeviceKind.mouse) return;
+    final x = event.localPosition.dx;
+    final edge = _edgeStrip;
+    if (Directionality.of(context) == TextDirection.rtl
+        ? x >= _width - edge
+        : x <= edge) {
+      return;
+    }
+    _pageSwipe.addPointer(event);
+  }
+
+  /// The width of the strip along the start edge: past a notch, in
+  /// landscape.
+  double get _edgeStrip {
+    final padding = MediaQuery.paddingOf(context);
+    final inset = Directionality.of(context) == TextDirection.rtl
+        ? padding.right
+        : padding.left;
+    return math.max(inset, _edgeWidth);
+  }
+
+  // Two fingers on a Mac's trackpad, in an app.
+  void _handlePanZoomStart(PointerPanZoomStartEvent event) {
+    if (!_mac || !_canSwipe) return;
+    _pageSwipe.addPointerPanZoom(event);
+  }
+
+  // Two fingers on a Mac's trackpad, in a browser: scroll events, with no
+  // touch-down or lift. The swipe starts once the scroll is clearly
+  // sideways towards leaving, follows it, and is let go when the scrolling
+  // stops — the momentum the system adds after the fingers lift carries it
+  // on, as a flick would.
+  Timer? _scrollIdle;
+  bool _scrollSwiping = false;
+  double _scrollPending = 0;
+  double _scrollPeak = 0;
+  double _scrollRecent = 0;
+  Duration? _scrollLast;
+
+  void _handlePointerSignal(PointerSignalEvent event) {
+    if (event is! PointerScrollEvent ||
+        event.kind != PointerDeviceKind.trackpad ||
+        !_mac) {
+      return;
+    }
+    // A scroll to the start is the fingers moving towards the end.
+    final along = -event.scrollDelta.dx * _towardsLeaving;
+    final across = event.scrollDelta.dy.abs();
+    if (!_scrollSwiping) {
+      if (!_canSwipe || widget.route._phase != _BackPhase.none) return;
+      if (along <= 0 || along.abs() < across * 2) {
+        _scrollPending = 0;
+        return;
+      }
+      _scrollPending += along;
+      // Claimed even before it starts, so the browser does not take the
+      // same scroll as a step back through its history.
+      GestureBinding.instance.pointerSignalResolver.register(event, (_) {});
+      if (_scrollPending < kTouchSlop) return;
+      _scrollSwiping = true;
+      _scrollPeak = 0;
+      _scrollRecent = 0;
+      _scrollLast = null;
+      widget.route._swipeStart();
+      if (widget.route._phase != _BackPhase.swipe) {
+        _scrollSwiping = false;
+        return;
+      }
+    }
+    GestureBinding.instance.pointerSignalResolver.register(event, (_) {});
+    final delta = -event.scrollDelta.dx * _towardsLeaving;
+    widget.route._swipeBy(delta / _width);
+    // The speed, in widths a second, from the gap since the last event.
+    final last = _scrollLast;
+    _scrollLast = event.timeStamp;
+    if (last != null) {
+      final seconds =
+          (event.timeStamp - last).inMicroseconds /
+          Duration.microsecondsPerSecond;
+      if (seconds > 0) {
+        final speed = delta / _width / seconds;
+        _scrollRecent = speed;
+        if (speed > _scrollPeak) _scrollPeak = speed;
+      }
+    }
+    _scrollIdle?.cancel();
+    _scrollIdle = Timer(const Duration(milliseconds: 120), _scrollEnded);
+  }
+
+  void _scrollEnded() {
+    _scrollIdle = null;
+    if (!_scrollSwiping) return;
+    _scrollSwiping = false;
+    _scrollPending = 0;
+    if (!mounted) return;
+    // The scrolling stopped, momentum and all. A flick decides, unless the
+    // fingers turned back at the end; without one, the middle does.
+    final flicked = _scrollPeak > 1 && _scrollRecent >= 0;
+    final turnedBack = _scrollRecent < 0;
+    widget.route._swipeEnd(
+      turnedBack
+          ? -2
+          : flicked
+          ? 2
+          : 0,
+    );
   }
 
   void _handleUpdate(DragUpdateDetails details) {
@@ -801,31 +950,60 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
 
   @override
   Widget build(BuildContext context) {
+    final page = Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: widget.swipe ? _handlePageDown : null,
+      onPointerPanZoomStart: widget.swipe ? _handlePanZoomStart : null,
+      onPointerSignal: widget.swipe ? _handlePointerSignal : null,
+      child: widget.child,
+    );
     if (!widget.swipe) {
-      return Stack(fit: StackFit.passthrough, children: [widget.child]);
+      return Stack(fit: StackFit.passthrough, children: [page]);
     }
-    final padding = MediaQuery.paddingOf(context);
-    final inset = Directionality.of(context) == TextDirection.rtl
-        ? padding.right
-        : padding.left;
     return Stack(
       fit: StackFit.passthrough,
       children: [
-        widget.child,
+        page,
         PositionedDirectional(
           start: 0,
           top: 0,
           bottom: 0,
-          // Past a notch, in landscape.
-          width: math.max(inset, _edgeWidth),
+          width: _edgeStrip,
           child: Listener(
-            onPointerDown: _handlePointerDown,
+            onPointerDown: _handleEdgeDown,
             behavior: HitTestBehavior.translucent,
           ),
         ),
       ],
     );
   }
+}
+
+/// A drag that takes a page back: sideways towards [towardsLeaving] only,
+/// so a drag the other way is left to whatever else wants it, and never
+/// started by a tap, even when nothing else is listening.
+class _BackSwipeRecognizer extends HorizontalDragGestureRecognizer {
+  _BackSwipeRecognizer({
+    required this.towardsLeaving,
+    super.debugOwner,
+    super.supportedDevices,
+  }) {
+    onlyAcceptDragOnThreshold = true;
+  }
+
+  /// 1 when leaving is towards the right, -1 towards the left.
+  final double Function() towardsLeaving;
+
+  @override
+  bool hasSufficientGlobalDistanceToAccept(
+    PointerDeviceKind pointerDeviceKind,
+    double? deviceTouchSlop,
+  ) =>
+      super.hasSufficientGlobalDistanceToAccept(
+        pointerDeviceKind,
+        deviceTouchSlop,
+      ) &&
+      globalDistanceMoved * towardsLeaving() > 0;
 }
 
 /// Moves a page along its route's transition, in paint.

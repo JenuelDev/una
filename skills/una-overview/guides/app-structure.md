@@ -337,13 +337,16 @@ Navigator.of(context).push(
   into the next page's — a capsule reshaping to the next buttons on a
   spring, a changed button blurring into its successor, one both pages
   have holding still, the back button materializing — while the title
-  goes with its page, as on iOS 26. Under a swipe back the glass holds
-  still until the swipe is let go. A filled bar moves with its page, as
+  goes with its page, as on iOS 26. A filled bar moves with its page, as
   Material's does.
 - `fullscreenDialog: true` slides the page up and gives its bar a close
   button: a compose screen, a search on a phone.
-- Back gestures are on: a drag from the start edge on iOS and macOS (the
-  mouse too, on a Mac), the predictive back preview on Android. `backGesture: false` turns them off for one
+- Back gestures are on: on iOS and macOS a swipe towards the end side
+  from anywhere on the page (as on iOS 26; a scroller or swipeable row
+  under the finger keeps its own drag), from the start edge with a Mac's
+  mouse and with two fingers on its trackpad; the predictive back preview
+  on Android. Under a swipe a Liquid Glass bar's glass follows the
+  finger. `backGesture: false` turns them off for one
   route. `UnaPage` is the same route for a declarative page list
   (`Navigator.pages`, a router).
 - A list and the detail of what is chosen in it is a `ListDetailLayout`

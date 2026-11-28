@@ -343,9 +343,12 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   glyph blurred to 6 and the incoming from 3.5, a lone capsule
   materializing over .45–1 or dissolving over 0–.55. Buttons match by
   slot from the capsule's anchored end and hold still when
-  `_sameButton`. Under a swipe the top route is still active: the
-  chrome holds at `q` 0, and once it is popped cross-fades over the
-  rest. `_RenderCluster` reports its swell in `applyPaintTransform`.
+  `_sameButton`. A flight started by a swipe (`_swiped`: the navigator's
+  user gesture was on when it began) follows the finger both ways and
+  the release spring, with an eased shape instead of the bouncy one,
+  whose overshoot would wobble with the finger. (The package holds its
+  chrome until a swipe commits and then cross-fades; that read as the
+  bar not playing along.) `_RenderCluster` reports its swell in `applyPaintTransform`.
   The edge and a `bottom` row go with their page. A nested
   navigator needs a `HeroController` (go_router's shells have one); a
   filled bar is no hero. On iOS and macOS at the phone and tablet form
@@ -1595,16 +1598,32 @@ ticks only for a finger's changes, as the board and the wheel do.
 ### Routes, tabs, navigation
 
 - **`UnaPageRoute`'s back gesture drives the route's own controller.**
-  The iOS swipe is a 20-point strip, the outermost widget of the page; the
-  transition is drawn differently per phase (`_phase`). Android's
+  The swipe is iOS 26's: a finger from anywhere on the page, through a
+  `Listener` around the whole page (the outermost widget of the
+  transition), so anything on the page that drags sideways is deeper and
+  is asked first; a 20-point strip on top of it at the start edge
+  registers first and beats a scroller under it, as the screen-edge swipe
+  does on iOS. Both recognizers (`_BackSwipeRecognizer`) accept only
+  towards leaving and only past the slop (`onlyAcceptDragOnThreshold`:
+  alone in the arena a drag recognizer otherwise wins at pointer-down
+  and starts a user gesture — a Hero flight — on every tap). On a Mac the
+  mouse drags from the strip only, a native trackpad's pan-zoom from
+  anywhere, and in a browser, where a trackpad sends scroll signals,
+  `_handlePointerSignal` swipes on sideways scrolls, registers each with
+  the `PointerSignalResolver` so the browser does not go back through its
+  history too, and lets go 120 ms after the scrolling (momentum included)
+  stops. Under a swipe the page below moves on the linear secondary
+  animation, not the push's curve. In Safari on an iPhone the screen edge
+  is the browser's history swipe; nothing stops it. The transition is
+  drawn differently per phase (`_phase`). Android's
   predictive back does not go through `TransitionRoute.handle*BackGesture`:
   the route has its own `_pullController` and sets its first overlay entry
-  non-opaque while the page below shows. A lone drag recognizer wins the
-  arena at pointer-down, so its `onStart` fires on a tap. The swipe owns
+  non-opaque while the page below shows. The swipe owns
   the edge whenever the route can pop; a drawer's edge drag only when it
   cannot, and `SwipeActions` leaves the first 20 points to it then.
-  `backGesture: false` turns it off (on iOS in a browser it coexists with
-  Safari's history swipe).
+  `backGesture: false` turns it off. In the iOS Simulator's Safari the
+  first frame of a push can take seconds, and the Hero keeps the new
+  page offstage for it: a swipe then lands on the route's barrier.
 - **`UnaScrollBehavior` stretches on Android** (see "Testing" for what
   that does to finders).
 - **One tab list.** `TabBar<T>` (value-based, underline or segmented),

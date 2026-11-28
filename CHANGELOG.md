@@ -850,6 +850,14 @@ was measured from (Strand, until it moved), is its own repository,
   draws it there: on a phone or a tablet the page slides the whole width
   in, with a soft shadow, and the page under it moves a third aside. The
   edge swipe back is on for macOS as well, with the mouse too.
+- **A page swipes back from anywhere**, as on iOS 26, not only from a
+  20-point strip at the edge (which Safari on an iPhone keeps for its own
+  history swipe). A scroller, slider or swipeable row under the finger
+  keeps its own drag, and the edge still beats a scroller. Only a drag
+  towards leaving counts, and a tap never starts one. Two fingers on a
+  Mac's trackpad swipe back too — in a browser the page claims the
+  scroll, so Chrome no longer goes back through its history instead.
+  The page below moves in step with the finger, not on the push's curve.
 - **A Liquid Glass bar's glass stays in place between pages and turns
   into the next one's**, as iOS 26's does, while the title goes with its
   page. The toolbar is a hero tagged with its navigator whose
@@ -859,8 +867,8 @@ was measured from (Strand, until it moved), is its own repository,
   capsule reshapes on a spring that swells and lands with the page, a
   changed button blurs away as its successor sharpens in, a button both
   pages have holds still, and a capsule only one page has materializes
-  or dissolves. A swipe back holds the glass still until it is let go,
-  then cross-fades. A filled bar moves with its page, as Material's
+  or dissolves. Under a swipe back the glass follows the finger, both
+  ways. A filled bar moves with its page, as Material's
   does.
 - **A large bar does not rest half collapsed.** Let go part way, it goes
   back to expanded or, if most of it is under and the page is long enough,

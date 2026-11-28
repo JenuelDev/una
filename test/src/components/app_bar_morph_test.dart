@@ -211,7 +211,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  onIos('a swipe back holds the chrome under the finger, then cross-fades', (
+  onIos('a swipe back carries the glass with the finger, both ways', (
     tester,
   ) async {
     await pumpStack(tester);
@@ -219,18 +219,33 @@ void main() {
     await tester.pumpAndSettle();
     final gesture = await tester.startGesture(const Offset(4, 400));
     await gesture.moveBy(const Offset(30, 0));
-    await gesture.moveBy(const Offset(200, 0));
     await tester.pump();
     await tester.pump(frame);
     expect(flight(), findsOneWidget);
-    // Past half way, still the page under the finger.
-    expect(shown(tester, 'Save'), 1);
-    expect(shown(tester, 'Search') ?? 0, 0);
-    await gesture.moveBy(const Offset(100, 0));
+    // Further, and back: the glass goes with the finger, and back with
+    // it.
+    final save = <double>[];
+    final search = <double>[];
+    for (final dx in const <double>[60, 60, 60, 60, -60, -60]) {
+      await gesture.moveBy(Offset(dx, 0));
+      await tester.pump(frame);
+      save.add(shown(tester, 'Save')!);
+      search.add(shown(tester, 'Search') ?? 0);
+    }
+    expectMonotone(save.sublist(0, 4), rising: false);
+    expectMonotone(search.sublist(0, 4), rising: true);
+    expect(save[3], lessThan(1));
+    expect(search[3], greaterThan(0));
+    expectMonotone(save.sublist(3), rising: true);
+    expectMonotone(search.sublist(3), rising: false);
+    // Let go past the middle: on to the page below, without a jump.
+    await gesture.moveBy(const Offset(120, 0));
     await tester.pump(frame);
+    final before = shown(tester, 'Save')!;
     await gesture.up();
     await tester.pump();
     final seen = await sample(tester, ['Search', 'Save']);
+    expect(seen['Save']!.first, lessThanOrEqualTo(before + 1e-9));
     expectMonotone(seen['Save']!, rising: false);
     expectMonotone(seen['Search']!, rising: true);
     await tester.pumpAndSettle();
@@ -239,22 +254,26 @@ void main() {
     expect(find.byType(BackButton), findsNothing);
   });
 
-  onIos('a cancelled swipe leaves the chrome as it was', (tester) async {
+  onIos('a cancelled swipe takes the glass back to how it was', (
+    tester,
+  ) async {
     await pumpStack(tester);
     await pushLofoten(tester);
     await tester.pumpAndSettle();
     final gesture = await tester.startGesture(const Offset(4, 400));
     await gesture.moveBy(const Offset(30, 0));
-    await gesture.moveBy(const Offset(40, 0));
+    await gesture.moveBy(const Offset(120, 0));
     await tester.pump();
     await tester.pump(frame);
-    await gesture.moveBy(const Offset(-60, 0));
+    await gesture.moveBy(const Offset(-20, 0));
+    await tester.pump(frame);
     await gesture.up();
     await tester.pump();
     final seen = await sample(tester, ['Search', 'Save']);
-    expect(seen['Save']!.every((o) => o == 1), isTrue);
-    expect(seen['Search']!.every((o) => o == 0), isTrue);
+    expectMonotone(seen['Save']!, rising: true);
+    expectMonotone(seen['Search']!, rising: false);
     await tester.pumpAndSettle();
+    expect(flight(), findsNothing);
     expect(find.text('Lofoten'), findsOneWidget);
     expect(find.byType(BackButton), findsOneWidget);
   });

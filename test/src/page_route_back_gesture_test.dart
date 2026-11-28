@@ -289,10 +289,21 @@ void main() {
       await swipe();
       expect(find.byKey(_home), findsOneWidget);
 
-      // A drag that starts inside the page is the page's.
+      // A finger swipes back from anywhere on the page, as on iOS 26 —
+      // towards the end only: the other way is left to the page.
       await _push(tester);
-      await swipe(from: const Offset(60, 400));
+      await tester.dragFrom(const Offset(300, 400), const Offset(-250, 0));
+      await tester.pumpAndSettle();
       expect(find.byKey(_page), findsOneWidget);
+      expect(_navigator.currentState!.userGestureInProgress, isFalse);
+      await swipe(from: const Offset(60, 400));
+      expect(find.byKey(_page), findsNothing);
+      await _push(tester);
+      // A tap is not a swipe, even with nothing else listening.
+      await tester.tapAt(const Offset(4, 400));
+      await tester.tapAt(const Offset(200, 400));
+      await tester.pump();
+      expect(_navigator.currentState!.userGestureInProgress, isFalse);
       // A mouse drags to select.
       final mouse = await tester.startGesture(
         const Offset(4, 400),
@@ -412,6 +423,113 @@ void main() {
         await mouse.up();
         await tester.pumpAndSettle();
         expect(find.byKey(_page), findsNothing);
+        await tester.pumpWidget(const SizedBox.shrink());
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('under the finger the page below moves in step with it', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        _phone(tester);
+        await tester.pumpWidget(_app());
+        await tester.pump(const Duration(milliseconds: 300));
+        await _push(tester);
+        final width = _size.width;
+        final gesture = await tester.startGesture(const Offset(150, 400));
+        await gesture.moveBy(const Offset(30, 0));
+        for (final dx in const <double>[40, 80, 120]) {
+          await gesture.moveBy(const Offset(40, 0));
+          await tester.pump();
+          final page = _painted(tester, find.byKey(_page)).offset.dx;
+          final below = _painted(
+            tester,
+            find.byKey(_home, skipOffstage: false),
+          ).offset.dx;
+          expect(page, moreOrLessEquals(dx, epsilon: .01));
+          // A third of the way aside at rest, back in place when the page
+          // above has gone: in a straight line between.
+          expect(
+            below,
+            moreOrLessEquals(-width / 3 * (1 - page / width), epsilon: .01),
+          );
+        }
+        await gesture.up();
+        await tester.pumpAndSettle();
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('on macOS a mouse swipes only from the edge, and two '
+        "fingers on the trackpad from anywhere, as the system's apps take "
+        'them', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        _phone(tester);
+        await tester.pumpWidget(_app());
+        await tester.pump(const Duration(milliseconds: 300));
+        await _push(tester);
+        // Inside the page a mouse drags to select.
+        final mouse = await tester.startGesture(
+          const Offset(150, 400),
+          kind: PointerDeviceKind.mouse,
+        );
+        for (var i = 0; i < 8; i++) {
+          await mouse.moveBy(const Offset(30, 0));
+          await tester.pump(_frame);
+        }
+        await mouse.up();
+        await tester.pumpAndSettle();
+        expect(find.byKey(_page), findsOneWidget);
+
+        // Two fingers, in an app: a pan of the trackpad.
+        final pan = await tester.startGesture(
+          const Offset(150, 400),
+          kind: PointerDeviceKind.trackpad,
+        );
+        for (var i = 0; i < 10; i++) {
+          await pan.panZoomUpdate(
+            const Offset(150, 400),
+            pan: Offset(30.0 * (i + 1), 0),
+          );
+          await tester.pump(_frame);
+        }
+        expect(_painted(tester, find.byKey(_page)).offset.dx, greaterThan(200));
+        await pan.panZoomEnd();
+        await tester.pumpAndSettle();
+        expect(find.byKey(_page), findsNothing);
+
+        // Two fingers, in a browser: sideways scrolls, which the page
+        // claims so the browser does not go back through its history too.
+        await _push(tester);
+        // The browser is let do what it would only when nothing on the
+        // page registered for the event.
+        var toBrowser = 0;
+        for (var i = 0; i < 12; i++) {
+          final scroll = PointerScrollEvent(
+            kind: PointerDeviceKind.trackpad,
+            position: const Offset(150, 400),
+            scrollDelta: const Offset(-25, 0),
+            timeStamp: Duration(milliseconds: 16 * i),
+            onRespond: ({required allowPlatformDefault}) {
+              if (allowPlatformDefault) toBrowser++;
+            },
+          );
+          tester.binding.handlePointerEvent(scroll);
+          await tester.pump(_frame);
+        }
+        // The first few, while it is still deciding, too.
+        expect(toBrowser, 0);
+        expect(_painted(tester, find.byKey(_page)).offset.dx, greaterThan(200));
+        // The scrolling stops: let go past the middle, it leaves.
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.pumpAndSettle();
+        expect(find.byKey(_page), findsNothing);
+        expect(_navigator.currentState!.userGestureInProgress, isFalse);
         await tester.pumpWidget(const SizedBox.shrink());
       } finally {
         debugDefaultTargetPlatformOverride = null;
