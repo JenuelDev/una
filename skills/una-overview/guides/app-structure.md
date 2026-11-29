@@ -77,7 +77,18 @@ and its fill is the style's bar opacity over a blur.
 - `bottom` holds a `TabBar` under the bar; share a `TabsController` with the
   `TabBarView` in the body.
 - `surfaceBehavior: AppBarSurfaceBehavior.whenScrolled` keeps the bar clear
-  until the page scrolls beneath it.
+  until the page scrolls beneath it. A Liquid Glass bar already behaves
+  that way; when the page *starts under the bar* (a picture, a map), say
+  `surfaceBehavior: AppBarSurfaceBehavior.always` so its blurred edge is
+  there at rest and the title can be read.
+- `variant: AppBarVariant.transparent` is a bar with no fill: the page
+  shows through under a scrim (`AppBarTheme.scrim`, by default the page
+  colour fading out below the bar). It is the bar for a page that opens
+  with a picture where there is no Liquid Glass. Never fake one with
+  `backgroundColor: transparent` and a gradient of your own in the body.
+- A plain `SliverAppBar` takes room above the page's first item. With
+  `overlapsContent: true` it lies over it instead, so a picture as the
+  first sliver starts at the top of the screen behind the bar.
 - The bar's content is capped at the page width (`maxWidth`), so its title
   lines up with a `PageContainer` below it. A full-bleed tool (a docs
   browser, an editor) passes `maxWidth: double.infinity`.

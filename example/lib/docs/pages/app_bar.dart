@@ -7,6 +7,7 @@ import 'package:example/docs/examples/app_bar/app_bar_liquid_glass.dart';
 import 'package:example/docs/examples/app_bar/app_bar_middle.dart';
 import 'package:example/docs/examples/app_bar/app_bar_scrolled.dart';
 import 'package:example/docs/examples/app_bar/app_bar_tabs.dart';
+import 'package:example/docs/examples/app_bar/app_bar_transparent.dart';
 import 'package:flutter/widgets.dart';
 
 final appBarDoc = ComponentDoc(
@@ -113,6 +114,29 @@ final appBarDoc = ComponentDoc(
       minPreviewHeight: 480,
       padding: const EdgeInsets.all(24),
       builder: (_) => const AppBarScrolledExample(),
+    ),
+    ComponentExample(
+      id: 'app_bar_transparent',
+      title: 'Transparent, over a picture',
+      description:
+          '`variant: AppBarVariant.transparent` is a bar with no fill, no '
+          'hairline and no blur: the page shows through it, under a scrim '
+          'that the title and the buttons stand on. By default the scrim '
+          'is the page colour, densest at the top of the screen and eased '
+          'out a little below the bar: Liquid Glass\'s soft scroll edge '
+          'without the glass, so a bar that is glass on an iPhone and '
+          'transparent elsewhere is one design. `AppBarTheme.scrim` takes '
+          'a gradient of your own (a dark one under a light '
+          '`foregroundColor`, say), `scrimExtent` how far below the bar it '
+          'reaches, and `AppBarTheme.variant` makes every bar transparent. '
+          'Where the bar is Liquid Glass the variant gives way to the '
+          'glass. A bar of Liquid Glass shows its edge only once the page '
+          'has scrolled under it; over a page that starts under the bar, '
+          'as this one does, say `surfaceBehavior: '
+          'AppBarSurfaceBehavior.always` so the title can be read at rest.',
+      minPreviewHeight: 520,
+      padding: const EdgeInsets.all(24),
+      builder: (_) => const AppBarTransparentExample(),
     ),
     ComponentExample(
       id: 'app_bar_middle',

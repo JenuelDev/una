@@ -17,10 +17,12 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as lg;
 import 'package:liquid_glass_widgets/theme/glass_theme_helpers.dart' as lg;
 import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
+import 'package:una/src/liquid_glass/scroll_edge_blur.dart';
 import 'package:una/src/theme/components/button.dart';
 import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
+import 'package:una/src/utils/scroll_edge_profile.dart';
 import 'package:una/src/utils/snapshot_scroll_edge.dart';
 
 /// Liquid Glass in una: setting it up, and asking whether a component
@@ -56,6 +58,9 @@ abstract final class LiquidGlass {
     _quietPackageLogs();
     try {
       await lg.LiquidGlassWidgets.initialize(enablePerformanceMonitor: false);
+      // The scroll edge's blur is the package's shader, with una's own
+      // rectangles: compiled now, the first bar is drawn with it.
+      if (hasShaderFilters) await ScrollEdgeBlur.preload();
     } on Object catch (error, stack) {
       _unavailable = true;
       FlutterError.reportError(
@@ -573,6 +578,7 @@ class LiquidGlassBarGroup extends StatelessWidget {
       clipBehavior: Clip.none,
       child: BarButtonScope(
         variant: BarButtonScope.maybeOf(context)?.variant,
+        foregroundColor: BarButtonScope.maybeOf(context)?.foregroundColor,
         style: ButtonTheme(
           decoration: theme.buttonDecoration(radius: theme.radii.full),
         ),
@@ -587,19 +593,23 @@ class LiquidGlassBarGroup extends StatelessWidget {
 }
 
 /// The top edge of a page under a Liquid Glass bar: the content scrolled
-/// under it blurred more the nearer it is to the screen's edge, and faded
-/// into the page colour, as iOS 26 softens a scroll edge.
+/// under it blurred and faded into the page colour, as iOS 26 softens a
+/// scroll edge.
 ///
-/// It reaches [overhang] past the bottom of the box it is given, so the
-/// content dissolves into the bar instead of meeting a line where the bar
-/// ends; the box it sits in must not clip.
+/// The blur is at full strength over the whole of the box it is given —
+/// the bar: its status bar, its toolbar and any row under that, however
+/// tall — so the title and the buttons always stand on a blurred page, and
+/// lets go over the last few points of the box and [overhang] past it (see
+/// `ScrollEdgeProfile`), so the content dissolves into the bar instead of
+/// meeting a line where the bar ends; the box it sits in must not clip.
 ///
 /// [visibility] shows it from 0 (nothing) to 1. The blur's strength is
 /// what changes, not an opacity: a backdrop filter under an opacity layer
-/// does not survive on every renderer. The blur is the package's
-/// `ProgressiveBlur`, one graduated pass, which needs shader filters
-/// (Impeller). Without them — every browser — a bar that would be Liquid
-/// Glass is drawn solid by default (see `AppBar`); with
+/// does not survive on every renderer. The blur is the package's graduated
+/// blur with its gradient run over the ease-out only (`ScrollEdgeBlur`),
+/// which needs shader filters (Impeller). Without them — every browser — a
+/// bar that
+/// would be Liquid Glass is drawn solid by default (see `AppBar`); with
 /// `LiquidGlassTheme.webScrollEdge` the edge is Skia's blur over a
 /// snapshot of the page under it, taken from the `Scaffold`'s body.
 class LiquidGlassScrollEdge extends StatelessWidget {
@@ -608,10 +618,13 @@ class LiquidGlassScrollEdge extends StatelessWidget {
     required this.color,
     this.visibility,
     this.maxSigma = 12,
-    this.overhang = 24,
+    this.overhang = defaultOverhang,
     this.fromBottom = false,
     super.key,
   });
+
+  /// How far an edge reaches past its bar unless it is told otherwise.
+  static const defaultOverhang = 24.0;
 
   /// The page colour the content fades into.
   final Color color;
@@ -619,7 +632,7 @@ class LiquidGlassScrollEdge extends StatelessWidget {
   /// How much of the edge shows; null is all of it.
   final Animation<double>? visibility;
 
-  /// The sigma of the blur at the screen's edge.
+  /// The sigma of the blur over the bar.
   final double maxSigma;
 
   /// How far the edge reaches past the box it is given: below it, or
@@ -629,6 +642,9 @@ class LiquidGlassScrollEdge extends StatelessWidget {
   /// Whether this is the bottom edge of the screen — under a docked bottom
   /// bar — blurred most at the bottom and fading upwards.
   final bool fromBottom;
+
+  /// How much of the edge, at its far end, is the ease-out.
+  double get _fade => ScrollEdgeProfile.lead + overhang;
 
   Widget _build(double t) {
     if (t <= 0) return const SizedBox.expand();
@@ -641,32 +657,23 @@ class LiquidGlassScrollEdge extends StatelessWidget {
         maxSigma: maxSigma,
         strength: t,
         fromBottom: fromBottom,
+        fade: _fade,
       );
     }
-    final a = color.a * t;
     return Stack(
       fit: StackFit.expand,
       children: [
-        lg.ProgressiveBlur(
+        ScrollEdgeBlur(
           maxSigma: maxSigma * t,
-          direction: fromBottom
-              ? lg.ProgressiveBlurDirection.bottomToTop
-              : lg.ProgressiveBlurDirection.topToBottom,
+          fade: _fade,
+          fromBottom: fromBottom,
         ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: fromBottom ? Alignment.bottomCenter : Alignment.topCenter,
-              end: fromBottom ? Alignment.topCenter : Alignment.bottomCenter,
-              // Eased, so the fade has no knee where it ends.
-              stops: const [0, .4, .75, 1],
-              colors: [
-                color.withValues(alpha: a * .8),
-                color.withValues(alpha: a * .5),
-                color.withValues(alpha: a * .15),
-                color.withValues(alpha: 0),
-              ],
-            ),
+        CustomPaint(
+          painter: ScrollEdgeVeilPainter(
+            color: color,
+            opacity: t,
+            fade: _fade,
+            fromBottom: fromBottom,
           ),
         ),
       ],

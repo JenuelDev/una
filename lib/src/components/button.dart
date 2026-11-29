@@ -451,7 +451,7 @@ class _ButtonState extends State<Button> {
     final style = Button._variantTheme(
       theme,
       variant,
-    ).merge(BarButtonScope.styleOf(context, widget.style));
+    ).merge(BarButtonScope.styleOf(context, widget.style, variant: variant));
     final glass = variant == ButtonVariant.glass;
 
     final sizes = style.sizesTheme;

@@ -540,6 +540,26 @@ was measured from (Strand, until it moved), is its own repository,
   height and reaches below it.** It was stretched over the whole
   expanded box and clipped to the visible bar, so collapsed it showed
   only its strongest blur, cut off on a line.
+- **The scroll edge is blurred all the way down the bar.** The blur was
+  graded over the bar's whole height, strongest under the status bar and
+  next to nothing behind the title and the buttons, where the page under
+  them has to be out of the way; in a browser nothing at all was left
+  there. It is now at full strength over the whole bar — its toolbar and
+  whatever is in its `bottom`, and a scaffold's banner under it, however
+  tall — and lets go over the bar's last few points and 24 below it, as
+  the veil of page colour does, so a taller bar is blurred further down.
+  On Impeller it is the package's shader with its gradient run over that
+  last stretch only, in one pair of passes (two blurs side by side met on
+  a line), blurring down before across: the package's order left sharp
+  streaks above a line of text where the strength changes quickly.
+- **A Liquid Glass bar over a picture keeps its edge at rest.** A glass
+  bar shows its scroll edge once the page has scrolled under it, since
+  over a page at rest it would only blur the page's first lines. A page
+  that starts *under* its bar, with a picture or a map, left the title
+  unreadable on it. `surfaceBehavior: AppBarSurfaceBehavior.always` on
+  the bar itself now keeps the edge while the page is at rest (the
+  theme's value is still not asked on glass), and a
+  `SliverAppBar(overlapsContent: true)` keeps it by default.
 - **A large bar's titles stand on the page colour over its picture.** The
   page colour is painted behind the title and subtitle and rises a short
   fade into the `background` above them, measured from the titles rather
@@ -589,6 +609,28 @@ was measured from (Strand, until it moved), is its own repository,
   close or menu button and an implied end-drawer button) and
   `SliverAppBar` / `SliverAppBar.large`, a collapsing bar with a large
   title. `BackButton`, `CloseButton`.
+- **A transparent bar.** `AppBar(variant: AppBarVariant.transparent)`
+  (and `SliverAppBar`, and `AppBarTheme.variant` for every bar) has no
+  fill, no hairline and no blur: the page shows through the bar under a
+  scrim that the title and the buttons stand on. By default the scrim is
+  the page colour, densest at the top of the screen and eased out a
+  little below the bar — Liquid Glass's soft scroll edge without the
+  glass, so a bar that is glass on an iPhone and transparent elsewhere is
+  one design. `AppBarTheme.scrim` takes any gradient (a dark one under a
+  light `foregroundColor`, as over a photograph) and
+  `AppBarTheme.scrimExtent` how far below the bar it reaches;
+  `whenScrolled` brings it in with the scroll. Where the bar is Liquid
+  Glass the variant gives way to the glass; in a browser, where a glass
+  bar would be solid, it is transparent.
+- **`SliverAppBar(overlapsContent: true)`** lays the plain bar over the
+  slivers after it rather than above them: it takes no room in the
+  scroll view, and a page that opens with a picture starts at the top of
+  the screen, behind the bar, as it can behind an `AppBar`.
+- **`AppBarTheme.foregroundColor` colours the bar's bare buttons too.** A
+  ghost `IconButton` or `Button` in a bar is drawn in the bar's own
+  colour when the theme gives it one that is not the scheme's, as the
+  title beside it is; it used to stay the scheme's, dark on a dark
+  scrim.
 - `FloatingActionButton` (primary, secondary or glass; small, regular or
   large; `extended`) and `FloatingActionButtonTheme`.
 - `Toolbar`, `ListDetailLayout` (a list beside its detail, or a nested
@@ -598,7 +640,10 @@ was measured from (Strand, until it moved), is its own repository,
 #### Navigation
 
 - `NavigationBar` for the top of a wide screen, a floating
-  `BottomNavigationBar` for a phone (`showLabels`), `NavigationRail`
+  `BottomNavigationBar` for a phone (`showLabels`: each label under its
+  icon on the same lens, in a bar no taller for them, its destinations
+  as wide as the longest label needs — the same bar frosted and on Liquid
+  Glass), `NavigationRail`
   (`NavigationRailTheme`; translucent, and frosted only with `blur`) and
   `NavigationScaffold`, which places them by
   `layout` (`NavigationLayout.auto`, `bottomBar`, `topBar`, `rail`).
@@ -881,6 +926,16 @@ was measured from (Strand, until it moved), is its own repository,
   toasts and `TabBarView` now measure the release over the last stretch
   of the movement whatever the gaps, and call the finger stopped only
   when it rested before lifting.
+- **An open drawer is swiped away from anywhere, with any pointer.** It
+  followed a finger on its panel only. A drag towards its edge now moves
+  it from the panel or from the scrim beside it (a tap there still closes
+  it), with a finger, a pen or a mouse, and on a Mac with two fingers on
+  the trackpad — in an app, and in a browser, where the swipe is scroll
+  events the drawer claims so the browser does not go back instead. What
+  drags sideways inside the drawer is asked first, and a click on a row
+  with a hand that is not quite still stays a click. A `Sidebar`'s drawer
+  on a phone is dragged by a mouse too, and a `Sheet` from a side goes
+  with the trackpad as well.
 - **Safari's own back swipe no longer plays the back animation twice.**
   A swipe from the very edge of an iPhone's screen is Safari's history
   swipe: it slides a picture of the previous page in, and then the app

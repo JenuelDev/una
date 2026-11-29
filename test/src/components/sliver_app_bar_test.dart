@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:una/src/components/app_bar_layout.dart' show AppBarScrim;
 import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart'
     show LiquidGlassScrollEdge;
@@ -942,6 +943,186 @@ void main() {
       expect(back.first, isNot(_page), reason: 'snapped out');
       expect(back.last, _page);
       expect(tester.binding.hasScheduledFrame, isFalse);
+    });
+
+    testWidgets('overlapsContent: the page starts under the bar, which '
+        'takes no room in the scroll view', (tester) async {
+      for (final (pinned, floating) in [(true, false), (false, false)]) {
+        await pump(
+          tester,
+          page(
+            SliverAppBar(
+              title: const Text('Feed'),
+              pinned: pinned,
+              floating: floating,
+              overlapsContent: true,
+            ),
+          ),
+        );
+        // The first row is at the top of the screen, behind the bar.
+        expect(tester.getRect(find.byKey(_row)).top, 0);
+        expect(controller.position.maxScrollExtent, 40 * 60 - 844);
+        final title = tester.getRect(find.text('Feed'));
+        expect(title.center.dy, toolbarCenter(tester));
+        await scrollTo(tester, 30);
+        expect(tester.getRect(find.byKey(_row)).top, -30);
+        expect(
+          tester.getRect(find.text('Feed')).center.dy,
+          toolbarCenter(tester) - (pinned ? 0 : 30),
+        );
+        await scrollTo(tester, 700);
+        expect(
+          find.text('Feed').hitTestable(),
+          pinned ? findsOneWidget : findsNothing,
+        );
+        expect(tester.takeException(), isNull);
+        await scrollTo(tester, 0);
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
+    testWidgets('overlapsContent: floating, it still comes back over the '
+        'page', (tester) async {
+      await pump(
+        tester,
+        page(
+          const SliverAppBar(
+            title: Text('Feed'),
+            pinned: false,
+            floating: true,
+            overlapsContent: true,
+          ),
+        ),
+      );
+      final full = toolbarHeight(tester) + 1;
+      await scrollTo(tester, 600);
+      expect(find.text('Feed').hitTestable(), findsNothing);
+      await scrollTo(tester, 600 - full);
+      expect(
+        tester.getRect(find.text('Feed')).center.dy,
+        moreOrLessEquals(toolbarCenter(tester), epsilon: .5),
+      );
+      // And what is under it can be tapped through its gaps: the bar is
+      // over the rows, not in their place.
+      expect(tester.takeException(), isNull);
+      await scrollTo(tester, 0);
+    });
+
+    testWidgets('on Liquid Glass the edge shows once the page has scrolled '
+        'under the bar; at rest only for a bar the page starts under, one '
+        'with a row under its toolbar, or one that says so', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      LiquidGlass.debugHasShaderFilters = true;
+      try {
+        for (final (overlaps, behavior, bottom, atRest) in [
+          (false, null, false, false),
+          (true, null, false, true),
+          (false, AppBarSurfaceBehavior.always, false, true),
+          (true, AppBarSurfaceBehavior.whenScrolled, false, false),
+          (false, null, true, true),
+          // A row under the toolbar always has its ground.
+          (false, AppBarSurfaceBehavior.whenScrolled, true, true),
+        ]) {
+          await pump(
+            tester,
+            page(
+              SliverAppBar(
+                title: const Text('Feed'),
+                overlapsContent: overlaps,
+                surfaceBehavior: behavior,
+                bottom: bottom ? const SizedBox(height: 40) : null,
+              ),
+            ),
+          );
+          final edge = tester.widget<LiquidGlassScrollEdge>(
+            find.byType(LiquidGlassScrollEdge),
+          );
+          final reason = '$overlaps $behavior $bottom';
+          expect(edge.visibility == null, atRest, reason: reason);
+          if (!atRest) {
+            expect(edge.visibility!.value, 0, reason: reason);
+            await scrollTo(tester, 40);
+            await tester.pump(const Duration(milliseconds: 400));
+            expect(edge.visibility!.value, 1, reason: reason);
+            await scrollTo(tester, 0);
+          }
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+        LiquidGlass.debugHasShaderFilters = null;
+      }
+    });
+
+    testWidgets('transparent: no fill, no hairline and no blur, the page '
+        'under a scrim that reaches below the bar; as tall as a filled bar', (
+      tester,
+    ) async {
+      await pump(tester, page(plain()));
+      final filledRow = tester.getRect(find.byKey(_row)).top;
+      await tester.pumpWidget(const SizedBox.shrink());
+
+      await pump(
+        tester,
+        page(
+          const SliverAppBar(
+            title: Text('Feed'),
+            variant: AppBarVariant.transparent,
+          ),
+          background: const Color(0xffffffff),
+        ),
+      );
+      expect(tester.getRect(find.byKey(_row)).top, filledRow);
+      expect(inBar(find.byType(BackdropFilter)), findsNothing);
+      expect(find.byType(AppBarScrim), findsOneWidget);
+      // Scrolled, a dark row is under the bar: veiled most at the top of
+      // the screen, less at the bar's lower edge, and not at all well
+      // below it, with no line where the bar ends.
+      await pump(
+        tester,
+        sampler.wrap(
+          Scaffold(
+            backgroundColor: const Color(0xffffffff),
+            body: CustomScrollView(
+              controller: controller,
+              slivers: const [
+                SliverAppBar(
+                  title: SizedBox.shrink(),
+                  variant: AppBarVariant.transparent,
+                ),
+                SliverToBoxAdapter(
+                  child: ColoredBox(
+                    color: Color(0xff000000),
+                    child: SizedBox(height: 3000),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await scrollTo(tester, 400);
+      final bottom = toolbarHeight(tester) + 1;
+      final column = await sampler.pixels(tester, [
+        for (var y = 0.0; y < bottom + 60; y++) Offset(200, y),
+      ]);
+      double light(double y) => column[y.round()].computeLuminance();
+      expect(light(1), greaterThan(.5));
+      // Behind the title, where the toolbar's row is.
+      final row = toolbarCenter(tester);
+      expect(light(row), greaterThan(.15));
+      expect(light(row), lessThan(light(1)));
+      // It is still there where the bar ends, and gone well below it.
+      expect(light(bottom + 2), greaterThan(0));
+      expect(light(bottom + 40), 0);
+      var last = light(0);
+      for (var y = 1.0; y < bottom + 40; y++) {
+        final now = light(y);
+        expect(now, lessThanOrEqualTo(last + .001), reason: 'at $y');
+        expect(last - now, lessThan(.08), reason: 'a line at $y');
+        last = now;
+      }
+      await scrollTo(tester, 0);
     });
 
     testWidgets('unpinned, it scrolls away with the page and only comes '

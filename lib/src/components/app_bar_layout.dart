@@ -15,10 +15,12 @@ import 'package:una/src/icons/phosphor_icon.dart';
 import 'package:una/src/icons/phosphor_icons_regular.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
 import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
+import 'package:una/src/theme/components/app_bar.dart';
 import 'package:una/src/theme/components/layout.dart';
 import 'package:una/src/theme/form_factor.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
+import 'package:una/src/utils/scroll_edge_profile.dart';
 
 // The parts `AppBar` and `SliverAppBar` are both made of: the toolbar row,
 // the bar's surface, and the leading button a bar shows by itself. Internal.
@@ -74,6 +76,27 @@ AppBarMaterial appBarMaterial(BuildContext context, LiquidGlassMode? mode) {
 /// [context] (see [appBarMaterial]).
 bool appBarUsesLiquidGlass(BuildContext context, LiquidGlassMode? mode) =>
     appBarMaterial(context, mode) == AppBarMaterial.liquid;
+
+/// Whether a bar that asks for [variant] — or leaves it to its theme — is
+/// drawn transparent, over a scrim, in [context]. Never a bar of Liquid
+/// Glass ([liquid]), whose scroll edge is that scrim and a blur as well.
+bool appBarIsTransparent(
+  BuildContext context,
+  AppBarVariant? variant, {
+  required bool liquid,
+}) =>
+    !liquid &&
+    (variant ?? Theme.of(context).appBarTheme.variant) ==
+        AppBarVariant.transparent;
+
+/// How far below a transparent bar its scrim reaches in [context].
+double appBarScrimExtent(BuildContext context) =>
+    Theme.of(context).appBarTheme.scrimExtent ?? 32;
+
+/// How much of a transparent bar's own box, at its lower edge, its scrim
+/// already fades over: with no blur under it, a veil that let go as late
+/// as Liquid Glass's ended on a band across a photograph.
+const _scrimLead = 24.0;
 
 /// The space above a primary bar's toolbar in [context]: the status bar,
 /// or — where there is none (a browser, a desktop window, a phone frame in
@@ -422,7 +445,15 @@ class AppBarToolbar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               child: IconTheme.merge(
                 data: IconThemeData(color: foreground),
-                child: BarButtonScope(variant: buttonVariant, child: content),
+                child: BarButtonScope(
+                  variant: buttonVariant,
+                  // A bar in a colour of its own — light on a dark scrim —
+                  // draws its bare buttons in it too.
+                  foregroundColor: foreground == theme.colorScheme.foreground
+                      ? null
+                      : foreground,
+                  child: content,
+                ),
               ),
             ),
           ),
@@ -468,9 +499,15 @@ class AppBarSurface extends StatelessWidget {
     this.padding = EdgeInsets.zero,
     this.visibility,
     this.liquid = false,
+    this.transparent = false,
     this.edgeBelow = 0,
     super.key,
   });
+
+  /// Whether the bar is transparent: no fill, no hairline and no blur, only
+  /// the theme's scrim behind the content (see [AppBarScrim]), reaching a
+  /// little below the bar.
+  final bool transparent;
 
   /// Whether the bar is Liquid Glass: no fill and no hairline, only the
   /// page under it blurred and faded into the page colour, more the
@@ -479,7 +516,8 @@ class AppBarSurface extends StatelessWidget {
   final bool liquid;
 
   /// How far past the bar's own box its scroll edge reaches on Liquid
-  /// Glass, before the edge's own fade: a scaffold's banner under the bar.
+  /// Glass, or the scrim of a transparent bar, before the edge's own fade:
+  /// a scaffold's banner under the bar.
   final double edgeBelow;
 
   /// The bar's content.
@@ -508,7 +546,7 @@ class AppBarSurface extends StatelessWidget {
   Widget build(BuildContext context) {
     final border = borderColor;
     final visibility = this.visibility;
-    if (liquid) {
+    if (liquid || transparent) {
       final theme = Theme.of(context);
       return Stack(
         // The scroll edge reaches below the bar.
@@ -519,10 +557,12 @@ class AppBarSurface extends StatelessWidget {
             top: 0,
             right: 0,
             bottom: -edgeBelow,
-            child: LiquidGlassScrollEdge(
-              color: theme.colorScheme.background,
-              visibility: visibility,
-            ),
+            child: liquid
+                ? LiquidGlassScrollEdge(
+                    color: theme.colorScheme.background,
+                    visibility: visibility,
+                  )
+                : AppBarScrim(visibility: visibility),
           ),
           Padding(
             // The hairline's point, as the frosted bar reserves it, so the
@@ -570,6 +610,53 @@ class AppBarSurface extends StatelessWidget {
       );
     }
     return surface;
+  }
+}
+
+/// The scrim of a transparent bar, behind its content: the theme's
+/// `AppBarTheme.scrim`, or by default the page colour as Liquid Glass's
+/// scroll edge veils it — densest at the top of the screen, lighter down
+/// the bar, eased out below it — with no blur.
+///
+/// It reaches `AppBarTheme.scrimExtent` past the bottom of the box it is
+/// given, so the page dissolves into the bar instead of meeting a line
+/// where the bar ends; the box it sits in must not clip. It follows
+/// [visibility] at paint time.
+class AppBarScrim extends StatelessWidget {
+  /// Creates the scrim of a bar, shown by [visibility].
+  const AppBarScrim({this.visibility, super.key});
+
+  /// How much of the scrim shows, from 0 to 1. Null is all of it, always.
+  final Animation<double>? visibility;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final extent = appBarScrimExtent(context);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: 0,
+          top: 0,
+          right: 0,
+          bottom: -extent,
+          child: IgnorePointer(
+            child: CustomPaint(
+              painter: ScrollEdgeVeilPainter(
+                color: theme.colorScheme.background,
+                fade: _scrimLead + extent,
+                // Denser than the veil over a blur: there is none here to
+                // take the page under the title out of focus.
+                density: 1.25,
+                visibility: visibility,
+                gradient: theme.appBarTheme.scrim,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 

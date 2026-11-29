@@ -21,19 +21,27 @@ class BarButtonScope extends InheritedWidget {
     required super.child,
     this.variant,
     this.style,
+    this.foregroundColor,
     super.key,
   });
 
   /// Gives the buttons under [child] no look of a bar's.
   const BarButtonScope.none({required super.child, super.key})
     : variant = null,
-      style = null;
+      style = null,
+      foregroundColor = null;
 
   /// The variant of a button that names none. Null leaves it primary.
   final ButtonVariant? variant;
 
   /// Merged under every button's own style.
   final ButtonTheme? style;
+
+  /// The colour of the bar's own text and icons, when the bar's theme sets
+  /// one that is not the scheme's: a ghost button — a bare glyph on the bar
+  /// — is drawn in it, as the title beside it is. A button with a surface
+  /// of its own keeps its own colours.
+  final Color? foregroundColor;
 
   /// The scope around [context], if any.
   static BarButtonScope? maybeOf(BuildContext context) =>
@@ -46,14 +54,32 @@ class BarButtonScope extends InheritedWidget {
     ButtonVariant fallback = ButtonVariant.primary,
   }) => variant ?? maybeOf(context)?.variant ?? fallback;
 
-  /// [style] with the scope's merged under it.
-  static ButtonTheme? styleOf(BuildContext context, ButtonTheme? style) {
-    final scope = maybeOf(context)?.style;
+  /// [style] with the scope's merged under it, for a button drawn as
+  /// [variant].
+  static ButtonTheme? styleOf(
+    BuildContext context,
+    ButtonTheme? style, {
+    ButtonVariant? variant,
+  }) {
+    final scope = maybeOf(context);
     if (scope == null) return style;
-    return scope.merge(style);
+    var under = scope.style;
+    if (scope.foregroundColor case final color?
+        when variant == ButtonVariant.ghost) {
+      final ink = ButtonTheme(
+        foregroundColor: color,
+        hoverForegroundColor: color,
+        pressedForegroundColor: color,
+      );
+      under = under?.merge(ink) ?? ink;
+    }
+    if (under == null) return style;
+    return under.merge(style);
   }
 
   @override
   bool updateShouldNotify(BarButtonScope oldWidget) =>
-      variant != oldWidget.variant || style != oldWidget.style;
+      variant != oldWidget.variant ||
+      style != oldWidget.style ||
+      foregroundColor != oldWidget.foregroundColor;
 }

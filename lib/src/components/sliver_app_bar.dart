@@ -75,6 +75,8 @@ class SliverAppBar extends StatefulWidget {
     this.actionsGap,
     this.primary = true,
     this.liquidGlass,
+    this.variant,
+    this.overlapsContent = false,
     super.key,
   }) : _large = false,
        subtitle = null,
@@ -106,11 +108,13 @@ class SliverAppBar extends StatefulWidget {
     this.actionsGap,
     this.primary = true,
     this.liquidGlass,
+    this.variant,
     super.key,
   }) : _large = true,
        middle = null,
        floating = false,
-       surfaceBehavior = null;
+       surfaceBehavior = null,
+       overlapsContent = false;
 
   final bool _large;
 
@@ -189,7 +193,8 @@ class SliverAppBar extends StatefulWidget {
   final bool showBorder;
 
   /// When the plain bar shows its surface. Defaults to the theme's. A
-  /// large bar always takes its surface as it collapses.
+  /// large bar always takes its surface as it collapses. On Liquid Glass,
+  /// see `AppBar.surfaceBehavior`.
   final AppBarSurfaceBehavior? surfaceBehavior;
 
   /// The style of the system's status bar over this bar. See
@@ -214,6 +219,22 @@ class SliverAppBar extends StatefulWidget {
 
   /// Whether the bar is Liquid Glass. See `AppBar.liquidGlass`.
   final LiquidGlassMode? liquidGlass;
+
+  /// How a bar that is not Liquid Glass draws its surface: filled, or
+  /// transparent over a scrim. See `AppBar.variant`.
+  final AppBarVariant? variant;
+
+  /// Whether the plain bar is laid *over* the slivers after it rather than
+  /// above them: it takes no room in the scroll view, and the page starts
+  /// at the top of the screen, under the bar. For a page that opens with a
+  /// picture or a map, which then shows behind the bar — through its
+  /// translucent fill, under a transparent bar's scrim, or blurred by
+  /// Liquid Glass's scroll edge, which such a bar keeps while the page is
+  /// at rest too.
+  ///
+  /// The page is left to keep its own first lines clear of the bar:
+  /// `AppBar.heightOf` is how tall the bar is.
+  final bool overlapsContent;
 
   @override
   State<SliverAppBar> createState() => _SliverAppBarState();
@@ -362,8 +383,14 @@ class _SliverAppBarState extends State<SliverAppBar>
       widget.liquidGlass ?? bar.liquidGlass,
     );
     final liquid = material == AppBarMaterial.liquid;
+    // No fill at all: the page under a scrim.
+    final transparent = appBarIsTransparent(
+      context,
+      widget.variant,
+      liquid: liquid,
+    );
     // Liquid Glass without shader filters: the bar colour, opaque.
-    final solid = material == AppBarMaterial.solid;
+    final solid = material == AppBarMaterial.solid && !transparent;
     final barFill =
         widget.backgroundColor ?? bar.backgroundColor ?? scheme.card;
     final fill = solid ? barFill.withValues(alpha: 1) : barFill;
@@ -375,8 +402,15 @@ class _SliverAppBarState extends State<SliverAppBar>
     // A solid bar is there at rest too, unless it is large.
     // A small bar on glass with a row under its toolbar keeps its edge at
     // rest, as an `AppBar` does: the row would have nothing to stand on.
+    // So does one laid over the page, whose first item is behind it, and
+    // one that says so itself.
     final behavior = liquid && !large && widget.bottom != null
         ? AppBarSurfaceBehavior.always
+        : liquid && !large
+        ? widget.surfaceBehavior ??
+              (widget.overlapsContent
+                  ? AppBarSurfaceBehavior.always
+                  : AppBarSurfaceBehavior.whenScrolled)
         : large || liquid
         ? AppBarSurfaceBehavior.whenScrolled
         : solid
@@ -574,19 +608,23 @@ class _SliverAppBarState extends State<SliverAppBar>
       }
     }
 
-    final filter = solid
+    final filter = solid || transparent
         ? null
         : Backdrop.filterFor(
             blur: bar.blur ?? 0,
             saturation: bar.saturation ?? 1,
           );
     // On Liquid Glass the bar has no fill and no hairline: the page
-    // scrolled under it is blurred and faded into the page colour.
-    final hairline = widget.showBorder && !liquid;
+    // scrolled under it is blurred and faded into the page colour. A
+    // transparent bar has neither as well: only its scrim.
+    final bare = liquid || transparent;
+    final hairline = widget.showBorder && !bare;
+    // Over a large title, as it goes under the toolbar.
+    final edgeVisibility = always ? null : (large ? _cover : _surface);
     Widget body = _SliverBarFill(
       scroll: _scroll,
       visibility: always ? null : _surface,
-      color: liquid ? const Color(0x00000000) : fill,
+      color: bare ? const Color(0x00000000) : fill,
       borderColor: hairline ? bar.borderColor ?? scheme.border : null,
       child: _SliverBarBody(
         scroll: _scroll,
@@ -594,11 +632,12 @@ class _SliverAppBarState extends State<SliverAppBar>
         reduceMotion: motion.reduced,
         titleInset: titleInset,
         backgroundBelowToolbar: filledOverPicture,
-        // On Liquid Glass the scroll edge covers the titles instead.
-        cover: liquid ? null : fill,
+        // On Liquid Glass the scroll edge covers the titles instead, and
+        // under a transparent bar its scrim.
+        cover: bare ? null : fill,
         children: [
           // On Liquid Glass: the page under the collapsed bar, blurred and
-          // faded into the page colour, reaching [_edgeOverhang] below it.
+          // faded into the page colour, reaching its overhang below it.
           // As tall as the collapsed bar, not the whole box: stretched
           // over that, only its top showed once the bar had collapsed,
           // cut off on a line where the blur was still strong.
@@ -607,9 +646,14 @@ class _SliverAppBarState extends State<SliverAppBar>
               slot: _BarSlot.edge,
               child: LiquidGlassScrollEdge(
                 color: scheme.background,
-                // Over a large title, as it goes under the toolbar.
-                visibility: always ? null : (large ? _cover : _surface),
+                visibility: edgeVisibility,
               ),
+            )
+          // Transparent: the same edge without the blur.
+          else if (transparent)
+            _BarPart(
+              slot: _BarSlot.edge,
+              child: AppBarScrim(visibility: edgeVisibility),
             ),
           if (background != null)
             _BarPart(slot: _BarSlot.background, child: background),
@@ -629,7 +673,14 @@ class _SliverAppBarState extends State<SliverAppBar>
     // The bar's box is always its full, expanded size; what shows of it is
     // cut at paint time.
     body = ClipRect(
-      clipper: _BarClipper(_scroll, overhang: liquid ? _edgeOverhang : 0),
+      clipper: _BarClipper(
+        _scroll,
+        overhang: liquid
+            ? LiquidGlassScrollEdge.defaultOverhang
+            : transparent
+            ? appBarScrimExtent(context)
+            : 0,
+      ),
       child: body,
     );
 
@@ -638,8 +689,9 @@ class _SliverAppBarState extends State<SliverAppBar>
         value:
             widget.systemOverlayStyle ??
             systemOverlayStyleFor(
-              // Bare at first, a large bar stands on the page.
-              large
+              // Bare at first, a large bar stands on the page; a
+              // transparent one always does.
+              large || transparent
                   ? theme.brightness
                   : surfaceBrightness(fill, scheme.background),
             ),
@@ -651,6 +703,7 @@ class _SliverAppBarState extends State<SliverAppBar>
       scroll: _scroll,
       pinned: widget.pinned,
       floating: _floats,
+      overlaps: widget.overlapsContent,
       stretch: widget.stretch && !motion.reduced,
       // A layer of its own: the viewport paints its slivers again on every
       // scroll frame, and without one the bar went with them, collapsed and
@@ -882,6 +935,7 @@ class _SliverBar extends SingleChildRenderObjectWidget {
     required this.scroll,
     required this.pinned,
     required this.floating,
+    required this.overlaps,
     required this.stretch,
     required super.child,
   });
@@ -889,6 +943,7 @@ class _SliverBar extends SingleChildRenderObjectWidget {
   final _BarScroll scroll;
   final bool pinned;
   final bool floating;
+  final bool overlaps;
   final bool stretch;
 
   @override
@@ -896,6 +951,7 @@ class _SliverBar extends SingleChildRenderObjectWidget {
     scroll: scroll,
     pinned: pinned,
     floating: floating,
+    overlaps: overlaps,
     stretch: stretch,
   );
 
@@ -904,6 +960,7 @@ class _SliverBar extends SingleChildRenderObjectWidget {
     renderObject
       ..pinned = pinned
       ..floating = floating
+      ..overlaps = overlaps
       ..stretch = stretch;
   }
 }
@@ -913,9 +970,11 @@ class _RenderSliverBar extends RenderSliverSingleBoxAdapter {
     required this.scroll,
     required bool pinned,
     required bool floating,
+    required bool overlaps,
     required bool stretch,
   }) : _pinned = pinned,
        _floating = floating,
+       _overlaps = overlaps,
        _stretch = stretch;
 
   final _BarScroll scroll;
@@ -942,6 +1001,16 @@ class _RenderSliverBar extends RenderSliverSingleBoxAdapter {
   set stretch(bool value) {
     if (value == _stretch) return;
     _stretch = value;
+    markNeedsLayout();
+  }
+
+  /// Whether the bar is laid over the slivers after it: it takes no room
+  /// in the scroll view, so the next sliver starts where the bar does.
+  bool get overlaps => _overlaps;
+  bool _overlaps;
+  set overlaps(bool value) {
+    if (value == _overlaps) return;
+    _overlaps = value;
     markNeedsLayout();
   }
 
@@ -1012,13 +1081,14 @@ class _RenderSliverBar extends RenderSliverSingleBoxAdapter {
 
     final visible = full - shift + pulled;
     geometry = SliverGeometry(
-      scrollExtent: full,
+      // Laid over the page, it is no part of what scrolls: the first item
+      // of the page is at the top of the scroll view, under the bar.
+      scrollExtent: overlaps ? 0 : full,
       paintOrigin: pulled > 0 ? constraints.overlap : 0,
       paintExtent: visible.clamp(0.0, constraints.remainingPaintExtent),
-      layoutExtent: (full - offset).clamp(
-        0.0,
-        constraints.remainingPaintExtent,
-      ),
+      layoutExtent: overlaps
+          ? 0
+          : (full - offset).clamp(0.0, constraints.remainingPaintExtent),
       maxPaintExtent: full + pulled,
       maxScrollObstructionExtent: pinned ? full - expanded : 0,
       hasVisualOverflow: true,
@@ -1287,9 +1357,6 @@ _RenderTitleMark? _markIn(RenderObject root, _TitlePart part) {
   root.visitChildren(visit);
   return found;
 }
-
-/// How far a bar's scroll edge reaches below it on Liquid Glass.
-const _edgeOverhang = 24.0;
 
 enum _BarSlot { edge, background, expanded, toolbar, bottom }
 

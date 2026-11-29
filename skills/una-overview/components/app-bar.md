@@ -468,6 +468,78 @@ class AppBarScrolledExample extends StatelessWidget {
 }
 ```
 
+## Transparent, over a picture
+
+`variant: AppBarVariant.transparent` is a bar with no fill, no hairline and no blur: the page shows through it, under a scrim that the title and the buttons stand on. By default the scrim is the page colour, densest at the top of the screen and eased out a little below the bar: Liquid Glass's soft scroll edge without the glass, so a bar that is glass on an iPhone and transparent elsewhere is one design. `AppBarTheme.scrim` takes a gradient of your own (a dark one under a light `foregroundColor`, say), `scrimExtent` how far below the bar it reaches, and `AppBarTheme.variant` makes every bar transparent. Where the bar is Liquid Glass the variant gives way to the glass. A bar of Liquid Glass shows its edge only once the page has scrolled under it; over a page that starts under the bar, as this one does, say `surfaceBehavior: AppBarSurfaceBehavior.always` so the title can be read at rest.
+
+```dart
+import 'package:example/docs/phone_frame.dart';
+import 'package:flutter/widgets.dart';
+import 'package:una/una.dart';
+
+/// `AppBarVariant.transparent`: no fill, no hairline and no blur. The page
+/// starts under the bar, with a picture, and shows through it under a scrim
+/// of the page colour that fades out a little below the bar. It is Liquid
+/// Glass's soft scroll edge without the glass.
+class AppBarTransparentExample extends StatelessWidget {
+  const AppBarTransparentExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final gap = theme.layoutTheme.gap;
+    return PhoneFrame(
+      height: 460,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Lofoten'),
+          variant: AppBarVariant.transparent,
+          // Not Liquid Glass here, wherever the docs are read.
+          liquidGlass: LiquidGlassMode.never,
+          actions: [
+            IconButton(
+              icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork),
+              semanticLabel: 'Share',
+              onPressed: () {},
+            ),
+          ],
+        ),
+        // No padding of its own, so the picture runs up under the bar.
+        body: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            Image.asset(
+              'assets/images/photo_alpine_lake.jpg',
+              height: 240,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: EdgeInsets.all(gap(GapSize.lg)),
+              child: UnaColumn(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                gap: GapSize.md,
+                children: [
+                  for (final day in const ['Reine', 'Hamnøy', 'Henningsvær'])
+                    Card(
+                      title: Text(day),
+                      description: const Text('One night'),
+                      child: Text(
+                        'Up before the light for the ridge above the '
+                        'harbour, then the long road north along the water.',
+                        style: theme.textTheme.small,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
 ## With a middle
 
 A `middle` is centred in the bar whatever sits on either side, which is where a `NavigationBar` goes on a wide screen. `NavigationScaffold` builds this bar for you.

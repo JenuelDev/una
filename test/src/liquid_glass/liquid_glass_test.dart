@@ -14,6 +14,8 @@ import 'package:una/src/liquid_glass/liquid_glass.dart'
         overlayEdgeColor,
         withoutInvisibleBlur;
 import 'package:una/src/liquid_glass/menu.dart';
+import 'package:una/src/liquid_glass/scroll_edge_blur.dart';
+import 'package:una/src/utils/scroll_edge_profile.dart';
 import 'package:una/una.dart';
 
 import '../../una_harness.dart';
@@ -819,7 +821,49 @@ void main() {
       });
     });
 
-    testWidgets('the scroll edge is the graduated blur, below its box', (
+    testWidgets('the scroll edge blurs the whole of its box, and its '
+        'overhang below it, letting go only at the end', (tester) async {
+      LiquidGlass.debugHasShaderFilters = true;
+      addTearDown(() => LiquidGlass.debugHasShaderFilters = null);
+      for (final height in [50.0, 120.0]) {
+        await pump(
+          tester,
+          Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              height: height,
+              child: const LiquidGlassScrollEdge(color: Color(0xFFFFFFFF)),
+            ),
+          ),
+        );
+        final blur = find.byType(ScrollEdgeBlur);
+        expect(blur, findsOneWidget);
+        // One blur over the box and its overhang: two side by side met on
+        // a line.
+        expect(tester.getRect(blur).top, 0);
+        expect(tester.getRect(blur).height, height + 24);
+        // Held down the box, however tall, less the few points of it that
+        // are already part of the ease-out.
+        final edge = tester.widget<ScrollEdgeBlur>(blur);
+        expect(edge.fade, ScrollEdgeProfile.lead + 24);
+        expect(edge.maxSigma, 12);
+        expect(edge.fromBottom, isFalse);
+        // The veil is the same shape.
+        final veil = tester
+            .widgetList<CustomPaint>(
+              find.descendant(
+                of: find.byType(LiquidGlassScrollEdge),
+                matching: find.byType(CustomPaint),
+              ),
+            )
+            .map((paint) => paint.painter)
+            .whereType<ScrollEdgeVeilPainter>()
+            .single;
+        expect(veil.fade, edge.fade);
+      }
+    });
+
+    testWidgets('the bottom edge is the same edge the other way up', (
       tester,
     ) async {
       LiquidGlass.debugHasShaderFilters = true;
@@ -827,17 +871,21 @@ void main() {
       await pump(
         tester,
         const Align(
-          alignment: Alignment.topCenter,
+          alignment: Alignment.bottomCenter,
           child: SizedBox(
-            height: 50,
-            child: LiquidGlassScrollEdge(color: Color(0xFFFFFFFF)),
+            height: 80,
+            child: LiquidGlassScrollEdge(
+              color: Color(0xFFFFFFFF),
+              fromBottom: true,
+            ),
           ),
         ),
       );
-      final blur = find.byType(lg.ProgressiveBlur);
-      expect(blur, findsOneWidget);
-      // It covers the box and its overhang.
-      expect(tester.getRect(blur).height, 50 + 24);
+      final blur = find.byType(ScrollEdgeBlur);
+      final screen = tester.getRect(find.byType(Align).first);
+      expect(tester.getRect(blur).bottom, screen.bottom);
+      expect(tester.getRect(blur).top, screen.bottom - 80 - 24);
+      expect(tester.widget<ScrollEdgeBlur>(blur).fromBottom, isTrue);
     });
 
     testWidgets('without shader filters a glass app bar is solid', (

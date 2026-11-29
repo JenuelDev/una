@@ -76,6 +76,7 @@ class AppBar extends StatelessWidget {
     this.actionsGap,
     this.primary = true,
     this.liquidGlass,
+    this.variant,
     super.key,
   });
 
@@ -136,6 +137,13 @@ class AppBar extends StatelessWidget {
   ///
   /// [AppBarSurfaceBehavior.whenScrolled] needs a `Scaffold` above the bar:
   /// that is what tells it the page has scrolled.
+  ///
+  /// A bar of Liquid Glass does not ask the theme. Its scroll edge shows
+  /// once the page has scrolled under it, since over a page at rest it
+  /// would only blur the page's own first lines — unless the bar has a
+  /// [bottom], or says [AppBarSurfaceBehavior.always] itself: the bar of a
+  /// page that starts *under* it, with a picture or a map, which the title
+  /// could not be read on bare.
   final AppBarSurfaceBehavior? surfaceBehavior;
 
   /// The style of the system's status bar over this bar. Defaults to
@@ -170,6 +178,20 @@ class AppBar extends StatelessWidget {
   /// own bar.
   final LiquidGlassMode? liquidGlass;
 
+  /// How a bar that is not Liquid Glass draws its surface: filled, or
+  /// transparent over a scrim. Defaults to the theme's, which is filled.
+  ///
+  /// [AppBarVariant.transparent] has no fill, no hairline and no blur: the
+  /// page shows through the bar, under the theme's scrim
+  /// (`AppBarTheme.scrim`) — by default the page colour, fading out a
+  /// little below the bar — which the title and the buttons stand on. It
+  /// is what Liquid Glass's scroll edge is without the blur, so a bar that
+  /// is glass where there is glass and transparent elsewhere looks like one
+  /// design; and it is the bar for a page that starts with a picture. With
+  /// [AppBarSurfaceBehavior.whenScrolled] the scrim comes in once the page
+  /// has scrolled under the bar.
+  final AppBarVariant? variant;
+
   /// The height an [AppBar] without a `bottom` takes in [context],
   /// including the status bar when [primary], at the text scale of
   /// [context].
@@ -198,8 +220,10 @@ class AppBar extends StatelessWidget {
       context,
       appBarStyleHeight(context, height, liquid: liquid),
     );
+    // No fill at all: the page under a scrim.
+    final transparent = appBarIsTransparent(context, variant, liquid: liquid);
     // Liquid Glass without shader filters: the bar colour, opaque.
-    final solid = material == AppBarMaterial.solid;
+    final solid = material == AppBarMaterial.solid && !transparent;
     final barFill =
         backgroundColor ?? bar.backgroundColor ?? theme.colorScheme.card;
     final fill = solid ? barFill.withValues(alpha: 1) : barFill;
@@ -207,11 +231,13 @@ class AppBar extends StatelessWidget {
     // On Liquid Glass the scroll edge shows once content is under the bar,
     // as on iOS: at the top it would only blur the page's own first lines.
     // Not with a row under the toolbar: tabs over a photograph had nothing
-    // to stand on, so that bar keeps its edge. A solid bar is there at rest
-    // too.
+    // to stand on, so that bar keeps its edge. Nor when the bar says so
+    // itself: the theme's answer is for a filled bar, but a page that
+    // starts under its bar, with a picture, knows it does. A solid bar is
+    // there at rest too.
     final behavior = liquid
         ? bottom == null
-              ? AppBarSurfaceBehavior.whenScrolled
+              ? surfaceBehavior ?? AppBarSurfaceBehavior.whenScrolled
               : AppBarSurfaceBehavior.always
         : solid
         ? AppBarSurfaceBehavior.always
@@ -292,6 +318,7 @@ class AppBar extends StatelessWidget {
           padding: EdgeInsets.only(top: topInset),
           visibility: visibility,
           liquid: liquid,
+          transparent: transparent,
           edgeBelow: edgeBelow,
           child: content,
         );
@@ -306,8 +333,9 @@ class AppBar extends StatelessWidget {
     Widget result = Semantics(
       container: true,
       // On Liquid Glass the scroll edge reaches down under a scaffold's
-      // banner too, which the scaffold says in the bar's constraints.
-      child: liquid
+      // banner too, which the scaffold says in the bar's constraints; so
+      // does a transparent bar's scrim.
+      child: liquid || transparent
           ? LayoutBuilder(
               builder: (context, constraints) =>
                   surfaceFor(ScaffoldBarConstraints.belowOf(constraints)),
@@ -319,7 +347,10 @@ class AppBar extends StatelessWidget {
         value:
             systemOverlayStyle ??
             systemOverlayStyleFor(
-              surfaceBrightness(fill, theme.colorScheme.background),
+              // A transparent bar stands on the page.
+              transparent
+                  ? theme.brightness
+                  : surfaceBrightness(fill, theme.colorScheme.background),
             ),
         child: result,
       );

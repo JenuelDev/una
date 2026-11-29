@@ -262,8 +262,12 @@ class _IconButtonState extends State<IconButton> {
 
     final theme = Theme.of(context);
     final widget = this.widget;
-    final style = BarButtonScope.styleOf(context, widget.style);
     final variant = BarButtonScope.variantOf(context, widget.variant);
+    final style = BarButtonScope.styleOf(
+      context,
+      widget.style,
+      variant: variant,
+    );
     final tooltip = widget.tooltip;
     final focusNode = _focusNode;
 

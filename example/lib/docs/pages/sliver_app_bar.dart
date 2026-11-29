@@ -4,6 +4,7 @@ import 'package:example/docs/examples/sliver_app_bar/sliver_app_bar_bottom.dart'
 import 'package:example/docs/examples/sliver_app_bar/sliver_app_bar_floating.dart';
 import 'package:example/docs/examples/sliver_app_bar/sliver_app_bar_large.dart';
 import 'package:example/docs/examples/sliver_app_bar/sliver_app_bar_liquid_glass.dart';
+import 'package:example/docs/examples/sliver_app_bar/sliver_app_bar_overlaps.dart';
 import 'package:flutter/widgets.dart';
 
 final sliverAppBarDoc = ComponentDoc(
@@ -71,6 +72,21 @@ final sliverAppBarDoc = ComponentDoc(
       minPreviewHeight: 600,
       padding: const EdgeInsets.all(24),
       builder: (_) => const SliverAppBarLiquidGlassExample(),
+    ),
+    ComponentExample(
+      id: 'sliver_app_bar_overlaps',
+      title: 'Over the page',
+      description:
+          '`overlapsContent` lays the plain bar over the slivers after it '
+          'rather than above them: it takes no room in the scroll view, '
+          'and a page that opens with a picture starts at the top of the '
+          'screen, behind the bar. Here the bar is transparent '
+          '(`variant: AppBarVariant.transparent`) and floating. On Liquid '
+          'Glass such a bar keeps its scroll edge while the page is at '
+          'rest, so the picture shows blurred behind the title.',
+      minPreviewHeight: 620,
+      padding: const EdgeInsets.all(24),
+      builder: (_) => const SliverAppBarOverlapsExample(),
     ),
     ComponentExample(
       id: 'sliver_app_bar_floating',

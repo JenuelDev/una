@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:una/src/utils/scroll_edge_profile.dart';
 
 // The soft scroll edge of a Liquid Glass bar where the renderer has no
 // shader image filters (every browser). Internal.
@@ -216,14 +217,19 @@ class SnapshotScrollEdge extends LeafRenderObjectWidget {
     required this.maxSigma,
     required this.strength,
     required this.fromBottom,
+    required this.fade,
     super.key,
   });
 
   /// The page colour the content fades into.
   final Color color;
 
-  /// The sigma at the screen's edge at full [strength].
+  /// The sigma at the screen's edge, and down the bar, at full [strength].
   final double maxSigma;
+
+  /// How much of the box, at its far end, the edge lets go over (see
+  /// [ScrollEdgeProfile]).
+  final double fade;
 
   /// How much of the edge shows, from 0 to 1: the blur's strength and the
   /// veil's opacity.
@@ -240,6 +246,7 @@ class SnapshotScrollEdge extends LeafRenderObjectWidget {
         maxSigma: maxSigma,
         strength: strength,
         fromBottom: fromBottom,
+        fade: fade,
       );
 
   @override
@@ -249,7 +256,8 @@ class SnapshotScrollEdge extends LeafRenderObjectWidget {
       ..color = color
       ..maxSigma = maxSigma
       ..strength = strength
-      ..fromBottom = fromBottom;
+      ..fromBottom = fromBottom
+      ..fade = fade;
   }
 }
 
@@ -260,10 +268,12 @@ class _RenderSnapshotScrollEdge extends RenderBox {
     required double maxSigma,
     required double strength,
     required bool fromBottom,
+    required double fade,
   }) : _color = color,
        _maxSigma = maxSigma,
        _strength = strength,
-       _fromBottom = fromBottom;
+       _fromBottom = fromBottom,
+       _fade = fade;
 
   ScrollEdgeSourceHandle? handle;
 
@@ -296,6 +306,14 @@ class _RenderSnapshotScrollEdge extends RenderBox {
   set fromBottom(bool value) {
     if (value == _fromBottom) return;
     _fromBottom = value;
+    markNeedsPaint();
+  }
+
+  double get fade => _fade;
+  double _fade;
+  set fade(double value) {
+    if (value == _fade) return;
+    _fade = value;
     markNeedsPaint();
   }
 
@@ -350,6 +368,7 @@ class _RenderSnapshotScrollEdge extends RenderBox {
       ..color = _color
       ..sigma = _maxSigma * _strength
       ..veilAlpha = _strength
+      ..fade = _fade
       ..fromBottom = _fromBottom;
     context.addLayer(layer);
   }
@@ -362,7 +381,12 @@ class _ScrollEdgeLayer extends Layer {
   Color color = const Color(0x00000000);
   double sigma = 0;
   double veilAlpha = 0;
+  double fade = 0;
   bool fromBottom = false;
+
+  /// The edge's shape down [rect].
+  ScrollEdgeProfile get _profile =>
+      ScrollEdgeProfile(extent: rect.height, fade: fade);
 
   /// Whether the snapshot is taken after the frame rather than while the
   /// scene is built: the edge is inside the page it snapshots.
@@ -447,21 +471,15 @@ class _ScrollEdgeLayer extends Layer {
     }
     if (image != null) _drawBlurred(canvas, image);
 
-    // The page colour over it, eased so the fade has no knee where it ends.
-    final a = color.a * veilAlpha;
+    // The page colour over it.
     canvas.drawRect(
       rect,
       Paint()
-        ..shader = ui.Gradient.linear(
-          fromBottom ? rect.bottomCenter : rect.topCenter,
-          fromBottom ? rect.topCenter : rect.bottomCenter,
-          [
-            color.withValues(alpha: a * .8),
-            color.withValues(alpha: a * .5),
-            color.withValues(alpha: a * .15),
-            color.withValues(alpha: 0),
-          ],
-          const [0, .4, .75, 1],
+        ..shader = _profile.veil(
+          rect,
+          color,
+          opacity: veilAlpha,
+          fromBottom: fromBottom,
         ),
     );
 
@@ -500,29 +518,28 @@ class _ScrollEdgeLayer extends Layer {
     final to = fromBottom ? rect.topCenter : rect.bottomCenter;
 
     // The blur at [d], from 0 at the screen's edge to 1 at the far end:
-    // eased at both ends, strongest held near the edge, no knee at the end.
-    double sigmaAt(double d) {
-      final s = 1 - d * d * (3 - 2 * d);
-      return sigma * s * s;
-    }
+    // held down the bar, let go at its end.
+    final profile = _profile;
+    final extent = rect.height;
+    double sigmaAt(double d) => sigma * profile.blurAt(d * extent);
 
-    Shader mask(double Function(double sigma) alphaOf) {
-      const samples = 24;
-      return ui.Gradient.linear(
-        from,
-        to,
-        [
-          for (var i = 0; i <= samples; i++)
-            Color.from(
-              alpha: alphaOf(sigmaAt(i / samples)).clamp(0.0, 1.0),
-              red: 0,
-              green: 0,
-              blue: 0,
-            ),
-        ],
-        [for (var i = 0; i <= samples; i++) i / samples],
-      );
-    }
+    // Closely spaced where the blur changes: each level comes in over a
+    // short stretch of the ease-out.
+    final stops = profile.stops(samples: 24);
+    Shader mask(double Function(double sigma) alphaOf) => ui.Gradient.linear(
+      from,
+      to,
+      [
+        for (final stop in stops)
+          Color.from(
+            alpha: alphaOf(sigmaAt(stop)).clamp(0.0, 1.0),
+            red: 0,
+            green: 0,
+            blue: 0,
+          ),
+      ],
+      stops,
+    );
 
     Paint snapshotPaint(double blur) => Paint()
       // Bilinear: a paint's default, nearest, draws every texel as a block
