@@ -9,7 +9,7 @@ final spinnerDoc = ComponentDoc(
   title: 'Spinner',
   description:
       'A small animated loading indicator for a button or a line of text. '
-      'Five looks: the ring, orbit, morph, goo and halo.',
+      'Two looks: the ring and una.',
   examples: [
     ComponentExample(
       id: 'spinner_basic',
@@ -25,15 +25,10 @@ final spinnerDoc = ComponentDoc(
       id: 'spinner_variants',
       title: 'Variants',
       description:
-          '`variant:` picks a look, or use the named constructors: '
-          '`Spinner.orbit()` is three comets chasing round a circle, '
-          'bunching up and flinging apart; `Spinner.morph()` a shape that '
-          'twists from clover to sun to pill and on; `Spinner.goo()` a drop '
-          'that splits into three droplets on stretching necks and pulls '
-          'itself back together; `Spinner.halo()` a ring of dots with a wave '
-          'of light running round it, each dot swelling and glowing as it '
-          'passes. Each reads at 16 points and holds up at '
-          'any size. Under reduced motion a spinner holds still and '
+          '`variant:` picks a look, or use `Spinner.una()`: a ring of dots '
+          'with a wave running round it, each dot growing and brightening '
+          'as it passes, then settling. Both read at 16 points and hold up '
+          'at any size. Under reduced motion a spinner holds still and '
           'breathes.',
       minPreviewHeight: 260,
       builder: (_) => const SpinnerVariantsExample(),

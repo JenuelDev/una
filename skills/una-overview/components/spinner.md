@@ -1,6 +1,6 @@
 # Spinner
 
-A small animated loading indicator for a button or a line of text. Five looks: the ring, orbit, morph, goo and halo.
+A small animated loading indicator for a button or a line of text. Two looks: the ring and una.
 
 ## Sizes
 
@@ -31,13 +31,13 @@ class SpinnerBasicExample extends StatelessWidget {
 
 ## Variants
 
-`variant:` picks a look, or use the named constructors: `Spinner.orbit()` is three comets chasing round a circle, bunching up and flinging apart; `Spinner.morph()` a shape that twists from clover to sun to pill and on; `Spinner.goo()` a drop that splits into three droplets on stretching necks and pulls itself back together; `Spinner.halo()` a ring of dots with a wave of light running round it, each dot swelling and glowing as it passes. Each reads at 16 points and holds up at any size. Under reduced motion a spinner holds still and breathes.
+`variant:` picks a look, or use `Spinner.una()`: a ring of dots with a wave running round it, each dot growing and brightening as it passes, then settling. Both read at 16 points and hold up at any size. Under reduced motion a spinner holds still and breathes.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// The five looks of a spinner, small and large.
+/// The two looks of a spinner, small and large.
 class SpinnerVariantsExample extends StatelessWidget {
   const SpinnerVariantsExample({super.key});
 
@@ -105,13 +105,8 @@ class SpinnerButtonsExample extends StatelessWidget {
             ),
             Button.secondary(
               onPressed: () {},
-              leading: const Spinner.orbit(),
+              leading: const Spinner.una(),
               child: const Text('Syncing'),
-            ),
-            Button.outline(
-              onPressed: () {},
-              leading: const Spinner.morph(),
-              child: const Text('Thinking'),
             ),
           ],
         ),
@@ -121,13 +116,13 @@ class SpinnerButtonsExample extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              const Spinner.goo(),
+              const Spinner.una(),
               Text('Uploading 3 photos…', style: theme.textTheme.muted),
             ],
           ),
         ),
-        // A status pill in the page's ink, the halo in the colour of its
-        // text.
+        // A status pill in the page's ink, the spinner in the colour of
+        // its text.
         DecoratedBox(
           decoration: BoxDecoration(
             color: theme.colorScheme.foreground,
@@ -141,7 +136,7 @@ class SpinnerButtonsExample extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 10,
                 children: [
-                  const Spinner.halo(size: 24),
+                  const Spinner.una(size: 24),
                   Text(
                     'Working',
                     style: theme.textTheme.small.copyWith(
@@ -177,7 +172,7 @@ class SpinnerThemeExample extends StatefulWidget {
 }
 
 class _SpinnerThemeExampleState extends State<SpinnerThemeExample> {
-  var _variant = SpinnerVariant.goo;
+  var _variant = SpinnerVariant.una;
 
   @override
   Widget build(BuildContext context) {

@@ -12,22 +12,10 @@ enum SpinnerVariant {
   /// indeterminate `ProgressRing`, small. The default.
   ring,
 
-  /// Three comets chasing each other round a circle, bunching up and
-  /// flinging apart, each with a tail as long as it is fast.
-  orbit,
-
-  /// A shape that keeps changing its mind — clover, sun, triangle, pill,
-  /// flower, pentagon — twisting into each with a little overshoot.
-  morph,
-
-  /// A drop of goo that splits into three droplets on stretching necks and
-  /// pulls itself back together.
-  goo,
-
-  /// A ring of dots with a wave of light running round it: each dot swells
-  /// and glows as it passes, then settles. At home on a dark pill or a
-  /// photograph, in the colour of the text beside it.
-  halo,
+  /// una's own: a ring of dots with a wave running round it — each dot
+  /// grows and brightens as the wave passes, then settles. At home on a
+  /// dark pill or a photograph, in the colour of the text beside it.
+  una,
 }
 
 /// {@template Spinner}
@@ -45,9 +33,9 @@ enum SpinnerVariant {
 /// )
 /// ```
 ///
-/// It comes in four variants ([SpinnerVariant]): the ring (the default, the
-/// indeterminate progress ring), orbit, morph and goo. Pass `variant:`, use
-/// the named constructors, which are shortcuts for it, or set
+/// It comes in two variants ([SpinnerVariant]): the ring (the default, the
+/// indeterminate progress ring) and una, a ring of dots with a wave running
+/// round it. Pass `variant:`, use [Spinner.una], or set
 /// `SpinnerTheme.variant` to change every spinner below — a button's
 /// `loading` spinner included.
 ///
@@ -68,48 +56,14 @@ class Spinner extends StatefulWidget {
     this.semanticLabel,
   });
 
-  /// Three comets chasing each other round a circle ([SpinnerVariant.orbit]).
-  const Spinner.orbit({
+  /// A ring of dots with a wave running round it ([SpinnerVariant.una]).
+  const Spinner.una({
     super.key,
     this.size,
     this.color,
     this.duration,
     this.semanticLabel,
-  }) : variant = SpinnerVariant.orbit,
-       trackColor = null,
-       strokeWidth = null;
-
-  /// A shape that keeps changing ([SpinnerVariant.morph]).
-  const Spinner.morph({
-    super.key,
-    this.size,
-    this.color,
-    this.duration,
-    this.semanticLabel,
-  }) : variant = SpinnerVariant.morph,
-       trackColor = null,
-       strokeWidth = null;
-
-  /// A drop of goo that splits and merges ([SpinnerVariant.goo]).
-  const Spinner.goo({
-    super.key,
-    this.size,
-    this.color,
-    this.duration,
-    this.semanticLabel,
-  }) : variant = SpinnerVariant.goo,
-       trackColor = null,
-       strokeWidth = null;
-
-  /// A ring of dots with a wave of light running round it
-  /// ([SpinnerVariant.halo]).
-  const Spinner.halo({
-    super.key,
-    this.size,
-    this.color,
-    this.duration,
-    this.semanticLabel,
-  }) : variant = SpinnerVariant.halo,
+  }) : variant = SpinnerVariant.una,
        trackColor = null,
        strokeWidth = null;
 
@@ -145,11 +99,9 @@ class Spinner extends StatefulWidget {
   final double? strokeWidth;
 
   /// {@template Spinner.duration}
-  /// The length of one cycle: a grow and shrink of the ring, a lap of the
-  /// orbit, a change of shape, a split and merge of the goo, a lap of the
-  /// halo's wave. Defaults to the variant's own (1333, 1500, 750, 1700 and
-  /// 1100 ms); the rest of the
-  /// animation keeps pace with it.
+  /// The length of one cycle: a grow and shrink of the ring, a lap of
+  /// una's wave. Defaults to the variant's own (1333 and 1200 ms); the rest
+  /// of the animation keeps pace with it.
   /// {@endtemplate}
   final Duration? duration;
 
@@ -246,22 +198,7 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
       _painterVariant = variant;
       _painterColor = color;
       _painter = switch (variant) {
-        SpinnerVariant.orbit => OrbitSpinnerPainter(
-          color: color,
-          frame: _frame,
-          repaint: _clock,
-        ),
-        SpinnerVariant.morph => MorphSpinnerPainter(
-          color: color,
-          frame: _frame,
-          repaint: _clock,
-        ),
-        SpinnerVariant.goo => GooSpinnerPainter(
-          color: color,
-          frame: _frame,
-          repaint: _clock,
-        ),
-        SpinnerVariant.halo => HaloSpinnerPainter(
+        SpinnerVariant.una => UnaSpinnerPainter(
           color: color,
           frame: _frame,
           repaint: _clock,

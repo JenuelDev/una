@@ -67,7 +67,7 @@ final introductionDoc = ComponentDoc(
             'or radius: every page restyles.',
           ),
           DocParagraph(
-            'These docs are at `https://docs.serverpod.dev/una/` and the '
+            'These docs are at `https://unakit.dev/` and the '
             'package source is at `https://github.com/serverpod/una`.',
           ),
         ],
@@ -77,19 +77,19 @@ final introductionDoc = ComponentDoc(
         children: [
           DocParagraph(
             'Five whole apps show Una kit in use. Each runs at '
-            '`https://docs.serverpod.dev/<name>/`, with its source at '
-            '`https://github.com/serverpod/<name>`:',
+            '`https://<name>.unakit.dev/`, with its source at '
+            '`https://github.com/serverpod/una_<name>`:',
           ),
           DocBullets(
             items: [
-              'Una Social (`una_social`): a feed, stories, groups and a '
+              'Una Social (`social`): a feed, stories, groups and a '
                   'messenger.',
-              'Una Cowork (`una_cowork`): team boards with cards you drag.',
-              'Una Banking (`una_banking`): accounts, cards, payments and '
+              'Una Cowork (`cowork`): team boards with cards you drag.',
+              'Una Banking (`banking`): accounts, cards, payments and '
                   'savings.',
-              'Una Dating (`una_dating`): profiles to swipe, matches and '
+              'Una Dating (`dating`): profiles to swipe, matches and '
                   'chat.',
-              'Una Scaffolding (`una_scaffolding`): every way to frame a '
+              'Una Scaffolding (`scaffolding`): every way to frame a '
                   'screen, with live toggles.',
             ],
           ),

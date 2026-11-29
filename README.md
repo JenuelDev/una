@@ -8,7 +8,7 @@ A design system for Flutter: more than a hundred widgets themed by one `ThemeDat
 
 ![A dashboard on a desktop and a conversation on a phone, both built with una](https://raw.githubusercontent.com/serverpod/una/main/doc/images/hero.webp)
 
-Browse every component, with live previews and their source, in the [component library](https://docs.serverpod.dev/una/). Five apps built with `una` show it at full size: [Una Social](https://docs.serverpod.dev/una_social/) (a feed, stories, groups and a messenger), [Una Cowork](https://docs.serverpod.dev/una_cowork/) (team boards with cards you drag), [Una Banking](https://docs.serverpod.dev/una_banking/) (accounts, cards, payments and savings), [Una Dating](https://docs.serverpod.dev/una_dating/) (profiles to swipe, matches and chat) and [Una Scaffolding](https://docs.serverpod.dev/una_scaffolding/) (every way to frame a screen, with live toggles). Each has its own repository under [github.com/serverpod](https://github.com/serverpod), such as [una_social](https://github.com/serverpod/una_social).
+Browse every component, with live previews and their source, in the [component library](https://unakit.dev/). Five apps built with `una` show it at full size: [Una Social](https://social.unakit.dev/) (a feed, stories, groups and a messenger), [Una Cowork](https://cowork.unakit.dev/) (team boards with cards you drag), [Una Banking](https://banking.unakit.dev/) (accounts, cards, payments and savings), [Una Dating](https://dating.unakit.dev/) (profiles to swipe, matches and chat) and [Una Scaffolding](https://scaffolding.unakit.dev/) (every way to frame a screen, with live toggles). Each has its own repository under [github.com/serverpod](https://github.com/serverpod), such as [una_social](https://github.com/serverpod/una_social).
 
 `una` is a fork of [shad](https://pub.dev/packages/shad), a Flutter port of [shadcn/ui](https://ui.shadcn.com). It keeps that component set and theming model, drops the `Shad` prefix, and adds its own default look and what an app needs around the components: a scaffold, bars, sheets, pickers, lists, page layout, and theme-driven spacing and motion.
 
@@ -82,7 +82,7 @@ class HomePage extends StatelessWidget {
 }
 ```
 
-The [component library](https://docs.serverpod.dev/una/) is the full reference: a page per component, each preview beside the source that renders it, and guides on theming, layout, form factors, motion, forms and overlays.
+The [component library](https://unakit.dev/) is the full reference: a page per component, each preview beside the source that renders it, and guides on theming, layout, form factors, motion, forms and overlays.
 
 ## Names
 
@@ -235,7 +235,7 @@ Android, iOS, macOS, Windows, Linux and the web, including WebAssembly. Requires
 | `lib/` | The package: `una.dart`, and the opt-in `material.dart`. |
 | `fonts/phosphor/` | The bundled Phosphor icon fonts and their licence. |
 | `test/` | The package's tests. |
-| `example/` | The component library at <https://docs.serverpod.dev/una/>: a page per component with live previews and their source, guides, and a theme editor. |
+| `example/` | The component library at <https://unakit.dev/>: a page per component with live previews and their source, guides, and a theme editor. |
 | `skills/una-overview/` | An [Agent Skill](https://agentskills.io) describing `una`'s API, for coding agents. |
 | `scripts/` | Generators for the colour schemes, the agent skill and the theme editor's token table, and the scenes that render the README's images. |
 | `doc/images/` | The README's images. |

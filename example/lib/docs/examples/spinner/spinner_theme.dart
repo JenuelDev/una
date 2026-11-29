@@ -11,7 +11,7 @@ class SpinnerThemeExample extends StatefulWidget {
 }
 
 class _SpinnerThemeExampleState extends State<SpinnerThemeExample> {
-  var _variant = SpinnerVariant.goo;
+  var _variant = SpinnerVariant.una;
 
   @override
   Widget build(BuildContext context) {

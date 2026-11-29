@@ -5,7 +5,7 @@ The first release of `una`, a Flutter design system forked from
 Flutter's vocabulary, form factors, motion, Liquid Glass on Apple platforms
 and many new components. It needs Flutter 3.50 or later (Dart 3.14).
 The example app is the component library, at
-<https://docs.serverpod.dev/una/>; the source is at
+<https://unakit.dev/>; the source is at
 <https://github.com/serverpod/una>.
 
 ### Changed from shad
@@ -243,9 +243,9 @@ The example app is the component library, at
   (`ThemeData(chartPalette:)`).
 - **Buttons and feedback**: `Button(loading:)`, `ButtonVariant.glass`,
   `ButtonGroup`, `Pressable`, `FocusRing`, `AlertVariant.success`/`warning`/
-  `info`, `ProgressRing`, `SpinnerVariant` (`ring`, `orbit`, `morph`, `goo`,
-  `halo`), `Skeleton.avatar`, `SkeletonText`, `SkeletonCard` and more,
-  `RevealImage`, `LicensePage`.
+  `info`, `ProgressRing`, `SpinnerVariant` (`ring` and `una`, a ring of dots
+  with a wave running round it), `Skeleton.avatar`, `SkeletonText`,
+  `SkeletonCard` and more, `RevealImage`, `LicensePage`.
 - **Theming**: `ColorScheme.fromSeed`, `ColorScheme.applyAccent`, colour
   tokens `tint`, `foregroundSubtle`, `success`, `warning`, `borderStrong`,
   `accentBorder` and `bar`; `Glass`, `Backdrop` and glass style tokens

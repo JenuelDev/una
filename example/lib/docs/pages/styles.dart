@@ -47,7 +47,7 @@ ThemeData(
             "CSS. `fluid` is the package's own, measured from the designs "
             'of the five demo apps — Una Social, Una Cowork, Una Banking, '
             'Una Dating and Una Scaffolding — live at '
-            '`https://docs.serverpod.dev/una_social/` and the matching '
+            '`https://social.unakit.dev/` and the matching '
             'addresses for the others.',
           ),
           DocParagraph(

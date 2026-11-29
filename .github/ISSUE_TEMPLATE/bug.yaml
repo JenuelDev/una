@@ -9,7 +9,7 @@ body:
     attributes:
       value: |
         Thank you for using una! For how-to questions, see the
-        [component library](https://docs.serverpod.dev/una/). Before filing,
+        [component library](https://unakit.dev/). Before filing,
         search the [existing issues](https://github.com/serverpod/una/issues).
   - type: textarea
     attributes:

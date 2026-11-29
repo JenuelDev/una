@@ -3,9 +3,9 @@
 The widgets give an app the right sizes, colours and motion only if the
 screen leaves those to the theme. These recipes are the idioms of the demo
 apps, each built from una alone: Una Social, Una Cowork, Una Banking and
-Una Dating (live at `https://docs.serverpod.dev/una_social/` and so on,
+Una Dating (live at `https://social.unakit.dev/` and so on,
 source at `https://github.com/serverpod/una_social` and so on), and Una
-Scaffolding (<https://docs.serverpod.dev/una_scaffolding/>, every way to
+Scaffolding (<https://scaffolding.unakit.dev/>, every way to
 frame a screen). Copy their shape, not their numbers.
 
 ## What a finished screen does

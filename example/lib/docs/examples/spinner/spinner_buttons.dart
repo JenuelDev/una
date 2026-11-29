@@ -25,13 +25,8 @@ class SpinnerButtonsExample extends StatelessWidget {
             ),
             Button.secondary(
               onPressed: () {},
-              leading: const Spinner.orbit(),
+              leading: const Spinner.una(),
               child: const Text('Syncing'),
-            ),
-            Button.outline(
-              onPressed: () {},
-              leading: const Spinner.morph(),
-              child: const Text('Thinking'),
             ),
           ],
         ),
@@ -41,13 +36,13 @@ class SpinnerButtonsExample extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              const Spinner.goo(),
+              const Spinner.una(),
               Text('Uploading 3 photos…', style: theme.textTheme.muted),
             ],
           ),
         ),
-        // A status pill in the page's ink, the halo in the colour of its
-        // text.
+        // A status pill in the page's ink, the spinner in the colour of
+        // its text.
         DecoratedBox(
           decoration: BoxDecoration(
             color: theme.colorScheme.foreground,
@@ -61,7 +56,7 @@ class SpinnerButtonsExample extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 10,
                 children: [
-                  const Spinner.halo(size: 24),
+                  const Spinner.una(size: 24),
                   Text(
                     'Working',
                     style: theme.textTheme.small.copyWith(

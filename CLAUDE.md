@@ -1150,10 +1150,16 @@ weight, another font, at or above the reference — is a plain `Icon`.
   (pub.dev does not resolve relative images); `.pubignore` keeps `doc/`
   out of the package.
 - **The repositories are in the `serverpod` organisation** (`una` and the
-  five demo apps, see "The demo apps"). Its Pages domain is
-  `docs.serverpod.dev`: the docs are <https://docs.serverpod.dev/una/>, an
-  app `https://docs.serverpod.dev/una_<name>/`, never `serverpod.github.io`;
-  the path (and the Pages build's `--base-href`) is the repository name.
+  five demo apps, see "The demo apps"). Each has its own custom domain
+  (set in its Pages settings; `unakit.dev` is verified for the
+  organisation, DNS at name.com): the docs are <https://unakit.dev/>, an
+  app `https://<name>.unakit.dev/` (`social`, `cowork`, …), never
+  `docs.serverpod.dev` or `serverpod.github.io`, which redirect. With a
+  custom domain `configure-pages` reports an empty base path, so every
+  Pages build is `--base-href /`. After a domain or base-href change,
+  Pages' edge can keep serving the old `index.html` for some minutes, per
+  encoding (check with `curl -H 'Accept-Encoding: gzip' --compressed`);
+  a stale one asks for the old paths and 404s.
 - Releases are manual: bump `pubspec.yaml` + `CHANGELOG.md` on main.
   Nothing tags or publishes on its own (shad's release and publish
   workflows went with the fork).
@@ -1839,7 +1845,7 @@ layer (`ChartInteraction`) — is in `chart_support.dart`, not exported.
 `example/` is the **component library** (docs browser) under one
 `AppShell` (`common/app_shell.dart`), with the **theme editor**, a panel
 docked beside it. It is what the Pages site
-(<https://docs.serverpod.dev/una/>) shows. App-wide state — theme mode,
+(<https://unakit.dev/>) shows. App-wide state — theme mode,
 text direction, the editor's configuration and whether its panel is open —
 is solidart signals behind disco providers in `common/app_state.dart`,
 provided above `UnaApp`. The shell hosts a nested `Navigator` for the
@@ -1851,7 +1857,7 @@ the window's top bar.
 repository in the `serverpod` organisation, checked out beside this one
 (this checkout's directory is `una`; theirs
 `/Users/viktor/Projects/una_<name>`) and live at
-`https://docs.serverpod.dev/una_<name>/`: `una_social`, `una_cowork`
+`https://<name>.unakit.dev/`: `una_social`, `una_cowork`
 (boards), `una_banking`, `una_dating` and `una_scaffolding` (every way a
 `Scaffold` frames a screen, with live toggles; nothing links to it). The
 showcase links the first four (`example/lib/showcase/showcase_demos.dart`).

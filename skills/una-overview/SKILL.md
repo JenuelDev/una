@@ -10,7 +10,7 @@ one `ThemeData`. It began as a fork of `shad` (the Flutter port of
 shadcn/ui), so many components and three of its four styles come from
 shadcn, but it has its own default look, app-structure widgets (scaffolds,
 bars, navigation, sheets, pickers, lists) and a theme that knows whether
-it is on a desktop or a phone. Docs: <https://docs.serverpod.dev/una/>;
+it is on a desktop or a phone. Docs: <https://unakit.dev/>;
 source: <https://github.com/serverpod/una>.
 
 - **No Material, no Cupertino.** One import, `package:una/una.dart`,

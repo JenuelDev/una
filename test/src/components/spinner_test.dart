@@ -97,21 +97,15 @@ void main() {
     testWidgets('the named constructors and the theme choose the variant', (
       tester,
     ) async {
-      await tester.pumpWidget(_app(const Spinner.orbit()));
-      expect(_painterOf(tester), isA<OrbitSpinnerPainter>());
-      await tester.pumpWidget(_app(const Spinner.morph()));
-      expect(_painterOf(tester), isA<MorphSpinnerPainter>());
-      await tester.pumpWidget(_app(const Spinner.goo()));
-      expect(_painterOf(tester), isA<GooSpinnerPainter>());
-      await tester.pumpWidget(_app(const Spinner.halo()));
-      expect(_painterOf(tester), isA<HaloSpinnerPainter>());
+      await tester.pumpWidget(_app(const Spinner.una()));
+      expect(_painterOf(tester), isA<UnaSpinnerPainter>());
 
       // A theme's variant reaches a spinner that names none — a button's
       // loading spinner among them.
       await tester.pumpWidget(
         UnaApp(
           theme: ThemeData(
-            spinnerTheme: const SpinnerTheme(variant: SpinnerVariant.goo),
+            spinnerTheme: const SpinnerTheme(variant: SpinnerVariant.una),
           ),
           home: Center(
             child: Button(
@@ -125,7 +119,7 @@ void main() {
       // The button swaps its spinner in a frame after it is first built.
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(_painterOf(tester), isA<GooSpinnerPainter>());
+      expect(_painterOf(tester), isA<UnaSpinnerPainter>());
     });
 
     for (final variant in SpinnerVariant.values) {
@@ -159,55 +153,73 @@ void main() {
       });
     }
 
-    testWidgets('every variant stays inside its box', (tester) async {
-      var time = Duration.zero;
-      for (final painter in [
-        OrbitSpinnerPainter(
-          color: const Color(0xff000000),
-          frame: () => (time: time, opacity: 1),
-        ),
-        MorphSpinnerPainter(
-          color: const Color(0xff000000),
-          frame: () => (time: time, opacity: 1),
-        ),
-        GooSpinnerPainter(
-          color: const Color(0xff000000),
-          frame: () => (time: time, opacity: 1),
-        ),
-        HaloSpinnerPainter(
-          color: const Color(0xff000000),
-          frame: () => (time: time, opacity: 1),
-        ),
-      ]) {
-        for (final side in [16.0, 24.0, 96.0]) {
-          for (var ms = 0; ms < 4000; ms += 37) {
-            time = Duration(milliseconds: ms);
-            final canvas = TestRecordingCanvas();
-            painter.paint(canvas, Size.square(side));
-            for (final call in canvas.invocations) {
-              final args = call.invocation.positionalArguments;
-              final bounds = switch (call.invocation.memberName) {
-                #drawCircle => Rect.fromCircle(
-                  center: args[0] as Offset,
-                  radius: args[1] as double,
-                ),
-                #drawPath => (args[0] as Path).getBounds(),
-                _ => null,
-              };
-              if (bounds == null) continue;
-              // Drawn about the centre: the box is ± half its side.
-              final half = side / 2 + .01;
-              expect(
-                bounds.left >= -half &&
-                    bounds.top >= -half &&
-                    bounds.right <= half &&
-                    bounds.bottom <= half,
-                isTrue,
-                reason: '${painter.runtimeType} at $side, $ms ms: $bounds',
-              );
-            }
+    /// Each of una's dots, frame by frame: where it is from the centre and
+    /// how far it reaches out from there.
+    List<({double distance, double reach})> unaDots(
+      Duration time,
+      double side,
+    ) {
+      final painter = UnaSpinnerPainter(
+        color: const Color(0xff000000),
+        frame: () => (time: time, opacity: 1),
+      );
+      final canvas = TestRecordingCanvas();
+      painter.paint(canvas, Size.square(side));
+      final dots = <({double distance, double reach})>[];
+      var centre = Offset.zero;
+      var centred = false;
+      for (final call in canvas.invocations) {
+        final args = call.invocation.positionalArguments;
+        switch (call.invocation.memberName) {
+          case #translate when !centred:
+            // The first translate puts the origin at the box's centre.
+            centred = true;
+          case #translate:
+            centre = Offset(args[0] as double, args[1] as double);
+          case #drawOval:
+            final rect = args[0] as Rect;
+            dots.add((
+              distance: centre.distance,
+              reach: math.max(rect.width, rect.height) / 2,
+            ));
+          case #drawCircle || #drawPath:
+            fail('una draws its dots and nothing else (no glow)');
+        }
+      }
+      return dots;
+    }
+
+    test('una stays inside its box', () {
+      for (final side in [16.0, 24.0, 96.0]) {
+        for (var ms = 0; ms < 4000; ms += 37) {
+          final dots = unaDots(Duration(milliseconds: ms), side);
+          expect(dots, hasLength(8));
+          for (final dot in dots) {
+            expect(
+              dot.distance + dot.reach,
+              lessThanOrEqualTo(side / 2),
+              reason: 'at $side, $ms ms',
+            );
           }
         }
+      }
+    });
+
+    test('una flows: no dot changes much from one frame to the next', () {
+      // At 60 frames a second no dot grows or shrinks by more than a
+      // seventh of its whole range in a frame, so the wave reads as
+      // motion, not a blink (the halo it replaced jumped a third).
+      const side = 96.0;
+      const frame = Duration(microseconds: 16667);
+      const range = side / 2 * (.175 * 1.25 - .075);
+      var previous = unaDots(Duration.zero, side);
+      for (var i = 1; i < 240; i++) {
+        final dots = unaDots(frame * i, side);
+        for (var d = 0; d < dots.length; d++) {
+          final change = (dots[d].reach - previous[d].reach).abs();
+          expect(change / range, lessThan(1 / 7), reason: 'dot $d, frame $i');
+        }
+        previous = dots;
       }
     });
 
@@ -255,7 +267,7 @@ void main() {
     testWidgets('duration sets the pace of one cycle', (tester) async {
       Future<Duration> timeAfter(Duration? duration) async {
         await tester.pumpWidget(
-          _app(Spinner.morph(duration: duration)),
+          _app(Spinner.una(duration: duration)),
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
@@ -265,7 +277,7 @@ void main() {
       }
 
       final own = await timeAfter(null);
-      final twiceAsFast = await timeAfter(const Duration(milliseconds: 375));
+      final twiceAsFast = await timeAfter(const Duration(milliseconds: 600));
       expect(
         twiceAsFast.inMicroseconds / own.inMicroseconds,
         moreOrLessEquals(2, epsilon: .01),
@@ -275,7 +287,7 @@ void main() {
     testWidgets('a label is announced as a loading spinner', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
-        _app(const Spinner.orbit(semanticLabel: 'Saving')),
+        _app(const Spinner.una(semanticLabel: 'Saving')),
       );
       expect(find.bySemanticsLabel('Saving'), findsOneWidget);
       handle.dispose();
@@ -289,10 +301,7 @@ void main() {
             mainAxisSize: MainAxisSize.min,
             children: [
               Spinner(),
-              Spinner.orbit(),
-              Spinner.morph(),
-              Spinner.goo(),
-              Spinner.halo(),
+              Spinner.una(),
             ],
           ),
         ),

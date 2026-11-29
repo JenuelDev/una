@@ -14,7 +14,7 @@ class _Demo {
   final String description;
 
   String get icon => 'assets/images/demo_$slug.png';
-  Uri get url => Uri.parse('https://docs.serverpod.dev/una_$slug/');
+  Uri get url => Uri.parse('https://$slug.unakit.dev/');
 }
 
 const _demos = [

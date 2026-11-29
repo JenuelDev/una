@@ -1,15 +1,15 @@
 # una component library
 
-The source of <https://docs.serverpod.dev/una/>: a showcase, a page for every
+The source of <https://unakit.dev/>: a showcase, a page for every
 component with live previews and their source, guides, and a theme editor
 that restyles it all live.
 
 For a minimal app, see [example.md](example.md). For whole apps built with
-`una`, see [Una Social](https://docs.serverpod.dev/una_social/),
-[Una Cowork](https://docs.serverpod.dev/una_cowork/),
-[Una Banking](https://docs.serverpod.dev/una_banking/),
-[Una Dating](https://docs.serverpod.dev/una_dating/) and
-[Una Scaffolding](https://docs.serverpod.dev/una_scaffolding/), each with its
+`una`, see [Una Social](https://social.unakit.dev/),
+[Una Cowork](https://cowork.unakit.dev/),
+[Una Banking](https://banking.unakit.dev/),
+[Una Dating](https://dating.unakit.dev/) and
+[Una Scaffolding](https://scaffolding.unakit.dev/), each with its
 source at `github.com/serverpod/una_<name>`.
 
 ## Running it
