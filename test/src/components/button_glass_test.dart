@@ -38,7 +38,10 @@ void main() {
     expect(glassOf(button), findsOneWidget);
     expect(liquidOf(button), findsNothing);
     final glass = tester.widget<Glass>(glassOf(button));
-    expect(glass.level, GlassLevel.strong);
+    // Glass to see through, not a panel's tint: a third of the glass
+    // colour over the blurred picture.
+    expect(glass.color!.a, lessThan(.4));
+    expect(glass.blur, Theme.of(tester.element(button)).glassTheme.blur);
     expect(glass.borderRadius, Theme.of(tester.element(button)).radii.full);
     // Behind the button, as large as it is.
     expect(tester.getRect(glassOf(button)), tester.getRect(button));

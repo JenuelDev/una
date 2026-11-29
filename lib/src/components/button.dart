@@ -721,6 +721,9 @@ class _ButtonState extends State<Button> {
   }
 }
 
+/// How much of the glass colour a glass button lays over what is behind it.
+const double _clearGlassOpacity = .32;
+
 /// [child] on a piece of glass of [borderRadius], when [glass]: Liquid
 /// Glass where the app draws it, the theme's frosted glass elsewhere.
 ///
@@ -747,13 +750,17 @@ class _GlassUnder extends StatelessWidget {
     if (!glass) return child;
     final theme = Theme.of(context);
     final radius = borderRadius.topLeft.x;
-    // Without shader filters (every browser) the package draws a lighter
-    // glass that is all but clear over a photograph, with nothing for the
-    // glyph to stand on: there it takes the frosted glass's tint, blur and
-    // saturation under its rim, as `Glass` does.
+    // Glass to see through: what is behind blurred and saturated as the
+    // theme's glass is, under a third of the glass colour. The panels'
+    // levels (.7, .9 of it) made a button over a photograph a solid disc.
+    // On Impeller Liquid Glass is the package's own; without shader filters
+    // (every browser) its lighter tier is all but clear over a picture,
+    // with nothing for the glyph to stand on, so it takes this tint, blur
+    // and saturation under its rim, as the frosted glass does.
     final glassTheme = theme.glassTheme;
     final legible = !LiquidGlass.hasShaderFilters;
     final card = glassTheme.color ?? theme.colorScheme.card;
+    final tint = card.withValues(alpha: card.a * _clearGlassOpacity);
     return Stack(
       // The button's size constraints reach it unchanged: a loose stack let
       // a 56-point disc shrink to its icon, in the disc's corner.
@@ -768,16 +775,17 @@ class _GlassUnder extends StatelessWidget {
                   // Rendered at the package's best: a control is lit by
                   // the finger.
                   interactive: true,
-                  tint: legible
-                      ? card.withValues(
-                          alpha: card.a * (glassTheme.strongOpacity ?? .9),
-                        )
-                      : null,
+                  tint: legible ? tint : null,
                   blur: legible ? glassTheme.blur : null,
                   saturation: legible ? glassTheme.saturation : null,
                   child: const SizedBox.expand(),
                 )
-              : Glass(level: GlassLevel.strong, borderRadius: borderRadius),
+              : Glass(
+                  color: tint,
+                  blur: glassTheme.blur,
+                  saturation: glassTheme.saturation,
+                  borderRadius: borderRadius,
+                ),
         ),
         child,
       ],

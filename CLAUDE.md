@@ -220,7 +220,9 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   only for this variant: the bars switch between ghost and outline at
   run time, and every other button would pay for the stack. The glass is
   `LiquidGlassSurface(interactive: true)` where `GlassTheme.liquidGlass`
-  resolves to Liquid Glass and `Glass(level: strong)` elsewhere, round
+  resolves to Liquid Glass and frosted `Glass` elsewhere, under a third of
+  the glass colour (`_clearGlassOpacity`, which the web's Liquid surface
+  takes too: the panels' .7/.9 made a button a solid disc), round
   (`radii.full`; an icon button skips the style's `iconButtonRadius`),
   and a disabled one dims inside, as a button in a group does: an
   `Opacity` around a backdrop filter loses the blur
