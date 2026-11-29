@@ -868,6 +868,15 @@ was measured from (Strand, until it moved), is its own repository,
   toasts and `TabBarView` now measure the release over the last stretch
   of the movement whatever the gaps, and call the finger stopped only
   when it rested before lifting.
+- **Safari's own back swipe no longer plays the back animation twice.**
+  A swipe from the very edge of an iPhone's screen is Safari's history
+  swipe: it slides a picture of the previous page in, and then the app
+  popped the page again with its own animation. The `popstate` says the
+  browser animated it (`hasUAVisualTransition`), so a page the history
+  pops right after leaves at once. The page hears that swipe's touch
+  too: its own swipe now gives way, and in an app without a router the
+  history's report of a back the page's swipe already took no longer
+  pops a second page (`UnaApp` swallows it).
 - **A Liquid Glass bar's glass stays in place between pages and turns
   into the next one's**, as iOS 26's does, while the title goes with its
   page. The toolbar is a hero tagged with its navigator whose

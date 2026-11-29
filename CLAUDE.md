@@ -1628,7 +1628,20 @@ ticks only for a finger's changes, as the board and the wheel do.
   history too, and lets go 120 ms after the scrolling (momentum included)
   stops. Under a swipe the page below moves on the linear secondary
   animation, not the push's curve. In Safari on an iPhone the screen edge
-  is the browser's history swipe; nothing stops it. The transition is
+  is the browser's history swipe; nothing stops it, the page hears its
+  touch as well, and Safari animates it before telling the page, with a
+  `popstate` whose `hasUAVisualTransition` is true. `BrowserBack`
+  (`lib/src/utils/browser_back/`, internal) listens for that in the
+  capture phase: a page the history pops within a second leaves at once
+  (`UnaPageRoute.didPop` sets the controller to 0 *before* the pop, so
+  the pop itself finalizes the route); a swipe of the page's own under
+  way gives way (`_browserWentBack`); and when the page's own swipe has
+  already popped, the engine's `popRoute` for the same back is swallowed
+  by `BrowserBack.observer`, which `UnaApp` registers before
+  `WidgetsApp`'s (observers are asked in the order they were added) and
+  which waits a task on the web so the event's listeners have all run.
+  With go_router the history back is route information, which finds the
+  router already there. The transition is
   drawn differently per phase (`_phase`). Android's
   predictive back does not go through `TransitionRoute.handle*BackGesture`:
   the route has its own `_pullController` and sets its first overlay entry

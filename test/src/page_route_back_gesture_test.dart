@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:una/src/utils/browser_back/browser_back.dart';
 import 'package:una/una.dart';
 
 /// Going back with a gesture: the swipe from the start edge that iOS has,
@@ -750,6 +751,106 @@ void main() {
       }
       await gesture.up();
       await tester.pumpAndSettle();
+      debugDefaultTargetPlatformOverride = null;
+    });
+  });
+
+  group("the browser's own back", () {
+    // Safari on an iPhone swipes back through the history from the very
+    // edge of the screen, animates it itself, and then says so with a
+    // `popstate` whose `hasUAVisualTransition` is true.
+    const second = Key('second');
+
+    setUp(BrowserBack.debugReset);
+    tearDown(BrowserBack.debugReset);
+
+    testWidgets('a page the history pops just after it leaves at once, '
+        'where an ordinary back plays its animation', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      _phone(tester);
+      await tester.pumpWidget(_app());
+
+      await _push(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      await tester.pump(_frame);
+      expect(find.byKey(_page), findsOneWidget, reason: 'animating out');
+      await tester.pumpAndSettle();
+      expect(find.byKey(_page), findsNothing);
+
+      await _push(tester);
+      BrowserBack.debugWentBack();
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expect(find.byKey(_page), findsNothing);
+      expect(_painted(tester, find.byKey(_home)).offset, Offset.zero);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('a swipe of the page that already let go finishes at once, '
+        "and the history's report of the same back pops nothing more", (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      _phone(tester);
+      await tester.pumpWidget(_app());
+      await _push(tester);
+      await _push(tester, child: const SizedBox.expand(key: second));
+
+      // The page hears the touch of the browser's swipe too.
+      final gesture = await tester.startGesture(const Offset(4, 400));
+      await gesture.moveBy(const Offset(30, 0));
+      await tester.pump();
+      await gesture.moveBy(const Offset(200, 0));
+      await tester.pump(_frame);
+      await gesture.up();
+      await tester.pump(_frame);
+      expect(find.byKey(second), findsOneWidget, reason: 'leaving');
+
+      BrowserBack.debugWentBack();
+      await tester.pump();
+      expect(find.byKey(second), findsNothing);
+      expect(_navigator.currentState!.userGestureInProgress, isFalse);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_page), findsOneWidget);
+      expect(_painted(tester, find.byKey(_page)).offset, Offset.zero);
+
+      // The next back is a back again.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_page), findsNothing);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('a swipe of the page still under the finger gives way to the '
+        'history, and its release does nothing', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      _phone(tester);
+      await tester.pumpWidget(_app());
+      await _push(tester);
+
+      final gesture = await tester.startGesture(const Offset(4, 400));
+      await gesture.moveBy(const Offset(30, 0));
+      await tester.pump();
+      await gesture.moveBy(const Offset(100, 0));
+      await tester.pump(_frame);
+
+      BrowserBack.debugWentBack();
+      expect(_navigator.currentState!.userGestureInProgress, isFalse);
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expect(find.byKey(_page), findsNothing);
+
+      await gesture.moveBy(const Offset(150, 0));
+      await tester.pump(_frame);
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_home), findsOneWidget);
+      expect(_painted(tester, find.byKey(_home)).offset, Offset.zero);
+      expect(_navigator.currentState!.userGestureInProgress, isFalse);
+      expect(tester.takeException(), isNull);
       debugDefaultTargetPlatformOverride = null;
     });
   });

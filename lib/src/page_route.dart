@@ -12,6 +12,7 @@ import 'package:una/src/theme/form_factor.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/back_edge_claims.dart';
+import 'package:una/src/utils/browser_back/browser_back.dart';
 import 'package:una/src/utils/entrance.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/route_on_top.dart';
@@ -221,7 +222,40 @@ class UnaPageRoute<T> extends PageRoute<T> {
     if (_phase != _BackPhase.none) return;
     _gestureNavigator = navigator;
     navigator.didStartUserGesture();
+    BrowserBack.addListener(_browserWentBack);
     _enter(_BackPhase.swipe);
+  }
+
+  /// The browser went back with an animation of its own while a swipe of
+  /// this page's was under way: Safari's swipe from the screen edge, whose
+  /// touch the page hears as well. The browser's swipe is the one that was
+  /// seen, and the history pops this page, so this one gives way: a page
+  /// the swipe already let go of leaves at once, and one still held is put
+  /// back for the history to take.
+  void _browserWentBack() {
+    if (_phase != _BackPhase.swipe && _phase != _BackPhase.swipeFade) return;
+    if (isActive) {
+      _swipeAbandoned();
+    } else {
+      controller?.value = 0;
+    }
+  }
+
+  @override
+  void install() {
+    super.install();
+    BrowserBack.ensureListening();
+  }
+
+  @override
+  bool didPop(T? result) {
+    // Popped by the history right after the browser animated the way back:
+    // the page is already gone from what was seen, so it leaves at once.
+    // At rest before the pop, the route is finished by the pop itself.
+    if (BrowserBack.justWentBack && _phase == _BackPhase.none) {
+      controller?.value = 0;
+    }
+    return super.didPop(result);
   }
 
   /// Moves the page by [fraction] of its width towards leaving.
@@ -256,6 +290,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
     final spring = motion.snappy.copyWith(bounce: 0);
     final fades = motion.reduced && motion.fast > Duration.zero;
     if (leave) {
+      BrowserBack.didSwipePop();
       navigator.pop();
       // Already gone if it was let go at the very end.
       if (controller.isAnimating) {
@@ -283,6 +318,9 @@ class UnaPageRoute<T> extends PageRoute<T> {
       controller.value = 1;
     }
     _whenSettled(() {
+      // Given way to the browser's back meanwhile.
+      if (!identical(_gestureNavigator, navigator)) return;
+      BrowserBack.removeListener(_browserWentBack);
       _gestureNavigator = null;
       _heldProgress = null;
       _heldFade = null;
@@ -291,9 +329,11 @@ class UnaPageRoute<T> extends PageRoute<T> {
     });
   }
 
-  /// The gesture's widget went away under the finger.
+  /// The gesture's widget went away under the finger, or the browser took
+  /// the way back over.
   void _swipeAbandoned() {
     if (_phase != _BackPhase.swipe) return;
+    BrowserBack.removeListener(_browserWentBack);
     final navigator = _gestureNavigator;
     _gestureNavigator = null;
     _phase = _BackPhase.none;
@@ -377,6 +417,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
 
   @override
   void dispose() {
+    BrowserBack.removeListener(_browserWentBack);
     _pullController?.dispose();
     _pullController = null;
     super.dispose();

@@ -13,6 +13,7 @@ import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/form_factor.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/theme/theme_scope.dart';
+import 'package:una/src/utils/browser_back/browser_back.dart';
 import 'package:una/src/utils/mouse_area.dart';
 import 'package:una/src/utils/mouse_cursor_provider.dart';
 
@@ -546,7 +547,17 @@ class _AppState extends State<UnaApp> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    // Before the widgets layer's own observer, which the app below adds: a
+    // browser back that repeats a swipe already taken is swallowed here.
+    WidgetsBinding.instance.addObserver(BrowserBack.observer);
+    BrowserBack.ensureListening();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(BrowserBack.observer);
     heroController.dispose();
     super.dispose();
   }
