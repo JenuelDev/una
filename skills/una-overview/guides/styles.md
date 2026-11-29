@@ -1,15 +1,12 @@
 # Styles
 
-A style is a complete preset for geometry, typography, shadows,
-translucency and motion. Four ship with una, switchable with one line.
-
-Styles are not colour variations. Each is a full set of measurements:
-control heights and padding, the radius of every kind of surface, the text
-roles (title, label, body, caption, overline, field), the shadows, how
-translucent cards, bars and overlays are, and the motion vocabulary.
-Buttons, fields, menu rows, cards, sliders and switches move together when
-the style changes. Colour is a separate choice; see
-[theming.md](theming.md).
+A style (`StyleTokens`) is a full set of measurements, not a colour
+variation: control heights and padding, the radius of every kind of
+surface, the text roles (title, label, body, caption, overline, field), the
+shadows, how translucent cards, bars and overlays are, and the motion. Four
+ship with una; buttons, fields, menu rows, cards, sliders and switches move
+together when the style changes. Colour is a separate choice
+([theming.md](theming.md)).
 
 ## Choosing a style
 
@@ -24,10 +21,9 @@ final theme = ThemeData(style: StyleTokens.pebble);
 | `pebble` | Pill-shaped and roomy, with fully rounded controls. |
 | `sharp` | Square and compact. No radii, flat shadows, 12-point body text. |
 
-`crisp`, `pebble` and `sharp` are made from three of shadcn/ui's styles
-(Nova, Maia and Lyra), measured from its CSS, with calm motion. The old
-names `StyleTokens.una`, `nova`, `maia` and `lyra` no longer exist, nor
-do `vega`, `mira`, `luma`, `sera` or `rhea`.
+`crisp`, `pebble` and `sharp` are shadcn/ui's Nova, Maia and Lyra,
+measured from its CSS, with calm motion. `StyleTokens.una`, `nova`,
+`maia`, `lyra`, `vega`, `mira`, `luma`, `sera` and `rhea` do not exist.
 
 Styles and colour schemes combine freely: `ThemeData(style:
 StyleTokens.sharp, colorScheme: const GraphiteColorScheme.light())`.

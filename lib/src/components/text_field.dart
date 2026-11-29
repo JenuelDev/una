@@ -14,14 +14,13 @@ import 'package:una/src/components/decorator.dart';
 import 'package:una/src/components/disabled.dart';
 import 'package:una/src/components/field_semantics.dart';
 import 'package:una/src/components/input_decorator.dart';
+import 'package:una/src/components/selection_context_menu.dart';
 import 'package:una/src/components/text_magnifier.dart';
 import 'package:una/src/components/text_selection.dart';
 import 'package:una/src/i18n/localizations_delegate.dart';
-import 'package:una/src/i18n/strings.g.dart';
 import 'package:una/src/icons/phosphor_icon.dart';
 import 'package:una/src/icons/phosphor_icons_regular.dart';
 import 'package:una/src/raw_components/keyboard_toolbar.dart';
-import 'package:una/src/raw_components/portal.dart';
 import 'package:una/src/raw_components/pressable.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
@@ -33,19 +32,6 @@ import 'package:una/src/utils/separated_iterable.dart';
 
 /// The smallest pointer target, in logical pixels: WCAG 2.5.8's 24.
 const double _minTarget = 24;
-
-String? _localizedLabel(
-  ContextMenuButtonType type,
-  UnaLocalizationsData l,
-) {
-  return switch (type) {
-    ContextMenuButtonType.cut => l.input.cut,
-    ContextMenuButtonType.copy => l.input.copy,
-    ContextMenuButtonType.paste => l.input.paste,
-    ContextMenuButtonType.selectAll => l.input.selectAll,
-    _ => null,
-  };
-}
 
 /// The `scrollPadding` of an input that is given none: 20 on every side,
 /// and at the top and the bottom what lies over the scroll view the input
@@ -738,11 +724,10 @@ class TextField extends StatefulWidget {
   final BoxConstraints? constraints;
 
   /// {@template TextField.onLineCountChanged}
-  /// The callback that is called when the line count changes.
-  /// The current line count is passed as an argument.
-  ///
-  /// **NOTE**: If the input doesn't get an higher height, this callback won't be called.
-  /// For example, if the [maxLines] limit has been reached.
+  /// Called with the number of lines the text takes at the field's width
+  /// whenever that number changes, as the text changes or the field is
+  /// resized. The count stops at the most lines the field shows, so it does
+  /// not change once the text has filled them.
   /// {@endtemplate}
   final ValueChanged<int>? onLineCountChanged;
 
@@ -1230,9 +1215,11 @@ class TextFieldState extends State<TextField>
   /// instead — pasting from it does not raise iOS's paste-permission
   /// dialog.
   ///
-  /// On a desktop it is a [ContextMenu] at the pointer with localized cut,
-  /// copy, paste and select-all items. Items that would do nothing, such as
-  /// copy with no selection, are left out.
+  /// On a desktop it is a [ContextMenu] at the pointer with the same items,
+  /// labelled as the toolbar labels them ([TextSelectionToolbar.labelFor]):
+  /// localized cut, copy, paste and select all, and delete, look up, search,
+  /// share and the rest where the platform offers them. Items that would do
+  /// nothing, such as copy with no selection, are left out.
   static Widget defaultContextMenuBuilder(
     BuildContext context,
     EditableTextState editableTextState,
@@ -1250,12 +1237,13 @@ class TextFieldState extends State<TextField>
         editableTextState: editableTextState,
       );
     }
-    final l = UnaLocalizations.of(context);
     final textValue = editableTextState.textEditingValue;
     final selection = textValue.selection;
     final hasSelection = selection.isValid && !selection.isCollapsed;
-    final buttonItems = editableTextState.contextMenuButtonItems.where(
-      (item) {
+    return desktopSelectionMenu(
+      context,
+      anchors: editableTextState.contextMenuAnchors,
+      buttonItems: editableTextState.contextMenuButtonItems.where((item) {
         if (item.type == ContextMenuButtonType.cut ||
             item.type == ContextMenuButtonType.copy) {
           return hasSelection;
@@ -1265,40 +1253,15 @@ class TextFieldState extends State<TextField>
               selection.start == 0 &&
               selection.end == textValue.text.length);
         }
-        return (_localizedLabel(item.type, l) ?? item.label ?? '').isNotEmpty;
+        return true;
+      }),
+      afterPressed: (item) {
+        // After Select All, re-show the toolbar so the user can tap
+        // Copy/Cut on the updated selection.
+        if (item.type == ContextMenuButtonType.selectAll) {
+          editableTextState.showToolbar();
+        }
       },
-    ).toList();
-    if (buttonItems.isEmpty) return const SizedBox.shrink();
-    return FocusScope(
-      // Prevent the context menu from stealing focus from the
-      // EditableText, which would cause Flutter to dismiss the overlay
-      // before the menu renders.
-      canRequestFocus: false,
-      child: ContextMenu(
-        open: true,
-        anchor: GlobalAnchor(
-          editableTextState.contextMenuAnchors.primaryAnchor,
-        ),
-        items: [
-          for (final item in buttonItems)
-            MenuItem(
-              onTapDown: item.onPressed != null
-                  ? (_) {
-                      item.onPressed!();
-                      // After Select All, re-show the toolbar so the
-                      // user can tap Copy/Cut on the updated selection.
-                      if (item.type == ContextMenuButtonType.selectAll) {
-                        editableTextState.showToolbar();
-                      }
-                    }
-                  : null,
-              child: Text(
-                _localizedLabel(item.type, l) ?? item.label ?? '',
-              ),
-            ),
-        ],
-        child: const SizedBox.shrink(),
-      ),
     );
   }
 

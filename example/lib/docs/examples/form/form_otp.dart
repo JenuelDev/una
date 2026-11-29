@@ -15,10 +15,10 @@ class _FormOtpExampleState extends State<FormOtpExample> {
   Widget build(BuildContext context) {
     return UnaForm(
       key: formKey,
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 16,
+        gap: GapSize.lg,
         children: [
           OtpFormField(
             id: 'otp',

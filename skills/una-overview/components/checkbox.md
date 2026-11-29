@@ -1,6 +1,6 @@
 # Checkbox
 
-A control that allows the user to toggle between checked and not checked.
+A box the user checks and unchecks, with an optional `label` and `description` beside it.
 
 ## With label
 
@@ -33,6 +33,8 @@ class _CheckboxBasicExampleState extends State<CheckboxBasicExample> {
 ```
 
 ## Disabled
+
+`enabled: false`, or a null `onChanged`, dims the box and takes it out of the Tab order.
 
 ```dart
 import 'package:flutter/widgets.dart';

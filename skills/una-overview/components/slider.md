@@ -26,7 +26,7 @@ class SliderBasicExample extends StatelessWidget {
 
 ## Range
 
-RangeSlider takes one value per thumb. The values stay in ascending order — a thumb stops where its neighbour is rather than crossing it.
+`RangeSlider` takes one value per thumb. The values stay in ascending order — a thumb stops where its neighbour is rather than crossing it.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -72,7 +72,7 @@ class _SliderRangeExampleState extends State<SliderRangeExample> {
 
 ## Steps
 
-With divisions the slider snaps; set showDivisionMarks to false to snap without drawing the ticks.
+With `divisions` the slider snaps; `showDivisionMarks: false` snaps without drawing the ticks.
 
 ```dart
 import 'package:flutter/widgets.dart';

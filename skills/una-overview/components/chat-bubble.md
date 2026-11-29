@@ -1,6 +1,6 @@
 # Chat Bubble
 
-One message in a conversation. A `ChatBubble` aligns itself to its side, wraps at a fraction of the available width and squares off the corner nearest the sender into a tail. `TypingIndicator` is the three pulsing dots that go in one.
+One message in a conversation. A `ChatBubble` aligns itself to its side, wraps at a fraction of the available width (or `maxWidth`) and squares off the corner nearest the sender into a tail. `TypingIndicator` is the three pulsing dots that go in one.
 
 ## Incoming and outgoing
 
@@ -27,15 +27,15 @@ class ChatBubbleConversationExample extends StatelessWidget {
             showTail: false,
             child: Text('Morning! Did the research summary come through?'),
           ),
-          SizedBox(height: 4),
+          Gap.xs(),
           ChatBubble(child: Text('I sent it late last night.')),
-          SizedBox(height: 12),
+          Gap.md(),
           ChatBubble(
             direction: ChatBubbleDirection.outgoing,
             showTail: false,
             child: Text('It did, thank you.'),
           ),
-          SizedBox(height: 4),
+          Gap.xs(),
           ChatBubble(
             direction: ChatBubbleDirection.outgoing,
             child: Text(
@@ -52,7 +52,7 @@ class ChatBubbleConversationExample extends StatelessWidget {
 
 ## Typing indicator
 
-The animation stops while the widget is off screen or animations are disabled.
+The dots stop while animations are disabled or their route is covered. Name who is typing in `semanticLabel`.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -66,18 +66,18 @@ class ChatBubbleTypingExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: const Column(
+      child: const UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        gap: GapSize.md,
         children: [
           ChatBubble(
             direction: ChatBubbleDirection.outgoing,
             child: Text('Can I quote it in the deck?'),
           ),
-          Row(
+          UnaRow(
             crossAxisAlignment: CrossAxisAlignment.end,
-            spacing: 8,
+            gap: GapSize.sm,
             children: [
               Avatar(
                 'assets/images/avatar_omar_rahimi.jpg',
@@ -118,10 +118,10 @@ class ChatBubbleAttachmentExample extends StatelessWidget {
     final theme = Theme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 4,
+        gap: GapSize.xs,
         children: [
           const ChatBubble(
             showTail: false,
@@ -132,9 +132,9 @@ class ChatBubbleAttachmentExample extends StatelessWidget {
             foregroundColor: theme.colorScheme.foreground,
             border: Border.all(color: theme.colorScheme.border),
             padding: const EdgeInsets.all(10),
-            child: Row(
+            child: UnaRow(
               mainAxisSize: MainAxisSize.min,
-              spacing: 10,
+              gap: GapSize.sm,
               children: [
                 const IconTile(icon: PhosphorIcon(PhosphorIconsRegular.image)),
                 Flexible(

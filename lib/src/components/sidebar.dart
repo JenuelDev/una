@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -21,6 +20,7 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/gesture_detector.dart';
+import 'package:una/src/utils/platform.dart';
 import 'package:una/src/utils/route_on_top.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
@@ -99,7 +99,7 @@ enum SidebarMenuButtonVariant {
 
 /// Controls the open state of a [Sidebar].
 ///
-/// Desktop and mobile are independent, exactly as in shadcn/ui: [isOpen] is
+/// Desktop and mobile are independent: [isOpen] is
 /// the inline sidebar, [isMobileOpen] the modal sheet shown under the
 /// breakpoint.
 class SidebarController extends ChangeNotifier {
@@ -144,10 +144,12 @@ class SidebarController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Flips the state for the given form factor.
-  void toggle({required bool isMobile}) {
-    isMobile ? setMobileOpen(!_mobileOpen) : setOpen(!_open);
-  }
+  /// Expands the inline sidebar if it is collapsed, and collapses it
+  /// otherwise.
+  void toggle() => setOpen(!_open);
+
+  /// Shows the mobile sheet if it is hidden, and hides it otherwise.
+  void toggleMobile() => setMobileOpen(!_mobileOpen);
 }
 
 /// What a sidebar descendant needs to know about its host: the controller,
@@ -201,7 +203,7 @@ class SidebarScope extends InheritedWidget {
       !inSheet && !open && collapsible == SidebarCollapsible.icon;
 
   /// Flips the sidebar for the current form factor.
-  void toggle() => controller.toggle(isMobile: isMobile);
+  void toggle() => isMobile ? controller.toggleMobile() : controller.toggle();
 
   /// Returns the nearest scope, or null when there is none.
   static SidebarScope? maybeOf(BuildContext context) =>
@@ -253,7 +255,7 @@ class SidebarScope extends InheritedWidget {
 ///     header: ...,
 ///     children: [SidebarGroup(...)],
 ///   ),
-///   child: page,
+///   body: page,
 /// )
 /// ```
 /// {@endtemplate}
@@ -262,7 +264,7 @@ class SidebarScaffold extends StatefulWidget {
   const SidebarScaffold({
     super.key,
     required this.sidebar,
-    required this.child,
+    required this.body,
     this.controller,
     this.initiallyOpen = true,
     this.onOpenChanged,
@@ -273,8 +275,8 @@ class SidebarScaffold extends StatefulWidget {
   /// The sidebar configuration and content.
   final Sidebar sidebar;
 
-  /// The page content next to the sidebar.
-  final Widget child;
+  /// The page beside the sidebar.
+  final Widget body;
 
   /// An external controller for the open state.
   ///
@@ -386,11 +388,6 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
 
   bool get _isMobile => Theme.of(context).formFactor == FormFactor.mobile;
 
-  static bool get _apple => switch (defaultTargetPlatform) {
-    TargetPlatform.macOS || TargetPlatform.iOS => true,
-    _ => false,
-  };
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -425,7 +422,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
     final chord =
         !keyboard.isAltPressed &&
         !keyboard.isShiftPressed &&
-        (_apple
+        (isApplePlatform()
             ? keyboard.isMetaPressed && !keyboard.isControlPressed
             : keyboard.isControlPressed && !keyboard.isMetaPressed);
     // Heard wherever the focus is: under a dialog, or in a part of the tree
@@ -433,7 +430,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
     if (!chord || !mounted || !isShownOnTop(context)) {
       return KeyEventResult.ignored;
     }
-    controller.toggle(isMobile: _isMobile);
+    _isMobile ? controller.toggleMobile() : controller.toggle();
     return KeyEventResult.handled;
   }
 
@@ -539,7 +536,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
     final isMobile = _isMobile;
     final open = controller.isOpen;
 
-    var content = widget.child;
+    var content = widget.body;
 
     if (sidebar.variant == SidebarVariant.inset && !isMobile) {
       final margin = (sidebarTheme.insetMargin ?? const EdgeInsets.all(8))

@@ -21,9 +21,11 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/theme/themes/shadows.dart';
 import 'package:una/src/utils/backdrop.dart';
+import 'package:una/src/utils/computed_animation.dart';
 import 'package:una/src/utils/expanded_actions_theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/haptics.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/position.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/route_theme.dart';
@@ -529,8 +531,9 @@ class Sheet extends StatefulWidget {
 
   /// {@template Sheet.scrollable}
   /// Whether the sheet scrolls its content when it does not fit. Defaults
-  /// to true. Set it to false for a [child] that lays out its own
-  /// scrolling and needs a bounded height. Not used with a [builder].
+  /// to true. Set it to false for a [Sheet.child] that lays out its own
+  /// scrolling and needs a bounded height. Not used with a
+  /// [Sheet.builder].
   /// {@endtemplate}
   final bool? scrollable;
 
@@ -570,13 +573,13 @@ class Sheet extends StatefulWidget {
 
   /// {@template Sheet.titlePinned}
   /// Whether the title stays in place while the content scrolls. Defaults
-  /// to false; with a [builder] it always does.
+  /// to false; with a [Sheet.builder] it always does.
   /// {@endtemplate}
   final bool? titlePinned;
 
   /// {@template Sheet.descriptionPinned}
   /// Whether the description stays in place while the content scrolls.
-  /// Defaults to false; with a [builder] it always does.
+  /// Defaults to false; with a [Sheet.builder] it always does.
   /// {@endtemplate}
   final bool? descriptionPinned;
 
@@ -635,7 +638,10 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
   /// the pull on a sheet that cannot go. Sliding is paint only, so the
   /// render object listens to this itself and nothing is rebuilt for it.
   late Listenable _slides = _over.animation;
-  late Animation<double> _fade = _SheetFade(this, _slides);
+
+  /// The fade of the sheet under reduced motion, as an animation a
+  /// [BackdropFadeHost] can hand to a glass surface.
+  late Animation<double> _fade = ComputedAnimation(_slides, () => _opacity);
 
   Motion _motion = Motion.none;
   late SheetSide _side;
@@ -659,9 +665,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
   bool _dragEnabledFor(PointerDeviceKind? kind) {
     final draggable = widget.draggable ?? _themeDraggable;
     if (draggable != null) return draggable;
-    return kind == PointerDeviceKind.touch ||
-        kind == PointerDeviceKind.stylus ||
-        kind == PointerDeviceKind.invertedStylus;
+    return touchPointerKinds.contains(kind);
   }
 
   bool? _themeDraggable;
@@ -732,7 +736,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     _slides = animation == null
         ? _over.animation
         : Listenable.merge([animation, _over.animation]);
-    _fade = _SheetFade(this, _slides);
+    _fade = ComputedAnimation(_slides, () => _opacity);
   }
 
   @override
@@ -1174,11 +1178,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     final draggable = widget.draggable ?? _themeDraggable;
     if (draggable == false) return const {};
     if (draggable == true || handle) return PointerDeviceKind.values.toSet();
-    return const {
-      PointerDeviceKind.touch,
-      PointerDeviceKind.stylus,
-      PointerDeviceKind.invertedStylus,
-    };
+    return touchPointerKinds;
   }
 
   // Two fingers on a Mac's trackpad, in a browser, on a sheet from a side:
@@ -1589,33 +1589,6 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
       },
     );
   }
-}
-
-/// The fade of a sheet under reduced motion, as an animation a
-/// [BackdropFadeHost] can hand to a glass surface.
-class _SheetFade extends Animation<double> {
-  _SheetFade(this._state, this._ticks);
-
-  final _SheetState _state;
-  final Listenable _ticks;
-
-  @override
-  double get value => _state._opacity;
-
-  @override
-  AnimationStatus get status => AnimationStatus.forward;
-
-  @override
-  void addListener(VoidCallback listener) => _ticks.addListener(listener);
-
-  @override
-  void removeListener(VoidCallback listener) => _ticks.removeListener(listener);
-
-  @override
-  void addStatusListener(AnimationStatusListener listener) {}
-
-  @override
-  void removeStatusListener(AnimationStatusListener listener) {}
 }
 
 /// What is inside a sheet's surface: handle, title, description, content,

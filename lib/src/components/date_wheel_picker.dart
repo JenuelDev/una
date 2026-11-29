@@ -5,21 +5,7 @@ import 'package:una/src/components/time_wheel_picker.dart';
 import 'package:una/src/components/wheel_picker.dart';
 import 'package:una/src/i18n/localizations_delegate.dart';
 import 'package:una/src/utils/extensions/date_time.dart';
-
-/// The locale to format dates in at [context]: the app's, or American
-/// English when the app has not loaded that locale's date symbols — a date
-/// written in English is better than an exception.
-String _dateLanguage(BuildContext context) {
-  final tag = Intl.canonicalizedLocale(
-    Localizations.localeOf(context).toLanguageTag(),
-  );
-  try {
-    if (DateFormat.localeExists(tag)) return tag;
-  } on Exception {
-    // intl throws, rather than answering, while no symbols are loaded.
-  }
-  return 'en_US';
-}
+import 'package:una/src/utils/intl_locale.dart';
 
 /// What a [DateWheelPicker] chooses.
 enum DateWheelMode {
@@ -182,7 +168,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
   @override
   Widget build(BuildContext context) {
     final l = UnaLocalizations.of(context);
-    final language = _dateLanguage(context);
+    final language = intlDateLocaleOf(context);
 
     if (mode == DateWheelMode.dateAndTime) {
       return _buildDateAndTime(context, language);

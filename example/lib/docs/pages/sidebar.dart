@@ -6,18 +6,18 @@ final sidebarDoc = ComponentDoc(
   slug: 'sidebar',
   title: 'Sidebar',
   description:
-      'A composable, collapsible side navigation panel. Collapses to an '
+      'A composable, collapsible side navigation panel. It collapses to an '
       'icon rail or off-canvas, floats or insets, and becomes a modal sheet '
-      'under the mobile breakpoint. ⌘B toggles it.',
+      'on a phone. ⌘B (Ctrl+B elsewhere) toggles it.',
   examples: [
     ComponentExample(
       id: 'sidebar_basic',
       title: 'Icon rail',
       description:
-          'With collapsible: icon the sidebar shrinks to a rail of icons. '
-          'Menu buttons show their label as a tooltip, and with rail: true '
-          'the inner edge becomes a grab rail — click it to toggle. This '
-          'docs app itself runs on SidebarScaffold.',
+          'With `collapsible: SidebarCollapsible.icon` the sidebar shrinks '
+          'to a rail of icons whose menu buttons show their label as a '
+          'tooltip. With `rail: true` the inner edge toggles the sidebar '
+          'when clicked. This docs app runs on `SidebarScaffold`.',
       minPreviewHeight: 480,
       builder: (_) => const SidebarBasicExample(),
     ),

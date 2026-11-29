@@ -497,7 +497,7 @@ void main() {
       final row = tester.widget<Row>(rowFinder);
       expect(row.children.elementAt(0), isA<Icon>()); // leading
       expect(row.children.elementAt(1), isA<SizedBox>()); // space
-      expect(row.children.elementAt(2), isA<Text>()); // child
+      expect(row.children.elementAt(2), isA<Flexible>()); // child
       expect(row.children.elementAt(3), isA<SizedBox>()); // space
       expect(row.children.elementAt(4), isA<Icon>()); // trailing
 
@@ -512,6 +512,55 @@ void main() {
         tester.getCenter(find.byIcon(Icons.arrow_forward)).dx,
         lessThan(label),
       );
+    });
+
+    testWidgets('a label wider than its button ends in an ellipsis', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        createTestWidget(
+          SizedBox(
+            width: 120,
+            child: Button(
+              leading: const Icon(Icons.arrow_back),
+              onPressed: () {},
+              child: const Text('A label far too long for this button'),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      final button = tester.getRect(find.byType(Button));
+      final label = tester.getRect(find.byType(Text));
+      expect(button.width, 120);
+      expect(label.right, lessThanOrEqualTo(button.right));
+      expect(
+        tester
+            .widget<RichText>(
+              find.descendant(
+                of: find.byType(Text),
+                matching: find.byType(RichText),
+              ),
+            )
+            .overflow,
+        TextOverflow.ellipsis,
+      );
+    });
+
+    testWidgets('a label with room to spare keeps its natural width', (
+      WidgetTester tester,
+    ) async {
+      Future<double> widthOf(Widget child) async {
+        await tester.pumpWidget(
+          createTestWidget(Button(onPressed: () {}, child: child)),
+        );
+        return tester.getSize(find.text('Deploy')).width;
+      }
+
+      final plain = await widthOf(const Text('Deploy'));
+      final flexible = await widthOf(const Flexible(child: Text('Deploy')));
+      expect(plain, flexible);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('handles size variations correctly', (

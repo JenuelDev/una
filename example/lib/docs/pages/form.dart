@@ -8,23 +8,24 @@ final formDoc = ComponentDoc(
   slug: 'form',
   title: 'Form',
   description:
-      'Building forms with UnaForm: field values collect under their ids, '
-      'and validation runs per field.',
+      '`UnaForm` collects the value of every form field under its `id` '
+      'and validates each field with its own `validator`.',
   examples: [
     ComponentExample(
       id: 'form_profile',
       title: 'Validation and submit',
       description:
-          'saveAndValidate runs every validator and returns whether the '
-          'form is valid. Values collect in formKey.currentState!.value.',
+          '`saveAndValidate` runs every validator, moves the focus to the '
+          'first field that failed and returns whether the form is valid. '
+          'The values are in `formKey.currentState!.value`, a map by id.',
       builder: (_) => const FormProfileExample(),
     ),
     ComponentExample(
       id: 'form_fields',
       title: 'Every field type',
       description:
-          'Text field, select, textarea, radio group, date picker, time picker, '
-          'and switch, all as form fields.',
+          'Text field, select, textarea, radio group, date picker, time '
+          'picker and switch, each as its `…FormField`.',
       minPreviewHeight: 480,
       builder: (_) => const FormFieldsExample(),
     ),
@@ -33,8 +34,7 @@ final formDoc = ComponentDoc(
       title: 'The richer controls',
       description:
           'Autocomplete, date field, chip group, tag field, range slider, '
-          'rating and colour picker as form fields. A failed validation '
-          'moves the focus to the first field that failed.',
+          'rating and colour picker, as form fields too.',
       minPreviewHeight: 640,
       builder: (_) => const FormMoreFieldsExample(),
     ),

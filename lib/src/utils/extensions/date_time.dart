@@ -32,21 +32,6 @@ extension UnaDateTime on DateTime {
     return DateTime(year, month, day);
   }
 
-  /// The last millisecond of this date, at 23:59:59.999.
-  DateTime get endOfDay {
-    return DateTime(year, month, day, 23, 59, 59, 999);
-  }
-
-  /// The Monday of this date's ISO week, at midnight.
-  DateTime get startOfWeek {
-    return DateTime(year, month, day - (weekday - DateTime.monday));
-  }
-
-  /// The Sunday of this date's ISO week, at midnight.
-  DateTime get endOfWeek {
-    return DateTime(year, month, day - (weekday - DateTime.monday) + 6);
-  }
-
   /// The first day of the month of this date, at midnight.
   DateTime get startOfMonth {
     return DateTime(year, month);
@@ -57,99 +42,33 @@ extension UnaDateTime on DateTime {
     return DateTime(year, month, daysInMonth);
   }
 
-  /// The day before this date, at the same time of day.
-  DateTime get previousDay {
-    if (day == 1) {
-      final previousMonth = DateTime(
-        year,
-        month - 1,
-        day,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond,
-      );
-      return DateTime(
-        previousMonth.year,
-        previousMonth.month,
-        previousMonth.daysInMonth,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond,
-      );
-    }
-    return DateTime(
-      year,
-      month,
-      day - 1,
-      hour,
-      minute,
-      second,
-      millisecond,
-      microsecond,
-    );
-  }
+  /// The day before this date, at the same time of day, in local time.
+  DateTime get previousDay => _addDays(-1);
 
-  /// The day after this date, at the same time of day.
-  DateTime get nextDay {
-    if (day == daysInMonth) {
-      final nextMonth = DateTime(year, month + 1);
-      return DateTime(
-        nextMonth.year,
-        nextMonth.month,
-        1,
-        hour,
-        minute,
-        second,
-        millisecond,
-        microsecond,
-      );
-    }
-    return DateTime(
-      year,
-      month,
-      day + 1,
-      hour,
-      minute,
-      second,
-      millisecond,
-      microsecond,
-    );
-  }
+  /// The day after this date, at the same time of day, in local time.
+  DateTime get nextDay => _addDays(1);
 
-  /// Add days to the current date without taking into account the different
-  /// daylight
-  DateTime addDays(int days) {
-    // Create a new DateTime by directly adding days and let Dart handle month/year overflow
-    final newDate = DateTime(year, month, day + days);
+  /// This date [days] days away, at the same time of day, in local time.
+  DateTime _addDays(int days) => DateTime(
+    year,
+    month,
+    day + days,
+    hour,
+    minute,
+    second,
+    millisecond,
+    microsecond,
+  );
 
-    // Ensure the result has a time of 00:00:00 (midnight)
-    return DateTime(newDate.year, newDate.month, newDate.day);
-  }
+  /// The date [days] days from this one, at midnight in local time.
+  DateTime addDays(int days) => DateTime(year, month, day + days);
 
-  /// Remove days from the current date without taking into account the
-  /// different daylight
-  DateTime removeDays(int days) {
-    // Create a new DateTime by directly subtracting days and let Dart handle month/year underflow
-    final newDate = DateTime(year, month, day - days);
-
-    // Ensure the result has a time of 00:00:00 (midnight)
-    return DateTime(newDate.year, newDate.month, newDate.day);
-  }
-
-  /// The same day and time in the previous month.
-  ///
-  /// The day is not clamped: March 31 gives March 3 (or 2 in a leap year),
-  /// because February has no day 31.
+  /// The same day and time in the previous month, with the day clamped to
+  /// that month's length: March 31 gives February 28 (29 in a leap year).
   DateTime get previousMonth => _addMonths(-1);
 
-  /// The same day and time in the next month.
-  ///
-  /// The day is not clamped: January 31 gives March 3 (or 2 in a leap year),
-  /// because February has no day 31.
+  /// The same day and time in the next month, with the day clamped to that
+  /// month's length: January 31 gives February 28 (29 in a leap year).
   DateTime get nextMonth => _addMonths(1);
 
   /// This date [months] months away, with the day clamped to the target

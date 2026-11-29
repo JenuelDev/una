@@ -31,8 +31,8 @@ final motionDoc = ComponentDoc(
           id: 'motion_tokens',
           title: 'One vocabulary for everything',
           description:
-              '`StyleTokens.fluid` moves with `Motion.lively`; the shadcn '
-              'styles with the quieter `Motion.calm`. Pass `motion:` to '
+              '`StyleTokens.fluid` moves with `Motion.lively`; `crisp`, '
+              '`pebble` and `sharp` with the quieter `Motion.calm`. Pass `motion:` to '
               '`ThemeData` to replace it, or `Motion.none` to switch every '
               'transition off.',
           minPreviewHeight: 260,

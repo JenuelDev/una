@@ -4,7 +4,9 @@ import 'package:una/una.dart';
 const _items = [
   (
     title: 'Is it accessible?',
-    content: 'Yes. It adheres to the WAI-ARIA design pattern.',
+    content:
+        'Yes. Each heading is a button that tells a screen reader '
+        'whether its section is open.',
   ),
   (
     title: 'Is it styled?',
@@ -15,8 +17,8 @@ const _items = [
   (
     title: 'Is it animated?',
     content:
-        "Yes. It's animated by default, but you can disable it if "
-        'you prefer.',
+        'Yes. Sections open on a spring, and at once when the system '
+        'asks for reduced motion.',
   ),
 ];
 

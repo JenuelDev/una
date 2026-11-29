@@ -118,7 +118,7 @@ class _TabBarScrollableExampleState extends State<TabBarScrollableExample> {
 
 ## Segmented
 
-`variant: TabBarVariant.segmented` is the strip with a pill. It is as wide as its tabs unless `expand` is set. A tab can have a `leading` and a `trailing` widget, a `tooltip`, and be disabled.
+`variant: TabBarVariant.segmented` is the strip with a pill. It is as wide as its tabs unless `expandTabs` is set. A tab can have a `leading` and a `trailing` widget, a `tooltip`, and be disabled.
 
 ```dart
 import 'package:flutter/widgets.dart';

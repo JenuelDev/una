@@ -6,8 +6,8 @@ final emptyDoc = ComponentDoc(
   slug: 'empty',
   title: 'Empty',
   description:
-      'A placeholder for an empty state: icon, title, description, and '
-      'actions.',
+      'What a page shows in place of content it does not have: an `icon`, '
+      'a `title`, a `description` and `actions`.',
   examples: [
     ComponentExample(
       id: 'empty_basic',
@@ -18,9 +18,9 @@ final emptyDoc = ComponentDoc(
       id: 'empty_states',
       title: 'Loading, failed and empty',
       description:
-          'The three states a page shows in place of its content are each '
-          'an `Empty`: a `Spinner` as the icon while it loads, a way to try '
-          'again when it failed, a way forward when there is nothing yet.',
+          'Each of the three is an `Empty`: a `Spinner` as the icon while '
+          'the content loads, a way to try again when it failed, and a way '
+          'forward when there is nothing yet.',
       builder: (_) => const EmptyStatesExample(),
     ),
   ],

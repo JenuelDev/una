@@ -4,7 +4,7 @@ A card of supplementary content that opens when the pointer rests on its trigger
 
 ## Default
 
-Hover the name, Tab to it, or press and hold it on a touch screen. The card never takes the focus, and closes a moment after the pointer has left both the name and the card.
+Hover the name, Tab to it, or press and hold it on a touch screen. The card never takes the focus. It closes a moment after the pointer has left both the name and the card, or, after a long press, on a tap outside.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -157,7 +157,7 @@ class HoverCardArrowExample extends StatelessWidget {
 
 ## Placement and delays
 
-An anchor puts the card above its trigger, with a fallback below; openDelay and closeDelay tune how eager it is.
+An `anchor` puts the card above its trigger, with a fallback below. `openDelay` (600 ms by default) and `closeDelay` (200 ms) tune how eager it is.
 
 ```dart
 import 'package:flutter/widgets.dart';

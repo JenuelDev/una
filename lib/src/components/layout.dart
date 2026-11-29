@@ -262,79 +262,51 @@ class UnaPadding extends StatelessWidget {
 /// scale.
 ///
 /// Equivalent to shadcn's `flex flex-col gap-N`.
-class UnaColumn extends StatelessWidget {
+class UnaColumn extends _SpacedFlex {
   /// Creates a column with [spacing] steps between its [children].
   const UnaColumn({
     super.key,
-    this.spacing = 0,
-    this.gap,
-    this.mainAxisAlignment = MainAxisAlignment.start,
-    this.mainAxisSize = MainAxisSize.max,
-    this.crossAxisAlignment = CrossAxisAlignment.center,
-    this.textDirection,
-    this.verticalDirection = VerticalDirection.down,
-    this.textBaseline,
-    this.children = const [],
+    super.spacing,
+    super.gap,
+    super.mainAxisAlignment,
+    super.mainAxisSize,
+    super.crossAxisAlignment,
+    super.textDirection,
+    super.verticalDirection,
+    super.textBaseline,
+    super.children,
   });
 
-  /// The gap between children, in steps.
-  final double spacing;
-
-  /// The space between children as a named step of the theme's gap scale.
-  ///
-  /// Takes precedence over [spacing], and follows the form factor.
-  final GapSize? gap;
-
-  /// How the children are placed vertically. Defaults to
-  /// [MainAxisAlignment.start].
-  final MainAxisAlignment mainAxisAlignment;
-
-  /// How much height the column takes. Defaults to [MainAxisSize.max].
-  final MainAxisSize mainAxisSize;
-
-  /// How the children are placed horizontally. Defaults to
-  /// [CrossAxisAlignment.center].
-  final CrossAxisAlignment crossAxisAlignment;
-
-  /// The direction used to resolve `start` and `end` in [crossAxisAlignment].
-  /// Defaults to the ambient [Directionality].
-  final TextDirection? textDirection;
-
-  /// The order the children are laid out in. Defaults to
-  /// [VerticalDirection.down].
-  final VerticalDirection verticalDirection;
-
-  /// The baseline to align to when [crossAxisAlignment] is
-  /// [CrossAxisAlignment.baseline].
-  final TextBaseline? textBaseline;
-
-  /// The widgets in the column.
-  final List<Widget> children;
-
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      spacing: gap == null
-          ? theme.spacing(spacing)
-          : theme.layoutTheme.gap(gap!),
-      mainAxisAlignment: mainAxisAlignment,
-      mainAxisSize: mainAxisSize,
-      crossAxisAlignment: crossAxisAlignment,
-      textDirection: textDirection,
-      verticalDirection: verticalDirection,
-      textBaseline: textBaseline,
-      children: children,
-    );
-  }
+  Axis get _direction => Axis.vertical;
 }
 
 /// A [Row] whose `spacing` is expressed in steps on the theme's spacing scale.
 ///
 /// Equivalent to shadcn's `flex items-center gap-N`.
-class UnaRow extends StatelessWidget {
+class UnaRow extends _SpacedFlex {
   /// Creates a row with [spacing] steps between its [children].
   const UnaRow({
+    super.key,
+    super.spacing,
+    super.gap,
+    super.mainAxisAlignment,
+    super.mainAxisSize,
+    super.crossAxisAlignment,
+    super.textDirection,
+    super.verticalDirection,
+    super.textBaseline,
+    super.children,
+  });
+
+  @override
+  Axis get _direction => Axis.horizontal;
+}
+
+/// What [UnaColumn] and [UnaRow] share: a [Column] or a [Row] whose spacing
+/// is read from the theme.
+abstract class _SpacedFlex extends StatelessWidget {
+  const _SpacedFlex({
     super.key,
     this.spacing = 0,
     this.gap,
@@ -355,36 +327,42 @@ class UnaRow extends StatelessWidget {
   /// Takes precedence over [spacing], and follows the form factor.
   final GapSize? gap;
 
-  /// How the children are placed horizontally. Defaults to
-  /// [MainAxisAlignment.start].
+  /// How the children are placed along the main axis (down a column, across
+  /// a row). Defaults to [MainAxisAlignment.start].
   final MainAxisAlignment mainAxisAlignment;
 
-  /// How much width the row takes. Defaults to [MainAxisSize.max].
+  /// How much room the children take along the main axis (a column's
+  /// height, a row's width). Defaults to [MainAxisSize.max].
   final MainAxisSize mainAxisSize;
 
-  /// How the children are placed vertically. Defaults to
-  /// [CrossAxisAlignment.center].
+  /// How the children are placed across the main axis (across a column,
+  /// down a row). Defaults to [CrossAxisAlignment.center].
   final CrossAxisAlignment crossAxisAlignment;
 
-  /// The order the children are laid out in. Defaults to the ambient
-  /// [Directionality].
+  /// The horizontal direction: the order a row lays its children out in,
+  /// and how `start` and `end` resolve along a row's main axis or a
+  /// column's cross axis. Defaults to the ambient [Directionality].
   final TextDirection? textDirection;
 
-  /// The direction used to resolve `start` and `end` in [crossAxisAlignment].
-  /// Defaults to [VerticalDirection.down].
+  /// The vertical direction: the order a column lays its children out in,
+  /// and how `start` and `end` resolve along a column's main axis or a
+  /// row's cross axis. Defaults to [VerticalDirection.down].
   final VerticalDirection verticalDirection;
 
   /// The baseline to align to when [crossAxisAlignment] is
   /// [CrossAxisAlignment.baseline].
   final TextBaseline? textBaseline;
 
-  /// The widgets in the row.
+  /// The widgets laid out.
   final List<Widget> children;
+
+  Axis get _direction;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
+    final flex = _direction == Axis.horizontal ? Row.new : Column.new;
+    return flex(
       spacing: gap == null
           ? theme.spacing(spacing)
           : theme.layoutTheme.gap(gap!),

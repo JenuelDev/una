@@ -49,7 +49,7 @@ class AvatarGroupBasicExample extends StatelessWidget {
 
 ## Sizes, overlap and other children
 
-Every child is forced to `size` and clipped to a circle. Pass `ringColor` when the group does not sit on a card.
+Every child is forced to `size` and clipped to a circle. `overlap` defaults to a quarter of `size`. Pass `ringColor` when the group does not sit on a card.
 
 ```dart
 import 'package:flutter/widgets.dart';

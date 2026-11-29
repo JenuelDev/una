@@ -14,11 +14,13 @@ final carouselDoc = ComponentDoc(
       id: 'carousel_photos',
       title: 'Photographs',
       description:
-          'One page at a time, looping, with the carousel\'s own indicator '
-          'over the photograph. Drag with a finger or a trackpad; where a '
-          'mouse is connected the previous and next buttons fade in under '
-          'the pointer. With the focus on the carousel the arrow keys, '
-          'Page Up and Page Down, Home and End turn the pages.',
+          'One page at a time, looping, with `showIndicator` laying the '
+          'dots over the photograph. Drag with a finger or a trackpad; '
+          'where a mouse is connected the previous and next buttons fade in '
+          'under the pointer (`showArrows: true` shows them always). With '
+          'the focus on the carousel, the arrow keys, Page Up, Page Down, '
+          'Home and End turn the pages. Inside a scrolling column, give it '
+          'a `height` or an `aspectRatio`.',
       minPreviewHeight: 300,
       builder: (_) => const CarouselPhotosExample(),
     ),
@@ -26,10 +28,11 @@ final carouselDoc = ComponentDoc(
       id: 'carousel_cards',
       title: 'Cards with the next one showing',
       description:
-          '`viewportFraction` below 1 lets the neighbours show, a themed '
-          'gap apart. A `CarouselController` moves the carousel from '
-          'outside and reports each change of page, which is how the '
-          '`PageIndicator` under it follows along and takes taps.',
+          '`viewportFraction` below 1 lets the neighbours show, the '
+          'theme\'s gap apart unless `spacing` says otherwise. A '
+          '`CarouselController` moves the carousel from outside and '
+          'notifies on each change of page, so the `PageIndicator` under it '
+          'follows along and takes taps.',
       minPreviewHeight: 240,
       builder: (_) => const CarouselCardsExample(),
     ),
@@ -37,9 +40,11 @@ final carouselDoc = ComponentDoc(
       id: 'carousel_autoplay',
       title: 'Moving on by itself',
       description:
-          '`autoPlay` turns the page every so often. It waits while the '
+          '`autoPlay` is how long each page stays. It waits while the '
           'pointer is over the carousel, while the focus is in it and '
-          'while it is touched, and does not run under reduced motion.',
+          'while it is touched, and does not run under reduced motion or '
+          'with a screen reader on. A pause button in the bottom corner '
+          'stops it.',
       minPreviewHeight: 220,
       builder: (_) => const CarouselAutoplayExample(),
     ),

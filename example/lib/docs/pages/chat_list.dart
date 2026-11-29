@@ -6,13 +6,12 @@ final chatListDoc = ComponentDoc(
   slug: 'chat_list',
   title: 'Chat List',
   description:
-      'A conversation: a lazily built list of messages that is anchored to '
-      'its newest one and moves when it changes. `ChatList` is generic '
-      'over your message type and controlled by its parent. Give it the '
-      'messages, oldest first, an `idOf` and an `itemBuilder`, and it '
-      'animates what is added, removed or resized, keeps the end in view '
-      'while you are at it, and holds what you are reading still once you '
-      'have scrolled away.',
+      'A conversation: a lazily built list of messages, anchored to the '
+      'newest. `ChatList` is generic over your message type and '
+      'controlled by its parent: give it the messages, oldest first, an '
+      '`idOf` and an `itemBuilder`. It animates what is added, removed or '
+      'resized, keeps the end in view while the reader is there, and holds '
+      'the view still once they have scrolled away.',
   examples: [
     ComponentExample(
       id: 'chat_list_basic',
@@ -32,13 +31,13 @@ final chatListDoc = ComponentDoc(
       id: 'chat_list_stream',
       title: 'Following a streamed reply',
       description:
-          'While the reader is within the `followDistance` of the theme '
-          'from the end, the list follows content that grows. Scroll back while the '
-          'reply is still being written and it holds the view exactly '
-          'where it is; a `ChatListController` reports `atEnd` and '
-          '`unseenCount` and scrolls back with `scrollToEnd`, which is '
-          'what the round button does. Pass `showJumpToLatest: false` or '
-          'a `jumpToLatestBuilder` for your own. Older messages added at '
+          'While the reader is within `ChatListTheme.followDistance` of '
+          'the end, the list follows content that grows. Scroll back while '
+          'the reply is still being written and the view holds exactly '
+          'where it is. A `ChatListController` reports `atEnd` and '
+          '`unseenCount` and scrolls back with `scrollToEnd`, which is what '
+          'the round button does; pass `showJumpToLatest: false` to hide it '
+          'or a `jumpToLatestBuilder` for your own. Older messages added at '
           'the start, from `onStartReached`, never move the view.',
       minPreviewHeight: 440,
       builder: (_) => const ChatListStreamExample(),

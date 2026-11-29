@@ -13,9 +13,8 @@ final formFactorsDoc = ComponentDoc(
       const DocParagraph(
         'A `FormFactor` is `desktop` or `mobile`. It is a property of the '
         'theme, not of a widget: a button does not ask how wide the window '
-        'is, it reads its height from the theme, and the theme was built '
-        'for one form factor or the other. In the default style that is a '
-        '36-point button and a 40-point field on a desktop, and 44 and 46 '
+        'is, it reads its height from the theme. In the default style that '
+        'is a 36-point button and a 40-point field on a desktop, and 44 and 46 '
         'on a phone, where body text also grows from 14 to 15 and page '
         'margins tighten from 24 to 16.',
       ),
@@ -92,9 +91,7 @@ FormFactorBuilder(
             '`ThemeData.withFormFactor` returns the same theme laid out '
             'for another form factor: every component theme is rebuilt '
             'from the style\'s other set of metrics. The result is cached, '
-            'so calling it in `build` is cheap. It is how the example '
-            'above, and the phone frames elsewhere in these docs, are '
-            'made:',
+            'so calling it in `build` is cheap. The example above uses it:',
           ),
           CodeBlock(
             code: '''
@@ -118,10 +115,10 @@ Theme(
           ),
           CodeBlock(
             code: '''
-StyleTokens.fluid.forFormFactor(FormFactor.mobile); // unaMobile
-StyleTokens.crisp.forFormFactor(FormFactor.mobile);    // derived from crisp''',
+StyleTokens.fluid.forFormFactor(FormFactor.mobile); // fluidMobile
+StyleTokens.crisp.forFormFactor(FormFactor.mobile); // derived from crisp''',
           ),
-          DocParagraph('The derivation only ever loosens a style:'),
+          DocParagraph('The derivation sizes a style for touch:'),
           DocBullets(
             items: [
               'Buttons, icon buttons and fields grow to at least 44, '
@@ -129,7 +126,7 @@ StyleTokens.crisp.forFormFactor(FormFactor.mobile);    // derived from crisp''',
               'Body and field text grow to at least 15 on a 22 line.',
               'Chips grow to 36, checkboxes and radios to 20, menu rows '
                   'gain vertical padding, calendar cells reach 40.',
-              'The app bar is 60 tall and page margins are 16.',
+              'The app bar is at most 60 tall and page margins are 16.',
               'The `lg` gap drops from 16 to 12 and `xl` from 24 to 16.',
             ],
           ),

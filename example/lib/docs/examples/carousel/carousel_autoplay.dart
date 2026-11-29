@@ -3,7 +3,7 @@ import 'package:una/una.dart';
 
 /// A carousel that moves on by itself. It waits while the pointer is over
 /// it, while the focus is in it and while it is touched, and stands still
-/// when the platform asks for reduced motion.
+/// under reduced motion or a screen reader.
 class CarouselAutoplayExample extends StatefulWidget {
   const CarouselAutoplayExample({super.key});
 
@@ -14,7 +14,7 @@ class CarouselAutoplayExample extends StatefulWidget {
 
 class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
   static const _quotes = [
-    ('“Demo is where our team finds its next hire.”', 'Mei Tanaka'),
+    ('“Una Social is where our team finds its next hire.”', 'Mei Tanaka'),
     ('“The only feed I read to the end.”', 'Omar Rahimi'),
     ('“It feels like it was made by people who listen.”', 'Claire Dubois'),
   ];

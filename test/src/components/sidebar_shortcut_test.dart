@@ -19,7 +19,7 @@ void main() {
     sidebar: const Sidebar(
       children: [Text('Home')],
     ),
-    child: child,
+    body: child,
   );
 
   Future<void> pumpApp(

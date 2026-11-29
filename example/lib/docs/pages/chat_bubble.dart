@@ -8,9 +8,9 @@ final chatBubbleDoc = ComponentDoc(
   title: 'Chat Bubble',
   description:
       'One message in a conversation. A `ChatBubble` aligns itself to its '
-      'side, wraps at a fraction of the available width and squares off '
-      'the corner nearest the sender into a tail. `TypingIndicator` is '
-      'the three pulsing dots that go in one.',
+      'side, wraps at a fraction of the available width (or `maxWidth`) '
+      'and squares off the corner nearest the sender into a tail. '
+      '`TypingIndicator` is the three pulsing dots that go in one.',
   examples: [
     ComponentExample(
       id: 'chat_bubble_conversation',
@@ -25,8 +25,8 @@ final chatBubbleDoc = ComponentDoc(
       id: 'chat_bubble_typing',
       title: 'Typing indicator',
       description:
-          'The animation stops while the widget is off screen or '
-          'animations are disabled.',
+          'The dots stop while animations are disabled or their route is '
+          'covered. Name who is typing in `semanticLabel`.',
       builder: (_) => const ChatBubbleTypingExample(),
     ),
     ComponentExample(

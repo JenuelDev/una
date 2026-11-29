@@ -4,7 +4,7 @@ A frosted surface: a translucent tint over a blurred, saturated backdrop, with a
 
 ## Regular and strong
 
-`level` picks how much of the backdrop shows through. Use `GlassLevel.strong` for a surface that carries text.
+`level` picks how much of the backdrop shows through. Use `GlassLevel.strong` for a surface that carries text, and `GlassLevel.bar` for a panel that should match the bottom bar.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -250,7 +250,7 @@ Three widgets draw a rounded panel, and they differ in where the panel sits. Pic
 
 | Widget | What it is | Use it for |
 | --- | --- | --- |
-| `Card` | Content on the page. Translucent in the default style but never blurred, so a page of them costs nothing per frame; it has a title, description and footer, and padding from the theme. | A post, a settings group, a stat, a form: anything that scrolls with the page. |
+| `Card` | Content on the page. Translucent in the default style but not blurred (unless the style sets `cardBlur`), so a page of them costs nothing per frame. It has a title, description and footer, and padding from the theme. | A post, a settings group, a stat, a form: anything that scrolls with the page. |
 | `Surface` | The skin of something that floats: the popover's or the menu's colours, hairline, shadow and filter, exactly as `Popover` and the menus paint them. | An overlay you place yourself: a search panel under a field, a custom menu, a hover preview. `Popover` already wraps its content in one. |
 | `Glass` | The raw material: a tint over the blurred backdrop, with a hairline. No padding rules, no text style, no meaning. | Floating chrome over content that moves: a toolbar, a pill, a label on a photo. Pass `frosted: false` inside scrolling content. |
 

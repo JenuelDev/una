@@ -42,12 +42,12 @@ class _LiquidGlassBarsExampleState extends State<LiquidGlassBarsExample> {
               title: const Text('Inbox'),
               surfaceBehavior: AppBarSurfaceBehavior.whenScrolled,
               actions: [
-                IconButton.ghost(
+                IconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.funnel),
                   semanticLabel: 'Filter',
                   onPressed: () {},
                 ),
-                IconButton.ghost(
+                IconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.dotsThree),
                   semanticLabel: 'More',
                   onPressed: () {},

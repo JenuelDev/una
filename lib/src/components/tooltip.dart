@@ -1,7 +1,6 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/decorator.dart';
 import 'package:una/src/components/popover.dart';
@@ -14,9 +13,10 @@ import 'package:una/src/utils/anchor_stage.dart';
 import 'package:una/src/utils/arrow_surface.dart';
 import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/dismiss_shortcut.dart';
+import 'package:una/src/utils/early_escape.dart';
 import 'package:una/src/utils/entrance.dart';
 import 'package:una/src/utils/mouse_area.dart';
-import 'package:una/src/utils/route_on_top.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/shadow.dart';
 
 /// {@template Tooltip}
@@ -195,7 +195,18 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
   bool get hasFocus =>
       _keyboardFocused || (widget.focusNode?.hasFocus ?? false);
 
-  bool _listeningForEscape = false;
+  /// Escape, while the tooltip shows and the focus is somewhere it cannot
+  /// be heard from: shown by the pointer, the tooltip has no part in the
+  /// focus tree. With the focus in the child, the [DismissShortcut] around
+  /// it closes it — after anything inside that wanted the key.
+  late final _escape = EarlyEscape(
+    owner: this,
+    shouldDismiss: () =>
+        controller.isOpen &&
+        !_childFocusNode.hasFocus &&
+        !(widget.focusNode?.hasFocus ?? false),
+    onDismiss: _dismiss,
+  );
 
   PopoverController get controller => widget.controller ?? _controller!;
 
@@ -219,7 +230,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     _showing.remove(this);
-    _listenForEscape(false);
+    _escape.listen(false);
     _stage.dispose();
     controller.removeListener(_onOpenChanged);
     animationController.dispose();
@@ -243,7 +254,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
   bool _warm = false;
 
   void _onOpenChanged() {
-    _listenForEscape(controller.isOpen);
+    _escape.listen(controller.isOpen);
     if (controller.isOpen) {
       // Opened behind the scenes, it stays there until its trigger shows.
       _stage.watch();
@@ -317,37 +328,6 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
     if (keyboard == _keyboardFocused) return;
     _keyboardFocused = keyboard;
     onFocusChange();
-  }
-
-  /// Escape, while the tooltip shows and the focus is somewhere it cannot
-  /// be heard from: shown by the pointer, the tooltip has no part in the
-  /// focus tree. With the focus in the child, the [DismissShortcut] around
-  /// it closes it — after anything inside that wanted the key.
-  void _listenForEscape(bool listen) {
-    if (listen == _listeningForEscape) return;
-    _listeningForEscape = listen;
-    if (listen) {
-      FocusManager.instance.addEarlyKeyEventHandler(_onKey);
-    } else {
-      FocusManager.instance.removeEarlyKeyEventHandler(_onKey);
-    }
-  }
-
-  KeyEventResult _onKey(KeyEvent event) {
-    if (event is! KeyDownEvent ||
-        event.logicalKey != LogicalKeyboardKey.escape ||
-        !controller.isOpen ||
-        !mounted ||
-        _childFocusNode.hasFocus ||
-        (widget.focusNode?.hasFocus ?? false) ||
-        // An early handler hears the key wherever the focus is: under a
-        // dialog, or in a part of the tree that is not shown, the key is
-        // someone else's.
-        !isShownOnTop(context)) {
-      return KeyEventResult.ignored;
-    }
-    _dismiss();
-    return KeyEventResult.handled;
   }
 
   /// Closes the tooltip at once, until the pointer comes back to it.
@@ -645,11 +625,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
                           duration:
                               widget.longPressDuration ??
                               theme.tooltipTheme.longPressDuration,
-                          supportedDevices: const {
-                            PointerDeviceKind.touch,
-                            PointerDeviceKind.stylus,
-                            PointerDeviceKind.invertedStylus,
-                          },
+                          supportedDevices: touchPointerKinds,
                         ),
                         (recognizer) => recognizer
                           ..onLongPress = (() => onHoverChange(true))

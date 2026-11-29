@@ -64,12 +64,12 @@ class _Screen extends StatelessWidget {
               title: const Text('Lofoten'),
               leading: BackButton(onPressed: () {}),
               actions: [
-                IconButton.ghost(
+                IconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.heart),
                   semanticLabel: 'Save',
                   onPressed: () {},
                 ),
-                IconButton.ghost(
+                IconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork),
                   semanticLabel: 'Share',
                   onPressed: () {},

@@ -6,16 +6,19 @@ final dataTableDoc = ComponentDoc(
   slug: 'data_table',
   title: 'Data Table',
   description:
-      '`DataTable` is the data features on top of the grid: give it rows '
-      'and columns and a `DataTableController` sorts, filters, selects and '
-      'pages them — or, made with `DataTableController.remote`, asks a '
-      'server for one page at a time. To lay out cells of your own with none of that, use '
+      'Rows and columns with sorting, filtering, selection and paging, '
+      'all held by a `DataTableController`; made with '
+      '`DataTableController.remote`, it asks a server for one page at a '
+      'time instead. For cells of your own with none of that, use '
       '`UnaTable`, the grid it is built on.',
   examples: [
     ComponentExample(
       id: 'data_table_payments',
       title: 'Payments',
-      description: 'Tap a column header to sort. A third tap clears the sort.',
+      description:
+          'A column with a `compare` sorts: tap its header to sort, again '
+          'to reverse, a third time to clear. `selectable: true` adds the '
+          'check boxes, and the controller\'s `pageSize` pages the rows.',
       minPreviewHeight: 420,
       builder: (_) => const DataTablePaymentsExample(),
     ),
@@ -25,10 +28,11 @@ final dataTableDoc = ComponentDoc(
       description:
           '`DataTableController.remote` holds one page and asks a source '
           'for each: `onPageRequested` gets the page, the sort and the '
-          '`query`, and answers with a `DataTablePage` of rows and the '
-          'total. Skeleton rows stand in while a page loads, and an answer '
-          'overtaken by a newer request is dropped. Columns sort with '
-          '`sortable: true`; nothing is sorted or filtered here.',
+          '`query`, and answers with a `DataTablePage` of rows and, '
+          'optionally, the `rowCount`. Skeleton rows stand in while a page '
+          'loads, and an answer overtaken by a newer request is dropped. '
+          'The table sorts and filters nothing itself: a column is '
+          'sortable with `sortable: true`, and the source does the rest.',
       minPreviewHeight: 520,
       builder: (_) => const DataTableRemoteExample(),
     ),

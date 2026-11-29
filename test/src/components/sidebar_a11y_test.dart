@@ -86,7 +86,7 @@ void main() {
           ),
         ],
       ),
-      child: const Align(
+      body: const Align(
         alignment: Alignment.topLeft,
         child: SidebarTrigger(),
       ),

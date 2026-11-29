@@ -4,7 +4,7 @@ A small count or dot pinned to the corner of another widget: unread messages on 
 
 ## Counts on icons
 
-With a `count` the badge is a pill, and above `maxCount` it reads `99+`. With no count it is a dot. A ring in the colour of the surface behind keeps it legible over its child.
+With a `count` the badge is a pill; above `maxCount` (99) it reads `99+`, and a count of 0 hides it unless `showZero` is set. With no count it is a dot. A ring in the card colour (`ringColor`) keeps it legible over its child.
 
 ```dart
 import 'package:flutter/widgets.dart';

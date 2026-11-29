@@ -186,8 +186,8 @@ class MotionSpringCurve extends Curve {
 /// The motion vocabulary of a style: the durations, curves and springs every
 /// component animates with.
 ///
-/// A style carries one (`StyleTokens.motion`), so `una` is lively and the
-/// shadcn styles are calmer, and `ThemeData(motion: ...)` replaces it for a
+/// A style carries one (`StyleTokens.motion`), so `fluid` is lively and the
+/// other styles are calmer, and `ThemeData(motion: ...)` replaces it for a
 /// whole app — [Motion.none] switches every transition off. Components do not
 /// read it from the theme directly: they call [Motion.of], which also honours
 /// the platform's reduced-motion setting.
@@ -250,7 +250,7 @@ class Motion {
     this.reduced = false,
   });
 
-  /// The motion of the `una` style: quick springs with a little life in
+  /// The motion of the `fluid` style: quick springs with a little life in
   /// them, a clear press response and a selection indicator that stretches
   /// as it travels.
   static const lively = Motion(
@@ -265,8 +265,9 @@ class Motion {
     shimmer: true,
   );
 
-  /// The motion of the shadcn styles: the same vocabulary with shorter
-  /// travel, almost no overshoot and a fainter press.
+  /// The motion of the `crisp`, `pebble` and `sharp` styles: the same
+  /// vocabulary with shorter travel, almost no overshoot and a fainter
+  /// press.
   static const calm = Motion();
 
   /// No motion at all: every duration is zero, every spring is

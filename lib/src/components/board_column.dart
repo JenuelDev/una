@@ -238,9 +238,14 @@ class _BoardColumnState<T extends Object> extends State<_BoardColumnView<T>> {
               child:
                   column.empty ??
                   CustomPaint(
-                    painter: _DashedBorderPainter(
+                    // An empty column's drop target.
+                    painter: DashedRRectPainter(
                       color: style.placeholderBorderColor,
                       radius: style.itemRadius,
+                      dash: 5,
+                      gap: 4,
+                      insetCorners: false,
+                      atLeastOneDash: true,
                     ),
                     child: SizedBox(
                       width: double.infinity,

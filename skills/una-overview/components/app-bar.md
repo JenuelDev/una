@@ -4,7 +4,7 @@ The bar across the top of a screen: a logo or back button, a title, and actions.
 
 ## Leading, title and actions
 
-Without a `middle`, the title takes the space between `leading` and `actions` and truncates when it runs out. It is the page's heading for a screen reader. A `Button` or `IconButton` in the bar that names no variant takes the bar's: a bare glyph on the bar's surface, whose glyph rather than box lines up with the margin at either end; a plain icon on a capsule of Liquid Glass; an outline disc over a `SliverAppBar.background` picture. Name a variant to keep it.
+Without a `middle`, the title fills the space between `leading` and `actions`, truncates when it runs out, and is the page's heading for a screen reader. A `Button` or `IconButton` in the bar that names no variant takes the bar's: a bare glyph on the bar's surface, aligned to the margin by its glyph rather than its box; a plain icon on a capsule of Liquid Glass; an outline disc over a `SliverAppBar.background` picture. Name a variant only to override that.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -71,7 +71,7 @@ class AppBarBasicExample extends StatelessWidget {
 
 ## Filled or Liquid Glass
 
-On Liquid Glass the bar has no fill and no hairline: its buttons stand on capsules of glass, and once the page has scrolled under it the page is blurred more the nearer it is to the top and faded into the page colour. Over a picture at the top of the page, nothing is blurred until the page moves. `liquidGlass` chooses per bar, `AppBarTheme.liquidGlass` for the app; `auto` (the default) is Liquid Glass on iOS and macOS at the phone and tablet sizes. In a browser that soft edge cannot be drawn by the renderer, so a glass bar is solid there unless it asks for `LiquidGlassMode.always` or the theme turns on `LiquidGlassTheme.webScrollEdge`: then Una kit draws it by blurring a snapshot of the page taken every frame the edge shows.
+On Liquid Glass the bar has no fill and no hairline: its buttons stand on capsules of glass, and once the page scrolls under it the page is blurred more the nearer it is to the top and faded into the page colour. `liquidGlass` chooses per bar, `AppBarTheme.liquidGlass` for the app; `auto`, the default, is Liquid Glass on iOS and macOS at the mobile form factor. A browser cannot draw that soft edge, so there a glass bar is solid unless it asks for `LiquidGlassMode.always` or the theme turns on `LiquidGlassTheme.webScrollEdge`, which blurs a snapshot of the page every frame the edge shows.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -140,12 +140,12 @@ class _Screen extends StatelessWidget {
               title: const Text('Lofoten'),
               leading: BackButton(onPressed: () {}),
               actions: [
-                IconButton.ghost(
+                IconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.heart),
                   semanticLabel: 'Save',
                   onPressed: () {},
                 ),
-                IconButton.ghost(
+                IconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork),
                   semanticLabel: 'Share',
                   onPressed: () {},
@@ -181,7 +181,7 @@ class _Screen extends StatelessWidget {
 
 ## The leading button it shows by itself
 
-A bar with no `leading` shows the button its place calls for: a `CloseButton` on a full-screen dialog, a `BackButton` on a page that can be popped, a menu button over a `Scaffold` with a drawer, and nothing on the first page. `automaticallyImplyLeading: false` turns it off.
+A bar with no `leading` shows the button its place calls for: a `CloseButton` on a full-screen dialog, a `BackButton` on a page that can be popped, a menu button over a `Scaffold` with a drawer, and nothing on the first page. `automaticallyImplyLeading: false` turns it off. Likewise a bar with no `actions` over a scaffold with an end drawer shows the button that opens it (`automaticallyImplyActions`).
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -248,7 +248,7 @@ class _Page extends StatelessWidget {
 
 ## Centred title
 
-`centerTitle` centres the title in the bar whatever sits on either side, and cuts it short rather than laying it under the buttons. `AppBarTheme.centerTitle` sets it for the whole app.
+`centerTitle` centres the title whatever sits on either side, and truncates it rather than running it under the buttons. `AppBarTheme.centerTitle` sets it for the whole app.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -270,12 +270,12 @@ class AppBarCenterTitleExample extends StatelessWidget {
           leading: BackButton(onPressed: () {}),
           title: const Text('Notifications'),
           actions: [
-            IconButton.ghost(
+            IconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.gear),
               semanticLabel: 'Settings',
               onPressed: () {},
             ),
-            IconButton.ghost(
+            IconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.checks),
               semanticLabel: 'Mark all as read',
               onPressed: () {},
@@ -325,7 +325,7 @@ class _AppBarBottomExampleState extends State<AppBarBottomExample> {
         appBar: AppBar(
           title: const Text('Library'),
           actions: [
-            IconButton.ghost(
+            IconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
               semanticLabel: 'Search',
               onPressed: () {},
@@ -352,7 +352,7 @@ class _AppBarBottomExampleState extends State<AppBarBottomExample> {
 
 ## Tabs and their pages
 
-A `TabBar` in `bottom` and a `TabBarView` as the body share one `TabsController`: tap a tab or swipe the page, and the line under the tabs follows.
+A `TabBar` in `bottom` and a `TabBarView` as the body share one `TabsController`: tap a tab or swipe the page, and the other follows.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -420,7 +420,7 @@ class _AppBarTabsExampleState extends State<AppBarTabsExample> {
 
 ## A surface only when scrolled
 
-With `surfaceBehavior: AppBarSurfaceBehavior.whenScrolled` the fill, the hairline and the blur are absent while the page is at its top and fade in once content scrolls under the bar. It needs a `Scaffold` above it, which is what tells the bar the page has moved; nothing is rebuilt while it does.
+With `surfaceBehavior: AppBarSurfaceBehavior.whenScrolled` the fill, the hairline and the blur are absent while the page is at its top and fade in once content scrolls under the bar. It needs a `Scaffold` above it to learn that the page has moved.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -470,7 +470,7 @@ class AppBarScrolledExample extends StatelessWidget {
 
 ## Transparent, over a picture
 
-`variant: AppBarVariant.transparent` is a bar with no fill, no hairline and no blur: the page shows through it, under a scrim that the title and the buttons stand on. By default the scrim is the page colour, densest at the top of the screen and eased out a little below the bar: Liquid Glass's soft scroll edge without the glass, so a bar that is glass on an iPhone and transparent elsewhere is one design. `AppBarTheme.scrim` takes a gradient of your own (a dark one under a light `foregroundColor`, say), `scrimExtent` how far below the bar it reaches, and `AppBarTheme.variant` makes every bar transparent. Where the bar is Liquid Glass the variant gives way to the glass. A bar of Liquid Glass shows its edge only once the page has scrolled under it; over a page that starts under the bar, as this one does, say `surfaceBehavior: AppBarSurfaceBehavior.always` so the title can be read at rest.
+`variant: AppBarVariant.transparent` is a bar with no fill, no hairline and no blur: the page shows through it, under a scrim for the title and buttons. The default scrim is the page colour, densest at the top of the screen and eased out a little below the bar — Liquid Glass's scroll edge without the glass, so a bar that is glass on an iPhone and transparent elsewhere is one design. `AppBarTheme.scrim` takes your own gradient (a dark one under a light `foregroundColor`, say), `scrimExtent` (32 by default) how far below the bar it reaches, and `AppBarTheme.variant` makes every bar transparent. Where the bar is Liquid Glass, the glass wins; as its edge shows only once the page has scrolled, a page that starts under the bar, as this one does, wants `surfaceBehavior: AppBarSurfaceBehavior.always` so the title can be read at rest.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -624,7 +624,7 @@ class _AppBarMiddleExampleState extends State<AppBarMiddleExample> {
                 ],
               ),
               actions: [
-                IconButton.ghost(
+                IconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.bell),
                   semanticLabel: 'Notifications',
                   onPressed: () {},

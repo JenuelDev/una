@@ -7,6 +7,7 @@ import 'package:una/src/icons/phosphor_icons.dart';
 import 'package:una/src/raw_components/pressable.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/dashed_rrect_painter.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
 
@@ -269,10 +270,12 @@ class Chip extends StatelessWidget {
       );
       if (dashed) {
         box = CustomPaint(
-          foregroundPainter: _DashedBorderPainter(
+          foregroundPainter: DashedRRectPainter(
             color: outline,
-            width: borderWidth,
+            strokeWidth: borderWidth,
             radius: radius,
+            dash: 3,
+            gap: 3,
           ),
           child: box,
         );
@@ -473,47 +476,4 @@ class _ChipDelete extends StatelessWidget {
     final node = Semantics(container: true, child: button);
     return focusable ? node : ExcludeFocus(child: node);
   }
-}
-
-class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter({
-    required this.color,
-    required this.width,
-    required this.radius,
-  });
-
-  final Color color;
-  final double width;
-  final BorderRadius radius;
-
-  static const _dash = 3.0;
-  static const _gap = 3.0;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rrect = radius.toRRect(Offset.zero & size).deflate(width / 2);
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = width;
-    final path = Path()..addRRect(rrect);
-    for (final metric in path.computeMetrics()) {
-      // Stretch the pattern so a whole number of dashes fits the outline and
-      // the last one meets the first without a seam.
-      final count = (metric.length / (_dash + _gap)).round();
-      if (count == 0) continue;
-      final step = metric.length / count;
-      final dash = step * _dash / (_dash + _gap);
-      for (var i = 0; i < count; i++) {
-        final start = i * step;
-        canvas.drawPath(metric.extractPath(start, start + dash), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedBorderPainter oldDelegate) =>
-      oldDelegate.color != color ||
-      oldDelegate.width != width ||
-      oldDelegate.radius != radius;
 }

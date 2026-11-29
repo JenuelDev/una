@@ -2021,9 +2021,9 @@ class DefaultThemeVariant extends ThemeVariant {
       blur: opacity < 1 ? style.glassBlur : 0,
       saturation: opacity < 1 ? style.glassSaturation : 1,
       padding: EdgeInsets.symmetric(horizontal: scaled(style.pagePaddingX)),
-      // The bar's *content* is as wide as the page's padding box: in the
-      // Demo designs the logo sits one page margin outside the first
-      // card, and the 280-point search field only fits at that width. The
+      // The bar's *content* is as wide as the page's padding box: a logo
+      // sits one page margin outside the first card, and a 280-point
+      // search field only fits at that width. The
       // cap applies outside the bar's own padding, hence the addition.
       maxWidth: style.pageMaxWidth + 2 * scaled(style.pagePaddingX),
       gap: scaled(style.gapXl),
@@ -2692,14 +2692,15 @@ class DefaultThemeVariant extends ThemeVariant {
   CalendarTheme calendarTheme() => CalendarTheme(
     dayButtonDecoration: UnaDecoration(
       // Day cells sit on a tight grid, so the ring is kept to 2px rather than
-      // the global 3px to avoid neighbouring cells colliding.
+      // the global 3px to avoid neighbouring cells colliding; its opacity is
+      // the style's, as every other ring's.
       secondaryFocusedBorder: UnaBorder.all(
         width: 2,
         offset: 2,
         borderRadius: _calendarCellRadius.add(
           const BorderRadius.all(Radius.circular(2)),
         ),
-        color: colorScheme.ring.withValues(alpha: .5),
+        color: colorScheme.ring.withValues(alpha: style.ringOpacity),
       ),
     ),
     showNavigation: true,

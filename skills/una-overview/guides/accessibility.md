@@ -15,8 +15,8 @@ following a few rules.
   with `semanticContainer: true`.
 - **A control named by a visible label is one node.** Where a label sits
   beside a control you build, wrap both in `MergeSemantics`, or
-  `ExcludeSemantics` the label the control already repeats. A screen reader
-  should stop on it once.
+  `ExcludeSemantics` the label the control already repeats, so a screen
+  reader stops on it once.
 - `AppBar.title` is announced as a heading. Menus carry menu roles, tab
   bars a tab-bar role, segmented controls are a radio group, sliders and
   ratings are adjustable.
@@ -60,9 +60,10 @@ For your own layout:
 
 ## Right to left
 
-- No una widget takes a `textDirection` parameter (except text
-  widgets and `UnaRow`/`UnaColumn`, like Flutter's own). Wrap a
-  subtree in a `Directionality` to change it.
+- No una widget takes a `textDirection` parameter, except the text
+  widgets (`TextField`, `Textarea`, `StreamingText`) and
+  `UnaRow`/`UnaColumn`, like Flutter's own. Wrap a subtree in a
+  `Directionality` to change it.
 - Write `start` and `end`: `AlignmentDirectional`,
   `EdgeInsetsDirectional`, `CrossAxisAlignment.start`. `SheetSide.start`,
   `FloatingActionButtonLocation.end` and the drawers follow the reading
@@ -79,9 +80,9 @@ fades only. Every component already does. See [motion.md](motion.md).
 
 ## Localized strings
 
-The package's own strings come from `UnaLocalizations.of(context)`,
-in some 80 languages. Strings in a control you build that duplicate one of
-una's (Cancel, Back, Done, Clear...) should come from there too.
+The package's own strings come from `UnaLocalizations.of(context)`, in
+some 80 languages. A string in your own control that duplicates one of
+una's (Cancel, Back, Done, Clear) should come from there too.
 
 See also: [building-blocks.md](building-blocks.md),
 [overlays.md](overlays.md).

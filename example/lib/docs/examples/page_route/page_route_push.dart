@@ -3,7 +3,7 @@ import 'package:una/una.dart';
 
 /// A navigator in a phone-sized frame. Pages are pushed with
 /// `UnaPageRoute`; `backGesture: true` offers the swipe from the start
-/// edge on every platform, where it is otherwise iOS's alone.
+/// edge on every platform, not only on iOS and macOS.
 class PageRoutePushExample extends StatelessWidget {
   const PageRoutePushExample({super.key});
 

@@ -82,8 +82,9 @@ jobs:
         working-directory: example
         run: flutter test -r github --fail-fast
 
-      # example/web is not committed (see .gitignore), so generate it first,
-      # as deploy-pages.yaml does.
+      # example/web is committed (the Una title and icons); `flutter create`
+      # adds whatever else of the platform Flutter expects, as
+      # deploy-pages.yaml does.
       - name: Build example for web
         working-directory: example
         # `flutter create` also adds a template test/widget_test.dart (for a
@@ -118,7 +119,7 @@ jobs:
         env:
           # Goldens are generated on the current stable engine; an older one
           # rasterises differently. This job checks the API, not the pixels.
-          SHAD_SKIP_GOLDENS: "1"
+          UNA_SKIP_GOLDENS: "1"
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos

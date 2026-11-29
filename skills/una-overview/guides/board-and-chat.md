@@ -2,8 +2,8 @@
 
 Two controlled widgets for content that moves: a kanban `Board`, and a
 `ChatList` with `StreamingText` for a conversation whose replies arrive
-token by token. Both report what happened and let the parent own the data;
-both animate whatever the next build puts where.
+token by token. The parent owns the data; each widget reports what
+happened and animates to wherever the next build puts things.
 
 ## Board
 
@@ -41,18 +41,20 @@ class _TasksState extends State<Tasks> {
 }
 ```
 
-- `BoardMove.toIndex` is counted after the item is taken out, so `apply`
-  (remove, then insert) is all the parent does. A parent that refuses,
-  sorts or applies the move later is still animated correctly.
+- `BoardMove.toIndex` is counted after the item is taken out, so
+  `move.apply(from, to)` (remove, then insert) is all the parent does. A
+  parent that refuses, sorts or applies the move later still animates
+  correctly.
 - A mouse drags a card at once, a finger after a long press
   (`longPressDelay`); `dragTrigger: BoardDragTrigger.handle` restricts the
   drag to a `BoardDragHandle`. From the keyboard, Space picks a focused
   card up, the arrows move it, Space drops it, Escape cancels; every step
   is announced (`itemSemanticLabel`).
-- Per-column rules: `limit`, `canAccept`, and `canMove` on the board. They
+- Rules: `limit` and `canAccept` per column, `canMove` on the board. They
   are asked when the target changes, not on every pointer event.
-- A `BoardController` moves cards from code and scrolls a column into
-  view. On a phone the columns snap one at a time.
+- A `BoardController` moves cards from code (`move`) and scrolls a column
+  into view (`showColumn`). On a phone the columns snap one at a time
+  (`snap`).
 - The board needs a bounded width and height; `shrinkWrap: true` makes
   columns as tall as their cards inside a scrolling page.
 - Within one list only, use `ReorderableListView` (see
@@ -94,7 +96,7 @@ Widget conversation(List<Message> messages) {
 - `sameGroup` sets a run of one sender tighter, with one tail
   (`item.isFirstInGroup`, `item.isLastInGroup`); `onStartReached` is the
   place to load older messages.
-- `ChatListController.scrollToEnd()` jumps to the newest message.
+- `ChatListController.scrollToEnd()` scrolls to the newest message.
 - `ChatBubble` aligns itself to its side, wraps at a fraction of the width
   and follows its content's size on a spring. `TypingIndicator` is the
   three dots that go in one while a reply is pending.
@@ -119,8 +121,8 @@ final driven = StreamingText.controller(controller);
 - `placeholder` shows until the first text arrives (a `TypingIndicator`).
 - Lines already showing never re-break as more text arrives; when the text
   is complete and revealed it becomes a plain, selectable `Text`.
-- The caret breathes while more text is expected, so in a widget test
-  `pumpAndSettle` waits until `streaming` is false.
+- The caret breathes while more text is expected (`showCaret`), so the
+  widget never settles until `streaming` is false.
 
 See also: [board.md](../components/board.md),
 [chat-list.md](../components/chat-list.md),

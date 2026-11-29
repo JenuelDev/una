@@ -50,10 +50,9 @@ Card(
 - `onTap` makes the whole card a button (focusable, with a focus ring and a
   press response); `selected: true` gives it the accent fill, for the open
   item of a list.
-- Padding, radius, border and shadow come from `CardTheme`; leave them
-  alone unless the design says otherwise, and then change them through
-  `style:` (merged over the theme's), never by wrapping the card in a
-  `Padding` or a `ClipRRect`:
+- Padding, radius, border and shadow come from `CardTheme`. Change them
+  through `style:` (merged over the theme's), never by wrapping the card in
+  a `Padding` or a `ClipRRect`:
 
 ```dart
 final theme = Theme.of(context);
@@ -69,9 +68,9 @@ final detail = Card(
 - A list of cards is a `UnaColumn(gap: GapSize.lg, crossAxisAlignment:
   CrossAxisAlignment.stretch)`. Cards stretch to the column; give a card a
   width only in a grid or a rail.
-- Cards do not blur what is behind them in any built-in style. A theme opts
-  in with `StyleTokens.fluid.copyWith(cardBlur: true)` or
-  `CardTheme(blur: ...)`, and pays a backdrop filter per card per frame.
+- No built-in style blurs behind cards. `StyleTokens.fluid.copyWith(cardBlur:
+  true)` or `CardTheme(blur: ...)` opts in, at a backdrop filter per card
+  per frame.
 
 ## Surface
 
@@ -127,9 +126,8 @@ final nowPlaying = Glass(
   on some renderers (on the web always). Do not wrap glass in `Opacity`,
   `FadeTransition` or `AnimatedOpacity`; the built-in overlays fade inside
   their filter (`BackdropSurface`).
-- Colours of an on-surface glyph or label: `scheme.tint` for a brand-
-  coloured icon or text drawn straight on a card, never
-  `accentForeground` (that is the ink *on an accent fill*).
+- A brand-coloured glyph or label on a surface is `scheme.tint`, never
+  `accentForeground` ([theming.md](theming.md#which-colour-to-use)).
 
 See also: [card.md](../components/card.md),
 [surface.md](../components/surface.md), [glass.md](../components/glass.md),

@@ -1,6 +1,6 @@
 # Context Menu
 
-Displays a menu at the pointer, triggered by a right click or a long press.
+A menu at the pointer. `ContextMenuRegion` opens it on a right click, and on Android and iOS on a long press or a tap (`longPressEnabled`, `tapEnabled`).
 
 ## Default
 
@@ -69,12 +69,12 @@ class _ContextMenuBasicExampleState extends State<ContextMenuBasicExample> {
         ),
         const MenuDivider(),
         MenuCheckboxItem(
-          checked: bookmarks,
+          value: bookmarks,
           onChanged: (value) => setState(() => bookmarks = value),
           child: const Text('Show Bookmarks Bar'),
         ),
         MenuCheckboxItem(
-          checked: fullUrls,
+          value: fullUrls,
           onChanged: (value) => setState(() => fullUrls = value),
           child: const Text('Show Full URLs'),
         ),
@@ -106,7 +106,7 @@ class _ContextMenuBasicExampleState extends State<ContextMenuBasicExample> {
 
 ## Submenus
 
-Eight rows in a row open a submenu, and two of them nest a second level. Sweep the pointer down the list: each submenu closes the moment the next row is reached.
+Consecutive rows each open a submenu, and two of those nest a second level. Sweep the pointer down the list: each submenu closes as soon as the next row is reached.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -256,7 +256,7 @@ class ContextMenuSubmenusExample extends StatelessWidget {
 
 ## At a point
 
-showMenu opens a menu where there is no widget to anchor it to: at a point of a canvas, or under a rectangle. Its future completes with the value of the row that was chosen.
+`showMenu` opens a menu where there is no widget to anchor it to: at a `position` on a canvas, or under an `anchorRect`, both in global coordinates. Its future completes with the `value` of the row chosen, or null.
 
 ```dart
 import 'package:flutter/widgets.dart';

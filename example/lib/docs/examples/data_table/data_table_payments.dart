@@ -117,7 +117,7 @@ class _DataTablePaymentsExampleState extends State<DataTablePaymentsExample> {
                 ],
               ),
             ),
-            const SizedBox(height: 12),
+            const Gap.md(),
             Row(
               children: [
                 // Expanded, so on a narrow screen the count truncates

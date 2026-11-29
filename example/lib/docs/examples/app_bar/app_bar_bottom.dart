@@ -24,7 +24,7 @@ class _AppBarBottomExampleState extends State<AppBarBottomExample> {
         appBar: AppBar(
           title: const Text('Library'),
           actions: [
-            IconButton.ghost(
+            IconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
               semanticLabel: 'Search',
               onPressed: () {},

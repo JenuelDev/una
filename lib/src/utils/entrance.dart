@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/utils/backdrop.dart';
+import 'package:una/src/utils/fade_in_by.dart';
 import 'package:una/src/utils/spring.dart';
 
 /// Says where the content below it grows from: the point of its own box that
@@ -85,21 +86,12 @@ class _EntranceTransition extends StatelessWidget {
     );
     if (fade) {
       result = FadeTransition(
-        opacity: progress.drive(const _FadeTween(_fadeEnd)),
+        opacity: progress.drive(const FadeInBy(_fadeEnd)),
         child: result,
       );
     }
     return result;
   }
-}
-
-class _FadeTween extends Animatable<double> {
-  const _FadeTween(this.end);
-
-  final double end;
-
-  @override
-  double transform(double t) => (t / end).clamp(0.0, 1.0);
 }
 
 /// What stands for [curve] where curves are compared: the four numbers of

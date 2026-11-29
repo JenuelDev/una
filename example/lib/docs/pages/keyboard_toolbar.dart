@@ -5,13 +5,18 @@ final keyboardToolbarDoc = ComponentDoc(
   slug: 'keyboard_toolbar',
   title: 'Keyboard Toolbar',
   description:
-      'A toolbar shown above the software keyboard on mobile, with focus '
-      'navigation and a done button.',
+      'A toolbar shown above the software keyboard on iOS and Android, '
+      'with previous, next and done buttons.',
   examples: [
     ComponentExample(
       id: 'keyboard_toolbar_basic',
       title: 'Default',
-      description: 'Run on a mobile device to see the toolbar.',
+      description:
+          'Pass a builder to `TextField.keyboardToolbarBuilder`; '
+          '`DefaultKeyboardToolbar` hides any of its three buttons with '
+          '`showPreviousButton`, `showNextButton` and `showDoneButton`. '
+          'Run on an iOS or Android device to see it.',
+
       builder: (_) => const KeyboardToolbarBasicExample(),
     ),
   ],

@@ -4,7 +4,7 @@ final themingDoc = ComponentDoc(
   slug: 'theming',
   title: 'Theming',
   description:
-      'One ThemeData drives every component: color scheme, radius, '
+      'One `ThemeData` drives every component: colour scheme, radius, '
       'typography, and per-component overrides.',
   body: (context) => const DocProse(
     children: [
@@ -28,14 +28,14 @@ theme.formFactor;            // desktop or mobile''',
         ],
       ),
       DocSection(
-        title: 'Color schemes',
+        title: 'Colour schemes',
         children: [
           DocParagraph(
             'Seven schemes ship, each a light and a dark palette: Slate '
             '(the default, a quiet slate blue), Ocean (a standard blue), '
             'Graphite (monochrome), Forest, Iris, Ember and Rose. Each '
             'supplies the whole palette — page, surfaces, text, lines, the '
-            'primary and its tint, status colors and the chart colors — '
+            'primary and its tint, status colours and the chart colours — '
             'and all seven are made from one ladder of lightness, so none '
             'is louder than another.',
           ),
@@ -66,7 +66,7 @@ ColorScheme.fromName('forest', brightness: Brightness.dark);''',
         ],
       ),
       DocSection(
-        title: 'Chart colors',
+        title: 'Chart colours',
         children: [
           DocParagraph(
             'Charts draw their series in the scheme\'s `chart1`…`chart5`, '
@@ -74,9 +74,9 @@ ColorScheme.fromName('forest', brightness: Brightness.dark);''',
             'shades of one green, a darker one first on a light page and a '
             'lighter one on a dark page. `ThemeData(chartPalette:)` swaps in '
             'another. The presets are shadcn/ui\'s chart themes — '
-            '`ChartPalette.multicolor`, `slate`, and one per color from '
+            '`ChartPalette.multicolor`, `slate`, and one per colour from '
             '`red` around to `rose` — and a palette of your own is any '
-            'colors, light and dark:',
+            'colours, light and dark:',
           ),
           CodeBlock(
             code: '''
@@ -91,20 +91,20 @@ ThemeData(
           ),
           DocParagraph(
             'For one chart, or a chart with more series than five, '
-            '`ChartTheme(palette:)` sets the colors of the charts below it.',
+            '`ChartTheme(palette:)` sets the colours of the charts below it.',
           ),
         ],
       ),
       DocSection(
-        title: 'Accent from one color',
+        title: 'Accent from one colour',
         children: [
           DocParagraph(
-            '`applyAccent` re-colors a scheme from a single color: the '
+            '`applyAccent` recolours a scheme from a single colour: the '
             'primary, the focus ring and the selection, with a readable '
             'foreground derived for it. It also moves the `tint` '
             '(selected icons, links, progress fills), `tintForeground` '
-            'and `accentBorder` when the color has a contrast of at '
-            'least 4.5:1 against both `background` and `card`; a color '
+            'and `accentBorder` when the colour has a contrast of at '
+            'least 4.5:1 against both `background` and `card`; a colour '
             'too faint for that leaves them alone, so set `tint` yourself '
             'with `copyWith`.',
           ),
@@ -118,11 +118,11 @@ ThemeData(
         ],
       ),
       DocSection(
-        title: 'Customizing a scheme',
+        title: 'Customising a scheme',
         children: [
           DocParagraph(
-            'A scheme is a value. Change any color with `copyWith` (or '
-            'where you construct it), and carry your own colors in the '
+            'A scheme is a value. Change any colour with `copyWith` (or '
+            'where you construct it), and carry your own colours in the '
             '`custom` map so they lerp and switch with the rest of the '
             'theme. The theme editor exports exactly this.',
           ),
@@ -141,7 +141,7 @@ ThemeData(
 Theme.of(context).colorScheme.custom['highlight'];''',
           ),
           DocParagraph(
-            'An extension keeps custom colors as convenient as the '
+            'An extension keeps custom colours as convenient as the '
             'built-in ones:',
           ),
           CodeBlock(

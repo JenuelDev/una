@@ -27,18 +27,18 @@ class _DropdownMenuCheckableExampleState
       items: [
         const MenuLabel(child: Text('Appearance')),
         MenuCheckboxItem(
-          checked: statusBar,
+          value: statusBar,
           onChanged: (value) => setState(() => statusBar = value),
           child: const Text('Status bar'),
         ),
         MenuCheckboxItem(
-          checked: minimap,
+          value: minimap,
           // No callback: the row is shown, and cannot be toggled.
           onChanged: null,
           child: const Text('Minimap'),
         ),
         MenuCheckboxItem(
-          checked: panel,
+          value: panel,
           onChanged: (value) => setState(() => panel = value),
           child: const Text('Panel'),
         ),

@@ -87,7 +87,7 @@ class _LiquidGlassControlsExampleState
                         ),
                         SegmentedControl<String>(
                           value: range,
-                          expand: true,
+                          expands: true,
                           onChanged: (value) => setState(() => range = value),
                           segments: const [
                             Segment(value: 'Day', label: Text('Day')),

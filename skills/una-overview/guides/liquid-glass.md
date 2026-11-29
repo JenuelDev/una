@@ -15,7 +15,7 @@ itself at build time. So:
 - **Do not branch on the platform.** No `Platform.isIOS`,
   `defaultTargetPlatform`, `kIsWeb` or `LiquidGlass.isActive` in a screen
   to pick a widget, a padding or a colour. Write the una widget and the
-  theme decides. (The Demo app, which runs on all of them, has none.)
+  theme decides. (The demo apps, which run on all of them, have none.)
 - **Do not build glass yourself** for chrome: use `AppBar`,
   `BottomNavigationBar`, `Toolbar`, `Glass`, `Surface`, `showSheet`,
   `showDialog`. A hand-made `BackdropFilter` stays frosted on iOS and
@@ -43,8 +43,8 @@ ThemeData(
 );
 ```
 
-Build those themes once, beside the app's other themes, never in a
-`build`.
+Build those themes once, beside the app's other themes
+([performance.md](performance.md)).
 
 ## Setup
 
@@ -69,7 +69,8 @@ ThemeData(
     style: GlassStyle.ios27,    // or GlassStyle.ios26
     quality: null,              // GlassQuality.premium / standard / minimal
     adaptiveQuality: false,
-    light: GlassThemeSettings(blur: 8), // any of the package's settings
+    webScrollEdge: false,       // see "Platforms"
+    light: GlassThemeSettings(blur: 8), // any of the package's settings; also dark:
   ),
 )
 ```
@@ -85,7 +86,8 @@ ThemeData(
   `DialogTheme`, `SheetTheme`, `ToastTheme`, `SwitchTheme`, `SliderTheme`,
   `TabsTheme` (`SegmentedControl`).
 - Under Increase Contrast (`MediaQuery.highContrastOf`) una draws
-  frosted glass unless `respectSystemAccessibility: false`.
+  frosted glass unless `respectSystemAccessibility: false` (which also
+  stops the package honouring Reduce Motion).
 - The glass is tinted from the scheme's `bar` colour
   (`tintFromColorScheme: false` keeps the package's neutral tint).
 
@@ -93,7 +95,7 @@ ThemeData(
 
 | una | On Liquid Glass |
 | --- | --- |
-| `AppBar` (phone and tablet) | No fill, no hairline; the content under it is blurred more the nearer the top and faded into the page, a little past the bar. A leading button and the actions sit on glass capsules; a logo or title stands bare. The capsule does not clip, so a badge on a button hangs over its edge; the buttons on it are round. Write buttons in a bar with no variant (`IconButton(icon: …)`) and the bar picks the look: plain on glass, ghost on a solid or frosted bar, outline over a picture. A desktop top bar stays solid unless `AppBarTheme(liquidGlass: LiquidGlassMode.always)`. |
+| `AppBar` (phone and tablet) | No fill, no hairline; the content under it is blurred more the nearer the top and faded into the page, a little past the bar. A leading button and the actions sit on glass capsules (round buttons, no clip, so a badge hangs over the edge); a logo or title stands bare. A desktop top bar stays solid unless `AppBarTheme(liquidGlass: LiquidGlassMode.always)`. |
 | `BottomNavigationBar` (floating, with a selection) | The package's `GlassTabBar.bottom`: a lens slides between tabs; `action` floats beside the tabs on its own capsule. |
 | `Toolbar` and a docked bottom bar | No slab: the page under them blurred and faded into the page colour from the bottom up, the controls standing on it (without shader filters, solid with a hairline). A floating `Toolbar` is a glass capsule. |
 | `NavigationScaffold`'s rail | Glass material, una layout. |
@@ -114,16 +116,20 @@ una's sizes.
 
 The full material needs Impeller's shader filters (iOS, macOS, Android).
 On the web and Skia the package draws its `standard` tier by itself (blur,
-rim, highlights, no refraction). There a top bar that would be Liquid Glass
-is solid instead (the bar colour, opaque, with its hairline; no scroll edge
-and no capsules; a `SliverAppBar.large` keeps its toolbar filled and its
-picture starts below it: the package's graduated blur would be uniform, ending on a
-line, and one built from backdrop filters shows bands and costs every frame
-of a scroll), una drops the presets' invisible 0.6 blur so it costs
-no backdrop pass, and makes overlays legible: a stronger blur, a whitened body and
-una's hairline edge (`LiquidGlassSettings` `blur`, `whitenStrength`,
-`edgeAbsorption`; the package's `frost`, which iOS uses for that, is
-Impeller-only). `LiquidGlass.initialize()` also keeps the package's progress
-messages out of the console. Tests run as
-Android, so `auto` is frosted; set `debugDefaultTargetPlatformOverride =
-TargetPlatform.iOS` to exercise the Liquid Glass path.
+rim, highlights, no refraction), and una adjusts:
+
+- A top bar that would be Liquid Glass is solid: the bar colour, opaque,
+  with its hairline, no scroll edge and no capsules; a `SliverAppBar.large`
+  keeps its toolbar filled and its picture starts below it.
+  `LiquidGlassTheme(webScrollEdge: true)`, or the bar's own
+  `liquidGlass: LiquidGlassMode.always`, keeps the soft edge, at the cost
+  of a snapshot of the page under the bar every frame.
+- The presets' invisible 0.6 blur is dropped, so it costs no backdrop pass.
+- Overlays are made legible: a stronger blur, a whitened body and una's
+  hairline edge (the package's `frost`, which iOS uses for that, is
+  Impeller-only).
+
+`LiquidGlass.initialize()` also keeps the package's progress messages out
+of the console. Tests run as Android, so `auto` is frosted; set
+`debugDefaultTargetPlatformOverride = TargetPlatform.iOS` (and reset it) to
+exercise the Liquid Glass path.

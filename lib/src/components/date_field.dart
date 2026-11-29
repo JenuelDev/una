@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:una/src/components/date_picker.dart';
+import 'package:una/src/components/digit_segment.dart';
 import 'package:una/src/components/icon_button.dart';
 import 'package:una/src/components/input_decorator.dart';
 import 'package:una/src/components/picker.dart';
@@ -12,7 +13,9 @@ import 'package:una/src/i18n/localizations_delegate.dart';
 import 'package:una/src/icons/phosphor_icons.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/extensions/date_time.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
+import 'package:una/src/utils/intl_locale.dart';
 
 /// One part of a date, as a [DateField] shows it.
 enum _Part { day, month, year }
@@ -130,9 +133,9 @@ class DateField extends StatefulWidget {
 
 class _DateFieldState extends State<DateField> {
   final _controllers = {
-    _Part.day: _PartController(digits: 2, max: 31),
-    _Part.month: _PartController(digits: 2, max: 12),
-    _Part.year: _PartController(digits: 4, max: 9999),
+    _Part.day: DigitSegmentController(digits: 2, max: 31),
+    _Part.month: DigitSegmentController(digits: 2, max: 12),
+    _Part.year: DigitSegmentController(digits: 4, max: 9999),
   };
 
   /// The last complete date: what was reported, or given by the parent.
@@ -152,13 +155,10 @@ class _DateFieldState extends State<DateField> {
 
   List<FocusNode> get _nodes => [_firstNode, _secondNode, _thirdNode];
 
-  static DateTime? _dateOnly(DateTime? date) =>
-      date == null ? null : DateTime(date.year, date.month, date.day);
-
   @override
   void initState() {
     super.initState();
-    _date = _dateOnly(widget.value ?? widget.initialValue);
+    _date = (widget.value ?? widget.initialValue)?.startOfDay;
     _write(_date);
   }
 
@@ -171,8 +171,8 @@ class _DateFieldState extends State<DateField> {
   @override
   void didUpdateWidget(DateField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final value = _dateOnly(widget.value);
-    if (value != _dateOnly(oldWidget.value) && value != _date) {
+    final value = widget.value?.startOfDay;
+    if (value != oldWidget.value?.startOfDay && value != _date) {
       _date = value;
       _write(value);
     }
@@ -193,25 +193,14 @@ class _DateFieldState extends State<DateField> {
   static List<_Part> _localeOrder(Locale? locale) {
     var pattern = 'd/M/y';
     if (locale != null) {
-      // Asking about a locale throws while no date symbols are loaded.
-      try {
-        final tag = locale.toLanguageTag().replaceAll('-', '_');
-        final known = DateFormat.localeExists(tag)
-            ? tag
-            : DateFormat.localeExists(locale.languageCode)
-            ? locale.languageCode
-            : null;
-        if (known != null) {
-          pattern = DateFormat.yMd(known).pattern ?? pattern;
-        } else if (locale.languageCode == 'en' &&
-            const {'US', null}.contains(locale.countryCode)) {
-          pattern = 'M/d/y';
-        }
-      } on Object {
-        if (locale.languageCode == 'en' &&
-            const {'US', null}.contains(locale.countryCode)) {
-          pattern = 'M/d/y';
-        }
+      final known = intlDateLocale(locale);
+      // Falling back to American English says nothing about the order
+      // another language writes, so that keeps the day first.
+      final american =
+          locale.languageCode == 'en' &&
+          const {'US', null}.contains(locale.countryCode);
+      if (known != 'en_US' || american) {
+        pattern = DateFormat.yMd(known).pattern ?? pattern;
       }
     }
     final parts = [
@@ -221,8 +210,6 @@ class _DateFieldState extends State<DateField> {
     ]..sort((a, b) => a.$1.compareTo(b.$1));
     return [for (final (_, part) in parts) part];
   }
-
-  static int _daysIn(int year, int month) => DateTime(year, month + 1, 0).day;
 
   int? _number(_Part part) => int.tryParse(_controllers[part]!.text);
 
@@ -241,7 +228,7 @@ class _DateFieldState extends State<DateField> {
     final year = _number(_Part.year);
     if (day == null || month == null || year == null) return null;
     if (day < 1 || month < 1 || year < 1000) return null;
-    if (day > _daysIn(year, month)) return null;
+    if (day > DateTime(year, month).daysInMonth) return null;
     return DateTime(year, month, day);
   }
 
@@ -254,8 +241,8 @@ class _DateFieldState extends State<DateField> {
   }
 
   DateTime _clamp(DateTime date) {
-    final min = _dateOnly(widget.min);
-    final max = _dateOnly(widget.max);
+    final min = widget.min?.startOfDay;
+    final max = widget.max?.startOfDay;
     if (min != null && date.isBefore(min)) return min;
     if (max != null && date.isAfter(max)) return max;
     return date;
@@ -281,7 +268,7 @@ class _DateFieldState extends State<DateField> {
     if (day == null || month == null || year == null) return;
     year = _fullYear(year);
     month = month.clamp(1, 12);
-    day = day.clamp(1, _daysIn(year, month));
+    day = day.clamp(1, DateTime(year, month).daysInMonth);
     final date = _clamp(DateTime(year, month, day));
     setState(() => _write(date));
     if (date != _date) {
@@ -319,7 +306,7 @@ class _DateFieldState extends State<DateField> {
     switch (part) {
       case _Part.day:
         final days = year != null && month != null && month >= 1 && month <= 12
-            ? _daysIn(_fullYear(year), month)
+            ? DateTime(_fullYear(year), month).daysInMonth
             : 31;
         next = current == null ? today.day : (current - 1 + by) % days + 1;
       case _Part.month:
@@ -369,7 +356,7 @@ class _DateFieldState extends State<DateField> {
   }
 
   void _picked(DateTime? date) {
-    final picked = _dateOnly(date);
+    final picked = date?.startOfDay;
     setState(() => _write(picked));
     if (picked != _date) {
       _date = picked;
@@ -545,59 +532,5 @@ class _DateFieldState extends State<DateField> {
         ],
       ),
     );
-  }
-}
-
-/// The text of one part of the date: digits only, at most [digits] of
-/// them, held under [max]. A day and a month show with a leading zero.
-class _PartController extends TextEditingController {
-  _PartController({required this.digits, required this.max});
-
-  final int digits;
-  final int max;
-
-  @override
-  TextSpan buildTextSpan({
-    required BuildContext context,
-    TextStyle? style,
-    required bool withComposing,
-  }) {
-    if (int.tryParse(value.text) == null) return const TextSpan();
-    return TextSpan(
-      style: style,
-      children: [
-        if (digits == 2 && value.text.length == 1) const TextSpan(text: '0'),
-        TextSpan(text: text),
-      ],
-    );
-  }
-
-  @override
-  set text(String newText) {
-    value = value.copyWith(
-      text: _adjust(newText),
-      selection: const TextSelection.collapsed(offset: -1),
-      composing: TextRange.empty,
-    );
-  }
-
-  @override
-  set value(TextEditingValue newValue) {
-    final text = _adjust(newValue.text);
-    super.value = TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
-    );
-  }
-
-  /// A digit typed into a full field starts a new number; anything that is
-  /// not a number empties the field; a number over [max] is [max].
-  String _adjust(String text) {
-    var adjusted = text;
-    if (adjusted.length > digits) adjusted = adjusted.substring(digits);
-    final number = int.tryParse(adjusted);
-    if (number == null) return '';
-    if (number > max) return max.toString();
-    return adjusted;
   }
 }

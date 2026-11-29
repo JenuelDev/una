@@ -21,9 +21,9 @@ Each weight is a class of constants named after the icon:
 const PhosphorIcon(PhosphorIconsRegular.house)
 ```
 
-Draw a regular icon with `PhosphorIcon`, not `Icon`: it is Flutter's `Icon` (a
-subclass, same parameters) that keeps a small icon's line from thinning with its
-size. See "Optical weight" below.
+Draw a regular icon with `PhosphorIcon`, not `Icon`: it is an `Icon`
+subclass with the same parameters that keeps a small icon's line from
+thinning (see "Optical weight").
 
 Names are the camelCase form of the names on
 [phosphoricons.com](https://phosphoricons.com): `chat-circle-dots` is
@@ -37,9 +37,9 @@ than guessing: Phosphor has no `search`, `settings`, `close`, `edit` or `mail`;
 those are `magnifyingGlass`, `gear`, `x`, `pencilSimple` or `notePencil`, and
 `envelopeSimple`.
 
-The constants are `const IconData`, so Flutter's icon tree-shaking keeps only
-the glyphs an app uses. Never construct an `IconData` at runtime (for instance
-to switch an icon's family): a non-constant `IconData` fails a release build.
+The constants are `const IconData`, so icon tree-shaking keeps only the
+glyphs an app uses. Never construct an `IconData` at runtime (to switch an
+icon's family, say): a non-constant `IconData` fails a release build.
 
 ## Optical weight
 
@@ -48,8 +48,8 @@ its size: 1.5 px at 24 but 1 px at 16 and 0.75 px at 12, so small icons look
 thin beside large ones. `PhosphorIcon` resolves its size as `Icon` does (its own
 `size`, else the ambient `IconTheme`, scaled with text when `applyTextScaling`
 is set) and, for a `PhosphorIconsRegular` icon smaller than 24, paints the
-regular glyph with a fine outline of its own color around it. The outline
-thickens every line by the same amount, continuously, from the one regular font.
+glyph with a fine outline of its own colour, thickening every line by the
+same amount.
 
 | Size | Line as the font has it | Line as `PhosphorIcon` draws it (default) |
 | --- | --- | --- |
@@ -64,11 +64,10 @@ Rules:
 
 - Write `PhosphorIcon(PhosphorIconsRegular.x)` and leave the weight to the
   theme. Do not pick `PhosphorIconsBold` for a small icon by hand.
-- Only `PhosphorIconsRegular` icons are thickened. `PhosphorIconsBold`, `Light`,
-  `Thin` and `Fill` are an explicit choice and are drawn as given at every size;
-  so is an `IconData` from another font, and any icon of 24 or more.
-  `PhosphorIcon(selected ? PhosphorIconsFill.heart :
-  PhosphorIconsRegular.heart)` is therefore fine.
+- Only `PhosphorIconsRegular` icons are thickened. `Bold`, `Light`, `Thin`
+  and `Fill`, another font's `IconData` and any icon of 24 or more are drawn
+  as given, so `PhosphorIcon(selected ? PhosphorIconsFill.heart :
+  PhosphorIconsRegular.heart)` is fine.
 - A plain `Icon(PhosphorIconsRegular.x)` still works and is always the font's
   own line; use it to pin one icon.
 - The icon's box, baseline, semantics and hit area are an `Icon`'s. Half the
@@ -101,84 +100,36 @@ final themed = ThemeData(
 final line = Theme.of(context).phosphorIconTheme.strokeAt(16); // 1.25
 ```
 
-In tests a `PhosphorIcon` is an `Icon` whose `icon` is the constant it was
-given, and there is no second `Icon` beneath it:
-`find.byIcon(PhosphorIconsRegular.house)` and `find.widgetWithIcon` find it
-once. `find.byType(Icon)` matches the exact type and does not; use
-`find.byType(PhosphorIcon)` or `find.bySubtype<Icon>()`. A thickened icon has no
-`RichText` beneath it. The package's own components draw their icons with
-`PhosphorIcon` too.
+In tests `find.byIcon(PhosphorIconsRegular.house)` and `find.widgetWithIcon`
+find a `PhosphorIcon` once; `find.byType(Icon)` does not (use
+`find.byType(PhosphorIcon)` or `find.bySubtype<Icon>()`). A thickened icon
+has no `RichText` beneath it.
 
 ## Regular and fill for selected states
 
 The convention throughout una: the regular weight at rest, the fill weight
-of the same icon when selected. It is what `NavigationDestination.selectedIcon`
-is for.
+of the same icon when selected (what `NavigationDestination.selectedIcon`
+is for). The same name in both classes, so a toggle swaps only the class:
 
 ```dart
-import 'package:una/una.dart';
-import 'package:flutter/widgets.dart';
-
-/// Regular at rest, fill when selected: the same name in two classes, so a
-/// toggle swaps the class and nothing else.
-class IconsSelectedExample extends StatefulWidget {
-  const IconsSelectedExample({super.key});
-
-  @override
-  State<IconsSelectedExample> createState() => _IconsSelectedExampleState();
-}
-
-class _IconsSelectedExampleState extends State<IconsSelectedExample> {
-  bool liked = true;
-  bool saved = false;
-  bool following = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return UnaRow(
-      mainAxisSize: MainAxisSize.min,
-      gap: GapSize.sm,
-      children: [
-        IconButton.ghost(
-          icon: PhosphorIcon(
-            liked ? PhosphorIconsFill.heart : PhosphorIconsRegular.heart,
-            color: liked ? scheme.destructive : null,
-          ),
-          semanticLabel: liked ? 'Unlike' : 'Like',
-          onPressed: () => setState(() => liked = !liked),
-        ),
-        IconButton.ghost(
-          icon: PhosphorIcon(
-            saved
-                ? PhosphorIconsFill.bookmarkSimple
-                : PhosphorIconsRegular.bookmarkSimple,
-            color: saved ? scheme.tint : null,
-          ),
-          semanticLabel: saved ? 'Remove from saved' : 'Save',
-          onPressed: () => setState(() => saved = !saved),
-        ),
-        IconButton.ghost(
-          icon: PhosphorIcon(
-            following ? PhosphorIconsFill.bell : PhosphorIconsRegular.bell,
-            color: following ? scheme.tint : null,
-          ),
-          semanticLabel: following ? 'Mute' : 'Notify me',
-          onPressed: () => setState(() => following = !following),
-        ),
-      ],
-    );
-  }
-}
+final scheme = Theme.of(context).colorScheme;
+final save = IconButton.ghost(
+  icon: PhosphorIcon(
+    saved ? PhosphorIconsFill.bookmarkSimple : PhosphorIconsRegular.bookmarkSimple,
+    color: saved ? scheme.tint : null,
+  ),
+  semanticLabel: saved ? 'Remove from saved' : 'Save',
+  onPressed: () => setState(() => saved = !saved),
+);
 ```
 
 ## Duotone
 
 A duotone icon is two glyphs, so `PhosphorIconsDuotone.x` is a
 `PhosphorDuotoneIconData` and is drawn by `PhosphorDuotoneIcon`, not by `Icon`
-or `PhosphorIcon`. Size and color default to the ambient `IconTheme`; the fill
-layer is the same color at `secondaryOpacity` (0.2) unless `secondaryColor` is
-given.
+or `PhosphorIcon`. Size and colour default to the ambient `IconTheme`; the fill
+layer is the same colour at `secondaryOpacity` (0.2) unless `secondaryColor` is
+given. `cellSignalNone` and `wifiNone` have no fill layer.
 
 ```dart
 const bell = PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging, size: 24);
@@ -194,12 +145,11 @@ final sun = PhosphorDuotoneIcon(
 
 ## Sizes come from the theme
 
-A button hands its icon size down through an `IconTheme`. In the default style
-that is 18 in a regular button, 16 in a small one and 20 in an icon button;
-every style sets its own, and chips, navigation bars and icon tiles do the same.
-Do not pass `size:` to an icon inside a component: leave it off and the icon is
-right in every style and form factor, and a `PhosphorIcon` takes its line from
-the same size. An explicit `size` still wins where one icon has to differ.
+A button hands its icon size down through an `IconTheme`: in `fluid` 18 in a
+button, 16 in a small one and 20 in an icon button; every style sets its
+own, and chips, navigation bars and icon tiles do the same. Do not pass
+`size:` to an icon inside a component; an explicit `size` still wins where
+one icon has to differ.
 
 ```dart
 final newPost = Button(
@@ -216,9 +166,9 @@ final bell = IconButton.ghost(
 ```
 
 Outside a component an icon takes the ambient `IconTheme`, 24 by default.
-An icon set inline with a line of text (a pin before a place, a caret
-after a label) is sized from that text, not from a constant, so it follows
-the text role on every form factor and text scale:
+An icon inline with text (a pin before a place, a caret after a label) is
+sized from that text, so it follows the role on every form factor and text
+scale:
 
 ```dart
 final theme = Theme.of(context);
@@ -243,13 +193,12 @@ larger one).
 
 ## Direction
 
-The constants do not mirror themselves in right-to-left layouts: flipping every
-icon would also flip checkmarks and logos. Components that need a directional
-chevron pick the right one themselves; in your own code choose between
-`caretLeft` and `caretRight` from `Directionality.of(context)`.
+The constants do not mirror in right-to-left layouts (that would flip
+checkmarks and logos). Components pick directional chevrons themselves; in
+your own code choose `caretLeft` or `caretRight` from
+`Directionality.of(context)`.
 
 ## Other icon sets
 
-Nothing ties a component to Phosphor. Every icon slot takes a widget, so an
-`Icon` from any other font, an SVG or an image works in its place. A
-`PhosphorIcon` given another font's `IconData` draws it unchanged.
+Every icon slot takes a widget, so an `Icon` from another font, an SVG or an
+image works in its place.

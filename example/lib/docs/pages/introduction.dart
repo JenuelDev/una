@@ -10,20 +10,19 @@ final introductionDoc = ComponentDoc(
     children: [
       DocParagraph(
         'Una kit is a Flutter implementation of a complete design system. '
-        'It began as a port of shadcn/ui and still carries its component '
-        'set and three of its styles, measured from the reference CSS. On '
-        'top of that it has its own default look, soft blue glass, and '
-        'the pieces an app needs beyond a web component kit: app and '
-        'navigation bars, a scaffold, list rows, chat bubbles, and a '
-        'theme that knows whether it is on a phone.',
+        'It began as a port of shadcn/ui and keeps its component set and '
+        'three of its styles, measured from the reference CSS. On top of '
+        'that it has its own default look, soft blue glass, and the pieces '
+        'an app needs beyond a web component kit: app and navigation bars, '
+        'a scaffold, list rows, chat bubbles, and a theme that knows '
+        'whether it is on a phone.',
       ),
       DocParagraph(
-        'The library is self-contained. Components use the Flutter widgets '
-        'layer directly, with no Material dependency (Cupertino comes in '
-        'only through the Liquid Glass adapter), and '
-        'every visual decision flows from the theme. Restyling an app is '
-        'configuration, not surgery: swap the color scheme, the corner '
-        'radius, or the entire style preset, and every component follows.',
+        'It builds on the Flutter widgets layer, with no Material '
+        'dependency (Cupertino comes in only through the Liquid Glass '
+        'adapter), and every visual decision comes from the theme. Swap '
+        'the colour scheme, the corner radius or the whole style, and '
+        'every component follows.',
       ),
       DocSection(
         title: "What's in the box",
@@ -39,17 +38,17 @@ final introductionDoc = ComponentDoc(
                   '`sharp`) as complete presets: geometry, typography, '
                   'shadows and translucency, switchable with one '
                   'setting.',
-              'Two form factors per style. The same widgets come out '
+              'Two form factors per style: the same widgets come out '
                   'with 36-point buttons in a desktop window and '
                   '44-point ones on a phone.',
-              'Seven color schemes (Slate, the default, Ocean, Graphite, '
-                  'Forest, Iris, Ember and Rose), each in light and dark, '
-                  'every color of them changeable, chart palettes in '
-                  'shades of any color, and three menu finishes: inverted, '
-                  'translucent, and bold accent.',
+              'Seven colour schemes (Slate, the default, Ocean, Graphite, '
+                  'Forest, Iris, Ember and Rose), each in light and dark '
+                  'and every colour changeable; chart palettes in shades '
+                  'of any colour; and three menu finishes: inverted, '
+                  'translucent and bold accent.',
               'The Phosphor icon set in six weights, bundled, and one '
-                  'motion vocabulary — springs, entrances and moving '
-                  'indicators — so a single import covers them.',
+                  'motion vocabulary: springs, entrances and moving '
+                  'indicators.',
             ],
           ),
         ],
@@ -59,19 +58,40 @@ final introductionDoc = ComponentDoc(
         children: [
           DocParagraph(
             'Every example on these pages is a real widget. The code under '
-            'the Code tab is the exact file the preview runs, bundled into '
-            'the app as an asset, so the two can never drift apart.',
+            'the Code tab is the exact file the preview runs, so the two '
+            'cannot drift apart.',
           ),
           DocParagraph(
-            'This app is itself built with Una kit. Open the theme editor '
-            'with the paintbrush button in the top bar and change the '
-            'style, palette, or radius: every page restyles.',
+            'This app is built with Una kit. Open the theme editor with the '
+            'paintbrush button in the top bar and change the style, palette '
+            'or radius: every page restyles.',
           ),
           DocParagraph(
-            'To see Una kit in a whole app, try Demo, the small '
-            'professional network the default theme was designed for: '
-            '`https://vlidholt.github.io/una_demo/`. Its source is at '
-            '`https://github.com/vlidholt/una_demo`.',
+            'These docs are at `https://docs.serverpod.dev/una/` and the '
+            'package source is at `https://github.com/serverpod/una`.',
+          ),
+        ],
+      ),
+      DocSection(
+        title: 'Demo apps',
+        children: [
+          DocParagraph(
+            'Five whole apps show Una kit in use. Each runs at '
+            '`https://docs.serverpod.dev/<name>/`, with its source at '
+            '`https://github.com/serverpod/<name>`:',
+          ),
+          DocBullets(
+            items: [
+              'Una Social (`una_social`): a feed, stories, groups and a '
+                  'messenger.',
+              'Una Cowork (`una_cowork`): team boards with cards you drag.',
+              'Una Banking (`una_banking`): accounts, cards, payments and '
+                  'savings.',
+              'Una Dating (`una_dating`): profiles to swipe, matches and '
+                  'chat.',
+              'Una Scaffolding (`una_scaffolding`): every way to frame a '
+                  'screen, with live toggles.',
+            ],
           ),
         ],
       ),

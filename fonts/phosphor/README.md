@@ -22,4 +22,5 @@ which is what Flutter bundles into an app's licence page.
 
 To update: replace the six files and `LICENSE` from a newer release,
 regenerate `lib/src/icons/phosphor_icons_*.dart` from its code points, and
-update the version named here and in `pubspec.yaml`.
+update the version named here, in the comment in `pubspec.yaml` and in the
+Phosphor section of the root `LICENSE` if it changed.

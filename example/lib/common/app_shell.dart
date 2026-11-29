@@ -575,7 +575,7 @@ class ComponentsSection extends StatelessWidget {
           // With the bar in the shell, the page has no bars of its own.
           layout: inShell ? NavigationLayout.bottomBar : NavigationLayout.auto,
           showMobileAppBar: !inShell,
-          showBottomNavigationBar: !inShell,
+          showBottomBar: !inShell,
           selectedIndex: current.index,
           onDestinationSelected: (index) =>
               section.value = AppSection.values[index],

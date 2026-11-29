@@ -29,7 +29,7 @@ Widget _control({
       child: SegmentedControl<_Size>(
         value: value,
         onChanged: onChanged,
-        expand: expand,
+        expands: expand,
         enabled: enabled,
         segments: [
           const Segment(value: _Size.small, label: Text('S')),

@@ -1,10 +1,10 @@
 # Avatar
 
-An image element with a fallback for representing the user.
+A person's picture, from a URL or an asset path, with a fallback such as their initials.
 
 ## Default
 
-The placeholder shows while the image loads, or when it fails.
+`fallback` shows while the image loads, when it fails, or when the source is empty. Without a `semanticLabel` the avatar is decorative, as it is beside the name it belongs to.
 
 ```dart
 import 'package:flutter/widgets.dart';

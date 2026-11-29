@@ -17,8 +17,7 @@ final textareaDoc = ComponentDoc(
       title: 'Character count',
       description:
           '`showCounter` counts what is typed against `maxLength`. On '
-          'iOS '
-          'and Android a textarea has the same selection handles, toolbar '
+          'iOS and Android a textarea has the same selection handles, toolbar '
           'and magnifier as a text field.',
       builder: (_) => const TextareaCounterExample(),
     ),

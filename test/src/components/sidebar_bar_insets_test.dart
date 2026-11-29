@@ -24,7 +24,7 @@ void main() {
               header: const Text('Header'),
               footer: const Text('Footer'),
             ),
-            child: const SizedBox.expand(),
+            body: const SizedBox.expand(),
           ),
         ),
       );

@@ -1,142 +1,94 @@
 # Contributing to una
 
-Thank you for your interest in contributing. This guide covers project setup, the test suite, coding conventions, and the pull request process.
+Contributions are welcome: bug reports, triage of [existing issues](https://github.com/serverpod/una/issues), tests, fixes, components, and documentation (the example app and `skills/una-overview/`). We talk in GitHub issues and pull requests.
 
-## Ways to contribute
+`CLAUDE.md` holds the project's working notes: the API vocabulary, the theme architecture, and the traps found so far. Read the sections on the area you touch.
 
-- Report bugs and reproduce or triage [existing issues](https://github.com/serverpod/una/issues).
-- Add or improve tests.
-- Add a missing component, or improve an existing one.
-- Improve the documentation in the example app or in `skills/una-overview/`.
+## Setup
 
-We communicate through GitHub issues and pull requests.
-
-## Project setup
-
-The repository has two separate Dart/Flutter projects:
-
-| Path | What it is |
-| --- | --- |
-| `/` | The `una` package. |
-| `example/` | The docs site and component browser, also deployed to GitHub Pages. |
-
-Install dependencies for each project you plan to touch:
+The repository has two Flutter projects, the `una` package at the root and the component library in `example/` (deployed to <https://docs.serverpod.dev/una/>):
 
 ```bash
 flutter pub get
 cd example && flutter pub get && cd ..
 ```
 
-## Running the example app
-
-The example app doubles as a manual test bed and documentation site. Run it like a normal Flutter app:
+Run the component library like any Flutter app:
 
 ```bash
 cd example
-flutter run -d chrome # or a connected device/simulator
+flutter run -d chrome # or a device or simulator
 ```
 
-## Verifying your change
+## Verifying a change
 
-Run these before opening a pull request. CI runs the same commands against the package and the example app, each analyzed and tested on its own.
+CI (the **Flutter test** workflow) runs these, the package and the example each analysed and tested on its own:
 
 ```bash
 flutter analyze
 flutter test
+find test -name '*_web_test.dart' | xargs flutter test --platform chrome
+dart format --output=none --set-exit-if-changed lib test example/lib example/test
+flutter pub publish --dry-run
 
 cd example
 flutter analyze
-flutter test
+flutter test --timeout 120s
 cd ..
 ```
 
-### Regenerating generated files
+It also checks imports (below), that generated files are up to date, and that the package analyses and passes its tests on the minimum Flutter, 3.50.
 
-Component themes are generated. After changing anything under `lib/src/theme/`, run:
+### Generated files
 
-```bash
-dart run build_runner build --delete-conflicting-outputs
-```
-
-Commit the resulting `*.g.theme.dart` files together with your change.
-
-Translations use slang's legacy builder, which writes to disk directly instead of through `build_runner`. Only `lib/src/i18n/en.i18n.yaml` needs editing, other locales inherit from English. If a `lib/src/i18n/strings*.g.dart` file goes missing, regenerate it with:
-
-```bash
-dart run slang
-```
+- **Component themes.** After changing anything under `lib/src/theme/`, run `dart run build_runner build --delete-conflicting-outputs` and commit the `*.g.theme.dart` files with your change.
+- **Translations** use slang's legacy builder: run `dart run slang`, not `build_runner`. Edit only `lib/src/i18n/en.i18n.yaml`; the other locales fall back to English.
+- **The agent skill.** `skills/una-overview/components/*.md` are generated from the docs pages by `dart run scripts/generate_skills.dart`. The root suite fails when they are stale.
+- **The theme editor's token table.** After adding or documenting a `StyleTokens` field, run `dart run scripts/generate_style_fields.dart`. The root suite fails when it is stale.
+- **The public API.** `test/public_api_test.dart` compares every name `lib/una.dart` exports with `test/public_api.txt`. After adding or removing a public name, run `UNA_UPDATE_PUBLIC_API=1 flutter test test/public_api_test.dart` and check the diff.
+- **The README's images** are rendered: `flutter test scripts/readme_images/readme_images_test.dart` writes `doc/images/*.webp` (it needs `cwebp`).
 
 ## Adding a component
 
-The component must exist on [ui.shadcn.com](https://ui.shadcn.com/docs/components).
+1. Write the widget in `lib/src/components/<name>.dart` and its theme in `lib/src/theme/components/<name>.dart`, following an existing component. Name it without a prefix (`Avatar`, `Dialog`); use a `Una` prefix only if the name clashes with Flutter's widgets layer.
+2. Export it from `lib/una.dart` and update `test/public_api.txt`.
+3. Add its defaults to `lib/src/theme/themes/default_theme_variant.dart`, and add its theme to `ThemeData` and to `test/src/theme/theme_data_equality_test.dart`.
+4. Add a docs page: an example under `example/lib/docs/examples/<slug>/`, a `ComponentDoc` in `example/lib/docs/pages/<slug>.dart`, entries in `componentDocs` and `componentCategories` in `example/lib/docs/registry.dart`, and the asset directory in `example/pubspec.yaml` if it is new. Then regenerate the skill.
+5. Add tests under `test/src/components/`.
 
-1. Look up its markup, states, and measurements in the shadcn/ui reference (see `CLAUDE.md` for where each value lives). Read values from the reference; do not guess colors, padding, radii, or type.
-2. Create `lib/src/components/<name>.dart`. Name the widget class `Una<Name>`, for example `Avatar` or `Dialog`.
-3. Create its theme at `lib/src/theme/components/<name>.dart`, following the pattern of an existing component theme.
-4. Export both files from `lib/una.dart`.
-5. Add the component's default values to `lib/src/theme/themes/default_theme_variant.dart`. `DefaultThemeNoSecondaryBorderVariant` subclasses it and overrides only the focus treatment, so touch the subclass only when the change is about focus geometry.
-6. Add the theme to `test/src/theme/theme_data_equality_test.dart`.
-7. Add a documentation page: an example under `example/lib/docs/examples/<slug>/`, a `ComponentDoc` in `example/lib/docs/pages/<slug>.dart`, and an entry in `example/lib/docs/registry.dart`.
-8. Regenerate the component's skill page: `dart run scripts/generate_skills.dart`.
-9. Add tests under `test/src/components/`.
+For a component or style that comes from shadcn/ui, read colours, padding, radii and type from the shadcn/ui source (`CLAUDE.md` says where); do not guess them.
 
-### Component parameters
+### API conventions
 
-Make every parameter overridable on both the component and its theme, and resolve it the same way every other component does:
+`CLAUDE.md` ("One API vocabulary") has the full list. In short:
 
-```dart
-Widget build(BuildContext context) {
-  final theme = Theme.of(context);
-  final effectivePadding = widget.padding ?? theme.avatarTheme.padding ?? kDefaultPadding;
-}
-```
-
-Both the component's parameter and the theme's parameter must be optional for this pattern to work.
-
-### Component variants
-
-When a component has multiple variants, model them as an enum and give each variant its own named constructor, plus a `.raw` constructor for the general case:
-
-```dart
-enum AlertVariant { primary, destructive }
-
-class Alert extends StatelessWidget {
-  // The primary constructor.
-  const Alert({super.key}) : variant = AlertVariant.primary;
-
-  // A named constructor for a specific variant.
-  const Alert.destructive({super.key}) : variant = AlertVariant.destructive;
-
-  // A generic constructor that accepts any variant.
-  const Alert.raw({super.key, required this.variant});
-
-  final AlertVariant variant;
-}
-```
+- A value control takes `value` and `onChanged`, and `initialValue` if it can hold its own state. A null callback disables the control.
+- The look comes from the theme: a widget takes `style:` (its component theme, merged over the theme's), not colour, size or decoration parameters.
+- Variants are an enum passed as `variant:` to the unnamed constructor; named constructors are shortcuts. There is no `.raw`.
+- No `effects:`, `duration:` or `curve:` parameters: motion comes from `Motion.of(context)`.
+- `enabled`, never `disabled`; `onPressed` on buttons, `onTap` on rows and tiles, `onChanged` for values.
 
 ## Code style
 
-- Run `dart format lib test example/lib example/test` before committing. CI fails on unformatted files.
-- `flutter analyze` must report no issues. The package follows `very_good_analysis`; see `analysis_options.yaml` for project-specific overrides.
-- Nothing under `lib/` may import `material.dart`, `cupertino.dart`, or the package's own barrel (`package:una/una.dart`). `lib/src/app.dart` and `lib/src/theme/theme_scope.dart` are the only exceptions (Material and Cupertino interop). CI enforces this.
-- Add or update a doc comment (`///`) on every public member you add or change.
-- Do not add comments that only restate what the code does. Add a comment when the code cannot explain its own intent, a trade-off, or a constraint.
+- `flutter analyze` must report nothing. The package follows `very_good_analysis`, with the overrides in `analysis_options.yaml`.
+- Nothing under `lib/` may import `material.dart`, `cupertino.dart` or `package:una/una.dart`. The exceptions are `lib/material.dart` (the Material interop library) and `lib/src/liquid_glass/`, the only place that imports `liquid_glass_widgets` and Cupertino. The **Check Prohibited Imports** workflow and `test/src/material_interop_test.dart` enforce it.
+- Give every public member you add or change a doc comment (`///`).
+- Comment intent, trade-offs and constraints, not what the code already says.
 
 ## Tests
 
-- New behavior needs a test. Bug fixes should include a test that fails before the fix and passes after.
-- Prefer asserting resolved theme values over pixels or golden images.
-- Use `matchesGoldenFile` only with `await expectLater(...)`. An unawaited `expect` never reports a mismatch.
-- Goldens are generated and compared on Linux only. On macOS and Windows the suite skips pixel comparison. To update goldens, run the **Update goldens (Linux)** workflow on your branch and commit the `updated-goldens` artifact.
-- Popover-based components animate their entrance behind an `IgnorePointer`. Pump about 12 frames of 50 ms before interacting with one in a test.
+- New behaviour needs a test; a bug fix needs one that fails without the fix.
+- Prefer asserting resolved theme values over pixels.
+- Await every golden: `await expectLater(..., matchesGoldenFile(...))`. Inside a plain `expect` a mismatch is never reported.
+- Goldens are compared on Linux only; elsewhere the suite skips the comparison (`UNA_COMPARE_GOLDENS=1` forces it, `UNA_SKIP_GOLDENS=1` skips it on Linux too). To update them, run the **Update goldens (Linux)** workflow on your branch (`gh workflow run update-goldens.yml --ref <branch>`) and commit its `updated-goldens` artifact.
+- A popover's entrance takes about 290 ms: pump about 12 frames of 50 ms before tapping inside one.
 
-## Commit and pull request process
+## Pull requests
 
-1. Fork the repository and create a branch for your change.
-2. Make your change, following the conventions above.
-3. Update `CHANGELOG.md` with a summary of your change, under the pattern already used at the top of the file.
-4. Do not bump the version in `pubspec.yaml`; maintainers do that when they cut a release. The package follows [semantic versioning](https://semver.org/): breaking changes only in a major version, new features in a minor, fixes in a patch. To rename or remove public API, keep the old name with `@Deprecated('Use X instead. Will be removed in the next major version.')` and add an entry to `lib/fix_data.yaml`, so `dart fix` migrates callers.
-5. Open a pull request describing what changed and why, and link the issue it fixes, if any.
-6. Make sure CI passes. It runs `flutter analyze` and `flutter test` against the package and the example app, plus an import check and a check that generated files are up to date.
+1. Fork the repository and branch from `main`.
+2. Add a summary of your change to `CHANGELOG.md`, in the style already there. A renamed or removed public name goes under "Changed"; there are no deprecation shims while `una` is at 0.x.
+3. Do not bump the version in `pubspec.yaml`; maintainers do that when they release.
+4. Open the pull request with what changed and why, and link the issue it fixes, if any.
+5. Make sure CI passes.
 
-A maintainer merges your pull request once it is approved and CI passes. The example app deploys to GitHub Pages from `main`. Releases are cut by hand for now: a maintainer bumps the version in `pubspec.yaml` and `CHANGELOG.md`; there is no workflow that tags or publishes.
+A maintainer merges once the pull request is approved and CI passes. The component library deploys from `main`. Releases are manual: a maintainer bumps `pubspec.yaml` and `CHANGELOG.md` and publishes; no workflow tags or publishes.

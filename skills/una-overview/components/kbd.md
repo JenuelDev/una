@@ -1,6 +1,6 @@
 # Kbd
 
-Displays a keyboard key or chord.
+Shows a keyboard key, or with `Kbd.group` a chord. It only displays a shortcut; it does not register one.
 
 ## Default
 

@@ -9,31 +9,29 @@ final pageRouteDoc = ComponentDoc(
   description:
       'How one page replaces another. `UnaPageRoute` is the route '
       '`UnaApp` pushes by default. On iOS and macOS, on a phone or a '
-      "tablet, it is the platform's push, as Material's route draws it "
-      'there: the page slides the whole width in over the one under it, '
-      'which moves a third of the way aside. Elsewhere it is a short '
-      'slide and a fade from the end side on a phone, and a few '
-      "pixels' rise on a desktop, on the theme's motion. A page can be "
-      'taken back with a gesture: on iOS and macOS a swipe from anywhere '
-      'on the page, as on iOS 26, from the start edge with a mouse and '
-      "with two fingers on a Mac's trackpad; on Android a preview of the "
-      'predictive back gesture. On Liquid Glass the back '
-      "button and the actions stay in place and turn into the next page's "
-      'while the title goes with its page, as on iOS 26. `UnaPage` is the '
-      'same route for a declared page list.',
+      "tablet, it is the platform's push: the page slides in across the "
+      'whole width while the one under it moves a third of the way '
+      'aside. Elsewhere it is a short slide and fade from the end side on '
+      "a phone, and a few pixels' rise on a desktop. A page can be taken "
+      'back with a gesture: on iOS and macOS a swipe from anywhere on the '
+      'page, from the start edge with a mouse, or with two fingers on a '
+      "Mac's trackpad; on Android a preview of the predictive back "
+      'gesture. On Liquid Glass the back button and the actions stay in '
+      "place and turn into the next page's while the title goes with its "
+      'page, as on iOS 26. `UnaPage` is the same route for a declared '
+      'page list.',
   examples: [
     ComponentExample(
       id: 'page_route_push',
       title: 'Pushing pages',
       description:
           '`Navigator.push(UnaPageRoute(builder: ...))`. The page '
-          'follows the finger for as long as it is held; past the '
-          'middle, or flicked, it leaves, and otherwise it springs back '
-          'with the speed it was let go at. `backGesture` is null by '
+          'follows the finger; let go past the middle, or flick it, and it '
+          'leaves, otherwise it springs back. `backGesture` is null by '
           'default, which follows the platform; `true`, as here, offers '
           'the swipe everywhere and `false` switches it off. A '
-          '`fullscreenDialog` rises from below and never has one, and '
-          'neither has a page under a `PopScope` that refuses to pop.',
+          '`fullscreenDialog` rises from below and has no back gesture, '
+          'nor has a page under a `PopScope` that refuses to pop.',
       minPreviewHeight: 520,
       padding: const EdgeInsets.all(24),
       builder: (_) => const PageRoutePushExample(),

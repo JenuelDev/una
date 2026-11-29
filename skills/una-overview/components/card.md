@@ -1,6 +1,6 @@
 # Card
 
-Displays a card with title, description, content, and footer.
+A panel with a `title`, a `description`, content and a `footer`. `leading` and `trailing` sit beside all of it, `action` at the end of the header only. With `onTap` the whole card is a button, and `selected` marks the open one of a set.
 
 ## With a form
 
@@ -23,7 +23,7 @@ class CardProjectExample extends StatelessWidget {
     return Card(
       style: CardTheme(width: 350),
       title: const Text('Create project'),
-      description: const Text('Deploy your new project in one-click.'),
+      description: const Text('Deploy your new project in one click.'),
       footer: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -37,25 +37,27 @@ class CardProjectExample extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
+      child: UnaColumn(
+        gap: GapSize.md,
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('Name'),
-          const SizedBox(height: 6),
-          const TextField(placeholder: Text('Name of your project')),
-          const SizedBox(height: 16),
-          const Text('Framework'),
-          const SizedBox(height: 6),
-          Select<String>(
-            placeholder: const Text('Select'),
-            options: [
-              for (final entry in _frameworks.entries)
-                SelectOption(value: entry.key, child: Text(entry.value)),
-            ],
-            selectedOptionBuilder: (context, value) =>
-                Text(_frameworks[value]!),
-            onChanged: (value) {},
+          const InputDecorator(
+            label: Text('Name'),
+            child: TextField(placeholder: Text('Name of your project')),
+          ),
+          InputDecorator(
+            label: const Text('Framework'),
+            child: Select<String>(
+              placeholder: const Text('Select'),
+              options: [
+                for (final entry in _frameworks.entries)
+                  SelectOption(value: entry.key, child: Text(entry.value)),
+              ],
+              selectedOptionBuilder: (context, value) =>
+                  Text(_frameworks[value]!),
+              onChanged: (value) {},
+            ),
           ),
         ],
       ),

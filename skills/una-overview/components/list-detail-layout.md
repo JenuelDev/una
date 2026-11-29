@@ -4,7 +4,7 @@ A list and the detail of what is chosen in it. On a desktop they are side by sid
 
 ## Conversations
 
-Give it the `list`, the `detail` of the current choice — or null — and a `placeholder` for the desktop while nothing is chosen. On a phone, setting `detail` pushes it with the page route's transition and clearing it pops it; when the user goes back instead — the system back, a swipe from the edge on iOS — `onDetailClosed` is called, where you clear the choice. `resizable` lets the line between the two be dragged.
+Give it the `list`, the `detail` of the current choice — or null — and a `placeholder` for the desktop while nothing is chosen. On a phone, setting `detail` pushes it with the page route's transition and clearing it pops it; when the user goes back instead — the system back, a swipe from the edge on iOS — `onDetailClosed` is called, where you clear the choice. On a desktop the list is `listWidth` wide (360 by default), and `resizable` lets the line between the two be dragged.
 
 ```dart
 import 'package:flutter/widgets.dart';

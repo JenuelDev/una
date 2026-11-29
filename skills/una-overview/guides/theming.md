@@ -1,7 +1,7 @@
 # Theming
 
-One `ThemeData` drives every component: color scheme, radius, typography, and
-per-component overrides.
+One `ThemeData` drives every component: colour scheme, radius, typography
+and per-component overrides.
 
 ## Reading the theme
 
@@ -19,11 +19,10 @@ final formFactor = theme.formFactor; // FormFactor.desktop or .mobile
 final margins = theme.layoutTheme.pagePadding; // page margins, gaps
 ```
 
-Do not build a `ThemeData`, or call `copyWith` on one, in a `build` that
-runs often (a row, anything animated): each call re-derives some seventy
-component themes. Building the app's themes in its root widget is fine;
-themes compare by value. A subtree that needs a re-themed copy derives it
-once per ambient theme and keeps it.
+Build themes once (in the app's root widget is fine; they compare by
+value), never in a `build` that runs often: each `ThemeData(...)` or
+`copyWith` re-derives some seventy component themes
+([performance.md](performance.md)).
 
 ## Which colour to use
 
@@ -61,7 +60,7 @@ final author = Text(
 Never write a hex colour in a screen. A colour of your own goes in the
 scheme's `custom` map (below), so it switches with light and dark.
 
-## Color schemes
+## Colour schemes
 
 Seven schemes ship, each a light and a dark palette made from one ladder of
 lightness, so none is louder than another:
@@ -78,6 +77,9 @@ lightness, so none is louder than another:
 
 Each supplies the whole palette, every optional token included. With no
 `colorScheme`, `ThemeData` uses Slate in the theme's brightness.
+`ColorScheme.fromSeed(color, brightness:, neutral:)` builds a scheme of the
+same kind from one colour (its hue, tuned for contrast; `neutral` sets the
+greys).
 
 Charts draw in `chart1`…`chart5`, which every built-in scheme (and every
 `ColorScheme.fromSeed`) sets to `ChartPalette.green`. `ThemeData(chartPalette:
@@ -107,10 +109,8 @@ for (final scheme in ColorSchemes.values) {
 final forest = ColorScheme.fromName('forest', brightness: Brightness.dark);
 ```
 
-There is no `TealColorScheme`, `NeutralColorScheme`, `ZincColorScheme`,
-`StoneColorScheme`, `BlueColorScheme` or `AccentScheme` any more, and no
-`applyAccentScheme`. A brand colour is `applyAccent` (below); any other
-change is `copyWith`.
+There is no `AccentScheme` or `applyAccentScheme`: a brand colour is
+`applyAccent` (below); any other change is `copyWith`.
 
 ## An accent from one colour
 
@@ -125,7 +125,7 @@ ThemeData(
 ```
 
 It sets `primary`, a readable `primaryForeground`, the focus `ring` and the
-text `selection`. It also moves `tint`, `tintForeground` and
+text `selection` (unless `tintSelection: false`). It also moves `tint`, `tintForeground` and
 `accentBorder` when the colour has a contrast of at least 4.5:1 against
 both `background` and `card`. A colour too faint for that (a light yellow,
 or a dark navy on a dark page) leaves the tint alone, so give the dark
@@ -139,7 +139,7 @@ final dark = const OceanColorScheme.dark()
     .copyWith(tint: const Color(0xFF93B4FF));
 ```
 
-## Customizing a scheme
+## Customising a scheme
 
 A scheme is a value. Change any colour with `copyWith`, or where you
 construct it, and carry your own colours in the `custom` map so they lerp
@@ -162,7 +162,7 @@ final theme = ThemeData(
 final highlight = Theme.of(context).colorScheme.custom['highlight'];
 ```
 
-An extension keeps custom colors as convenient as the built-in ones:
+An extension keeps custom colours as convenient as the built-in ones:
 
 ```dart
 extension AppColors on ColorScheme {
@@ -178,7 +178,7 @@ dark mode on the stock colours.
 Every component has a theme slot on `ThemeData`: `primaryButtonTheme` (and
 `outlineButtonTheme`, `ghostButtonTheme`, ... per variant), `cardTheme`,
 `textFieldTheme`, `sheetTheme`, and so on. Values you pass are merged over what
-the style derives, so an override touches exactly the property you name:
+the style derives, so an override touches only the property you name:
 
 ```dart
 ThemeData(
@@ -190,12 +190,13 @@ ThemeData(
 
 ## Radius
 
-The theme carries one base radius, the `md` step of the scale. Everything else
-derives from it through the style: in the default style the base is 10 and the
-scale runs sm 6, md 10, lg 12, xl 16, 2xl 18, 3xl 20, 4xl 24 (`crisp`, `pebble`
-and `sharp` use a base of 8 and Tailwind's factors). Each component picks the step its style
-prescribes. Read the scale with `Theme.of(context).radii` (`radii.lg`,
-`radii.xl2`, `radii.full`).
+The theme carries one base radius, the `md` step of the scale; the other
+steps derive from it by the style's `radiusScale`. In `fluid` the base is 10
+and the scale runs sm 6, md 10, lg 12, xl 16, 2xl 18, 3xl 20, 4xl 24;
+`crisp`, `pebble` and `sharp` use a base of 8 and Tailwind's factors (6, 8,
+10, 14, 16, 24, 32). Each component picks the step its style prescribes.
+Read the scale with `Theme.of(context).radii` (`radii.lg`, `radii.xl2`,
+`radii.full`).
 
 ```dart
 ThemeData(
@@ -205,11 +206,10 @@ ThemeData(
 
 ## Menu appearance
 
-How menus look is a theme setting. `menuColorScheme` renders menu surfaces on
-another palette (pass the dark counterpart for the "Inverted" look).
-`menuTranslucent` is three-state: null follows the style (glass in `fluid`,
-solid in `crisp`, `pebble` and `sharp`), `true` is shadcn's blurred 70% finish, `false`
-keeps menus solid. `menuAccent: MenuAccent.bold` fills a highlighted row with
+`menuColorScheme` renders menu surfaces on another palette (pass the dark
+counterpart for the "Inverted" look). `menuTranslucent` is three-state: null
+follows the style (glass in `fluid`, solid in `crisp`, `pebble` and
+`sharp`), `true` is shadcn's blurred 70% finish, `false` keeps menus solid. `menuAccent: MenuAccent.bold` fills a highlighted row with
 the primary colour; it changes menus only, never the scheme's `accent`.
 
 ```dart
@@ -222,10 +222,9 @@ ThemeData(
 
 ## Focus rings
 
-Focus is shown as an outward ring, only for keyboard focus. Set
-`disableSecondaryBorder: true` to switch to the alternative treatment: a 2px
-border inside the control, which keeps focus visible where an outward ring would
-be clipped.
+Focus is shown as an outward ring, only for keyboard focus.
+`disableSecondaryBorder: true` switches to a 2px border inside the control,
+which stays visible where an outward ring would be clipped.
 
 ```dart
 ThemeData(
@@ -244,21 +243,19 @@ final theme = ThemeData(
 );
 ```
 
-`UnaApp` switches between `theme` and `darkTheme` (and any other
-theme change) with one rebuild and a cross-fade of the previous frame
-(`CrossFadeTheme`), not a per-frame interpolation. Keep themes equal when
-nothing changed: build them once, not in `build`, so the app is not
-rebuilt and re-faded for nothing.
+`UnaApp` switches between `theme` and `darkTheme` (and any other theme
+change) with one rebuild and a cross-fade of the previous frame
+(`CrossFadeTheme`), not a per-frame interpolation; an unequal theme per
+build is a rebuild and a fade for nothing.
 
 ## Interop with Material and Cupertino
 
 `package:una/una.dart` does not import Material, and Cupertino only
 through its Liquid Glass adapter ([liquid-glass.md](liquid-glass.md)). To use
-their widgets in a una app, import `package:una/material.dart` too and
-wrap the app in a `UnaMaterial`. It derives a Material theme from the
-una theme (Cupertino widgets read theirs from it), adds a transparent
-`Material`, and adds the Material and Cupertino localizations when no ancestor
-provides them:
+their widgets in a una app, import `package:una/material.dart` and wrap the
+app in a `UnaMaterial`: it derives a Material theme from the una theme
+(Cupertino widgets read theirs from it), adds a transparent `Material` and
+the Material and Cupertino localizations when no ancestor provides them:
 
 ```dart
 import 'package:una/una.dart';

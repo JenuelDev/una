@@ -63,7 +63,7 @@ class _SidebarSubmenuExampleState extends State<SidebarSubmenuExample> {
               ),
             ],
           ),
-          child: Center(child: Text(selected)),
+          body: Center(child: Text(selected)),
         ),
       ),
     );

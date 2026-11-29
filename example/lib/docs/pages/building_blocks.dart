@@ -15,10 +15,10 @@ final buildingBlocksDoc = ComponentDoc(
   slug: _slug,
   title: 'Building Blocks',
   description:
-      'The pieces the components are made of, exported for the control the '
-      'library does not have: press and focus behaviour, the glass filter, '
-      'shadows, haptics, and the two things a layout asks the theme and the '
-      'screen.',
+      'The pieces the components are made of, exported for building a '
+      'control the library does not have: press and focus behaviour, the '
+      'glass filter, shadows, haptics, the screen edges the bars cover, and '
+      'the form factor.',
   body: (context) => DocProse(
     children: [
       const DocParagraph(
@@ -123,7 +123,8 @@ final buildingBlocksDoc = ComponentDoc(
             'a form section waiting on a switch, a toolbar while a save is '
             'in flight. While `enabled` is false the subtree absorbs '
             'pointers, is excluded from focus traversal and is drawn at '
-            '`ThemeData.disabledOpacity` (or `disabledOpacity`). '
+            '`ThemeData.disabledOpacity` (0.5 by default) or its own '
+            '`disabledOpacity`. '
             '`showForbiddenCursor` adds the not-allowed cursor.',
           ),
         ],
@@ -254,9 +255,9 @@ final buildingBlocksDoc = ComponentDoc(
         title: 'Haptics',
         children: [
           DocParagraph(
-            'The controls that tick on a phone, the wheel, a slider\'s '
+            'The controls that tick on a phone (the wheel, a slider\'s '
             'stops and ends, a switch, a segment under a sliding finger, '
-            'the board, all ask through `Haptics`. Call it from your own '
+            'the board) all ask through `Haptics`. Call it from your own '
             'controls and they follow the same three rules: only Android '
             'and iOS tick, never the web or the desktop; '
             '`ThemeData(haptics: false)` silences everything below that '
@@ -337,7 +338,7 @@ UnaApp(theme: ThemeData(haptics: false), home: const Home());''',
           DocParagraph(
             'Sizes follow the form factor by themselves, through the '
             'component themes and the gap scale. `FormFactorBuilder` is '
-            'for the screen that is arranged differently on a phone: a '
+            'for a screen that is arranged differently on a phone: a '
             'list beside its detail on a desktop, one after the other on a '
             'phone. It reads `Theme.of(context).formFactor`, never the '
             'window width, so it follows a pinned form factor and a '

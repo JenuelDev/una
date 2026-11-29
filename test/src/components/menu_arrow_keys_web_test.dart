@@ -100,7 +100,7 @@ void main() {
       items: [
         const MenuLabel(child: Text('View')),
         MenuCheckboxItem(
-          checked: true,
+          value: true,
           onChanged: (_) {},
           child: const Text('Grid'),
         ),

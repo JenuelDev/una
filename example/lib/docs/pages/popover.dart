@@ -16,7 +16,7 @@ final popoverDoc = ComponentDoc(
       id: 'popover_arrow',
       title: 'With an arrow',
       description:
-          'showArrow adds a tip that points at the trigger. It rides the '
+          '`showArrow` adds a tip that points at the trigger. It rides the '
           'edge that faces the trigger — the anchor decides which — and '
           'keeps pointing at it when the popover is pushed in from the edge '
           'of the window.',

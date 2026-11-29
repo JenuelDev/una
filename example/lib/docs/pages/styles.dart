@@ -9,12 +9,12 @@ final stylesDoc = ComponentDoc(
   body: (context) => const DocProse(
     children: [
       DocParagraph(
-        'Styles are not color variations. Each one is a full set of '
+        'Styles are not colour variations. Each one is a full set of '
         'measurements: control heights and padding, the radius of every '
         'kind of surface, the type roles (title, label, body, caption, '
         'field), the shadows, and how translucent cards and bars are. '
         'Buttons, fields, menu rows, cards, sliders and switches all move '
-        'together when the style changes. Color is a separate choice; see '
+        'together when the style changes. Colour is a separate choice; see '
         'Theming.',
       ),
       DocSection(
@@ -44,9 +44,11 @@ ThemeData(
           DocParagraph(
             '`crisp`, `pebble` and `sharp` are made from three of the '
             "styles of shadcn/ui (Nova, Maia and Lyra), measured from its "
-            'CSS. `fluid` is the '
-            "package's own, measured from the designs of Demo, the app at "
-            '`https://vlidholt.github.io/una_demo/`.',
+            "CSS. `fluid` is the package's own, measured from the designs "
+            'of the five demo apps — Una Social, Una Cowork, Una Banking, '
+            'Una Dating and Una Scaffolding — live at '
+            '`https://docs.serverpod.dev/una_social/` and the matching '
+            'addresses for the others.',
           ),
           DocParagraph(
             'Try them live: open the theme editor with the paintbrush '
@@ -111,8 +113,8 @@ ThemeData(
         title: 'Glass',
         children: [
           DocParagraph(
-            'Translucency belongs to the style, not to the color scheme. '
-            'The scheme holds the solid `card` and `bar` colors; the '
+            'Translucency belongs to the style, not to the colour scheme. '
+            'The scheme holds the solid `card` and `bar` colours; the '
             'style holds `cardOpacity`, `barOpacity`, `glassOpacity`, '
             '`glassBlur` and `glassSaturation`, with a dark override for '
             'each opacity. An opaque style such as `crisp` pays for no '

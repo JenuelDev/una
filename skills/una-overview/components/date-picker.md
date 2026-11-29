@@ -37,7 +37,7 @@ class _DatePickerSingleExampleState extends State<DatePickerSingleExample> {
 
 ## A range
 
-`DateRangePicker` holds a `DateTimeRange`. `minDays` and `maxDays` bound its length. The popover stays open until the range has both its days.
+`DateRangePicker` holds a `DateTimeRange`; `minDays` and `maxDays` bound its length. The popover stays open until the range has both its days.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -70,7 +70,7 @@ class _DatePickerRangeExampleState extends State<DatePickerRangeExample> {
 
 ## In a sheet: calendar and wheels
 
-`PickerPresentation.sheet` shows on any screen what a phone gets. On the calendar a tap is the choice; `DatePickerMode.wheel` turns a draft that Done reports.
+`PickerPresentation.sheet` shows on any screen what a phone gets. On the calendar a tap is the choice; with `DatePickerMode.wheel` the wheels turn a draft that Done reports and Cancel drops.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -160,7 +160,7 @@ class _DatePickerWheelsExampleState extends State<DatePickerWheelsExample> {
 
 ## Another trigger
 
-The trigger is a field, to sit among the fields of a form; `variant` makes it that button instead, and `triggerBuilder` any other control. The calendar inside is configured on the picker too: `captionLayout`, `numberOfMonths`, `weekStartsOn`, `showWeekNumbers`, `selectableDayPredicate` and `calendarTheme`.
+The trigger is a field by default, to sit among the fields of a form; `variant` makes it a button, and `triggerBuilder` any other control. The calendar inside is set on the picker too: `captionLayout`, `numberOfMonths`, `weekStartsOn`, `showWeekNumbers`, `selectableDayPredicate` and `calendarTheme`.
 
 ```dart
 import 'package:flutter/widgets.dart';

@@ -62,14 +62,12 @@ final scaffoldDoc = ComponentDoc(
           '`drawer` and `endDrawer` take any widget and open as modal '
           'panels from the start and end edges, at most 360 wide. An '
           '`AppBar` in the scaffold shows the menu button by itself; '
-          '`Scaffold.of(context).openDrawer()` or a '
-          '`GlobalKey<ScaffoldState>` opens one from anywhere else. On a '
-          'touch screen a drag from the edge pulls the drawer out under '
-          'the finger — only while the page cannot be popped, since that '
-          'edge is otherwise the way back. A tap on the scrim, Escape '
-          'and the system back gesture close it, and so does swiping it '
-          'back to its edge: with a finger or a mouse, from the panel or '
-          'the scrim beside it, or with two fingers on a Mac\'s trackpad. '
+          'elsewhere call `Scaffold.of(context).openDrawer()` or use a '
+          '`GlobalKey<ScaffoldState>`. On a touch screen a drag from the '
+          'edge pulls the drawer out, but only while the page cannot be '
+          'popped, since that edge is otherwise the way back. A tap on the '
+          'scrim, Escape, the system back gesture and a swipe back to its '
+          'edge (finger, mouse or two fingers on a trackpad) close it. '
           '`onDrawerChanged` reports each change.',
       minPreviewHeight: 620,
       padding: const EdgeInsets.all(24),
@@ -145,11 +143,12 @@ final scaffoldDoc = ComponentDoc(
           '`mobileActions`. `layout` overrides the choice, or asks for '
           'the third: `NavigationLayout.rail` puts the destinations down '
           'the start edge under the app bar, an icon over a small label, '
-          'for a tablet (Tablet here). A '
-          'destination can opt out of a bar: Notifications is '
+          'for a tablet (the Tablet frame here). A destination can opt out of a bar: Notifications is '
           '`showInBottomBar: false` here, and is reached from the bell '
           'instead. The body is a `DestinationStack`: scroll a page, '
-          'visit another, and come back to where you were.',
+          'visit another, and come back to where you were. It is the '
+          "app's `Scaffold`, so it takes the same `drawer`, `endDrawer`, "
+          '`floatingActionButton`, `banner`, `footer` and `bottomSheet`.',
       minPreviewHeight: 560,
       padding: const EdgeInsets.all(16),
       builder: (_) => const ScaffoldNavigationExample(),

@@ -9,18 +9,18 @@ class ChatBubbleTypingExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: const Column(
+      child: const UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        gap: GapSize.md,
         children: [
           ChatBubble(
             direction: ChatBubbleDirection.outgoing,
             child: Text('Can I quote it in the deck?'),
           ),
-          Row(
+          UnaRow(
             crossAxisAlignment: CrossAxisAlignment.end,
-            spacing: 8,
+            gap: GapSize.sm,
             children: [
               Avatar(
                 'assets/images/avatar_omar_rahimi.jpg',

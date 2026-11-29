@@ -16,7 +16,8 @@ final glassDoc = ComponentDoc(
       title: 'Regular and strong',
       description:
           '`level` picks how much of the backdrop shows through. Use '
-          '`GlassLevel.strong` for a surface that carries text.',
+          '`GlassLevel.strong` for a surface that carries text, and '
+          '`GlassLevel.bar` for a panel that should match the bottom bar.',
       minPreviewHeight: 320,
       builder: (_) => const GlassLevelsExample(),
     ),
@@ -58,9 +59,10 @@ final glassDoc = ComponentDoc(
               [
                 '`Card`',
                 'Content on the page. Translucent in the default style but '
-                    'never blurred, so a page of them costs nothing per '
-                    'frame; it has a title, description and footer, and '
-                    'padding from the theme.',
+                    'not blurred (unless the style sets `cardBlur`), so a '
+                    'page of them costs nothing per frame. It has a title, '
+                    'description and footer, and padding from the theme.',
+
                 'A post, a settings group, a stat, a form: anything that '
                     'scrolls with the page.',
               ],

@@ -60,12 +60,12 @@ class _ContextMenuBasicExampleState extends State<ContextMenuBasicExample> {
         ),
         const MenuDivider(),
         MenuCheckboxItem(
-          checked: bookmarks,
+          value: bookmarks,
           onChanged: (value) => setState(() => bookmarks = value),
           child: const Text('Show Bookmarks Bar'),
         ),
         MenuCheckboxItem(
-          checked: fullUrls,
+          value: fullUrls,
           onChanged: (value) => setState(() => fullUrls = value),
           child: const Text('Show Full URLs'),
         ),

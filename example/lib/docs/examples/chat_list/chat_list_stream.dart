@@ -65,10 +65,10 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        gap: GapSize.md,
         children: [
           SizedBox(
             height: 320,

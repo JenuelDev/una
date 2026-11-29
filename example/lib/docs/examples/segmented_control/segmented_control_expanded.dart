@@ -31,7 +31,7 @@ class _SegmentedControlExpandedExampleState
             label: 'Billing period',
             container: true,
             child: SegmentedControl<String>(
-              expand: true,
+              expands: true,
               enabled: !locked,
               value: plan,
               onChanged: (value) => setState(() => plan = value),

@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
 /// `showLabels` puts each destination's label under its icon, floating or
-/// docked. The bar is one line of the label taller.
+/// docked. The bar is no taller for them.
 class NavigationBarLabelsExample extends StatefulWidget {
   const NavigationBarLabelsExample({super.key});
 

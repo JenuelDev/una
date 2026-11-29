@@ -44,11 +44,11 @@ class MouseCursorProvider extends StatefulWidget {
   final MouseCursorController? controller;
 
   @override
-  State<MouseCursorProvider> createState() => MouseCursorProviderState();
+  State<MouseCursorProvider> createState() => _MouseCursorProviderState();
 }
 
 /// The state of a [MouseCursorProvider].
-class MouseCursorProviderState extends State<MouseCursorProvider> {
+class _MouseCursorProviderState extends State<MouseCursorProvider> {
   MouseCursorController? _internalController;
 
   /// The controller in use: [MouseCursorProvider.controller], or an

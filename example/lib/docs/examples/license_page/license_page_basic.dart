@@ -12,10 +12,10 @@ class LicensePageBasicExample extends StatelessWidget {
       // read from Flutter's LicenseRegistry.
       onPressed: () => showLicensePage(
         context: context,
-        applicationName: 'Demo',
+        applicationName: 'Una Social',
         applicationVersion: '2.4.0',
         applicationIcon: const PhosphorIcon(PhosphorIconsFill.circlesThree),
-        applicationLegalese: '© 2026 Demo Labs',
+        applicationLegalese: '© 2026 Una Social',
       ),
       child: const Text('Open source licenses'),
     );

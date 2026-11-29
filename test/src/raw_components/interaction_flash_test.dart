@@ -87,7 +87,7 @@ void main() {
     expectMonotone(await sampler.record(tester, at), reason: '$name leave');
   }
 
-  group('AnimatedFill.lerp', () {
+  group('lerpColorThroughAlpha', () {
     test('is a cross-fade: linear in what is seen over any backdrop', () {
       const a = Color(0xe6ffffff); // white glass
       const b = Color(0x0b193c4a); // a 4% dark wash
@@ -99,7 +99,7 @@ void main() {
         final from = rgbOf(over(a, backdrop));
         final to = rgbOf(over(b, backdrop));
         for (final t in [.1, .25, .5, .75, .9]) {
-          final seen = rgbOf(over(AnimatedFill.lerp(a, b, t)!, backdrop));
+          final seen = rgbOf(over(lerpColorThroughAlpha(a, b, t)!, backdrop));
           for (var c = 0; c < 3; c++) {
             expect(
               seen[c],
@@ -125,19 +125,19 @@ void main() {
     test('a transparent or null end only fades', () {
       const accent = Color(0xffeaf4f6);
       for (final from in const [Color(0x00000000), null]) {
-        final half = AnimatedFill.lerp(from, accent, .5)!;
+        final half = lerpColorThroughAlpha(from, accent, .5)!;
         expect(half.a, closeTo(.5, .01));
         expect(rgbOf(half), rgbOf(accent));
       }
-      expect(AnimatedFill.lerp(null, null, .5), isNull);
-      expect(AnimatedFill.lerp(accent, null, 1)!.a, 0);
+      expect(lerpColorThroughAlpha(null, null, .5), isNull);
+      expect(lerpColorThroughAlpha(accent, null, 1)!.a, 0);
     });
 
     test('returns its ends exactly', () {
       const a = Color(0x80112233);
       const b = Color(0xff445566);
-      expect(AnimatedFill.lerp(a, b, 0)!.toARGB32(), a.toARGB32());
-      expect(AnimatedFill.lerp(a, b, 1)!.toARGB32(), b.toARGB32());
+      expect(lerpColorThroughAlpha(a, b, 0)!.toARGB32(), a.toARGB32());
+      expect(lerpColorThroughAlpha(a, b, 1)!.toARGB32(), b.toARGB32());
     });
   });
 

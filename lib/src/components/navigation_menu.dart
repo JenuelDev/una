@@ -21,8 +21,8 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/content_switch.dart';
 import 'package:una/src/utils/debug_check.dart';
+import 'package:una/src/utils/early_escape.dart';
 import 'package:una/src/utils/moving_indicator.dart';
-import 'package:una/src/utils/route_on_top.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/spring_size.dart';
 
@@ -217,7 +217,15 @@ class _NavigationMenuState extends State<NavigationMenu>
   Timer? _closeTimer;
   int? _hovered;
   bool _overPanel = false;
-  bool _listeningForEscape = false;
+
+  /// Escape, while a panel is open and the focus is where the popover's
+  /// own binding cannot hear it: on the row, or nowhere near the menu when
+  /// the pointer opened the panel.
+  late final _escape = EarlyEscape(
+    owner: this,
+    shouldDismiss: () => _open != null && !_panelNode.hasFocus,
+    onDismiss: _close,
+  );
 
   @override
   void initState() {
@@ -247,7 +255,7 @@ class _NavigationMenuState extends State<NavigationMenu>
   void dispose() {
     _openTimer?.cancel();
     _closeTimer?.cancel();
-    _listenForEscape(false);
+    _escape.listen(false);
     _popover
       ..removeListener(_onPopoverChanged)
       ..dispose();
@@ -308,7 +316,7 @@ class _NavigationMenuState extends State<NavigationMenu>
 
   /// The popover closed by itself: Escape with the focus in the panel.
   void _onPopoverChanged() {
-    _listenForEscape(_popover.isOpen);
+    _escape.listen(_popover.isOpen);
     if (!_popover.isOpen && _open != null) {
       final trigger = _nodes[_open!];
       _close();
@@ -447,35 +455,6 @@ class _NavigationMenuState extends State<NavigationMenu>
       }
     });
     SchedulerBinding.instance.ensureVisualUpdate();
-  }
-
-  /// Escape, while a panel is open and the focus is where the popover's
-  /// own binding cannot hear it: on the row, or nowhere near the menu when
-  /// the pointer opened the panel.
-  void _listenForEscape(bool listen) {
-    if (listen == _listeningForEscape) return;
-    _listeningForEscape = listen;
-    if (listen) {
-      FocusManager.instance.addEarlyKeyEventHandler(_onEarlyKey);
-    } else {
-      FocusManager.instance.removeEarlyKeyEventHandler(_onEarlyKey);
-    }
-  }
-
-  KeyEventResult _onEarlyKey(KeyEvent event) {
-    if (event is! KeyDownEvent ||
-        event.logicalKey != LogicalKeyboardKey.escape ||
-        _open == null ||
-        _panelNode.hasFocus ||
-        !mounted ||
-        // An early handler hears the key wherever the focus is: under a
-        // dialog, or in a part of the tree that is not shown, the key is
-        // someone else's.
-        !isShownOnTop(context)) {
-      return KeyEventResult.ignored;
-    }
-    _close();
-    return KeyEventResult.handled;
   }
 
   // --- Where the panel is --------------------------------------------------

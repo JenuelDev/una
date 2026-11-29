@@ -18,15 +18,15 @@ class ChatBubbleConversationExample extends StatelessWidget {
             showTail: false,
             child: Text('Morning! Did the research summary come through?'),
           ),
-          SizedBox(height: 4),
+          Gap.xs(),
           ChatBubble(child: Text('I sent it late last night.')),
-          SizedBox(height: 12),
+          Gap.md(),
           ChatBubble(
             direction: ChatBubbleDirection.outgoing,
             showTail: false,
             child: Text('It did, thank you.'),
           ),
-          SizedBox(height: 4),
+          Gap.xs(),
           ChatBubble(
             direction: ChatBubbleDirection.outgoing,
             child: Text(

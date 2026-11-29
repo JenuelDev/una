@@ -910,14 +910,6 @@ final styleFields = <StyleField>[
     write: (t, v) => t.copyWith(tabPaddingY: v as double),
   ),
   StyleField(
-    name: 'accordionTitlePaddingY',
-    group: StyleFieldGroup.navigation,
-    kind: StyleFieldKind.number,
-    doc: 'Vertical padding of an accordion\'s title row.',
-    read: (t) => t.accordionTitlePaddingY,
-    write: (t, v) => t.copyWith(accordionTitlePaddingY: v as double),
-  ),
-  StyleField(
     name: 'alertRadius',
     group: StyleFieldGroup.surfaces,
     kind: StyleFieldKind.radius,

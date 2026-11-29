@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:una/src/components/digit_segment.dart';
 import 'package:una/src/components/input_decorator.dart';
 import 'package:una/src/components/select.dart';
 import 'package:una/src/components/text_field.dart';
@@ -258,9 +259,9 @@ class TimeField extends StatefulWidget {
 }
 
 class _TimeFieldState extends State<TimeField> {
-  final _hour = _TimeTextController(max: 23);
-  final _minute = _TimeTextController();
-  final _second = _TimeTextController();
+  final _hour = DigitSegmentController(digits: 2, max: 23);
+  final _minute = DigitSegmentController(digits: 2, max: 59);
+  final _second = DigitSegmentController(digits: 2, max: 59);
   DayPeriod? _period;
 
   /// The time the fields spell: what was last reported, or given by the
@@ -420,7 +421,7 @@ class _TimeFieldState extends State<TimeField> {
   /// Steps the number in [controller] by [by], wrapping at its ends: the
   /// hours from 0 to 23 (1 to 12 on the 12-hour clock), the minutes and
   /// seconds from 0 to 59. An empty field starts from the time it is now.
-  void _step(_TimeTextController controller, int by) {
+  void _step(DigitSegmentController controller, int by) {
     final now = TimeOfDay.now();
     final current = int.tryParse(controller.text);
     final int next;
@@ -444,7 +445,7 @@ class _TimeFieldState extends State<TimeField> {
   /// move between the fields, and Backspace in an empty one goes on
   /// deleting in the one before.
   KeyEventResult _onKey(
-    _TimeTextController controller,
+    DigitSegmentController controller,
     FocusNode node,
     KeyEvent event,
   ) {
@@ -518,7 +519,7 @@ class _TimeFieldState extends State<TimeField> {
 
     Widget unit({
       required String label,
-      required _TimeTextController controller,
+      required DigitSegmentController controller,
       required FocusNode node,
       required bool last,
     }) {
@@ -705,7 +706,7 @@ class _TimeUnitField extends StatelessWidget {
   final Widget? label;
   final String semanticLabel;
   final KeyEventResult Function(KeyEvent event) onKey;
-  final _TimeTextController controller;
+  final DigitSegmentController controller;
   final FocusNode focusNode;
   final bool autofocus;
   final double gap;
@@ -775,60 +776,5 @@ class _TimeUnitField extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-/// The text of one number field: at most two digits, held between 0 and
-/// [max], shown with a leading zero.
-class _TimeTextController extends TextEditingController {
-  _TimeTextController({this.max = 59});
-
-  /// The largest number the field takes.
-  int max;
-
-  @override
-  TextSpan buildTextSpan({
-    required BuildContext context,
-    TextStyle? style,
-    required bool withComposing,
-  }) {
-    final number = int.tryParse(value.text);
-    if (number == null) return const TextSpan();
-    return TextSpan(
-      style: style,
-      children: [
-        if (value.text.length == 1) const TextSpan(text: '0'),
-        TextSpan(text: text),
-      ],
-    );
-  }
-
-  @override
-  set text(String newText) {
-    value = value.copyWith(
-      text: _adjust(newText),
-      selection: const TextSelection.collapsed(offset: -1),
-      composing: TextRange.empty,
-    );
-  }
-
-  @override
-  set value(TextEditingValue newValue) {
-    final text = _adjust(newValue.text);
-    super.value = TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
-    );
-  }
-
-  /// A third digit typed into a full field starts a new number; anything
-  /// that is not a number empties the field; a number over [max] is [max].
-  String _adjust(String text) {
-    var adjusted = text;
-    if (adjusted.length == 3) adjusted = adjusted.substring(2);
-    final number = int.tryParse(adjusted);
-    if (number == null) return '';
-    if (number > max) return max.toString();
-    return adjusted;
   }
 }

@@ -35,35 +35,42 @@ final liquidGlassDoc = ComponentDoc(
       const DocSection(
         title: 'What switches',
         children: [
+          DocBullets(
+            items: [
+              'Navigation chrome. On a phone or a tablet, `AppBar` has no '
+                  'fill or edge of its own: the page under it is blurred '
+                  'more the nearer the top and faded into the page colour, '
+                  'with a leading button and the actions on glass '
+                  'capsules. A desktop\'s top bar stays solid. Also the '
+                  'floating `BottomNavigationBar` and `NavigationScaffold`\'s '
+                  'bottom bar and rail, `Toolbar`, and a glass '
+                  '`FloatingActionButton`.',
+              'Floating surfaces: popovers, menus, a select\'s list, '
+                  '`Command` in a dialog, `Dialog`, `Sheet`, toasts and '
+                  '`Glass`.',
+              'Lens controls, flat at rest and a lens under the finger: '
+                  '`Switch`, `Slider` and `SegmentedControl`.',
+            ],
+          ),
           DocParagraph(
-            'Navigation chrome: on a phone or a tablet, `AppBar` (no fill '
-            'and no edge of its own: the page that scrolls under it is '
-            'blurred more the nearer the top and faded into the page '
-            'colour; a leading button and the actions on glass capsules, a '
-            'logo bare). A desktop\'s top bar stays solid. The floating '
-            '`BottomNavigationBar` and `NavigationScaffold`\'s bottom bar, '
-            '`Toolbar`, `NavigationScaffold`\'s rail and a glass '
-            '`FloatingActionButton`. '
-            'Floating surfaces: popovers, menus, a select\'s list, '
-            '`Command` in a dialog, `Dialog`, `Sheet`, toasts and `Glass`. '
-            'Lens controls, which are flat at rest and become a lens under '
-            'the finger: `Switch`, `Slider` and `SegmentedControl`. '
             'Tooltips stay frosted: neither iOS nor macOS draws them in '
             'glass.',
           ),
           DocParagraph(
             'On a phone or a tablet a `DropdownMenu` morphs out of the button '
-            'that opens it on a spring, and gathers back into it when it '
-            'closes: the package\'s own menu, opened and closed by the '
-            'Una kit `PopoverController`. A desktop menu, a right-click or '
-            'long-press menu and a submenu are Una kit popovers on glass.',
+            'that opens it on a spring and gathers back into it when it '
+            'closes, still driven by a `PopoverController`. A desktop menu, '
+            'a right-click or long-press menu and a submenu are Una kit '
+            'popovers on glass.',
           ),
           DocParagraph(
-            'Each of those has a `liquidGlass` field on its component theme '
-            'that decides for it alone, over the theme: '
+            'A component theme\'s `liquidGlass` field decides for that '
+            'component alone, over the theme: '
             '`ThemeData(appBarTheme: AppBarTheme(liquidGlass: '
             'LiquidGlassMode.never))` keeps a frosted app bar in a Liquid '
-            'Glass app.',
+            'Glass app. Menus and selects follow `PopoverTheme`\'s, '
+            '`SegmentedControl` follows `TabsTheme`\'s, and `Toolbar` '
+            'follows `BottomNavigationBarTheme`\'s.',
           ),
         ],
       ),
@@ -93,9 +100,10 @@ final liquidGlassDoc = ComponentDoc(
             'for the life of the app.',
           ),
           DocParagraph(
-            'The glass is tinted from your colour scheme\'s bar colour. '
-            '`LiquidGlassTheme` passes the rest on to the package: `style` '
-            '(`GlassStyle.ios27`, the default, or `ios26`), `quality` '
+            'The glass is tinted from your colour scheme\'s bar colour '
+            '(`tintFromColorScheme: false` keeps the package\'s neutral '
+            'tint). `LiquidGlassTheme` passes the rest on to the package: '
+            '`style` (`GlassStyle.ios27`, the default, or `ios26`), `quality` '
             '(`premium`, `standard` or `minimal`), `adaptiveQuality`, and '
             '`light` and `dark` `GlassThemeSettings` for any of its '
             'material settings — thickness, blur, refraction, light, rim.',
@@ -104,7 +112,7 @@ final liquidGlassDoc = ComponentDoc(
             'A `Glass` panel keeps its own material on Liquid Glass: the '
             'tint of its `level`, and the blur and saturation of the '
             'theme\'s `GlassTheme`, with the rim, light and refraction '
-            'of Liquid Glass on top. A panel that carries text reads the '
+            'of Liquid Glass on top, so a panel that carries text reads the '
             'same either way.',
           ),
         ],
@@ -131,21 +139,21 @@ final liquidGlassDoc = ComponentDoc(
             'On the web and under Skia the package draws a lighter version '
             'of the same glass by itself: blur, rim and highlights without '
             'refraction, and a uniform blur where the top edge would be '
-            'graduated. There a phone\'s top bar is solid instead: the bar '
-            'colour with its hairline, no blur and no capsules. Una kit '
-            'gives menus, popovers and '
-            'dialogs a stronger blur, a lighter body and a hairline edge, '
-            'so they read over a white page and a busy one. When the system '
-            'asks for more contrast, Una kit '
-            'draws its frosted glass instead '
+            'graduated. In a browser a phone\'s top bar is solid instead: '
+            'the bar colour with its hairline, no blur and no capsules '
+            '(`LiquidGlassTheme.webScrollEdge` draws the soft edge there '
+            'too, at a cost in frames). Menus, popovers and dialogs get a '
+            'stronger blur, a lighter body and a hairline edge, so they '
+            'read over a white page and a busy one. When the system asks '
+            'for more contrast, Una kit draws its frosted glass instead '
             '(`LiquidGlassTheme.respectSystemAccessibility`).',
           ),
           DocParagraph(
             'To preview Liquid Glass anywhere, set the theme editor\'s '
             'Liquid Glass to On (`LiquidGlassMode.always`). Every component '
-            'switches as it would on an iPhone, but a browser on any '
-            'system, Windows and Linux draw the package\'s lighter tier: no '
-            'refraction or chromatic edges. Android on Impeller draws the '
+            'switches as it would on an iPhone. A browser on any system, '
+            'Windows and Linux draw the package\'s lighter tier, without '
+            'refraction or chromatic edges; Android on Impeller draws the '
             'full material.',
           ),
           DocParagraph(

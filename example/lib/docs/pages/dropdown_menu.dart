@@ -6,15 +6,18 @@ final dropdownMenuDoc = ComponentDoc(
   slug: 'dropdown_menu',
   title: 'Dropdown Menu',
   description:
-      'A menu that opens from a trigger. It flips to stay on screen, scrolls '
-      'when long, and supports keyboard navigation and type-ahead.',
+      'A menu that opens from a trigger, below it and aligned to its '
+      'start, flipping to stay on screen. `builder` builds the trigger '
+      'with the menu\'s controller. It takes a `ContextMenu`\'s items, '
+      'scrolls when long, and answers the arrow keys and type-ahead.',
   examples: [
     ComponentExample(
       id: 'dropdown_menu_basic',
       title: 'Default',
       description:
-          'A label, shortcuts written the way the platform writes them, a '
-          'submenu and a destructive row.',
+          'A label, a submenu, a `destructive` row and `MenuShortcut`s, '
+          'written the way the platform writes them (⌘ on Apple '
+          'platforms, Ctrl elsewhere).',
       minPreviewHeight: 320,
       builder: (_) => const DropdownMenuBasicExample(),
     ),
@@ -24,8 +27,8 @@ final dropdownMenuDoc = ComponentDoc(
       description:
           'Checkable rows are controlled. A click toggles one and closes the '
           'menu like any row; Space toggles it and keeps the menu open, so '
-          'several can be set in one visit. Every row of the menu keeps the '
-          'column of the check marks free and the labels line up.',
+          'several can be set in one visit. Every row keeps the check '
+          'column free, so the labels line up.',
       minPreviewHeight: 380,
       builder: (_) => const DropdownMenuCheckableExample(),
     ),

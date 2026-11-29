@@ -282,7 +282,8 @@ class AccordionItem<T> extends StatefulWidget {
 
   /// {@template AccordionItem.titleStyle}
   /// Style for the title text, overrides theme default if provided.
-  /// Controls font size, weight, and other text properties of the [title].
+  /// Controls font size, weight, and other text properties of the
+  /// [AccordionItem.title].
   /// {@endtemplate}
   final TextStyle? titleStyle;
 

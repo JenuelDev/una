@@ -7,8 +7,8 @@ final checkboxDoc = ComponentDoc(
   slug: 'checkbox',
   title: 'Checkbox',
   description:
-      'A control that allows the user to toggle between checked and not '
-      'checked.',
+      'A box the user checks and unchecks, with an optional `label` and '
+      '`description` beside it.',
   examples: [
     ComponentExample(
       id: 'checkbox_basic',
@@ -18,6 +18,9 @@ final checkboxDoc = ComponentDoc(
     ComponentExample(
       id: 'checkbox_disabled',
       title: 'Disabled',
+      description:
+          '`enabled: false`, or a null `onChanged`, dims the box and takes '
+          'it out of the Tab order.',
       builder: (_) => const CheckboxDisabledExample(),
     ),
     ComponentExample(

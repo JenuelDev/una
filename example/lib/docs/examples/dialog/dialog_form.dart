@@ -36,15 +36,15 @@ class DialogFormExample extends StatelessWidget {
               ),
             ],
             style: DialogTheme(crossAxisAlignment: CrossAxisAlignment.stretch),
-            child: Container(
+            child: SizedBox(
               width: 375,
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Column(
+              child: UnaColumn(
                 mainAxisSize: MainAxisSize.min,
-                spacing: 16,
+                gap: GapSize.lg,
                 children: [
                   for (final field in _profile)
-                    Row(
+                    UnaRow(
+                      gap: GapSize.lg,
                       children: [
                         Expanded(
                           child: Text(
@@ -53,7 +53,6 @@ class DialogFormExample extends StatelessWidget {
                             style: theme.textTheme.small,
                           ),
                         ),
-                        const SizedBox(width: 16),
                         Expanded(
                           flex: 3,
                           child: TextField(initialValue: field.value),

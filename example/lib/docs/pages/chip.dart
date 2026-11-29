@@ -11,10 +11,10 @@ final chipDoc = ComponentDoc(
   description:
       'A compact pill for a filter, a choice or a tag. With `onSelected` '
       'it toggles, with `onPressed` it is a button, and with neither it '
-      'is a static tag. Its height follows the form factor. `onDeleted` '
-      'adds a cross that removes it, `showCheckmark` a check while it is '
-      'selected, and `ChipGroup` holds the chosen chip (`ChipGroup.multiple` '
-      'the chosen set).',
+      'is a static tag. A chip that can be tapped is 32 high on a desktop '
+      'and 36 on a phone; a static tag keeps the desktop height. '
+      '`ChipGroup` holds the chosen chip, `ChipGroup.multiple` the chosen '
+      'set.',
   examples: [
     ComponentExample(
       id: 'chip_filters',
@@ -48,23 +48,21 @@ final chipDoc = ComponentDoc(
       title: 'A group',
       description:
           '`ChipGroup.multiple` is controlled: `values` is the chosen set '
-          'and `onValuesChanged` reports the set a tap would make. It is '
-          'one Tab '
-          'stop; the arrow keys, Home and End move between its chips. '
-          '`showCheckmark` marks the chosen ones.',
+          'and `onValuesChanged` reports the set a tap would make. The '
+          'group is one Tab stop; the arrow keys, Home and End move between '
+          'its chips. `showCheckmark` marks the chosen ones.',
       builder: (_) => const ChipGroupExample(),
     ),
     ComponentExample(
       id: 'chip_group_scroll',
       title: 'A scrolling filter bar',
       description:
-          '`wrap: false` keeps the chips on one row that scrolls and '
-          'fades at an edge it continues beyond. `ChipGroup` with `value` '
-          'and `allowDeselection: false` makes it a choice of exactly one. '
-          'Give the '
+          '`wrap: false` keeps the chips on one row that scrolls and fades '
+          'at an edge it continues beyond. `ChipGroup` with `value` and '
+          '`allowDeselection: false` is a choice of exactly one. Give the '
           "page's margin as `padding` so the chips scroll to the screen's "
-          'edge. `leading` and `trailing` hold an action beside the '
-          'chips — here the order — that stays put while they scroll.',
+          'edge. `leading` and `trailing` hold an action (here the sort '
+          'order) that stays put while the chips scroll.',
       builder: (_) => const ChipGroupScrollExample(),
     ),
   ],

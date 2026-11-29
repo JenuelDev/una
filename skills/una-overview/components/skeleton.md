@@ -4,7 +4,7 @@ A placeholder to show while content is loading, in the shape of the content it s
 
 ## Default
 
-A block of any size: `width` and `height`, or the size its parent gives it; `Skeleton.circle` for a round one. In the default style a soft band of light sweeps across it; the shadcn styles pulse. Every skeleton moves to one clock, and the band is laid across the whole screen, so neighbours shimmer as one surface. Under reduced motion it holds still.
+A block of any size: `width` and `height`, or the size its parent gives it; `Skeleton.circle` for a round one. In the default style a soft band of light sweeps across it; the other styles pulse. Every skeleton moves to one clock, and the band is laid across the whole screen, so neighbours shimmer as one surface. Under reduced motion it holds still.
 
 ```dart
 import 'package:flutter/widgets.dart';

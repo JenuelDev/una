@@ -1,8 +1,7 @@
 # Overlays: popovers, menus, dialogs, sheets and toasts
 
 Everything that floats above the page. Pick by what the user is doing;
-each one already presents itself the way the form factor expects, so a
-desktop popover becomes a bottom sheet on a phone without a branch in
+each one presents itself as the form factor expects, with no branch in
 your code.
 
 | The user... | Use | On a phone |
@@ -18,8 +17,7 @@ your code.
 | searches or runs a command | `showCommandDialog`, `showSearch` | `showSearch` is a full page |
 
 Every overlay grows from its anchor on the theme's springs and leaves
-faster than it arrives. No overlay takes `effects:`, `duration:` or
-animation parameters: motion comes from `Motion.of(context)` (see
+faster than it arrives; none takes animation parameters (see
 [motion.md](motion.md)).
 
 ## Popover
@@ -63,27 +61,28 @@ class _DimensionsState extends State<Dimensions> {
 ```
 
 - **One controller for every overlay.** `PopoverController` drives
-  `Popover`, `DropdownMenu`, `ContextMenu`, `ContextMenuRegion`, `Tooltip`
-  and `Select`: `isOpen`, `open()`, `close()`, `toggle()`,
-  `setOpen(bool)`, and `openAt(globalPosition)` for a menu at a point.
-  There is no `TooltipController` or context-menu controller.
+  `Popover`, `DropdownMenu`, `ContextMenu`, `ContextMenuRegion`, `Tooltip`,
+  `Select` and the date, time and colour pickers: `isOpen`, `open()`,
+  `close()`, `toggle()`, `setOpen(bool)`, and `openAt(globalPosition)` for
+  a menu at a point. There is no `TooltipController`.
 - **Focus.** `requestFocus: true` (the default) moves the focus into the
   popover and traps Tab there; Escape closes it and the focus goes back to
   the trigger. `requestFocus: false` leaves the caret where it is, for a
   list of suggestions under a field (this is what `Autocomplete` does).
-  `DropdownMenu`, `ContextMenu`, `ContextMenuRegion`, `DatePicker` and
-  `showPopover` take the same flag.
+  `DropdownMenu`, `ContextMenu`, `ContextMenuRegion`, `DatePicker`,
+  `DateRangePicker`, `TimePicker` and `showPopover` take the same flag.
 - A tap outside closes it (`closeOnTapOutside`). A popover opened inside
   another counts as inside it.
 - A popover whose anchor is hidden (another tab of an `IndexedStack`, a
   covered route, an `Offstage`) closes with it.
-- `showPopover(context:, anchorRect:, builder:)` opens one against any
-  rectangle, from code, and returns a `Future` like a route.
+- `showPopover(context:, anchorRect:, builder:)` opens one from code
+  against any rectangle (in global coordinates) and returns a `Future`
+  like a route.
 
 ### Anchors
 
-`anchor:` says where the overlay goes. The default for each component is
-already right; reach for it to place a custom overlay.
+`anchor:` says where the overlay goes. Each component's default is
+right; set it only to place a custom overlay.
 
 - `AnchorAuto(targetAnchor:, followerAnchor:, fallback:)` puts the
   follower's `followerAnchor` point on the child's `targetAnchor` point,
@@ -103,7 +102,7 @@ DropdownMenu(
     child: const Text('Sort'),
   ),
   items: [
-    MenuLabel(child: const Text('Sort by')),
+    const MenuLabel(child: Text('Sort by')),
     MenuRadioGroup<String>(
       value: 'recent',
       onChanged: (value) {},
@@ -124,15 +123,16 @@ DropdownMenu(
 ```
 
 - Rows are `MenuItem` (with `leading`, `trailing`, `shortcut:
-  MenuShortcut(SingleActivator(...))`, `destructive`, and `items:` for a
-  submenu), `MenuCheckboxItem` (`checked`, `onChanged`), `MenuRadioGroup` +
+  MenuShortcut(SingleActivator(...))`, `destructive`, `items:` for a
+  submenu), `MenuCheckboxItem` (`value`, `onChanged`), `MenuRadioGroup` +
   `MenuRadioItem`, `MenuLabel` and `MenuDivider`. The same rows go in
   `ContextMenuRegion(items:)`, `Menubar` and `showMenu`.
 - Menus flip to stay on screen, scroll when long, and take the arrow keys,
   Enter, type-ahead and Escape (one press closes one submenu).
 - `ContextMenuRegion(items:, child:)` opens a menu at the pointer on a
   right click and at the finger on a long press. `showMenu(context:,
-  position:, items:)` opens one from code.
+  items:, position:)` (or `anchorRect:` instead of `position:`) opens one
+  from code.
 - In the `fluid` style menus are glass; `ThemeData(menuTranslucent:
   false)` keeps them solid, and `menuColorScheme` / `menuAccent` restyle
   them (see [theming.md](theming.md)).
@@ -151,10 +151,9 @@ Tooltip(
 ```
 
 A tooltip shows on hover after `waitDuration`, on keyboard focus, and under
-a held finger. An `IconButton` has a `tooltip:` parameter that does this
-for you. `HoverCard(builder:, child:)` is a larger card of extra content
-for a link or a name, opened after a pause on hover, on focus or on a long
-press.
+a held finger; `IconButton(tooltip:)` adds one for you.
+`HoverCard(builder:, child:)` is a larger card for a link or a name,
+opened after `openDelay` on hover, on focus or on a long press.
 
 ## Dialogs
 
@@ -182,24 +181,22 @@ Future<void> confirmDelete(BuildContext context) async {
 ```
 
 - `Dialog` has `title`, `description`, `child` and `actions`;
-  `Dialog.alert` is the variant for a question. A dialog has no close
-  button unless `showCloseButton: true` (`closeIcon` changes the glyph,
-  `closeButton` replaces the whole button). Leave it off whenever a tap
-  outside, a drag or Escape dismisses the panel — a dialog, a sheet, a
-  popover: an x beside those is clutter. It is for a dialog shown with
-  `barrierDismissible: false` or a sheet with `dismissible: false`.
-- On a phone the dialog follows the form factor, not the window: its
-  actions stack at the dialog's full width (except a row you build
-  yourself), its text is centred, and where it has the screen's whole width
-  it is a band across it.
-- The barrier is a light tint over a blur. A tap on it closes the dialog
+  `Dialog.alert` is the variant for a question.
+- No close button unless `showCloseButton: true` (`closeIcon` changes the
+  glyph, `closeButton` replaces the button). Leave it off wherever a tap
+  outside, a drag or Escape already dismisses (dialog, sheet, popover);
+  it is for a dialog with `barrierDismissible: false` or a sheet with
+  `dismissible: false`.
+- At the phone form factor the actions stack at full width (except a row
+  you build yourself) and the text is centred.
+- The barrier is a light tint over a blur; a tap on it closes the dialog
   unless `barrierDismissible: false`.
 
 ## Sheets
 
-`showSheet` presents a `Sheet` over a barrier; its builder must return one.
-A sheet attaches to an edge (`side:`: `bottom` by default, or `top`,
-`start`, `end`, `left`, `right`) and, from the bottom, rests at
+`showSheet` presents a `Sheet` over a barrier; its builder returns one.
+A sheet attaches to an edge (`side: SheetSide.bottom` by default, or
+`top`, `start`, `end`, `left`, `right`) and, from the bottom, rests at
 `detents`:
 
 ```dart
@@ -223,11 +220,10 @@ showSheet<void>(
   `medium` (half), `large`, `full`, and `SheetDetent.fraction(.3)` /
   `SheetDetent.height(320)`. With more than one, the sheet shows a drag
   handle, follows a finger between them and reports `onDetentChanged`; a
-  `SheetController` moves it with `animateTo(detent)`.
-- A list inside the sheet hands its drag to the sheet: scrolled to its top,
-  dragging down moves the sheet. Use `Sheet(builder: (context,
-  scrollController) => ListView(controller: scrollController, ...))` for a
-  long list.
+  `SheetController` moves it (`animateTo(detent)`, `jumpTo`, `close()`).
+- For a long list use `Sheet(builder: (context, scrollController) =>
+  ListView(controller: scrollController, ...))`: scrolled to its top,
+  dragging down moves the sheet.
 - Dragged past its lowest detent, or tapped outside, a sheet closes
   (`dismissible: false` on `showSheet` keeps it).
 - A `Sheet` placed in the tree, for example as `Scaffold.bottomSheet`,
@@ -250,8 +246,9 @@ Future<void> moreActions(BuildContext context) async {
 }
 ```
 
-On a phone it is a sheet from the bottom with a Cancel row; on a desktop a
-small menu at `anchorRect`, or a dialog.
+On a phone it is a sheet from the bottom with a Cancel row
+(`showCancel`); on a desktop a small menu at `anchorRect`, or a dialog.
+An action may also take `icon`, `onPressed`, `isDefault` and `enabled`.
 
 ## Toasts
 
@@ -275,18 +272,18 @@ final id = Toaster.of(context).show(
 `show` returns an id for `update(id, toast)` and `dismiss(id)`;
 `dismissAll()` clears them. Variants are `neutral`, `success`, `warning`,
 `destructive` and `loading` (a spinner; it stays until updated or
-dismissed). Toasts stack, pause while hovered, leave by themselves after
-`duration`, can be swiped away, and stay clear of the bottom bar. F6
+dismissed). Toasts stack, pause while hovered or focused, leave after
+`duration`, can be swiped away and stay clear of the bottom bar. F6
 moves the keyboard focus to them.
 
 ## Command palette and search
 
 `showCommandDialog(context:, groups:)` is a filtered list of actions
 (`CommandGroup(heading:, items: [CommandItem(label:, onSelected:)])`),
-searched in memory with full keyboard navigation. `showSearch<T>(context:,
+filtered in memory, with full keyboard navigation. `showSearch<T>(context:,
 builder: (context, query, close) => ...)` is for results looked up per
-query: a page on a phone, a palette on a desktop; the builder runs once
-typing pauses and `close(result)` returns a value.
+query: a page on a phone, a palette on a desktop. The builder runs once
+typing pauses (`debounce`) and `close(result)` returns a value.
 
 ## Your own floating UI
 
@@ -295,9 +292,9 @@ typing pauses and `close(result)` returns a value.
   built-in overlays. See [surfaces.md](surfaces.md).
 - Place it with a `Popover`, or `showPopover` against a rectangle.
 - `Portal(visible:, anchor:, portalBuilder:, child:)` is the primitive
-  under all of them: it renders `portalBuilder`'s widget in the overlay,
-  anchored to `child`, with no surface, focus handling or motion. Use it
-  only for something none of the above can be.
+  under all of them: `portalBuilder`'s widget in the overlay, anchored to
+  `child`, with no surface, focus handling or motion. Use it only when
+  none of the above fits.
 - Close it on Escape with `DismissShortcut(isActive: () => isOpen,
   onDismiss: close, child: ...)`. It answers only while active, so the
   dialog around it still closes on the next press; never bind Escape with

@@ -12,7 +12,7 @@ enum _SkeletonShape { box, circle, avatar, button, chip }
 /// A placeholder shown while content is loading.
 ///
 /// A muted, rounded block that shimmers — a soft band of light sweeping
-/// across it — in the `una` style, and pulses in the shadcn ones. Give it a
+/// across it — in the `fluid` style, and pulses in the others. Give it a
 /// size the way you would any box — with a [SizedBox], a [width]/[height],
 /// or by letting it fill its parent.
 ///
@@ -44,8 +44,6 @@ class Skeleton extends StatelessWidget {
     this.color,
     this.highlightColor,
     this.borderRadius,
-    this.duration,
-    this.curve,
     this.animate,
     this.shimmer,
     this.child,
@@ -58,8 +56,6 @@ class Skeleton extends StatelessWidget {
     required double size,
     this.color,
     this.highlightColor,
-    this.duration,
-    this.curve,
     this.animate,
     this.shimmer,
     this.child,
@@ -76,8 +72,6 @@ class Skeleton extends StatelessWidget {
     double? size,
     this.color,
     this.highlightColor,
-    this.duration,
-    this.curve,
     this.animate,
     this.shimmer,
   }) : width = size,
@@ -95,8 +89,6 @@ class Skeleton extends StatelessWidget {
     ButtonSize size = ButtonSize.regular,
     this.color,
     this.highlightColor,
-    this.duration,
-    this.curve,
     this.animate,
     this.shimmer,
   }) : height = null,
@@ -112,8 +104,6 @@ class Skeleton extends StatelessWidget {
     this.width,
     this.color,
     this.highlightColor,
-    this.duration,
-    this.curve,
     this.animate,
     this.shimmer,
   }) : height = null,
@@ -142,17 +132,6 @@ class Skeleton extends StatelessWidget {
   /// The corner radius of the skeleton.
   /// {@endtemplate}
   final BorderRadiusGeometry? borderRadius;
-
-  /// {@template Skeleton.duration}
-  /// The duration of one pulse, or of one pass of the shimmer with the
-  /// pause after it.
-  /// {@endtemplate}
-  final Duration? duration;
-
-  /// {@template Skeleton.curve}
-  /// The curve of the pulse, or of the shimmer's travel.
-  /// {@endtemplate}
-  final Curve? curve;
 
   /// {@template Skeleton.animate}
   /// Whether the skeleton moves, defaults to `true`.
@@ -240,11 +219,8 @@ class Skeleton extends StatelessWidget {
               : shimmers
               ? SkeletonMotion.shimmer
               : SkeletonMotion.pulse,
-          period:
-              duration ??
-              skeletonTheme.duration ??
-              const Duration(milliseconds: 1800),
-          curve: curve ?? skeletonTheme.curve ?? Curves.easeInOut,
+          period: skeletonTheme.duration ?? const Duration(milliseconds: 1800),
+          curve: skeletonTheme.curve ?? Curves.easeInOut,
           child: child == null
               ? null
               : Visibility.maintain(visible: false, child: child!),

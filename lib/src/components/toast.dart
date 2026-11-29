@@ -18,8 +18,10 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/theme/themes/shadows.dart';
 import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/border.dart';
+import 'package:una/src/utils/computed_animation.dart';
 import 'package:una/src/utils/dismiss_shortcut.dart';
 import 'package:una/src/utils/overlay_insets.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/pop_in.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/shadow.dart';
@@ -1090,7 +1092,10 @@ class _ToastEntry {
       depth.animation,
       drag.animation,
     ]);
-    opacity = _Computed([fade, depth.animation], () => _opacity);
+    opacity = ComputedAnimation(
+      Listenable.merge([fade, depth.animation]),
+      () => _opacity,
+    );
   }
 
   final Object id;
@@ -1126,8 +1131,8 @@ class _ToastEntry {
 
   /// The fade of the content of a toast behind the front of a closed
   /// stack.
-  late final Animation<double> contentOpacity = _Computed(
-    [depth.animation, expansion],
+  late final Animation<double> contentOpacity = ComputedAnimation(
+    Listenable.merge([depth.animation, expansion]),
     () => math.max(
       expansion.value.clamp(0.0, 1.0),
       1 - depth.value.clamp(0.0, 1.0),
@@ -1184,34 +1189,6 @@ class _ToastEntry {
     depth.dispose();
     drag.dispose();
   }
-}
-
-/// A number worked out from other animations, as an animation.
-class _Computed extends Animation<double> {
-  _Computed(List<Listenable> sources, this._compute)
-    : _sources = Listenable.merge(sources);
-
-  final Listenable _sources;
-  final double Function() _compute;
-
-  @override
-  double get value => _compute();
-
-  @override
-  AnimationStatus get status => AnimationStatus.forward;
-
-  @override
-  void addListener(VoidCallback listener) => _sources.addListener(listener);
-
-  @override
-  void removeListener(VoidCallback listener) =>
-      _sources.removeListener(listener);
-
-  @override
-  void addStatusListener(AnimationStatusListener listener) {}
-
-  @override
-  void removeStatusListener(AnimationStatusListener listener) {}
 }
 
 /// What a [Toast] in a [Toaster] is told by its place in the stack.
@@ -1287,9 +1264,7 @@ class _ToastSlot extends StatelessWidget {
                               // button, and a mouse or a trackpad
                               // swipes it away as a finger does.
                               supportedDevices: const {
-                                PointerDeviceKind.touch,
-                                PointerDeviceKind.stylus,
-                                PointerDeviceKind.invertedStylus,
+                                ...touchPointerKinds,
                                 PointerDeviceKind.mouse,
                                 PointerDeviceKind.trackpad,
                               },

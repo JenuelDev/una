@@ -23,9 +23,10 @@ final alertDoc = ComponentDoc(
       id: 'alert_variants',
       title: 'Success, warning and info',
       description:
-          'Three variants tinted with the `success`, `warning` and `tint` '
-          'colours of the scheme, each with an icon of its own. `icon` '
-          'replaces it.',
+          '`AlertVariant.success`, `.warning` and `.info` are tinted with '
+          'the scheme\'s `success`, `warning` and `tint` colours and bring '
+          'an icon of their own; `icon` replaces it. The default and '
+          'destructive alerts show an icon only when given one.',
       minPreviewHeight: 300,
       builder: (_) => const AlertVariantsExample(),
     ),
@@ -35,7 +36,7 @@ final alertDoc = ComponentDoc(
       description:
           'With `onDismissed` the alert has a close button. Pressing it '
           'folds the alert away and then calls `onDismissed`, where the '
-          'parent stops building it.',
+          'parent must stop building it.',
       builder: (_) => const AlertDismissibleExample(),
     ),
   ],

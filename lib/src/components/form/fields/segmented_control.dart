@@ -42,7 +42,7 @@ class SegmentedControlFormField<T> extends UnaFormField<T> {
     super.validator,
 
     /// Whether the segments share the width of the field.
-    bool expand = false,
+    bool expands = false,
   }) : super(
          onChanged: onChanged == null
              ? null
@@ -52,7 +52,7 @@ class SegmentedControlFormField<T> extends UnaFormField<T> {
          builder: (state) => SegmentedControl<T>(
            segments: segments,
            value: state.value,
-           expand: expand,
+           expands: expands,
            enabled: (state as _SegmentedControlFormFieldState<T>).enabled,
            onChanged: state.didChange,
          ),

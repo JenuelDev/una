@@ -183,6 +183,75 @@ void main() {
     }
   });
 
+  group('label and description', () {
+    Widget controls({required bool withLabel}) => Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Checkbox(
+            value: true,
+            onChanged: (_) {},
+            label: withLabel ? const Text('check') : null,
+            description: const Text('check more'),
+          ),
+          Switch(
+            value: true,
+            onChanged: (_) {},
+            label: withLabel ? const Text('switch') : null,
+            description: const Text('switch more'),
+          ),
+          UnaRadioGroup<int>(
+            onChanged: (_) {},
+            initialValue: 1,
+            items: [
+              Radio(
+                value: 1,
+                label: withLabel ? const Text('radio') : null,
+                description: const Text('radio more'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    TextStyle styleOf(WidgetTester tester, String text) =>
+        DefaultTextStyle.of(tester.element(find.text(text))).style;
+
+    testWidgets('the checkbox, the switch and the radio style them alike', (
+      tester,
+    ) async {
+      await pumpUna(tester, controls(withLabel: true));
+      final theme = Theme.of(tester.element(find.text('check')));
+      final label = styleOf(tester, 'check');
+      final description = styleOf(tester, 'check more');
+      expect(label.color, theme.colorScheme.foreground);
+      expect(label.fontWeight, FontWeight.w500);
+      expect(
+        description.color,
+        theme.textTheme.muted.color ?? theme.colorScheme.mutedForeground,
+      );
+      for (final name in ['switch', 'radio']) {
+        expect(styleOf(tester, name), label, reason: name);
+        // The radio's description once took the bare muted style.
+        expect(styleOf(tester, '$name more'), description, reason: name);
+      }
+    });
+
+    testWidgets('a description shows without a label on all three', (
+      tester,
+    ) async {
+      await pumpUna(tester, controls(withLabel: false));
+      final description = styleOf(tester, 'check more');
+      // The switch and the radio used to drop it.
+      for (final name in ['switch', 'radio']) {
+        expect(find.text('$name more'), findsOneWidget, reason: name);
+        expect(styleOf(tester, '$name more'), description, reason: name);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('UnaRadioGroup value', () {
     Widget group({
       int? value,

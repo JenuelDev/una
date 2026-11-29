@@ -77,7 +77,7 @@ class _AppBarMiddleExampleState extends State<AppBarMiddleExample> {
                 ],
               ),
               actions: [
-                IconButton.ghost(
+                IconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.bell),
                   semanticLabel: 'Notifications',
                   onPressed: () {},

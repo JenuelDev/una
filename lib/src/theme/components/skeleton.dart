@@ -36,10 +36,11 @@ class SkeletonTheme with _$SkeletonTheme {
   /// {@macro Skeleton.borderRadius}
   final BorderRadiusGeometry? borderRadius;
 
-  /// {@macro Skeleton.duration}
+  /// The duration of one pulse, or of one pass of the shimmer with the
+  /// pause after it.
   final Duration? duration;
 
-  /// {@macro Skeleton.curve}
+  /// The curve of the pulse, or of the shimmer's travel.
   final Curve? curve;
 
   /// {@macro Skeleton.animate}

@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/form/field.dart';
+import 'package:una/src/components/form/text_controller_field_state.dart';
 import 'package:una/src/components/text_field.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
@@ -453,60 +454,12 @@ class TextFormField extends UnaFormField<String> {
 }
 
 /// The state of a [TextFormField].
-class _TextFormFieldState extends UnaFormFieldState<TextFormField, String> {
-  TextEditingController? _controller;
-
-  /// The controller in use: [TextFormField.controller] when given,
-  /// otherwise an internal one.
-  TextEditingController get controller => widget.controller ?? _controller!;
-
+class _TextFormFieldState extends UnaFormFieldState<TextFormField, String>
+    with TextControllerFieldState<TextFormField> {
   /// The key of the inner [TextField], for reaching its [TextFieldState].
   final GlobalKey<TextFieldState> inputKey = GlobalKey<TextFieldState>();
 
   @override
-  void initState() {
-    super.initState();
-    if (widget.controller == null) {
-      _controller = TextEditingController(text: value);
-    }
-    controller.addListener(onControllerChanged);
-  }
-
-  @override
-  void didChange(String? value) {
-    super.didChange(value);
-    if (controller.text != value) {
-      controller.text = value ?? '';
-    }
-  }
-
-  @override
-  void didUpdateWidget(covariant TextFormField oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.controller == oldWidget.controller) return;
-    // Move the listener with the controller. It used to stay on the old one,
-    // and dispose() then removed it from the wrong controller.
-    (oldWidget.controller ?? _controller)?.removeListener(onControllerChanged);
-    if (widget.controller != null) {
-      _controller?.dispose();
-      _controller = null;
-    } else {
-      _controller = TextEditingController(text: value);
-    }
-    controller.addListener(onControllerChanged);
-  }
-
-  @override
-  void dispose() {
-    controller.removeListener(onControllerChanged);
-    _controller?.dispose();
-    super.dispose();
-  }
-
-  /// Copies the controller's text into the field's value.
-  void onControllerChanged() {
-    if (controller.text != value) {
-      didChange(controller.text);
-    }
-  }
+  TextEditingController? controllerOf(TextFormField widget) =>
+      widget.controller;
 }

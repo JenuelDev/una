@@ -13,7 +13,6 @@ import 'package:una/src/theme/components/time_field.dart';
 import 'package:una/src/theme/form_factor.dart';
 import 'package:una/src/theme/spacing.dart';
 import 'package:una/src/theme/style.dart';
-import 'package:una/src/theme/text_theme/text_styles_default.dart';
 import 'package:una/src/theme/text_theme/theme.dart';
 import 'package:una/src/theme/themes/base.dart';
 import 'package:una/src/theme/themes/default_theme_variant.dart';
@@ -268,27 +267,6 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
           ),
         ),
       ),
-    );
-  }
-
-  /// The text theme used when the caller gives none: the [TextDefaultTheme]
-  /// styles in the platform font.
-  static TextTheme get defaultTextTheme {
-    return TextTheme.custom(
-      h1Large: TextDefaultTheme.h1Large(),
-      h1: TextDefaultTheme.h1(),
-      h2: TextDefaultTheme.h2(),
-      h3: TextDefaultTheme.h3(),
-      h4: TextDefaultTheme.h4(),
-      p: TextDefaultTheme.p(),
-      blockquote: TextDefaultTheme.blockquote(),
-      table: TextDefaultTheme.table(),
-      list: TextDefaultTheme.list(),
-      lead: TextDefaultTheme.lead(),
-      large: TextDefaultTheme.large(),
-      small: TextDefaultTheme.small(),
-      muted: TextDefaultTheme.muted(),
-      caption: TextDefaultTheme.caption(),
     );
   }
 }

@@ -13,6 +13,14 @@ import 'package:una/una.dart';
 /// Where the images are written, relative to the package root.
 const outputDirectory = 'doc/images';
 
+/// The image pub.dev shows on the package's page (`screenshots:` in
+/// `pubspec.yaml`): a copy of [screenshotScene], inside the package, since
+/// `.pubignore` keeps `doc/` out of it.
+const screenshotPath = 'assets/screenshot.webp';
+
+/// The image [screenshotPath] is a copy of.
+const screenshotScene = 'hero';
+
 /// Where the lossless renders are kept before they are encoded.
 const renderDirectory = 'build/readme_images';
 
@@ -134,6 +142,7 @@ Future<void> shoot(
     final kb = (File(webp).lengthSync() / 1024).round();
     // ignore: avoid_print
     print('Wrote $webp ($kb KB)');
+    if (name == screenshotScene) File(webp).copySync(screenshotPath);
   });
   debugDisableShadows = true;
 }

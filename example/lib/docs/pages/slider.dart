@@ -23,7 +23,7 @@ final sliderDoc = ComponentDoc(
       id: 'slider_range',
       title: 'Range',
       description:
-          'RangeSlider takes one value per thumb. The values stay in '
+          '`RangeSlider` takes one value per thumb. The values stay in '
           'ascending order — a thumb stops where its neighbour is rather '
           'than crossing it.',
       builder: (_) => const SliderRangeExample(),
@@ -32,8 +32,8 @@ final sliderDoc = ComponentDoc(
       id: 'slider_steps',
       title: 'Steps',
       description:
-          'With divisions the slider snaps; set showDivisionMarks to false '
-          'to snap without drawing the ticks.',
+          'With `divisions` the slider snaps; `showDivisionMarks: false` '
+          'snaps without drawing the ticks.',
       builder: (_) => const SliderStepsExample(),
     ),
     ComponentExample(

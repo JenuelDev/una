@@ -5,8 +5,9 @@ final dividerDoc = ComponentDoc(
   slug: 'divider',
   title: 'Divider',
   description:
-      'A `Divider` is a hairline that separates content, horizontally or '
-      'vertically.',
+      'A hairline between pieces of content: `Divider` across a column, '
+      '`Divider.vertical` between the items of a row. `margin` overrides '
+      'the space the theme puts around it.',
   examples: [
     ComponentExample(
       id: 'divider_basic',

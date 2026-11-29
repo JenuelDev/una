@@ -22,7 +22,9 @@ final autocompleteDoc = ComponentDoc(
       id: 'autocomplete_async',
       title: 'Options from a server',
       description:
-          '`optionsBuilder` may return a future. `loadingBuilder` and '
+          '`optionsBuilder` may return a future; it is asked again only '
+          'once typing pauses for `debounce` (200 ms by default), and a late '
+          'answer to an older query is dropped. `loadingBuilder` and '
           '`emptyBuilder` fill the list meanwhile and when nothing is found.',
       minPreviewHeight: 320,
       builder: (_) => const AutocompleteAsyncExample(),
@@ -31,8 +33,8 @@ final autocompleteDoc = ComponentDoc(
       id: 'autocomplete_custom',
       title: 'Options of any type',
       description:
-          '`displayStringForOption` and `optionBuilder` for options that '
-          'are more than a string; `openOnFocus` to suggest before anything '
+          '`displayStringForOption` and `optionBuilder` handle options that '
+          'are more than a string; `openOnFocus` suggests before anything '
           'is typed.',
       minPreviewHeight: 320,
       builder: (_) => const AutocompleteCustomExample(),

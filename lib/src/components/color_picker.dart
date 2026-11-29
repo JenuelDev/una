@@ -303,7 +303,7 @@ class _ColorPickerState extends State<ColorPicker> {
                 // Across the picker on a phone, as iOS has it; centred at
                 // its own width on a desktop, where equal thirds of a
                 // popover would cut the labels short.
-                expand: mobile,
+                expands: mobile,
                 value: _mode,
                 onChanged: (mode) => setState(() => _mode = mode),
                 segments: [

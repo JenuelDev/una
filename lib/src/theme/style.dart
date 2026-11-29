@@ -48,48 +48,27 @@ enum SurfaceFill {
   card,
 }
 
-/// The metrics that distinguish one shadcn/ui *style* from another.
+/// The metrics of a style: a full geometry set, not a colour variation.
 ///
-/// una ships four: [fluid], its own default, measured from the Demo
-/// designs, and three made from shadcn's styles — [crisp] (shadcn's `nova`:
-/// compact and neutral), [pebble] (`maia`: round and roomy) and [sharp]
-/// (`lyra`: square and dense). shadcn's names are kept in the notes below,
-/// where a value is quoted from its CSS.
+/// una ships four: [fluid], its own default, and three made from shadcn's
+/// styles: [crisp] (shadcn's `nova`: compact and neutral), [pebble] (`maia`:
+/// round and roomy) and [sharp] (`lyra`: square and dense). shadcn's names
+/// are kept in the notes below, where a value is quoted from its CSS.
 ///
-/// A style is not a colour variation — it is a full geometry set.
-/// Comparing shadcn's `registry/styles/style-*.css` shows the same
-/// components rebuilt at different sizes: a `mira` button is 28px tall with 8px
-/// of horizontal padding while a `sera` button is 40px tall with 24px, and
-/// everything around them — inputs, menu rows, card padding, slider tracks,
-/// switch dimensions — moves with it.
+/// A style sizes every component — control heights and padding, card
+/// padding, slider tracks, switch dimensions, radii, shadows — and sets the
+/// six [TextRole]s (title, label, body, caption, overline and field), the
+/// glass, the spacing and the motion. Passing one to a theme reshapes every
+/// component at once, which is what makes a style switch a single setting
+/// rather than a second theme.
 ///
-/// They also retype it. Each style redefines a handful of [TextRole]s —
-/// title, label, body, caption, overline and field — so `lyra` sets body copy
-/// at 12px, `mira` puts it on a relaxed line, and `sera` sets labels in 12px
-/// semibold uppercase with wide tracking. Shadows move too: `nova` drops the
-/// card shadow entirely, `maia` gives popovers a 2xl one.
+/// The values of the three shadcn styles were read from shadcn's own CSS,
+/// converting Tailwind's scale at 4px per unit (`px-2.5` is 10, `h-9` is
+/// 36).
 ///
-/// The headline differences, in logical pixels:
-///
-/// | style | button h / px | body | title | card pad | slider | ring |
-/// | ----- | ------------- | ---- | ----- | -------- | ------ | ---- |
-/// | vega  | 36 / 10 | 14 | 16 | 24 | 6  | 3 @ 50% |
-/// | nova  | 32 / 10 | 14 | 16 | 16 | 4  | 3 @ 50% |
-/// | maia  | 36 / 12 | 14 | 16 | 24 | 12 | 3 @ 50% |
-/// | lyra  | 32 / 10 | 12 | 14 | 16 | 4  | 1 @ 50% |
-/// | mira  | 28 / 8  | 12 | 14 | 16 | 4  | 2 @ 30% |
-/// | luma  | 36 / 12 | 14 | 16 | 24 | 8  | 3 @ 30% |
-/// | sera  | 40 / 24 | 14 | 18 | 32 | 2  | 2 @ 30% |
-/// | rhea  | 32 / 12 | 14 | 16 | 20 | 4  | 3 @ 30% |
-///
-/// Every value here was read from shadcn's own CSS, converting Tailwind's
-/// scale at 4px per unit (`px-2.5` is 10, `h-9` is 36). Passing one of these
-/// to a theme variant reshapes every component at once, which is what makes a
-/// style switch a single setting rather than a second theme.
-///
-/// The field defaults here are shadcn's `vega`, so a custom style only has to
-/// state what it changes. That is separate from the *theme's* default style,
-/// which is [fluid].
+/// The field defaults here are shadcn's base style, `vega`, so a custom
+/// style only has to state what it changes. That is separate from the
+/// *theme's* default style, which is [fluid].
 @immutable
 class StyleTokens {
   /// Creates a style. Only [name] is required; every other field defaults to
@@ -227,7 +206,6 @@ class StyleTokens {
     this.tabSelectedShadow = Shadows.sm,
     this.tabPaddingX = 8,
     this.tabPaddingY = 4,
-    this.accordionTitlePaddingY = 16,
     this.alertRadius = RadiusToken.lg,
     this.alertPaddingX = 16,
     this.alertPaddingY = 12,
@@ -790,9 +768,6 @@ class StyleTokens {
 
   /// Vertical padding of a single tab, shadcn's `py-1`.
   final double tabPaddingY;
-
-  /// Vertical padding of an accordion's title row.
-  final double accordionTitlePaddingY;
 
   /// Corner radius of an alert, `rounded-lg` — one step below the card's in
   /// most styles.
@@ -1676,7 +1651,6 @@ class StyleTokens {
     popoverPadding: 10,
     tabPaddingX: 6,
     tabPaddingY: 2,
-    accordionTitlePaddingY: 10,
     alertPaddingX: 10,
     alertPaddingY: 8,
     alertIconGap: 8,
@@ -1824,7 +1798,6 @@ class StyleTokens {
     popoverPadding: 10,
     tabPaddingX: 6,
     tabPaddingY: 2,
-    accordionTitlePaddingY: 10,
     alertPaddingX: 10,
     alertPaddingY: 8,
     alertRadius: RadiusToken.none,
@@ -2021,7 +1994,6 @@ class StyleTokens {
     List<BoxShadow>? tabSelectedShadow,
     double? tabPaddingX,
     double? tabPaddingY,
-    double? accordionTitlePaddingY,
     RadiusToken? alertRadius,
     double? alertPaddingX,
     double? alertPaddingY,
@@ -2666,11 +2638,6 @@ class StyleTokens {
             this.tabPaddingY,
             currentMobile.tabPaddingY,
           ),
-          accordionTitlePaddingY: _shared(
-            accordionTitlePaddingY,
-            this.accordionTitlePaddingY,
-            currentMobile.accordionTitlePaddingY,
-          ),
           alertRadius: _shared(
             alertRadius,
             this.alertRadius,
@@ -3245,8 +3212,6 @@ class StyleTokens {
       tabSelectedShadow: tabSelectedShadow ?? this.tabSelectedShadow,
       tabPaddingX: tabPaddingX ?? this.tabPaddingX,
       tabPaddingY: tabPaddingY ?? this.tabPaddingY,
-      accordionTitlePaddingY:
-          accordionTitlePaddingY ?? this.accordionTitlePaddingY,
       alertRadius: alertRadius ?? this.alertRadius,
       alertPaddingX: alertPaddingX ?? this.alertPaddingX,
       alertPaddingY: alertPaddingY ?? this.alertPaddingY,
@@ -3484,7 +3449,6 @@ class StyleTokens {
     tabSelectedShadow,
     tabPaddingX,
     tabPaddingY,
-    accordionTitlePaddingY,
     alertRadius,
     alertPaddingX,
     alertPaddingY,

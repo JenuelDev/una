@@ -20,6 +20,7 @@ import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/haptics.dart';
 import 'package:una/src/utils/motion_color.dart';
 import 'package:una/src/utils/moving_indicator.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
 
@@ -276,11 +277,7 @@ class _TabListState extends State<TabList> {
     (_slide ??=
             HorizontalDragGestureRecognizer(
                 debugOwner: this,
-                supportedDevices: const {
-                  PointerDeviceKind.touch,
-                  PointerDeviceKind.stylus,
-                  PointerDeviceKind.invertedStylus,
-                },
+                supportedDevices: touchPointerKinds,
               )
               ..onStart = ((details) => _slideTo(details.globalPosition))
               ..onUpdate = ((details) => _slideTo(details.globalPosition)))
@@ -512,14 +509,24 @@ class _TabListState extends State<TabList> {
     // overflowing the row it shares with `leading` and `trailing`. A tab
     // that sizes to its content hands the label all the width it asks for,
     // so nothing changes there. A child that brings its own `Flexible`
-    // keeps it (two of them around one child is an error).
-    var label = DefaultTextStyle.merge(
+    // keeps its flex and fit: the `Flexible` has to be the button's child
+    // itself, with the text style inside it (two of them around one child
+    // is an error).
+    Widget styled(Widget child) => DefaultTextStyle.merge(
       style: tabsTheme.tabTextStyle ?? theme.textTheme.small,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      child: _labelOf(item),
+      child: child,
     );
-    if (item.child is! Flexible) label = Flexible(child: label);
+    final label = switch (item.child) {
+      final Flexible own => Flexible(
+        key: own.key,
+        flex: own.flex,
+        fit: own.fit,
+        child: styled(own.child),
+      ),
+      _ => Flexible(child: styled(_labelOf(item))),
+    };
 
     final defaultDecoration = switch (theme.disableSecondaryBorder) {
       true => UnaDecoration(

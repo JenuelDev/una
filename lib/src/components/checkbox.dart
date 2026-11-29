@@ -9,7 +9,6 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/activation_keys.dart';
 import 'package:una/src/utils/debug_check.dart';
-import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/haptics.dart';
 import 'package:una/src/utils/motion_color.dart';
 import 'package:una/src/utils/pop_in.dart';
@@ -140,7 +139,8 @@ class Checkbox extends StatefulWidget {
   final Widget? mixedIcon;
 
   /// {@template Checkbox.description}
-  /// An optional line under the label, in the muted colour.
+  /// An optional line under the label, in the muted colour. It is shown
+  /// with or without a label.
   /// {@endtemplate}
   final Widget? description;
 
@@ -361,32 +361,9 @@ class _CheckboxState extends State<Checkbox> {
               ),
               label: widget.label == null && widget.description == null
                   ? null
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (widget.label != null)
-                          MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: DefaultTextStyle(
-                              style: theme.textTheme.muted.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: theme.colorScheme.foreground,
-                              ),
-                              child: widget.label!,
-                            ),
-                          ),
-                        if (widget.description != null)
-                          MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: DefaultTextStyle(
-                              style: theme.textTheme.muted.fallback(
-                                color: theme.colorScheme.mutedForeground,
-                              ),
-                              child: widget.description!,
-                            ),
-                          ),
-                      ],
+                  : ControlLabel(
+                      label: widget.label,
+                      description: widget.description,
                     ),
             ),
           ),

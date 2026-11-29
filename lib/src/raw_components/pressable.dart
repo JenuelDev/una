@@ -470,7 +470,7 @@ class _FocusRingPainter extends CustomPainter {
 /// separately, so halfway from an opaque white to a 4% wash of a dark colour
 /// it passes through a half-opaque mid-grey — far darker than either end,
 /// which reads as a flash on every hover. This widget blends the colours the
-/// way two overlapping layers would ([AnimatedFill.lerp]), so what is on
+/// way two overlapping layers would ([lerpColorThroughAlpha]), so what is on
 /// screen moves straight from one to the other over any backdrop.
 ///
 /// The outline is drawn inside the box and takes its width in layout, like a
@@ -523,30 +523,6 @@ class AnimatedFill extends StatelessWidget {
   /// Called each time a change of colour has finished.
   final VoidCallback? onEnd;
 
-  /// Blends [a] into [b] the way a cross-fade between two layers does.
-  ///
-  /// Unlike [Color.lerp] this weighs each colour by its alpha, so a
-  /// transparent or translucent end contributes transparency rather than its
-  /// hidden red, green and blue. Composited over any backdrop, the result
-  /// moves linearly from [a]'s appearance to [b]'s. A null colour is treated
-  /// as transparent.
-  static Color? lerp(Color? a, Color? b, double t) {
-    if (a == null && b == null) return null;
-    final from = a ?? b!.withValues(alpha: 0);
-    final to = b ?? a!.withValues(alpha: 0);
-    final alpha = (from.a + (to.a - from.a) * t).clamp(0.0, 1.0);
-    if (alpha == 0) return (t < .5 ? from : to).withValues(alpha: 0);
-    double channel(double x, double y) =>
-        ((x * from.a + (y * to.a - x * from.a) * t) / alpha).clamp(0.0, 1.0);
-    return Color.from(
-      alpha: alpha,
-      red: channel(from.r, to.r),
-      green: channel(from.g, to.g),
-      blue: channel(from.b, to.b),
-      colorSpace: to.colorSpace,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     // The theme is asked only for what was not given, so a fill with both
@@ -593,8 +569,8 @@ class _AnimatedFill extends ImplicitlyAnimatedWidget {
 }
 
 class _AnimatedFillState extends AnimatedWidgetBaseState<_AnimatedFill> {
-  _FillTween? _color;
-  _FillTween? _borderColor;
+  MotionColorTween? _color;
+  MotionColorTween? _borderColor;
   final _theme = ThemeChange();
 
   @override
@@ -621,13 +597,13 @@ class _AnimatedFillState extends AnimatedWidgetBaseState<_AnimatedFill> {
     _color = visitor(
       _color,
       widget.color ?? _none,
-      (dynamic value) => _FillTween(begin: value as Color?),
-    ) as _FillTween?;
+      (dynamic value) => MotionColorTween(begin: value as Color?),
+    ) as MotionColorTween?;
     _borderColor = visitor(
       _borderColor,
       widget.borderColor ?? _none,
-      (dynamic value) => _FillTween(begin: value as Color?),
-    ) as _FillTween?;
+      (dynamic value) => MotionColorTween(begin: value as Color?),
+    ) as MotionColorTween?;
   }
 
   @override
@@ -661,11 +637,4 @@ class _AnimatedFillState extends AnimatedWidgetBaseState<_AnimatedFill> {
       ),
     );
   }
-}
-
-class _FillTween extends Tween<Color?> {
-  _FillTween({super.begin});
-
-  @override
-  Color? lerp(double t) => AnimatedFill.lerp(begin, end, t);
 }

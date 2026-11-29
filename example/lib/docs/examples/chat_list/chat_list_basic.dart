@@ -67,10 +67,10 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        gap: GapSize.md,
         children: [
           SizedBox(
             height: 320,
@@ -100,9 +100,9 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
               },
             ),
           ),
-          Row(
+          UnaRow(
             mainAxisAlignment: MainAxisAlignment.end,
-            spacing: 8,
+            gap: GapSize.sm,
             children: [
               Button.outline(onPressed: _receive, child: const Text('Receive')),
               Button(onPressed: _send, child: const Text('Send')),

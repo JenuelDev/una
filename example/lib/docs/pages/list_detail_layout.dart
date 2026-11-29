@@ -21,7 +21,9 @@ final listDetailLayoutDoc = ComponentDoc(
           "route's transition and clearing it pops it; when the user goes "
           'back instead — the system back, a swipe from the edge on iOS '
           '— `onDetailClosed` is called, where you clear the choice. '
+          'On a desktop the list is `listWidth` wide (360 by default), and '
           '`resizable` lets the line between the two be dragged.',
+
       minPreviewHeight: 500,
       padding: const EdgeInsets.all(16),
       builder: (_) => const ListDetailLayoutBasicExample(),

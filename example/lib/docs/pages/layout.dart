@@ -37,9 +37,7 @@ final layoutDoc = ComponentDoc(
             ],
           ),
           DocParagraph(
-            'Because the name is resolved against the theme, the same '
-            'line of code yields 16 in a desktop window and 12 on a phone. '
-            'Nothing in the layout checks which it is in.',
+            '`GapSize.none` is 0, for a gap chosen at run time.',
           ),
         ],
       ),
@@ -62,8 +60,8 @@ final layoutDoc = ComponentDoc(
             'between every child. In a plain `Row` or `Column`, where '
             'only some children need space between them, use a `Gap`: '
             '`Gap.xs()` to `Gap.xl()`, or `Gap.size(size)` for a step '
-            'held in a variable. A `Gap` sizes itself along whichever '
-            'axis its flex runs.',
+            'held in a variable. A `Gap` sizes itself along its flex\'s '
+            'axis.',
           ),
           CodeBlock(
             code: '''
@@ -160,11 +158,10 @@ Scaffold(
             'The second scale is numeric. `ThemeData.spacing` is one '
             'step, 4 logical pixels by default, and `spacing: 3`, '
             '`Gap(2)` and `UnaPadding.all(4)` are multiples of it. '
-            'Steps do not follow the form factor. They rescale together '
-            'when the step changes, and the named gaps scale with them. '
-            'Use steps for the inside of a component, where a design '
-            'gives a specific measure, and the named gaps for the space '
-            'between components.',
+            'Steps do not follow the form factor. Changing the step '
+            'rescales them all, and the named gaps and page margins with '
+            'them. Use steps inside a component, where a design gives a '
+            'specific measure, and the named gaps between components.',
           ),
           CodeBlock(
             code: '''

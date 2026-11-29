@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:una/src/theme/motion.dart';
 
 /// Paints a ring: a track and, over it, an arc with round ends.
 ///
@@ -164,12 +165,33 @@ const indeterminateArcLoop = Duration(milliseconds: 1333 * 2222);
 }
 
 /// How long one breath of a spinner held still takes.
-const spinnerBreathPeriod = Duration(milliseconds: 1600);
+const _breathPeriod = Duration(milliseconds: 1600);
 
 /// The opacity of a spinner that holds still under reduced motion,
 /// [elapsed] into its animation: it breathes between a third and full
 /// strength, so it still says "working" without anything moving.
 double spinnerBreath(Duration elapsed) {
-  final phase = elapsed.inMicroseconds / spinnerBreathPeriod.inMicroseconds % 1;
+  final phase = elapsed.inMicroseconds / _breathPeriod.inMicroseconds % 1;
   return .35 + .65 * (.5 + .5 * math.cos(phase * math.pi * 2));
 }
+
+/// How a spinning ring follows the motion setting: it spins, it holds still
+/// and breathes (reduced motion), or it does not move at all
+/// (`Motion.none`).
+enum Stillness {
+  /// It spins.
+  moving,
+
+  /// It holds still and breathes.
+  breathing,
+
+  /// It holds still.
+  still,
+}
+
+/// The [Stillness] a spinning ring takes under [motion].
+Stillness stillnessOf(Motion motion) => !motion.reduced
+    ? Stillness.moving
+    : motion.fast == Duration.zero
+    ? Stillness.still
+    : Stillness.breathing;

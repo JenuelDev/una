@@ -99,7 +99,7 @@ class _SidebarBasicExampleState extends State<SidebarBasicExample> {
               ),
             ],
           ),
-          child: Column(
+          body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(

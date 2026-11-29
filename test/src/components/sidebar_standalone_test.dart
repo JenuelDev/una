@@ -162,7 +162,7 @@ void main() {
     testWidgets('inside a SidebarScaffold nothing changes', (tester) async {
       await pumpUna(
         tester,
-        SidebarScaffold(sidebar: sidebar(), child: const Text('Page')),
+        SidebarScaffold(sidebar: sidebar(), body: const Text('Page')),
       );
       final scope = SidebarScope.of(tester.element(find.text('Home')));
       expect(scope.inSheet, isFalse);

@@ -690,6 +690,75 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     });
 
+    testWidgets('desktop: a text field and an area show the same items, '
+        'standard ones without a label included', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      // The text field's menu once named only cut, copy, paste and select
+      // all, and silently dropped the other standard items.
+      final pressed = <ContextMenuButtonType>[];
+      ContextMenuButtonItem item(ContextMenuButtonType type) =>
+          ContextMenuButtonItem(
+            type: type,
+            onPressed: () => pressed.add(type),
+          );
+      final items = [
+        item(ContextMenuButtonType.paste),
+        item(ContextMenuButtonType.delete),
+        item(ContextMenuButtonType.lookUp),
+        item(ContextMenuButtonType.searchWeb),
+        item(ContextMenuButtonType.share),
+        ContextMenuButtonItem(onPressed: () {}, label: 'Translate'),
+        // No label and no standard type: left out of both.
+        ContextMenuButtonItem(onPressed: () {}),
+      ];
+      const labels = [
+        'Paste',
+        'Delete',
+        'Look Up',
+        'Search Web',
+        'Share',
+        'Translate',
+      ];
+
+      Future<List<String>> shown(
+        Widget Function(BuildContext context) build,
+      ) async {
+        // A fresh tree: the previous menu closed when its row was pressed.
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(_app(Builder(builder: build)));
+        for (var i = 0; i < 12; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(find.byType(ContextMenu), findsWidgets);
+        return [
+          for (final label in labels)
+            if (find.text(label).evaluate().isNotEmpty) label,
+        ];
+      }
+
+      final field = await shown(
+        (context) => TextFieldState.defaultContextMenuBuilder(
+          context,
+          _FakeEditableTextState(items),
+        ),
+      );
+      expect(field, labels);
+      await tester.tap(find.text('Share'), kind: PointerDeviceKind.mouse);
+      await tester.pump();
+      expect(pressed, [ContextMenuButtonType.share]);
+
+      final area = await shown(
+        (context) => SelectionArea.defaultContextMenuBuilder(
+          context,
+          _FakeSelectableRegionState(items),
+        ),
+      );
+      expect(area, field);
+
+      await tester.pumpWidget(const SizedBox());
+      debugDefaultTargetPlatformOverride = null;
+    });
+
     testWidgets('the state exposes the region', (tester) async {
       final key = GlobalKey<SelectionAreaState>();
       SelectedContent? selected;
@@ -707,4 +776,46 @@ void main() {
       expect(selected?.plainText, _text);
     });
   });
+}
+
+const _anchors = TextSelectionToolbarAnchors(primaryAnchor: Offset(200, 200));
+
+/// What a text field's default menu reads of its editable, with given items in
+/// place of the platform's.
+class _FakeEditableTextState extends Fake implements EditableTextState {
+  _FakeEditableTextState(this.contextMenuButtonItems);
+
+  @override
+  final List<ContextMenuButtonItem> contextMenuButtonItems;
+
+  @override
+  TextEditingValue get textEditingValue => const TextEditingValue(
+    text: _text,
+    selection: TextSelection.collapsed(offset: 3),
+  );
+
+  @override
+  TextSelectionToolbarAnchors get contextMenuAnchors => _anchors;
+
+  @override
+  bool showToolbar() => true;
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) =>
+      objectRuntimeType(this, 'Fake');
+}
+
+/// What a selection area's default menu reads of its region.
+class _FakeSelectableRegionState extends Fake implements SelectableRegionState {
+  _FakeSelectableRegionState(this.contextMenuButtonItems);
+
+  @override
+  final List<ContextMenuButtonItem> contextMenuButtonItems;
+
+  @override
+  TextSelectionToolbarAnchors get contextMenuAnchors => _anchors;
+
+  @override
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) =>
+      objectRuntimeType(this, 'Fake');
 }

@@ -243,7 +243,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
     /// Whether menu surfaces are translucent.
     ///
     /// Null leaves it to the [style]: menus are glass when its
-    /// `popoverOpacity` is below 1, as in the default `una` style. True
+    /// `popoverOpacity` is below 1, as in the default `fluid` style. True
     /// is shadcn's "Translucent" finish in any style — the popover colour at
     /// 70% over a backdrop blur, with row highlights as a `foreground/10`
     /// wash. False keeps menus solid even in a glass style.

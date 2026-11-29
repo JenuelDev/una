@@ -11,10 +11,10 @@ class ChipVariantsExample extends StatelessWidget {
     final theme = Theme.of(context);
 
     Widget row(String name, List<Widget> chips) {
-      return Column(
+      return UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8,
+        gap: GapSize.sm,
         children: [
           Text(name, style: theme.textTheme.muted),
           Wrap(spacing: 8, runSpacing: 8, children: chips),
@@ -24,10 +24,10 @@ class ChipVariantsExample extends StatelessWidget {
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 20,
+        gap: GapSize.lg,
         children: [
           row('Outline', const [
             Chip(label: Text('Copenhagen')),

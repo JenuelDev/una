@@ -8,6 +8,7 @@ import 'package:una/src/components/tabs.dart';
 import 'package:una/src/theme/components/layout.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/spring.dart';
 
@@ -321,9 +322,7 @@ class _TabPagesState extends State<TabPages> with TickerProviderStateMixin {
           // A finger, a pen or two fingers on a trackpad. A mouse
           // drags to select.
           supportedDevices: const {
-            PointerDeviceKind.touch,
-            PointerDeviceKind.stylus,
-            PointerDeviceKind.invertedStylus,
+            ...touchPointerKinds,
             PointerDeviceKind.trackpad,
           },
         )

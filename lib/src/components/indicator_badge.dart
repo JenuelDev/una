@@ -46,7 +46,8 @@ class IndicatorBadge extends StatefulWidget {
   /// The widget the badge is pinned to. Null lays the badge out by itself.
   final Widget? child;
 
-  /// The number shown. Above [maxCount] it reads `99+`.
+  /// The number shown. Above [maxCount] it reads that number and a plus:
+  /// `99+`.
   final int? count;
 
   /// Content shown instead of [count].

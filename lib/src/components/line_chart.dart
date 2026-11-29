@@ -18,9 +18,9 @@ import 'package:una/src/components/chart_data.dart';
 ///
 /// Each series takes the next colour of the theme's chart palette
 /// (`ColorScheme.chart1`…`chart5`) unless it names its own. The lines are
-/// smooth curves that never overshoot a point ([LineInterpolation.
-/// monotone]); [area] fills under each line with its colour, fading to
-/// nothing at the baseline.
+/// smooth curves that never overshoot a point unless [interpolation] says
+/// otherwise ([LineInterpolation.monotone], the default); [area] fills
+/// under each line with its colour, fading to nothing at the baseline.
 ///
 /// Hovering, touching or dragging across the chart shows a tooltip with the
 /// category and every series' value, and a line at the point. With the

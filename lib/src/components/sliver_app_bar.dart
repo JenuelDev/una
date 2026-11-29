@@ -11,6 +11,7 @@ import 'package:una/src/theme/components/app_bar.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
+import 'package:una/src/utils/computed_animation.dart';
 import 'package:una/src/utils/snapshot_scroll_edge.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/system_overlay_style.dart';
@@ -254,15 +255,15 @@ class _SliverAppBarState extends State<SliverAppBar>
   late final _snap = SpringController(vsync: this, tolerance: .05);
   ScrollPosition? _position;
 
-  late final Animation<double> _surface = _ScrollAnimation(
+  late final Animation<double> _surface = ComputedAnimation(
     Listenable.merge([_scroll, _scrolledUnder]),
     () => _scroll.expandedExtent <= 0 ? _scrolledUnder.value : _scroll.surface,
   );
-  late final Animation<double> _cover = _ScrollAnimation(
+  late final Animation<double> _cover = ComputedAnimation(
     _scroll,
     () => _scroll.cover,
   );
-  late final Animation<double> _smallTitle = _ScrollAnimation(
+  late final Animation<double> _smallTitle = ComputedAnimation(
     _scroll,
     () => _scroll.smallTitle,
   );
@@ -875,33 +876,6 @@ class _BarScroll extends ChangeNotifier {
     requestedHidden = value;
     onRequest?.call();
   }
-}
-
-/// One number of a [_BarScroll], as an animation to hand to a transition.
-class _ScrollAnimation extends Animation<double> {
-  _ScrollAnimation(this._scroll, this._read);
-
-  final Listenable _scroll;
-  final double Function() _read;
-
-  @override
-  double get value => _read();
-
-  @override
-  AnimationStatus get status => AnimationStatus.forward;
-
-  @override
-  void addListener(VoidCallback listener) => _scroll.addListener(listener);
-
-  @override
-  void removeListener(VoidCallback listener) =>
-      _scroll.removeListener(listener);
-
-  @override
-  void addStatusListener(AnimationStatusListener listener) {}
-
-  @override
-  void removeStatusListener(AnimationStatusListener listener) {}
 }
 
 /// Cuts the bar to the part of it that shows.

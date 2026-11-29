@@ -1,4 +1,6 @@
 import 'package:flutter/widgets.dart';
+import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/extensions/text_style.dart';
 
 /// Which side of its label a `Checkbox`, a `Radio` or a `Switch` sits on,
 /// and which side of its row the control of a `SwitchListTile`, a
@@ -64,5 +66,73 @@ class ControlLabelRow extends StatelessWidget {
       crossAxisAlignment: crossAxisAlignment,
       children: leading ? [control, text] : [text, control],
     );
+  }
+}
+
+/// The label and description beside a `Checkbox`, a `Radio` or a `Switch`,
+/// one above the other, in the styles the three share: the label in the
+/// foreground at medium weight, the description muted.
+///
+/// Either may be missing; with neither there is nothing to show, and the
+/// callers pass no label to [ControlLabelRow] at all.
+///
+/// Internal to the package.
+class ControlLabel extends StatelessWidget {
+  /// Creates the text beside a control.
+  const ControlLabel({
+    this.label,
+    this.description,
+    this.onTap,
+    super.key,
+  }) : assert(
+         label != null || description != null,
+         'A control label needs a label or a description',
+       );
+
+  /// The control's name.
+  final Widget? label;
+
+  /// The line under the name.
+  final Widget? description;
+
+  /// Called on a tap on the text, for a control whose own gesture does not
+  /// reach its label (the glass switch). Left out of the semantics: the
+  /// control carries the tap action itself.
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final label = this.label;
+    final description = this.description;
+    Widget column = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (label != null)
+          DefaultTextStyle(
+            style: theme.textTheme.muted.copyWith(
+              fontWeight: FontWeight.w500,
+              color: theme.colorScheme.foreground,
+            ),
+            child: label,
+          ),
+        if (description != null)
+          DefaultTextStyle(
+            style: theme.textTheme.muted.fallback(
+              color: theme.colorScheme.mutedForeground,
+            ),
+            child: description,
+          ),
+      ],
+    );
+    if (onTap != null) {
+      column = GestureDetector(
+        excludeFromSemantics: true,
+        onTap: onTap,
+        child: column,
+      );
+    }
+    return MouseRegion(cursor: SystemMouseCursors.click, child: column);
   }
 }

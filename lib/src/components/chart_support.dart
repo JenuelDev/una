@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart' show Intl, NumberFormat;
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:una/src/components/chart_data.dart';
 import 'package:una/src/components/surface.dart';
 import 'package:una/src/raw_components/pressable.dart' show FocusRing;
@@ -13,6 +13,7 @@ import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/haptics.dart';
+import 'package:una/src/utils/intl_locale.dart';
 import 'package:una/src/utils/spring.dart';
 
 // The pieces the charts share: the value scale and its round ticks, number
@@ -149,19 +150,15 @@ List<double> innerTicks(double low, double high, {int count = 5}) {
 }
 
 /// Number formats per locale, so a chart rebuilt on hover makes none.
-final Map<(String?, int, bool), NumberFormat> _formats = {};
+final Map<(String, int, bool), NumberFormat> _formats = {};
 
-NumberFormat _format(String? locale, int decimals, {bool compact = false}) {
+/// A number format for the intl [locale] (already resolved by
+/// [intlNumberLocale]).
+NumberFormat _format(String locale, int decimals, {bool compact = false}) {
   return _formats.putIfAbsent((locale, decimals, compact), () {
-    // A locale intl has no numbers for falls back to its default.
-    final known = Intl.verifiedLocale(
-      locale,
-      NumberFormat.localeExists,
-      onFailure: (_) => null,
-    );
     final format = compact
-        ? NumberFormat.compact(locale: known)
-        : NumberFormat.decimalPattern(known);
+        ? NumberFormat.compact(locale: locale)
+        : NumberFormat.decimalPattern(locale);
     if (!compact) {
       format
         ..minimumFractionDigits = 0
@@ -175,10 +172,9 @@ NumberFormat _format(String? locale, int decimals, {bool compact = false}) {
 @internal
 class ChartNumbers {
   /// The formats of [context]'s locale.
-  ChartNumbers.of(BuildContext context)
-    : _locale = Localizations.maybeLocaleOf(context)?.toLanguageTag();
+  ChartNumbers.of(BuildContext context) : _locale = intlNumberLocaleOf(context);
 
-  final String? _locale;
+  final String _locale;
 
   /// A value as a tooltip shows it: grouped, up to two decimals.
   String value(double value) => _format(_locale, 2).format(value);

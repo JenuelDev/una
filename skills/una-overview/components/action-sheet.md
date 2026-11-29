@@ -1,10 +1,10 @@
 # Action Sheet
 
-A short list of choices about the thing just touched. showActionSheet presents it the way the form factor expects: a sheet from the bottom on a phone, a menu or a small dialog on a desktop.
+A short list of choices about the thing just touched. `showActionSheet` presents it as the form factor expects: a sheet from the bottom on a phone, a menu or a small dialog on a desktop.
 
 ## From a button
 
-Pass the rectangle of the control that opened it as anchorRect and a desktop shows a menu there. A phone ignores it and shows a sheet with a Cancel row; a drag down, a tap outside and Escape cancel too.
+Pass the global rectangle of the control that opened it as `anchorRect` and a desktop shows a menu there; without it, a dialog. A phone ignores it and shows a sheet with a Cancel row; a drag down, a tap outside and the back button cancel too. The future completes with the chosen action's `value`, or null.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -88,7 +88,7 @@ class _ActionSheetBasicExampleState extends State<ActionSheetBasicExample> {
 
 ## A decision
 
-isDefault makes one action heavier, destructive paints one in the destructive colour, and cancelLabel renames the way out.
+`isDefault` makes one action heavier, `destructive` paints one in the destructive colour, and `cancelLabel` renames the way out.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -149,6 +149,8 @@ class _ActionSheetConfirmExampleState extends State<ActionSheetConfirmExample> {
 ```
 
 ## The list on its own
+
+`ActionSheet` is the list without the presentation, for a card, a popover or a route of your own; `onSelected` decides what a choice does.
 
 ```dart
 import 'package:flutter/widgets.dart';

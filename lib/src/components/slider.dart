@@ -13,6 +13,7 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/gesture_detector.dart';
 import 'package:una/src/utils/haptics.dart';
+import 'package:una/src/utils/intl_locale.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/spring.dart';
 
@@ -994,7 +995,8 @@ class _SliderCoreState extends State<_SliderCore> {
     // all come from the theme's focus ring rather than being invented here.
     final ringSide = theme.decoration.secondaryFocusedBorder?.top;
     final ringColor =
-        ringSide?.color ?? theme.colorScheme.ring.withValues(alpha: .5);
+        ringSide?.color ??
+        theme.colorScheme.ring.withValues(alpha: theme.style.ringOpacity);
     final ringWidth = ringSide?.width ?? 3.0;
 
     const thumbBorderWidth = 2.0;
@@ -1056,7 +1058,7 @@ class _SliderCoreState extends State<_SliderCore> {
 
         final localizations = UnaLocalizations.of(layoutContext);
         final percent = NumberFormat.percentPattern(
-          Localizations.maybeLocaleOf(layoutContext)?.toLanguageTag(),
+          intlNumberLocaleOf(layoutContext),
         );
 
         /// What thumb [index] is called: the slider's name, and which

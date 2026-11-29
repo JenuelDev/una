@@ -17,6 +17,7 @@ import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/dismiss_shortcut.dart';
 import 'package:una/src/utils/entrance.dart';
+import 'package:una/src/utils/fade_in_by.dart';
 import 'package:una/src/utils/mouse_area.dart';
 
 /// Opens and closes an overlay anchored to a widget: a [Popover], a
@@ -220,31 +221,32 @@ class Popover extends StatefulWidget {
   final bool requestFocus;
 
   ///{@template Popover.anchor}
-  /// The position of the [builder] in the global coordinate system.
+  /// Where the popover is placed against its [Popover.child].
   ///
-  /// Defaults to `AnchorAuto(offset: Offset(0, 4))`.
+  /// Defaults to `AnchorAuto(offset: Offset(0, 4))`, below the child, and
+  /// above it when there is no room below.
   /// {@endtemplate}
   final AnchorBase? anchor;
 
   /// {@template Popover.shadows}
-  /// The shadows applied to the [builder], defaults to
-  /// [Shadows.md].
+  /// The shadows under the surface, a list such as [Shadows.md].
   /// {@endtemplate}
   final List<BoxShadow>? shadows;
 
   /// {@template Popover.padding}
-  /// The padding of the [builder], defaults to
-  /// `EdgeInsets.symmetric(horizontal: 12, vertical: 6)`.
+  /// The padding inside the surface, around the [Popover.builder]'s
+  /// content.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
   /// {@template Popover.decoration}
-  /// The decoration of the [builder].
+  /// The decoration of the surface: its fill, border and radius.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
   /// {@template Popover.filter}
-  /// The filter of the [builder]. If `null`, falls back to `PopoverTheme`.
+  /// The filter applied to what is behind the surface, such as the blur
+  /// of a translucent one.
   /// {@endtemplate}
   final ImageFilter? filter;
 
@@ -286,8 +288,8 @@ class Popover extends StatefulWidget {
   final TextStyle? textStyle;
 
   /// {@template Popover.showArrow}
-  /// Whether the popover has an arrow pointing at its [child], defaults to
-  /// the theme's, and then to false.
+  /// Whether the popover has an arrow pointing at its [Popover.child],
+  /// defaults to the theme's, and then to false.
   ///
   /// The arrow is part of the surface: one shape with it, under the same
   /// fill, outline, glass and shadow. It rides the edge that faces the
@@ -1082,7 +1084,7 @@ class _PopoverAnimations {
        _from = from {
     final progress = EntranceProgress(_animation, curve: curve);
     scale = progress.drive(Tween<double>(begin: from, end: 1));
-    fade = progress.drive(const _FadeInBy(.6));
+    fade = progress.drive(const FadeInBy(.6));
   }
 
   final Animation<double> _animation;
@@ -1101,16 +1103,6 @@ class _PopoverAnimations {
     required Curve curve,
     required double from,
   }) => identical(animation, _animation) && curve == _curve && from == _from;
-}
-
-/// A fade that is finished by [end] of the way.
-class _FadeInBy extends Animatable<double> {
-  const _FadeInBy(this.end);
-
-  final double end;
-
-  @override
-  double transform(double t) => (t / end).clamp(0.0, 1.0);
 }
 
 /// Where an anchored popover went: above its rectangle or below, and how

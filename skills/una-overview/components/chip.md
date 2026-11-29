@@ -1,6 +1,6 @@
 # Chip
 
-A compact pill for a filter, a choice or a tag. With `onSelected` it toggles, with `onPressed` it is a button, and with neither it is a static tag. Its height follows the form factor. `onDeleted` adds a cross that removes it, `showCheckmark` a check while it is selected, and `ChipGroup` holds the chosen chip (`ChipGroup.multiple` the chosen set).
+A compact pill for a filter, a choice or a tag. With `onSelected` it toggles, with `onPressed` it is a button, and with neither it is a static tag. A chip that can be tapped is 32 high on a desktop and 36 on a phone; a static tag keeps the desktop height. `ChipGroup` holds the chosen chip, `ChipGroup.multiple` the chosen set.
 
 ## Filters
 
@@ -70,10 +70,10 @@ class ChipVariantsExample extends StatelessWidget {
     final theme = Theme.of(context);
 
     Widget row(String name, List<Widget> chips) {
-      return Column(
+      return UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8,
+        gap: GapSize.sm,
         children: [
           Text(name, style: theme.textTheme.muted),
           Wrap(spacing: 8, runSpacing: 8, children: chips),
@@ -83,10 +83,10 @@ class ChipVariantsExample extends StatelessWidget {
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 20,
+        gap: GapSize.lg,
         children: [
           row('Outline', const [
             Chip(label: Text('Copenhagen')),
@@ -192,7 +192,7 @@ class _ChipRemovableExampleState extends State<ChipRemovableExample> {
 
 ## A group
 
-`ChipGroup.multiple` is controlled: `values` is the chosen set and `onValuesChanged` reports the set a tap would make. It is one Tab stop; the arrow keys, Home and End move between its chips. `showCheckmark` marks the chosen ones.
+`ChipGroup.multiple` is controlled: `values` is the chosen set and `onValuesChanged` reports the set a tap would make. The group is one Tab stop; the arrow keys, Home and End move between its chips. `showCheckmark` marks the chosen ones.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -246,7 +246,7 @@ class _ChipGroupExampleState extends State<ChipGroupExample> {
 
 ## A scrolling filter bar
 
-`wrap: false` keeps the chips on one row that scrolls and fades at an edge it continues beyond. `ChipGroup` with `value` and `allowDeselection: false` makes it a choice of exactly one. Give the page's margin as `padding` so the chips scroll to the screen's edge. `leading` and `trailing` hold an action beside the chips — here the order — that stays put while they scroll.
+`wrap: false` keeps the chips on one row that scrolls and fades at an edge it continues beyond. `ChipGroup` with `value` and `allowDeselection: false` is a choice of exactly one. Give the page's margin as `padding` so the chips scroll to the screen's edge. `leading` and `trailing` hold an action (here the sort order) that stays put while the chips scroll.
 
 ```dart
 import 'package:flutter/widgets.dart';

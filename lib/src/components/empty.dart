@@ -62,7 +62,7 @@ class Empty extends StatelessWidget {
   final double? gap;
 
   /// {@template Empty.iconSize}
-  /// The size of [icon].
+  /// The size of [Empty.icon].
   /// {@endtemplate}
   final double? iconSize;
 
@@ -70,12 +70,12 @@ class Empty extends StatelessWidget {
   final Color? iconColor;
 
   /// {@template Empty.titleStyle}
-  /// The style of [title].
+  /// The style of [Empty.title].
   /// {@endtemplate}
   final TextStyle? titleStyle;
 
   /// {@template Empty.descriptionStyle}
-  /// The style of [description].
+  /// The style of [Empty.description].
   /// {@endtemplate}
   final TextStyle? descriptionStyle;
 

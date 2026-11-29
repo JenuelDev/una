@@ -39,8 +39,8 @@ jobs:
           # Ensures the repo is on the GitHub Actions Pages deployment path.
           enablement: true
 
-      # example/web is gitignored (see the "platform apps" section of
-      # .gitignore) since it is boilerplate Flutter regenerates on demand.
+      # example/web is committed (the Una title and icons); this adds
+      # whatever else of the platform Flutter expects to find.
       - name: Add the web platform
         working-directory: example
         run: flutter create . --platforms web

@@ -1,10 +1,10 @@
 # Keyboard Toolbar
 
-A toolbar shown above the software keyboard on mobile, with focus navigation and a done button.
+A toolbar shown above the software keyboard on iOS and Android, with previous, next and done buttons.
 
 ## Default
 
-Run on a mobile device to see the toolbar.
+Pass a builder to `TextField.keyboardToolbarBuilder`; `DefaultKeyboardToolbar` hides any of its three buttons with `showPreviousButton`, `showNextButton` and `showDoneButton`. Run on an iOS or Android device to see it.
 
 ```dart
 import 'package:flutter/widgets.dart';

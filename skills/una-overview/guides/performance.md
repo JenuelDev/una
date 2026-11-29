@@ -1,9 +1,8 @@
 # Performance rules for app code
 
-The components are built to cost nothing at rest and little per scroll
-frame, on the web as well as on devices. These are the rules that keep an
-app on top of them that way. Each is a mistake that has been made and
-measured.
+The components cost nothing at rest and little per scroll frame, on the
+web as well as on devices. These rules keep an app built on them that way;
+each is a mistake that has been made and measured.
 
 ## Glass and shadows
 

@@ -34,9 +34,9 @@ class _FormFieldsExampleState extends State<FormFieldsExample> {
       key: formKey,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 350),
-        child: Column(
+        child: UnaColumn(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 16,
+          gap: GapSize.lg,
           children: [
             TextFormField(
               id: 'username',

@@ -1,10 +1,10 @@
 # Dropdown Menu
 
-A menu that opens from a trigger. It flips to stay on screen, scrolls when long, and supports keyboard navigation and type-ahead.
+A menu that opens from a trigger, below it and aligned to its start, flipping to stay on screen. `builder` builds the trigger with the menu's controller. It takes a `ContextMenu`'s items, scrolls when long, and answers the arrow keys and type-ahead.
 
 ## Default
 
-A label, shortcuts written the way the platform writes them, a submenu and a destructive row.
+A label, a submenu, a `destructive` row and `MenuShortcut`s, written the way the platform writes them (⌘ on Apple platforms, Ctrl elsewhere).
 
 ```dart
 import 'package:flutter/foundation.dart';
@@ -77,7 +77,7 @@ class DropdownMenuBasicExample extends StatelessWidget {
 
 ## Checkbox and radio items
 
-Checkable rows are controlled. A click toggles one and closes the menu like any row; Space toggles it and keeps the menu open, so several can be set in one visit. Every row of the menu keeps the column of the check marks free and the labels line up.
+Checkable rows are controlled. A click toggles one and closes the menu like any row; Space toggles it and keeps the menu open, so several can be set in one visit. Every row keeps the check column free, so the labels line up.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -109,18 +109,18 @@ class _DropdownMenuCheckableExampleState
       items: [
         const MenuLabel(child: Text('Appearance')),
         MenuCheckboxItem(
-          checked: statusBar,
+          value: statusBar,
           onChanged: (value) => setState(() => statusBar = value),
           child: const Text('Status bar'),
         ),
         MenuCheckboxItem(
-          checked: minimap,
+          value: minimap,
           // No callback: the row is shown, and cannot be toggled.
           onChanged: null,
           child: const Text('Minimap'),
         ),
         MenuCheckboxItem(
-          checked: panel,
+          value: panel,
           onChanged: (value) => setState(() => panel = value),
           child: const Text('Panel'),
         ),

@@ -1,12 +1,16 @@
-# una docs site
+# una component library
 
-The source of <https://docs.serverpod.dev/una/>: the component browser
-with the docs for every component, and a theme editor that restyles it live.
+The source of <https://docs.serverpod.dev/una/>: a showcase, a page for every
+component with live previews and their source, guides, and a theme editor
+that restyles it all live.
 
-For a minimal app, see [example.md](example.md). For a whole one, see
-[Demo](https://github.com/vlidholt/una_demo), a small professional
-network built with `una`'s default look (live at
-<https://vlidholt.github.io/una_demo/>).
+For a minimal app, see [example.md](example.md). For whole apps built with
+`una`, see [Una Social](https://docs.serverpod.dev/una_social/),
+[Una Cowork](https://docs.serverpod.dev/una_cowork/),
+[Una Banking](https://docs.serverpod.dev/una_banking/),
+[Una Dating](https://docs.serverpod.dev/una_dating/) and
+[Una Scaffolding](https://docs.serverpod.dev/una_scaffolding/), each with its
+source at `github.com/serverpod/una_<name>`.
 
 ## Running it
 
@@ -18,10 +22,10 @@ flutter run -d chrome
 
 It also runs on macOS, Windows, Linux, iOS and Android.
 
-- **Fonts.** The theme editor loads its fonts from Google Fonts at runtime
-  (`google_fonts`). On macOS the app needs network access. Flutter does not
-  commit `macos/`, so after `flutter create --platforms=macos .` add
-  `com.apple.security.network.client` to both
+- **Fonts.** The app loads its fonts from Google Fonts at runtime
+  (`google_fonts`), so on macOS it needs network access. `macos/` is not
+  committed: after `flutter create --platforms=macos .`, add
+  `com.apple.security.network.client` to
   `macos/Runner/DebugProfile.entitlements` and
   `macos/Runner/Release.entitlements`.
 - **Driving the app from tools.** `test_driver/app.dart` enables the Flutter
@@ -31,8 +35,8 @@ It also runs on macOS, Windows, Linux, iOS and Android.
   flutter run -t test_driver/app.dart
   ```
 
-  Doc previews contain spinners that animate forever, so turn frame
-  syncing off (`set_frame_sync: false`) before sending driver commands.
+  Doc previews contain spinners that never stop, so turn frame syncing off
+  (`set_frame_sync: false`) before sending driver commands.
 
 ## Layout
 
@@ -40,6 +44,8 @@ It also runs on macOS, Windows, Linux, iOS and Android.
 | --- | --- |
 | `lib/main.dart` | Entry point and the app-wide theme, built from the editor's configuration. |
 | `lib/common/` | The app shell (which docks the theme editor beside the page), the app-wide state, and the theme editor. |
+| `lib/showcase/` | The showcase page the app opens on, and the list of apps built with `una`. |
+| `lib/screens/` | The component library browser. |
 | `lib/docs/` | The docs pages, their registry, and one runnable file per example under `examples/`. Each example is also bundled as an asset, so the code shown is the code that runs. |
-| `lib/screens/` | The component-library browser. The app opens here. |
-| `assets/images/` | The photos, portraits and logos the examples show. |
+| `assets/images/` | The photos, portraits, logos and app icons the pages show. |
+| `test/` | The example's tests, including `example_md_test.dart`, which keeps `example.md` compiling. |

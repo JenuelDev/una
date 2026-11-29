@@ -1,10 +1,10 @@
 # Dialog
 
-A modal window overlaid on the page, rendering the content underneath inert.
+A modal window over the page, which is inert beneath it. `showDialog` pushes it and completes with the value it was popped with.
 
 ## With a form
 
-A dialog has no close button of its own. Its actions close it, as do Escape and a tap outside, so an x would only repeat them. `showCloseButton: true` is for a dialog shown with `barrierDismissible: false` that has no action to leave by.
+A dialog has no close button of its own: its actions close it, as do Escape and a tap outside. `showCloseButton: true` is for a dialog shown with `barrierDismissible: false` that has no action to leave by.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -45,15 +45,15 @@ class DialogFormExample extends StatelessWidget {
               ),
             ],
             style: DialogTheme(crossAxisAlignment: CrossAxisAlignment.stretch),
-            child: Container(
+            child: SizedBox(
               width: 375,
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Column(
+              child: UnaColumn(
                 mainAxisSize: MainAxisSize.min,
-                spacing: 16,
+                gap: GapSize.lg,
                 children: [
                   for (final field in _profile)
-                    Row(
+                    UnaRow(
+                      gap: GapSize.lg,
                       children: [
                         Expanded(
                           child: Text(
@@ -62,7 +62,6 @@ class DialogFormExample extends StatelessWidget {
                             style: theme.textTheme.small,
                           ),
                         ),
-                        const SizedBox(width: 16),
                         Expanded(
                           flex: 3,
                           child: TextField(initialValue: field.value),
@@ -82,7 +81,7 @@ class DialogFormExample extends StatelessWidget {
 
 ## Alert dialog
 
-Interrupts the user with an important question and explicit actions.
+`Dialog.alert` asks a question that needs an answer, with an action for each.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -100,12 +99,9 @@ class DialogAlertExample extends StatelessWidget {
           context: context,
           builder: (context) => Dialog.alert(
             title: const Text('Are you absolutely sure?'),
-            description: const Padding(
-              padding: EdgeInsets.only(bottom: 8),
-              child: Text(
-                'This action cannot be undone. This will permanently delete '
-                'your account and remove your data from our servers.',
-              ),
+            description: const Text(
+              'This action cannot be undone. This will permanently delete '
+              'your account and remove your data from our servers.',
             ),
             actions: [
               Button.outline(

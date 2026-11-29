@@ -160,8 +160,6 @@ class Spinner extends StatefulWidget {
   State<Spinner> createState() => _SpinnerState();
 }
 
-enum _Stillness { moving, breathing, still }
-
 class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
   // One clock over a long loop; each painter reads the time off it and
   // draws its own frame, so nothing is rebuilt while it spins. The loop is
@@ -171,7 +169,7 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
     duration: indeterminateArcLoop,
   );
 
-  _Stillness _still = _Stillness.moving;
+  Stillness _still = Stillness.moving;
 
   /// The variant's own cycle and the one asked for, as a ratio.
   double _speed = 1;
@@ -198,13 +196,8 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
       SpinnerVariant.ring;
 
   void _sync() {
-    final motion = Motion.of(context);
-    _still = !motion.reduced
-        ? _Stillness.moving
-        : motion.fast == Duration.zero
-        ? _Stillness.still
-        : _Stillness.breathing;
-    if (_still == _Stillness.still) {
+    _still = stillnessOf(Motion.of(context));
+    if (_still == Stillness.still) {
       _clock
         ..stop()
         ..value = 0;
@@ -234,10 +227,10 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
   /// The time a painter draws: the clock at the variant's pace, or the
   /// resting moment while the spinner holds still.
   Duration _time(SpinnerVariant variant) =>
-      _still == _Stillness.moving ? _elapsed * _speed : _restingTime(variant);
+      _still == Stillness.moving ? _elapsed * _speed : _restingTime(variant);
 
   double _opacity() =>
-      _still == _Stillness.breathing ? spinnerBreath(_elapsed) : 1;
+      _still == Stillness.breathing ? spinnerBreath(_elapsed) : 1;
 
   ({double start, double sweep}) _arc() =>
       indeterminateArc(_time(SpinnerVariant.ring));
@@ -313,7 +306,7 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
             spinnerTheme.strokeWidth ??
             ringStrokeFor(effectiveSize),
         arc: _arc,
-        opacity: _still == _Stillness.breathing ? _opacity : null,
+        opacity: _still == Stillness.breathing ? _opacity : null,
         repaint: _clock,
       );
     } else {

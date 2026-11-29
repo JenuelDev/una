@@ -147,7 +147,7 @@ class _SegmentedControlIconsExampleState
 
 ## Expanded and disabled
 
-By default the control is as wide as its segments. `expand` shares the width between them, the usual arrangement on a phone. A label that does not fit its segment ends in an ellipsis.
+By default the control is as wide as its segments. `expands` shares the width between them, the usual arrangement on a phone. A label that does not fit its segment ends in an ellipsis.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -183,7 +183,7 @@ class _SegmentedControlExpandedExampleState
             label: 'Billing period',
             container: true,
             child: SegmentedControl<String>(
-              expand: true,
+              expands: true,
               enabled: !locked,
               value: plan,
               onChanged: (value) => setState(() => plan = value),

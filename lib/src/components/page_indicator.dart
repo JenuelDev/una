@@ -7,6 +7,7 @@ import 'package:una/src/raw_components/pressable.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
+import 'package:una/src/utils/motion_color.dart';
 import 'package:una/src/utils/spring.dart';
 
 /// How a [PageIndicator] is drawn.
@@ -481,7 +482,7 @@ class _DotsPainter extends CustomPainter {
           ? Rect.fromLTWH(along, across, scaled, thickness)
           : Rect.fromLTWH(across, along, thickness, scaled);
       // A cross-fade: one of the two may be translucent.
-      paint.color = AnimatedFill.lerp(
+      paint.color = lerpColorThroughAlpha(
         color,
         activeColor,
         geometry.activity(index, page),

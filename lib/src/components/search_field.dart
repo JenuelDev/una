@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/button.dart';
@@ -13,6 +12,7 @@ import 'package:una/src/theme/components/layout.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/dismiss_shortcut.dart';
+import 'package:una/src/utils/platform.dart';
 import 'package:una/src/utils/spring.dart';
 
 /// A text field for a search: a magnifier at the start, a clear button
@@ -159,16 +159,9 @@ class SearchField extends StatefulWidget {
   /// "Search".
   final String? semanticLabel;
 
-  /// Whether the platform has a Command key, which is then the modifier of
-  /// the search shortcut; elsewhere it is Control.
-  static bool get _apple => switch (defaultTargetPlatform) {
-    TargetPlatform.macOS || TargetPlatform.iOS => true,
-    _ => false,
-  };
-
   /// The conventional search shortcut as a key cap reads it: `⌘K` on an
   /// Apple platform, `Ctrl K` elsewhere. Show it in a `Kbd` as [trailing].
-  static String get shortcutLabel => _apple ? '⌘K' : 'Ctrl K';
+  static String get shortcutLabel => isApplePlatform() ? '⌘K' : 'Ctrl K';
 
   /// Whether [event] is the conventional search shortcut: K with Command
   /// alone on an Apple platform, with Control alone elsewhere.
@@ -198,7 +191,7 @@ class SearchField extends StatefulWidget {
     }
     final keyboard = HardwareKeyboard.instance;
     if (keyboard.isAltPressed) return false;
-    return _apple
+    return isApplePlatform()
         ? keyboard.isMetaPressed && !keyboard.isControlPressed
         : keyboard.isControlPressed && !keyboard.isMetaPressed;
   }

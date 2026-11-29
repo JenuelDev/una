@@ -34,7 +34,7 @@ void main() {
             footer: footer,
             children: children,
           ),
-          child: child,
+          body: child,
         ),
       ),
     );
@@ -589,7 +589,7 @@ void main() {
                 ? SidebarScaffold(
                     controller: controller,
                     sidebar: const Sidebar(children: [Text('menu')]),
-                    child: const Text('content'),
+                    body: const Text('content'),
                   )
                 : const Text('gone'),
           ),
@@ -661,7 +661,7 @@ void main() {
               child: SidebarScaffold(
                 borderRadius: BorderRadius.circular(12),
                 sidebar: const Sidebar(),
-                child: const Text('content'),
+                body: const Text('content'),
               ),
             ),
           ),
@@ -707,7 +707,7 @@ void main() {
                 ),
               ],
             ),
-            child: const Text('page'),
+            body: const Text('page'),
           ),
         ),
       );
@@ -788,7 +788,7 @@ void main() {
                   ),
                 ],
               ),
-              child: const Text('page'),
+              body: const Text('page'),
             ),
           ),
         ),
@@ -854,7 +854,7 @@ void main() {
                     ),
                 ],
               ),
-              child: const Text('content'),
+              body: const Text('content'),
             ),
           ),
         ),

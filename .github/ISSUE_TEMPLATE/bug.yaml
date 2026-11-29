@@ -1,7 +1,6 @@
 name: Report a bug
 description: |
-  You found a bug in una causing your application to crash or throw an
-  exception, a widget is buggy, or something looks wrong.
+  una crashes or throws, a widget misbehaves, or something looks wrong.
 labels:
   - bug
   - triage
@@ -9,16 +8,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for using una!
-
-        If you are looking for support, please check out the documentation:
-
-          - https://docs.serverpod.dev/una/
-  - type: markdown
-    attributes:
-      value: |
-        Before filling the form fields, please consider the following:
-        - Ensure that you have searched the [existing issues](https://github.com/serverpod/una/issues)
+        Thank you for using una! For how-to questions, see the
+        [component library](https://docs.serverpod.dev/una/). Before filing,
+        search the [existing issues](https://github.com/serverpod/una/issues).
   - type: textarea
     attributes:
       label: Steps to reproduce
@@ -45,7 +37,7 @@ body:
     attributes:
       label: una version
       description: Please tell us which version of una you are using.
-      placeholder: ex. 0.7.3
+      placeholder: e.g. 0.1.0
     validations:
       required: true
   - type: dropdown
@@ -53,33 +45,24 @@ body:
     attributes:
       label: Platform
       multiple: true
-      description: In which platform do you experience the bug?
+      description: On which platforms do you see the bug?
       options:
-        - MacOS
+        - macOS
         - Windows
         - Linux
         - Android
         - iOS
         - Web
-      default: 0
     validations:
       required: true
   - type: textarea
     attributes:
       label: Code sample
       description: |
-        Please create a minimal reproducible sample that shows the problem
-        and attach it below between the lines with the backticks.
-
-        To create it, use the `flutter create bug` command and update the `main.dart` file.
-
-        Alternatively, you can create a public GitHub repository to share your sample.
-
-        Without this we will unlikely be able to progress on the issue, and because of that
-        we regretfully will have to close it.
-
-        Note: Please do not upload screenshots of text. Instead, use code blocks
-        or the above mentioned ways to upload your code sample.
+        A minimal, complete `main.dart` that shows the problem (start from
+        `flutter create bug`), pasted between the backticks below, or a link
+        to a public repository. Without one we are unlikely to be able to
+        fix the issue. Please paste text, not screenshots of it.
       value: |
         <details open><summary>Code sample</summary>
 
@@ -106,17 +89,10 @@ body:
     attributes:
       label: Logs
       description: |
-        Include the full logs of the commands you are running between the lines
-        with the backticks below. If you are running any `flutter` commands,
-        please include the output of running them with `--verbose`; for example,
-        the output of running `flutter --verbose create foo`.
-
-        If the logs are too large to be uploaded to GitHub, you may upload
-        them as a `txt` file or use online tools like https://pastebin.com to
-        share it.
-
-        Note: Please do not upload screenshots of text. Instead, use code blocks
-        or the above mentioned ways to upload logs.
+        The full output of the failing command (with `--verbose` for
+        `flutter` commands), pasted between the backticks below. Attach a
+        `.txt` file if it is too long. Please paste text, not screenshots of
+        it.
       value: |
         <details open><summary>Logs</summary>
 
@@ -129,7 +105,7 @@ body:
     attributes:
       label: Flutter Doctor output
       description: |
-        Please provide the full output of running `flutter doctor -v`
+        The full output of `flutter doctor -v`.
       value: |
         <details open><summary>Doctor output</summary>
 

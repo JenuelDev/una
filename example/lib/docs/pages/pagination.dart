@@ -24,8 +24,8 @@ final paginationDoc = ComponentDoc(
       id: 'pagination_simple',
       title: 'Simple',
       description:
-          'Page numbers only — set `showEdges: false` when every page fits '
-          'without an ellipsis.',
+          'Page numbers only: `showEdges: false` drops the previous and '
+          'next buttons.',
       builder: (_) => const PaginationSimpleExample(),
     ),
     ComponentExample(

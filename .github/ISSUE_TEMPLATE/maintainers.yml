@@ -1,16 +1,11 @@
 name: "[MAINTAINERS ONLY] Blank template"
-description: Only Maintainers can use this blank template
+description: A blank template for maintainers.
 body:
   - type: markdown
     attributes:
-      value: Write anything
+      value: For maintainers only. Everyone else, please use the bug report template.
   - type: textarea
     attributes:
-      label: Steps to reproduce
-      description: Please tell us exactly how to reproduce the problem you are running into.
-      placeholder: |
-        1. ...
-        2. ...
-        3. ...
+      label: Description
     validations:
       required: false

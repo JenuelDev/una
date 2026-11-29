@@ -16,8 +16,9 @@ final hoverCardDoc = ComponentDoc(
       title: 'Default',
       description:
           'Hover the name, Tab to it, or press and hold it on a touch '
-          'screen. The card never takes the focus, and closes a moment '
-          'after the pointer has left both the name and the card.',
+          'screen. The card never takes the focus. It closes a moment '
+          'after the pointer has left both the name and the card, or, '
+          'after a long press, on a tap outside.',
       builder: (_) => const HoverCardBasicExample(),
       minPreviewHeight: 280,
     ),
@@ -35,8 +36,10 @@ final hoverCardDoc = ComponentDoc(
       id: 'hover_card_term',
       title: 'Placement and delays',
       description:
-          'An anchor puts the card above its trigger, with a fallback '
-          'below; openDelay and closeDelay tune how eager it is.',
+          'An `anchor` puts the card above its trigger, with a fallback '
+          'below. `openDelay` (600 ms by default) and `closeDelay` '
+          '(200 ms) tune how eager it is.',
+
       builder: (_) => const HoverCardTermExample(),
       minPreviewHeight: 320,
       padding: const EdgeInsets.fromLTRB(32, 140, 32, 32),

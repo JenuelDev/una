@@ -10,6 +10,7 @@ import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/debug_check.dart';
+import 'package:una/src/utils/intl_locale.dart';
 
 const _transparent = Color(0x00000000);
 
@@ -183,7 +184,7 @@ class Pagination extends StatelessWidget {
     final paginationTheme = theme.paginationTheme;
     final localizations = UnaLocalizations.of(context);
     final numberFormat = NumberFormat.decimalPattern(
-      Localizations.localeOf(context).toLanguageTag(),
+      intlNumberLocaleOf(context),
     );
 
     final effectiveGap = gap ?? paginationTheme.gap ?? 4.0;
@@ -352,7 +353,7 @@ class PaginationCompact extends StatelessWidget {
     final theme = Theme.of(context);
     final localizations = UnaLocalizations.of(context);
     final numberFormat = NumberFormat.decimalPattern(
-      Localizations.localeOf(context).toLanguageTag(),
+      intlNumberLocaleOf(context),
     );
     final effectiveGap = gap ?? theme.paginationTheme.gap ?? 4.0;
 

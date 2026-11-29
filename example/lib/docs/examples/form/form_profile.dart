@@ -17,9 +17,9 @@ class _FormProfileExampleState extends State<FormProfileExample> {
       key: formKey,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 350),
-        child: Column(
+        child: UnaColumn(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          gap: GapSize.lg,
           children: [
             TextFormField(
               id: 'username',

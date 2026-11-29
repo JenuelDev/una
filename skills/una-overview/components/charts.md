@@ -4,7 +4,7 @@ Line, bar and donut charts and sparklines in the theme's chart colours, with rou
 
 ## Line chart
 
-`LineChart` draws a `ChartSeries` per line over `labels`. Each series takes the next of the scheme's `chart1`…`chart5` (shades of green unless `ThemeData(chartPalette:)` picks another palette) unless it names a `color`; `area` fills under the line, fading to the baseline. `ChartLegend` takes the same list. Hover, touch or Tab into the chart: the tooltip follows the pointer, and the arrow keys step from point to point.
+`LineChart` draws a `ChartSeries` per line over `labels`. Each series takes the next of the scheme's `chart1`…`chart5` unless it names a `color`; the built-in schemes chart in shades of green, and `ThemeData(chartPalette:)` picks another palette. `area` fills under the line, fading to the baseline, and `ChartLegend` takes the same list. The chart needs a bounded width and is 240 high unless its parent sets a height. Hover, touch or Tab into it: the tooltip follows the pointer, and the arrow keys step from point to point.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -48,7 +48,7 @@ class ChartsLineExample extends StatelessWidget {
 
 ## Curves, steps and numbers
 
-`interpolation` joins the points with a smooth curve that never overshoots them, straight lines or steps; `dots` marks each point. With `xValues` instead of `labels` the points are spaced by their value and the x axis gets round ticks. `valueFormatter` and `xFormatter` write the numbers.
+`interpolation` joins the points with a smooth curve that never overshoots them (the default), straight lines or steps; `dots` marks each point. With `xValues` instead of `labels` the points are spaced by their value and the x axis gets round ticks. `valueFormatter` and `xFormatter` write the numbers.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -205,7 +205,7 @@ class _ChartsBarExampleState extends State<ChartsBarExample> {
 
 ## Stacked and horizontal bars
 
-`stacked: true` piles the series into one bar and rounds only the end of the stack. `direction: Axis.horizontal` lays the bars on their sides with the categories down the side, for long names or a ranking.
+`stacked: true` piles the series into one bar and rounds only the end of the stack. `direction: Axis.horizontal` lays the bars on their sides, with the categories down the side: for long names or a ranking.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -281,7 +281,7 @@ class ChartsBarStackedExample extends StatelessWidget {
 
 ## Donut chart
 
-`DonutChart` shares out its `ChartSegment`s clockwise from the top, parted by small gaps. `center` puts a widget in the hole; `holeRatio: 0` makes a pie. The segment under the pointer comes out of the ring.
+`DonutChart` shares out its `ChartSegment`s clockwise from the top, parted by small gaps. `center` puts a widget in the hole; `holeRatio` (0.6 by default) sizes the hole, and 0 makes a pie. The segment under the pointer comes out of the ring.
 
 ```dart
 import 'package:flutter/widgets.dart';

@@ -70,7 +70,7 @@ class _AutocompleteBasicExampleState extends State<AutocompleteBasicExample> {
 
 ## Options from a server
 
-`optionsBuilder` may return a future. `loadingBuilder` and `emptyBuilder` fill the list meanwhile and when nothing is found.
+`optionsBuilder` may return a future; it is asked again only once typing pauses for `debounce` (200 ms by default), and a late answer to an older query is dropped. `loadingBuilder` and `emptyBuilder` fill the list meanwhile and when nothing is found.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -133,7 +133,7 @@ class AutocompleteAsyncExample extends StatelessWidget {
 
 ## Options of any type
 
-`displayStringForOption` and `optionBuilder` for options that are more than a string; `openOnFocus` to suggest before anything is typed.
+`displayStringForOption` and `optionBuilder` handle options that are more than a string; `openOnFocus` suggests before anything is typed.
 
 ```dart
 import 'package:flutter/widgets.dart';

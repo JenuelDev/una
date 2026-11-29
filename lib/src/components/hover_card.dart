@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/popover.dart';
 import 'package:una/src/raw_components/portal.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/early_escape.dart';
 import 'package:una/src/utils/focus_visibility.dart';
-import 'package:una/src/utils/route_on_top.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 
 /// {@template HoverCard}
 /// Shows a card of supplementary content when the pointer rests on its
@@ -36,7 +36,7 @@ import 'package:una/src/utils/route_on_top.dart';
 /// HoverCard(
 ///   builder: (context) => const SizedBox(
 ///     width: 260,
-///     child: Text('Maya Lindqvist designs type at Demo.'),
+///     child: Text('Maya Lindqvist designs type at Acme.'),
 ///   ),
 ///   child: const Text('@maya'),
 /// )
@@ -121,7 +121,16 @@ class _HoverCardState extends State<HoverCard> {
   bool _held = false;
 
   bool _wasOpen = false;
-  bool _listeningForEscape = false;
+
+  /// Escape, while the card is open and the focus is somewhere it cannot
+  /// be heard from: opened by the pointer, the card has no part in the
+  /// focus tree. With the focus in the child or the card, the popover's
+  /// own binding closes it — after anything inside that wanted the key.
+  late final _escape = EarlyEscape(
+    owner: this,
+    shouldDismiss: () => _controller.isOpen && !_focusNode.hasFocus,
+    onDismiss: _closeNow,
+  );
 
   bool get _wanted => _overChild || _overCard || _focused;
 
@@ -144,7 +153,7 @@ class _HoverCardState extends State<HoverCard> {
   void dispose() {
     _openTimer?.cancel();
     _closeTimer?.cancel();
-    _listenForEscape(false);
+    _escape.listen(false);
     _controller
       ..removeListener(_onOpenChanged)
       ..dispose();
@@ -156,7 +165,7 @@ class _HoverCardState extends State<HoverCard> {
     final open = _controller.isOpen;
     if (open == _wasOpen) return;
     _wasOpen = open;
-    _listenForEscape(open);
+    _escape.listen(open);
     if (!open) {
       // However it closed — the delay, Escape, a tap outside — it starts
       // from nothing next time. A card taken down under the pointer gets no
@@ -221,36 +230,6 @@ class _HoverCardState extends State<HoverCard> {
     _controller.open();
   }
 
-  /// Escape, while the card is open and the focus is somewhere it cannot
-  /// be heard from: opened by the pointer, the card has no part in the
-  /// focus tree. With the focus in the child or the card, the popover's
-  /// own binding closes it — after anything inside that wanted the key.
-  void _listenForEscape(bool listen) {
-    if (listen == _listeningForEscape) return;
-    _listeningForEscape = listen;
-    if (listen) {
-      FocusManager.instance.addEarlyKeyEventHandler(_onKey);
-    } else {
-      FocusManager.instance.removeEarlyKeyEventHandler(_onKey);
-    }
-  }
-
-  KeyEventResult _onKey(KeyEvent event) {
-    if (event is! KeyDownEvent ||
-        event.logicalKey != LogicalKeyboardKey.escape ||
-        !_controller.isOpen ||
-        _focusNode.hasFocus ||
-        !mounted ||
-        // An early handler hears the key wherever the focus is: under a
-        // dialog, or in a part of the tree that is not shown, the key is
-        // someone else's.
-        !isShownOnTop(context)) {
-      return KeyEventResult.ignored;
-    }
-    _closeNow();
-    return KeyEventResult.handled;
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -303,11 +282,7 @@ class _HoverCardState extends State<HoverCard> {
                 >(
                   () => LongPressGestureRecognizer(
                     debugOwner: this,
-                    supportedDevices: const {
-                      PointerDeviceKind.touch,
-                      PointerDeviceKind.stylus,
-                      PointerDeviceKind.invertedStylus,
-                    },
+                    supportedDevices: touchPointerKinds,
                   ),
                   (recognizer) => recognizer.onLongPress = widget.enabled
                       ? _onLongPress

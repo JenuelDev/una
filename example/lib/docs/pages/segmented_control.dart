@@ -38,7 +38,7 @@ final segmentedControlDoc = ComponentDoc(
       id: 'segmented_control_expanded',
       title: 'Expanded and disabled',
       description:
-          'By default the control is as wide as its segments. `expand` '
+          'By default the control is as wide as its segments. `expands` '
           'shares the width between them, the usual arrangement on a '
           'phone. A label that does not fit its segment ends in an '
           'ellipsis.',

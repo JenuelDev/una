@@ -1,6 +1,6 @@
 # Board
 
-Columns of cards that are dragged to reorder them and to move them between columns, like a kanban or Trello board. A mouse drags a card at once and a finger after a long press; from the keyboard, Space picks a focused card up, the arrow keys move it and Space drops it.
+Columns of cards that are dragged to reorder them and to move them between columns, like a kanban or Trello board. A mouse drags a card at once and a finger after a long press; from the keyboard, Space picks a focused card up, the arrow keys move it, Space drops it and Escape puts it back.
 
 ## Default
 
@@ -57,7 +57,7 @@ class _BoardBasicExampleState extends State<BoardBasicExample> {
 
 ## A limit, custom cards and a grip
 
-`BoardColumn.limit` caps a column: a card dragged over a full one is refused and springs back. `canAccept` on a column and `canMove` on the board refuse by any rule. With `BoardDragTrigger.handle` only a `BoardDragHandle` drags. `footer` pins a row under the cards and `itemId` tells cards apart when `==` will not do.
+`BoardColumn.limit` caps a column: a card dragged over a full one is refused and springs back. `canAccept` on a column and `canMove` on the board refuse by any rule. With `dragTrigger: BoardDragTrigger.handle` only a `BoardDragHandle` drags, at once for a finger too. `footer` pins a row under the cards and `itemId` tells cards apart when `==` will not do.
 
 ```dart
 import 'package:flutter/widgets.dart';

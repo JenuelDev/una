@@ -1,9 +1,12 @@
 # Recipes: screens that look finished
 
 The widgets give an app the right sizes, colours and motion only if the
-screen leaves those to the theme. These recipes are the idioms of the
-package's Demo app (a professional network built from una alone, the app
-the default look was measured from): copy their shape, not their numbers.
+screen leaves those to the theme. These recipes are the idioms of the demo
+apps, each built from una alone: Una Social, Una Cowork, Una Banking and
+Una Dating (live at `https://docs.serverpod.dev/una_social/` and so on,
+source at `https://github.com/serverpod/una_social` and so on), and Una
+Scaffolding (<https://docs.serverpod.dev/una_scaffolding/>, every way to
+frame a screen). Copy their shape, not their numbers.
 
 ## What a finished screen does
 
@@ -137,7 +140,7 @@ class _ShellState extends State<Shell> {
 - Bar buttons name **no variant** ([app-structure.md](app-structure.md)).
 - A destination's screen returns page content (a `PageContainer`, a
   `CustomScrollView`), never its own `Scaffold`: the shell's bars are
-  already over it and its `MediaQuery` padding includes them.
+  already over it.
 - What needs the whole screen (a conversation, a job's detail on a phone,
   a compose form) is pushed as a route with its own `Scaffold` and
   `AppBar`, whose back or close button is implied.
@@ -306,8 +309,7 @@ class PostCard extends StatelessWidget {
   what makes a card read as designed.
 - An icon at rest is regular and inherits the button's colour; when it is
   *on* it is the fill weight in `tint` (a heart may be `destructive`).
-- Inside a card, buttons are named (`IconButton.ghost`, `Button.ghost`):
-  a card is not a bar.
+- Inside a card, buttons name their variant: a card is not a bar.
 
 ## A summary strip
 
@@ -545,8 +547,8 @@ class JobDetailPage extends StatelessWidget {
 }
 ```
 
-The back button is implied; never build one. On a phone the page slides
-in from the end edge and goes back with a swipe from the start edge.
+The back button is implied; never build one. `UnaPageRoute` supplies the
+platform's push and back gestures ([app-structure.md](app-structure.md)).
 
 `Post`, `Job`, `JobList`, `retry`, `showCompose`, `NotificationsPage` and
 the screens above stand for the app's own code.

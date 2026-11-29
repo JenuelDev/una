@@ -17,12 +17,12 @@ class AppBarCenterTitleExample extends StatelessWidget {
           leading: BackButton(onPressed: () {}),
           title: const Text('Notifications'),
           actions: [
-            IconButton.ghost(
+            IconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.gear),
               semanticLabel: 'Settings',
               onPressed: () {},
             ),
-            IconButton.ghost(
+            IconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.checks),
               semanticLabel: 'Mark all as read',
               onPressed: () {},

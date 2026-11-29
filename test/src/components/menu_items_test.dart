@@ -114,7 +114,7 @@ void main() {
         tester,
         items: (setState) => [
           MenuCheckboxItem(
-            checked: checked,
+            value: checked,
             onChanged: (value) => setState(() => checked = value),
             child: const Text('Grid'),
           ),
@@ -135,7 +135,7 @@ void main() {
         tester,
         items: (setState) => [
           MenuCheckboxItem(
-            checked: checked,
+            value: checked,
             closeOnTap: false,
             onChanged: (value) => setState(() => checked = value),
             child: const Text('Grid'),
@@ -163,7 +163,7 @@ void main() {
         tester,
         items: (setState) => [
           MenuCheckboxItem(
-            checked: checked,
+            value: checked,
             onChanged: (value) => setState(() => checked = value),
             child: const Text('Grid'),
           ),
@@ -203,7 +203,7 @@ void main() {
         tester,
         items: (setState) => [
           MenuCheckboxItem(
-            checked: checked,
+            value: checked,
             closeOnTap: false,
             onChanged: (value) => setState(() => checked = value),
             child: const Text('Grid'),
@@ -227,12 +227,12 @@ void main() {
         tester,
         items: (setState) => [
           const MenuCheckboxItem(
-            checked: true,
+            value: true,
             onChanged: null,
             child: Text('Locked'),
           ),
           MenuCheckboxItem(
-            checked: false,
+            value: false,
             enabled: false,
             onChanged: (_) => changes++,
             child: const Text('Off'),
@@ -260,7 +260,7 @@ void main() {
         tester,
         items: (setState) => [
           MenuCheckboxItem(
-            checked: checked,
+            value: checked,
             closeOnTap: false,
             onChanged: (value) => setState(() => checked = value),
             child: const Text('Grid'),
@@ -446,7 +446,7 @@ void main() {
       const MenuLabel(child: Text('Heading')),
       if (checkable)
         MenuCheckboxItem(
-          checked: true,
+          value: true,
           onChanged: (_) {},
           child: const Text('Checked'),
         ),
@@ -506,7 +506,7 @@ void main() {
         items: (_) => [
           Builder(
             builder: (context) => MenuCheckboxItem(
-              checked: true,
+              value: true,
               onChanged: (_) {},
               child: const Text('Wrapped'),
             ),
@@ -525,7 +525,7 @@ void main() {
         tester,
         items: (_) => [
           MenuCheckboxItem(
-            checked: true,
+            value: true,
             onChanged: (_) {},
             child: const Text('Checked'),
           ),
@@ -627,7 +627,7 @@ void main() {
         items: (_) => [
           MenuItem(onPressed: () {}, child: const Text('Alpha')),
           MenuCheckboxItem(
-            checked: true,
+            value: true,
             onChanged: (_) {},
             shortcut: const MenuShortcut.text('Ctrl+Z'),
             child: const Text('Zeta'),
@@ -712,7 +712,7 @@ void main() {
         items: (_) => [
           ...grouped(),
           MenuCheckboxItem(
-            checked: true,
+            value: true,
             onChanged: (_) {},
             child: const Text('Checked'),
           ),
@@ -909,7 +909,7 @@ void main() {
           theme: ThemeData(menuAccent: accent),
           items: (_) => [
             MenuCheckboxItem(
-              checked: true,
+              value: true,
               onChanged: (_) {},
               shortcut: const MenuShortcut.text('Ctrl+G'),
               child: const Text('Grid'),
@@ -968,7 +968,7 @@ void main() {
         items: (_) => [
           const MenuLabel(child: Text('Heading')),
           MenuCheckboxItem(
-            checked: true,
+            value: true,
             onChanged: (_) {},
             child: const Text('Grid'),
           ),
@@ -995,7 +995,7 @@ void main() {
           items: (_) => [
             const MenuLabel(child: Text('Heading')),
             MenuCheckboxItem(
-              checked: true,
+              value: true,
               onChanged: (_) {},
               shortcut: const MenuShortcut.text('Ctrl+Shift+G'),
               child: const Text('Show the grid'),
@@ -1038,7 +1038,7 @@ void main() {
           theme: ThemeData(motion: motion),
           items: (setState) => [
             MenuCheckboxItem(
-              checked: checked,
+              value: checked,
               closeOnTap: false,
               onChanged: (value) => setState(() => checked = value),
               child: const Text('Grid'),
@@ -1085,7 +1085,7 @@ void main() {
         tester,
         items: (setState) => [
           MenuCheckboxItem(
-            checked: checked,
+            value: checked,
             closeOnTap: false,
             onChanged: (value) => setState(() => checked = value),
             child: const Text('Grid'),
@@ -1125,7 +1125,7 @@ void main() {
                   trailing: const PhosphorIcon(PhosphorIconsRegular.caretDown),
                   items: [
                     MenuCheckboxItem(
-                      checked: true,
+                      value: true,
                       onChanged: (_) {},
                       child: const Text('Autosave'),
                     ),

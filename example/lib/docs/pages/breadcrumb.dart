@@ -6,7 +6,8 @@ final breadcrumbDoc = ComponentDoc(
   slug: 'breadcrumb',
   title: 'Breadcrumb',
   description:
-      'Displays the path to the current resource using a hierarchy of links.',
+      'The path to the current page as a row of links. The last child, '
+      'usually plain text, is the page itself.',
   examples: [
     ComponentExample(
       id: 'breadcrumb_basic',

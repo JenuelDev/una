@@ -135,7 +135,7 @@ class _MenuIndicator extends StatelessWidget {
 /// DropdownMenu(
 ///   items: [
 ///     MenuCheckboxItem(
-///       checked: showGrid,
+///       value: showGrid,
 ///       onChanged: (value) => setState(() => showGrid = value),
 ///       child: const Text('Show grid'),
 ///     ),
@@ -151,7 +151,7 @@ class MenuCheckboxItem extends StatelessWidget {
   /// {@macro MenuCheckboxItem}
   const MenuCheckboxItem({
     super.key,
-    required this.checked,
+    required this.value,
     required this.onChanged,
     required this.child,
     this.leading,
@@ -162,7 +162,7 @@ class MenuCheckboxItem extends StatelessWidget {
   });
 
   /// Whether the row is checked.
-  final bool checked;
+  final bool value;
 
   /// Called with the new value when the row is toggled. A null callback
   /// disables the row.
@@ -193,7 +193,7 @@ class MenuCheckboxItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final onChanged = this.onChanged;
     return _MenuCheckable(
-      checked: checked,
+      checked: value,
       radio: false,
       child: MenuItem(
         enabled: enabled && onChanged != null,
@@ -201,7 +201,7 @@ class MenuCheckboxItem extends StatelessWidget {
         trailing: trailing,
         shortcut: shortcut,
         closeOnTap: closeOnTap,
-        onPressed: onChanged == null ? null : () => onChanged(!checked),
+        onPressed: onChanged == null ? null : () => onChanged(!value),
         child: child,
       ),
     );
@@ -523,9 +523,7 @@ class MenuShortcut extends StatelessWidget {
   }) {
     final strings = UnaLocalizations.of(context).menu;
     final effectivePlatform = platform ?? defaultTargetPlatform;
-    final apple =
-        effectivePlatform == TargetPlatform.macOS ||
-        effectivePlatform == TargetPlatform.iOS;
+    final apple = isApplePlatform(effectivePlatform);
     final key = activator.trigger;
 
     final named = <LogicalKeyboardKey, String>{

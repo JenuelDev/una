@@ -63,8 +63,8 @@ class Scrollbar extends StatelessWidget {
 
   /// {@template Scrollbar.thumbVisibility}
   /// Whether the thumb stays visible when not scrolling. Defaults to false:
-  /// it fades in while scrolling and out after [timeToFade], like Radix's
-  /// default `hover` type.
+  /// it fades in while scrolling and out after [Scrollbar.timeToFade], like
+  /// Radix's default `hover` type.
   /// {@endtemplate}
   final bool? thumbVisibility;
 

@@ -65,7 +65,7 @@ class Segment<T> {
 /// it is simply there. On a touch screen a finger dragged along the strip
 /// takes the thumb with it, as the system's control does.
 ///
-/// It is as wide as its segments unless [expand] is set; a height comes
+/// It is as wide as its segments unless it [expands]; a height comes
 /// from the style and grows with the text scale.
 ///
 /// The control is one stop for the Tab key, on the chosen segment; the
@@ -83,7 +83,7 @@ class SegmentedControl<T> extends StatelessWidget {
     required this.segments,
     required this.value,
     required this.onChanged,
-    this.expand = false,
+    this.expands = false,
     this.enabled = true,
     this.size = ControlSize.regular,
     super.key,
@@ -102,7 +102,7 @@ class SegmentedControl<T> extends StatelessWidget {
 
   /// Whether the segments share the width there is. By default the control
   /// is as wide as its segments.
-  final bool expand;
+  final bool expands;
 
   /// How large the control is drawn: [ControlSize.sm] is a small button's
   /// height with its text a size down, for a dense panel.
@@ -146,7 +146,7 @@ class SegmentedControl<T> extends StatelessWidget {
             ControlMetrics.of(theme, size)?.height ??
             theme.style.tabHeight ??
             32,
-        expand: expand,
+        expand: expands,
       );
     }
     return TabList(
@@ -165,7 +165,7 @@ class SegmentedControl<T> extends StatelessWidget {
           ? null
           : (index) => onChanged(segments[index].value),
       variant: TabBarVariant.segmented,
-      expand: expand,
+      expand: expands,
       radioGroup: true,
       slide: true,
       size: size,

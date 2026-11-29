@@ -1,7 +1,7 @@
 # Common mistakes
 
-Each of these compiles, runs and looks nearly right, which is why they
-survive. Check a screen against the list before calling it done.
+Each of these compiles, runs and looks nearly right. Check a screen
+against the list before calling it done.
 
 ## Imports and names
 
@@ -34,7 +34,7 @@ survive. Check a screen against the list before calling it done.
 
 | Wrong | Right |
 | --- | --- |
-| `Color(0xFF2563EB)` in a screen | a scheme token; your own colours in `ColorScheme.custom` |
+| `Color(0xFF2563EB)` in a screen | a scheme token; your own colours in the scheme's `custom` map (`scheme.copyWith(custom: {...})`) |
 | `scheme.primary` for a link, a selected icon, a progress fill | `scheme.tint`: `primary` is a fill under `primaryForeground` text and may not read as ink |
 | `scheme.accentForeground` for brand-coloured text on a card | `scheme.tint`; `accentForeground` is the ink on an `accent` wash |
 | `Colors.grey`, `foreground.withValues(alpha: .6)` for secondary text | `textTheme.muted` / `caption`, or `scheme.mutedForeground`; `foregroundSubtle` for one step louder |

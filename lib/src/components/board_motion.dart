@@ -927,39 +927,3 @@ class _BoardStyle {
   final ThemeData itemTheme;
   final TextDirection textDirection;
 }
-
-/// Paints a dashed rounded rectangle: an empty column's drop target.
-class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter({required this.color, required this.radius});
-
-  final Color color;
-  final BorderRadius radius;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = color;
-    final path = Path()
-      ..addRRect(radius.toRRect((Offset.zero & size).deflate(.5)));
-    const dash = 5.0;
-    const gap = 4.0;
-    for (final metric in path.computeMetrics()) {
-      // Whole dashes only, so the pattern closes on itself.
-      final count = math.max(1, (metric.length / (dash + gap)).round());
-      final period = metric.length / count;
-      for (var i = 0; i < count; i++) {
-        final start = i * period;
-        canvas.drawPath(
-          metric.extractPath(start, start + period * dash / (dash + gap)),
-          paint,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedBorderPainter oldDelegate) =>
-      color != oldDelegate.color || radius != oldDelegate.radius;
-}

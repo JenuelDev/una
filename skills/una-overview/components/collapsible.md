@@ -1,6 +1,6 @@
 # Collapsible
 
-An interactive component that expands and collapses a panel.
+One region that opens and closes under its trigger. `trigger` builds the control from the open state and a toggle. It starts from `initiallyOpen` and reports through `onOpenChanged`; a `CollapsibleController` drives it from elsewhere. For a set where opening one closes the others, use `Accordion`.
 
 ## Default
 
@@ -38,15 +38,14 @@ class CollapsibleBasicExample extends StatelessWidget {
             ),
           ],
         ),
-        child: const Padding(
-          padding: EdgeInsets.only(top: 8),
-          child: Column(
+        child: const UnaPadding.only(
+          top: 2,
+          child: UnaColumn(
+            gap: GapSize.sm,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Card(child: Text('@radix-ui/primitives')),
-              SizedBox(height: 8),
               Card(child: Text('@radix-ui/colors')),
-              SizedBox(height: 8),
               Card(child: Text('@stitches/react')),
             ],
           ),

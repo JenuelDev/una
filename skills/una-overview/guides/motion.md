@@ -2,16 +2,15 @@
 
 Every animation in the package reads one vocabulary, `Motion`: three
 durations, three curves, three springs and a few amounts. It lives on the
-style, so a theme decides how lively the whole app is, and an app tunes or
-switches it off in one place. The package has no `flutter_animate`
-dependency, and no component takes `effects:`, `duration:`, `curve:` or
-`animateIn` parameters.
+style (`StyleTokens.motion`), so a theme decides how lively the whole app
+is. There is no `flutter_animate` dependency, and no component takes
+`effects:`, `duration:` or `curve:` parameters.
 
 | Preset | Used by | Character |
 | --- | --- | --- |
-| `Motion.lively` | the `fluid` style | springs with a little bounce, a clear press, stretching indicators, shimmering skeletons |
+| `Motion.lively` | the `fluid` style | springs with a little bounce, a clear press, stretching indicators, shimmering skeletons (`shimmer`) |
 | `Motion.calm` | `crisp`, `pebble`, `sharp` (and the `Motion()` default) | the same movements, quieter |
-| `Motion.none` | opt-in | nothing moves; state changes are instant |
+| `Motion.none` | opt-in | nothing moves: every duration is zero, every spring instant |
 
 ```dart
 UnaApp(
@@ -22,15 +21,15 @@ UnaApp(
 ```
 
 Tune one token with `Motion.lively.copyWith(pressScale: .95)`. To change
-motion for a part of the app, re-theme that subtree; there is no
-per-widget animation parameter.
+motion for part of the app, re-theme that subtree.
 
 ## Reading it
 
 Read it with `Motion.of(context)`, never `Theme.of(context).motion`.
-`of` returns the reduced form when the platform asks for reduced motion
-(`MediaQuery.disableAnimationsOf`): springs become instant and nothing
-scales, stretches or travels, while short fades stay.
+`of` returns the reduced form (`motion.reduce()`) when the platform asks
+for reduced motion (`MediaQuery.disableAnimationsOf`): springs become
+instant, nothing scales, stretches or travels, and every fade is `fast`
+on `standard`.
 
 ```dart
 class Hint extends StatelessWidget {
@@ -44,7 +43,7 @@ class Hint extends StatelessWidget {
     final motion = Motion.of(context);
     return AnimatedOpacity(
       opacity: visible ? 1 : 0,
-      duration: motion.fast, // fast 120 ms, normal 200 ms, slow 320 ms
+      duration: motion.fast, // 120 ms; normal 200, slow 320
       curve: motion.standard, // standard, emphasized (arriving), exit
       child: child,
     );
@@ -63,10 +62,10 @@ class Hint extends StatelessWidget {
 | `indicatorStretch` | How far a travelling selection stretches. |
 | `overlayScale`, `overlayTravel` | How an overlay grows in from its anchor. |
 
-A `MotionSpring(duration:, bounce:)` is described by how long it takes
-and how much it overshoots. A spring keeps its velocity when its target
-changes, so an interrupted transition turns around where it is instead of
-jumping or starting again.
+A `MotionSpring(duration:, bounce:)` is how long it takes and how much it
+overshoots (0, the default, never does). A spring keeps its velocity when
+its target changes, so an interrupted transition turns around where it
+is.
 
 A component theme can still say otherwise: `TabsTheme.indicatorSpring`,
 `ButtonTheme.pressScale`, `ProgressBarTheme.spring`. Left null, they
@@ -85,9 +84,9 @@ Nothing to do for these:
   travel or fade: it is on the row under the pointer or the arrow keys at
   once.
 - Everything on `Pressable` (buttons, toggles, chips, cards with `onTap`,
-  list tiles) shrinks slightly while pressed. On one button,
-  `style: ButtonTheme(pressScale: 1)` switches it off; on a `Pressable`,
-  `pressScale: 1`.
+  list tiles) shrinks slightly while pressed. `style: const
+  ButtonTheme(pressScale: 1)` switches it off on one button;
+  `pressScale: 1` on a `Pressable`.
 - `Switch`, `Checkbox`, `Radio`, `Accordion`, `Collapsible`,
   `ProgressBar`, `Slider`, toasts, sheets, badges, the `Board`, the
   reorderable list and the chat list move on springs.
@@ -99,13 +98,13 @@ All exported, for custom widgets that should move like the built-in ones.
 | Widget | For |
 | --- | --- |
 | `SpringBuilder` | A number that follows `value` on a spring; the spring counterpart of `TweenAnimationBuilder<double>`. |
-| `SpringController` | The same, driven by hand (`animateTo`, `shiftBy`, `jumpTo`), for several values or a render object. |
+| `SpringController(vsync:)` | The same, driven by hand (`animateTo`, `shiftBy`, `jumpTo`), for several values or a render object. |
 | `SpringSize` | `AnimatedSize` on a spring. |
 | `PressScale` | A paint-only scale while pressed. Pass `taps:` so a quick click, down and up within one frame, still pulses. `Pressable` already has one. |
 | `MovingIndicator` + `MovingIndicatorTarget` | One decoration that travels between the selected items of a list. |
 | `Entrance` | Showing and hiding something that appears in response to the user: a fade, a scale from an origin and a small travel. |
 | `PopIn`, `PopOnChange` | A small thing appearing, or acknowledging that its value changed. |
-| `ExpandReveal` | Height, fade and slide for content that opens. |
+| `ExpandReveal` | Height, fade and slide for content that opens, driven by a `factor` from 0 to 1. |
 | `ContentSwitch` | A directional fade and slide when `value` changes. |
 | `AnimatedFill`, `AnimatedColorBuilder` | Fading between state colours. |
 
@@ -130,10 +129,9 @@ class Counter extends StatelessWidget {
 
 ## Rules
 
-- **Fade colours with `AnimatedFill`, not `AnimatedContainer`.**
-  `Color.lerp` between colours of different opacity (a 4% wash and an
-  opaque white) passes through a half-opaque grey darker than both ends,
-  which reads as a flash.
+- **Fade colours with `AnimatedFill`, not `AnimatedContainer`**, which
+  flashes grey between colours of different opacity (see
+  [building-blocks.md](building-blocks.md#pressable)).
 - **A travelling selection is not the item's own fill.** Mark each item
   with `MovingIndicatorTarget` and let the list paint one
   `MovingIndicator`. Keep no `RepaintBoundary` between the indicator and
@@ -147,10 +145,6 @@ class Counter extends StatelessWidget {
   page of them does not animate when it opens.
 - **Nothing animates forever at rest.** Something that never stops (a
   spinner, typing dots) is painted, not rebuilt, in a layer of its own.
-- In widget tests, `pumpAndSettle` never returns while a `Spinner` or a
-  `Skeleton` is on screen; pump fixed frames. After a state change, pump
-  the fade (200 ms) or the spring (400 ms) before reading a colour or a
-  position.
 
 See also: [building-blocks.md](building-blocks.md),
 [accessibility.md](accessibility.md).

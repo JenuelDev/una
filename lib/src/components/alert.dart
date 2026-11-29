@@ -155,29 +155,30 @@ class Alert extends StatefulWidget {
 
   /// {@template Alert.iconColor}
   /// Color of the icon, overrides theme default if provided.
-  /// Applied to the [IconTheme] if [icon] is not null.
+  /// Applied through an [IconTheme] to [Alert.icon], or to the variant's
+  /// own icon when that is null.
   /// {@endtemplate}
   final Color? iconColor;
 
   /// {@template Alert.iconSize}
   /// Size of the icon, overrides theme default if provided.
   ///
-  /// Applied to the [IconTheme] if [icon] is not null.
-  /// Fallbacks to 16 if not specified.
+  /// Applied through an [IconTheme] to [Alert.icon], or to the variant's
+  /// own icon when that is null. The theme's size comes from the style.
   /// {@endtemplate}
   final double? iconSize;
 
   /// {@template Alert.titleStyle}
   /// Style for the title text, overrides theme default if provided.
   /// Controls font size, weight, color, and other text properties of the
-  /// [title].
+  /// [Alert.title].
   /// {@endtemplate}
   final TextStyle? titleStyle;
 
   /// {@template Alert.descriptionStyle}
   /// Style for the description text, overrides theme default if provided.
   /// Controls font size, weight, color, and other text properties of the
-  /// [description].
+  /// [Alert.description].
   /// {@endtemplate}
   final TextStyle? descriptionStyle;
 

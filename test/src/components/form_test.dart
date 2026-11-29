@@ -424,6 +424,41 @@ void main() {
       );
       expect(formKey.currentState!.value['username'], 'ada');
     });
+
+    testWidgets('a textarea is told once as well, like a text field', (
+      tester,
+    ) async {
+      final formKey = GlobalKey<UnaFormState>();
+      final changes = <String>[];
+      var resets = 0;
+      await tester.pumpWidget(
+        createTestWidget(
+          UnaForm(
+            key: formKey,
+            child: TextareaFormField(
+              id: 'bio',
+              initialValue: 'ada',
+              onChanged: changes.add,
+              onReset: () => resets++,
+            ),
+          ),
+        ),
+      );
+      await tester.enterText(find.byType(EditableText), 'grace');
+      await tester.pump();
+      expect(changes, ['grace']);
+
+      // It used to report the reset a second time from its own override.
+      formKey.currentState!.reset();
+      await tester.pump();
+      expect(changes, ['grace', 'ada']);
+      expect(resets, 1);
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+        'ada',
+      );
+      expect(formKey.currentState!.value['bio'], 'ada');
+    });
   });
 
   group('UnaForm - Value Transformers with Dot Notation', () {

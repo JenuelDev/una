@@ -1,9 +1,9 @@
 import 'package:flutter/rendering.dart' show SelectedContent;
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/context_menu.dart';
+import 'package:una/src/components/selection_context_menu.dart';
 import 'package:una/src/components/text_magnifier.dart';
 import 'package:una/src/components/text_selection.dart';
-import 'package:una/src/raw_components/portal.dart';
 
 // What `SelectionArea.onSelectionChanged` reports; the widgets library
 // does not export it.
@@ -84,29 +84,10 @@ class SelectionArea extends StatefulWidget {
         selectableRegionState: selectableRegionState,
       );
     }
-    final items = [
-      for (final item in selectableRegionState.contextMenuButtonItems)
-        if (TextSelectionToolbar.labelFor(context, item) case final label?)
-          MenuItem(
-            // On the way down, like the text field's menu: the press is
-            // also a tap outside the region, which takes the menu away.
-            onTapDown: item.onPressed == null ? null : (_) => item.onPressed!(),
-            child: Text(label),
-          ),
-    ];
-    if (items.isEmpty) return const SizedBox.shrink();
-    return FocusScope(
-      // The area keeps the focus: losing it would clear the selection the
-      // menu is about.
-      canRequestFocus: false,
-      child: ContextMenu(
-        open: true,
-        anchor: GlobalAnchor(
-          selectableRegionState.contextMenuAnchors.primaryAnchor,
-        ),
-        items: items,
-        child: const SizedBox.shrink(),
-      ),
+    return desktopSelectionMenu(
+      context,
+      anchors: selectableRegionState.contextMenuAnchors,
+      buttonItems: selectableRegionState.contextMenuButtonItems,
     );
   }
 

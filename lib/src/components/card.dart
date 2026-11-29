@@ -9,7 +9,7 @@ import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/separated_iterable.dart';
 import 'package:una/src/utils/shadow.dart';
 
-// A customizable card widget for displaying structured content.
+/// A card: a surface for structured content.
 ///
 /// The [Card] widget provides a container with a title, description, main
 /// content, and optional footer, styled with a background, border, and shadows.

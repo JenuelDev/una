@@ -30,7 +30,7 @@ final datePickerDoc = ComponentDoc(
       id: 'date_picker_range',
       title: 'A range',
       description:
-          '`DateRangePicker` holds a `DateTimeRange`. `minDays` and '
+          '`DateRangePicker` holds a `DateTimeRange`; `minDays` and '
           '`maxDays` bound its length. The popover stays open until the '
           'range has both its days.',
       builder: (_) => const DatePickerRangeExample(),
@@ -40,8 +40,9 @@ final datePickerDoc = ComponentDoc(
       title: 'In a sheet: calendar and wheels',
       description:
           '`PickerPresentation.sheet` shows on any screen what a phone '
-          'gets. On the calendar a tap is the choice; '
-          '`DatePickerMode.wheel` turns a draft that Done reports.',
+          'gets. On the calendar a tap is the choice; with '
+          '`DatePickerMode.wheel` the wheels turn a draft that Done reports '
+          'and Cancel drops.',
       builder: (_) => const DatePickerSheetExample(),
     ),
     ComponentExample(
@@ -58,10 +59,9 @@ final datePickerDoc = ComponentDoc(
       id: 'date_picker_trigger',
       title: 'Another trigger',
       description:
-          'The trigger is a field, to sit among the fields of a form; '
-          '`variant` makes it that button instead, and `triggerBuilder` '
-          'any other control. The calendar inside is configured on the '
-          'picker too: '
+          'The trigger is a field by default, to sit among the fields of a '
+          'form; `variant` makes it a button, and `triggerBuilder` any '
+          'other control. The calendar inside is set on the picker too: '
           '`captionLayout`, `numberOfMonths`, `weekStartsOn`, '
           '`showWeekNumbers`, `selectableDayPredicate` and '
           '`calendarTheme`.',

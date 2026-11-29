@@ -31,12 +31,11 @@ final navigationBarDoc = ComponentDoc(
       title: 'Floating bottom bar with an action',
       description:
           'In the default style the bottom bar floats: a glass pill as '
-          'wide as its destinations. A `NavigationAction` sits between '
-          'the two halves, for the one thing the app is for — or, with '
+          'wide as its destinations. A `NavigationAction`, for the one '
+          'thing the app is for, sits between the two halves or, with '
           '`actionPlacement: NavigationActionPlacement.detached`, on a '
-          'disc of its own at the end of the bar, the destinations on a '
-          'pill as wide as they are: the split bar of iOS 26, which a bar '
-          'on Liquid Glass always is. Labels are read to assistive '
+          'disc of its own at the end: the split bar of iOS 26, which a '
+          'bar on Liquid Glass always is. Labels are read to assistive '
           'technology rather than shown.',
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 32),
       builder: (_) => const NavigationBarBottomExample(),
@@ -55,10 +54,9 @@ final navigationBarDoc = ComponentDoc(
       title: 'With labels',
       description:
           '`showLabels` puts each label under its icon, in the caption '
-          'style, on the same lens: the bar is no taller for them, and a '
-          "floating bar's destinations are as wide as the longest label "
-          'needs, frosted or Liquid Glass. Set it for a whole app with '
-          "the theme's `bottomNavigationBarTheme`.",
+          'style: the bar is no taller for them, and a floating bar\'s '
+          'destinations widen to fit the longest label. Set it for a '
+          "whole app with the theme's `bottomNavigationBarTheme`.",
       minPreviewHeight: 280,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 32),
       builder: (_) => const NavigationBarLabelsExample(),

@@ -12,23 +12,22 @@ Text(
 
 ## Roles
 
-Every style carries an app type scale and maps it onto these names, so a
-screen written against them is the right size in all four styles and on
-both form factors.
+Every style carries an app type scale (`StyleTokens.display`, `headline`,
+`title`, `subtitle`, `body`, `small`, `caption`) and writes it into these
+names, so a screen written against them is the right size in all four
+styles and on both form factors.
 
 | Role | Use for |
 | --- | --- |
-| `h1` | Page titles (the style's display role). |
-| `h2` | Large section titles. |
-| `h3` | Section titles, the title of a large card (the headline role). |
-| `h4` | Card and dialog titles. |
-| `large` | An emphasised single line: a person's name, a dialog's question (the subtitle role). |
-| `p` | Body text. |
-| `small` | Labels and secondary UI text. |
+| `h1` | Page titles (the style's `display` role). |
+| `h3` | Section titles, the title of a large card (`headline`). |
+| `h4` | Card and dialog titles (`title`). |
+| `large` | An emphasised single line: a person's name, a dialog's question (`subtitle`). |
+| `p` | Body text (`body`). |
+| `small` | Labels and secondary UI text (`small`). |
 | `muted` | Descriptions and supporting text, in the muted colour. |
 | `caption` | Fine print a size under `muted`: counts, timestamps, sources. |
-| `lead` | The introductory paragraph under a page title. |
-| `h1Large`, `blockquote`, `list`, `table` | Prose: articles and documentation. |
+| `h1Large`, `h2`, `lead`, `blockquote`, `list`, `table` | Prose: articles and documentation. The style does not resize these (except `list`, which follows `body`); `h2` is 30 points, as big as `fluid`'s `h1`. |
 
 Components read their own text styles from their component themes, which
 the style derives; they do not need these.
@@ -45,11 +44,10 @@ final link = theme.textTheme.small.copyWith(color: theme.colorScheme.tint);
 ```
 
 A font loaded per weight (as `google_fonts` does) has one family per
-weight; a style copied from the theme resolves the right face for its new
-weight, a hand-built `TextStyle` silently draws the wrong one.
-
-Do not give text a `fontSize`: pick the role. The roles grow on a phone
-(body text is 15 there) and with the platform's text scale.
+weight: a copied theme style resolves the face for its new weight, a
+hand-built `TextStyle` silently draws the wrong one. Do not give text a
+`fontSize` either: the roles grow on a phone (body 15) and with the
+platform's text scale.
 
 ## Fonts
 
@@ -91,15 +89,14 @@ final theme = ThemeData(
 - Pass a static tear-off such as `GoogleFonts.inter`. Never
   `GoogleFonts.getFont(name)` or `GoogleFonts.asMap()`: either keeps all of
   Google's 1,700 families in a web build (megabytes of JavaScript).
-- Build the text theme once. A new closure per build makes the theme
-  unequal to itself, and the app is rebuilt and re-faded on every build.
+- Build the text theme once: a new closure per build makes the theme
+  unequal to itself ([performance.md](performance.md)).
 - The default style was designed around Geist; Inter is a close
   alternative. Control heights come from the style, not the font.
 
-## Custom styles
+## Your own text styles
 
-Add your own named styles with `custom`, the pattern `ColorScheme` uses
-for custom colours:
+Add named styles with `custom`, as `ColorScheme` does for colours:
 
 ```dart
 final theme = ThemeData(
@@ -113,8 +110,10 @@ final theme = ThemeData(
 );
 ```
 
-Read it back with `Theme.of(context).textTheme.custom['price']!`, or add
-an extension:
+`TextTheme.fromGoogleFont(GoogleFonts.inter, custom: {...})` sets custom
+styles in the Google font; `TextTheme(family:)` does not, so give each its
+`fontFamily` there. Read one back with
+`Theme.of(context).textTheme.custom['price']!`, or add an extension:
 
 ```dart
 extension AppTextStyles on TextTheme {

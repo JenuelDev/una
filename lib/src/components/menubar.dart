@@ -381,15 +381,10 @@ class _MenubarItemState extends State<MenubarItem> {
       disableSecondaryBorder: true,
     ).merge(menubarTheme.buttonDecoration);
     // The shape of the trigger, for the fill that marks the open menu.
-    final variantDecoration = switch (effectiveVariant) {
-      ButtonVariant.primary => theme.primaryButtonTheme,
-      ButtonVariant.destructive => theme.destructiveButtonTheme,
-      ButtonVariant.secondary => theme.secondaryButtonTheme,
-      ButtonVariant.ghost => theme.ghostButtonTheme,
-      ButtonVariant.outline => theme.outlineButtonTheme,
-      ButtonVariant.link => theme.linkButtonTheme,
-      ButtonVariant.glass => theme.glassButtonTheme,
-    }.decoration;
+    final variantDecoration = Button.variantTheme(
+      theme,
+      effectiveVariant,
+    ).decoration;
     final effectiveSelectOnHover =
         inherited.widget.selectOnHover ?? menubarTheme.selectOnHover ?? true;
 

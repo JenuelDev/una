@@ -1,36 +1,25 @@
-<!--
-Thanks for filing a pull request!
--->
+<!-- Thanks for the pull request! -->
 
-*Replace this paragraph with a description of what this PR is changing or adding, and why. Consider including before/after screenshots.*
+*Describe what this pull request changes and why. Before/after screenshots help for anything visual.*
 
-*List which issues are fixed by this PR. You must list at least one issue. An issue is not required if the PR fixes something trivial like a typo.*
+*Link the issue it fixes, if any (`Fixes #123`).*
 
-## Testing this PR
-
-<!--
-Update the `ref` below with your branch name, then users can test your changes by adding this to their `pubspec.yaml`:
--->
-To try this branch, add the following to your `pubspec.yaml`:
+## Trying this branch
 
 ```yaml
-una:
+dependencies:
+  una:
     git:
       url: https://github.com/serverpod/una
-      ref: your-branch-name-here
+      ref: your-branch-name
 ```
 
-## Pre-launch Checklist
+## Checklist
 
-- [ ] I read the [Contributor Guide] and followed the process outlined there for submitting PRs.
-- [ ] I read and followed the [Flutter Style Guide].
-- [ ] I listed at least one issue that this PR fixes in the description above.
-- [ ] I updated/added relevant documentation (doc comments with `///`).
-- [ ] I added new tests to check the change I am making.
-- [ ] All existing and new tests are passing.
-- [ ] Renamed or removed public API is listed under "Breaking changes" in `CHANGELOG.md`.
-- [ ] I updated the `CHANGELOG.md` file with a summary of changes made following the format already used.
+- [ ] I read the [contributor guide] and followed it.
+- [ ] Public members I added or changed have doc comments (`///`).
+- [ ] I added tests for the change, and `flutter analyze` and `flutter test` pass in the package and in `example/`.
+- [ ] I regenerated what my change affects (component themes, translations, the agent skill, `test/public_api.txt`).
+- [ ] I added a summary to `CHANGELOG.md`, with any renamed or removed public API under "Changed".
 
-<!-- Links -->
-[Contributor Guide]: https://github.com/serverpod/una/blob/main/CONTRIBUTING.md
-[Flutter Style Guide]: https://github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md
+[contributor guide]: https://github.com/serverpod/una/blob/main/CONTRIBUTING.md

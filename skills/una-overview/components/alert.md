@@ -78,7 +78,7 @@ class AlertDestructiveExample extends StatelessWidget {
 
 ## Success, warning and info
 
-Three variants tinted with the `success`, `warning` and `tint` colours of the scheme, each with an icon of its own. `icon` replaces it.
+`AlertVariant.success`, `.warning` and `.info` are tinted with the scheme's `success`, `warning` and `tint` colours and bring an icon of their own; `icon` replaces it. The default and destructive alerts show an icon only when given one.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -119,7 +119,7 @@ class AlertVariantsExample extends StatelessWidget {
 
 ## Dismissible
 
-With `onDismissed` the alert has a close button. Pressing it folds the alert away and then calls `onDismissed`, where the parent stops building it.
+With `onDismissed` the alert has a close button. Pressing it folds the alert away and then calls `onDismissed`, where the parent must stop building it.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -149,7 +149,7 @@ class _AlertDismissibleExampleState extends State<AlertDismissibleExample> {
               variant: AlertVariant.info,
               title: const Text('Scheduled maintenance'),
               description: const Text(
-                'Demo will be read-only on Saturday from 02:00 to 03:00.',
+                'Una Social will be read-only on Saturday from 02:00 to 03:00.',
               ),
               // Called once the alert has folded away.
               onDismissed: () => setState(() => _shown = false),

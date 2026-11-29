@@ -7,6 +7,8 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/platform.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/swipe_away.dart';
@@ -21,15 +23,6 @@ const _drawerWidthFraction = .85;
 /// The speed, in logical pixels per second, above which a release decides
 /// the drawer's fate by its direction rather than by where it is.
 const _flingSpeed = 365.0;
-
-/// The pointers that can drag a drawer out of its edge: a finger or a pen.
-/// A mouse opens it with the button; once it is open, any pointer drags it
-/// shut.
-const Set<PointerDeviceKind> drawerDragDevices = {
-  PointerDeviceKind.touch,
-  PointerDeviceKind.stylus,
-  PointerDeviceKind.invertedStylus,
-};
 
 /// The width of a drawer on a screen [available] wide.
 double drawerWidthFor(double available) =>
@@ -49,7 +42,7 @@ bool drawerSlides(Motion motion) => !motion.reduced && !motion.smooth.isInstant;
 /// The dialog's barrier is as light as it is because the page behind it is
 /// also blurred. A drawer follows a finger, and a full-screen blur on every
 /// frame of that is not worth its cost, so the scrim is deeper instead.
-Color drawerScrimColor(ThemeData? theme) {
+Color _drawerScrimColor(ThemeData? theme) {
   final barrier =
       theme?.primaryDialogTheme.barrierColor ?? const Color(0x1a000000);
   return barrier.withValues(alpha: math.min(barrier.a * 2.5, 1));
@@ -138,7 +131,7 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
   bool get barrierDismissible => true;
 
   @override
-  Color? get barrierColor => drawerScrimColor(theme ?? _navigatorTheme);
+  Color? get barrierColor => _drawerScrimColor(theme ?? _navigatorTheme);
 
   // Linear, like the panel: the scrim of a drawer that is being dragged
   // follows the finger too.
@@ -260,7 +253,7 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
       namesRoute: true,
       explicitChildNodes: true,
       label: semanticLabel,
-      child: DrawerPanel(
+      child: _DrawerPanel(
         content: content,
         atEnd: atEnd,
         onWidth: (width) => panelWidth = width,
@@ -286,7 +279,7 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
     // tick to the next.
     return _DrawerGestures(
       route: this,
-      child: DrawerSlide(progress: animation, atEnd: atEnd, child: child),
+      child: _DrawerSlide(progress: animation, atEnd: atEnd, child: child),
     );
   }
 }
@@ -320,7 +313,7 @@ class _DrawerGesturesState extends State<_DrawerGestures> {
       ? 1
       : -1;
 
-  bool get _mac => defaultTargetPlatform == TargetPlatform.macOS;
+  bool get _mac => isMacPlatform();
 
   SwipeAwayRecognizer get _drag => _recognizer ??=
       SwipeAwayRecognizer(
@@ -329,7 +322,7 @@ class _DrawerGesturesState extends State<_DrawerGestures> {
           mouseSlop: kTouchSlop,
           debugOwner: this,
           supportedDevices: {
-            ...drawerDragDevices,
+            ...touchPointerKinds,
             PointerDeviceKind.mouse,
             // Two fingers on a Mac's trackpad, in an app.
             PointerDeviceKind.trackpad,
@@ -388,13 +381,12 @@ class _DrawerGesturesState extends State<_DrawerGestures> {
 }
 
 /// The panel: the drawer's surface against its edge.
-class DrawerPanel extends StatelessWidget {
+class _DrawerPanel extends StatelessWidget {
   /// Creates the panel of a drawer.
-  const DrawerPanel({
+  const _DrawerPanel({
     required this.content,
     required this.atEnd,
     this.onWidth,
-    super.key,
   });
 
   /// What the panel shows.
@@ -513,7 +505,7 @@ class DrawerDragPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scrim = drawerScrimColor(theme ?? Theme.of(context));
+    final scrim = _drawerScrimColor(theme ?? Theme.of(context));
     Widget preview = IgnorePointer(
       child: Stack(
         fit: StackFit.expand,
@@ -526,10 +518,10 @@ class DrawerDragPreview extends StatelessWidget {
               ),
             ),
           ),
-          DrawerSlide(
+          _DrawerSlide(
             progress: progress,
             atEnd: atEnd,
-            child: DrawerPanel(
+            child: _DrawerPanel(
               content: content,
               atEnd: atEnd,
               onWidth: onWidth,
@@ -547,13 +539,12 @@ class DrawerDragPreview extends StatelessWidget {
 ///
 /// The child fills the screen; the panel inside it is against one edge and
 /// [drawerWidthFor] wide, so it is fully hidden one panel-width out.
-class DrawerSlide extends SingleChildRenderObjectWidget {
+class _DrawerSlide extends SingleChildRenderObjectWidget {
   /// Creates a slide driven by [progress].
-  const DrawerSlide({
+  const _DrawerSlide({
     required this.progress,
     required this.atEnd,
     required super.child,
-    super.key,
   });
 
   /// How far in the child is, from 0 (out of sight) to 1 (in place).
@@ -563,7 +554,7 @@ class DrawerSlide extends SingleChildRenderObjectWidget {
   final bool atEnd;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => RenderDrawerSlide(
+  RenderObject createRenderObject(BuildContext context) => _RenderDrawerSlide(
     progress: progress,
     atEnd: atEnd,
     textDirection: Directionality.of(context),
@@ -572,7 +563,7 @@ class DrawerSlide extends SingleChildRenderObjectWidget {
   @override
   void updateRenderObject(
     BuildContext context,
-    RenderDrawerSlide renderObject,
+    _RenderDrawerSlide renderObject,
   ) {
     renderObject
       ..progress = progress
@@ -581,10 +572,10 @@ class DrawerSlide extends SingleChildRenderObjectWidget {
   }
 }
 
-/// The render object of a [DrawerSlide].
-class RenderDrawerSlide extends RenderProxyBox {
-  /// Creates the render object of a [DrawerSlide].
-  RenderDrawerSlide({
+/// The render object of a [_DrawerSlide].
+class _RenderDrawerSlide extends RenderProxyBox {
+  /// Creates the render object of a [_DrawerSlide].
+  _RenderDrawerSlide({
     required Animation<double> progress,
     required bool atEnd,
     required TextDirection textDirection,
@@ -592,7 +583,7 @@ class RenderDrawerSlide extends RenderProxyBox {
        _atEnd = atEnd,
        _textDirection = textDirection;
 
-  /// See [DrawerSlide.progress].
+  /// See [_DrawerSlide.progress].
   Animation<double> get progress => _progress;
   Animation<double> _progress;
   set progress(Animation<double> value) {
@@ -603,7 +594,7 @@ class RenderDrawerSlide extends RenderProxyBox {
     markNeedsPaint();
   }
 
-  /// See [DrawerSlide.atEnd].
+  /// See [_DrawerSlide.atEnd].
   bool get atEnd => _atEnd;
   bool _atEnd;
   set atEnd(bool value) {
@@ -701,7 +692,10 @@ class DrawerEdgeDragArea extends StatelessWidget {
             >(
               () => ReleaseHorizontalDragGestureRecognizer(
                 debugOwner: this,
-                supportedDevices: drawerDragDevices,
+                // A finger or a pen drags a drawer out of its edge. A
+                // mouse opens it with the button; once it is open, any
+                // pointer drags it shut.
+                supportedDevices: touchPointerKinds,
               ),
               (recognizer) => recognizer
                 ..onUpdate = ((details) => onUpdate(details.primaryDelta!))

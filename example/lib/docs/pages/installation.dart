@@ -26,9 +26,9 @@ final installationDoc = ComponentDoc(
           DocParagraph(
             '`UnaApp` takes the place of `MaterialApp`. It installs the '
             'theme, localizations, navigation, and the overlay layer the '
-            'floating components use. With no arguments it uses the blue '
-            'color scheme and the default style, and lays itself out for '
-            'a desktop or a phone from the window width.',
+            'floating components use. With no arguments it uses the light '
+            'Slate colour scheme and the default `fluid` style, and lays '
+            'itself out for a desktop or a phone from the window width.',
           ),
           CodeBlock(
             code: '''
@@ -61,8 +61,8 @@ class MyApp extends StatelessWidget {
         children: [
           DocParagraph(
             'Pass a `theme` and a `darkTheme`, and pick between them with '
-            '`themeMode`. Follow the platform, or bind it to your own '
-            'setting.',
+            '`themeMode`, which follows the platform by default. Without '
+            'a `darkTheme`, the light theme is used in dark mode too.',
           ),
           CodeBlock(
             code: '''
@@ -89,7 +89,8 @@ UnaApp(
 Button(
   leading: const PhosphorIcon(PhosphorIconsRegular.envelopeSimple),
   onPressed: () {},
-  child: const Text('Login with Email'),
+  child: const Text('Log in with email'),
+
 )''',
           ),
           DocParagraph(

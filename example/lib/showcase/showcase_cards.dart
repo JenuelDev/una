@@ -781,7 +781,7 @@ class _PricingCardState extends State<_PricingCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SegmentedControl<bool>(
-            expand: true,
+            expands: true,
             value: _yearly,
             onChanged: (v) => setState(() => _yearly = v),
             segments: const [

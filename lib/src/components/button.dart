@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/components/button_group.dart';
@@ -351,11 +352,14 @@ class Button extends StatefulWidget {
   /// {@template Button.loading}
   /// Whether the button's action is in progress.
   ///
-  /// A loading button shows a spinner in the place of its [leading] widget
-  /// or, when it has none, over its label, which keeps its room: the button
-  /// is exactly as wide as it was. It ignores presses, by pointer and by
-  /// keyboard, without dimming or giving up the focus, and assistive
-  /// technology is told that it is busy.
+  /// A loading button shows a spinner and keeps its size. It ignores
+  /// presses, by pointer and by keyboard, without dimming or giving up the
+  /// focus, and assistive technology is told that it is busy.
+  /// {@endtemplate}
+  ///
+  /// The spinner takes the place of the [leading] widget or, when there is
+  /// none, sits over the label, which keeps its room: the button is exactly
+  /// as wide as it was.
   ///
   /// ```dart
   /// Button(
@@ -364,7 +368,6 @@ class Button extends StatefulWidget {
   ///   child: const Text('Save'),
   /// )
   /// ```
-  /// {@endtemplate}
   final bool loading;
 
   /// {@template Button.statesController}
@@ -390,9 +393,9 @@ class Button extends StatefulWidget {
   final ValueChanged<bool>? onFocusChange;
 
   /// {@template Button.expands}
-  /// Whether the [child] takes all the room the button has, pushing
-  /// [leading] and [trailing] to its ends. Defaults to the variant theme's,
-  /// which is false.
+  /// Whether the [Button.child] takes all the room the button has, pushing
+  /// [Button.leading] and [Button.trailing] to its ends. Defaults to the
+  /// variant theme's, which is false.
   /// {@endtemplate}
   final bool? expands;
 
@@ -417,10 +420,13 @@ class Button extends StatefulWidget {
   /// The theme a button of [variant] starts from under [context]: the one
   /// its [style] is merged over.
   static ButtonTheme themeOf(BuildContext context, ButtonVariant variant) {
-    return _variantTheme(Theme.of(context), variant);
+    return variantTheme(Theme.of(context), variant);
   }
 
-  static ButtonTheme _variantTheme(ThemeData theme, ButtonVariant variant) {
+  /// The theme a button of [variant] starts from under [theme]: the
+  /// variant's `ButtonTheme`, which [themeOf] reads from the context.
+  @internal
+  static ButtonTheme variantTheme(ThemeData theme, ButtonVariant variant) {
     return switch (variant) {
       ButtonVariant.primary => theme.primaryButtonTheme,
       ButtonVariant.destructive => theme.destructiveButtonTheme,
@@ -448,7 +454,7 @@ class _ButtonState extends State<Button> {
     final theme = Theme.of(context);
     final iconTheme = IconTheme.of(context);
     final variant = BarButtonScope.variantOf(context, widget.variant);
-    final style = Button._variantTheme(
+    final style = Button.variantTheme(
       theme,
       variant,
     ).merge(BarButtonScope.styleOf(context, widget.style, variant: variant));
@@ -594,8 +600,13 @@ class _ButtonState extends State<Button> {
         // flex. Wrapping it in Expanded would put it under the Expanded
         // instead of directly under the Row, which Flutter rejects as an
         // incorrect use of ParentDataWidget.
-        if (child != null && expands && child is! Flexible) {
-          child = Expanded(child: child);
+        //
+        // A label that is neither gets the room that is left and no more:
+        // in a button narrower than its content, a text label ends in an
+        // ellipsis instead of overflowing. With room to spare nothing
+        // changes, as the row is as small as its children.
+        if (child != null && child is! Flexible) {
+          child = expands ? Expanded(child: child) : Flexible(child: child);
         }
 
         // Requires a real handler as well as the enabled state: a button
@@ -645,6 +656,8 @@ class _ButtonState extends State<Button> {
                   decorationStyle: TextDecorationStyle.solid,
                 ),
                 textAlign: TextAlign.center,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
                 child: child!,
               ),
             ),

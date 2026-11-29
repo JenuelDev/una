@@ -45,7 +45,7 @@ class AlertTheme with _$AlertTheme {
   /// {@macro Alert.iconColor}
   final Color? iconColor;
 
-  /// {@macro Alert.title}
+  /// {@macro Alert.titleStyle}
   final TextStyle? titleStyle;
 
   /// {@macro Alert.descriptionStyle}

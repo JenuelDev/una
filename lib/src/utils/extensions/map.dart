@@ -1,6 +1,3 @@
-import 'package:una/src/utils/extensions/list.dart';
-import 'package:una/src/utils/extensions/set.dart';
-
 /// Extensions for Map operations with String keys and dynamic values.
 extension MapExtensions on Map<String, dynamic> {
   /// Converts a flat map with separator-based keys into a nested map structure.
@@ -132,9 +129,6 @@ extension MapExtensions on Map<String, dynamic> {
   /// - Otherwise (including Lists, Sets, primitives), the value from [other]
   ///   completely replaces the original value
   Map<String, dynamic> deepMerge(Map<String, dynamic> other) {
-    // Create a deep copy to avoid mutating nested structures
-    // final thisAsGeneric = this as Map<dynamic, dynamic>;
-    // final copied = thisAsGeneric.deepCopy();
     final result = Map<String, dynamic>.from(this);
 
     for (final entry in other.entries) {
@@ -158,25 +152,18 @@ extension MapExtensions on Map<String, dynamic> {
 /// Deep copy extension for Map.
 extension MapDeepCopyExtension on Map<dynamic, dynamic> {
   /// Creates a deep copy of the map, including nested maps, lists, and sets.
-  Map<dynamic, dynamic> deepCopy([Map<dynamic, dynamic>? map]) {
-    final source = map ?? this;
-    final copy = <dynamic, dynamic>{};
-
-    for (final entry in source.entries) {
-      final key = entry.key;
-      final value = entry.value;
-
-      switch (value) {
-        case final Map<dynamic, dynamic> value:
-          copy[key] = deepCopy(value);
-        case final List<dynamic> value:
-          copy[key] = value.deepCopy(value);
-        case final Set<dynamic> value:
-          copy[key] = value.deepCopy(value);
-        default:
-          copy[key] = value;
-      }
-    }
-    return copy;
-  }
+  Map<dynamic, dynamic> deepCopy() => {
+    for (final entry in entries) entry.key: _deepCopy(entry.value),
+  };
 }
+
+/// A copy of [value] in which every nested map, list and set is a copy too;
+/// anything else is shared.
+Object? _deepCopy(Object? value) => switch (value) {
+  final Map<dynamic, dynamic> map => map.deepCopy(),
+  final List<dynamic> list => <dynamic>[
+    for (final item in list) _deepCopy(item),
+  ],
+  final Set<dynamic> set => <dynamic>{for (final item in set) _deepCopy(item)},
+  _ => value,
+};

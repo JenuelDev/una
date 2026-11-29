@@ -19,6 +19,7 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/extensions/date_time.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
+import 'package:una/src/utils/intl_locale.dart';
 
 /// Encapsulates a start and end [DateTime] that represent the range of dates.
 ///
@@ -807,7 +808,7 @@ class _CalendarState extends State<Calendar> {
   final _dateFormats = <String, DateFormat>{};
 
   DateFormat _dateFormat(String pattern, Locale locale) {
-    final languageTag = locale.toLanguageTag();
+    final languageTag = intlDateLocale(locale);
     return _dateFormats.putIfAbsent(
       '$pattern\u0000$languageTag',
       () => DateFormat(pattern, languageTag),
@@ -835,7 +836,7 @@ class _CalendarState extends State<Calendar> {
   }
 
   String defaultFormatWeekday(DateTime date, Locale locale) {
-    final s = DateFormat('EE', locale.toLanguageTag()).format(date);
+    final s = _dateFormat('EE', locale).format(date);
     if (s.length < 2) return s;
     return s.substring(0, 2);
   }
@@ -1121,7 +1122,9 @@ class _CalendarState extends State<Calendar> {
         // (`rounded-(--cell-radius)`), not with the field radius.
         border: UnaBorder(borderRadius: effectiveDayButtonRadius),
         secondaryFocusedBorder: UnaBorder.all(
-          color: theme.colorScheme.ring.withValues(alpha: .5),
+          color: theme.colorScheme.ring.withValues(
+            alpha: theme.style.ringOpacity,
+          ),
         ),
       ),
       minWidth: effectiveYearSelectorMinWidth,
@@ -1149,7 +1152,9 @@ class _CalendarState extends State<Calendar> {
       decoration: UnaDecoration(
         border: UnaBorder(borderRadius: effectiveDayButtonRadius),
         secondaryFocusedBorder: UnaBorder.all(
-          color: theme.colorScheme.ring.withValues(alpha: .5),
+          color: theme.colorScheme.ring.withValues(
+            alpha: theme.style.ringOpacity,
+          ),
         ),
       ),
       padding: effectiveMonthSelectorPadding,
@@ -1513,7 +1518,7 @@ class _CalendarState extends State<Calendar> {
                         secondaryFocusedBorder: UnaBorder.all(
                           offset: 2,
                           color: theme.colorScheme.ring.withValues(
-                            alpha: .5,
+                            alpha: theme.style.ringOpacity,
                           ),
                         ),
                       ).merge(calendar.dayButtonDecoration);

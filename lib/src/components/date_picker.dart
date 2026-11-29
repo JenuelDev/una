@@ -13,6 +13,7 @@ import 'package:una/src/theme/components/calendar.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/extensions/date_time.dart';
+import 'package:una/src/utils/intl_locale.dart';
 
 /// How a [DatePicker] lets a date be chosen.
 enum DatePickerMode {
@@ -26,7 +27,7 @@ enum DatePickerMode {
 
 /// How `DatePicker` writes [date] by default: `October 1st, 2024`.
 String formatPickedDate(BuildContext context, DateTime date) {
-  final language = Localizations.localeOf(context).toLanguageTag();
+  final language = intlDateLocaleOf(context);
   final month = intl.DateFormat('MMMM', language).format(date);
   final year = intl.DateFormat('y', language).format(date);
   return '$month ${date.getOrdinalDay()}, $year';
@@ -37,9 +38,7 @@ String formatPickedDate(BuildContext context, DateTime date) {
 String formatPickedDateRange(BuildContext context, DateTimeRange range) {
   final start = range.start;
   if (start == null) return '';
-  final format = intl.DateFormat.yMMMd(
-    Localizations.localeOf(context).toLanguageTag(),
-  );
+  final format = intl.DateFormat.yMMMd(intlDateLocaleOf(context));
   final end = range.end;
   return end == null
       ? format.format(start)

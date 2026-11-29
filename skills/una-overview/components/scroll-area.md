@@ -1,6 +1,6 @@
 # Scroll Area
 
-Scrolls its content with a thin themed scrollbar. Scrollbar puts the same scrollbar on any scrollable.
+`ScrollArea` scrolls its content with a thin themed scrollbar; `Scrollbar` puts the same scrollbar on any scrollable.
 
 ## Default
 
@@ -44,7 +44,7 @@ class ScrollAreaBasicExample extends StatelessWidget {
 
 ## Any scrollable
 
-Wrap a ListView, GridView or CustomScrollView in Scrollbar.
+Wrap a `ListView`, `GridView` or `CustomScrollView` in a `Scrollbar`.
 
 ```dart
 import 'package:flutter/widgets.dart';

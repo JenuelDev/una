@@ -43,7 +43,7 @@ jobs:
           LIQUID_GLASS_IMPORTS=$(grep -rE "^[[:space:]]*(import|export) .*package:liquid_glass_widgets/" lib/ | grep -v '^lib/src/liquid_glass/' || true)
 
           # Check for una.dart imports in lib directory
-          SHAD_IMPORTS=$(grep -rE "^[[:space:]]*import .*una/una\.dart" lib/ || true)
+          UNA_IMPORTS=$(grep -rE "^[[:space:]]*import .*una/una\.dart" lib/ || true)
 
           # Report all findings first
           FOUND_VIOLATIONS=false
@@ -66,9 +66,9 @@ jobs:
             FOUND_VIOLATIONS=true
           fi
 
-          if [ ! -z "$SHAD_IMPORTS" ]; then
+          if [ ! -z "$UNA_IMPORTS" ]; then
             echo "❌ Found prohibited una.dart imports:"
-            echo "$SHAD_IMPORTS"
+            echo "$UNA_IMPORTS"
             FOUND_VIOLATIONS=true
           fi
 

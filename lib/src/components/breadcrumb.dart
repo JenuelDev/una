@@ -175,8 +175,8 @@ class BreadcrumbLink extends StatefulWidget {
     super.key,
     required this.child,
     this.onPressed,
-    this.normalColor,
-    this.hoverColor,
+    this.normalTextColor,
+    this.hoverTextColor,
     this.textStyle,
     this.onHover,
   });
@@ -191,13 +191,13 @@ class BreadcrumbLink extends StatefulWidget {
   /// The color for the breadcrumb link text when not hovered.
   /// defaults to [Theme.of(context).colorScheme.mutedForeground]
   /// {@endtemplate}
-  final Color? normalColor;
+  final Color? normalTextColor;
 
   /// {@template Breadcrumb.linkHoverTextColor}
   /// The color for the breadcrumb link text when hovered.
   /// defaults to [Theme.of(context).colorScheme.foreground]
   /// {@endtemplate}
-  final Color? hoverColor;
+  final Color? hoverTextColor;
 
   /// {@template Breadcrumb.linkTextStyle}
   /// The style for the breadcrumb link text.
@@ -220,12 +220,12 @@ class _BreadcrumbLinkState extends State<BreadcrumbLink> {
     final theme = Theme.of(context);
 
     final effectiveNormalColor =
-        widget.normalColor ??
+        widget.normalTextColor ??
         theme.breadcrumbTheme.linkNormalTextColor ??
         theme.colorScheme.mutedForeground;
 
     final effectiveHoverColor =
-        widget.hoverColor ??
+        widget.hoverTextColor ??
         theme.breadcrumbTheme.linkHoverTextColor ??
         theme.colorScheme.foreground;
 
@@ -407,16 +407,10 @@ class BreadcrumbDropdown extends StatefulWidget {
   /// {@endtemplate}
   final double? arrowGap;
 
-  /// {@template Breadcrumb.linkNormalTextColor}
-  /// The color for the breadcrumb link text when not hovered.
-  /// defaults to [Theme.of(context).colorScheme.mutedForeground]
-  /// {@endtemplate}
+  /// {@macro Breadcrumb.linkNormalTextColor}
   final Color? normalTextColor;
 
-  /// {@template Breadcrumb.linkHoverTextColor}
-  /// The color for the breadcrumb link text when hovered.
-  /// defaults to [Theme.of(context).colorScheme.foreground]
-  /// {@endtemplate}
+  /// {@macro Breadcrumb.linkHoverTextColor}
   final Color? hoverTextColor;
 
   /// {@template Breadcrumb.showDropdownArrow}
@@ -519,7 +513,7 @@ class _BreadcrumbDropdownState extends State<BreadcrumbDropdown> {
         child: Semantics(
           expanded: controller.isOpen,
           child: BreadcrumbLink(
-            normalColor: effectiveTextColor,
+            normalTextColor: effectiveTextColor,
             onHover: (isHovered) => setState(() => this.isHovered = isHovered),
             onPressed: controller.toggle,
             child: Row(

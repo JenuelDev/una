@@ -149,6 +149,23 @@ void main() {
       expect(textOf(tester, 1), '59');
     });
 
+    testWidgets('pasting more than two digits keeps what comes after the '
+        'first two', (tester) async {
+      await pumpUna(
+        tester,
+        const Center(child: TimeField(use24HourFormat: true)),
+      );
+      await tester.enterText(fields().at(0), '0912');
+      await tester.enterText(fields().at(1), '1234');
+      await tester.pump();
+      expect(textOf(tester, 0), '12');
+      expect(textOf(tester, 1), '34');
+      // What is left over is still held inside the range.
+      await tester.enterText(fields().at(1), '12345');
+      await tester.pump();
+      expect(textOf(tester, 1), '59');
+    });
+
     testWidgets('the 12-hour clock has a period and reports 24-hour times', (
       tester,
     ) async {

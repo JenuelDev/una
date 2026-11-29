@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/app_bar.dart';
 import 'package:una/src/components/navigation_bar.dart';
@@ -59,6 +60,10 @@ enum NavigationLayout {
 ///
 /// The scaffold shows one [body]. To keep each destination's page alive
 /// with its scroll offset and state, make the body a `DestinationStack`.
+///
+/// It is the app's [Scaffold], so it takes that scaffold's other slots as
+/// well — [drawer], [endDrawer], [floatingActionButton], [banner],
+/// [footer], [bottomSheet] — which stay while the pages under it change.
 class NavigationScaffold extends StatelessWidget {
   /// Creates an adaptive navigation scaffold.
   const NavigationScaffold({
@@ -74,10 +79,22 @@ class NavigationScaffold extends StatelessWidget {
     this.action,
     this.mobileAppBar,
     this.showMobileAppBar = true,
-    this.showBottomNavigationBar = true,
+    this.showBottomBar = true,
     this.bottomBarBuilder,
     this.railExtended = false,
     this.railTrailing,
+    this.banner,
+    this.footer,
+    this.bottomSheet,
+    this.floatingActionButton,
+    this.floatingActionButtonLocation = FloatingActionButtonLocation.end,
+    this.drawer,
+    this.endDrawer,
+    this.onDrawerChanged,
+    this.onEndDrawerChanged,
+    this.drawerEdgeDragEnabled = true,
+    this.resizeToAvoidBottomInset = true,
+    this.systemOverlayStyle,
     this.backgroundColor,
     super.key,
   });
@@ -100,10 +117,12 @@ class NavigationScaffold extends StatelessWidget {
   /// The widget at the start of the app bar, usually a logo.
   final Widget? leading;
 
-  /// The widget after [leading] on a desktop, usually a search field.
+  /// The widget after [leading] in the top bar and rail layouts, usually a
+  /// search field. The bottom bar layout's app bar has no title.
   final Widget? title;
 
-  /// The app bar's actions on a desktop.
+  /// The app bar's actions in the top bar and rail layouts, and in the
+  /// bottom bar layout unless [mobileActions] replaces them.
   final List<Widget> actions;
 
   /// The app bar's actions with a bottom bar. Defaults to [actions].
@@ -122,7 +141,7 @@ class NavigationScaffold extends StatelessWidget {
 
   /// Whether the bottom bar layout shows its bottom bar. Turn it off for a
   /// screen that needs the whole height, such as a conversation.
-  final bool showBottomNavigationBar;
+  final bool showBottomBar;
 
   /// Wraps the bottom bar the scaffold builds, in the bottom bar layout:
   /// a `Theme` for a bar that lies on a photograph on some pages (dark
@@ -141,6 +160,43 @@ class NavigationScaffold extends StatelessWidget {
   /// Shown at the bottom of the rail, centred under the icons: settings,
   /// an avatar.
   final Widget? railTrailing;
+
+  /// See [Scaffold.banner].
+  final Widget? banner;
+
+  /// See [Scaffold.footer].
+  final Widget? footer;
+
+  /// See [Scaffold.bottomSheet].
+  final Widget? bottomSheet;
+
+  /// See [Scaffold.floatingActionButton].
+  final Widget? floatingActionButton;
+
+  /// See [Scaffold.floatingActionButtonLocation].
+  final FloatingActionButtonLocation floatingActionButtonLocation;
+
+  /// See [Scaffold.drawer]. A page in a navigator under this scaffold
+  /// finds it with [Scaffold.withDrawerOf], as its bar's menu button does.
+  final Widget? drawer;
+
+  /// See [Scaffold.endDrawer].
+  final Widget? endDrawer;
+
+  /// See [Scaffold.onDrawerChanged].
+  final ValueChanged<bool>? onDrawerChanged;
+
+  /// See [Scaffold.onEndDrawerChanged].
+  final ValueChanged<bool>? onEndDrawerChanged;
+
+  /// See [Scaffold.drawerEdgeDragEnabled].
+  final bool drawerEdgeDragEnabled;
+
+  /// See [Scaffold.resizeToAvoidBottomInset].
+  final bool resizeToAvoidBottomInset;
+
+  /// See [Scaffold.systemOverlayStyle].
+  final SystemUiOverlayStyle? systemOverlayStyle;
 
   /// The page's colour. Defaults to the theme's background.
   final Color? backgroundColor;
@@ -203,12 +259,36 @@ class NavigationScaffold extends StatelessWidget {
       },
     );
 
+    // What every layout shares: the slots that are the app's, not a
+    // layout's.
+    Scaffold scaffold({
+      required Widget body,
+      Widget? appBar,
+      Widget? bottomNavigationBar,
+    }) => Scaffold(
+      appBar: appBar,
+      bottomNavigationBar: bottomNavigationBar,
+      body: body,
+      banner: banner,
+      footer: footer,
+      bottomSheet: bottomSheet,
+      floatingActionButton: floatingActionButton,
+      floatingActionButtonLocation: floatingActionButtonLocation,
+      drawer: drawer,
+      endDrawer: endDrawer,
+      onDrawerChanged: onDrawerChanged,
+      onEndDrawerChanged: onEndDrawerChanged,
+      drawerEdgeDragEnabled: drawerEdgeDragEnabled,
+      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
+      systemOverlayStyle: systemOverlayStyle,
+      backgroundColor: backgroundColor,
+    );
+
     switch (resolved) {
       case NavigationLayout.auto:
       case NavigationLayout.topBar:
         final (indices, selected) = shown((d) => d.showInTopBar);
-        return Scaffold(
-          backgroundColor: backgroundColor,
+        return scaffold(
           appBar: AppBar(
             leading: leading,
             title: title,
@@ -225,8 +305,7 @@ class NavigationScaffold extends StatelessWidget {
         final (indices, selected) = shown(
           (d) => d.showInRail ?? d.showInTopBar,
         );
-        return Scaffold(
-          backgroundColor: backgroundColor,
+        return scaffold(
           appBar: AppBar(leading: leading, title: title, actions: actions),
           body: page(
             rail: NavigationRail(
@@ -241,13 +320,12 @@ class NavigationScaffold extends StatelessWidget {
         );
       case NavigationLayout.bottomBar:
         final (indices, selected) = shown((d) => d.showInBottomBar);
-        return Scaffold(
-          backgroundColor: backgroundColor,
+        return scaffold(
           appBar: !showMobileAppBar
               ? null
               : mobileAppBar ??
                     AppBar(leading: leading, actions: mobileActions ?? actions),
-          bottomNavigationBar: !showBottomNavigationBar
+          bottomNavigationBar: !showBottomBar
               ? null
               : Builder(
                   builder: (context) {

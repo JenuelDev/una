@@ -13,7 +13,6 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/activation_keys.dart';
 import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/debug_check.dart';
-import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/haptics.dart';
 import 'package:una/src/utils/motion_color.dart';
 import 'package:una/src/utils/spring.dart';
@@ -154,7 +153,8 @@ class Switch extends StatefulWidget {
   final Widget? label;
 
   /// {@template Switch.description}
-  /// An optional line under the label, in the muted colour.
+  /// An optional line under the label, in the muted colour. It is shown
+  /// with or without a label.
   /// {@endtemplate}
   final Widget? description;
 
@@ -312,39 +312,14 @@ class _SwitchState extends State<Switch> with SingleTickerProviderStateMixin {
               crossAxisAlignment: CrossAxisAlignment.center,
               labelPadding: effectivePadding,
               control: switchWidget,
-              label: widget.label == null
+              label: widget.label == null && widget.description == null
                   ? null
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: GestureDetector(
-                            // The glass switch carries the tap action itself.
-                            excludeFromSemantics: true,
-                            onTap: !_interactive || !liquid ? null : onTap,
-                            child: DefaultTextStyle(
-                              style: theme.textTheme.muted.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: theme.colorScheme.foreground,
-                              ),
-                              child: widget.label!,
-                            ),
-                          ),
-                        ),
-                        if (widget.description != null)
-                          MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: DefaultTextStyle(
-                              style: theme.textTheme.muted.fallback(
-                                color: theme.colorScheme.mutedForeground,
-                              ),
-                              child: widget.description!,
-                            ),
-                          ),
-                      ],
+                  : ControlLabel(
+                      label: widget.label,
+                      description: widget.description,
+                      // The glass switch takes its own taps and drags, so
+                      // its label carries the tap.
+                      onTap: !_interactive || !liquid ? null : onTap,
                     ),
             ),
           ),

@@ -11,8 +11,8 @@ final boardDoc = ComponentDoc(
       'Columns of cards that are dragged to reorder them and to move them '
       'between columns, like a kanban or Trello board. A mouse drags a '
       'card at once and a finger after a long press; from the keyboard, '
-      'Space picks a focused card up, the arrow keys move it and Space '
-      'drops it.',
+      'Space picks a focused card up, the arrow keys move it, Space drops '
+      'it and Escape puts it back.',
   examples: [
     ComponentExample(
       id: 'board_basic',
@@ -34,7 +34,8 @@ final boardDoc = ComponentDoc(
           '`BoardColumn.limit` caps a column: a card dragged over a full '
           'one is refused and springs back. `canAccept` on a column and '
           '`canMove` on the board refuse by any rule. With '
-          '`BoardDragTrigger.handle` only a `BoardDragHandle` drags. '
+          '`dragTrigger: BoardDragTrigger.handle` only a `BoardDragHandle` '
+          'drags, at once for a finger too. '
           '`footer` pins a row under the cards and `itemId` tells cards '
           'apart when `==` will not do.',
       minPreviewHeight: 500,

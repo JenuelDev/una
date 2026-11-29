@@ -1,16 +1,16 @@
 # Building blocks: controls of your own, and haptics
 
 The pieces the components are made of, exported for a control una does
-not have. Reach for a component first; a hand-made control misses
-behaviour that is easy to forget (keyboard activation on the web, one
-semantics node, the press response, the focus ring, haptics).
+not have. Reach for a component first: a hand-made one easily misses
+keyboard activation on the web, one semantics node, the press response,
+the focus ring or haptics.
 
 ## Restyling a built-in control first
 
-Before building, check whether a style object is enough. `Button`,
-`IconButton` and `Toggle` take one `style:`, a `ButtonTheme` (a
-`ToggleTheme` for `Toggle`) merged over the variant's theme. Every colour,
-size, padding and decoration lives there, not in constructor parameters:
+Often a style object is enough. `Button`, `IconButton` and `Toggle` take
+one `style:`, a `ButtonTheme` (a `ToggleTheme` for `Toggle`) merged over
+the variant's theme. Every colour, size, padding and decoration lives
+there, not in constructor parameters:
 
 ```dart
 Button(
@@ -25,15 +25,16 @@ Button(
 
 - A button's API is `child`, `leading`, `trailing`, `onPressed`,
   `onLongPress`, `variant` (or the shortcuts `Button.outline`,
-  `.secondary`, `.ghost`, `.destructive`, `.link`), `size`
+  `.secondary`, `.ghost`, `.destructive`, `.link`, `.glass`), `size`
   (`ButtonSize.sm`, `regular`, `lg`), `enabled`, `loading`, `expands`,
-  `semanticLabel` and `style`.
+  `semanticLabel` and `style`. With no `onPressed` or `onLongPress` (and
+  not `loading`) it is disabled.
 - An icon-only button is an `IconButton(icon:, semanticLabel:)`, with an
   optional `tooltip:`. There is no `ButtonSize.icon`.
 - A pressable pill is a `Chip`; a `Badge` is a static label and takes no
   callbacks.
 - For a double tap, a secondary tap or a tap-down, wrap the button in a
-  `UnaGestureDetector`; the button keeps its own tap.
+  `UnaGestureDetector` (below); the button keeps its own tap.
 
 ## Pressable
 
@@ -90,22 +91,24 @@ class Swatch extends StatelessWidget {
 - `semanticContainer: true` makes the region one semantics node with the
   label, the role and the tap action, as the buttons do. Without it, a
   label beside the control merges into it.
-- `enabled: false`, or no callbacks, disables it; `toggled:` reports a
-  pressed/on state; `statesController:` shares the states with something
-  outside.
+- With no callbacks, or `enabled: false`, it is disabled; `enabled: true`
+  with no callbacks keeps it focusable while it has nothing to do (a busy
+  button). `toggled:` reports an on/off state; `statesController:` shares
+  the states with something outside.
 - `FocusRing(visible:, borderRadius:, child:)` draws the theme's focus ring
   around anything; it is the same widget shown or hidden, so its child
   keeps its state.
-- `AnimatedFill` fades its fill and border between state colours. Use it,
-  not `AnimatedContainer`: `Color.lerp` between colours of different
-  opacity passes through a darker grey and reads as a flash. It takes its
-  timing from the theme's motion.
+- `AnimatedFill` fades its fill and border between state colours, timed
+  by `Motion.of(context)` (do not pass a duration). Use it, not
+  `AnimatedContainer`: `Color.lerp` between colours of different opacity
+  (a 4% wash and an opaque white) passes through a grey darker than both,
+  which reads as a flash.
 
 ## Other blocks
 
 | Widget | For |
 | --- | --- |
-| `UnaGestureDetector` | Gestures `Pressable` has no callback for: double tap, secondary tap, tap-down, long-press phases. On touch it reports a press as a hover, as menus need. |
+| `UnaGestureDetector` | Gestures `Pressable` has no callback for: double tap, secondary tap, tap-down, long-press phases, pan. On touch it reports a press as a hover, as menus need. |
 | `Disabled(enabled:, child:)` | Dims a subtree and takes it out of the focus order (`showForbiddenCursor` adds the cursor). |
 | `Focusable` | A focus node with a builder that is told whether it is focused. |
 | `RovingFocus` + `RovingFocusController` | One Tab stop for a group, with the arrow keys moving inside it and type-ahead. |
@@ -116,25 +119,24 @@ class Swatch extends StatelessWidget {
 
 ## Haptics
 
-Every tick a una control makes under a finger goes through `Haptics`,
-and an app's own controls should too. Never call `HapticFeedback`
-directly.
+Every tick a una control makes goes through `Haptics`; an app's own
+controls should too. Never call `HapticFeedback` directly.
 
 ```dart
-Slider(
-  value: .5,
-  onChanged: (value) {
-    Haptics.selection(context);
-  },
-)
+// In a control of your own, as a drag passes a step:
+void _onStep(BuildContext context, int step) {
+  if (step != _step) Haptics.selection(context);
+  setState(() => _step = step);
+}
 ```
 
 - `Haptics.selection(context)` is the tick of a value passing a step;
   `Haptics.impact(context, HapticImpact.medium)` is something picked up
-  or armed (`light` for a drop or a toggle, `heavy` rarely).
-- A call does nothing on the web and desktop platforms, under a theme with
-  `ThemeData(haptics: false)` (for the app, or a subtree), and in tests
-  unless `Haptics.debugEnabledInTests` is set.
+  or armed (`light`, the default, for a drop or a toggle; `heavy`
+  rarely).
+- A call does nothing on the web or desktop platforms (it fires on
+  Android and iOS), under `ThemeData(haptics: false)` (for the app or a
+  subtree), and in tests unless `Haptics.debugEnabledInTests` is set.
 - It does not look at the pointer kind. A control also driven by a mouse
   or the keyboard ticks only for a finger's changes, as the board and the
   wheel do.

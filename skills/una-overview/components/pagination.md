@@ -39,7 +39,7 @@ class _PaginationBasicExampleState extends State<PaginationBasicExample> {
 
 ## Simple
 
-Page numbers only — set `showEdges: false` when every page fits without an ellipsis.
+Page numbers only: `showEdges: false` drops the previous and next buttons.
 
 ```dart
 import 'package:flutter/widgets.dart';

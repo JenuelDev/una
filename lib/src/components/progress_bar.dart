@@ -41,7 +41,7 @@ class ProgressBar extends StatefulWidget {
   /// {@template ProgressBar.color}
   /// The color of the progress indicator itself.
   /// Defaults to the theme's primary color if not specified; overridden by
-  /// [valueColor] if set.
+  /// [ProgressBar.valueColor] if set.
   /// {@endtemplate}
   final Color? color;
 

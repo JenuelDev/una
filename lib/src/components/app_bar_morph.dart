@@ -39,9 +39,9 @@ import 'package:una/src/utils/backdrop.dart';
 /// page's: its parts as the page gave them, before they were put on
 /// capsules.
 @immutable
-class BarMorphData {
+class _BarMorphData {
   /// Records a toolbar's glass.
-  const BarMorphData({
+  const _BarMorphData({
     required this.height,
     required this.leading,
     required this.actions,
@@ -219,7 +219,7 @@ class _BarMorphState extends State<BarMorph> {
       placeholderBuilder: (context, size, child) => _InFlight(child: child),
       child: _BarPayload(
         key: _toolbarKey,
-        data: BarMorphData(
+        data: _BarMorphData(
           height: w.height,
           leading: flies ? w.rawLeading : null,
           actions: w.rawActions,
@@ -271,7 +271,7 @@ class _Glass extends StatelessWidget {
 class _BarPayload extends StatelessWidget {
   const _BarPayload({required this.data, required this.child, super.key});
 
-  final BarMorphData data;
+  final _BarMorphData data;
   final Widget child;
 
   @override
@@ -349,8 +349,8 @@ class _BarFlight extends StatefulWidget {
     required this.navigator,
   });
 
-  final BarMorphData from;
-  final BarMorphData to;
+  final _BarMorphData from;
+  final _BarMorphData to;
 
   /// The page on top, whose animation is the flight's clock.
   final ModalRoute<Object?> top;

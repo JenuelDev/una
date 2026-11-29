@@ -36,6 +36,7 @@ import 'package:una/src/utils/gesture_detector.dart';
 import 'package:una/src/utils/haptics.dart';
 import 'package:una/src/utils/long_press_taken.dart';
 import 'package:una/src/utils/mouse_area.dart';
+import 'package:una/src/utils/platform.dart';
 import 'package:una/src/utils/pop_in.dart';
 import 'package:una/src/utils/provider.dart';
 
@@ -207,17 +208,12 @@ class _ContextMenuRegionState extends State<ContextMenuRegion> {
     // Not where a held finger already lifts something to drag it.
     final effectiveLongPressEnabled =
         widget.longPressEnabled ??
-        ((defaultTargetPlatform == TargetPlatform.android ||
-                defaultTargetPlatform == TargetPlatform.iOS) &&
-            !LongPressTaken.of(context));
+        (isTouchPlatform() && !LongPressTaken.of(context));
 
     // A touch inside a lifting item is the item's: a tap opens it, a held
     // finger lifts it — and a tap's down comes first in a long press.
     final effectiveTapEnabled =
-        widget.tapEnabled ??
-        ((defaultTargetPlatform == TargetPlatform.android ||
-                defaultTargetPlatform == TargetPlatform.iOS) &&
-            !LongPressTaken.of(context));
+        widget.tapEnabled ?? (isTouchPlatform() && !LongPressTaken.of(context));
 
     final isWindows = defaultTargetPlatform == TargetPlatform.windows;
 
@@ -451,7 +447,7 @@ class ContextMenu extends StatefulWidget {
 
   /// {@template ContextMenu.controller}
   /// Opens and closes the menu. `openAt` opens it with its corner at a
-  /// point in global coordinates instead of at its [anchor].
+  /// point in global coordinates instead of at its own anchor.
   /// {@endtemplate}
   final PopoverController? controller;
 
@@ -1180,7 +1176,7 @@ class MenuItem extends StatefulWidget {
 
   /// {@template MenuItem.closeOnTap}
   /// Whether the context menu should be closed when the item is tapped,
-  /// defaults to `true` when [items] is empty, otherwise `false`.
+  /// defaults to `true` when [MenuItem.items] is empty, otherwise `false`.
   /// {@endtemplate}
   final bool? closeOnTap;
 

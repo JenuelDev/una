@@ -1,6 +1,6 @@
 ---
 name: una-overview
-description: How to build Flutter apps with una, a Material-free design system (a fork of shad, the Flutter port of shadcn/ui) whose widgets follow one ThemeData (four styles, six colour schemes), a desktop and a phone form factor, and Liquid Glass on Apple platforms. Use when writing, reviewing or debugging Flutter code that imports package:una, or that uses UnaApp, Scaffold, AppBar, NavigationScaffold, Button, Card, TextField, Select, Popover, Sheet, Toaster, ListTile, Board, ChatList, PhosphorIcon or other una widgets; when theming a una app or making its screens look finished; or when looking up a una component's API and examples.
+description: How to build Flutter apps with una, a Material-free design system (a fork of shad, the Flutter port of shadcn/ui) whose widgets follow one ThemeData (four styles, seven colour schemes), a desktop and a phone form factor, and Liquid Glass on Apple platforms. Use when writing, reviewing or debugging Flutter code that imports package:una, or that uses UnaApp, Scaffold, AppBar, NavigationScaffold, Button, Card, TextField, Select, Popover, Sheet, Toaster, ListTile, Board, ChatList, PhosphorIcon or other una widgets; when theming a una app or making its screens look finished; or when looking up a una component's API and examples.
 ---
 
 # una: a design system for Flutter
@@ -10,7 +10,8 @@ one `ThemeData`. It began as a fork of `shad` (the Flutter port of
 shadcn/ui), so many components and three of its four styles come from
 shadcn, but it has its own default look, app-structure widgets (scaffolds,
 bars, navigation, sheets, pickers, lists) and a theme that knows whether
-it is on a desktop or a phone.
+it is on a desktop or a phone. Docs: <https://docs.serverpod.dev/una/>;
+source: <https://github.com/serverpod/una>.
 
 - **No Material, no Cupertino.** One import, `package:una/una.dart`,
   next to `package:flutter/widgets.dart`. Material widgets can be mixed in
@@ -19,8 +20,9 @@ it is on a desktop or a phone.
   motion), and `crisp`, `pebble` and `sharp`, made from shadcn's styles
   ([styles.md](guides/styles.md)). **Seven colour schemes** in light and
   dark: `ColorSchemes.slate` (the default), `ocean`, `graphite`, `forest`,
-  `iris`, `ember`, `rose`, and chart palettes (`ChartPalette.green`, the
-  default, and one per colour) ([theming.md](guides/theming.md)).
+  `iris`, `ember`, `rose`, and chart palettes (`ChartPalette.green` by
+  default; `multicolor`, `slate` and one per hue)
+  ([theming.md](guides/theming.md)).
 - **Liquid Glass on iOS and macOS**, by itself: bars, sheets, menus and
   some controls switch material; app code does not change
   ([liquid-glass.md](guides/liquid-glass.md)).
@@ -98,7 +100,7 @@ screen is a `Scaffold` with an `AppBar`; its content is a `PageContainer`
 several sections uses `NavigationScaffold`
 ([app-structure.md](guides/app-structure.md)).
 
-**To make it look like the example and Demo apps, read
+**To make it look like the example and demo apps, read
 [recipes.md](guides/recipes.md)** (finished screens: a shell, page
 headers, content cards, settings, two arrangements, empty states) **and
 check the result against [mistakes.md](guides/mistakes.md).**
@@ -112,14 +114,16 @@ check the result against [mistakes.md](guides/mistakes.md).**
   clash with Flutter's widgets layer has a `Una` prefix: `UnaApp`,
   `UnaRow`, `UnaColumn`, `UnaPadding`, `UnaForm`,
   `UnaFormField`, `UnaTable`, `UnaRadioGroup`,
-  `UnaBorder`, `UnaDecoration`, `UnaGestureDetector`,
-  `UnaPageRoute`, `UnaLocalizations`, `UnaMaterial`.
+  `UnaBorder`, `UnaBorderSide`, `UnaDecoration`, `UnaGestureDetector`,
+  `UnaPageRoute`, `UnaLocalizations` (and `UnaMaterial`, in
+  `package:una/material.dart`).
 - Flutter's vocabulary where it exists: `TextField`/`TextFormField` (not
   Input), `Divider` (not Separator), `ProgressBar`, `SelectOption`,
   `OtpField`. Components with no Flutter counterpart keep shadcn's name:
   `Select`, `Sheet`, `Popover`, `Textarea`, `Command`.
 - None of these exist: `Shad*`, `ShadApp`, `LucideIcons`, `Sonner`,
-  `Button.raw` (or any `.raw`), `ButtonSize.icon`, `TooltipController`,
+  `Button.raw` (no component has a `.raw`; `Gap.raw` is an off-scale
+  gap), `ButtonSize.icon`, `TooltipController`,
   `HoverStrategies`, `EntranceEffect`, `flutter_animate` effects; the
   styles `StyleTokens.una`/`nova`/`maia`/`lyra` (now `fluid`/`crisp`/
   `pebble`/`sharp`) and `vega`/`mira`/`luma`/`sera`/`rhea`; the schemes
@@ -144,7 +148,8 @@ check the result against [mistakes.md](guides/mistakes.md).**
   `description` on controls; `child` for the one content widget. Icons
   are widgets, never `IconData` parameters.
 - `enabled` (not `disabled`), `semanticLabel`, `borderRadius` for a
-  `BorderRadius`, `mouseCursor`. No `textDirection` parameters: wrap in a
+  `BorderRadius`, `mouseCursor`. Components take no `textDirection`
+  (only `UnaRow`/`UnaColumn`, mirroring `Flex`): wrap in a
   `Directionality` and write `start`/`end`.
 - The unnamed constructor takes `variant:`; named constructors are
   shortcuts (`Button.outline`, `Badge.secondary`, `Dialog.alert`).
@@ -192,8 +197,8 @@ check the result against [mistakes.md](guides/mistakes.md).**
 **Motion, haptics, strings**
 
 - Read motion with `Motion.of(context)` (never `theme.motion`); it honours
-  reduced motion. No widget takes `effects:` or animation durations
-  ([motion.md](guides/motion.md)).
+  reduced motion. No component takes `effects:` or animation durations
+  (only the motion primitives do) ([motion.md](guides/motion.md)).
 - Fade state colours with `AnimatedFill`, not `AnimatedContainer`.
 - Haptics go through `Haptics.selection(context)` /
   `Haptics.impact(context, HapticImpact.medium)`, never `HapticFeedback`.
@@ -211,24 +216,24 @@ check the result against [mistakes.md](guides/mistakes.md).**
 | Guide | Covers |
 | --- | --- |
 | [installation.md](guides/installation.md) | Adding the package, `UnaApp`, localizations, a first screen. |
-| [recipes.md](guides/recipes.md) | Finished screens in the Demo app's idiom: app root, shell, page header, content card, stats, settings, two arrangements, empty states, a detail page. |
-| [mistakes.md](guides/mistakes.md) | Wrong-and-right pairs for what compiles but looks or behaves off: names, spacing, colour, bars, glass, motion. |
-| [app-structure.md](guides/app-structure.md) | `Scaffold` slots and insets, `AppBar`, buttons in bars, `SliverAppBar` (large, cover pictures), `NavigationScaffold`, `SidebarScaffold`, `ListDetailLayout`, routes and back gestures, tabs. |
+| [recipes.md](guides/recipes.md) | Finished screens in the demo apps' idiom: what a finished screen does, app root, shell, page header, content card, summary strip, settings, two arrangements, empty/loading/error states, a pushed detail page. |
+| [mistakes.md](guides/mistakes.md) | Wrong-and-right pairs for what compiles but looks or behaves off: imports and names, spacing and size, colour and type, bars, glass and motion, behaviour. |
+| [app-structure.md](guides/app-structure.md) | `Scaffold` slots and insets, `AppBar`, buttons in bars, `SliverAppBar` (large, cover pictures), `NavigationScaffold`, `SidebarScaffold`, `ListDetailLayout`, routes and back gestures, tabs and segments, insets for floating things. |
 | [form-factors.md](guides/form-factors.md) | Desktop and phone metrics, how the form factor is chosen, `FormFactorBuilder`, `withFormFactor`, breakpoints. |
-| [layout.md](guides/layout.md) | The gap scale, `UnaRow`/`UnaColumn`, `Gap`, `PageContainer`, edge-to-edge strips, columns that fit, inside a card, `UnaPadding`, spacing steps. |
-| [theming.md](guides/theming.md) | Which colour token to use, the six colour schemes, `applyAccent`, `copyWith`, component themes, radius, menus, focus rings, Material interop. |
-| [styles.md](guides/styles.md) | The four styles, custom styles, translucency tokens, spacing. |
-| [typography.md](guides/typography.md) | Text roles, weights, fonts, Google Fonts, custom styles. |
-| [icons.md](guides/icons.md) | Phosphor classes, `PhosphorIcon` and optical weight, selected states, duotone, sizing. |
-| [surfaces.md](guides/surfaces.md) | Choosing a panel; `Card`, `Surface`, `Glass`, `Backdrop`, `ShadowDecoration`. |
+| [layout.md](guides/layout.md) | The gap scale, `UnaRow`/`UnaColumn`, `Gap`, the layout theme, `PageContainer` and page margins, edge-to-edge strips, columns that fit, inside a card (sections, form actions), spacing steps, `UnaPadding`. |
+| [theming.md](guides/theming.md) | Which colour token to use, the seven colour schemes, `applyAccent`, `ColorScheme.fromSeed`, `copyWith`, component themes, radius, menus, focus rings, Material interop. |
+| [styles.md](guides/styles.md) | The four styles, picking one at runtime, custom styles, translucency tokens, spacing, motion and icons. |
+| [typography.md](guides/typography.md) | Text roles, weights, fonts, Google Fonts, your own text styles, text case. |
+| [icons.md](guides/icons.md) | Phosphor classes, `PhosphorIcon` and optical weight, selected states, duotone, sizing, direction, other icon sets. |
+| [surfaces.md](guides/surfaces.md) | Choosing a panel; `Card`, `Surface`, `Glass`, `Backdrop`, `ShadowDecoration`, building your own. |
 | [liquid-glass.md](guides/liquid-glass.md) | Liquid Glass on iOS and macOS: what app code does (nothing), `LiquidGlassTheme`, per-component overrides, what switches, sizes, the web's solid bar. |
 | [overlays.md](guides/overlays.md) | Popovers, anchors, menus, tooltips, dialogs, sheets and detents, action sheets, toasts, command palette, `Portal`. |
 | [lists.md](guides/lists.md) | `ListTile`, sections, lazy lists, reordering, swipe actions, pull to refresh, tables. |
-| [forms.md](guides/forms.md) | Controlled values, pickers, `UnaForm` and every `*FormField`. |
+| [forms.md](guides/forms.md) | Controlled values, pickers, `UnaForm` and every `*FormField`, text input details. |
 | [board-and-chat.md](guides/board-and-chat.md) | `Board`, `ChatList`, `ChatBubble`, `StreamingText`. |
-| [motion.md](guides/motion.md) | The `Motion` tokens, what already moves, springs and the motion primitives. |
+| [motion.md](guides/motion.md) | The `Motion` tokens, what already moves, springs and the motion primitives, rules. |
 | [building-blocks.md](guides/building-blocks.md) | Restyling buttons, `Pressable`, `FocusRing`, `AnimatedFill`, focus helpers, haptics. |
-| [accessibility.md](guides/accessibility.md) | Semantics, keyboard, text scale, right to left, reduced motion. |
+| [accessibility.md](guides/accessibility.md) | Semantics, keyboard, text scale, right to left, reduced motion, localized strings. |
 | [performance.md](guides/performance.md) | The rules that keep an app cheap per frame. |
 
 ## Components by job

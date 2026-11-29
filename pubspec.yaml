@@ -1,10 +1,10 @@
 name: una
 description: >-
-  A themeable Flutter design system: 60+ widgets, frosted-glass surfaces,
-  desktop and mobile metrics in one theme, Liquid Glass on iOS and macOS,
+  A themeable Flutter design system: 100+ widgets, frosted-glass surfaces,
+  desktop and phone metrics in one theme, Liquid Glass on iOS and macOS,
   and no Material dependency.
 version: 0.1.0
-homepage: https://github.com/serverpod/una
+homepage: https://docs.serverpod.dev/una/
 repository: https://github.com/serverpod/una
 issue_tracker: https://github.com/serverpod/una/issues
 topics:
@@ -14,8 +14,8 @@ topics:
   - material-alternative
   - widgets
 screenshots:
-  - description: Strand, the demo app built with una.
-    path: assets/screenshot.png
+  - description: A dashboard on a desktop and a conversation on a phone, both built with una.
+    path: assets/screenshot.webp
 
 environment:
   sdk: ">=3.14.0 <4.0.0"

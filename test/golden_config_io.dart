@@ -13,15 +13,15 @@ import 'tolerant_golden_comparator.dart';
 /// pixel comparison is skipped, and `--update-goldens` writes nothing, so a
 /// non-Linux run can neither fail on nor commit platform-specific pixels.
 ///
-/// Set `SHAD_COMPARE_GOLDENS=1` to compare anyway, or `SHAD_SKIP_GOLDENS=1`
+/// Set `UNA_COMPARE_GOLDENS=1` to compare anyway, or `UNA_SKIP_GOLDENS=1`
 /// to skip on Linux too, as the minimum-Flutter CI job does: an older engine
 /// rasterises differently, and that job is there for the API, not the
 /// pixels. A small tolerance absorbs engine-version noise on Linux.
 void configureGoldens() {
   final env = Platform.environment;
   final compare =
-      env['SHAD_SKIP_GOLDENS'] != '1' &&
-      (Platform.isLinux || env['SHAD_COMPARE_GOLDENS'] == '1');
+      env['UNA_SKIP_GOLDENS'] != '1' &&
+      (Platform.isLinux || env['UNA_COMPARE_GOLDENS'] == '1');
   final previous = goldenFileComparator;
   if (previous is LocalFileComparator) {
     goldenFileComparator = compare

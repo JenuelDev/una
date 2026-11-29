@@ -43,7 +43,7 @@ typedef PickerTriggerBuilder<T> = Widget Function(
 );
 
 /// Whether [presentation] is a sheet under the theme of [context].
-bool pickerOpensSheet(BuildContext context, PickerPresentation presentation) {
+bool _pickerOpensSheet(BuildContext context, PickerPresentation presentation) {
   return switch (presentation) {
     PickerPresentation.sheet => true,
     PickerPresentation.popover => false,
@@ -181,7 +181,7 @@ class _PickerHostState extends State<PickerHost> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final sheet = pickerOpensSheet(context, widget.presentation);
+    final sheet = _pickerOpensSheet(context, widget.presentation);
     if (sheet != _sheet) {
       // A picker left open while the form factor changes would have to turn
       // from one presentation into the other; it closes instead.

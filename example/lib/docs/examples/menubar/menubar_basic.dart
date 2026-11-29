@@ -93,12 +93,12 @@ class _MenubarBasicExampleState extends State<MenubarBasicExample> {
         MenubarItem(
           items: [
             MenuCheckboxItem(
-              checked: bookmarksBar,
+              value: bookmarksBar,
               onChanged: (value) => setState(() => bookmarksBar = value),
               child: const Text('Always Show Bookmarks Bar'),
             ),
             MenuCheckboxItem(
-              checked: fullUrls,
+              value: fullUrls,
               onChanged: (value) => setState(() => fullUrls = value),
               child: const Text('Always Show Full URLs'),
             ),

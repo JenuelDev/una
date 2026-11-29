@@ -31,15 +31,14 @@ class CollapsibleBasicExample extends StatelessWidget {
             ),
           ],
         ),
-        child: const Padding(
-          padding: EdgeInsets.only(top: 8),
-          child: Column(
+        child: const UnaPadding.only(
+          top: 2,
+          child: UnaColumn(
+            gap: GapSize.sm,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Card(child: Text('@radix-ui/primitives')),
-              SizedBox(height: 8),
               Card(child: Text('@radix-ui/colors')),
-              SizedBox(height: 8),
               Card(child: Text('@stitches/react')),
             ],
           ),

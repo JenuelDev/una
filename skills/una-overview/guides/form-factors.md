@@ -19,17 +19,19 @@ the other.
 | Page margins | 24 | 16 |
 | `GapSize.lg` / `GapSize.xl` | 16 / 24 | 12 / 16 |
 
-The form factor also decides how things are *presented*: a `Select` with
-search, a `DatePicker`, a `ColorPickerButton` and an action sheet open a
-bottom sheet on a phone and a popover or menu on a desktop; a dialog's
-actions stack; `NavigationScaffold` moves its destinations to a bottom
-bar; `showSearch` is a full page.
+The form factor also decides how things are *presented*: a searchable or
+multiple `Select`, a `DatePicker`, a `TimePicker`, a `ColorPickerButton`
+and an action sheet open a bottom sheet on a phone and a popover or menu
+on a desktop (a picker's `presentation:` `popover` or `sheet` pins one); a
+dialog's actions stack; `NavigationScaffold` moves its destinations to a
+bottom bar; `ListDetailLayout` pushes the detail; `showSearch` is a full
+page.
 
 ## How it is chosen
 
-`UnaApp` picks it from the window width: narrower than the theme's
-`md` breakpoint (768 by default) is `mobile`, anything wider `desktop`.
-To pin one regardless of width, pass it:
+`UnaApp` picks it from the window width: narrower than the theme's `md`
+breakpoint (768 by default) is `mobile`, anything else `desktop`. To pin
+one regardless of width, pass it:
 
 ```dart
 const app = UnaApp(
@@ -44,7 +46,7 @@ Move the threshold with the breakpoint it reads:
 
 ## Reading it
 
-Most code never needs to. Sizes follow the form factor through component
+Most code never needs to: sizes follow the form factor through component
 themes, the gap scale ([layout.md](layout.md)) and `PageContainer`. Read
 it only where a screen is *arranged* differently on a phone:
 
@@ -63,22 +65,22 @@ final inbox = FormFactorBuilder(
 
 Rules:
 
-- Never read `MediaQuery` width in a component to pick a size. A widget
-  that does stops following a pinned `formFactor` and a re-themed subtree.
+- Never read the `MediaQuery` width to pick a size. A widget that does
+  stops following a pinned `formFactor` and a re-themed subtree.
 - Never hard-code a control height, a text size, a page margin or a gap
   between cards. Leave the widget's default, use `PageContainer`, use
   `GapSize`.
 - Layout that only resizes needs no branch. Layout that rearranges uses
   `FormFactorBuilder`, `NavigationScaffold` or `ListDetailLayout`.
-- Decide how many columns fit from a `LayoutBuilder`'s width, so windows
-  between 800 and 1200 wide degrade gracefully.
+- How many desktop columns fit is a `LayoutBuilder`'s call, not the form
+  factor's ([layout.md](layout.md#columns-that-fit-the-window)).
 
 ## Laying out a subtree for the other one
 
 `ThemeData.withFormFactor` returns the same theme laid out for the other
 form factor, every component theme rebuilt from the style's other set of
-metrics. The result is cached per theme, so calling it in `build` is
-cheap. Use it for a phone preview inside a desktop page:
+metrics. The result is cached, so calling it in `build` is cheap. Use it
+for a phone preview inside a desktop page:
 
 ```dart
 final preview = Theme(
@@ -88,8 +90,9 @@ final preview = Theme(
 ```
 
 `ThemeData(formFactor: FormFactor.mobile)` builds a theme for one
-directly, which is what a widget test of a phone layout wants (a narrow
-test window under `UnaApp` gives the phone form factor as well).
+directly, for a `Theme` without `UnaApp`. Under `UnaApp`, which re-derives
+the form factor from the window, pin it with `UnaApp(formFactor:)`; a
+narrow test window gives the phone form factor as well.
 
 ## Where the phone metrics come from
 
@@ -103,11 +106,11 @@ final phone = StyleTokens.fluid.forFormFactor(FormFactor.mobile);
 final crispPhone = StyleTokens.crisp.forFormFactor(FormFactor.mobile);
 ```
 
-The derivation only loosens a style: buttons, icon buttons and fields
-grow to at least 44 (small buttons 36, large 48), body and field text to
-15 on a 22 line, chips to 36, checkboxes and radios to 20, calendar cells
-to 40; the app bar at most 60 tall, page margins 16, the `lg` gap 12 and `xl`
-16.
+The derivation only loosens a style: buttons, icon buttons, fields,
+sidebar items and the menubar grow to at least 44 (small buttons 36,
+large 48), body and field text to 15 on a 22 line, chips to 36,
+checkboxes and radios to 20, calendar cells to 40, the FAB to 56; the app
+bar is at most 60 tall, page margins 16, the `lg` gap 12 and `xl` 16.
 
 `copyWith` on a style carries each change to the phone set where the two
 had the same value. To set a phone value of its own, pass `mobile:`:
@@ -123,10 +126,10 @@ final theme = ThemeData(
 
 ## Breakpoints
 
-For layouts that change with the window width beyond phone versus desktop
-(a third column from `lg` up), the theme carries six breakpoints on
-Tailwind's scale, overridable on `ThemeData(breakpoints: ...)`: `tn` 0,
-`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `xxl` 1536.
+For layouts that change with the window width beyond phone versus
+desktop (a third column from `lg` up), the theme carries six breakpoints
+on Tailwind's scale, overridable with `ThemeData(breakpoints: ...)`: `tn`
+0, `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `xxl` 1536.
 
 ```dart
 final layout = ResponsiveBuilder(

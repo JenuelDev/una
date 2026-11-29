@@ -1,6 +1,6 @@
 # Sheet
 
-A panel attached to an edge of the page. showSheet presents one over a barrier; a Sheet placed in the tree stays beside the content. It rests at detents, follows a finger, and takes its drag from the list inside it.
+A panel attached to an edge of the page. `showSheet` presents one over a barrier; a `Sheet` placed in the tree stays beside the content. It rests at detents, follows a finger, and takes its drag from the list inside it.
 
 ## Sides
 
@@ -62,7 +62,7 @@ class SheetSidesExample extends StatelessWidget {
 
 ## Detents
 
-SheetDetent.content (the default), medium, large, full, fraction(…) and height(…). The handle resizes it with a mouse, the arrow keys and a screen reader; a SheetController sends it to a detent or closes it.
+`SheetDetent.content` (the default), `medium`, `large`, `full`, `fraction(…)` and `height(…)`. The handle resizes it with a mouse, the arrow keys and a screen reader; a `SheetController` sends it to a detent or closes it.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -149,7 +149,7 @@ class _TripSheetState extends State<_TripSheet> {
 
 ## A list that drives the sheet
 
-With a builder the sheet hands its scroll controller to your list, and one drag does both: the sheet grows before the list scrolls, and comes down from the top of the list.
+With a `builder` the sheet hands its scroll controller to your list, and one drag does both: the sheet grows before the list scrolls, and comes down from the top of the list.
 
 ```dart
 import 'package:flutter/widgets.dart';

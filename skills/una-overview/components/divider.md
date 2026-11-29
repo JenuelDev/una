@@ -1,6 +1,6 @@
 # Divider
 
-A `Divider` is a hairline that separates content, horizontally or vertically.
+A hairline between pieces of content: `Divider` across a column, `Divider.vertical` between the items of a row. `margin` overrides the space the theme puts around it.
 
 ## Default
 

@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +12,9 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/back_edge_claims.dart';
 import 'package:una/src/utils/browser_back/browser_back.dart';
 import 'package:una/src/utils/entrance.dart';
+import 'package:una/src/utils/fade_in_by.dart';
+import 'package:una/src/utils/platform.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/route_on_top.dart';
 import 'package:una/src/utils/swipe_away.dart';
 
@@ -80,11 +82,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
   Widget buildContent(BuildContext context) => builder(context);
 
   /// Whether a swipe takes this page back.
-  bool get _swipes =>
-      !fullscreenDialog && (backGesture ?? _isApple(defaultTargetPlatform));
-
-  static bool _isApple(TargetPlatform platform) =>
-      platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
+  bool get _swipes => !fullscreenDialog && (backGesture ?? isApplePlatform());
 
   /// Whether the push is the platform's whole-width slide: iOS and macOS,
   /// on a phone or a tablet, with motion, and not a dialog.
@@ -92,7 +90,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
       !fullscreenDialog &&
       !motion.reduced &&
       theme.formFactor != FormFactor.desktop &&
-      _isApple(defaultTargetPlatform);
+      isApplePlatform();
 
   /// Whether a predictive back gesture is previewed on this page.
   bool get _previews => !fullscreenDialog && (backGesture ?? true);
@@ -300,7 +298,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
         } else if (fades && value > 0) {
           // With reduced motion the page fades where it was let go.
           _heldProgress = AlwaysStoppedAnimation<double>(value);
-          _heldFade = controller.drive(_FadeInBy(value));
+          _heldFade = controller.drive(FadeInBy(value));
           _phase = _BackPhase.swipeFade;
           controller.animateBack(0, duration: motion.fast);
         } else {
@@ -686,7 +684,7 @@ class _PageAnimations {
   final Animation<double> covered;
 
   /// The page is readable well before it has settled.
-  late final Animation<double> fade = progress.drive(const _FadeInBy(.6));
+  late final Animation<double> fade = progress.drive(const FadeInBy(.6));
 
   /// Whether these were made for the given animations and curves.
   bool isFor(
@@ -699,17 +697,6 @@ class _PageAnimations {
       identical(secondaryAnimation, _secondaryAnimation) &&
       enter == _enter &&
       giveWay == _giveWay;
-}
-
-/// A fade that is finished by [end] of the way: the page is readable well
-/// before it has settled.
-class _FadeInBy extends Animatable<double> {
-  const _FadeInBy(this.end);
-
-  final double end;
-
-  @override
-  double transform(double t) => end <= 0 ? 1 : (t / end).clamp(0.0, 1.0);
 }
 
 /// Listens for the gestures that take a [UnaPageRoute] back: a swipe
@@ -836,7 +823,7 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
 
   double get _width => math.max(context.size?.width ?? 1, 1);
 
-  bool get _mac => defaultTargetPlatform == TargetPlatform.macOS;
+  bool get _mac => isMacPlatform();
 
   bool get _canSwipe =>
       widget.route.isCurrent && widget.route.popGestureEnabled;
@@ -855,18 +842,14 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
   // A finger or a pen; on a Mac the mouse too, as Material's route there
   // takes it. Elsewhere a mouse drags to select.
   SwipeAwayRecognizer get _edgeSwipe => _edgeRecognizer ??= _recognizer({
-    PointerDeviceKind.touch,
-    PointerDeviceKind.stylus,
-    PointerDeviceKind.invertedStylus,
+    ...touchPointerKinds,
     if (_mac) PointerDeviceKind.mouse,
   });
 
   // A finger or a pen; on a Mac two fingers on the trackpad too, as the
   // system's apps take them. Elsewhere a trackpad swipe is the system's.
   SwipeAwayRecognizer get _pageSwipe => _pageRecognizer ??= _recognizer({
-    PointerDeviceKind.touch,
-    PointerDeviceKind.stylus,
-    PointerDeviceKind.invertedStylus,
+    ...touchPointerKinds,
     if (_mac) PointerDeviceKind.trackpad,
   });
 

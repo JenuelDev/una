@@ -103,6 +103,7 @@ export 'src/components/form/fields/time_field.dart';
 export 'src/components/form/fields/time_picker.dart';
 export 'src/components/form/fields/toggle_group.dart';
 export 'src/components/form/form.dart';
+export 'src/components/form_factor_builder.dart';
 export 'src/components/glass.dart';
 export 'src/components/hover_card.dart';
 export 'src/components/icon_button.dart';

@@ -8,8 +8,8 @@ final sheetDoc = ComponentDoc(
   slug: 'sheet',
   title: 'Sheet',
   description:
-      'A panel attached to an edge of the page. showSheet presents one over '
-      'a barrier; a Sheet placed in the tree stays beside the content. It '
+      'A panel attached to an edge of the page. `showSheet` presents one over '
+      'a barrier; a `Sheet` placed in the tree stays beside the content. It '
       'rests at detents, follows a finger, and takes its drag from the list '
       'inside it.',
   examples: [
@@ -29,9 +29,9 @@ final sheetDoc = ComponentDoc(
       id: 'sheet_detents',
       title: 'Detents',
       description:
-          'SheetDetent.content (the default), medium, large, full, '
-          'fraction(…) and height(…). The handle resizes it with a mouse, '
-          'the arrow keys and a screen reader; a SheetController sends it '
+          '`SheetDetent.content` (the default), `medium`, `large`, `full`, '
+          '`fraction(…)` and `height(…)`. The handle resizes it with a mouse, '
+          'the arrow keys and a screen reader; a `SheetController` sends it '
           'to a detent or closes it.',
       builder: (_) => const SheetDetentsExample(),
     ),
@@ -39,7 +39,7 @@ final sheetDoc = ComponentDoc(
       id: 'sheet_list',
       title: 'A list that drives the sheet',
       description:
-          'With a builder the sheet hands its scroll controller to your '
+          'With a `builder` the sheet hands its scroll controller to your '
           'list, and one drag does both: the sheet grows before the list '
           'scrolls, and comes down from the top of the list.',
       builder: (_) => const SheetListExample(),

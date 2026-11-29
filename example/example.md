@@ -1,6 +1,6 @@
 # una example
 
-A minimal app: a themed `UnaApp` with a card, a text field, a select
+A minimal app: a themed `UnaApp` with a card holding a text field, a select
 and a button that shows a toast.
 
 ```dart
@@ -17,8 +17,8 @@ class App extends StatelessWidget {
     return UnaApp(
       theme: ThemeData(
         colorScheme: const GraphiteColorScheme.light(),
-        // One of the four styles: fluid (the default), crisp, pebble
-        // or sharp.
+        // One of the four styles: fluid (the default), crisp, pebble or
+        // sharp.
         style: StyleTokens.crisp,
       ),
       darkTheme: ThemeData(
@@ -50,9 +50,9 @@ class SignUpCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
+      child: UnaColumn(
+        gap: GapSize.md,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
         children: [
           const TextField(placeholder: Text('Email')),
           Select<String>(
@@ -72,8 +72,9 @@ class SignUpCard extends StatelessWidget {
 
 ## Fonts
 
-una bundles no fonts, so the example above renders in the platform font.
-To match shadcn/ui's Inter, add `google_fonts` and set:
+`una` bundles no text fonts, so the app above uses the platform's font. To
+use a Google font, add [`google_fonts`](https://pub.dev/packages/google_fonts),
+import `package:google_fonts/google_fonts.dart` and set:
 
 ```dart
 ThemeData(textTheme: TextTheme.fromGoogleFont(GoogleFonts.inter))
@@ -81,6 +82,6 @@ ThemeData(textTheme: TextTheme.fromGoogleFont(GoogleFonts.inter))
 
 ## More
 
-The rest of this directory is the [live docs site](https://docs.serverpod.dev/una/):
-every component with live previews, the exact source of each, and a theme
-editor. See `README.md` here for running it locally.
+The rest of this directory is the [component library](https://docs.serverpod.dev/una/):
+every component with live previews and their source, guides, and a theme
+editor. [`README.md`](README.md) says how to run it.

@@ -15,6 +15,7 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/back_edge_claims.dart';
 import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/expand_reveal.dart';
+import 'package:una/src/utils/fade_in_by.dart';
 import 'package:una/src/utils/overlay_insets.dart';
 import 'package:una/src/utils/snapshot_scroll_edge.dart';
 import 'package:una/src/utils/spring.dart';
@@ -1175,7 +1176,8 @@ class _FabSwitcherState extends State<_FabSwitcher>
       vsync: this,
       value: widget.child == null ? 0 : 1,
     );
-    _opacity = _presence.animation.drive(const _FabOpacity());
+    // There by half way.
+    _opacity = _presence.animation.drive(const FadeInBy(.5));
   }
 
   @override
@@ -1230,13 +1232,4 @@ class _FabSwitcherState extends State<_FabSwitcher>
       ),
     );
   }
-}
-
-/// The floating action button's opacity for its presence: there by half
-/// way.
-class _FabOpacity extends Animatable<double> {
-  const _FabOpacity();
-
-  @override
-  double transform(double t) => (t * 2).clamp(0.0, 1.0);
 }

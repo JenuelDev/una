@@ -78,7 +78,6 @@ abstract final class FixtureStyles {
     popoverPadding: 10,
     tabPaddingX: 6,
     tabPaddingY: 2,
-    accordionTitlePaddingY: 8,
     alertPaddingX: 8,
     alertPaddingY: 6,
     alertIconGap: 6,

@@ -287,7 +287,9 @@ class UnaGestureDetector extends StatefulWidget {
   /// [PanGestureRecognizer] are affected by this setting.
   final DragStartBehavior dragStartBehavior;
 
-  /// {@macro MouseArea.groupId}
+  /// The `TapRegion` group of the detector: a tap on any widget in the same
+  /// group does not count as outside it for [onTapOutside]. Null, the
+  /// default, keeps it a region of its own.
   final Object? groupId;
 
   @override

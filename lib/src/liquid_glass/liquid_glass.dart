@@ -22,6 +22,7 @@ import 'package:una/src/theme/components/button.dart';
 import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
+import 'package:una/src/utils/platform.dart' as platforms;
 import 'package:una/src/utils/scroll_edge_profile.dart';
 import 'package:una/src/utils/snapshot_scroll_edge.dart';
 
@@ -121,7 +122,7 @@ abstract final class LiquidGlass {
   /// Glass: iOS and macOS. On the web Flutter reports the browser's
   /// platform, so Safari on an iPhone or a Mac counts too.
   static bool isApplePlatform(TargetPlatform platform) =>
-      platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
+      platforms.isApplePlatform(platform);
 
   /// Whether the renderer has shader image filters (Impeller), which the
   /// package's graduated blur needs. The web and Skia have none: there a

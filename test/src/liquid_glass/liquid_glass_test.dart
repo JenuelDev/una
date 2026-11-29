@@ -628,7 +628,7 @@ void main() {
                   width: expand ? 320 : null,
                   child: SegmentedControl<int>(
                     value: 0,
-                    expand: expand,
+                    expands: expand,
                     onChanged: (_) {},
                     segments: const [
                       Segment(

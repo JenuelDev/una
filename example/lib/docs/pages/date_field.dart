@@ -7,12 +7,12 @@ final dateFieldDoc = ComponentDoc(
   slug: 'date_field',
   title: 'Date Field',
   description:
-      'A date typed into small number fields — day, month and year, in the '
-      'order the locale writes them — with a button beside them that opens '
-      'a calendar. It is the keyboard-first way to enter a date someone '
-      'knows by heart, the sibling of `TimeField`; `DatePicker` is the '
-      'button that shows a calendar, or wheels on a phone. `DateFormField` '
-      'puts it in a form.',
+      'A date typed into three small fields (day, month and year, in the '
+      'order the locale writes them) with a button beside them that opens '
+      'a calendar: the keyboard-first way to enter a date someone knows by '
+      'heart. It is the sibling of `TimeField` and shares its theme, '
+      '`TimeFieldTheme`. `DatePicker` is the button that shows a calendar '
+      'or wheels; `DateFormField` puts a `DateField` in a form.',
   examples: [
     ComponentExample(
       id: 'date_field_basic',
@@ -20,8 +20,9 @@ final dateFieldDoc = ComponentDoc(
       description:
           'Typing fills a field and moves on once it is full; the up and '
           'down arrows step the field that has the focus. `onChanged` is '
-          'called once the three fields spell a date. On a phone the '
-          'calendar opens in a sheet.',
+          'called once the three fields spell a date, and with null when '
+          'they stop spelling one. On a phone the calendar opens in a '
+          'sheet.',
       builder: (_) => const DateFieldBasicExample(),
     ),
     ComponentExample(

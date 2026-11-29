@@ -7,8 +7,9 @@ final contextMenuDoc = ComponentDoc(
   slug: 'context_menu',
   title: 'Context Menu',
   description:
-      'Displays a menu at the pointer, triggered by a right click or a long '
-      'press.',
+      'A menu at the pointer. `ContextMenuRegion` opens it on a right '
+      'click, and on Android and iOS on a long press or a tap '
+      '(`longPressEnabled`, `tapEnabled`).',
   examples: [
     ComponentExample(
       id: 'context_menu_basic',
@@ -24,9 +25,9 @@ final contextMenuDoc = ComponentDoc(
       id: 'context_menu_submenus',
       title: 'Submenus',
       description:
-          'Eight rows in a row open a submenu, and two of them nest a '
+          'Consecutive rows each open a submenu, and two of those nest a '
           'second level. Sweep the pointer down the list: each submenu '
-          'closes the moment the next row is reached.',
+          'closes as soon as the next row is reached.',
       minPreviewHeight: 280,
       builder: (_) => const ContextMenuSubmenusExample(),
     ),
@@ -34,9 +35,10 @@ final contextMenuDoc = ComponentDoc(
       id: 'context_menu_show_menu',
       title: 'At a point',
       description:
-          'showMenu opens a menu where there is no widget to anchor it to: '
-          'at a point of a canvas, or under a rectangle. Its future '
-          'completes with the value of the row that was chosen.',
+          '`showMenu` opens a menu where there is no widget to anchor it '
+          'to: at a `position` on a canvas, or under an `anchorRect`, both '
+          'in global coordinates. Its future completes with the `value` of '
+          'the row chosen, or null.',
       minPreviewHeight: 280,
       builder: (_) => const ContextMenuShowMenuExample(),
     ),

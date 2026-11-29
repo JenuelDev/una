@@ -41,7 +41,7 @@ void main() {
             items: [
               const MenuItem(child: Text('Rename')),
               MenuCheckboxItem(
-                checked: true,
+                value: true,
                 onChanged: (_) {},
                 child: const Text('Show hidden'),
               ),

@@ -610,7 +610,7 @@ void main() {
       List<Widget>? mobileActions,
       Widget? mobileAppBar,
       bool showMobileAppBar = true,
-      bool showBottomNavigationBar = true,
+      bool showBottomBar = true,
       Widget body = const SizedBox.expand(key: Key('body')),
     }) {
       return NavigationScaffold(
@@ -624,7 +624,7 @@ void main() {
         action: action,
         mobileAppBar: mobileAppBar,
         showMobileAppBar: showMobileAppBar,
-        showBottomNavigationBar: showBottomNavigationBar,
+        showBottomBar: showBottomBar,
         body: body,
       );
     }
@@ -981,18 +981,57 @@ void main() {
       expect(find.byType(AppBar), findsOneWidget);
     });
 
-    testWidgets('showBottomNavigationBar: false gives a phone screen the '
+    testWidgets('showBottomBar: false gives a phone screen the '
         'whole height', (tester) async {
       late EdgeInsets seen;
       await pump(
         tester,
-        scaffold(showBottomNavigationBar: false, body: probe((p) => seen = p)),
+        scaffold(showBottomBar: false, body: probe((p) => seen = p)),
         formFactor: FormFactor.mobile,
       );
       expect(find.byType(BottomNavigationBar), findsNothing);
       expect(seen.bottom, 34);
       expect(seen.top, 60 + 1 + 44);
     });
+
+    for (final layout in [
+      NavigationLayout.topBar,
+      NavigationLayout.bottomBar,
+      NavigationLayout.rail,
+    ]) {
+      testWidgets("the $layout layout carries the scaffold's own slots", (
+        tester,
+      ) async {
+        await pump(
+          tester,
+          NavigationScaffold(
+            layout: layout,
+            destinations: _destinations(),
+            selectedIndex: 0,
+            banner: const SizedBox(key: Key('banner'), height: 20),
+            footer: const SizedBox(key: Key('footer'), height: 20),
+            bottomSheet: const SizedBox(key: Key('sheet'), height: 20),
+            floatingActionButton: const SizedBox.square(
+              key: Key('fab'),
+              dimension: 40,
+            ),
+            drawer: const SizedBox(key: Key('drawer'), width: 200),
+            endDrawer: const SizedBox(key: Key('endDrawer'), width: 200),
+            body: const SizedBox.expand(),
+          ),
+        );
+        for (final slot in ['banner', 'footer', 'sheet', 'fab']) {
+          expect(find.byKey(Key(slot)), findsOneWidget, reason: slot);
+        }
+        final state = tester.state<ScaffoldState>(find.byType(Scaffold));
+        expect(state.hasDrawer, isTrue);
+        expect(state.hasEndDrawer, isTrue);
+        state.openEndDrawer();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byKey(const Key('endDrawer')), findsOneWidget);
+      });
+    }
 
     testWidgets('bottomBarBuilder wraps the bar, which keeps its state when '
         'only the wrapper changes', (tester) async {

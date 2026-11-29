@@ -302,7 +302,7 @@ class ComponentsScreenState extends State<ComponentsScreen> {
           ),
         ],
       ),
-      child: Column(
+      body: Column(
         children: [
           Container(
             height: 48,

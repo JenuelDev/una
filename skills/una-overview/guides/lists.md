@@ -19,11 +19,12 @@ ListTile(
 ```
 
 A row with a control is a `SwitchListTile`, `CheckboxListTile` or
-`RadioListTile<T>`: the whole row toggles the control, the row is one
-semantics node, and `controlAffinity` puts the control at the start or the
-end. A radio tile takes only its `value`: like a `Radio`, it belongs to
-the `UnaRadioGroup` around it (give the group the `ListSection` as
-its `child`), which holds `value` and `onChanged`.
+`RadioListTile<T>`: the whole row toggles the control and is one
+semantics node; `controlAffinity` puts the control at the start or the
+end, and an icon on the other side is `secondary` (not `leading`). A radio tile takes
+only its `value`: like a `Radio`, it belongs to the `UnaRadioGroup`
+around it (give the group the `ListSection` as its `child`), which holds
+`value` and `onChanged`.
 
 A row that opens to show rows of its own is an `ExpansionTile(title:,
 children:)` (`open`/`initiallyOpen`/`onOpenChanged`).
@@ -49,16 +50,16 @@ ListSection(
 )
 ```
 
-- Rows inside a section take the section's padding, minimum height and
-  square press highlight by themselves; do not pad them.
+- Rows inside a section take its padding, minimum height and square
+  press highlight by themselves; do not pad them.
 - The hairlines are drawn by the rows, aligned with the title
   (`dividerIndent` moves them, `dividers: false` removes them).
 
 ## Long lists are lazy
 
-A list of more than a screenful is built lazily: a `ListView.builder`, or
-in a `CustomScrollView` a `SliverListSection.builder`, which is a
-`ListSection` whose rows are built as they scroll into view.
+A list longer than a screenful is built lazily: a `ListView.builder`, or
+in a `CustomScrollView` a `SliverListSection.builder` (a `ListSection`
+whose rows are built as they scroll into view).
 
 ```dart
 CustomScrollView(
@@ -76,14 +77,14 @@ CustomScrollView(
 )
 ```
 
-`PageContainer(scrollable: true)` wraps a whole page in one scroll view
-and is right for a page of a few cards, not for a feed.
+`PageContainer(scrollable: true)` is one scroll view around the whole
+page: right for a few cards, not for a feed.
 
 ## Reordering
 
 `ReorderableListView` lets rows be dragged into a new order, with the
-board's lift, springs and haptics. It is controlled, and **`to` is the
-row's final index**, so the update is one line:
+board's lift, springs and haptics. It is controlled, and **`to` is counted
+after the row is removed** (its final index), so the update is one line:
 
 ```dart
 class Playlist extends StatefulWidget {
@@ -137,7 +138,7 @@ SwipeActions(
       icon: const PhosphorIcon(PhosphorIconsRegular.trash),
       label: 'Delete',
       destructive: true,
-      onPressed: () async => true, // true: the row leaves
+      onPressed: () => true, // true: the row leaves
     ),
   ],
   onRemoved: () {},
@@ -145,10 +146,11 @@ SwipeActions(
 )
 ```
 
-An action's `onPressed` returns whether the row leaves; a `Future` keeps
-the row open until it completes, which is where to ask "are you sure?".
-`fullSwipe` runs the outermost action when the row is swiped all the way.
-Remove the item from your data in `onRemoved`.
+An action's `onPressed` returns whether the row leaves (`true`) or slides
+shut; a `Future` keeps the row open until it completes, which is where to
+ask "are you sure?". `fullSwipe` (on by default) runs the outermost action
+when the row is swiped all the way. Remove the item from your data in
+`onRemoved`.
 
 ## Pull to refresh
 
@@ -166,9 +168,8 @@ scroll view: pull past the top and it spins until the future completes.
 `DataTableController.remote(pageSize:, onPageRequested:)` asks a server
 for one page at a time: the callback gets a `DataTablePageRequest` (page,
 page size, sort column and direction, query) and returns a
-`DataTablePage(rows:, rowCount:)`. Sorting, paging and the query are sent
-to the source; skeleton rows stand in while a page loads, and a failure
-shows a retry button (`errorBuilder` replaces it).
+`DataTablePage(rows:, rowCount:)`. Skeleton rows stand in while a page
+loads, and a failure shows a retry button (`errorBuilder` replaces it).
 
 See also: [list-tile.md](../components/list-tile.md),
 [list-section.md](../components/list-section.md),

@@ -110,7 +110,7 @@ class _ProgressRingState extends State<ProgressRing>
 
   /// Whether the spin holds still and breathes (reduced motion), or does
   /// not move at all (`Motion.none`).
-  _Stillness _still = _Stillness.moving;
+  Stillness _still = Stillness.moving;
   late final _value = SpringController(
     vsync: this,
     value: _clamped(widget.value),
@@ -128,12 +128,7 @@ class _ProgressRingState extends State<ProgressRing>
     _speed = cycle == null || cycle <= Duration.zero
         ? 1
         : indeterminateArcCycle.inMicroseconds / cycle.inMicroseconds;
-    final motion = Motion.of(context);
-    _still = !motion.reduced
-        ? _Stillness.moving
-        : motion.fast == Duration.zero
-        ? _Stillness.still
-        : _Stillness.breathing;
+    _still = stillnessOf(Motion.of(context));
     _syncSpin();
   }
 
@@ -161,7 +156,7 @@ class _ProgressRingState extends State<ProgressRing>
   }
 
   void _syncSpin() {
-    if (_spinning && _still != _Stillness.still) {
+    if (_spinning && _still != Stillness.still) {
       if (!_spin.isAnimating) _spin.repeat();
     } else if (_spin.isAnimating) {
       _spin
@@ -192,7 +187,7 @@ class _ProgressRingState extends State<ProgressRing>
       // still, it is a long arc, three quarters of the way grown.
       final maxSweep = math.min(math.pi * 1.5, widget.sweepAngle);
       return indeterminateArc(
-        _still == _Stillness.moving
+        _still == Stillness.moving
             ? _elapsed * _speed
             : indeterminateArcCycle * .3,
         start: _trackStart,
@@ -246,7 +241,7 @@ class _ProgressRingState extends State<ProgressRing>
                   trackStart: _trackStart,
                   trackSweep: widget.sweepAngle,
                   arc: _arc,
-                  opacity: _spinning && _still == _Stillness.breathing
+                  opacity: _spinning && _still == Stillness.breathing
                       ? _breath
                       : null,
                   repaint: _repaint,
@@ -276,5 +271,3 @@ class _ProgressRingState extends State<ProgressRing>
     );
   }
 }
-
-enum _Stillness { moving, breathing, still }

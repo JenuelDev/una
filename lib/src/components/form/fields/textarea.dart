@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/form/field.dart';
+import 'package:una/src/components/form/text_controller_field_state.dart';
 import 'package:una/src/components/textarea.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
@@ -317,66 +318,12 @@ class TextareaFormField extends UnaFormField<String> {
 
 /// The state of a [TextareaFormField].
 class _TextareaFormFieldState
-    extends UnaFormFieldState<TextareaFormField, String> {
+    extends UnaFormFieldState<TextareaFormField, String>
+    with TextControllerFieldState<TextareaFormField> {
   /// The key of the inner [Textarea].
   final GlobalKey<State<StatefulWidget>> textareaKey = GlobalKey();
-  TextEditingController? _controller;
-
-  /// The controller in use: [TextareaFormField.controller] when given,
-  /// otherwise an internal one.
-  TextEditingController get controller => widget.controller ?? _controller!;
 
   @override
-  void initState() {
-    super.initState();
-    if (widget.controller == null) {
-      _controller = TextEditingController(text: value);
-    }
-    controller.addListener(onControllerChanged);
-  }
-
-  @override
-  void dispose() {
-    controller.removeListener(onControllerChanged);
-    _controller?.dispose();
-    super.dispose();
-  }
-
-  @override
-  void didUpdateWidget(covariant TextareaFormField oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.controller == oldWidget.controller) return;
-    // Move the listener with the controller. It used to stay on the old one,
-    // and dispose() then removed it from the wrong controller.
-    (oldWidget.controller ?? _controller)?.removeListener(onControllerChanged);
-    if (widget.controller != null) {
-      _controller?.dispose();
-      _controller = null;
-    } else {
-      _controller = TextEditingController(text: value);
-    }
-    controller.addListener(onControllerChanged);
-  }
-
-  @override
-  void didChange(String? value) {
-    super.didChange(value);
-    if (controller.text != value) {
-      controller.text = value ?? '';
-    }
-  }
-
-  @override
-  void reset() {
-    super.reset();
-    controller.text = initialValue ?? '';
-    widget.onChanged?.call(controller.text);
-  }
-
-  /// Copies the controller's text into the field's value.
-  void onControllerChanged() {
-    if (controller.text != value) {
-      didChange(controller.text);
-    }
-  }
+  TextEditingController? controllerOf(TextareaFormField widget) =>
+      widget.controller;
 }

@@ -249,7 +249,7 @@ class _ScaffoldFooterExampleState extends State<ScaffoldFooterExample> {
 
 ## Drawer
 
-`drawer` and `endDrawer` take any widget and open as modal panels from the start and end edges, at most 360 wide. An `AppBar` in the scaffold shows the menu button by itself; `Scaffold.of(context).openDrawer()` or a `GlobalKey<ScaffoldState>` opens one from anywhere else. On a touch screen a drag from the edge pulls the drawer out under the finger — only while the page cannot be popped, since that edge is otherwise the way back. A tap on the scrim, Escape and the system back gesture close it, and so does swiping it back to its edge: with a finger or a mouse, from the panel or the scrim beside it, or with two fingers on a Mac's trackpad. `onDrawerChanged` reports each change.
+`drawer` and `endDrawer` take any widget and open as modal panels from the start and end edges, at most 360 wide. An `AppBar` in the scaffold shows the menu button by itself; elsewhere call `Scaffold.of(context).openDrawer()` or use a `GlobalKey<ScaffoldState>`. On a touch screen a drag from the edge pulls the drawer out, but only while the page cannot be popped, since that edge is otherwise the way back. A tap on the scrim, Escape, the system back gesture and a swipe back to its edge (finger, mouse or two fingers on a trackpad) close it. `onDrawerChanged` reports each change.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -750,7 +750,7 @@ class _ScaffoldBannerAlertExampleState
 
 ## NavigationScaffold
 
-On a desktop the destinations sit in the middle of the app bar. On a phone they move to a bottom bar with the `action` in its middle, and the app bar keeps `leading` and `mobileActions`. `layout` overrides the choice, or asks for the third: `NavigationLayout.rail` puts the destinations down the start edge under the app bar, an icon over a small label, for a tablet (Tablet here). A destination can opt out of a bar: Notifications is `showInBottomBar: false` here, and is reached from the bell instead. The body is a `DestinationStack`: scroll a page, visit another, and come back to where you were.
+On a desktop the destinations sit in the middle of the app bar. On a phone they move to a bottom bar with the `action` in its middle, and the app bar keeps `leading` and `mobileActions`. `layout` overrides the choice, or asks for the third: `NavigationLayout.rail` puts the destinations down the start edge under the app bar, an icon over a small label, for a tablet (the Tablet frame here). A destination can opt out of a bar: Notifications is `showInBottomBar: false` here, and is reached from the bell instead. The body is a `DestinationStack`: scroll a page, visit another, and come back to where you were. It is the app's `Scaffold`, so it takes the same `drawer`, `endDrawer`, `floatingActionButton`, `banner`, `footer` and `bottomSheet`.
 
 ```dart
 import 'package:flutter/widgets.dart';

@@ -12,32 +12,26 @@ own default look and its own rules.
 
 - **Naming.** No `Shad` prefix: `Button`, `Card`, `Theme`, `ThemeData`. A
   name that would clash with Flutter's *widgets* layer (or Dart core) keeps a
-  `Una` prefix — `UnaApp`, `UnaRow`, `UnaColumn`,
-  `UnaPadding`, `UnaForm`, `UnaFormField`, `UnaTable`,
-  `UnaBorder`, `UnaBorderSide`, `UnaDecoration`,
-  `UnaGestureDetector`, `UnaRadioGroup`,
-  `UnaPageRoute`, `UnaLocalizations`, `UnaMaterial`. A clash with
-  *Material* only (`Card`, `Switch`, `Dialog`, `Tooltip`, `Scaffold`,
-  `AppBar`, `ListTile`, `Chip`) is fine: the package is Material-free, and a
-  file that imports both hides one side. Before adding a public name, check
-  it against `package:flutter/widgets.dart`.
+  `Una` prefix — `UnaApp`, `UnaRow`, `UnaColumn`, `UnaPadding`, `UnaForm`,
+  `UnaFormField`, `UnaTable`, `UnaBorder`, `UnaBorderSide`,
+  `UnaDecoration`, `UnaGestureDetector`, `UnaRadioGroup`, `UnaPageRoute`,
+  `UnaLocalizations`, `UnaMaterial`. A clash with *Material* only (`Card`,
+  `Switch`, `Dialog`, `Tooltip`, `Scaffold`, `AppBar`, `ListTile`, `Chip`)
+  is fine: the package is Material-free, and a file that imports both hides
+  one side. Before adding a public name, check it against
+  `package:flutter/widgets.dart`.
 - **Flutter's own types where one exists.** Interaction state is
   `WidgetState` and `WidgetStatesController`, not an enum of ours;
   `WidgetStatesController.update` mutates its set in place, so a listener
   that needs to know what changed keeps its own copy of the last value.
-- **Flutter vocabulary where it exists.** `TextField`/`TextFormField` (was
-  Input), `OtpField`, `Divider` (was Separator), `ProgressBar`,
-  `SelectOption`, `MenuItem` (was ContextMenuItem), `Toaster`/`Toast` (was
-  Sonner), and the widgets added since with Flutter's names and shapes
-  (`Scaffold`, `SliverAppBar`, `TabBarView`,
-  `RefreshIndicator`, `ReorderableListView`, `ExpansionTile`, `Stepper`,
-  `SelectionArea`, `Autocomplete`). Components with no Flutter counterpart
-  keep shadcn's name (`Select`, `Sheet`, `Popover`, `Textarea`, `Command`).
-  A name Flutter's widgets layer already has is not used even with another
-  shape: `ReorderableList`, `Banner`, `MenuController`, `RadioGroup`,
-  `Form`, `FormField`, `Table`, `DraggableScrollableSheet`.
-- **One API vocabulary**, which new code follows and old code was brought
-  into line with:
+- **Flutter vocabulary where it exists** (`TextField` not Input, `Divider`
+  not Separator, `MenuItem`, `Toaster`/`Toast` not Sonner, `Scaffold`,
+  `SliverAppBar`, `ExpansionTile`, `Stepper`, …, with Flutter's shapes);
+  components with no Flutter counterpart keep shadcn's name (`Select`,
+  `Sheet`, `Popover`, `Textarea`, `Command`). A name Flutter's widgets
+  layer already has is not used even with another shape (`ReorderableList`,
+  `Banner`, `MenuController`, `RadioGroup`, `Form`, `Table`, …).
+- **One API vocabulary**, which new code follows:
   - A value control is **controlled**: `value` + `onChanged`. One that can
     sensibly hold its own state also takes `initialValue`, never both; a
     non-null `value` is controlled, null means the widget's own state. A
@@ -62,7 +56,9 @@ own default look and its own rules.
     for picking from a list; `onChanged` for values.
   - Slots: `leading`/`trailing`; `icon` only where the icon is the content;
     `title` + `subtitle` on tiles, `title` + `description` on surfaces,
-    `label` + `description` on controls; `child` for the one content.
+    `label` + `description` on controls; `child` for the one content, and
+    `body` for a scaffold's page (`Scaffold`, `NavigationScaffold`,
+    `SidebarScaffold`).
   - `enabled`, never `disabled`; `semanticLabel`, `mouseCursor`, `onHover`;
     `borderRadius` for a `BorderRadius` (a name ending in `Radius` is a
     number, a `Radius` or a `RadiusToken`; `ThemeData.radius` is the token
@@ -77,21 +73,16 @@ own default look and its own rules.
     the subtree.
 - **No deprecation shims.** The fork is pre-1.0; a rename is a changelog
   entry under "Changed from shad", not a `@Deprecated` typedef.
-- **The default look** is `StyleTokens.fluid` on `SlateColorScheme`. The
-  style was measured from the Demo designs (four screens, desktop and
-  mobile, light and dark) that [`una_demo`](https://github.com/vlidholt/una_demo),
-  a repository of its own, replicates; the Demo keeps the designs' own
-  `TealColorScheme`, which used to be the package default. Until the split
-  it was "Strand", in `example/lib/strand/`. The other styles are `crisp`,
-  `pebble` and `sharp`, made from shadcn's Nova, Maia and Lyra (the notes
-  below and the token docs quote shadcn's names where they quote its CSS);
-  `reference/ui/` (below) is still the source of truth for those three.
-  The colour schemes are the seven of `ColorSchemes` (see "Colour tokens").
-- **Icons are Phosphor**, vendored into this package (see "Fonts" below) and
-  exported from the barrel: `PhosphorIconsRegular`, `PhosphorIconsFill`,
-  `PhosphorIconsBold`, `Light`, `Thin` and `Duotone`. `PhosphorIcon` is an
-  `Icon` that keeps a small regular icon's line from thinning (see "Optical
-  weight" below).
+- **The default look** is `StyleTokens.fluid` on `SlateColorScheme`
+  (`ThemeData`'s fallbacks in `lib/src/theme/data.dart`). `fluid` was
+  measured from the designs of the original Demo app. The other styles are
+  `crisp`, `pebble` and `sharp`, made from shadcn's Nova, Maia and Lyra
+  (the notes quote shadcn's names where they quote its CSS), with
+  `reference/ui/` as their source of truth. `StyleTokens.all` lists the
+  four; the colour schemes are the seven of `ColorSchemes`.
+- **Icons are Phosphor**, vendored and exported from the barrel
+  (`PhosphorIconsRegular`, `…Fill`, `…Bold`, `…Light`, `…Thin`,
+  `…Duotone`); see "Fonts".
 
 ### Form factors
 
@@ -101,15 +92,15 @@ if it defines one (`fluid` → `fluidMobile`), otherwise derived by
 owns the choice: `DefaultThemeVariant(style:, formFactor:)` keeps the style it
 was given as `baseStyle` and exposes the resolved one as `style`, so every
 component theme — and a theme lerp, which carries the variant — follows.
-`UnaApp` calls `theme.withFormFactor(...)` from the window width (below
-`breakpoints.md`), cached per theme in an `Expando`. Never read the window
-width in a component to pick a size; read the theme.
+`UnaApp` calls `theme.withFormFactor(...)` from the window width (below the
+theme's `breakpoints.md`), cached per theme in an `Expando`. Never read the
+window width in a component to pick a size; read the theme.
 
-Layout that *rearranges* on a phone uses `FormFactorBuilder` or
+Layout that *rearranges* on a phone uses `FormFactorBuilder`
+(`lib/src/components/form_factor_builder.dart`) or
 `Theme.of(context).formFactor`. Layout that only *resizes* uses the gap scale
 (`Gap.md()`, `UnaRow(gap: GapSize.lg)`), `PageContainer` and widget
-defaults, all of which read `ThemeData.layoutTheme`. Demo screens hard-code a
-dimension only for a picture (see `una_demo`'s own `CLAUDE.md`).
+defaults, all of which read `ThemeData.layoutTheme`.
 
 ### Glass
 
@@ -117,56 +108,48 @@ Translucency is a *style* property, not a colour-scheme one: schemes hold the
 solid `card`/`bar` colours and the style holds `cardOpacity`, `barOpacity`,
 `glassOpacity` (each with a dark override), `glassBlur` and
 `glassSaturation`. `Backdrop` (`lib/src/utils/backdrop.dart`) is the one place
-that builds the filter — blur composed with CSS's saturate matrix, cached per
-value pair — and it returns its child untouched when there is nothing to
-filter, so an opaque style pays for no layer. A backdrop filter has to be
-clipped, and the clip would cut off the surface's own shadow, so `Glass`,
-`Card` and the bars paint shadows from a `DecoratedBox` *outside* the
-`Backdrop` — a foreground one, painted **after** the surface. A backdrop
-filter samples whatever was painted before it within its blur radius, so a
-shadow painted first is blurred back into the glass as a grey wash;
-`BackdropSurface` orders its shadow the same way.
-`test/src/components/glass_shadow_test.dart` rasterises each floating surface
-with and without its shadow and requires every pixel inside the shape to be
-the same (`glass_shadow_web_test.dart` repeats it in Chrome).
+that builds the filter (blur composed with CSS's saturate matrix, cached),
+and returns its child untouched when there is nothing to filter. A backdrop
+filter has to be clipped, which would cut off the surface's shadow, so
+`Glass`, `Card`, the bars and `BackdropSurface` paint shadows from a
+foreground `DecoratedBox` *outside* the `Backdrop`, painted **after** the
+surface: a shadow painted first is blurred back into the glass as a grey
+wash. `test/src/components/glass_shadow_test.dart` (and its web twin)
+requires every pixel inside each shape to be the same with and without
+its shadow.
 
 ### Floating surfaces are glass too
 
 `popoverOpacity` and `tooltipOpacity` (each with a dark override) do for
 popovers, menus, a select's list, the command palette and tooltips what
-`barOpacity` does for the bars: below 1 the surface is its colour at that
-opacity over the style's glass filter. They are below 1 in `fluid` and 1
-in `crisp`, `pebble` and `sharp`. `ThemeData.menuTranslucent` is three-state on
-top of that — null follows the style, true is shadcn's 70% finish with a
-`foreground/10` highlight, false keeps menus solid — and
-`test/src/theme/glass_contrast_test.dart` walks every combination over the
-page, black and white.
+`barOpacity` does for the bars: below 1 (in `fluid`; 1 in the shadcn
+styles) the surface is its colour at that opacity over the glass filter.
+`ThemeData.menuTranslucent` is three-state on top (null follows the style,
+true is shadcn's 70% finish, false keeps menus solid);
+`test/src/theme/glass_contrast_test.dart` walks every combination over a
+black and a white page.
 
-Toasts are popover surfaces as well: glass in `fluid`, `popover` and
-`popoverForeground` in the shadcn styles (`ToastTheme.filter`). The
-`Toaster` stack (`RenderToastStack`) clips each toast to its slot in paint,
-with room for the shadow's reach; a plain `ClipRect` cut every toast's
-shadow off.
+Toasts are popover surfaces too (`ToastTheme.filter`). `RenderToastStack`
+clips each toast to its slot in paint with room for the shadow; a plain
+`ClipRect` cuts the shadows off.
 
 - **A backdrop filter does not survive under an opacity layer on every
   renderer** (the filter samples the layer it is in, which is empty while it
   fades; the engine folds the opacity into the filter only for some layer
   trees, and the web does not at all). So an overlay's entrance fade is not
-  an `Opacity` around glass. `OverlayEntrance` (`lib/src/utils/entrance.dart`,
-  internal) offers its fade through a `BackdropFadeHost`, and a
-  `BackdropSurface` with a filter claims it — it fades its tint, content and
-  shadow *inside* the filter and fades the filter's own result
-  (`Backdrop.faded`), so the whole is still a linear cross-fade; with no
-  glass below, the host fades the child itself. `Popover`, `Tooltip`, the
-  dialog route and the text-selection toolbar play their entrance through
-  it; `Surface`/`SurfacePainter`, the tooltip, `Command`, `Dialog` and
-  `Sheet` paint through `BackdropSurface`. An effect that composites its
-  child into a layer of its own (blur, tint, shader) would hide the
-  backdrop while it runs. Only the **outermost** surface under a host is
-  offered the fade — a `BackdropSurface` wraps its content in
-  `BackdropFade.none` — or glass inside a solid dialog claims the dialog's
-  fade and the dialog pops in at full opacity.
-  `test/src/utils/backdrop_fade_test.dart` locks it.
+  an `Opacity` around glass, nor any effect that composites its child into
+  a layer of its own. `OverlayEntrance` (`lib/src/utils/entrance.dart`,
+  internal) offers its fade through a `BackdropFadeHost`; a
+  `BackdropSurface` with a filter claims it and fades its tint, content and
+  shadow *inside* the filter and the filter's own result
+  (`Backdrop.faded`); with no glass below, the host fades the child.
+  `Popover`, `Tooltip`, the dialog route and the text-selection toolbar
+  enter through it; `Surface`/`SurfacePainter`, the tooltip, `Command`,
+  `Dialog` and `Sheet` paint through `BackdropSurface`. Only the
+  **outermost** surface under a host is offered the fade (a
+  `BackdropSurface` wraps its content in `BackdropFade.none`), or glass
+  inside a solid dialog claims the dialog's fade and the dialog pops in at
+  full opacity (`test/src/utils/backdrop_fade_test.dart`).
 - A tooltip's bubble and arrow are **one path**, filled in one stroke and
   clipped as one, so a translucent tint is not doubled where they overlap.
 - An entrance's exit is not its entrance reversed: `EntranceProgress` leaves
@@ -186,329 +169,220 @@ controls with `liquid_glass_widgets` (1.21, MIT, a hard dependency).
 componentTheme.liquidGlass)` at build: never a window width, never cached.
 
 - **Only `lib/src/liquid_glass/` imports the package or Cupertino.** The
-  package imports the SDK's `cupertino.dart` in 74 files and reads
-  `CupertinoTheme` for its accent, so `LiquidGlassBridge` puts a
-  `CupertinoTheme` (from the SDK, deprecated in favour of `cupertino_ui`,
-  hence the ignore: a `cupertino_ui` theme is another class the package
-  would not see) and a `GlassTheme` derived from the una theme around
-  every package widget, cached per `ThemeData` in an `Expando`. Components
-  build una wrappers from that directory (`LiquidGlassSurface`,
-  `LiquidGlassBarGroup`, `LiquidGlassScrollEdge`, `LiquidGlassSwitch`/
-  `SegmentedControl`/`TabBar`, `LiquidGlassSliderThumb`), and the config types
-  (`GlassStyle`, `GlassQuality`, `GlassThemeSettings`) reach them through
+  package reads `CupertinoTheme` for its accent, so `LiquidGlassBridge`
+  puts the SDK's `CupertinoTheme` (deprecated, hence the ignore: a
+  `cupertino_ui` theme is a class the package would not see) and a
+  `GlassTheme` derived from the una theme around every package widget,
+  cached per `ThemeData` in an `Expando`. Components use the una wrappers
+  there (`LiquidGlassSurface`, `LiquidGlassBarGroup`,
+  `LiquidGlassScrollEdge`, `LiquidGlassSwitch`/`SegmentedControl`/`TabBar`,
+  `LiquidGlassSliderThumb`); config types reach them through
   `liquid_glass_theme.dart`'s re-export. The package's `GlassTheme` clashes
   with ours: import it `as lg`.
 - **Surfaces swap material; lens controls delegate.** Bars, `Glass`,
-  `Surface`/`SurfacePainter` (popovers, menus, select lists), `Command` in a
-  dialog, `Dialog`, `Sheet`, toasts, the rail and a glass FAB keep their
-  layout and behaviour and draw `LiquidGlassSurface` (a `GlassContainer`
-  with its own layer) instead of tint + border + shadow + backdrop; the
-  decoration's border stays as padding (`glassFreeDecoration`), so nothing
-  moves. `Switch`, `SegmentedControl` and the floating
-  `BottomNavigationBar` build the package's widget. Each delegation has a
-  frosted fallback for what the package cannot express: a segmented
-  control with no selection or an unnamed non-`Text` label, a docked bar,
-  a popover with an arrow, a desktop top bar. Tooltips never switch.
+  `Surface`/`SurfacePainter`, `Command` in a dialog, `Dialog`, `Sheet`,
+  toasts, the rail and a glass FAB keep their layout and draw
+  `LiquidGlassSurface` instead of tint + border + shadow + backdrop, the
+  border kept as padding (`glassFreeDecoration`) so nothing moves.
+  `Switch`, `SegmentedControl` and the floating `BottomNavigationBar`
+  build the package's widget, with a frosted fallback for what it cannot
+  express (a segmented control with no selection or a non-`Text` label, a
+  docked bar, a popover with an arrow, a desktop top bar). Tooltips never
+  switch.
 - **A glass button is a button on glass, not glass with a button in it.**
-  `ButtonVariant.glass` (`Button.glass`, `IconButton.glass`) is the
-  variant for a button over a picture, and the answer whenever an app
-  wraps a ghost button in `Glass` or draws its own white wash on a photo.
-  `ThemeData.glassButtonTheme` holds what lies on the glass; `Button`
-  draws the glass itself (`_GlassUnder` in `button.dart`) *behind* the
-  decorator in a `Stack`, so the hover fill and shadow are painted after
-  the backdrop and the focus ring outside the edge is not clipped — and
-  only for this variant: the bars switch between ghost and outline at
-  run time, and every other button would pay for the stack. The glass is
-  `LiquidGlassSurface(interactive: true)` where `GlassTheme.liquidGlass`
-  resolves to Liquid Glass — the package's glass as it draws it, with no
-  tint, blur or lighting of una's laid on it, in a browser too — and
-  frosted `Glass` elsewhere, under a third of the glass colour
-  (`_clearGlassOpacity`: the panels' .7/.9 made a button a solid disc),
-  round
-  (`radii.full`; an icon button skips the style's `iconButtonRadius`),
-  and a disabled one dims inside, as a button in a group does: an
-  `Opacity` around a backdrop filter loses the blur
+  `ButtonVariant.glass` (`Button.glass`, `IconButton.glass`) is the answer
+  whenever an app wraps a ghost button in `Glass` or washes a photo
+  itself; `ThemeData.glassButtonTheme` holds what lies on the glass.
+  `Button` draws the glass (`_GlassUnder`) *behind* the decorator in a
+  `Stack`, for this variant only, so hover fill and shadow paint after
+  the backdrop and the focus ring is not clipped: `LiquidGlassSurface(
+  interactive: true)` where Liquid Glass is active, else frosted `Glass` at
+  a third of the glass colour (`_clearGlassOpacity`). A disabled one dims
+  inside, since an `Opacity` around a backdrop filter loses the blur
   (`test/src/components/button_glass_test.dart`).
 - **Every slider on glass is una's, with the package's thumb.**
-  `LiquidGlassSliderThumb` is `GlassSlider`'s thumb (1.21) ported whole:
-  the resting capsule (37:24, 1.6 thumb radii tall), the press (150 ms
-  easeOutBack to 1.55×, a 300 ms fade of the material into the
-  `GlassEffect` lens, same settings and inner shadow, imported from the
-  package's unexported files) and the jelly (a `SingleSpringController`
-  on the thumb's position, its velocity through `buildJellyTransform`).
-  The one change is `clipExpansion` on the lens: the package gives none,
-  so on the premium tier its stretched lens was cut off at the top and
-  bottom in a fast drag. A una slider rather than `GlassSlider` because
-  ranges, bubbles and division marks need the same thumb, and una's
-  gestures (below). Compared with `GlassSlider` on the iOS Simulator
-  (Impeller, premium): the same at rest, pressed and in a fast drag. An
-  earlier `LiquidGlassSurface` thumb (a bar's glass) was near invisible
-  on a light page.
-- **A slider's drags are horizontal drags, not pans.** A pan waits for
-  twice the touch slop, so a horizontal pager, carousel or swipeable row
-  around a slider (the docs' preview/code `TabPages`) took the finger and
-  the card moved instead of the thumb. Of two horizontal drags the deeper
-  wins; a vertical swipe on a slider's track still scrolls
-  (`slider_drag_arena_test.dart`).
-- **The thumb is the finger's on contact** (`_ThumbDragRecognizer`
-  accepts at pointer-down). Held still, a finger waiting out the 18-point
-  slop lost the arena to a long press around it — the docs'
-  `SelectionArea` — half a second in, which cancelled the drag and took
-  the Liquid Glass lens away under a finger still down. (The package's
-  slider claims after 4 points, which a real finger's jitter reaches
-  first.) The track keeps the normal slop, and a drag that starts there
-  shows the thumb held only from `onStart`, so a resting finger never
-  flashes the lens. The Liquid Glass slider was compared with the
-  package's `GlassSlider` on the iOS Simulator (Impeller, premium tier):
-  same lens, same press and fade; on glass the active range ends in a
-  round cap under the thumb, as the package's does.
+  `LiquidGlassSliderThumb` (`lib/src/liquid_glass/controls.dart`) is
+  `GlassSlider`'s thumb (1.21) ported whole, plus `clipExpansion` on the
+  lens (the package's stretched lens is cut off in a fast drag). Not
+  `GlassSlider` itself: ranges, bubbles and division marks need the same
+  thumb, and una's gestures. Not a `LiquidGlassSurface` thumb: near
+  invisible on a light page.
+- **A slider's drags are horizontal drags, not pans** (a pan waits for
+  twice the slop, so a pager around a slider takes the finger); of two
+  horizontal drags the deeper wins (`slider_drag_arena_test.dart`). **The
+  thumb is the finger's on contact** (`_ThumbDragRecognizer` accepts at
+  pointer-down), or a finger held still loses the arena to a long press
+  around it (a `SelectionArea`); the track keeps the normal slop.
 - **A Liquid Glass surface claims the entrance fade too**, like a
-  `BackdropSurface`, and fades the glass by `LiquidGlassSettings.visibility`
-  with its content in a `FadeTransition`: the shader does not survive an
-  opacity layer any better than a backdrop filter.
+  `BackdropSurface`, fading the glass by `LiquidGlassSettings.visibility`
+  and its content in a `FadeTransition`: the shader does not survive an
+  opacity layer either.
 - **The app bar has no fill and no edge on glass, and only on a phone or
-  a tablet.** `appBarMaterial` (in
-  `app_bar_layout.dart`) picks one of three: `frosted` (una's own
-  bar), `liquid` or `solid`. A desktop's top bar (macOS included) is
-  frosted unless `AppBarTheme.liquidGlass` is `always`. On glass with
-  shader filters (Impeller) `AppBarSurface(liquid: true)` puts a
-  `LiquidGlassScrollEdge` behind the toolbar — a blur and a veil of the
-  page colour, the iOS 26 soft scroll edge, reaching `overhang` (24)
-  below the bar so the page dissolves into it; its sigma, not an opacity,
-  follows the bar's `visibility` — and no hairline. A leading *button*
-  (`IconButton`, `Button`, `BackButton`, `CloseButton`, also inside a
-  `RepaintBoundary`, or the implied one) goes on a `LiquidGlassBarGroup`
-  capsule; a logo or title stands bare. All actions share one capsule.
-- **A bar on glass is `whenScrolled` unless the page starts under it.**
-  At rest the edge would only blur the page's own first lines, so the
-  theme's `surfaceBehavior` (always, baked by the variant) is not asked
-  on glass. Three bars keep their edge at rest: one with a `bottom` (tabs
-  over a photograph had nothing to stand on), one that says
-  `surfaceBehavior: AppBarSurfaceBehavior.always` itself — the page knows
-  it put a picture under its bar; the bar cannot — and a
-  `SliverAppBar(overlapsContent: true)`, where it is in the name. A title
-  on a bare photograph is the bug this is for.
+  a tablet.** `appBarMaterial` (in `app_bar_layout.dart`) picks
+  `frosted` (una's own bar), `liquid` or `solid`; a desktop's top bar
+  (macOS included) is frosted unless `AppBarTheme.liquidGlass` is
+  `always`. With shader filters (Impeller) `AppBarSurface(liquid: true)`
+  puts a `LiquidGlassScrollEdge` behind the toolbar — a blur and a veil of
+  the page colour reaching `overhang` (24) below the bar, its sigma
+  following the bar's `visibility` — and no hairline. A leading *button*
+  goes on a `LiquidGlassBarGroup` capsule, a logo or title stands bare;
+  all actions share one capsule.
+- **A bar on glass is `whenScrolled` unless the page starts under it**:
+  the theme's `surfaceBehavior` is not asked on glass. Three bars keep
+  their edge at rest: one with a `bottom`, one that says
+  `surfaceBehavior: AppBarSurfaceBehavior.always` itself (the page knows
+  it put a picture under its bar; the bar cannot), and a
+  `SliverAppBar(overlapsContent: true)`.
 - **The scroll edge holds down the bar and lets go under it**
   (`ScrollEdgeProfile`, `lib/src/utils/scroll_edge_profile.dart`, the one
   shape for the Impeller blur, the browser's snapshot and a transparent
-  bar's scrim). Full strength over the whole box the edge is given —
-  status bar, toolbar, `bottom`, a banner: a taller bar is blurred further
-  down — then eased out over the box's last 8 points (`lead`) and the
-  overhang. Graded over the whole height instead (as the package grades
-  its `ProgressiveBlur`, and as this was), the blur is spent under the
-  status bar: 3.6 of 12 behind the title on Impeller, nothing in a
-  browser. iOS 27's own bar (Settings, in the simulator) is one flat blur
-  to the bar's edge. The ease-out is a cube (`falloff` 3), steep on
-  purpose: with a square a third of the blur was left eight points under
-  the bar, on the first line of a page at rest under a bar that keeps its
-  edge.
+  bar's scrim): full strength over the whole box the edge is given
+  (status bar, toolbar, `bottom`, a banner), then eased out over the box's
+  last 8 points (`lead`) and the overhang, on a cube (`falloff` 3). Do not
+  grade it over the whole height, as the package's `ProgressiveBlur`
+  does: the blur is spent under the status bar and little is left behind
+  the title. A gentler ease-out leaves blur on a page's first line at rest.
 - **On Impeller the edge is the package's shader with rectangles of our
   own** (`ScrollEdgeBlur`, `lib/src/liquid_glass/scroll_edge_blur.dart`):
-  `progressive_blur.frag` takes the rectangle its gradient runs over as
-  uniforms and holds full strength before it, so the filter is clipped to
-  the whole box and the gradient given the ease-out only. **Not two
-  `ProgressiveBlur`s, one flat (`falloff` near 0) over one graded:** each
-  is two passes, and the rows under the flat one had been blurred across
-  at less than its strength by the other's first pass — a line across the
-  bar where they met, with a shared `BackdropKey` or without. The passes
-  run down first, then across: in the package's order a quick change of
-  strength left sharp vertical streaks above a line of text. It needs the
-  compiled program, which a test never has: there, and until it has
-  loaded, it is the package's own `ProgressiveBlur`. Looked at on the iOS
-  Simulator (a scratch copy of an app with `flutter create
-  --platforms=ios`; a simulator app can read a host file, which saves a
-  rebuild per configuration).
+  `progressive_blur.frag` takes the gradient's rectangle as uniforms and
+  holds full strength before it. **Not two `ProgressiveBlur`s, one flat
+  over one graded:** each is two passes, and the seam shows as a line
+  across the bar, shared `BackdropKey` or not. The passes run down first,
+  then across (the package's order leaves vertical streaks above text).
+  Tests never have the compiled program, so there it is the package's own
+  `ProgressiveBlur`; look at it in the iOS Simulator (a scratch app from
+  `flutter create --platforms=ios` can read a host file, saving a rebuild
+  per configuration).
 - **In a browser (no shader filters), a bar that would be glass is
-  `solid` by default** — the bar colour at full opacity, its hairline, no
-  blur, no capsules, shown at rest too, laid out as the frosted bar — and
-  `liquid` when the bar asks for `LiquidGlassMode.always` (its own
-  `AppBar.liquidGlass` or `AppBarTheme.liquidGlass`) or the theme turns on
+  `solid` by default** — the bar colour opaque, its hairline, no blur or
+  capsules, laid out as the frosted bar — and `liquid` only when the bar
+  asks for `LiquidGlassMode.always` or the theme sets
   `LiquidGlassTheme.webScrollEdge`. A large `SliverAppBar` with a
-  `background` on a solid bar keeps its toolbar filled at rest and lays
-  the picture *below* it (`backgroundBelowToolbar`). The test is
-  `LiquidGlass.hasShaderFilters`, not `kIsWeb` (`debugHasShaderFilters`
-  stands in for it in tests, which have none). Every way of grading a blur
-  from backdrop filters showed bands on a photograph (nested bands; 6 or
-  24 strips side by side; a `ShaderMask` over a `BackdropFilter`, which
-  the web ignores; a perspective `ImageFilter.matrix`, which smears;
-  colour-filter alpha mixing), and each is paid every frame of a scroll.
+  `background` on a solid bar lays the picture *below* its filled toolbar
+  (`backgroundBelowToolbar`). Test `LiquidGlass.hasShaderFilters`, not
+  `kIsWeb` (`debugHasShaderFilters` in tests). Grading a blur from backdrop
+  filters bands on a photograph every way it was tried (nested bands,
+  strips side by side, a `ShaderMask` over a `BackdropFilter`, which the
+  web ignores, a perspective `ImageFilter.matrix`, colour-filter alpha
+  mixing), and each is paid every frame.
 - **The web scroll edge is Skia's blur over a snapshot**
-  (`lib/src/utils/snapshot_scroll_edge.dart`). `LiquidGlassScrollEdge`
-  without shader filters builds a `SnapshotScrollEdge`, a leaf whose layer
-  (`alwaysNeedsAddToScene`), while the frame's *scene* is built — after
-  every dirty boundary has painted, which is why not in paint — takes
-  `toImageSync` of the `Scaffold` body's layer (`ScrollEdgeSource`, a
-  repaint boundary the scaffold always puts around its body, found through
-  `ScrollEdgeSourceScope`) at a third of its resolution. It draws that
-  snapshot over the page colour several times, from the sharpest: as it
-  is, then blurred by Skia at sigma 3, 6 and 12 (`_levels`, each twice the
-  last, as far as the edge's sigma reaches), each copy in a layer masked
-  (`dstIn`, a gradient with its stops close together down the ease-out,
-  where the sigma changes) to fade in where the edge's sigma passes
-  from the level before to its own, so between two levels the edge is a
-  blend of the two. The whole is faded out where the blur is lighter than
-  a texel and a half and the sharp page shows, then the page-colour veil.
-  Every image is drawn with `FilterQuality.low`: a paint's default,
-  nearest, shows each texel as a block three points square. **Do not go
-  back to a blur of our own in a fragment shader.** One existed
-  (`shaders/scroll_edge.frag`, nine taps a side spread up to 2.5 texels
-  apart); it read as blocks and stripes a texel wide, and taps dense
-  enough to hide them cost hundreds of reads a pixel. A `SliverAppBar` is
-  inside the body it snapshots, so on glass without shader filters it
-  wraps itself in a `ScrollEdgeExclusion`, a layer that adds nothing while
-  a snapshot is taken (the module's `_taking` flag), or its own buttons
-  would be blurred into its edge. With no source (no scaffold) the edge is
-  the veil alone. The cost is why it is opt-in: CanvasKit reads every
-  snapshot back from the GPU (about 2.5 ms a frame on a Mac), and on an
-  iPhone's Safari the prototype had the most late frames of every edge
-  measured; the blurs themselves are GPU work on a small image. Under
-  `flutter test` a frame that takes the snapshot does not complete, so the
-  drawing is checked in a browser only — and an app built against a local
-  una needs `flutter pub get` after its lock was made against git, or it
-  builds the cached git copy.
+  (`lib/src/utils/snapshot_scroll_edge.dart`): `SnapshotScrollEdge`'s layer
+  (`alwaysNeedsAddToScene`) takes `toImageSync` of the scaffold body's
+  `ScrollEdgeSource` boundary while the scene is built (after every dirty
+  boundary has painted, so not in paint), at a third of its resolution,
+  and draws it at sigma 0, 3, 6 and 12 (`_levels`), each masked (`dstIn`)
+  to fade in where the edge's sigma reaches it, then the page-colour veil.
+  Draw every image with `FilterQuality.low` (the default, nearest, shows
+  three-point blocks). **Do not go back to a blur of our own in a
+  fragment shader**: it read as blocks and stripes, and enough taps to
+  hide them cost hundreds of reads a pixel. A `SliverAppBar` inside the
+  body wraps itself in a `ScrollEdgeExclusion` (empty while `_taking`), or
+  its buttons are blurred into its edge. It is opt-in for its cost
+  (CanvasKit reads each snapshot back from the GPU, ~2.5 ms a frame on a
+  Mac; the worst late frames of any edge in an iPhone's Safari). A frame
+  that takes the snapshot does not complete under `flutter test`, so it is
+  checked in a browser only — and an app built against a local una needs
+  `flutter pub get` after its lock was made against git, or it builds the
+  cached git copy.
 - **A filled bar's toolbar has room around its buttons; a glass bar
   floats.** `appBarStyleHeight` floors a frosted or solid bar's toolbar
-  at an icon button plus `gap(sm)` above and below (60 on a phone, where
-  the style says iOS's 44: una's buttons draw a disc that met the bar's
-  edges), and such a bar keeps no margin above it without a status bar.
-  A Liquid Glass bar keeps the style's height and `gap(sm)` above it
+  at an icon button plus `gap(sm)` above and below (60 on a phone, over
+  the style's 44, or una's button discs meet the bar's edges). A Liquid
+  Glass bar keeps the style's height and `gap(sm)` above it
   (`appBarTopInset`). `AppBar.heightOf` counts both; tests use
   `test/app_bar_metrics.dart`.
 - **A scaffold tells its app bar about its banner in the bar's
-  constraints** (`ScaffoldBarConstraints`, internal): the banner is laid
-  out first, and a Liquid Glass `AppBar` reads `below` in a
-  `LayoutBuilder` and reaches its scroll edge down under the banner. An
-  inherited value would be a frame late.
+  constraints** (`ScaffoldBarConstraints`, internal), so a Liquid Glass
+  bar reaches its scroll edge under the banner; an inherited value would
+  be a frame late.
 - **A bar's surface follows the scroll** (`_ScrolledUnder`): up over the
   first 32 points, eased only for a jump of more than a quarter.
 - **A page's own bar finds an enclosing scaffold's drawer**
-  (`Scaffold.withDrawerOf`): a destination with its own
-  navigator inside a shell scaffold, each page with its own `Scaffold`,
-  gets the shell's menu button on its root and a back button above. The
-  recipe with `go_router` is in the app-structure guide.
-- **A page below a shell claims the start edge for its back swipe**
-  (`BackEdgeClaims`, internal): the scaffold publishes a registry around
-  its layout, a `UnaPageRoute`'s back detector registers a claim (current,
-  can pop, on top), and the scaffold's start-edge drawer strip
-  (`UnlessEdgeClaimed`) takes no hit while one is made. Asked at hit
-  test: nothing rebuilds when pages come and go. Its own route's
-  `canPopOf` cannot tell: a shell's route never pops.
+  (`Scaffold.withDrawerOf`), so a page in a nested navigator inside a
+  shell gets the shell's menu button (recipe with `go_router` in the
+  app-structure guide). **A page below a shell claims the start edge for
+  its back swipe** (`BackEdgeClaims`, internal, asked at hit test): the
+  shell's drawer strip (`UnlessEdgeClaimed`) takes no hit meanwhile.
 - **A Liquid Glass toolbar is a `Hero`** (`BarMorph`,
   `app_bar_morph.dart`, internal), tagged with its navigator, carrying
-  its glass's raw parts (`BarMorphData`: a leading *button* and the
-  actions, before they go on capsules). Only the glass flies: the
-  hero's `placeholderBuilder` is the toolbar itself under `_InFlight`,
-  which hides its capsules (`Visibility`, size kept), so the title and
-  a leading logo go with the page; the toolbar is under a `GlobalKey`,
-  so moving into the placeholder keeps its state. **A pop's shuttle gets
-  the route's animation running 1 → 0 with `from` the page leaving**:
-  the flight plays forward on `q` (push: the top route's value; pop:
-  1 − it), never the push rewound — reading it the other way showed the
-  page below's buttons first and snapped at the end. The timings are
-  `liquid_glass_widgets`' `GlassNavPinnedMetrics` (`_Choreography`):
-  shape on `motion.bouncy` from `q` .03, swell .22 over the first .6
-  and squeeze by the overshoot, cross-fade .25–.6 with the outgoing
-  glyph blurred to 6 and the incoming from 3.5, a lone capsule
-  materializing over .45–1 or dissolving over 0–.55. Buttons match by
-  slot from the capsule's anchored end and hold still when
-  `_sameButton`. A flight started by a swipe (`_swiped`: the navigator's
-  user gesture was on when it began) follows the finger both ways and
-  the release spring, with an eased shape instead of the bouncy one,
-  whose overshoot would wobble with the finger. (The package holds its
-  chrome until a swipe commits and then cross-fades; that read as the
-  bar not playing along.) `_RenderCluster` reports its swell in `applyPaintTransform`.
-  The edge and a `bottom` row go with their page. A nested
-  navigator needs a `HeroController` (go_router's shells have one); a
-  filled bar is no hero. On iOS and macOS at the phone and tablet form
-  factors the route itself is the platform's whole-width slide
-  (`_slidesIn`), the page under it a third aside.
+  its glass's raw parts (`_BarMorphData`). Only the glass flies: the
+  placeholder is the toolbar itself under `_InFlight` (capsules hidden,
+  size kept, under a `GlobalKey` so it keeps its state), so title and
+  logo go with the page. **A pop's shuttle gets the route's animation
+  running 1 → 0 with `from` the page leaving**: the flight plays forward
+  on `q` (push: the top route's value; pop: 1 − it), never the push
+  rewound, which shows the page below's buttons first and snaps at the
+  end. Timings follow the package's `GlassNavPinnedMetrics`
+  (`_Choreography`); buttons match by slot from the capsule's anchored
+  end. A flight started by a swipe (`_swiped`) follows the finger with an
+  eased shape, not the bouncy one, whose overshoot would wobble with the
+  finger. `_RenderCluster` reports its swell in `applyPaintTransform`. A
+  nested navigator needs a `HeroController` (go_router's shells have one);
+  a filled bar is no hero. On iOS and macOS at the phone and tablet form
+  factors the route is the platform's whole-width slide (`_slidesIn`).
 - **A large bar settles** (`_settleLarge`) when the scroll stops part
   way, by `ScrollPosition.animateTo`; a glass bar with a `bottom` keeps
   its edge at rest.
 - **A bar picks its buttons' look; apps do not ask which material it is
   on.** `Button.variant`/`IconButton.variant` are nullable, and the
-  toolbar puts an internal `BarButtonScope` (`bar_button_scope.dart`,
-  not exported) around its slots: ghost on a frosted or solid bar and on
-  a glass capsule, outline over a `SliverAppBar.background`. The capsule
-  (`LiquidGlassBarGroup`) adds a full-radius `buttonDecoration` to every
-  button on it and **does not clip** (`LiquidGlassSurface.clipBehavior`),
-  so a badge on the last button hangs over its end, as iOS 26 draws a
-  toolbar badge. An overlay is built under its anchor, so `Portal` and
-  the morph popover put `BarButtonScope.none` around their content: a
-  menu's rows are not the bar's. The scope also carries the bar's
-  `foregroundColor` when the theme sets one that is not the scheme's, and
-  a *ghost* button takes it (`BarButtonScope.styleOf(variant:)`): a
-  button's ink is its variant's, not the `IconTheme` around it, so a
-  light bar over a dark scrim had a white title and black glyphs. A bare (ghost) icon button at either end
-  puts its glyph on the margin; the toolbar sees through `RepaintBoundary`,
-  `IndicatorBadge`, `Tooltip` and `KeyedSubtree` to find it
-  (`app_bar_buttons_test.dart`). A widget it cannot see through (a
-  `builder`) is not a bare button and not put on a capsule as a leading.
+  toolbar puts an internal `BarButtonScope` (`bar_button_scope.dart`)
+  around its slots: ghost on a frosted or solid bar and on a glass
+  capsule, outline over a `SliverAppBar.background`. The capsule
+  (`LiquidGlassBarGroup`) gives every button on it a full-radius
+  `buttonDecoration` and **does not clip**, so a badge on the last button
+  hangs over its end, as on iOS 26. `Portal` and the morph popover put
+  `BarButtonScope.none` around their content (an overlay is built under
+  its anchor; a menu's rows are not the bar's). The scope carries a
+  themed bar `foregroundColor` to *ghost* buttons
+  (`BarButtonScope.styleOf(variant:)`), because a button's ink is its
+  variant's, not the `IconTheme` around it. A bare ghost icon button at
+  either end puts its glyph on the margin; the toolbar sees through
+  `RepaintBoundary`, `IndicatorBadge`, `Tooltip` and `KeyedSubtree` to
+  find it, not through a `builder` (`app_bar_buttons_test.dart`).
 - **A docked bottom bar on glass is the page's scroll edge**, as the top
-  bar is: `BottomBarSurface` puts a `LiquidGlassScrollEdge(fromBottom:
-  true)` behind the controls instead of a rectangle of glass whose rim
-  ran along the screen's sides; without shader filters it is solid with
-  its hairline. A floating bar stays a capsule.
+  bar is (`LiquidGlassScrollEdge(fromBottom: true)` in
+  `BottomBarSurface`), not a rectangle of glass; without shader filters
+  it is solid with its hairline. A floating bar stays a capsule.
 - **Invisible blurs are not paid for off Impeller.** The iOS presets blur
-  by 0.6 and leave the frosting to `frost`; the package's lighter tier
-  still pushes a `BackdropFilterLayer` for that 0.6 under every glass
-  surface — a copy of the page per capsule, bar and control, every frame.
-  `withoutInvisibleBlur` sets a blur under 1 to 0 in the derived
-  `GlassThemeData` when there are no shader filters, so those surfaces
-  draw tint, rim and highlights straight onto the page. Overlays get
-  their own blur back from `legibleOverlaySettings`.
-- **Overlays have to be made legible off Impeller.** The iOS presets get
-  an overlay's legibility from the package's `frost`, which only its
-  premium tier draws; the standard tier (every browser, Skia) keeps their
-  0.6 blur, and its rim fades to 8 % over a light backdrop
-  (`lightweight_glass.frag`'s `rimFade`). So without shader filters an
-  overlay (`LiquidGlassSurface(overlay: true)`, the morphing menu) takes
-  `legibleOverlaySettings` — blur half the style's `glassBlur`, the
-  style's saturation, a .3 whiten veil in light, edge absorption .08 —
-  and una's own hairline (`overlayEdgeColor`, foreground/10, /16
-  dark) over the glass. On Impeller the package's settings stand.
-- **A phone's menu morphs out of its trigger.** A root `ContextMenu`
-  (so `DropdownMenu`) at the phone or tablet form factor, opened at its
-  own anchor and taking the focus, builds `LiquidGlassMorphPopover`: the
-  package's `GlassPopover` (a spring morph from the trigger's rect,
-  250 wide or the screen less margins, measured height) driven by the
-  una `PopoverController` both ways. A desktop menu, a submenu, a
-  menu opened with `openAt` and a `ContextMenuRegion`'s
-  (`liquidGlassMorph: false`) stay una popovers; a menu opened with
-  `openAt` while built as a morph rebuilds as a popover.
-- **The package's progress logs** (`[LiquidGlass] Initializing…`,
-  `[LightweightGlass] ✓ Created web shader…`, printed in release builds
-  too, with no switch) are filtered out by a wrapper `initialize()` puts
-  around `debugPrint`. Not from `UnaApp`: a test binding fails any
-  test that leaves `debugPrint` changed.
+  by 0.6 and leave the frosting to `frost`, but the package's lighter tier
+  still pushes a `BackdropFilterLayer` for it under every glass surface,
+  every frame. Without shader filters `withoutInvisibleBlur` sets a blur
+  under 1 to 0 in the derived `GlassThemeData`.
+- **Overlays have to be made legible off Impeller.** Only the premium
+  tier draws `frost`, and the standard tier's rim fades to 8 % over a
+  light backdrop (`lightweight_glass.frag`'s `rimFade`). So without shader
+  filters an overlay (`LiquidGlassSurface(overlay: true)`, the morphing
+  menu) takes `legibleOverlaySettings` (half the style's `glassBlur`, a .3
+  whiten veil in light, …) and una's own hairline (`overlayEdgeColor`).
+- **A phone's menu morphs out of its trigger.** A root `ContextMenu` (so
+  `DropdownMenu`) at the phone or tablet form factor, opened at its own
+  anchor and taking the focus, builds `LiquidGlassMorphPopover` (the
+  package's `GlassPopover`, driven by the una `PopoverController` both
+  ways). A desktop menu, a submenu, a menu opened with `openAt` (it
+  rebuilds as a popover) and a `ContextMenuRegion`'s stay una popovers.
+- **The package's progress logs** (printed in release builds too) are
+  filtered out by a wrapper `initialize()` puts around `debugPrint` — not
+  from `UnaApp`: a test binding fails any test that leaves `debugPrint`
+  changed.
 - **A bottom bar's labels are on the lens, in a bar no taller for
-  them.** With `showLabels` the frosted bar is the Liquid Glass one in
-  another material: icon over label inside one item of the bar's own
-  item height, the lens behind both, and in a floating bar every
-  destination as wide as the longest label needs
-  (`LiquidGlassTabBar.tabWidthFor`, shared by both; a theme's
-  `labeledItemWidth` overrides it). It used to hang the label under a
-  lens made for the icon and grow the bar by a line: in a floating bar
-  the round lens cut the label's ends off, 68 points wide whatever the
-  word. A docked bar draws its labels the same way. Under scaled text
-  the item grows (`_itemHeight`). The rail's indicator is a line beside
-  the icon, and tab bars' an underline or a segment: no lens to miss.
+  them.** With `showLabels`, frosted or liquid, icon over label sit in
+  one item of the bar's own height with the lens behind both, and in a
+  floating bar each destination is as wide as the longest label needs
+  (`LiquidGlassTabBar.tabWidthFor`; `labeledItemWidth` overrides it). A
+  label under a lens made for the icon is cut off by the round lens.
+  Under scaled text the item grows (`_itemHeight`).
 - **The bottom bar's `action` floats beside the tabs** on the glass bar
-  (`GlassTabBarExtraButton`, iOS 26's split bar), not between them. The
-  tab capsule is as wide as its tabs (`tabWidth`, from
-  `LiquidGlassTabBar.naturalTabWidth`: 2.3 icons or a label's width),
-  with the free space between it and the action; with no action it is
-  centred. A bar with nothing selected (a page that is none of the
-  destinations) stays glass with the lens hidden (`showIndicator:
-  false`), so it looks the same on every screen.
+  (`GlassTabBarExtraButton`, iOS 26's split bar), not between them; the
+  tab capsule is as wide as its tabs (`naturalTabWidth`). A bar with
+  nothing selected stays glass with the lens hidden (`showIndicator:
+  false`).
 - **Haptics stay una's rule**: the switch gets
   `enableHaptics: Haptics.enabledOf(context)`.
-- **The phone metrics are Liquid Glass's** (`unaMobile`: app bar 44,
-  bottom item 52 → a 64 bar, switch 58 × 26, slider thumb 28, popover and
-  dialog radius `xl4` = 24), so a phone screen is laid out the same frosted
-  or liquid. `_derivedMobile` caps the app bar at 60 rather than setting
-  it, or the phone style stops being a fixed point. Desktop (macOS too)
-  keeps una's sizes.
+- **The phone metrics are Liquid Glass's** (`fluidMobile`: app bar 44,
+  bottom item 52, switch 58 × 26, slider thumb 28, popover and dialog
+  radius 24), so a phone screen is laid out the same frosted or liquid.
+  `_derivedMobile` caps the app bar at 60 rather than setting it, or the
+  phone style stops being a fixed point. Desktop keeps una's sizes.
 - **Tests run as Android, so `auto` is frosted.** Set
   `debugDefaultTargetPlatformOverride = TargetPlatform.iOS` (and put it
   back) to test the glass; `test/src/liquid_glass/liquid_glass_test.dart`
@@ -522,17 +396,14 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
 
 One vocabulary, `Motion` (`lib/src/theme/motion.dart`), lives on the style
 (`StyleTokens.motion`: `lively` for `fluid`, `calm` for the shadcn styles,
-`none` to switch it off) and `ThemeData(motion:)` overrides it; it is not a
-`BaseTheme` field. Components read it with `Motion.of(context)` — never
-`theme.motion` — which returns the reduced form under
-`MediaQuery.disableAnimationsOf`. **No component takes `effects`,
-`duration`, `curve` or a reverse duration**, and no component theme holds
-an entrance: the package does not depend on `flutter_animate`. The few
-motion knobs left on themes (`ButtonTheme.pressScale`,
-`transitionDuration`, `pressAnimationDuration`, `ToggleTheme`'s) are
-nullable and resolved at build (`theme.xTheme.knob ?? motion.token`), **not
-baked by the variant**. A spring's duration is the token's: a caller who
-wants other motion passes `ThemeData(motion:)` to the subtree.
+`none` to switch it off); `ThemeData(motion:)` overrides it. Components
+read `Motion.of(context)` — never `theme.motion` — which returns the
+reduced form under `MediaQuery.disableAnimationsOf`. **No component takes
+`effects`, `duration`, `curve` or a reverse duration**, no component theme
+holds an entrance, and there is no `flutter_animate`. The few motion knobs
+on themes (`ButtonTheme.pressScale`, `transitionDuration`, …) are nullable
+and resolved at build (`theme.xTheme.knob ?? motion.token`), **not baked
+by the variant**.
 
 The tokens have roles: `snappy` for touch response and selection
 indicators, `smooth` for surfaces (sheets, panels, collapses), `bouncy` for
@@ -546,85 +417,75 @@ Movement and scale ride `MotionSpring`s through `SpringController` /
 through `AnimatedFill` / `AnimatedColorBuilder`. The primitives are in
 `lib/src/utils/` (`spring.dart`, `spring_size.dart`, `moving_indicator.dart`,
 `entrance.dart`, `pop_in.dart`, `expand_reveal.dart`, `content_switch.dart`,
-`motion_color.dart`) and are exported, except the overlays' own
-`EntranceSpec` and `OverlayEntrance` (hidden in the barrel). An app
-animates its own content in and out with `Entrance`. `AnimatedFill` reads
-its own duration and curve from `Motion.of` (`fast` on `standard`: instant
-under `Motion.none`, still a short fade under reduced motion) — do not pass
-`motion.fast` to it; it needs a `Theme` above it only when one of the two is
-left null. `Motion` compares a `Cubic` by its four numbers, so one written
-in a `build` is fine; any other curve has to be a constant.
+`motion_color.dart`) and are exported, except `EntranceSpec` and
+`OverlayEntrance`; an app animates its own content with `Entrance`.
+`AnimatedFill` reads its duration and curve from `Motion.of` — do not pass
+`motion.fast` to it. `Motion` compares a `Cubic` by its four numbers, so one
+written in a `build` is fine; any other curve has to be a constant.
 
 - **A click is down and up within one frame**, so a builder never sees
-  `pressed`. `PressScale` takes a tap count (`taps:`) and pulses on it;
-  `Pressable` owns that (`pressScale:`), and a widget that also wraps
-  `PressScale` inside a `Pressable` builder scales twice. A `Button` scales
-  as its variant's `ButtonTheme.pressScale` says; one used as a row or a
-  custom control passes `style: const ButtonTheme(pressScale: 1)`.
-- **A selection that travels cannot be the item's own fill.** Tabs, the tab
-  bar, toggle groups, navigation destinations and menubar triggers mark a
-  `MovingIndicatorTarget` and their list paints one `MovingIndicator`. It
-  resolves its target at paint time (a tab is a relayout boundary), so it
-  must sit inside the scroll view with no `RepaintBoundary` between it and
-  its targets.
-- **A menu's highlight does not travel.** Menu rows, select options and
-  command items had the glide and lost it: the highlight follows the pointer
-  and the arrow keys row by row, there or not, with no fade and no glide. It
-  is the row's own fill again (a menu row is a `Button` whose `style` has
-  `transitionDuration: Duration.zero`). In `fluid` the fill is a wash of
-  the menu's foreground (`StyleTokens.menuHighlightOpacity`/`Dark`, .06/.09)
-  under text that keeps its colour — an opaque accent fill is a bright slab
-  on glass. A style without the token keeps shadcn's accent fill, and a
-  bold menu accent fills the row with the primary either way.
+  `pressed`: `PressScale` pulses on a tap count (`taps:`). `Pressable` owns
+  it (`pressScale:`); wrapping `PressScale` inside a `Pressable` builder
+  scales twice. A `Button` used as a row or custom control passes
+  `style: const ButtonTheme(pressScale: 1)`.
+- **A selection that travels cannot be the item's own fill.** Tabs, tab
+  bars, toggle groups, navigation destinations and menubar triggers mark a
+  `MovingIndicatorTarget`, and their list paints one `MovingIndicator`,
+  resolved at paint time: it sits inside the scroll view with no
+  `RepaintBoundary` between it and its targets.
+- **A menu's highlight does not travel** (a glide was tried and taken
+  out): menu rows, select options and command items fill row by row, no
+  fade (`transitionDuration: Duration.zero` in the row `Button`'s style).
+  In `fluid` the fill is a wash of the menu's foreground
+  (`StyleTokens.menuHighlightOpacity`/`Dark`) under text that keeps its
+  colour — an opaque accent fill is a bright slab on glass; a style
+  without the token keeps shadcn's accent fill, and a bold menu accent
+  fills with the primary either way.
 - **Overlays grow from their anchor.** `Portal` publishes a `MotionOrigin`
   (corrected for the fallback side and the screen-edge shift) and an
-  overlay plays `EntranceSpec.of(Motion.of(context))` — a value, compared
-  by its numbers (a `Cubic` by its four), so nothing has to be cached to
-  tell whether it changed. A menu that takes over from its neighbour (the
-  next menubar menu, the next tooltip) plays `EntranceSpec.fade` instead,
-  as a second full entrance reads as a flicker. The exit is `Motion.fast`.
-  The entrance starts at `Portal.onShown`, not at `open()`: the report comes
-  after the frame that first builds the overlay, for every kind of anchor.
-  It runs on a controller whose duration is set by the `OverlayEntrance`
-  *inside* the overlay, so one started before that widget existed ran on
-  the controller's previous duration
+  overlay plays `EntranceSpec.of(Motion.of(context))`, a value compared by
+  its numbers. A menu that takes over from its neighbour (the next menubar
+  menu, the next tooltip) plays `EntranceSpec.fade`: a second full
+  entrance reads as a flicker. The exit is `Motion.fast`. The entrance
+  starts at `Portal.onShown`, after the frame that first builds the
+  overlay, not at `open()`: its duration is set by the `OverlayEntrance`
+  *inside* the overlay, so an earlier start runs on the previous duration
   (`test/src/raw_components/portal_shown_test.dart`).
 - A wrapper that appears only mid-animation re-parents its child and drops
   its state, so the primitives keep one tree shape (an identity `Transform`
-  costs no layer): `PopIn` keeps its `Opacity` and `ClipRect` for the whole
-  entrance, and `Tabs` builds its `Align` whether or not the tabs expand. A
-  widget that pops *out* keeps drawing what it showed — `IndicatorBadge`
-  remembers its last count while it leaves.
-- **`buildTransitions` runs on every tick** of the route's animation and of
-  the secondary one, for the page and for the one it covers, each time
-  around a new `child`. A `CurvedAnimation` made there leaks a listener per
-  tick, and a stateful transition built there starts over sixty times a
-  second. What depends only on the route is kept with the route
-  (`UnaPageRoute._animations`, `_AnchoredPopoverRoute._animations`,
-  `DialogRoute._blurLayer`); the page is moved in paint (`_PageShift`); and
-  a dialog's entrance is made once per direction, with the content
-  reaching it through `_RouteChild`/`_RouteChildSlot`
+  costs no layer; `PopIn` keeps its `Opacity` and `ClipRect` throughout). A
+  widget that pops *out* keeps drawing what it showed (`IndicatorBadge`
+  remembers its last count).
+- **A `CurvedAnimation` created in `build` leaks a listener**; use
+  `controller.drive(CurveTween(...))`. **`buildTransitions` runs on every
+  tick** of both animations, for the page and the one it covers, around a
+  new `child`: there it leaks one per tick, and a stateful transition
+  starts over sixty times a second. Keep what depends only on the route
+  with the route (`UnaPageRoute._animations`,
+  `_AnchoredPopoverRoute._animations`, `DialogRoute._blurLayer`); the page
+  moves in paint (`_PageShift`); a dialog's entrance is made once per
+  direction, the content reaching it through `_RouteChild`/`_RouteChildSlot`
   (`test/src/page_route_motion_test.dart`).
 - A dialog route's transition duration is its entrance's
   (`EntranceSpec.duration`, the spring's settle time);
   `MotionSpring.settleDuration` is about 1.2 × the perceptual duration on
   purpose. Do not lengthen it.
-- A `CurvedAnimation` created in `build` leaks a listener; use
-  `controller.drive(CurveTween(...))`.
-- **A fade around a whole page is a fade around glass.** `DestinationStack`
-  (the Demo app's shell) and the example's `PageSwitch`
-  (`example/lib/common/page_switch.dart`, the docs-page switch) slide the incoming page and fade a cover of the page colour *out*
-  over it, never from fully opaque (a blank first frame reads as a flash).
-  They paint one child, so the switch is incoming-only.
+- **A fade around a whole page is a fade around glass.**
+  `DestinationStack` (what the demo apps' shells switch destinations with)
+  and the example's `PageSwitch` (`example/lib/common/page_switch.dart`)
+  slide the incoming page and fade a cover of the page colour *out* over
+  it, never from fully opaque (a blank first frame flashes).
 - The navigator keeps a new `PageRoute` offstage for its first frame, so
   default finders miss it until the second pump.
 
 ## The reference checkout
 
-`reference/ui/` is a clone of [shadcn-ui/ui](https://github.com/shadcn-ui/ui).
-It is gitignored — it is ~150 MB and not ours to vendor — but it is the source
-of truth for every visual decision in the `nova`, `maia` and `lyra` styles and
-in every component the `fluid` style inherits unchanged.
+`reference/ui/` is a clone of [shadcn-ui/ui](https://github.com/shadcn-ui/ui)
+(`git clone https://github.com/shadcn-ui/ui reference/ui` when it is not
+there). It is gitignored — it is ~150 MB and not ours to vendor — but it is
+the source of truth for every visual decision in `crisp`, `pebble` and
+`sharp` (shadcn's `nova`, `maia` and `lyra`) and in every component the
+`fluid` style inherits unchanged.
 
 **Look values up there. Do not guess at colours, paddings, radii or type.**
 Several rounds of this project's history were spent fixing values that were
@@ -654,8 +515,8 @@ Tailwind conversions used throughout:
 - `ring-N` is a box-shadow at zero offset, so a ring has **no gap** between it
   and the element.
 - OKLCH → sRGB needs a real conversion (Oklab matrices + the sRGB transfer
-  function); there is a converter in this project's history, and the values it
-  produces are pinned by `test/src/theme/color_scheme/shadcn_tokens_test.dart`.
+  function), not an approximation; the values are pinned by
+  `test/src/theme/color_scheme/shadcn_tokens_test.dart`.
 
 ## Theme architecture
 
@@ -671,15 +532,14 @@ themes. Understanding this order prevents most theming bugs.
   own wins, so the two can never disagree.
 - `ThemeData.textTheme` comes from `variant.textTheme()`, **not** from the
   merged input. That is what applies the style's text roles to `small`, `muted`,
-  `caption`, `p`, `list` and `large`. Reading the raw input here once made a
-  style change resize components but leave every font size alone.
+  `caption`, `p`, `list` and `large`; reading the raw input makes a style
+  change resize components but leave every font size alone.
 - `TextTheme.caption` is the fine print a size under `muted` (counts,
-  timestamps, sources; 12/16 in `fluid`): the `caption` role's size, line
-  height and tracking, in the muted colour, at the text theme's own regular
-  weight. The role's medium weight is for the components that label things
-  with it (badges, navigation items); metadata set in it stops receding.
-  `TextTheme.custom` requires it
-  (`test/src/theme/text_theme/caption_style_test.dart`).
+  timestamps; 12/16 in `fluid`): the `caption` role's metrics in the muted
+  colour at the *regular* weight — the role's medium weight is for
+  components that label with it (badges, navigation items), and metadata
+  set in it stops receding. `TextTheme.custom` requires it
+  (`caption_style_test.dart`).
 - `ThemeData` records the caller's raw factory arguments (`_inputs`,
   `@ignore`d by the generator) and its hand-written `copyWith` re-runs the
   factory from them, so `copyWith(radius:/colorScheme:/style:/...)` re-derives
@@ -688,27 +548,21 @@ themes. Understanding this order prevents most theming bugs.
   factory parameter means adding it to `_ThemeInputs` and `copyWith`
   too** — `test/src/theme/theme_data_copy_with_test.dart` catches the common
   ones.
-- **Never call `ThemeData.copyWith` in a `build`.** It re-runs the factory —
-  every component theme derived again — and hands `Theme` a new object, so
-  its dependents compare some seventy component themes to learn nothing
-  changed. A widget that re-themes its subtree derives that theme once per
-  ambient theme: a top-level `Expando<ThemeData>` keyed by the ambient
-  `ThemeData` (`expandedActionsThemeOf` in
-  `lib/src/utils/expanded_actions_theme.dart`, shared by dialogs and sheets;
-  `_contentThemeOf` in `tooltip.dart`; the board's `_itemThemeOf`; the
-  Demo shell's rail theme); `UnaApp`'s fallback themes are static.
-  `test/src/components/derived_theme_identity_test.dart` holds it. Under an
-  `AnimatedTheme` (not `UnaApp`, which switches themes) the board's
-  item theme is still derived per lerped `ThemeData`.
+- **Never call `ThemeData.copyWith` in a `build`.** It re-runs the factory
+  and hands `Theme` a new object, so its dependents compare some seventy
+  component themes to learn nothing changed. A widget that re-themes its
+  subtree derives that theme once per ambient theme, in a top-level
+  `Expando<ThemeData>` (`expandedActionsThemeOf` in
+  `lib/src/utils/expanded_actions_theme.dart`; `_contentThemeOf` in
+  `tooltip.dart`; the board's `_itemThemeOf`); `UnaApp`'s fallback themes
+  are static (`test/src/components/derived_theme_identity_test.dart`).
 - **A theme override reaches every descendant.** The widened-buttons theme
-  a narrow dialog or sheet puts around its actions widened every `Button`
-  below it, including one inside a `Row` (which then has no width to
-  give); it goes around each action except a horizontal `Flex`, and a
-  sheet puts it around each `Button` action only
-  (`dialog_tiny_actions_test.dart`).
+  around a narrow dialog's actions goes around each action except a
+  horizontal `Flex` (a `Button` in a `Row` has no width to give), and a
+  sheet's around each `Button` action only (`dialog_tiny_actions_test.dart`).
 - With no `brightness`, `ThemeData` takes it from the scheme's
   background luminance.
-- There are **two variants**, but no longer two copies:
+- There are **two variants** in one hierarchy:
   `DefaultThemeNoSecondaryBorderVariant` subclasses
   `DefaultThemeVariant` and overrides only the focus treatment (a 2px
   inner `focusedBorder` recolour plus `focusReserve` insets, instead of the
@@ -719,18 +573,17 @@ themes. Understanding this order prevents most theming bugs.
   the reference toggles the `dark` class on menu surfaces, so in dark mode
   inverted is a no-op), `menuTranslucent` (`popover/70` + backdrop blur,
   `foreground/10` row highlights) and `menuAccent` (bold = a highlighted row
-  filled with the menu palette's primary pair). The example editor passes
-  these through; it no longer derives menu colours itself.
-- **`menuAccent` is carried by the variant, and the colour scheme is never
-  rewritten.** shadcn implements "bold" by pointing `--accent` at
-  `--primary`, and this package did the same before derivation. But here
-  the accent is far more than a menu colour — the wash of a selected card,
-  chip or list tile, an incoming chat bubble, an icon tile, the bottom bar's
-  selected tab — and all of them turned into primary-coloured slabs. Now
-  `DefaultThemeVariant.menuAccent` (`rebuild(menuAccent:)`) is read in one
-  place, `menuItemHighlight`/`menuItemHighlightForeground`, and
-  `test/src/theme/menu_accent_test.dart` walks palette × style ×
-  brightness × accent. The `MenuAccent` enum lives in `themes/base.dart`.
+  filled with the menu palette's primary pair). Menu colours come from the
+  **menu's own palette and surface**, never from the page's `--accent`,
+  which vanishes on an inverted or translucent menu.
+- **`menuAccent` is carried by the variant; never rewrite the colour
+  scheme for it.** shadcn's "bold" points `--accent` at `--primary`, but
+  here the accent also washes selected cards, chips and tiles, incoming
+  chat bubbles, icon tiles and the bottom bar's tab, which would all turn
+  into primary slabs. `DefaultThemeVariant.menuAccent` is read in one
+  place, `menuItemHighlight`/`menuItemHighlightForeground`
+  (`menu_accent_test.dart` walks palette × style × brightness × accent;
+  the enum is in `lib/src/theme/themes/base.dart`).
 
 ### Theme equality is load-bearing
 
@@ -751,9 +604,10 @@ chain; add to it rather than trusting a local check.
 
 ## The token system
 
-- `Radii` — the `none/sm/md/lg/xl/2xl/4xl/full` scale, derived from
-  `ThemeData.radius` (which is the **md** step). At the default 8: 6, 8, 10,
-  14, 16, 32.
+- `Radii` — the `none/sm/md/lg/xl/2xl/3xl/4xl/full` scale, derived from
+  `ThemeData.radius` (the **md** step) by the style's `RadiusScale`:
+  shadcn's multipliers by default (at 8: 6, 8, 10, 14, 16, 24, 32), its own
+  in `fluid` (radius 10).
 - `StyleTokens` — a style as measured fields (shadcn's 67, plus the fork's
   glass, layout, navigation, chip and form-factor tokens):
   radii per surface class, ring width/opacity, border opacities, control and
@@ -766,20 +620,17 @@ chain; add to it rather than trusting a local check.
   (`h-[18.4px]`, `rounded-[4px]`, `p-[3px]`) are not scaled. Keep that
   distinction when adding a token.
 - `uppercase` on a text role is **not** applied automatically: `TextStyle` has
-  no text-transform, and every Una component takes a caller's widget rather
+  no text-transform, and every una component takes a caller's widget rather
   than a string. `role.applyCase(text)` is the escape hatch.
 - **Icon sizes inside buttons are a token, not the caller's problem.**
   `.cn-button` carries `[&_svg:not([class*='size-'])]:size-4`, so the button
-  hands 16 down through its `IconTheme`; without that Flutter's
-  `IconThemeData.fallback()` renders every icon at **24**, which is what made
-  toolbars look wrong and forced `size: 16` on call sites everywhere. The
-  `:not` is the reason it is only a default — an `Icon` with its own `size`
-  still wins. Text buttons and icon buttons are sized *separately*
-  (`buttonIconSize{,Sm,Lg}` vs `iconButtonIconSize{,Sm,Lg}`): the reference's
-  `.cn-button-size-icon-sm` keeps 16 where `.cn-button-size-sm` drops to 14.
-  Only `mira` follows the step all the way down and only `sera` has a
-  `size-3.5` base; `ButtonSizesTheme` carries `iconSm`/`iconLg` slots so
-  an icon button never borrows a text button's metrics.
+  hands 16 down through its `IconTheme` (Flutter's fallback is **24**); an
+  `Icon` with its own `size` still wins. Text buttons and icon buttons are
+  sized *separately* (`buttonIconSize{,Sm,Lg}` vs
+  `iconButtonIconSize{,Sm,Lg}`; `.cn-button-size-icon-sm` keeps 16 where
+  `.cn-button-size-sm` drops to 14), and `ButtonSizesTheme` carries
+  `iconSm`/`iconLg` slots so an icon button never borrows a text button's
+  metrics.
 
 ## Fonts
 
@@ -796,7 +647,7 @@ The Phosphor icon fonts **are** bundled, in `fonts/phosphor/` (six weights,
 constants in `lib/src/icons/phosphor_icons_*.dart` (`PhosphorIconsRegular`,
 `Bold`, `Fill`, `Light`, `Thin`, `Duotone`; 1512 icons each). They are copied
 unchanged from `phosphor_flutter` 2.1.0, and the constants are generated from
-its code points. Why not depend on that package: it declares its icons as
+its code points. Do not depend on that package: it declares its icons as
 instances of a class that *extends `IconData`*, which Flutter made final in
 3.47, so it no longer compiles — and the analyzer does not report errors
 inside a dependency, so the first symptom is every `flutter test` failing to
@@ -810,17 +661,15 @@ load. Ours are plain `const IconData(code, fontFamily:, fontPackage:
   mirroring every icon in RTL flips checkmarks and logos. Components that
   need a directional chevron pick one themselves.
 - **Licence.** Phosphor is MIT. The notice ships three ways and all three
-  must stay: `fonts/phosphor/LICENSE` (verbatim, next to the files), a second
-  section in the root `LICENSE`, and a header in each generated Dart file.
-  The root `LICENSE` uses Flutter's multi-licence format — sections separated
-  by a line of exactly 80 hyphens, each starting with the component name and
-  a blank line — because that file is what Flutter's licence collector puts
-  on an app's licence page; with more than one section, a section *without*
-  a name header has its first paragraph swallowed as the name.
-- Inside this package's own tests the families are registered without the
-  `packages/una/` prefix, and tests load no fonts anyway, so icons are
-  boxes there. That is expected (the stroke tests below load the regular
-  font themselves).
+  must stay: `fonts/phosphor/LICENSE`, a second section in the root
+  `LICENSE`, and a header in each generated Dart file. The root `LICENSE`
+  uses Flutter's multi-licence format (sections separated by a line of
+  exactly 80 hyphens, each starting with the component name and a blank
+  line): it is what an app's licence page shows, and a section *without* a
+  name header has its first paragraph swallowed as the name.
+- In this package's own tests icons are boxes (families registered
+  without the `packages/una/` prefix, no fonts loaded). That is expected;
+  the stroke tests load the regular font themselves.
 - To update: see `fonts/phosphor/README.md`.
 
 ### Optical weight
@@ -835,75 +684,63 @@ line, so 1.25 at 16 and 1.125 at 12. The style sets both (`iconOpticalSize`
 24, `iconOpticalStrength` 0.5; 0 switches it off). Every other icon — another
 weight, another font, at or above the reference — is a plain `Icon`.
 
-- **Do not swap fonts by size instead.** That was built first (bold below
-  18, light from 28) and thrown away: bold is a 1.5× step, so a 16-point
-  icon came out visibly heavier than an 18-point one; the tables mapping
-  each regular glyph to its twins keep three fonts whole in a release build
-  (+1.4 MB on the web); and an `IconData` built at run time instead of
-  looked up in a const table fails the release build's icon tree-shaker.
-- The outline overlaps the fill by half its width. Painted in a translucent
-  colour or with a blend mode the overlap would be blended twice — a darker
-  rim inside every edge — so then both are painted opaque inside one
-  `saveLayer` that carries the alpha and the blend mode.
+- **Do not swap fonts by size instead** (bold below 18, light from 28 was
+  built first): bold is a 1.5× step, so 16 points came out heavier than
+  18; the glyph-to-twin tables keep three fonts whole in a release build
+  (+1.4 MB on the web); and an `IconData` built at run time fails the
+  release build's icon tree-shaker.
+- The outline overlaps the fill by half its width, so in a translucent
+  colour or a blend mode both are painted opaque inside one `saveLayer`
+  that carries the alpha and the blend mode (or the rim darkens).
 - The glyph is a leaf render object (`ThickenedGlyph`) built by
-  `PhosphorIcon.build`, so there is one `Icon` in the tree and no `RichText`
-  under a thickened icon. `find.byIcon` finds it once; `find.byType(Icon)`
-  matches the exact type and does not — use `find.bySubtype<Icon>()`.
+  `PhosphorIcon.build`: `find.byIcon` finds it once; `find.byType(Icon)`
+  does not — use `find.bySubtype<Icon>()`.
 - `test/src/icons/phosphor_icon_stroke_test.dart` measures the painted line
-  with the real font at 32 device pixels per logical pixel: at a screen's
-  own density the platform fattens a small glyph and the figures differ per
-  machine. `phosphor_icon_stroke_web_test.dart` runs it again in Chrome,
-  where a browser test has no asset bundle and draws all text in the test
-  font: it uses a five-glyph subset embedded in `phosphor_subset_font.dart`
-  and sets `ui_web.TestEnvironment` to let real fonts through. Not checked
-  on Impeller.
+  with the real font at 32 device pixels per logical pixel (at a screen's
+  density the figures differ per machine); `phosphor_icon_stroke_web_test.dart`
+  repeats it in Chrome with a five-glyph subset (`phosphor_subset_font.dart`)
+  and `ui_web.TestEnvironment` letting real fonts through. Not checked on
+  Impeller.
 
 ## Colour tokens (v4)
 
 - Fields, checkboxes, radios and OTP slots outline with `--input`; cards,
   popovers, dialogs, menus and toasts with a wash of their own foreground
-  (`ring-foreground/10`). Not `--border`. The soft styles vary it per surface
-  *and* per brightness — `luma`/`rhea` are `/5` light `/10` dark, `sera` is
-  `/5` on cards but `/10` on menus — which is why the tokens carry
-  light/dark pairs for card, surface and dialog opacities.
+  (`ring-foreground/10`), not `--border`. The soft styles vary it per
+  surface *and* brightness, hence the light/dark pairs of card, surface and
+  dialog opacities in the tokens.
 - The `/create` styles changed the button variants from classic shadcn:
   ghost/outline hover with `bg-muted` + `text-foreground` (not accent),
-  destructive is a soft `/10` tint, secondary hover is a 5% foreground mix,
-  and command items highlight with `bg-muted`. Menu items still use
-  `focus:bg-accent focus:text-accent-foreground` — with **every descendant**
-  (icons, shortcuts) following the foreground. (`fluid` washes the row
-  instead; see "A menu's highlight does not travel" under Motion.)
+  destructive is a soft `/10` tint, secondary hover a 5% foreground mix,
+  command items highlight with `bg-muted`. Menu items still use
+  `focus:bg-accent focus:text-accent-foreground`, with **every descendant**
+  (icons, shortcuts) following the foreground (`fluid` washes the row; see
+  Motion).
 - **Dark `--border` and `--input` are translucent whites** (10% and 15%). This
   matters: an opaque grey hairline disappears against a card of the same value.
 - The dark card and popover are a step lighter than the page.
 - Overlays are `bg-black/10` with `backdrop-blur-xs` in both modes — the blur is
   what lets the tint stay that light.
-- **Seven colour schemes, one ladder of lightness.** `ColorSchemes` lists
-  them: `slate` (the default, a quiet slate blue: Ocean's ladder at
-  `accentChroma` .45, which is what `fromSeed` makes of Tailwind's
-  slate-500), `ocean` (a standard blue that keeps 4.5:1 for white text),
-  `graphite` (monochrome), `forest`, `iris`, `ember` and `rose`.
-  They are *generated* (`dart run scripts/generate_color_schemes.dart`):
-  Ocean is the template, hand-tuned against the contrast tests, and every
-  other scheme keeps its OKLCH lightness token by token with a hue of its
-  own for the greys (leaning by a factor) and one for the accent, so no
-  scheme is louder than another; Graphite's accent tokens follow its ink.
-  Do not hand-edit the generated files; tune the template or the specs and
-  rerun. shadcn's palettes and its seventeen `AccentScheme`s are gone (the
-  accents' lightness varied wildly); `applyAccent(Color)` remains, and
-  any token is a `copyWith`. The Demo keeps its own `TealColorScheme`.
+- **Seven colour schemes, one ladder of lightness.** `ColorSchemes`:
+  `slate` (the default: Ocean's ladder at `accentChroma` .45), `ocean` (a
+  blue that keeps 4.5:1 for white text), `graphite` (monochrome), `forest`,
+  `iris`, `ember`, `rose`. They are *generated*
+  (`dart run scripts/generate_color_schemes.dart`): Ocean is the template,
+  hand-tuned against the contrast tests, and every other scheme keeps its
+  OKLCH lightness token by token with hues of its own, so none is louder
+  than another. Do not hand-edit the generated files; tune the template or
+  the specs and rerun. Other colours come from `applyAccent(Color)` and
+  `ColorScheme.fromSeed` (no per-accent schemes: shadcn's varied wildly in
+  lightness); any token is a `copyWith`.
 - **Charts are green in every scheme**, not the accent: the template's
   `chart*` tokens are `ChartPalette.green` with the `fixed` role, in the
   generator and in `fromSeed`. `ThemeData(chartPalette:)` writes another
-  palette into the scheme's five chart tokens (the factory does it after
-  resolving the brightness, so `copyWith` re-applies it to a new scheme);
-  `ChartTheme.palette` still wins under it. The presets' shades alternate
-  around the first (600, 400, 800, 500, 700 on a light page; 500, 300,
-  700, 400, 600 on a dark one), so neighbouring slices stay apart. In the
-  editor a palette is applied to the base scheme, under the colours
-  picked by hand; with a chart colour picked by hand the snippet states
-  the chart colours instead of naming the palette, which would replace
-  them.
+  palette into the scheme's five chart tokens after resolving the
+  brightness (so `copyWith` re-applies it); `ChartTheme.palette` still
+  wins. The presets' shades alternate around the first (600, 400, 800, …)
+  so neighbouring slices stay apart. In the editor, with a chart colour
+  picked by hand the snippet states the colours instead of naming the
+  palette, which would replace them.
 - The optional scheme tokens — `tint`, `foregroundSubtle`, `success`,
   `successMuted`, `warning`, `borderStrong`, `accentBorder`, `bar` — each
   fall back to an existing token, so a hand-written scheme keeps working.
@@ -914,417 +751,319 @@ weight, another font, at or above the reference — is a plain `Icon`.
 
 - **A per-weight font has one family name per weight, and the family has to
   change with the weight.** `google_fonts` registers `Geist_regular`,
-  `Geist_500`, `Geist_700`…; a style that keeps `Geist_800` while its weight
-  becomes 700 is drawn from the 800 file, and nothing warns. Three places
-  lost the link and each rendered the wrong face for a long time:
-  `BuilderTextStyle.copyWith` returned a plain `TextStyle`, so only the
-  *first* copy re-resolved the family; `TextTheme.merge` (which `ThemeData`
-  runs on every text theme) merged builder styles into plain ones; and the
-  `fallback()` extension built a new `TextStyle`. All three now keep the
-  style a `BuilderTextStyle`, and
-  `test/src/theme/text_theme/per_weight_family_test.dart` walks every style,
-  form factor and component text style with a fake per-weight font. In app
-  code the rule is: **never write `TextStyle(fontWeight: …)` on its own for
-  a span or an override — copy a theme style**
-  (`theme.textTheme.p.copyWith(fontWeight: FontWeight.w600)`), which
-  resolves the face. A test font hides all of this, since it has one face.
+  `Geist_500`, …; a style that keeps `Geist_800` while its weight becomes
+  700 is drawn from the 800 file, silently. Anything that copies or merges
+  a text style (`BuilderTextStyle.copyWith`, `TextTheme.merge`, the
+  `fallback()` extension) must keep it a `BuilderTextStyle`;
+  `test/src/theme/text_theme/per_weight_family_test.dart` walks every style
+  with a fake per-weight font. In app code: **never write
+  `TextStyle(fontWeight: …)` on its own for a span or an override — copy a
+  theme style** (`theme.textTheme.p.copyWith(fontWeight: …)`). A test font
+  hides all of this, since it has one face.
 - **`StyleTokens.copyWith` reaches the phone metrics** only for fields the
-  phone had in common with the desktop (lists by value); a field `mobile`
-  sets on purpose keeps its value, and an explicit `mobile:` is used as
-  given. Before that, customising the default style silently did nothing
-  on a phone.
+  phone shares with the desktop (lists by value); a field `mobile` sets on
+  purpose keeps its value, and an explicit `mobile:` is used as given.
 - **The three shadcn styles carry an app type scale** (`display`,
-  `headline`, `subtitle`, `small`) like `fluid` does. Without one,
-  `Theme.of(context).textTheme` is shadcn's *prose* scale — a 16-point `p`,
-  an 18-point `large` — and a screen written against it comes out a size too
-  big under that style. A style that names none of the four keeps the prose
-  scale (`FixtureStyles.vega` in the tests).
+  `headline`, `subtitle`, `small`) like `fluid`; without one the text
+  theme is shadcn's *prose* scale (a 16-point `p`) and screens come out a
+  size too big. A style naming none of the four keeps the prose scale
+  (`FixtureStyles.vega` in the tests).
 - `AppBar` and `TabBar` add their hairline to their height (a 64-point bar
-  is 65 tall), as CSS does with a content-box header. The bar's toolbar
-  height (`appBarToolbarHeight`) is a floor that grows to one title line
-  once scaled text needs it, and `AppBar.heightOf` reports that.
+  is 65 tall). The toolbar height (`appBarToolbarHeight`) is a floor that
+  grows to one title line under scaled text; `AppBar.heightOf` reports it.
 - **`Color.lerp` between colours of different alpha flashes.** It lerps
-  red, green, blue and alpha separately, so halfway from an opaque white to
-  teal's 4% `muted` wash it paints a half-opaque mid-grey, far darker than
-  either end — every hover on a chip dipped through it, and so does any
-  `AnimatedContainer` fading from `Color(0x00000000)`. Between two
-  *translucent* colours it is as bad: Fluid's outline button rests on
-  glass (card at 80%) and hovers to a 4% wash, and every button hover
-  flickered grey. State fills go through `AnimatedFill`
+  the channels separately, so halfway from opaque white to a 4% wash it
+  paints a half-opaque mid-grey, darker than either end (and so does an
+  `AnimatedContainer` from `Color(0x00000000)`, or a hover between two
+  translucent fills). State fills go through `AnimatedFill`
   (`lib/src/raw_components/pressable.dart`) or `AnimatedColorBuilder`,
-  and both cross-fade premultiplied (`lerpColorThroughAlpha` in
-  `motion_color.dart`); never fade a fill with `Color.lerp`. The related trap is `withValues(alpha: .5)`:
-  it *replaces* the alpha, so "half of muted" has to be `muted.a * .5` —
-  the table hover was a 50% wash of the foreground until it was.
-  `Gradient.withOpacity` replaces every stop's alpha the same way — a
-  scrim that fades to nothing came out solid — where `Gradient.scale`
-  multiplies it.
+  which cross-fade premultiplied (`lerpColorThroughAlpha` in
+  `motion_color.dart`); never fade a fill with `Color.lerp`. Likewise
+  `withValues(alpha: .5)` *replaces* the alpha ("half of muted" is
+  `muted.a * .5`), and `Gradient.withOpacity` replaces every stop's alpha
+  where `Gradient.scale` multiplies it.
   `test/src/raw_components/interaction_flash_test.dart` reads the screen
   frame by frame (`test/frame_sampler.dart`).
-- **`FocusRing` is the same widget shown or hidden.** Returning the child
-  bare while hidden re-parented it whenever focus came or went, which
-  re-created its state and snapped its implicit animations.
+- **`FocusRing` is the same widget shown or hidden**: returning the child
+  bare while hidden re-parents it, re-creating its state.
 - **An overlay is not painted where its anchor is, and nothing says "this
   subtree is hidden" in one place.** Hide the anchor's part of the tree and
   a menu left open sits over whatever replaced it. `AnchorStage`
-  (`lib/src/utils/anchor_stage.dart`) therefore asks three times.
-  `TickerMode`: disabled under a covered route. `Visibility.of`: false in
-  the hidden children of an `IndexedStack`, which keeps their tickers
-  *running* — `TickerMode` alone misses the commonest case. And whether the
-  anchor is painted at all, by walking `paintsChild` up the render tree
-  after each frame while the overlay is open: an `Offstage`, an `Opacity`
-  of zero and a kept-alive page tell their descendants nothing. The first
-  two are dependencies and act in the frame that hides the anchor; the
-  third is a frame late.
-  `Popover` and `Tooltip` build nothing in the overlay while off stage (the
-  portal takes its overlay down a frame after it is told to) and finish a
-  close at once; the board asks the first two itself. An anchor scrolled
-  out of view is still on stage.
+  (`lib/src/utils/anchor_stage.dart`) asks three things: `TickerMode`
+  (a covered route), `Visibility.of` (a hidden `IndexedStack` child, which
+  keeps its tickers *running*), both dependencies that act at once, and —
+  a frame late — whether the anchor is painted at all, walking
+  `paintsChild` up the render tree after each frame (an `Offstage`, a zero
+  `Opacity` and a kept-alive page tell their descendants nothing).
+  `Popover` and `Tooltip` build nothing in the overlay while off stage and
+  finish a close at once; the board asks the first two itself. An anchor
+  scrolled out of view is still on stage.
   `test/src/components/overlay_off_stage_test.dart` walks every way of
   hiding against every overlay (with `popover_ticker_mode_test.dart`).
-- **A cancelled `TickerFuture` never completes.** `await
+- **A cancelled `TickerFuture` never completes**: `await
   controller.reverse()` does not return if anything else takes the
-  controller over — an entrance restarting it, effects that change length
-  mid-exit — and whatever came after the `await` (closing the tooltip)
-  never happens. `await controller.reverse().orCancel` inside a
-  `try`/`on TickerCanceled`, then decide again (`Tooltip._leave`,
-  `test/src/components/tooltip_lifecycle_test.dart`).
+  controller over, and what follows never happens. `await
+  controller.reverse().orCancel` inside a `try`/`on TickerCanceled`, then
+  decide again (`Tooltip._leave`, `tooltip_lifecycle_test.dart`).
 - **CSS heights are border-box; `Container` adds its decoration's border as
   padding around the child** (`DecoratedBox` does not — the menubar strip
   relied on one and came out 2px short). A height constraint applied *inside*
   a `Decorator` (`lib/src/components/decorator.dart`; `InputDecorator` is
   beside it, `UnaDecoration` in `lib/src/theme/components/decorator.dart`)
-  comes out `2 × border` too tall — that made outline
-  buttons and toggles 2px taller than their borderless variants and every
-  control 4px taller in the no-secondary-border variant (focus reserve).
-  Size constraints go *outside* the decorator;
-  `test/src/components/control_heights_test.dart` locks input, select
-  trigger, buttons, toggles, date/time picker, OTP slots, the menubar and
-  the calendar's geometry (cell size, nav buttons, caption dropdowns —
-  `calendarCellSize`/`calendarCellRadius`/`calendarPadding`/
-  `calendarCaptionHeight` tokens) to the style values in both variants.
-  Calendar tests use single-glyph captions and small day text: the test
-  font's em-wide glyphs wrap or overflow inside cells that fit real fonts
-  comfortably. Related: the select trigger's `py-2`
-  never acts in the reference (its height is pinned by `data-[size]:h-*`),
-  so there is no `selectPaddingY` token — only `selectPaddingX` and
-  `SelectTheme.minHeight`. The time picker has no reference counterpart;
-  its fields deliberately borrow the input's text role, decoration and
-  height rather than carrying their own metrics.
-- **Alignment goes outside the decorator as well.** `Tabs` placed its
-  `w-fit` strip with an `Align` *inside* its `Decorator`, so in a parent
-  that stretches it the decoration was pulled out to the full width and
-  only the tabs were placed. The `Align` is around the decoration now,
-  `heightFactor: 1`, and `widthFactor: 1` when the `Tabs` has no panels, so
-  a list on its own is as small as its strip wherever its parent lets it
-  be. A tab's text label is one line with an ellipsis in a `Flexible`, so
-  an expanded tab in a narrow strip truncates instead of overflowing its
-  row; a `Tab.child` that is itself a `Flexible` is left alone (two around
-  one child is an error). `test/src/components/tabs_list_test.dart`.
+  comes out `2 × border` too tall (4px more in the no-secondary-border
+  variant, with its focus reserve). Size constraints go *outside* the
+  decorator; `test/src/components/control_heights_test.dart` locks every
+  control's and the calendar's geometry to the style values in both
+  variants. Calendar tests use single-glyph captions and small day text:
+  the test font's em-wide glyphs overflow cells that fit real fonts. The
+  select trigger's `py-2` never acts in the reference (`data-[size]:h-*`
+  pins it), so there is no `selectPaddingY` token. The time picker has no
+  reference counterpart; its fields borrow the input's text role,
+  decoration and height on purpose.
+- **Alignment goes outside the decorator as well**: an `Align` inside a
+  `Decorator` pulls the decoration to full width in a stretching parent.
+  `Tabs` puts its `Align` around the decoration (`heightFactor: 1`, and
+  `widthFactor: 1` with no panels). A tab's text label is one line with an
+  ellipsis in a `Flexible`; a `Tab.child` that is itself a `Flexible` is
+  left alone (`test/src/components/tabs_list_test.dart`).
 - **`Border` requires colour-uniform sides to paint a radius**, and
-  `BorderSide.none` carries opaque black. `UnaBorderSide.toBorderSide()`
-  therefore keeps its colour at zero width. Any component that draws only some
-  of its sides (the OTP strip) depends on this.
-- **There is no z-index in a `Row`.** shadcn's focused OTP slot uses `z-10` to
-  let its ring overlap its neighbours; in Flutter the next sibling paints over
-  the ring's edge instead. The ring is still drawn *outside* the slot (slots
-  are transparent, so only their hairlines cross it); don't move it inside —
-  that reads as a different control from every other field.
+  `BorderSide.none` carries opaque black, so `UnaBorderSide.toBorderSide()`
+  keeps its colour at zero width (the OTP strip depends on it).
+- **There is no z-index in a `Row`**, so the next sibling paints over a
+  focused OTP slot's ring edge (shadcn uses `z-10`). Keep the ring
+  *outside* the slot anyway: inside, it reads as a different control from
+  every other field.
 - **The portal's overlay is nudged after it is anchored, and anything drawn
   against the anchor has to follow.** `PositionDelegate` runs Flutter's
-  `positionDependentBox`, which clamps the overlay into the viewport at layout
-  time — so a tooltip near the window edge is slid inward while its arrow, a
-  `Center` inside the bubble, stayed put and pointed at empty space. The
-  portal now computes the same placement in `_calculatePosition` (through
-  `PositionDelegate.positionFor`, so the two cannot drift apart) and
-  publishes the displacement as `PortalPlacement.shift`; the arrow
-  subtracts it, clamped to keep the bubble's corner radius plus its own
-  half-diagonal clear of each end. Doing this at *paint* time instead
-  (`localToGlobal` from the arrow) looks simpler and is wrong: the
-  entrance's scale wraps the arrow, so the measurement moves while the
-  tooltip animates in. `showPopover`'s route does the same as a portal —
-  lays the popover out once unseen, then publishes a `PortalPlacement` — so
-  its `SurfaceArrow` reads the placement exactly as it would under one.
+  `positionDependentBox`, which clamps the overlay into the viewport at
+  layout time, so a tooltip near the edge slides inward while its arrow
+  would stay put. The portal computes the same placement
+  (`PositionDelegate.positionFor`, so the two cannot drift) and publishes
+  the displacement as `PortalPlacement.shift`; the arrow subtracts it,
+  clamped clear of the corners. Do not measure at *paint* time
+  (`localToGlobal` from the arrow): the entrance's scale moves the
+  measurement. `showPopover`'s route also lays the popover out once unseen
+  and publishes a `PortalPlacement`, so its `SurfaceArrow` works the same.
 - **The portal moves an overlay only when it does not fit**, and then keeps
   the theme's `gap(GapSize.sm)` clear of the screen edge
   (`PositionDelegate.clearOfEdges`, also for the unseen measuring layout):
   a menu under a trigger at the edge stays in line with its trigger.
-- **`GlobalAnchor.offset` is global**, and the portal converts it with the
-  overlay's own `globalToLocal` (`buildGlobalPosition`), so a menu at a
-  point opens under the pointer inside a nested navigator that does not
-  start at the window's corner. `UnaGestureDetector` reports true
-  global positions; it used to "correct" them to be overlay-local (shad
-  #319), which put every such menu, and a slider in a docked navigator, in
-  the wrong place. Feed `openAt`, `showMenu` and `showPopover(anchorRect:)`
-  global coordinates (`portal_placement_test.dart`).
+- **`GlobalAnchor.offset` is global**; the portal converts it with the
+  overlay's own `globalToLocal` (`buildGlobalPosition`), which holds in a
+  nested navigator. `UnaGestureDetector` reports true global positions; do
+  not "correct" them to overlay-local (shad #319 did, misplacing menus and
+  sliders in a docked navigator). Feed `openAt`, `showMenu` and
+  `showPopover(anchorRect:)` global coordinates
+  (`portal_placement_test.dart`).
 - **CSS clips outer box-shadows to outside the border box, and Flutter cannot
   express that with a `BoxShadow`.** `BlurStyle.normal` paints the shadow
-  behind the whole box, which shows through any transparent or translucent
-  fill as a grey wash; `BlurStyle.outer` cuts the hole out of
-  `rect.shift(offset).inflate(spreadRadius)` — the *shadow's* rectangle, not
-  the element's — so with any offset or spread the shadow disappears next to
-  the element and then restarts with a hard edge a few pixels out. A
-  `shadow-lg` dialog lost the 7px directly beneath it that way. Outer shadows
-  therefore go through `ShadowDecoration` (`lib/src/utils/shadow.dart`),
-  which blurs normally and clips to the region outside the wrapped
-  decoration's own `getClipPath`. **Never put an outward shadow in a
-  `BoxDecoration.boxShadow` here** — use `ShadowDecoration.box(...)`, which
-  takes the same arguments. `test/src/utils/shadow_test.dart` locks the
-  profile (monotone falloff, nothing inside the element, a crisp hairline for
-  the spread-only shadows used as outlines) by rasterising and sampling; it
-  flips `debugDisableShadows` off, which flutter_test otherwise leaves on.
-  Tests that introspect a component's fill or border go through
+  behind the whole box, a grey wash through any translucent fill;
+  `BlurStyle.outer` cuts out the *shadow's* rectangle, not the element's,
+  so with an offset or spread the shadow vanishes beside the element and
+  restarts with a hard edge. Outer shadows go through `ShadowDecoration`
+  (`lib/src/utils/shadow.dart`), which blurs normally and clips to outside
+  the wrapped decoration's `getClipPath`. **Never put an outward shadow in
+  a `BoxDecoration.boxShadow` here** — use `ShadowDecoration.box(...)`, same
+  arguments (the one exception is under "Performance").
+  `test/src/utils/shadow_test.dart` rasterises the profile; it flips
+  `debugDisableShadows` off, which flutter_test otherwise leaves on. Tests
+  that introspect a component's fill or border go through
   `test/decoration_finders.dart` to look past the wrapper.
-- **On the web `Path.combine` returns its first operand unchanged.** The
-  clip above was `Path.combine(PathOperation.difference, bounds, shape)`, so
-  in a browser it never cut its hole and every outer shadow was painted
-  behind the whole element: the grey, "dirty" look of every translucent
-  card, bar, menu, dialog and sheet on the web, and of none of them in a
-  test. Do not use `Path.combine` in paint code. A hole is an even-odd path
-  (`_clipOutside` in `shadow.dart`), cut **one contour at a time** —
-  even-odd counts an overlap twice, so a tooltip's bubble and arrow cut out
-  together would leave their overlap in. A union is two contours wound the
-  same way and filled non-zero (the tooltip's outline). The shadow tests
-  now also run in a browser: `test/src/utils/shadow_web_test.dart` and
-  `test/src/components/glass_shadow_web_test.dart`. CI runs every
-  `*_web_test.dart` with `--platform chrome`; the VM suite skips them
-  (`@TestOn('browser')`).
+- **On the web `Path.combine` returns its first operand unchanged**, so a
+  difference clip cuts no hole in a browser (every translucent surface
+  looked dirty there and in no test). Do not use `Path.combine` in paint
+  code. A hole is an even-odd path (`_clipOutside` in `shadow.dart`), cut
+  **one contour at a time** — even-odd counts an overlap twice, so a
+  tooltip's bubble and arrow cut together leave their overlap in. A union
+  is two contours wound the same way, filled non-zero. The shadow tests
+  also run in a browser (`shadow_web_test.dart`, `glass_shadow_web_test.dart`);
+  CI runs every `*_web_test.dart` with `--platform chrome`, and the VM suite
+  skips them (`@TestOn('browser')`).
 - **A decoration's own border radius shapes every state.** `Decorator`
   gives a caller's `decoration.border.borderRadius` to the focused and
-  error borders and grows the ring round it, unless the caller shaped
-  those too: the theme's are baked at the theme's radius, and a pill
-  field had a rounded-rectangle ring (`decorator_ring_test.dart`).
-- **On the web `drawRSuperellipse` moves a shader with the shape.** It
-  draws about the shape's centre, so a gradient fill showed half of
-  itself. `UnaRoundedSuperellipseBorder.toBorder` fills a shader through
-  a clip there; paint code fills a gradient superellipse with
-  `clipRSuperellipse` + `drawRect` (the example's `UnaMarkPainter`).
-- **A held finger inside a board item is the board's.** The item is
-  under a `LongPressTaken` (internal), and a `ContextMenuRegion` inside
-  opens on neither a touch tap nor a long press by default: the card
-  rose and its menu came up too. Such an item gets a "…" button.
-- `Button` centres its label (`TextAlign.center` in its DefaultTextStyle).
-  Anything button-based that should read as a row — menu items — must merge
-  `TextAlign.start` back in below the button.
+  error borders (baked at the theme's radius) unless the caller shaped
+  those too, or a pill field gets a rounded-rectangle ring
+  (`decorator_ring_test.dart`).
+- **On the web `drawRSuperellipse` moves a shader with the shape** (half a
+  gradient shows). `UnaRoundedSuperellipseBorder.toBorder` fills a shader
+  through a clip there; paint code uses `clipRSuperellipse` + `drawRect`
+  (the example's `UnaMarkPainter`).
+- **A held finger inside a board item is the board's** (`LongPressTaken`,
+  internal): a `ContextMenuRegion` inside opens on neither a touch tap nor
+  a long press by default, so such an item gets a "…" button.
+- `Button` centres its label (`TextAlign.center` in its DefaultTextStyle);
+  anything button-based that reads as a row (menu items) merges
+  `TextAlign.start` back in below it.
 - `UnaBorder.merge` takes the other's `borderRadius` and `offset` only
-  where the other sets them. Taking both unconditionally once made an
-  override that set only the radius drop the offset, which collapsed a
-  focus ring onto the element's own border; keep the two null-aware. The
-  `UnaRoundedSuperellipseBorder` branch builds a new border, so it has
-  to carry `offset` and `padding` itself (`border_merge_test.dart`).
+  where the other sets them; keep both null-aware, or an override that
+  sets only the radius collapses a focus ring onto the border. The
+  `UnaRoundedSuperellipseBorder` branch builds a new border and must carry
+  `offset` and `padding` itself (`border_merge_test.dart`).
 - `OutwardBorderPainter` inflates the rect by `offset` and strokes *inside*
-  it, so `offset == width` puts the stroke flush against the element. That is
-  how the shadcn ring's "no gap" is reproduced.
-- A `Positioned` child does not contribute to a `Stack`'s size. The slider's
-  thumb is positioned, so the slider has to reserve `max(track, thumb)` itself
-  or it lays out at track height and paints over its neighbours.
-- A widget with no intrinsic height stretches when its parent hands down tight
-  constraints. `Kbd` takes an explicit height and an `Align(heightFactor: 1)`
-  so a key cap stays key-shaped inside a button's row.
-- **A style height is a floor, not a size, once text is scaled.** `h-9` is
-  the height at the platform's own text size; the label scales and the box
-  did not, so a tab lost its label at 1.3× and a small button at 1.6×.
-  `Button` (and so `Tab` and menu rows), `Toggle`, `Chip` and `TabBar`
-  constrain `minHeight: h, maxHeight: textScaledMaxHeight(context, h)`
-  (`lib/src/utils/text_scaled_height.dart`): exactly `h` at a scale of 1 or
-  less, so the heights that line controls up on a row are untouched, and
-  above 1 the control grows only when its content needs the room — which
-  means nothing inside may expand to the height it is offered. Only a box
-  that is fixed in *both* directions around a glyph (an OTP slot, a
-  time-field part, a calendar cell and its caption row) multiplies its side
-  by `max(1, MediaQuery.textScalerOf(context).scale(1))`.
-  `control_heights_test.dart` walks scales from .85 to 3, the calendar
-  through every style, form factor and focus variant.
+  it, so `offset == width` is flush: shadcn's gapless ring.
+- A `Positioned` child does not contribute to a `Stack`'s size, so the
+  slider reserves `max(track, thumb)` itself.
+- A widget with no intrinsic height stretches under tight constraints:
+  `Kbd` takes an explicit height in an `Align(heightFactor: 1)`.
+- **A style height is a floor, not a size, once text is scaled**, or a box
+  loses its label (a tab at 1.3×). `Button` (so `Tab` and menu rows),
+  `Toggle`, `Chip` and `TabBar` constrain `minHeight: h, maxHeight:
+  textScaledMaxHeight(context, h)` (`lib/src/utils/text_scaled_height.dart`):
+  exactly `h` at a scale of 1 or less, growing above only when the content
+  needs it — so nothing inside may expand to the height it is offered.
+  Only a box fixed in *both* directions around a glyph (OTP slot,
+  time-field part, calendar cell and caption row) multiplies its side by
+  `max(1, MediaQuery.textScalerOf(context).scale(1))`.
+  `control_heights_test.dart` walks scales from .85 to 3.
 - **Padding derived to fill a fixed height leaves no room for anything
-  else inside it.** A style with a tab height pads the label to fill it
-  exactly; the no-secondary-border variant's focus reserve is inside that
-  height too, so the label was laid out in a line's height less the reserve
-  and lost its descenders. The variant takes the reserve out of the padding.
+  else inside it**: the no-secondary-border variant takes its focus
+  reserve out of a tab's padding, or the label loses its descenders.
 - Vertical centring in a fixed-height field is governed by the **content
   column's `mainAxisAlignment`**, not by an inner `Align`.
 - State-dependent text colour must be resolved where the state is known. A
   `DefaultTextStyle` inside a builder's captured `child` cannot see hover.
-- **Anchors take a fallback chain** (`AnchorAuto.fallback`, recursively);
-  the portal keeps the candidate that overflows the screen least, then
-  shifts. Submenus and `DropdownMenu` rely on it to flip horizontally.
-  `GlobalAnchor.followerAnchor` picks the overlay point placed at the
-  global offset; context menus use `topStart` (corner at the pointer).
-- `Textarea` has its own theme; it previously read `TextFieldTheme` for
-  padding and alignment, which made every textarea-specific value dead.
+- **Anchors take a fallback chain** (`AnchorAuto.fallback`); the portal
+  keeps the candidate that overflows least, then shifts (submenus flip
+  this way). `GlobalAnchor.followerAnchor` picks the overlay point placed
+  at the offset; context menus use `topStart`.
+- `Textarea` has its own theme (`TextareaTheme`); reading `TextFieldTheme`
+  there makes every textarea-specific value dead.
 - **Never lay out a fixed grid or list with a scrollable** (`GridView`,
-  `ListView`). A `BoxScrollView` with no padding pads itself with the
-  `MediaQuery` padding, and it restores the offset `PageStorage` keeps for
-  the nearest `PageStorageKey` above it — in a popover, the page's. The
-  calendar's days were a `GridView`: in a date picker's popover they got
-  the top bar's height as a blank row, and on a scrolled docs page opened
-  scrolled and sprang back (`date_picker_open_motion_test.dart`).
+  `ListView`): a `BoxScrollView` with no padding pads itself with the
+  `MediaQuery` padding (a blank bar-high row in a popover) and restores
+  the offset `PageStorage` keeps for the nearest `PageStorageKey` — in a
+  popover, the page's (`date_picker_open_motion_test.dart`).
 - **An `OverlayPortal` child gets the overlay's `MediaQuery` padding, not
   its trigger's** (Flutter 3.50): under a scaffold's bar, the bar's height.
   A popover's content removes it (`popover_padding_test.dart`).
 - **Flutter's `VelocityTracker` reads a slow frame as a stopped finger.**
-  A gap of more than 40 ms between two moves ends its sample window, and
-  a browser delivers one move a frame, so in Safari on a phone (and in
-  the iOS Simulator's Safari, at about 25 Hz) every release had no speed:
-  a back swipe let go short of the middle sprang back, a flick dismissed
-  no sheet. A drag below the fling distance (the hit slop over the last
-  ~100 ms) also reports no speed. Every drag here that decides on its
-  release speed uses a `Release*GestureRecognizer`
-  (`lib/src/utils/release_velocity.dart`, internal): its
-  `ReleaseVelocityTracker` measures the last 100 ms of movement whatever
-  the gaps and calls the finger still only when it rested 80 ms before
-  the lift. A new one does too. The back swipe decides as iOS does —
-  moving towards leaving leaves, moving back stays, held still the middle
-  decides — with `minFlingDistance`/`minFlingVelocity` at 0.
+  A gap of more than 40 ms between moves ends its sample window, and a
+  browser delivers one move a frame, so in Safari on a phone every release
+  had no speed (a back swipe sprang back, a flick dismissed no sheet); a
+  drag below the fling distance reports none either. Every drag here that
+  decides on its release speed — a new one too — uses a
+  `Release*GestureRecognizer` (`lib/src/utils/release_velocity.dart`,
+  internal): `ReleaseVelocityTracker` measures the last 100 ms whatever
+  the gaps and calls the finger still only after 80 ms at rest. The back
+  swipe decides as iOS does (towards leaving leaves, back stays, held
+  still the middle decides), with `minFlingDistance`/`minFlingVelocity` 0.
 - **A loop that only ever `await`s a synchronously-completed future never
-  returns to the event loop.** Dart drains the *whole* microtask queue before
-  taking the next event, so such a loop freezes the app outright: no frames,
-  no pointer input, and no response to a window resize (the resize path is
-  `scheduleForcedFrame`, which still needs an event-loop turn). This is not
-  hypothetical — `Select`'s hover-to-scroll chevrons (since removed) hit it. A second
-  `animateTo` on a `ScrollPosition` calls `beginActivity`, which disposes the
-  previous activity, and `DrivenScrollActivity.dispose` completes its
-  completer **synchronously**; two loops therefore cancel each other in an
-  unbroken microtask chain, and because the offset only advances on a frame
-  that never comes, neither exit condition is ever met. Any driver loop here
-  needs a re-entrancy guard *and* a real yield (`Future.delayed(Duration.zero)`)
-  per iteration. On web this reads as a browser bug, which is how it went
-  unnoticed.
+  returns to the event loop**: Dart drains the whole microtask queue
+  first, so the app freezes outright (no frames, input or resize).
+  `DrivenScrollActivity.dispose` completes its completer
+  **synchronously**, so two `animateTo` loops on one `ScrollPosition`
+  cancel each other in an unbroken microtask chain and never exit. Any
+  driver loop needs a re-entrancy guard *and* a real yield
+  (`Future.delayed(Duration.zero)`) per iteration. On the web it looks
+  like a browser bug.
 - **An early or late key handler, a `HardwareKeyboard` handler, or
   anything else that reacts to a system event, asks whether its widget is
   shown and on top when the event arrives: `isShownOnTop(context)`
   (`lib/src/utils/route_on_top.dart`, exported) — `TickerMode`,
   `Visibility.of` and `isInTopRoute`, which checks every navigator up
   without a dependency.** `ModalRoute.isCurrent` answers for one navigator
-  only: a page in a nested navigator stays current under a dialog pushed
-  on the root one. The page route's back gestures, the hover card, the
-  navigation menu's Escape and the sidebar's ⌘B/Ctrl+B all go through it;
-  there is no second copy.
+  only: a page in a nested navigator stays current under a root dialog.
+  Do not write a second copy.
 - **Escape must not be bound unconditionally.** A `CallbackShortcuts` for
   Escape consumes the key even while its overlay is closed, so the enclosing
   dialog never closes. Use `DismissShortcut` (`lib/src/utils/`, exported),
-  which leaves the key unhandled while inactive. It is a `Focus(onKeyEvent:)`
-  on the focus chain, not a `Shortcuts` + `Actions` pair: an action is
-  looked up from the focused widget by its intent's type, so the *nearest*
-  one answers for every `Shortcuts` on the way up, and an inactive inner
-  `DismissShortcut` shadowed the active one around it (a closed popover
-  inside a shown tooltip). `isActive` is asked once, *before* `onDismiss`:
-  asked afterwards it answers for the next press, and the Escape that closed
-  the overlay is reported unhandled (the platform beeps, a browser leaves
-  full screen). Nested, one press closes one layer, innermost first
-  (`test/src/components/escape_propagation_test.dart`).
-- **A focused text field consumes Escape**, whether or not it has a use for
-  it, so a handler that waits for the keys nobody wanted never hears it.
-  Wrap the `DismissShortcut` directly around the widget that holds the
-  focus. Where the focus is not in your subtree at all —
-  `showPopover(requestFocus: false)`, whose route is above the one with the
-  focus — the route listens with
-  `FocusManager.instance.addEarlyKeyEventHandler`, and stands back when the
-  focus is inside the popover so its own bindings act first.
+  which leaves the key unhandled while inactive. It is a `Focus(onKeyEvent:)`,
+  not `Shortcuts` + `Actions`: an action is looked up by intent type from
+  the focused widget, so an inactive inner one shadows the active one
+  around it. `isActive` is asked once, *before* `onDismiss` (afterwards it
+  answers for the next press, and the Escape that closed the overlay is
+  reported unhandled: a beep, a browser leaving full screen). Nested, one
+  press closes one layer (`test/src/components/escape_propagation_test.dart`).
+- **A focused text field consumes Escape**, so wrap the `DismissShortcut`
+  directly around the widget that holds the focus. Where the focus is not
+  in your subtree (`showPopover(requestFocus: false)`), the route listens
+  with `FocusManager.instance.addEarlyKeyEventHandler` and stands back
+  while the focus is inside the popover.
 - **Focus and popovers.** `Popover.requestFocus` (also on `ContextMenu`,
   `ContextMenuRegion`, `DropdownMenu`, `DatePicker`, `DateRangePicker`,
-  `TimePicker` and `showPopover`; not on `Select` or the menubar) says whether the popover takes the focus when
-  it opens. True traps Tab in a `FocusScope`; false leaves the caret where
-  it is and makes the popover's controls the Tab stops after its child.
-  Either way child and overlay are one `FocusTraversalGroup` under an
-  `OrderedTraversalPolicy`, child first: reading order would put a popover
-  that opened *above* its anchor before it, and the group is there in both
-  modes so the child keeps its place in the tree when the flag changes.
-  The overlay is built below the portal, so in the focus tree it is a
-  descendant of what surrounds the child and one `DismissShortcut` hears
-  Escape from both. The focus goes back at `close()`, in a microtask, not
-  when the exit has played: whatever closed the popover may have asked for
-  the focus itself. A text field gives up the focus on a click outside *its*
-  tap region, so a field that keeps the caret under a popover takes the
-  popover's `groupId` (`test/src/components/popover_focus_test.dart`).
-- **`FocusScopeNode.requestFocus(node)` adopts a node no widget owns.** An
-  unattached node is reparented under the route's scope, where it becomes a
-  primary focus that no key event or traversal can reach and that outlives
-  its own disposal ("FocusNode used after disposed", much later). A form
-  field made of several controls (OTP, radio group, time picker) hands its
-  node to none of them, so `UnaFormFieldState.focus()` asks the node
-  only when `node.context != null` and otherwise the first focusable control
-  in *element* order — a `FocusNode`'s children are in the order they were
-  attached, which a rebuild shuffles
+  `TimePicker` and `showPopover`; not on `Select` or the menubar) says
+  whether the popover takes the focus when it opens. True traps Tab in a
+  `FocusScope`; false leaves the caret where it is and makes the popover's
+  controls the Tab stops after its child. Either way child and overlay are
+  one `FocusTraversalGroup` (`OrderedTraversalPolicy`, child first — a
+  popover above its anchor would otherwise come first), present in both
+  modes so the child keeps its place when the flag changes; one
+  `DismissShortcut` hears Escape from both. The focus goes back at
+  `close()`, in a microtask, not when the exit has played (whatever closed
+  the popover may have asked for the focus itself). A field that keeps the
+  caret under a popover takes the popover's `groupId`, or a click in the
+  popover unfocuses it (`test/src/components/popover_focus_test.dart`).
+- **`FocusScopeNode.requestFocus(node)` adopts a node no widget owns**,
+  making it a primary focus no key event can reach that outlives its own
+  disposal ("FocusNode used after disposed", much later). A form field
+  made of several controls (OTP, radio group, time picker) hands its node
+  to none of them, so `UnaFormFieldState.focus()` asks the node only when
+  `node.context != null`, else the first focusable control in *element*
+  order — not the node's children, whose order a rebuild shuffles
   (`test/src/components/form_focus_test.dart`).
-- **On the web the default shortcuts scroll with the arrow keys**; on every
-  other platform they move the focus. A list that left its arrows to the
-  defaults — a menu, a select's options — could be opened from the keyboard
-  in a browser and then not walked. `ArrowKeyFocus`
-  (`lib/src/utils/arrow_key_focus.dart`, internal) binds them to
-  directional focus around such a list; a text field inside keeps its own.
-  `menu_arrow_keys_test.dart` runs on the VM with the web's shortcut map,
-  `menu_arrow_keys_web_test.dart` in Chrome. Not checked on the web: the
-  menubar's left/right and the command palette.
+- **On the web the default shortcuts scroll with the arrow keys**;
+  elsewhere they move the focus, so a menu or a select's options could not
+  be walked in a browser. `ArrowKeyFocus` (`lib/src/utils/arrow_key_focus.dart`,
+  internal) binds them to directional focus around such a list
+  (`menu_arrow_keys_test.dart` with the web's map, `menu_arrow_keys_web_test.dart`
+  in Chrome; the menubar and command palette are unchecked on the web).
 - **Each root context menu has its own tap-region group**, shared with its
-  submenus (`_ContextMenuState.tapRegionGroupId`). A single global group
-  made a tap on another menu's trigger count as inside, so the open menu
-  never closed. A popover opened from inside another joins its group by
-  itself; the plumbing that used to be public (`areaGroupId`,
-  `useSameGroupIdForChild`, `onHoverArea`, the tap callbacks) is on
-  `Popover.internal` and `ContextMenu.internal`.
-- **Escape in a submenu closes one layer.** The row whose submenu was
-  dismissed remembers it (`_submenuDismissed`) until the pointer or the
-  focus leaves the row or the arrow into the submenu is pressed; otherwise
-  the still-highlighted row opens the submenu again at once and Escape
-  seems to take three presses (`submenu_escape_test.dart`).
-- **Menu roles go only inside a menu.** Flutter asserts that a
-  `SemanticsRole.menuItem` has a `menu` or `menuBar` ancestor and that a
-  menu is not empty, so the roles are applied inside a `_MenuLevel` only;
-  a `MenuItem` built outside a menu has none
+  submenus (`_ContextMenuState.tapRegionGroupId`); one global group makes
+  a tap on another menu's trigger count as inside. A popover opened from
+  inside another joins its group by itself; the group plumbing is on
+  `Popover.internal` and `ContextMenu.internal`, not public.
+- **Escape in a submenu closes one layer**: the row remembers its
+  dismissed submenu (`_submenuDismissed`) until pointer or focus leaves it,
+  or the highlighted row reopens it at once (`submenu_escape_test.dart`).
+- **Menu roles go only inside a menu**: Flutter asserts a
+  `SemanticsRole.menuItem` has a `menu`/`menuBar` ancestor and a menu is
+  not empty, so roles are applied inside a `_MenuLevel` only
   (`menu_semantics_test.dart`).
 - **Dialog routes follow the app theme live** unless opened from a locally
-  re-themed subtree; capturing `Theme.of(context)` at push time froze open
+  re-themed subtree; capturing `Theme.of(context)` at push time freezes open
   dialogs and sheets in the old theme across a light/dark switch.
 - **Private field promotion is per library.** Two classes in one file with a
   same-named private field, one of them non-final, disable promotion of both
   (`TimeOfDay._period` broke when the controller gained a `_period`).
-- `calendar.dart` used to contain a literal NUL byte in a cache key, which
-  made `grep` treat it as binary and silently skip it. It is `\u0000` now;
-  keep NULs escaped.
-- **A fully transparent `ColoredBox` still hit-tests as opaque** (it extends
-  `RenderProxyBoxWithHitTestBehavior` with `behavior: opaque`). The dialog
-  route's full-screen barrier-blur layer uses one to give its
-  `BackdropFilter` extent, and without an `IgnorePointer` it silently ate
-  every outside tap — barrier dismissal was dead for all dialogs and sheets
-  and nobody noticed, because dialogs have close buttons.
+- Keep NUL bytes in source escaped (`\u0000`): a literal one (there was
+  one in a cache key in `calendar.dart`) makes `grep` treat the file as
+  binary and silently skip it.
+- **A fully transparent `ColoredBox` still hit-tests as opaque.** The
+  dialog route's barrier-blur layer uses one for its `BackdropFilter`'s
+  extent and needs its `IgnorePointer`, or barrier dismissal is dead for
+  every dialog and sheet.
 
 ## Testing
 
 - **Every golden is `await expectLater(...)`.** `matchesGoldenFile` is
-  asynchronous; inside a plain `expect` a mismatch is never reported, which is
-  how 52 of 58 goldens went stale unnoticed until 1.0.
-  `test/goldens_are_awaited_test.dart` fails on an unawaited one.
+  asynchronous; inside a plain `expect` a mismatch is never reported (52 of
+  58 goldens once went stale that way). `test/goldens_are_awaited_test.dart`
+  fails on an unawaited one.
 - **Goldens are Linux-only.** They are generated by the `update-goldens`
   workflow (`gh workflow run update-goldens.yml --ref <branch>`, then
-  `gh run download <id> -n updated-goldens` and copy `test/` over) and
-  compared only on Linux: `test/flutter_test_config.dart` (through
-  `golden_config_io.dart`, behind a conditional import so the Chrome tests
-  still compile) skips pixel comparison elsewhere — macOS differs by
-  several percent on these small images — and makes `--update-goldens` a
-  no-op there, so macOS pixels can never be committed.
-  `SHAD_COMPARE_GOLDENS=1` forces comparison; `SHAD_SKIP_GOLDENS=1` skips
+  `gh run download <id> -n updated-goldens` and copy `test/` over).
+  `test/flutter_test_config.dart` (through `golden_config_io.dart`, behind
+  a conditional import so the Chrome tests compile) skips comparison off
+  Linux — macOS differs by several percent — and makes `--update-goldens`
+  a no-op there, so macOS pixels are never committed.
+  `UNA_COMPARE_GOLDENS=1` forces comparison; `UNA_SKIP_GOLDENS=1` skips
   it on Linux too (the minimum-Flutter CI job).
-- Prefer asserting resolved *theme values* over pixels. For anything with modes
-  (menu colour × finish × accent × brightness) walk the whole matrix in one test
-  and assert luminance contrast — that found a real collision (light + inverted
-  + bold puts a near-black primary on a near-black surface) that reasoning about
-  cases had missed twice.
+- Prefer asserting resolved *theme values* over pixels. For anything with
+  modes (menu colour × finish × accent × brightness) walk the whole matrix
+  in one test and assert luminance contrast; that found a collision
+  (light + inverted + bold) that reasoning about cases had missed twice.
 - **A `FocusableActionDetector` only learns of the highlight mode from a
-  change notification**, and in a test a mouse that is merely *connected*
-  changes what `FocusManager.highlightMode` returns without sending one. A
-  test that mixes mouse and Tab calls `useTraditionalHighlights()` first.
-- `pumpAndSettle` hangs on anything with `Skeleton` or `Spinner`; pump
-  fixed frames instead. A `StreamingText` settles only once nothing is
-  streaming: its caret breathes for as long as more text is expected.
-- A popover's entrance starts after the frame that first builds its overlay
-  (`Portal.onShown`) — a frame or two after `open()`; an auto anchor is
-  first laid out unseen to be measured, the only time the overlay ignores
-  pointers — and takes about 290 ms; the exit takes `Motion.fast`. The
-  content takes taps from its first visible frame, but under a scale
-  transform, so pump ~12 × 50 ms before tapping an option, and pick options
-  near the top of the list, since ones below the scroll fold are found but
-  not tappable. A popover that took the focus gives it back at `close()`,
-  not when the exit has played.
+  change notification**, and a merely *connected* test mouse changes
+  `FocusManager.highlightMode` without one. A test that mixes mouse and
+  Tab, or checks a ring after a mouse tap (see `FocusVisibility` under
+  "Pressing"), calls `useTraditionalHighlights()` first.
+- `pumpAndSettle` hangs on anything with `Skeleton` or `Spinner`, and on a
+  `StreamingText` still expecting text; pump fixed frames.
+- **Popovers in tests.** The entrance starts a frame or two after `open()`
+  (see "Motion") and takes about 290 ms; the content takes taps from its
+  first visible frame but under a scale transform, so pump ~12 × 50 ms
+  before tapping an option, and pick options near the top of the list
+  (ones below the scroll fold are found but not tappable).
 - **An overflow is reported once per render object.** A test that checks
   "nothing overflows" at several window sizes or text scales pumps a fresh
   tree for each (`pumpWidget(const SizedBox.shrink())` in between); pumped
@@ -1333,23 +1072,20 @@ weight, another font, at or above the reference — is a plain `Icon`.
   `StreamController` a mounted widget listens to**: the done event is only
   delivered by the next pump, the future never completes and the test hangs
   instead of failing. `unawaited(chunks.close())`, then pump. A stand-in
-  stream is a `StreamController` driven by `Timer`s that `onCancel` cancels
-  (`lib/widgets/messages_assistant.dart` in `una_demo`), not an `async*`
-  around `Future.delayed`, whose pending delay outlives the listener.
+  stream is a `StreamController` driven by `Timer`s that `onCancel` cancels,
+  not an `async*` around `Future.delayed`, whose pending delay outlives the
+  listener.
 - A controller started between two frames moves on the *second* pump: pump
-  once before a timed pump when sampling an animation. A test that reads a
-  colour or ring right after a state change pumps the fade (200 ms) or the
-  spring (400 ms) first.
-- An overlay's element hangs under its anchor, so when the anchor is off
-  stage a default finder calls a menu that is still on screen "gone"; such
-  tests use `skipOffstage: false`. A board's lifted copy hangs under the
-  board in the same way.
+  once before a timed pump when sampling. After a state change, pump the
+  fade (200 ms) or spring (400 ms) before reading a colour or ring.
+- An overlay's element hangs under its anchor (a board's lifted copy under
+  the board), so with the anchor off stage a default finder calls a menu
+  on screen "gone": use `skipOffstage: false`.
 - Example tests set `GoogleFonts.config.allowRuntimeFetching = false`; the
   resulting log lines are noise, not failures.
 - **Tests run as Android by default**, so every scrollable has the stretch
-  overscroll's aligned `Transform` around it: a finder for "a `Transform`
-  with an alignment", or a measurement right after an overscroll drag,
-  finds that first.
+  overscroll's aligned `Transform` around it, which a `Transform` finder or
+  a measurement after an overscroll finds first.
 - `tester.tap` is a touch (haptics, press-as-hover) unless given
   `kind: PointerDeviceKind.mouse`. `UnaApp` picks the phone form factor
   from the narrow default test window unless `formFactor:` is passed. One
@@ -1358,17 +1094,18 @@ weight, another font, at or above the reference — is a plain `Icon`.
 - A widget test that opens a `Calendar` under a non-default locale first
   runs `await tester.runAsync(() => initializeDateFormatting('en_GB'))`;
   `DateFormat.localeExists` throws while no symbols are loaded.
-- **A render harness restores `FlutterError.onError` in a `finally`**: a
-  step that throws (a mouse `tapAt` followed by `createGesture` on the same
-  device asserts) otherwise leaves it replaced and the test hangs instead
-  of failing.
-- Docs pages are long and the sidebar listing them longer: an example test
-  scrolls before it taps (`Scrollable.ensureVisible(element, alignment:
-  .5)`, `openPage` in `example/test/app_shell_test.dart`). A page added
-  above another pushes it below the fold.
+- **A render harness restores `FlutterError.onError` in a `finally`**, or
+  a step that throws leaves it replaced and the test hangs instead of
+  failing.
+- An example test scrolls before it taps (`Scrollable.ensureVisible(element,
+  alignment: .5)`, `openPage` in `example/test/app_shell_test.dart`): pages
+  and the sidebar are long, and a page added above pushes others below the
+  fold.
 - A modal sheet is the whole route, so `find.byType(Sheet)` is the page;
   with one detent its handle has no "Resize" semantics (find it by
   `'${w.runtimeType}' == '_SheetHandle'`).
+- **`Transform.scale` in a test:** `getMaxScaleOnAxis` reads 1; read
+  `storage[0]`.
 
 ## Build and CI
 
@@ -1383,61 +1120,50 @@ weight, another font, at or above the reference — is a plain `Icon`.
   is the only exemption, and both `.github/workflows/check-imports.yaml` and
   `test/src/material_interop_test.dart` enforce it. The one other exception
   is `lib/src/liquid_glass/`, which alone imports `liquid_glass_widgets`
-  and the SDK's `cupertino.dart` (see "Liquid Glass"); the same check and
-  test hold every other file to the rule. Flutter is moving
-  Material and Cupertino out of the SDK into `material_ui`/`cupertino_ui`;
-  apart from that adapter the core does not touch them. `UnaApp` therefore has
-  its own `ThemeMode`, `UnaPageRoute` and `Scrollbar`-based scroll
-  behaviour, and `DefaultStyles` sets the root icon theme and selection
-  colours that a Material `Theme` used to. Material widgets in an app need
-  a `UnaMaterial` (theme + transparent `Material` + localizations); the
-  example wraps its whole app in one. This is why `Spinner` is a
-  `CustomPainter` rather than a wrapped `CircularProgressIndicator`.
+  and the SDK's `cupertino.dart` (see "Liquid Glass"); Flutter is moving
+  both out of the SDK (`material_ui`/`cupertino_ui`). So `UnaApp` has its
+  own `ThemeMode`, `UnaPageRoute` and scroll behaviour, `DefaultStyles`
+  sets the root icon theme and selection colours, and `Spinner` is a
+  `CustomPainter`. Material widgets in an app need a `UnaMaterial` (theme
+  + transparent `Material` + localizations); the example wraps its whole
+  app in one.
 - **The public surface is pinned.** `test/public_api_test.dart` compares
-  every name `lib/una.dart` exports with `test/public_api.txt`. A new
-  public name, or one that goes away, means rerunning with
-  `UNA_UPDATE_PUBLIC_API=1 flutter test test/public_api_test.dart` and
-  reading the diff before committing it. A type used only in its own file
-  is private; one used across `lib/` but not meant for apps is hidden in
-  the barrel's `show`/`hide` clauses or marked `@internal` (`EntranceSpec`,
-  `OverlayEntrance`, `SurfacePainter`, `PickerHost`, `RenderToastStack`,
-  `MouseAreaSurface`). A few are hidden rather than private because tests
-  reach them through `src/` imports (`SelectState`, `PanelInfo`,
-  `ResizeResult`); every `*FormFieldState` is private, and a test reaches
-  one as a `UnaFormFieldState<F, T>`.
+  every name `lib/una.dart` exports with `test/public_api.txt`; a change
+  means rerunning with `UNA_UPDATE_PUBLIC_API=1 flutter test
+  test/public_api_test.dart` and reading the diff before committing. A
+  type used only in its own file is private; one used across `lib/` but
+  not meant for apps is hidden in the barrel or `@internal`
+  (`EntranceSpec`, `OverlayEntrance`, `SurfacePainter`, `PickerHost`, …),
+  hidden rather than private when tests reach it through `src/`
+  (`SelectState`, `PanelInfo`, `ResizeResult`). Every `*FormFieldState` is
+  private; tests use `UnaFormFieldState<F, T>`.
 - `test/readme_snippet_test.dart` and `example/test/example_md_test.dart` hold
   verbatim copies of the README and `example/example.md` snippets and check
   they still match.
 - **The README's images are rendered, not screenshotted.**
-  `flutter test scripts/readme_images/readme_images_test.dart` (add
-  `--name hero` for one) builds each scene in `scripts/readme_images/scenes/`
-  in Geist (vendored there, OFL) with the real Phosphor fonts, writes the
-  PNG to `build/readme_images/` and encodes `doc/images/<name>.webp` with
-  `cwebp` (`brew install webp`). Regenerate them when the look changes and
-  look at every one before committing. The README links them by absolute
-  `raw.githubusercontent.com` URL on `main` (pub.dev does not resolve
-  relative images), and `.pubignore` keeps `doc/` out of the package. The
-  scenes use only the package, not the example app.
-- **The repositories are in the `serverpod` organisation** (`una`, and
-  the apps `una_scaffolding`, `una_social`, `una_cowork`, `una_dating`,
-  `una_banking`; Demo stays at `vlidholt/una_demo`). The organisation's
-  own Pages site has the custom domain `docs.serverpod.dev`, and GitHub
-  serves every project site under it: the docs are
-  <https://docs.serverpod.dev/una/>, an app
-  `https://docs.serverpod.dev/una_<app>/`, never `serverpod.github.io`.
-  The path is the repository's name, so `--base-href /<repo>/` holds.
-- Releases are manual: bump `pubspec.yaml` + `CHANGELOG.md` on main. The
-  workflows shad used to tag a release, post it to Discord and publish to
-  pub.dev (`create-release.yaml`, `publish.yaml`) were removed with the fork;
-  nothing tags or publishes on its own.
+  `flutter test scripts/readme_images/readme_images_test.dart` (`--name
+  hero` for one) builds each scene in `scripts/readme_images/scenes/` (the
+  package only, Geist vendored there, real Phosphor fonts) and encodes
+  `doc/images/<name>.webp` with `cwebp` (`brew install webp`). Regenerate
+  them when the look changes and look at every one before committing. The
+  README links them by absolute `raw.githubusercontent.com` URL on `main`
+  (pub.dev does not resolve relative images); `.pubignore` keeps `doc/`
+  out of the package.
+- **The repositories are in the `serverpod` organisation** (`una` and the
+  five demo apps, see "The demo apps"). Its Pages domain is
+  `docs.serverpod.dev`: the docs are <https://docs.serverpod.dev/una/>, an
+  app `https://docs.serverpod.dev/una_<name>/`, never `serverpod.github.io`;
+  the path (and the Pages build's `--base-href`) is the repository name.
+- Releases are manual: bump `pubspec.yaml` + `CHANGELOG.md` on main.
+  Nothing tags or publishes on its own (shad's release and publish
+  workflows went with the fork).
 - Verify with: `flutter analyze` and `flutter test` at the root, then the same
   in `example/` (`--timeout 120s`: the example suite has slow tests), then
   `find test -name '*_web_test.dart' | xargs flutter test --platform
   chrome`, `dart format --set-exit-if-changed lib test example/lib
   example/test` and `flutter pub publish --dry-run`. The example consumes
   the package through the public barrel, so it catches export breakage that
-  the root analyzer does not. There is no separate `playground/` app any
-  more; the example app replaced it.
+  the root analyzer does not.
 - **The Flutter floor is 3.50.** Before depending on a recent widgets-layer
   API (`SemanticsRole`, `flagsCollection`, `Matrix4.translateByDouble`,
   `RawMenuAnchor`, `Expansible`) check that it exists there; the
@@ -1448,60 +1174,50 @@ weight, another font, at or above the reference — is a plain `Icon`.
 
 ## Performance
 
-What a frame costs on the web is measured in the Demo app
-([`una_demo`](https://github.com/vlidholt/una_demo)), a whole app
-on the package's default look: its `test/perf_structure_test.dart` counts
-backdrop filters, save layers, builds and paints per scroll frame, at rest
-and across a theme switch, per screen at both sizes, and
-`flutter build web --release -t test_driver/perf.dart` there times them in
-a browser (`await unaPerf.scroll(1200, 2)` in the console). A change
-here that could move those numbers is checked there, against a local
-checkout (its `pubspec_overrides.yaml`). The browser must be *showing*: a
-hidden pane runs animation at 1 Hz. `FrameTiming.raster` on the web ends
-when commands reach the GPU, so GPU-bound work does not show in it. The
-rules below were all found there.
+The rules below were found by measuring a whole app on the default look
+(backdrop filters, save layers, shape clips, builds and paints per scroll
+frame, at rest and across a theme switch, and frame times in a browser).
+That harness (`test/perf_structure_test.dart`, `test/perf_support.dart`,
+`test_driver/perf.dart` with its `finessePerf` console object) exists only
+in the legacy Demo app (`/Users/viktor/Projects/finesse_demo`), which still
+depends on the pre-rename package; none of the five demo apps has one. Until
+one does, measure a change that could move these numbers by hand in a demo
+app built against a local checkout. The browser must be *showing* (a hidden
+pane runs animation at 1 Hz), and `FrameTiming.raster` on the web ends when
+commands reach the GPU, so GPU-bound work does not show in it.
 
 - **iOS 27 Safari runs a page served over plain http without the JIT**
   (WebKit bug 324968, intended): JavaScript and WebAssembly are
   interpreted, and a Flutter build on the LAN measures five to twenty
   times too slow on an iPhone. Measure a phone only over https, or with
   Safari's Enhanced Security Heuristics feature flag off.
-- **A clip the size of a shadow is the most expensive thing here.** Skia has
-  no analytic form for "everything outside this rounded box" as one path: on
-  the web it rasterises a mask on the CPU and uploads it again on every frame
-  the surface moves. `paintOuterShadows` (`lib/src/utils/shadow.dart`) clips
-  by the bounding rectangle (`ClipOp.difference`, no mask) plus four corner
-  slivers, and not at all under an opaque fill; other shapes (a tooltip with
-  its arrow) keep the per-contour even-odd clip. Do not replace it with one
-  `clipPath`; `shadow_test.dart` counts and measures the clips. "Opaque"
-  is a colour or a gradient with every stop opaque, on a `BoxDecoration`
-  or a `ShapeDecoration`. A shadow that only an opaque surface ever shows
-  over may be a plain `boxShadow` (the Liquid Glass slider thumb's, faded
-  with its handle, as the package paints it).
-- **Counting clips.** Demo's `perf_support.dart` counts `shapeClips` per
-  frame; to find their owners, walk the painted render tree for
-  `RenderClipPath`/`RRect`/`Oval` with a clip and name each by its
-  creator's ancestors. Measured that way (November 2026), the rest are
-  justified: each card's own content clip (`overflow-hidden`, an rrect,
-  cheap), a translucent card's four shadow slivers, avatars, and the bars'
-  backdrop clip. An `AvatarGroup` clips its child to the circle and tells
-  the first round `Avatar` in it (`AvatarGroupClip`) not to clip again.
-- **Images develop in through `RevealImage`**, whose reveal is one
-  `ColorFiltered` (alpha, exposure and saturation in one matrix) over the
-  placeholder while it plays and the bare `RawImage` after; a picture
-  already in the cache (`wasSynchronouslyLoaded`) gets no reveal, so an
-  app precaches what it knows comes next.
-- **Cards do not blur.** `cardBlur` is false in every style: a card lies on
-  the flat page and a backdrop filter per card is paid every frame. Cards stay
-  translucent. Bars, popovers, menus, tooltips, toasts and floating `Glass`
-  are the glass. Glass inside scrolling content or on a flat fill is
-  `Glass(frosted: false)`; a label on a photograph is a plain scrim, not an
-  isolated backdrop (that was a save layer and a filter per card). A theme
-  opts in with `StyleTokens.fluid.copyWith(cardBlur: true)` or
-  `CardTheme(blur: …)`; the example's Frost preset does. The navigation
-  rail is the same case: it lies beside the page on a flat fill, so it is
-  translucent but not frosted by default, and `NavigationRailTheme(blur:)`
-  opts in.
+- **A clip the size of a shadow is the most expensive thing here**: for
+  "everything outside this rounded box" Skia on the web rasterises a mask
+  on the CPU and re-uploads it every frame the surface moves.
+  `paintOuterShadows` (`lib/src/utils/shadow.dart`) clips by the bounding
+  rectangle (`ClipOp.difference`) plus four corner slivers, and not at all
+  under an opaque fill (a colour or all-opaque gradient); other shapes keep
+  the per-contour even-odd clip. Do not replace it with one `clipPath`
+  (`shadow_test.dart` counts the clips). A shadow only ever shown over an
+  opaque surface may be a plain `boxShadow` (the Liquid Glass slider
+  thumb's).
+- **Counting clips**: walk the painted render tree for
+  `RenderClipPath`/`RRect`/`Oval` and name each by its creator's ancestors.
+  Measured so (November 2026) the remaining ones are justified (card
+  content clips, shadow slivers, avatars, the bars' backdrop clip); an
+  `AvatarGroup` tells its first `Avatar` not to clip again
+  (`AvatarGroupClip`).
+- **Images develop in through `RevealImage`**: one `ColorFiltered` over the
+  placeholder while it plays, the bare `RawImage` after; a cached picture
+  (`wasSynchronouslyLoaded`) gets no reveal, so an app precaches what comes
+  next.
+- **Cards do not blur.** `cardBlur` is false in every style: a backdrop
+  filter per card is paid every frame. Bars, popovers, menus, tooltips,
+  toasts and floating `Glass` are the glass; glass in scrolling content or
+  on a flat fill is `Glass(frosted: false)`, and a label on a photograph a
+  plain scrim. Opt in with `StyleTokens.fluid.copyWith(cardBlur: true)` or
+  `CardTheme(blur: …)`. The navigation rail likewise is translucent but not
+  frosted unless `NavigationRailTheme(blur:)`.
 - **A scrolling page is a layer, and so is a card.** `PageContainer` and
   `Card` each add a `RepaintBoundary`: a scroll paints nothing, and an
   animation on the page repaints the page's own few boxes. A hand-rolled
@@ -1510,12 +1226,11 @@ rules below were all found there.
 - **A theme is switched, not interpolated.** `UnaApp` uses
   `CrossFadeTheme` (`lib/src/theme/cross_fade_theme.dart`): one build under
   the new theme, the previous frame faded out over it as a picture, timed
-  from the frame after the rebuild. `AnimatedTheme` rebuilt the app on every
-  frame of the lerp. Because of that, an implicit animation must not chase a
-  theme change: `AnimatedColorBuilder` and `AnimatedFill` jump when the theme
-  did (`ThemeChange`), and `UnaMaterial` does not animate its text style.
-  Theme equality is still load-bearing: an unequal theme per build is a full
-  rebuild per build.
+  from the frame after the rebuild (`AnimatedTheme` rebuilds the app on
+  every frame of the lerp). Because of that, an implicit animation must not
+  chase a theme change: `AnimatedColorBuilder` and `AnimatedFill` jump when
+  the theme did (`ThemeChange`), and `UnaMaterial` does not animate its
+  text style. See "Theme equality is load-bearing".
 - **Something that never stops is painted, not built**, in a layer of its own
   (`TypingIndicator`). Nothing may be built or scheduled on a screen at rest.
 - **Never `GoogleFonts.getFont(name)` or `asMap()`**: either keeps all 1,700
@@ -1523,19 +1238,16 @@ rules below were all found there.
   (`GoogleFonts.inter`); `EditorFont.builder` is a tear-off per font.
 - **An icon font with no glyph in use is bundled whole**, not shrunk to
   nothing. `PhosphorFontAnchor` (`lib/src/icons/phosphor_font_anchor.dart`),
-  under every `Theme`, names one glyph of each family — each in an expression
-  at the call site; a constant list and parameter defaults are both invisible
-  to the tool. A seventh family needs adding there
-  (`phosphor_font_anchor_test.dart` compares with the pubspec). Verified on
-  the web only.
-- `--wasm` was measured and not adopted: without cross-origin isolation,
-  which GitHub Pages cannot provide, skwasm rasterises on the main thread and
-  a frame costs the same.
+  under every `Theme`, names one glyph of each family, each in an
+  expression at the call site (the tree-shaker cannot see a constant list
+  or a parameter default). A seventh family needs adding there
+  (`phosphor_font_anchor_test.dart`). Verified on the web only.
+- `--wasm` was measured and not adopted: without cross-origin isolation
+  (GitHub Pages cannot provide it) skwasm rasterises on the main thread.
 - **A pinned bar is its own layer.** `SliverAppBar`'s box is a
-  `RepaintBoundary`; without it a collapsed bar repainted its toolbar on
-  every scroll frame (Demo's phone Profile went from fewer than 4 paints per
-  frame to 16), and Demo's `perf_structure_test.dart` holds the page to
-  fewer than 4.
+  `RepaintBoundary`; without it a collapsed bar repaints its toolbar on
+  every scroll frame (a phone profile page went from fewer than 4 paints
+  per frame to 16). No test in this repo holds it.
 
 ## Pressing: `Pressable`, buttons, gestures
 
@@ -1543,49 +1255,40 @@ rules below were all found there.
   `Toggle`, `FloatingActionButton`, `Chip`, `ListTile`, `Card(onTap:)`,
   the bars' destinations — is a `Pressable`: press scale, hover from a
   `MouseRegion`, a focus ring that shows only when it should, state fills
-  through `AnimatedFill`, and Enter/Space activation. A button's look is
-  its variant's `ButtonTheme` with the caller's `style:` (a `ButtonTheme`,
-  a `ToggleTheme` for a toggle, a `ContextMenuTheme` for a `MenuItem`)
-  merged over it; there are no colour, size or decoration parameters on
-  the widgets themselves. `Card`, `Dialog` and `Sheet` are styled the same
-  way (`style: CardTheme(...)`, even for a card's `padding` or a dialog's
-  `constraints`); what they show and how they behave stay parameters.
+  through `AnimatedFill`, Enter/Space activation. A button's look is its
+  variant's `ButtonTheme` with the caller's `style:` merged over it (a
+  `ToggleTheme` for a toggle, a `ContextMenuTheme` for a `MenuItem`); the
+  widgets have no colour, size or decoration parameters. `Card`, `Dialog`
+  and `Sheet` are styled the same way (`style: CardTheme(...)`, even for a
+  card's `padding`); what they show and do stay parameters.
 - **A `Button` or `IconButton` with no `onPressed`, no `onLongPress` and
-  not `loading` is disabled** — dimmed by `ThemeData.disabledOpacity`, no
-  Tab stop, no hover, no click cursor — as a `Toggle`, `Chip`, `ListTile`
-  or FAB with no callback is. A control that must stay a Tab stop with
-  nothing to do (the current page of a `Pagination`, which keeps
-  `aria-current`) passes a no-op callback.
+  not `loading` is disabled** (dimmed by `ThemeData.disabledOpacity`, no
+  Tab stop, hover or click cursor), as is a `Toggle`, `Chip`, `ListTile` or
+  FAB with no callback. A control that must stay a Tab stop with nothing
+  to do (a `Pagination`'s current page) passes a no-op callback.
 - **Rarer gestures are a `UnaGestureDetector` around the control**
-  (double tap, secondary tap, tap down, long-press phases, pan). The
-  control keeps its own tap, so a second `onTap`/`onTapDown` there loses
-  the arena and its `onTapDown` fires only after about 100 ms; use a
-  `Listener` to hear every pointer-down. A menu row's `onTapDown` is such
-  a `Listener`: the row's tap comes on pointer-up, by which time a tap
-  outside has already closed the menu. `UnaGestureDetector` also
-  stands a press in for hover on a device with none (a finger that comes
-  down hovers the detector until it lifts); select options, command
-  items, the accordion and the sidebar rely on it. It is a fixed rule
-  there — `HoverStrategies` is gone.
-- **`Pressable(semanticContainer: true)`** makes the region one node:
-  `Button`, `IconButton`, `Toggle` and the FAB pass it, so the text beside
-  a button is not merged into its name. The default stays false, so a
-  `MergeSemantics` around a tile and its control, or a `Semantics` adding
-  custom actions to a row, still reaches it. A loading button is announced
-  with the value "Loading" and as disabled (Flutter has no busy flag). A
-  `semanticLabel` excludes the *content's* semantics only — excluding at
-  the outer `Semantics` also dropped the tap and focus actions, so a
-  labelled region could be read but not activated.
+  (double tap, secondary tap, long-press phases, pan). The control keeps
+  its own tap, so a second `onTap`/`onTapDown` there loses the arena (its
+  `onTapDown` fires ~100 ms late); use a `Listener` to hear every
+  pointer-down — a menu row does, since its tap comes on pointer-up, after
+  a tap outside has closed the menu. `UnaGestureDetector` also stands a
+  press in for hover on a device with none; select options, command
+  items, the accordion and the sidebar rely on it.
+- **`Pressable(semanticContainer: true)`** makes the region one node
+  (`Button`, `IconButton`, `Toggle`, the FAB), so text beside a button is
+  not merged into its name; the default stays false so a `MergeSemantics`
+  or custom actions around a tile still reach it. A loading button is
+  announced as "Loading" and disabled (Flutter has no busy flag). A
+  `semanticLabel` excludes the *content's* semantics only: excluding at the
+  outer `Semantics` also drops the tap and focus actions.
 - **A click does not make focus show.** `FocusVisibility`
   (`lib/src/utils/focus_visibility.dart`, internal, installed by
   `Pressable`) sets the highlight strategy to touch on a pointer down and
   back to automatic on a key that is not a modifier, as CSS's
-  `:focus-visible` does, and leaves a strategy an app set alone. A test of
-  a ring after a mouse tap sets the strategy itself
-  (`useTraditionalHighlights`). A control built on `Focusable` rather
-  than `Pressable` (a select's trigger, checkbox, radio, switch, slider,
-  sidebar row) passes `visibleOnly: true` for the same rule; only text
-  fields show focus after a click.
+  `:focus-visible` does, and leaves a strategy an app set alone. A control
+  built on `Focusable` rather than `Pressable` (a select's trigger,
+  checkbox, radio, switch, slider, sidebar row) passes `visibleOnly: true`
+  for the same rule; only text fields show focus after a click.
 - **Hover comes from a `MouseRegion`**, not from
   `FocusableActionDetector`'s highlight callback, which only fires in the
   traditional highlight mode.
@@ -1595,8 +1298,8 @@ rules below were all found there.
   external `statesController` a frame late, after the build, because its
   listeners may be anywhere in the tree.
 - **On the web, Enter and numpad Enter are `ButtonActivateIntent` and
-  Space is `ActivateIntent`**; nothing under `lib/` answered the first, so
-  rows did not activate on Enter in Chrome. `Pressable` answers both, and
+  Space is `ActivateIntent`**; a control that answers only the second
+  does not activate on Enter in Chrome. `Pressable` answers both, and
   `lib/src/utils/activation_keys.dart` is shared by everything else that
   activates (checkbox, radio, switch, accordion trigger);
   `test/src/raw_components/keyboard_activation_test.dart` and its web twin.
@@ -1614,11 +1317,10 @@ these are the rules that came out of it.
   on the control's own node (`semanticLabel` parameters) or a
   `MergeSemantics` joins label and control (checkbox, switch, radio,
   their tiles, the data table's checkboxes).
-- **A field takes its form label.** `InputDecorator` provides an
-  `InputDecoratorScope` (label, description, error); a control that reads
-  it (`TextField`, `OtpField`, `TimeField`) names itself from it, and the
+- **A field takes its form label** from the `InputDecoratorScope` its
+  `InputDecorator` provides (`TextField`, `OtpField`, `TimeField`); the
   painted copies leave the semantics tree only once something has read
-  them. An overlay starts a `InputDecoratorScope.none`.
+  them. An overlay starts an `InputDecoratorScope.none`.
 - **A composite is one Tab stop walked with the arrows**: tab lists,
   radio groups, toggle groups, chip groups and the calendar's day grid
   (roving: `skipTraversal` set on each node, not `ExcludeFocusTraversal`,
@@ -1650,84 +1352,63 @@ ticks only for a finger's changes, as the board and the wheel do.
 
 - **`Scaffold` lays its bars over the body** and gives the body a
   `MediaQuery` whose padding includes them, so a translucent bar shows the
-  page beneath it and a `ListView`, `SafeArea` or `PageContainer` insets
-  itself. Every slot is measured in the layout it is placed in
-  (`CustomMultiChildLayout`, the insets riding to the body on
-  `_BodyConstraints`), so a bar of any height is exact from the first frame;
-  nothing may replace that constraints object between the delegate and the
-  body. With `resizeToAvoidBottomInset` the body ends at the keyboard and
-  sees no `viewInsets` of its own; footer, bottom sheet and FAB ride up.
-- **`OverlayInsets`** is how floating things clear the bars: a scaffold
-  reports, while it is on stage and only for the screen edges it reaches,
-  how much of each edge its bars cover, counted from the screen edge (the
-  reader subtracts the safe area or keyboard). The `Toaster` is itself an
-  `OverlayInsetsScope`, so a toast clears the floating bottom bar; it
-  follows the bottom inset only.
+  page and a `ListView`, `SafeArea` or `PageContainer` insets itself.
+  Every slot is measured in one `CustomMultiChildLayout`, the insets
+  riding to the body on `_BodyConstraints` — nothing may replace that
+  constraints object between delegate and body — so a bar of any height
+  is exact from the first frame. With `resizeToAvoidBottomInset` the body
+  ends at the keyboard and sees no `viewInsets`; footer, bottom sheet and
+  FAB ride up.
+- **`OverlayInsets`** is how floating things clear the bars: a scaffold on
+  stage reports how much of each screen edge it reaches its bars cover,
+  from the screen edge (the reader subtracts safe area or keyboard). The
+  `Toaster` is an `OverlayInsetsScope`, following the bottom inset only.
 - **A drawer's place is linear in the route's animation value.**
-  `animateWith` ends *completed* even when it heads to 0, so a closing
-  drawer uses `animateBack`. The edge-drag preview is drawn in the
-  navigator's overlay, not as a route: pushing a route cancels every
-  pointer that is down, the dragging finger included, so the route is
-  pushed once the finger lets go and starts where the preview was
-  (`scaffold_drawer.dart`).
+  `animateWith` ends *completed* even heading to 0, so closing uses
+  `animateBack`. The edge-drag preview is drawn in the navigator's
+  overlay, not as a route: pushing a route cancels every pointer that is
+  down, the dragging finger included, so the route is pushed when the
+  finger lets go, starting where the preview was (`scaffold_drawer.dart`).
 - **An open drawer is swiped shut from anywhere, with any pointer**
-  (`_DrawerGestures`): a `Listener` around the route's slide — built in
-  `buildTransitions`, outside the `DrawerSlide`, so it covers the screen
-  wherever the panel has got to — feeds one `SwipeAwayRecognizer`
-  (`lib/src/utils/swipe_away.dart`, the page route's back swipe too):
-  towards the drawer's edge only, never on a tap, finger, pen and mouse,
-  and a Mac's trackpad as pan-zoom. Around the whole route rather than on
-  the panel, so the scrim drags as well while its tap still closes, and
-  anything in the drawer that drags sideways is deeper and asked first.
-  **A mouse's drag slop is one pixel**, which a click on a row rarely
-  stays within: the recognizer takes a `mouseSlop` (the touch slop), on
-  the drawer and on a side `Sheet`. In a browser a trackpad swipe is
-  scroll signals with no down or up: `ScrollSwipe` (same file) starts on
-  a clearly sideways scroll, registers every event so the browser does
-  not go back through its history, and lets go 120 ms after the momentum
-  stops. Opening from the edge is still a finger's: a mouse has the
-  button. A `Sidebar`'s phone drawer is a `Sheet(draggable: true)`, and a
-  sheet from a side with one size uses the same recognizer and
-  `ScrollSwipe`; its scrim does not drag.
+  (`_DrawerGestures`): a `Listener` around the whole route's slide (built
+  in `buildTransitions`, outside the `_DrawerSlide`, so the scrim drags too
+  and anything in the drawer that drags sideways is asked first) feeds one
+  `SwipeAwayRecognizer` (`lib/src/utils/swipe_away.dart`, shared with the
+  page route's back swipe), towards the drawer's edge only. **A mouse's
+  drag slop is one pixel**, which a click on a row rarely stays within, so
+  it takes a `mouseSlop` (the touch slop), on a side `Sheet` too. A
+  browser's trackpad swipe is scroll signals with no down or up:
+  `ScrollSwipe` (same file) starts on a clearly sideways scroll, registers
+  every event with the `PointerSignalResolver` so the browser does not go
+  back through its history, and lets go 120 ms after the scrolling stops.
+  Opening from the edge stays a finger's. A side sheet with one size uses
+  the same recognizer and `ScrollSwipe`; its scrim does not drag.
 - The FAB travels when its corner moves (a footer appears, the bar goes)
   and follows rigidly when the window or the keyboard is moving it, or
   when it grows from its corner.
-- **A large bar's titles bring their own ground over a picture.** The
-  page colour behind the titles' box, and an eased fade above it, are
-  measured from the titles (`_TitleScrim` marks them and paints nothing)
-  but painted by the bar *with the picture*: in its clip and opacity,
-  through the title's transform. Painted inside the title's slot it was
-  cut off at the toolbar, a hard line mid-collapse; a gradient in
-  fractions of the background left a long name on the photograph. The
-  background keeps only the scrim behind the toolbar's buttons.
+- **A large bar's titles bring their own ground over a picture**: a
+  page-colour box with an eased fade above it, measured from the titles
+  (`_TitleScrim`, which paints nothing) but painted by the bar *with the
+  picture*, in its clip and opacity. Painted in the title's slot it is cut
+  off at the toolbar mid-collapse.
 - **A transparent bar is the glass edge without the glass.**
-  `AppBarVariant.transparent` (`AppBar.variant`, `SliverAppBar.variant`,
-  `AppBarTheme.variant`) is for a bar that is *not* Liquid Glass: no
-  fill, no hairline, no backdrop filter, and an `AppBarScrim` where the
-  glass bar has its scroll edge — in `AppBarSurface`, in the sliver bar's
-  `_BarSlot.edge`, under a scaffold's banner — painted by the same
-  `ScrollEdgeVeilPainter` at paint time. Its default is the edge's own
-  veil, denser (`density` 1.25: there is no blur to take the page under
-  the title out of focus) and let go earlier and further (24 points of
-  the bar and `scrimExtent`, 32, below it: ending as late as the glass
-  veil it was a band across a photograph). `AppBarTheme.scrim` replaces
-  it with any `Gradient`. Where the material resolves to liquid the
-  variant gives way; where it would be `solid` (a browser) the bar is
-  transparent, which needs no blur. The filled bar's layout is kept, so
-  switching the variant moves nothing.
-- **`SliverAppBar(overlapsContent:)` is a sliver with no extent**:
-  `scrollExtent` and `layoutExtent` 0, so the next sliver starts at the
-  top of the viewport under the bar, which still pins, floats or scrolls
-  away by the viewport's offset (the first sliver's `scrollOffset` is
-  that offset whatever its own extent). Only the plain bar: a large one
+  `AppBarVariant.transparent` (on `AppBar`, `SliverAppBar`,
+  `AppBarTheme`) is for a bar that is *not* Liquid Glass: no fill,
+  hairline or filter, and an `AppBarScrim` where the glass bar has its
+  scroll edge, painted by the same `ScrollEdgeVeilPainter`, denser
+  (`density` 1.25, no blur to help) and let go earlier and further
+  (`scrimExtent` 32); `AppBarTheme.scrim` takes any `Gradient`. Where the
+  material is liquid the variant gives way. The filled bar's layout is
+  kept, so switching the variant moves nothing.
+- **`SliverAppBar(overlapsContent:)` is a sliver with no extent**: the
+  next sliver starts under the bar, which still pins, floats or scrolls
+  away by the viewport's offset. Only the plain bar: a large one
   collapses by its extent.
 - **A sliver bar's scroll edge is a part of the bar, as tall as the
-  collapsed bar** (`_BarSlot.edge`), and the bar's clip reaches
-  the edge's overhang below it on glass. `Positioned.fill` over the full
-  expanded box showed only the edge's top once collapsed, cut on a line.
-  A picture is never kept behind a collapsed toolbar: `pinBackground`
-  (veiled, and on glass blurred) was taken out as a state nobody should
-  ship — a grey slab filled, nothing to stand on clear.
+  collapsed bar** (`_BarSlot.edge`), with the bar's clip reaching the
+  overhang on glass; a `Positioned.fill` over the expanded box is cut on
+  a line once collapsed. Never keep a picture behind a collapsed toolbar
+  (a `pinBackground` option was removed: grey slab or nothing to stand on).
 - **A scroll-driven bar is written at layout and read at paint**
   (`AppBarSurfaceBehavior.whenScrolled`, `SliverAppBar`): its listeners are
   render objects, never builders. A header's semantics merge into the
@@ -1738,77 +1419,61 @@ ticks only for a finger's changes, as the board and the wheel do.
   (`automaticallyImplyActions`, `impliedActions()` in `app_bar_layout.dart`).
 - **A `ListView` with no padding strips the vertical `MediaQuery` padding**
   for its children, so a widget inside that needs the bars' insets reads
-  them at `Scrollable.maybeOf(context, axis:)`'s context. `TextField`'s
-  default `scrollPadding` does (20 plus the top and bottom padding there),
-  so a focused field stops above a footer.
-- **`Transform.scale` in a test:** `getMaxScaleOnAxis` reads 1; read
-  `storage[0]`.
+  them at `Scrollable.maybeOf(context, axis:)`'s context (as `TextField`'s
+  default `scrollPadding` does).
 
 ### Routes, tabs, navigation
 
 - **`UnaPageRoute`'s back gesture drives the route's own controller.**
-  The swipe is iOS 26's: a finger from anywhere on the page, through a
-  `Listener` around the whole page (the outermost widget of the
-  transition), so anything on the page that drags sideways is deeper and
-  is asked first; a 20-point strip on top of it at the start edge
-  registers first and beats a scroller under it, as the screen-edge swipe
-  does on iOS. Both recognizers (`_BackSwipeRecognizer`) accept only
-  towards leaving and only past the slop (`onlyAcceptDragOnThreshold`:
-  alone in the arena a drag recognizer otherwise wins at pointer-down
-  and starts a user gesture — a Hero flight — on every tap). On a Mac the
-  mouse drags from the strip only, a native trackpad's pan-zoom from
-  anywhere, and in a browser, where a trackpad sends scroll signals,
-  `_handlePointerSignal` swipes on sideways scrolls, registers each with
-  the `PointerSignalResolver` so the browser does not go back through its
-  history too, and lets go 120 ms after the scrolling (momentum included)
-  stops. Under a swipe the page below moves on the linear secondary
-  animation, not the push's curve. In Safari on an iPhone the screen edge
-  is the browser's history swipe; nothing stops it, the page hears its
-  touch as well, and Safari animates it before telling the page, with a
-  `popstate` whose `hasUAVisualTransition` is true. `BrowserBack`
-  (`lib/src/utils/browser_back/`, internal) listens for that in the
+  The swipe is iOS 26's: from anywhere on the page, through a `Listener`
+  around the whole page, so anything that drags sideways is deeper and
+  asked first; a 20-point start-edge strip on top registers first and
+  beats a scroller under it. Both are `SwipeAwayRecognizer`s (see the
+  drawer above), which accept only towards leaving and only past the slop
+  (alone in the arena a drag recognizer otherwise wins at pointer-down and
+  starts a Hero flight on every tap). A Mac's mouse drags from the strip
+  only; trackpads as for the drawer. The page below moves on the linear
+  secondary animation. **In Safari on an iPhone the screen edge is the
+  browser's history swipe**, which nothing stops and which Safari animates
+  before telling the page (`popstate` with `hasUAVisualTransition`).
+  `BrowserBack` (`lib/src/utils/browser_back/`, internal) hears it in the
   capture phase: a page the history pops within a second leaves at once
-  (`UnaPageRoute.didPop` sets the controller to 0 *before* the pop, so
-  the pop itself finalizes the route); a swipe of the page's own under
-  way gives way (`_browserWentBack`); and when the page's own swipe has
-  already popped, the engine's `popRoute` for the same back is swallowed
-  by `BrowserBack.observer`, which `UnaApp` registers before
-  `WidgetsApp`'s (observers are asked in the order they were added) and
-  which waits a task on the web so the event's listeners have all run.
-  With go_router the history back is route information, which finds the
-  router already there. The transition is
-  drawn differently per phase (`_phase`). Android's
-  predictive back does not go through `TransitionRoute.handle*BackGesture`:
-  the route has its own `_pullController` and sets its first overlay entry
-  non-opaque while the page below shows. The swipe owns
-  the edge whenever the route can pop; a drawer's edge drag only when it
-  cannot, and `SwipeActions` leaves the first 20 points to it then.
-  `backGesture: false` turns it off. In the iOS Simulator's Safari the
-  first frame of a push can take seconds, and the Hero keeps the new
-  page offstage for it: a swipe then lands on the route's barrier.
+  (`UnaPageRoute.didPop` zeroes the controller *before* the pop), the
+  page's own swipe under way gives way (`_browserWentBack`), and when the
+  page's swipe has already popped, the engine's `popRoute` for the same
+  back is swallowed by `BrowserBack.observer` — which is why `UnaApp`
+  registers it before `WidgetsApp`'s (observers are asked in order).
+  Android's predictive back does not go through
+  `TransitionRoute.handle*BackGesture`: the route has its own
+  `_pullController` and makes its first overlay entry non-opaque while
+  the page below shows. The swipe owns the edge whenever the route can
+  pop; a drawer's edge drag only when it cannot, and `SwipeActions` leaves
+  the first 20 points to it then. `backGesture: false` turns it off.
 - **`UnaScrollBehavior` stretches on Android** (see "Testing" for what
   that does to finders).
-- **One tab list.** `TabBar<T>` (value-based, underline or segmented),
-  `Tabs<T>` (a tab bar over content) and `SegmentedControl<T>` all build
-  the internal `TabList` (`tab_list.dart`). `Tab`
-  is a data class, not a widget. The list is one Tab stop — only the
-  selected tab takes the focus, the others `skipTraversal` — and the arrows
-  move the selection. `SemanticsRole.tabBar` throws if a direct child is
-  not a tab, so a tooltip or label goes inside the tab's `MergeSemantics`.
-  A `Tabs` or `TabBar` controlled by `value` selects a tab only once the
-  parent's value names it, and **with a `value` and no `onChanged` (nor a
-  `controller`) it is inert**: its tabs are drawn disabled.
+- **One tab list.** `TabBar<T>`, `Tabs<T>` (a tab bar over content) and
+  `SegmentedControl<T>` all build the internal `TabList` (`tab_list.dart`);
+  `Tab` is a data class. The list is one Tab stop (the others
+  `skipTraversal`), and the arrows move the selection.
+  `SemanticsRole.tabBar` throws on a direct child that is not a tab, so a
+  tooltip goes inside the tab's `MergeSemantics`. A controlled `Tabs`/
+  `TabBar` selects a tab only once the parent's value names it, and **with
+  a `value` and no `onChanged` (nor a `controller`) it is inert**.
 - **`TabPages` is not a `PageView`**: one render object with the hidden
-  pages off stage, the drag divisor a page plus its gutter. A page's
-  builder context sits under the `TickerMode`/`Visibility` (a `Builder`),
-  and `swipePosition` is nulled in `dispose` only if non-null.
-  `TabsController<T>` is shared by a `TabBar` and a `TabBarView`.
-- `NavigationScaffold(layout:)` places a top bar, a bottom bar or a rail;
-  in the rail layout the rail is part of the scaffold's body and reads the
-  `MediaQuery` under it. The rail widget is the scaffold's own and is not
-  exported (the user found it a second `Sidebar`); `NavigationRailTheme`
-  still styles it. `BottomBarSurface` is the one
-  surface of the bottom bar and `Toolbar`.
+  pages off stage; a page's builder context sits under the
+  `TickerMode`/`Visibility`. `TabsController<T>` is shared by a `TabBar`
+  and a `TabBarView`.
+- **`NavigationScaffold` is a `Scaffold` whose navigation follows the
+  form factor**: `layout:` (`NavigationLayout.auto`, `bottomBar`, `topBar`,
+  `rail`). It passes `Scaffold`'s own slots through (`drawer`,
+  `endDrawer`, `floatingActionButton`, `banner`, `footer`, `bottomSheet`,
+  …), so it is never wrapped in a second scaffold. `showBottomBar: false`
+  hides the bottom bar for a screen that needs the whole height;
+  `bottomBarBuilder` must return the bar inside the same wrappers on every
+  page, or it loses its state. The rail is part of the body and is not
+  exported (it would be a second `Sidebar`); `NavigationRailTheme` styles
+  it. `BottomBarSurface` is the one surface of the bottom bar and
+  `Toolbar`.
 - `ListDetailLayout` on a phone is a nested `Navigator` under a
   `NavigatorPopHandler(enabled: detail != null)`.
 
@@ -1817,44 +1482,36 @@ ticks only for a finger's changes, as the board and the wheel do.
 - **One controller.** `PopoverController` drives popovers, context menus,
   tooltips and hover cards: `isOpen`, `open()`, `close()`, `toggle()`,
   `setOpen`, and `openAt(Offset)` for a global point (`position` is it,
-  null at the widget's own anchor). There is no `TooltipController` or
+  null at the widget's own anchor). There is no separate tooltip or
   context-menu controller.
 - **A sheet's presence is its route's animation.** `_SheetRoute` has a
   pass-through transition and the `Sheet` places itself; a dismissing drag
-  drives the route's controller. That controller is created with
-  `AnimationBehavior.preserve`: the default runs twenty times faster under
-  reduced motion, and the durations given are already the reduced ones.
-  Size between detents is a separate `SpringController`, and `_goTo` has
-  to unsettle it before changing the index. A drag that starts in the
-  content is handed between sheet and scroll in the scroll position
-  (`_SheetScrollPosition.applyUserOffset`/`goBallistic`), the pointer kind
-  taken from the drag's details. `SheetDetent.content` is measured by
-  laying the child out twice. `Sheet` is const, so its constructor's
+  drives the route's controller, created with `AnimationBehavior.preserve`
+  (the default runs twenty times faster under reduced motion, and the
+  durations given are already reduced). Size between detents is a
+  separate `SpringController`, which `_goTo` must unsettle before changing
+  the index. A drag that starts in the content is handed between sheet
+  and scroll in `_SheetScrollPosition` (`applyUserOffset`/`goBallistic`).
+  `SheetDetent.content` lays the child out twice. `Sheet` is const, so its
   asserts may not read `detents.length`. `showSheet`'s `builder` returns
   the `Sheet` (it may wrap it); `start`/`end` resolve against the opener's
-  `Directionality`; the route's page gets loose constraints.
-- **No x on a panel that can be dismissed otherwise.** A dialog, sheet,
-  popover, menu or toast that a tap outside, a drag, a swipe or Escape
-  dismisses has no close button; `Dialog.showCloseButton` and
-  `Sheet.showCloseButton` stay false by default and are for a panel shown
-  with `barrierDismissible: false` / `dismissible: false`. The apps
-  follow it too.
+  `Directionality`; the page gets loose constraints.
+- **No x on a panel that can be dismissed otherwise** (a tap outside, a
+  drag, a swipe or Escape): `Dialog.showCloseButton` and
+  `Sheet.showCloseButton` default to false and are for a panel shown with
+  `barrierDismissible: false` / `dismissible: false`. The apps follow it.
 - **Pickers change presentation by form factor in one place**, the
-  internal `PickerHost` (`picker.dart`): a popover on a desktop, a sheet on
-  a phone (`PickerPresentation` overrides it). Its sheet route is captured
-  inside the builder, and the builder runs again while the sheet leaves, so
-  a "showing" flag guards it. A picker's sheet is a `PickerSheet`: the
-  choices as its child, Cancel/Clear/Done as one row in `Sheet.actions`.
+  internal `PickerHost` (`picker.dart`): a popover on a desktop, a
+  `PickerSheet` on a phone (Cancel/Clear/Done as one row in
+  `Sheet.actions`; `PickerPresentation` overrides the choice). The builder
+  runs again while the sheet leaves, so a "showing" flag guards it.
   `autofocus` inside a `Popover(requestFocus: true)` never fires (the
   scope already has focus), hence `PickerFocusOnOpen`.
 - **Picker triggers are fields.** `DatePicker`, `DateRangePicker` and
-  `TimePicker` look like a text field by default — its decoration, padding,
-  height outside the decorator, value or placeholder text, focus ring — as
-  one button semantics node that opens from the keyboard; `variant:` (or
-  `DatePickerTheme`/`TimePickerTheme.buttonVariant`) makes the trigger that
-  button instead, and `size` applies to the button look only. A `Select`'s
-  value takes the text field's style in the foreground colour, its
-  placeholder the field's placeholder style.
+  `TimePicker` look like a text field by default, as one button semantics
+  node that opens from the keyboard; `variant:` (or the theme's
+  `buttonVariant`) makes the trigger a button, and `size` applies to the
+  button look only. A `Select`'s value takes the text field's style.
 - **The wheel paints and does not lay out.** `RenderWheel` listens to the
   `ViewportOffset` and paints rows with a quantised alpha edge fade.
   `Scrollable` keeps the physics object it was first given, so the row
@@ -1905,65 +1562,56 @@ ticks only for a finger's changes, as the board and the wheel do.
 
 - **A section's hairline is painted by the row**, from layout offsets
   (`ListDividerAnchor`, parent-data offsets, not `getTransformTo`).
-- A `ListTile` inside a `ListSectionScope` is different: section padding
-  and minimum height, a square highlight, a press that darkens, an inset
-  focus ring; disabled dims its colours, never an `Opacity`.
-  `ExpansionTile` re-scopes its heading and rows so the press fills meet
-  the card's corners. `SliverListSection` is the lazy one (`LicensePage`).
+- A `ListTile` inside a `ListSectionScope` takes section padding and
+  height, a square highlight, a darkening press and an inset focus ring;
+  disabled dims its colours, never an `Opacity`. `ExpansionTile` re-scopes
+  its rows so press fills meet the card's corners. `SliverListSection` is
+  the lazy one (`LicensePage`).
 - **The control tiles draw the real control** under `ExcludeSemantics`,
-  `ExcludeFocus` and `IgnorePointer`; the tile is the one control. Tests
-  tap the title. A `RadioListTile` takes only its `value`: like a `Radio`
-  it is a choice of the `UnaRadioGroup` around it (and asserts there
-  is one). The group takes a `child` (a `ListSection` of `RadioListTile`s)
-  as well as `items`, since its vertical `Wrap` hands its items an
-  unbounded width.
+  `ExcludeFocus` and `IgnorePointer`; the tile is the one control (tests
+  tap the title). A `RadioListTile` takes only its `value` and asserts an
+  `UnaRadioGroup` around it; the group takes a `child` (a `ListSection` of
+  tiles) as well as `items`, whose vertical `Wrap` gives unbounded width.
 - A swipe recognizer must refuse the directions it has no use for
   (`SwipeActions` overrides `hasSufficientGlobalDistanceToAccept` with the
-  signed distance), or it takes every vertical scroll. A trackpad pan is
-  not a pointer-down (`onPointerPanZoomStart`, `RefreshIndicator`).
+  signed distance, as `SwipeAwayRecognizer` does), or it takes every
+  vertical scroll. A trackpad pan is not a pointer-down
+  (`onPointerPanZoomStart`, `RefreshIndicator`).
 - `PageView.onPageChanged` fires for every page passed. An internal key
   is a private enum value, never a plain `ValueKey('row')`, which an app's
   own key can equal.
 - **`ReorderableListView` is a `Board` over one bare column**, a `part` of
-  the board library (`board.dart` → `reorderable_list_view.dart`), so it
-  lifts, tilts, makes way and lands on the board's springs and theme. Fix
-  shared behaviour in `board_state.dart`; the list overrides it through
-  hooks (`_ringsFocus`, `_moreItemActions`, its announcements).
-  `.builder` needs `itemId`. Its `onReorder(from, to)` counts `to` after
-  removal, like `BoardMove.toIndex`.
+  the board library (`reorderable_list_view.dart`). Fix shared behaviour
+  in `board_state.dart`; the list overrides it through hooks
+  (`_ringsFocus`, `_moreItemActions`, its announcements). `.builder` needs
+  `itemId`; `onReorder(from, to)` counts `to` after removal, like
+  `BoardMove.toIndex`.
 
 ## Toasts, button groups, the stepper
 
-- **One `Toaster` around the navigator** (`UnaApp` puts it inside its
-  `builder`, so what the builder inherits the toasts inherit).
-  `Toaster.of(context).show(Toast(...))` returns an id for `update`,
-  `dismiss`, `dismissAll`. The stack is laid out once and every movement —
-  stacking, expanding, entrance, exit, swipe — is a paint-time transform
-  from springs (`RenderToastStack`). A toast past `maxVisible` is not
-  painted, hit-tested or in the semantics tree. Removal happens from the
-  fade controller's status listener, and an exit uses `animateBack`.
-  Each toast's box is 8 larger for its focus ring. There is no close
-  button: every pointer kind swipes (a mouse and a trackpad too), and F6
-  gives a toast with no control the focus itself (its node is
-  `canRequestFocus` only while it has it), with `DismissShortcut` around
-  that node, not inside it, so Escape reaches it.
+- **One `Toaster` around the navigator** (inside `UnaApp`'s `builder`, so
+  toasts inherit what the builder does). `Toaster.of(context).show(Toast(...))`
+  returns an id for `update`, `dismiss`, `dismissAll`. The stack is laid out
+  once and every movement is a paint-time transform from springs
+  (`RenderToastStack`); a toast past `maxVisible` is not painted,
+  hit-tested or in the semantics tree. Removal happens from the fade
+  controller's status listener; an exit uses `animateBack`. Each box is 8
+  larger for its focus ring. No close button: every pointer kind swipes.
 - Toasts are outside every route's focus scope: F6 (`Toaster.shortcut`)
-  moves the focus to them, and leaving gives it back with
-  `unfocus(disposition: UnfocusDisposition.previouslyFocusedChild)`. The
-  pan recognizer eats its slop (36 on touch), so the 48-point swipe
-  threshold is measured after it. A status icon is moved towards the ink
-  until it reaches 3:1 (`_toastIconColor`). `ToasterTheme.width` must stay
-  finite (a `lerpDouble` of infinities is NaN). Never `await
-  toaster.dismiss()` in a widget test.
-- **Button groups.** `ButtonGroupScope.join` squares the inner corners of
-  all six borders, and a non-first child's leading side is width 0 with
-  that width added to the border's padding: neighbours must not overlap,
-  or a translucent hairline doubles. The first control built under a
-  child claims its place, and the focused child is painted last. A
-  control replaced by one of another type is still mounted (deactivated)
-  while its successor builds, so `Element.mounted` cannot tell a stale
-  claim from a live one: `ButtonGroupScope` frees a claim in its
-  element's `removeDependent`, which `Element.deactivate` calls.
+  moves the focus to them (a toast with no control takes it itself, with
+  `DismissShortcut` around its node so Escape reaches it), and leaving
+  gives it back with `UnfocusDisposition.previouslyFocusedChild`. The
+  48-point swipe threshold is measured after the pan slop. A status icon
+  is moved towards the ink until 3:1 (`_toastIconColor`).
+  `ToasterTheme.width` must stay finite (a `lerpDouble` of infinities is
+  NaN). Never `await toaster.dismiss()` in a widget test.
+- **Button groups.** `ButtonGroupScope.join` squares the inner corners, and
+  a non-first child's leading side is width 0 with that width added to its
+  padding (overlapping neighbours double a translucent hairline). The
+  first control built under a child claims its place; the focused child
+  is painted last. A replaced control is still mounted while its successor
+  builds, so a claim is freed in the scope element's `removeDependent`
+  (called by `Element.deactivate`), not by checking `mounted`.
 - `Button(loading:)` wraps the label only once it has been loading
   (`_hasLoaded`), so the label is not re-parented each time loading ends.
 - `Stepper` draws two half-lines per connector on one spring, and builds
@@ -1975,14 +1623,12 @@ ticks only for a finger's changes, as the board and the wheel do.
 `UnaTable` is the grid; `DataTable` adds sorting, filtering, paging and
 selection over a `DataTableController<T>`. `DataTableController.remote(
 pageSize:, onPageRequested:, ...)` serves rows it does not hold: the
-callback gets a `DataTablePageRequest` (page, size, sort, query, offset) and
-returns a `DataTablePage` (`rows`, optional `rowCount`). The count arrives
-with the page, never through a setter, so an answer overtaken by a newer
-request is dropped together with its count. The first page is asked for
-when the first listener attaches, not at construction, and a source that
-answers synchronously during a build is applied after the frame. While a
-page loads, skeleton rows stand in with one "Loading rows" announcement;
-a failure shows a message and "Try again" (`errorBuilder`). `rows=` and
+callback gets a `DataTablePageRequest` and returns a `DataTablePage`
+(`rows`, optional `rowCount`). The count arrives with the page, never
+through a setter, so an overtaken answer is dropped with its count. The
+first page is asked for when the first listener attaches; a synchronous
+answer during a build is applied after the frame. Skeleton rows stand in
+while loading; a failure shows "Try again" (`errorBuilder`). `rows=` and
 `filter=` assert on a remote controller (`data_table_remote_test.dart`).
 
 ## The board
@@ -1998,83 +1644,69 @@ parent that refuses, sorts or applies late is still animated correctly.
   so a critically damped one never overshoots however long the frame.
 - Neighbours make way by a paint-only translation in `_RenderBoardSlot`;
   nothing is laid out while a slot opens. The drop index compares the card's
-  centre with the middle of the span each neighbour covers above and below
-  the slot, so it depends on the pointer alone and never flickers.
+  centre with the middle of the span each neighbour covers, so it depends
+  on the pointer alone and never flickers.
 - A list change is animated by FLIP resolved **in paint**: `didUpdateWidget`
-  records where each mounted item is drawn and marks it for repaint, and the
-  slot's `paint` works out the offset that keeps it there. A post-frame
-  callback would be one frame late (a jump); paint may not call
-  `markNeedsPaint`, so it writes the field directly.
+  records where each item is drawn and marks it for repaint, and the
+  slot's `paint` works out the offset that keeps it there (a post-frame
+  callback is a frame late; paint may not call `markNeedsPaint`, so it
+  writes the field directly).
 - After a drop that moved something, the shift targets are **not** reset
-  until the frame after `onMove`; resetting them first sends every neighbour
-  the wrong way for one frame. For the same reason a flying card does not
-  land in the tick before the parent has rebuilt (`holdFrames`).
+  until the frame after `onMove` (first sends every neighbour the wrong way
+  for a frame), and a flying card does not land before the parent has
+  rebuilt (`holdFrames`).
 - Recognizers are owned by the board, not the item, so a drag survives its
-  item scrolling out of a lazy list; the dragged or focused slot is also
-  kept alive. A kept-alive sliver child has a **zero** paint transform and
-  its `SliverMultiBoxAdaptorParentData` sits a few wrappers above the slot,
-  so `_box` walks up to find `keptAlive` — reading its position otherwise
-  yields NaN and a semantics assertion.
-- `MultiDragGestureRecognizer` accepts on pointer-down when nothing else is
-  in the arena; `_SlopPointerState` keeps the starter and waits for the slop
-  anyway, or a click lifts the card. The mouse slop equals the pan slop on
-  purpose: the board's listener is deepest, so at the same distance it beats
-  a `SelectionArea` around it (the docs pages).
+  item scrolling out of a lazy list; the dragged or focused slot is kept
+  alive. A kept-alive sliver child has a **zero** paint transform, so
+  `_box` walks up to the `SliverMultiBoxAdaptorParentData` to check
+  `keptAlive` — reading its position otherwise yields NaN and a semantics
+  assertion.
+- `MultiDragGestureRecognizer` accepts on pointer-down when alone in the
+  arena; `_SlopPointerState` waits for the slop anyway, or a click lifts
+  the card. The mouse slop equals the pan slop on purpose, so the deepest
+  listener (the board's) beats a `SelectionArea` around it.
 - **Lifted copies are overlay children of the board**, built by one
-  `OverlayPortal` (`_ProxyLayer`), not overlay entries. They are painted
-  right above the board's own route — under a dialog or a page opened over
-  it, where an entry in the root overlay stayed frozen on top — and inherit
+  `OverlayPortal` (`_ProxyLayer`), not overlay entries: painted right above
+  the board's own route (so under a dialog opened over it) and inheriting
   what the board inherits. The layer excludes focus, selection and
-  semantics: a copy is a picture. The portal may not be shown, hidden or
-  rebuilt while the tree is building or being laid out, so `_syncPortal`
-  defers to post-frame, and a card the parent moved to another column by
-  itself is still hidden at once (`_pendingFlights`) and takes off after
-  the frame.
+  semantics: a copy is a picture. The portal may not change while the tree
+  builds or lays out, so `_syncPortal` defers to post-frame, and a card the
+  parent moved by itself is hidden at once (`_pendingFlights`) and takes
+  off after the frame.
 - **Nothing is set in motion off stage.** `_onStage` is `TickerMode` enabled
-  *and* `Visibility.of` (a hidden `IndexedStack` child keeps its tickers).
-  Going off stage, and the app going to the background, calls `_settle()`:
-  the held item is put back, flights end, shifts are zeroed and the drag's
-  end is reported. A copy left in the air would hang over whatever is shown
-  instead and finish its flight long after the drop.
+  *and* `Visibility.of`. Going off stage or to the background calls
+  `_settle()`: the held item is put back, flights end, shifts are zeroed
+  and the drag's end is reported, or a copy hangs over whatever is shown.
 - **Slot and item are separate widgets.** `_BoardSlot` is the list's child
-  (keep-alive, shift, FLIP); `_BoardItem` is built inside it under a
+  (keep-alive, shift, FLIP); `_BoardItem` is built in it under a
   board-owned `GlobalKey` per id (`_itemKey(id)`), so an item that changes
-  column is re-parented with its state and its keyboard focus. There is no
-  refocusing step, and none should come back.
-- `_RenderProxy` is a repaint boundary whose layer *is* the transform: a
-  new position updates that layer and paints nothing again. Do not wrap the
-  copy in anything that changes with its state, or it repaints every frame
-  of a drag.
-- A slot created wanting to be kept alive can only tell the list after the
-  frame; until then `_wishPending` keeps `updateKeepAlive()` from
-  withdrawing the wish, which `AutomaticKeepAlive` asserts on.
-- An item whose copy is in the air is not a Tab stop. A traversal key in an
-  item that a lazy list keeps alive off screen first scrolls it into view
-  (`_showItem`): a kept-alive child has no position, and the focus
-  traversal's own scroll-to-reveal throws.
-- `canMove`, `canAccept` and `limit` are the app's code and a pointer
-  reports many times a frame: they are asked when the target changes, after
-  a rebuild and once more at the drop, not on every event. A drop the rules
-  no longer allow is not reported.
-- A `Card` inside a board is themed through a `Theme` override cached per
-  `ThemeData` in an `Expando` (`ThemeData.copyWith` re-runs the factory).
+  column keeps its state and keyboard focus. There is no refocusing step,
+  and none should come back.
+- `_RenderProxy` is a repaint boundary whose layer *is* the transform. Do
+  not wrap the copy in anything that changes with its state, or it
+  repaints every frame of a drag.
+- Until the frame after a slot is created, `_wishPending` keeps
+  `updateKeepAlive()` from withdrawing its keep-alive wish
+  (`AutomaticKeepAlive` asserts on that).
+- An item whose copy is in the air is not a Tab stop. A traversal key in a
+  kept-alive item off screen first scrolls it into view (`_showItem`): it
+  has no position, and the traversal's own scroll-to-reveal throws.
+- `canMove`, `canAccept` and `limit` are asked when the target changes,
+  after a rebuild and at the drop, not on every pointer event. A drop the
+  rules no longer allow is not reported.
 - The landing pop is one spring given a push found by bisection so the scale
-  reaches `landScale` and comes back once (`_Spring.kickThrough`); a bouncy
-  spring alone moves a 3% lift by a fraction of a pixel.
-- It needs bounded width and height (it throws a `FlutterError` that says
-  so); `shrinkWrap: true` makes columns as tall as their items and
-  auto-scrolls the enclosing vertical scrollable instead.
+  reaches `landScale` and comes back once (`_Spring.kickThrough`).
+- It needs bounded width and height (it throws saying so); `shrinkWrap:
+  true` makes columns as tall as their items and auto-scrolls the
+  enclosing vertical scrollable instead.
 - Tests: find a column with
   `'${w.runtimeType}'.startsWith('_BoardColumnView')`; never
   `await controller.showColumn()` in a widget test (it completes only as
-  frames are pumped); layout tests need a real font, as elsewhere.
-  `board_regression_test.dart` holds what review found (state that must
-  survive a change around it, moves that must be refused, copies that must
-  not outlive their moment) and
-  `board_fuzz_test.dart` runs seeded random sessions (drags, keys, lists
-  changed underneath, the board hidden, covered and backgrounded) that fail
-  on any exception, on a copy left over at rest and on a board that never
-  rests — keep every seed that finds something.
+  frames are pumped); layout tests need a real font.
+  `board_regression_test.dart` holds what review found, and
+  `board_fuzz_test.dart` runs seeded random sessions that fail on any
+  exception, a copy left over at rest or a board that never rests — keep
+  every seed that finds something.
 
 ## The chat list and streaming text
 
@@ -2094,35 +1726,28 @@ through one (`animateSize`, `ChatBubbleTheme.sizeSpring`).
   in, so the messages above glide instead of jumping; a removed message
   stays built, with `ChatListItem.isLeaving`, until its height is gone. The
   wrappers are the same moving or at rest, so a message keeps its state.
-- `_RenderChatSliverList` subclasses `RenderSliverList` for three things a
-  plain one cannot do. **Hold still:** once the reader has scrolled back it
-  remembers the topmost child in view and, when a layout moves that child,
-  answers with a `scrollOffsetCorrection` in the same layout — scroll
-  anchoring, with no frame that shows the jump. **Pin the end:** a lazy
-  list only guesses the height of what it has not built, and on finding
-  the guess wrong it moves the scroll offset rather than what is on
-  screen; at offset zero that is backwards, so the correction is not
-  passed on and the list is laid out again until it starts at its start.
-  **`ChatListAlignment.top`:** a reversed list that does not fill its
-  viewport sits at the bottom, so the sliver claims the rest and paints
-  its children that much higher.
+- `_RenderChatSliverList` subclasses `RenderSliverList` for three things.
+  **Hold still:** once the reader has scrolled back, a layout that moves
+  the topmost child in view answers with a `scrollOffsetCorrection` in the
+  same layout. **Pin the end:** a lazy list corrects a wrong height guess
+  by moving the scroll offset, which at offset zero is backwards, so the
+  correction is not passed on and the list is laid out again.
+  **`ChatListAlignment.top`:** the sliver claims the rest of a viewport it
+  does not fill and paints its children that much higher.
 - The jump-to-latest button listens to `ScrollMetricsNotification`:
-  content that grows under a viewport nobody is scrolling changes the
-  metrics without a scroll notification.
+  content growing under an idle viewport sends no scroll notification.
 - `SpringSize` never animates the first layout, a change of the
-  *constraints* (a window resize is followed rigidly) or a change within
-  `rigidDistance` on an axis. The last is how text that widens a few pixels
-  a frame is kept from being smoothed twice while a new line still takes
-  the spring.
+  *constraints* (a resize is followed rigidly) or a change within
+  `rigidDistance` on an axis (so text widening a few pixels a frame is not
+  smoothed twice).
 - `StreamingText` **lays out all the text that has arrived, sizes itself to
-  the revealed part and paints through clips.** A line already showing is
-  never broken differently by what is revealed after it, and a frame of the
-  reveal costs no text layout. The reveal counts grapheme clusters. The
-  engine refuses a string with half a surrogate pair, and a chunk boundary
-  can leave one: a trailing high surrogate is held back and any other
-  orphan replaced (`_wellFormed`). Complete and fully revealed, it becomes a
-  plain `Text` in the same style, selectable and free. It has no `maxLines`
-  or `softWrap`.
+  the revealed part and paints through clips**, so a showing line never
+  rebreaks and a frame of the reveal costs no layout. The reveal counts
+  grapheme clusters. A chunk boundary can leave half a surrogate pair,
+  which the engine refuses: a trailing high surrogate is held back and any
+  other orphan replaced (`_wellFormed`). Complete and fully revealed, it
+  becomes a plain `Text` in the same style. It has no `maxLines` or
+  `softWrap`.
 - Tests: an entering message has no height in its first frames, so finders
   need `skipOffstage: false`; the extent of a lazy list is a guess until
   its far end is built, so reaching the start takes
@@ -2145,86 +1770,69 @@ through one (`animateSize`, `ChatBubbleTheme.sizeSpring`).
 layer (`ChartInteraction`) — is in `chart_support.dart`, not exported.
 
 - **Painted, not built.** The entrance and a change of data run one
-  `SpringController` from 0 to 1, and the painter lerps from the values
-  (and the value range) on screen when the change began to the new ones;
-  a frame of either repaints the chart's `RepaintBoundary` and builds
-  nothing (`chart_test.dart` counts). A new change snapshots the values
-  where they are, so an interrupted move continues from there.
-  `ChartSeries` and `ChartSegment` compare by value: a parent that
-  rebuilds with an equal new list starts nothing.
+  `SpringController` from 0 to 1, the painter lerping from the values (and
+  range) on screen when the change began; a frame repaints the chart's
+  `RepaintBoundary` and builds nothing (`chart_test.dart` counts). A new
+  change snapshots the values where they are. `ChartSeries` and
+  `ChartSegment` compare by value, so an equal new list starts nothing.
 - **The tooltip glides by layout.** `ChartTooltipLayer` is a
-  `CustomSingleChildLayout` whose delegate relayouts on two springs; it is
-  a sibling *over* the painter in the chart's own `Stack`, not a portal,
-  so the popover `Surface` (glass in `fluid`, Liquid Glass where active)
-  blurs the chart under it. A consequence: a parent that clips (a
-  `ClipRRect`) clips the tooltip too. Off to the side when it fits, above
-  or below the point when the chart is narrower than the tooltip.
+  `CustomSingleChildLayout` relaid out on two springs, a sibling *over* the
+  painter in the chart's own `Stack`, not a portal, so the popover
+  `Surface` blurs the chart under it — and a clipping parent clips it too.
 - **Logical coordinates, mirrored once.** Geometry is computed left to
-  right; the painter mirrors the canvas for RTL and places the text
-  afterwards, unmirrored, with its alignment flipped. Hit-testing mirrors
-  the pointer the same way, and Left/Right step visually.
-- **Size.** A chart fills a bounded width (it asserts on an unbounded
-  one) and takes `ChartTheme.height` unless its height is *tight*: a
-  loose height (under an `Align`) would otherwise make it as tall as the
-  screen. A donut is square on the same rule; a sparkline keeps
-  `sparklineSize` unless held to one.
+  right; the painter mirrors the canvas for RTL and places text afterwards,
+  unmirrored, alignment flipped. Hit-testing mirrors the pointer the same
+  way; Left/Right step visually.
+- **Size.** A chart fills a bounded width (it asserts on an unbounded one)
+  and takes `ChartTheme.height` unless its height is *tight* (a loose
+  height would make it screen-tall). A donut is square by the same rule; a
+  sparkline keeps `sparklineSize`.
 - **Keys.** Tab in shows the first point; arrows, Home and End step;
-  Escape is handled only while a point is shown, so it still reaches a
-  dialog around the chart. Semantics are one adjustable node: `value` is
-  the point (or a summary), with `increasedValue`/`decreasedValue`, as
-  Flutter requires both or neither.
-- **A donut's gaps are gaps**, parallel-edged and cut out of each segment
-  (`donutSegmentPath`, with corner circles tangent to the edges and
-  arcs), not strokes in the background colour, which would show on a
-  translucent card.
+  Escape is handled only while a point is shown. Semantics are one
+  adjustable node with `value` and `increasedValue`/`decreasedValue`.
+- **A donut's gaps are gaps**, cut out of each segment (`donutSegmentPath`),
+  not strokes in the background colour, which would show on a translucent
+  card.
 
 ## The sidebar component
 
-- `SidebarScaffold` owns the responsive behaviour; `Sidebar` carries
-  the configuration (`side`/`variant`/`collapsible`) and renders the panel.
-  Descendants read `SidebarScope.of(context)` for the collapsed state —
-  that is how menu buttons shrink to squares and sub-menus vanish in the
-  icon rail.
+- `SidebarScaffold` owns the responsive behaviour and takes the page as
+  `body:`; `Sidebar` carries the configuration (`side`/`variant`/
+  `collapsible`) and renders the panel. Descendants read
+  `SidebarScope.of(context)` for the collapsed state — that is how menu
+  buttons shrink to squares and sub-menus vanish in the icon rail.
 - **Both collapse modes keep content laid out at the expanded width** inside
-  an `OverflowBox` and let the animated container clip it — that is what CSS
-  `overflow-hidden` does, and it is why a header that is a plain `Row` (logo +
-  gap + label) truncates instead of throwing a RenderFlex overflow. Offcanvas
-  anchors the box to the inner edge so the panel slides off; the icon rail
-  anchors it to the start.
-- Because the parent no longer narrows, the icon rail's square is the menu
-  button's own doing: it animates an explicit width to `collapsedWidth −
-  group padding` (48−16 = 32 = `px(8)+icon(16)+px(8)`) inside an
-  `Align(start, heightFactor: 1)`. Every fixed-width part of its row — the
-  icon-label gap, the trailing badge — animates to zero on the *same*
-  timeline, because anything that disappears instantly (or stays fixed) makes
-  the row's minimum width overflow mid-animation in one direction or the
-  other.
+  an `OverflowBox` and let the animated container clip it (CSS's
+  `overflow-hidden`), so a plain `Row` header truncates instead of
+  overflowing. Offcanvas anchors the box to the inner edge; the icon rail
+  to the start.
+- The icon rail's square is the menu button's own doing: it animates an
+  explicit width to `collapsedWidth − group padding` (48−16 = 32) inside an
+  `Align(start, heightFactor: 1)`, and every fixed-width part of its row
+  (icon-label gap, trailing badge) animates to zero on the *same* timeline,
+  or the row's minimum width overflows mid-animation.
 - The mobile sheet is imperative: the scaffold listens to the controller and
-  pushes/pops a `Sheet` with `scrollable: false` — the sheet's own scroll
-  view hands the sidebar's `Expanded` column unbounded height, and the crash
-  surfaces as a misleading `mouse_tracker` assertion. `isMobileOpen`
+  pushes/pops a `Sheet(draggable: true, scrollable: false)` — the sheet's
+  scroll view would hand the sidebar's `Expanded` column unbounded height,
+  surfacing as a misleading `mouse_tracker` assertion. `isMobileOpen`
   (`openMobile()`/`closeMobile()`) and `isOpen` (`open()`/`close()`) are
   independent, as in the reference. Growing past the breakpoint pops the
-  sheet (post-frame, from `didChangeDependencies`), matching the reference
-  unmounting its mobile branch.
+  sheet (post-frame, from `didChangeDependencies`).
 - A `Sidebar` with no `SidebarScaffold` above it hosts its own
   `SidebarScope`, so it can be a `Scaffold.drawer`.
-- **The drawer route outlives the scaffold's State**, and its builder re-runs
-  on every MediaQuery change — so `_showMobileSheet` captures everything the
-  builder needs (controller, sidebar, collapsed width) instead of reading
-  `this.widget`/`this.context`, which are gone after unmount. The route
-  itself is captured via `ModalRoute.of` in the builder: closing goes through
-  it (`pop` when current, `removeRoute` when covered — never a blind
-  `Navigator.pop`), and `dispose` removes an orphaned drawer post-frame.
-- `SidebarScaffold.borderRadius` clips the whole scaffold; it exists for
-  embedding in rounded containers (the docs demos), where the sidebar's
-  square surface would otherwise cover the host's corners.
+- **The drawer route outlives the scaffold's State**, and its builder
+  re-runs on every MediaQuery change, so `_showMobileSheet` captures what
+  the builder needs instead of reading `this.widget`/`this.context`. The
+  route, captured via `ModalRoute.of`, is closed with `pop` when current
+  and `removeRoute` when covered — never a blind `Navigator.pop` — and
+  `dispose` removes an orphaned drawer post-frame.
+- `SidebarScaffold.borderRadius` clips the whole scaffold, for embedding in
+  rounded containers (the docs demos).
 - Sidebar metrics vary per style through `sidebarItemHeight`/`Sm`/`Lg` and
-  `sidebarItemPaddingX`/`sidebarSubItemPaddingX` tokens; radius reuses
-  `itemRadius`, the group label reuses the `overline` role, button text the
-  `body` role. The floating/inset surface radius is the popover radius capped
-  at the 2xl step (`_sidebarSurfaceRadius`), which matches all styles within
-  2px without a dedicated token.
+  `sidebarItemPaddingX`/`sidebarSubItemPaddingX`; radius reuses
+  `itemRadius`, the group label the `overline` role, button text `body`.
+  The floating/inset surface radius is the popover radius capped at 2xl
+  (`_sidebarSurfaceRadius`), within 2px of every style.
 
 ## The example app
 
@@ -2239,15 +1847,22 @@ page, so a full-screen route a docs example pushes covers the page (and
 on a phone the page's bars) but not the docked editor, nor on a desktop
 the window's top bar.
 
-**Demo**, the social-network app that replicates the designs the default
-look was measured from (it was "Strand", in `example/lib/strand/`), is its
-own repository, [`una_demo`](https://github.com/vlidholt/una_demo),
-with its own Pages site, CI and `CLAUDE.md` holding the rules its screens
-follow. It depends on this package from git, so a breaking change here
-breaks it on its next `flutter pub upgrade`: run its suite against a local
-checkout before changing public API it uses. The docs introduction links
-to it, and the images the docs examples show (`example/assets/images/`)
-come from it.
+**The demo apps.** Five whole apps built on the package, each its own
+repository in the `serverpod` organisation, checked out beside this one
+(this checkout's directory is `una`; theirs
+`/Users/viktor/Projects/una_<name>`) and live at
+`https://docs.serverpod.dev/una_<name>/`: `una_social`, `una_cowork`
+(boards), `una_banking`, `una_dating` and `una_scaffolding` (every way a
+`Scaffold` frames a screen, with live toggles; nothing links to it). The
+showcase links the first four (`example/lib/showcase/showcase_demos.dart`).
+Each has its own CI and a `CLAUDE.md` with the rules its screens follow.
+They take `una` from git (`main`, pinned by their locks), with a gitignored
+`pubspec_overrides.yaml` for a local checkout, so a breaking change here
+breaks them on their next `flutter pub upgrade una`: run their suites
+against a local checkout before changing public API they use. The legacy
+Demo app (`vlidholt/una_demo`, local `/Users/viktor/Projects/finesse_demo`)
+still depends on the pre-rename package; `fluid` and the docs' example
+images (`example/assets/images/`) come from its designs.
 
 ### The component library
 
@@ -2257,21 +1872,18 @@ come from it.
 - **The code shown is the code that runs.** Each example is one standalone
   widget file under `lib/docs/examples/<slug>/<id>.dart`, bundled as an
   *asset* (one pubspec entry per directory — asset dirs are non-recursive)
-  and loaded with `rootBundle` by `CodeBlock.asset`. Adding an example means:
-  widget file + `ComponentExample` in `docs/pages/<slug>.dart` + the pubspec
-  entry if the directory is new. Guide pages embed examples in their prose
-  with `DocExample` instead. `example/test/docs_new_pages_test.dart` builds
-  every page at desktop and phone width and checks every example file is
-  registered, bundled and on disk.
+  and loaded by `CodeBlock.asset`. Adding one means: widget file +
+  `ComponentExample` in `docs/pages/<slug>.dart` + the pubspec entry if the
+  directory is new; guide pages use `DocExample` in their prose.
+  `example/test/docs_new_pages_test.dart` builds every page at both widths
+  and checks every example is registered, bundled and on disk.
 - **A component page is registered twice**: in `componentDocs` (flat,
-  alphabetical — the skills generator reads it) and in one category of
-  `componentCategories`, which is what the sidebar folds (one fold per
-  category, open on the page's own) and the overview shows (a section of
-  cards per category; rows of a list on a phone).
+  alphabetical; the skills generator reads it) and in one category of
+  `componentCategories` (the sidebar's folds and the overview's sections);
   `example/test/docs_categories_test.dart` fails on a page in no category
-  or in two. On a phone the sidebar is a sheet whose route keeps the
-  `Sidebar` it opened with, so the docs sidebar's content listens to the
-  screen's state (`_sidebarRevision`) rather than being rebuilt from above.
+  or two. On a phone the sidebar is a sheet whose route keeps the
+  `Sidebar` it opened with, so its content listens to the screen's state
+  (`_sidebarRevision`) rather than being rebuilt from above.
 - Slugs, example ids and directory names use the widget's current name
   (`text_field`, not `input`); a half-renamed page shows "Missing source
   asset" in its Code tab.
@@ -2281,16 +1893,14 @@ come from it.
   snippet share), highlighted by `syntax_highlight`, whose grammar loads
   in `main()` via `CodeHighlighter.ensureInitialized()` **before** `runApp`.
 - `skills/una-overview/components/*.md` are generated from the docs
-  pages by `dart run scripts/generate_skills.dart`. It takes the component
-  pages from `componentDocs` in `docs/registry.dart` (each found by its
-  `final xDoc = ComponentDoc(` declaration), deletes pages that left the
-  registry, and requires every guide page in the registry to have an
-  entry in its `guidePages` map naming the hand-written guide that covers
-  it. It also fails on a `.md` link that goes nowhere and on a component
-  page `SKILL.md` does not link. `--check` changes nothing and exits 1
-  when a page is stale, and `test/scripts/generate_skills_test.dart` runs
-  it, so **changing a docs page's text without regenerating fails the
-  root suite**, as does adding a guide page without a `guidePages` entry.
+  pages by `dart run scripts/generate_skills.dart`, from `componentDocs` in
+  `docs/registry.dart` (each page found by its `final xDoc = ComponentDoc(`
+  declaration). Every guide page needs an entry in the script's
+  `guidePages` map naming the hand-written guide that covers it; a dead
+  `.md` link or a component page `SKILL.md` does not link fails it.
+  `test/scripts/generate_skills_test.dart` runs it with `--check`, so
+  **changing a docs page's text without regenerating fails the root
+  suite**.
 - `example/test_driver/app.dart` wraps `main()` in
   `enableFlutterDriverExtension()`; run with
   `flutter run -t test_driver/app.dart` to drive the app from tooling
@@ -2312,119 +1922,80 @@ come from it.
   Color (a palette's swatch, or any colour as a seed) and Neutral (the
   greys' colour, `NeutralPreset` or any). `const ThemeEditorConfig()` must
   build to exactly the package default `ThemeData` with Geist — a test
-  holds that. The five old presets live on as test fixtures
-  (`example/test/theme_fixtures.dart`), for the export and contrast tests
-  that want rich configurations.
-- Style overrides (glass, layout, bottom bar) are applied as
-  `baseStyle.copyWith(...)`. `StyleTokens.copyWith` carries an override to
-  the phone metrics only where they equalled the desktop ones; page margin
-  and card padding differ per form factor, so the editor scales each
-  separately and passes `mobile:` explicitly. Derived styles are cached per
-  configuration: building the same configuration twice must give `==`
-  themes, or every rebuild of the shell is a theme change (see "Theme
-  equality is load-bearing").
-- **The app opens on the showcase** (`example/lib/showcase/`). Its
-  destinations are `AppSection`'s (`appSectionProvider`): Showcase,
-  Introduction and Components. The last two are one docs browser: the
-  selected one follows the page shown (a guide → Introduction, the
-  overview or a component → Components, reported by
-  `ComponentsScreen.onSectionChanged`), and selecting one whose part the
-  browser is not showing opens its first page — the introduction, or the
-  overview with the sidebar scrolled to the Components group
-  (`ComponentsScreen.section`, acted on in `didUpdateWidget`); one it is
-  showing keeps the page. An `IndexedStack` keeps the showcase and the
-  browser, the hidden one under `TickerMode(false)`; the docs browser is
-  inset by the bars, `_UnderBars`, as it does not inset itself. The editor
-  opens by itself in a window at least 1100 wide. Tests start on the
-  introduction with the editor closed: `pumpApp` sets `initialAppSection`
-  and `openEditorOnDesktop` (and puts them back).
-- **Where the bar is follows the page's layout.** A desktop layout at its
-  own size has the destinations in the *shell's* top bar: an `AppBar`
-  with `maxWidth: double.infinity` in a `Scaffold` around the page and
-  the panel, so it spans the window, logo at the leading edge and
-  settings at the trailing one, editor open or not, and lies over both
-  (the page under it, told by the scaffold's padding). A phone layout,
-  and a desktop one pinned on a page too narrow for it (scaled), keep
-  their bars in the page — `ComponentsSection`'s `NavigationScaffold`,
-  told by the `ShellBar` inherited widget above the page's navigator to
-  show none while the shell shows its bar. The shell's `Scaffold` is
-  there with no bar too, so the page keeps its place in the tree; it does
-  not resize for the keyboard (the page's own scaffolds do).
-- **Palettes** (`ColorPalette`): eighteen in Tailwind's order (Slate,
-  Graphite, then red to rose), seven built-in schemes and eleven seeds
-  (Tailwind's 600 shades) for `ColorScheme.fromSeed`, offered as the Color
-  row's swatches; a swatch is the light primary, so Graphite shows dark; `seed`
-  stands in for `colors` when set, and `neutral` makes the scheme a seeded
-  one too (from the scheme's own primary when no seed is set). A colour
-  or a style field set back to the value it has without the edit is no
-  edit (`withColor`/`withStyleValue` drop it), so nothing shows as changed.
-  The panel's chrome has Liquid Glass off: in a browser on a Mac the
-  segmented controls and sliders were glass capsules among the rows.
+  holds that. Rich configurations for the export and contrast tests are
+  test fixtures (`example/test/theme_fixtures.dart`).
+- Style overrides are applied as `baseStyle.copyWith(...)`; page margin and
+  card padding differ per form factor, so the editor scales each and
+  passes `mobile:` explicitly (see `StyleTokens.copyWith` under "Flutter
+  gotchas"). Derived styles are cached per configuration: the same
+  configuration must build `==` themes (see "Theme equality is
+  load-bearing").
+- **The app opens on the showcase** (`example/lib/showcase/`); the
+  destinations are `AppSection`'s (Showcase, Introduction, Components —
+  the last two one docs browser whose section follows the page shown,
+  `ComponentsScreen.onSectionChanged`/`.section`), kept in an
+  `IndexedStack`. The editor opens by itself in a window at least 1100
+  wide. Tests start on the introduction with the editor closed (`pumpApp`
+  sets `initialAppSection` and `openEditorOnDesktop`, and puts them back).
+- **Where the bar is follows the page's layout**: a desktop layout at its
+  own size has the destinations in the *shell's* full-width top bar; a
+  phone layout (or a pinned one too wide for the page) keeps its bars in
+  the page's `NavigationScaffold`, told by the `ShellBar` inherited widget
+  to show none while the shell shows its own.
+- **Palettes** (`ColorPalette`): eighteen in Tailwind's order — the seven
+  built-in schemes and eleven seeds (Tailwind's 600 shades) for
+  `ColorScheme.fromSeed`; `seed` stands in for `colors` when set, and
+  `neutral` makes the scheme seeded too. A colour or style field set back
+  to its unedited value is no edit (`withColor`/`withStyleValue` drop it).
+  The panel's chrome has Liquid Glass off (glass capsules among the rows
+  in a browser on a Mac).
 - **Colours: a scheme, then any token by hand.** `colors` is one of
   `ColorSchemes`; `lightColors`/`darkColors` (`ColorEdits`) pin tokens in
   one brightness, and a token pinned in one only is carried to the other
-  by `applyColorEdits` (`color_tokens.dart`): the edit's change of hue and
-  chroma (and half its change of lightness, and its opacity) re-applied to
-  the other palette's colour, in OKLCH. The panel edits the brightness the
-  app shows (`ThemeCustomizerPanel.brightness`). Exported as
+  by `applyColorEdits` (`color_tokens.dart`), in OKLCH. The panel edits the
+  brightness the app shows. Exported as
   `const XColorScheme.light().copyWith(...)` with every colour that
   differs, derived ones included.
 - **"All settings" is every `StyleTokens` field**, from
   `style_fields.g.dart`, generated from `style.dart` by
   `dart run scripts/generate_style_fields.dart` (a root test fails when it
-  is stale — regenerate after adding a token). Each field gets a group by
-  its name and a control by its type; `style_field.dart` holds the
-  hand-written half (ranges, labels, `toSource`). Edits are `StyleEdits`
-  applied over the quick controls: `styleEdits` on the desktop metrics
-  (and the phone's where the two share the value, as `copyWith` does),
-  `mobileStyleEdits` on the phone's alone; the panel edits the form factor
-  the app shows.
+  is stale — regenerate after adding a token); `style_field.dart` is the
+  hand-written half (ranges, labels, `toSource`). `styleEdits` apply to
+  the desktop metrics (and the phone's where they share the value, as
+  `copyWith` does), `mobileStyleEdits` to the phone's alone; the panel
+  edits the form factor the app shows.
 - **Liquid Glass (Auto / On / Off) is a preview setting** like form factor
-  and text scale: outside `look`; but it is exported in the snippet
-  when not Auto, since an app can set it too. On is `LiquidGlassMode.always`
-  and previews the glass on any platform; off Apple platforms (and in
-  every browser) the package draws its `standard` tier.
-- Choices of two or three are `ThemeSegments` (a `SegmentedControl` row);
-  the panel's sliders are the package `Slider` with a value bubble while
-  dragging, so `picker.dart` imports no Material.
+  and text scale (outside the `look`), but exported in the snippet when
+  not Auto. On (`LiquidGlassMode.always`) previews the glass anywhere, at
+  the `standard` tier off Apple platforms and in browsers.
+- The panel's controls are the package's own (`ThemeSegments` over a
+  `SegmentedControl`, `Slider`), so `picker.dart` imports no Material.
 - `customizer_panel.dart` is the panel; `app_shell.dart` docks it beside the
-  page and lets it cover the viewport below 700px, where a docked panel
-  leaves nothing usable. Docked (`ThemeCustomizerPanel(docked: true)`) it
-  is a rounded box (`dockRadius`) under the top bar, `dockMargin` clear of
-  the window's edges and of the page: `AppShell.dockedPanelWidth` (its
-  width and a margin either side) is what `pageWidth` takes out of the
-  window. Both come from the panel's own pinned chrome theme, not the
-  edited one, because the edited theme's form factor is chosen from that
-  width. Its slot runs on to the window's edge, so it slides in from
-  there, and the scaffold's padding is removed inside the box.
+  page and lets it cover the viewport below 700px. Docked it is a rounded
+  box under the top bar; `AppShell.dockedPanelWidth` (width plus
+  `dockMargin` either side) is what `pageWidth` takes out of the window.
+  Both come from the panel's own pinned chrome theme, not the edited one,
+  whose form factor is chosen from that width.
 - The page is **always** the same child of the shell's `Stack`, under the
   same ancestors (the shell's `Scaffold` with or without its bar, the
-  `ShellBar`), and the panel is added after it. Building the page conditionally instead
-  reshaped the element above `ComponentsScreen` and threw its `State` away,
-  so opening the editor bounced you back to the first component — which
-  reads as "the editor does nothing to this page".
-- The customizer panel is **fixed dark chrome** (pinned to `StyleTokens.crisp`)
-  at an unscaled text size, not part of the theme being edited — a panel
-  that follows the configuration becomes unreadable while editing a light,
-  menu-inverted or 1.6×-scaled theme.
-- Anything the app adds on top of the generated theme has to be passed
-  *into* `ThemeEditorConfig.build()` — `customTextStyles` is how `main.dart`
-  keeps its `myCustomStyle` example alive, since the editor owns the whole
-  `TextTheme`.
+  `ShellBar`), and the panel is added after it. Building the page
+  conditionally throws `ComponentsScreen`'s `State` away, so opening the
+  editor bounces you back to the first component.
+- The customizer panel is **fixed dark chrome** (pinned to
+  `StyleTokens.crisp`) at an unscaled text size, not the edited theme,
+  which can make it unreadable.
+- Anything the app adds on top of the generated theme is passed *into*
+  `ThemeEditorConfig.build()` (`customTextStyles` keeps `main.dart`'s
+  `myCustomStyle`), since the editor owns the whole `TextTheme`.
 - The shell reads its signals in the `SignalBuilder` body, **not** inside the
-  `LayoutBuilder` below it: that callback runs during layout, outside the
-  scope solidart tracks, so a read in there never subscribes and the panel
-  never opens.
-- Menu colours are derived from the **menu's own opaque surface**, never from
-  the page's `--accent`, which vanishes on an inverted or translucent menu.
-- Fonts all come from `google_fonts` at runtime. `EditorFont.load()` fetches
-  the weights the text roles use; `main()` awaits the default font before
-  `runApp`, and a font is applied only after it has loaded, so text reflows
-  once, not twice. Picker rows resolve their preview font in their own
-  `build`, so a font is fetched when its row scrolls into view, not when the
-  panel opens. Each `EditorFont` names its `GoogleFonts` method as a
-  tear-off (`builder`), and text themes and previews are cached per family
-  (closure identity is part of theme equality). In `testWidgets` a font
-  load only ends at its timeout, so font and preset tests pump past it.
-- `google_fonts` is an example-only dependency. The package itself has no
-  font dependency.
+  `LayoutBuilder` below it: that callback runs during layout, outside
+  solidart's tracking, so the panel never opens.
+- Fonts all come from `google_fonts` (an example-only dependency) at
+  runtime. `EditorFont.load()` fetches the weights the text roles use;
+  `main()` awaits the default font before `runApp`, and a font is applied
+  only once loaded, so text reflows once. Picker rows resolve their
+  preview font in their own `build`, so it is fetched when the row scrolls
+  into view. Each `EditorFont` names its `GoogleFonts` method as a tear-off
+  (`builder`), and text themes are cached per family (closure identity is
+  part of theme equality). In `testWidgets` a font load only ends at its
+  timeout, so font tests pump past it.

@@ -14,8 +14,8 @@ class App extends StatelessWidget {
     return UnaApp(
       theme: ThemeData(
         colorScheme: const GraphiteColorScheme.light(),
-        // One of the four styles: fluid (the default), crisp, pebble
-        // or sharp.
+        // One of the four styles: fluid (the default), crisp, pebble or
+        // sharp.
         style: StyleTokens.crisp,
       ),
       darkTheme: ThemeData(
@@ -47,9 +47,9 @@ class SignUpCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
+      child: UnaColumn(
+        gap: GapSize.md,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
         children: [
           const TextField(placeholder: Text('Email')),
           Select<String>(

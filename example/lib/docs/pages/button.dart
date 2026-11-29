@@ -20,10 +20,10 @@ final buttonDoc = ComponentDoc(
       id: 'button_variants',
       title: 'Variants',
       description:
-          'Primary for the main action, secondary and outline for '
-          'everything else, destructive for irreversible actions, ghost for '
-          'toolbars, and link for inline navigation. Pass `variant:` or use '
-          'the named constructors.',
+          'Primary for the main action, secondary and outline for the '
+          'rest, destructive for irreversible actions, ghost for toolbars '
+          'and link for inline navigation. Pass `variant:` or use the named '
+          'constructors.',
       builder: (_) => const ButtonVariantsExample(),
     ),
     ComponentExample(
@@ -34,21 +34,24 @@ final buttonDoc = ComponentDoc(
           'piece of the theme\'s glass, for a photograph, a map or a video '
           'that any fill would hide. It is Liquid Glass wherever the app '
           'draws Liquid Glass (iOS and macOS unless the theme says '
-          'otherwise) and Una kit\'s frosted glass elsewhere: one button that '
-          'is right on every platform. Disabled, it dims what is on the '
-          'glass, not the glass. Each is a backdrop filter: a few over a '
-          'picture, not one on every row of a list.',
+          'otherwise) and Una kit\'s frosted glass elsewhere. Disabled, it '
+          'dims what is on the glass, not the glass. Each is a backdrop '
+          'filter: use a few over a picture, not one on every row of a '
+          'list.',
       builder: (_) => const ButtonGlassExample(),
     ),
     ComponentExample(
       id: 'button_sizes',
       title: 'Sizes',
+      description:
+          '`size` is `ButtonSize.sm`, `regular` (the default) or `lg`. The '
+          'theme sets the metrics of each, larger on a phone.',
       builder: (_) => const ButtonSizesExample(),
     ),
     ComponentExample(
       id: 'button_icon',
       title: 'With icon',
-      description: 'Use leading and trailing to place icons around the label.',
+      description: '`leading` and `trailing` place icons around the label.',
       builder: (_) => const ButtonIconExample(),
     ),
     ComponentExample(
@@ -66,9 +69,9 @@ final buttonDoc = ComponentDoc(
       id: 'button_style',
       title: 'Restyling one button',
       description:
-          'How a button looks comes from its variant\'s `ButtonTheme` in '
-          'the theme. `style` takes the same object for one button and is '
-          'merged over the variant\'s, so it only says what is different: '
+          'A button\'s look is its variant\'s `ButtonTheme` in the theme. '
+          '`style` takes the same object for one button, merged over the '
+          'variant\'s, so it says only what is different: '
           'colours for each state, padding, width and height, the '
           'decoration, the text style, the icon size. '
           '`theme.buttonDecoration(radius:)` reshapes a button and its '

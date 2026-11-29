@@ -69,7 +69,7 @@ class _PopoverBasicExampleState extends State<PopoverBasicExample> {
 
 ## With an arrow
 
-showArrow adds a tip that points at the trigger. It rides the edge that faces the trigger — the anchor decides which — and keeps pointing at it when the popover is pushed in from the edge of the window.
+`showArrow` adds a tip that points at the trigger. It rides the edge that faces the trigger — the anchor decides which — and keeps pointing at it when the popover is pushed in from the edge of the window.
 
 ```dart
 import 'package:flutter/widgets.dart';

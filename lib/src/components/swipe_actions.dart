@@ -13,6 +13,7 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/haptics.dart';
+import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/spring.dart';
 
@@ -728,9 +729,7 @@ class _SwipeRecognizer extends ReleaseHorizontalDragGestureRecognizer {
   _SwipeRecognizer({super.debugOwner})
     : super(
         supportedDevices: const {
-          PointerDeviceKind.touch,
-          PointerDeviceKind.stylus,
-          PointerDeviceKind.invertedStylus,
+          ...touchPointerKinds,
           PointerDeviceKind.mouse,
           PointerDeviceKind.trackpad,
           PointerDeviceKind.unknown,

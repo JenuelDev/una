@@ -535,7 +535,8 @@ class Radio<T> extends StatefulWidget {
   final Widget? label;
 
   /// {@template Radio.description}
-  /// An optional line under the label, in the muted colour.
+  /// An optional line under the label, in the muted colour. It is shown
+  /// with or without a label.
   /// {@endtemplate}
   final Widget? description;
 
@@ -722,31 +723,11 @@ class _RadioState<T> extends State<Radio<T>> {
                   padding: effectiveRadioPadding,
                   child: radio,
                 ),
-                label: widget.label == null
+                label: widget.label == null && widget.description == null
                     ? null
-                    : Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: DefaultTextStyle(
-                              style: theme.textTheme.muted.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: theme.colorScheme.foreground,
-                              ),
-                              child: widget.label!,
-                            ),
-                          ),
-                          if (widget.description != null)
-                            MouseRegion(
-                              cursor: SystemMouseCursors.click,
-                              child: DefaultTextStyle(
-                                style: theme.textTheme.muted,
-                                child: widget.description!,
-                              ),
-                            ),
-                        ],
+                    : ControlLabel(
+                        label: widget.label,
+                        description: widget.description,
                       ),
               ),
             ),

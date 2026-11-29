@@ -1,10 +1,10 @@
 # Command
 
-A composable command menu with filtering and full keyboard navigation.
+A command palette: a search field over grouped `CommandItem`s, filtered as you type and walked with the keyboard.
 
 ## Inline
 
-Arrow keys move the highlight, Enter selects. Keywords let items match terms their label does not contain.
+The arrow keys move the highlight, Home and End jump to the ends, Enter chooses; the focus stays in the search field. `keywords` let an item match terms its label does not contain.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -67,6 +67,8 @@ class CommandInlineExample extends StatelessWidget {
 ```
 
 ## Dialog
+
+`showCommandDialog` opens the palette over the page, the ⌘K pattern. Its future completes with the chosen item's `value`, or null when dismissed. Binding the shortcut is up to the app.
 
 ```dart
 import 'package:flutter/widgets.dart';

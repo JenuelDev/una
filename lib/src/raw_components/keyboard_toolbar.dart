@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/platform.dart';
 
 /// {@template KeyboardToolbar}
 /// Renders a toolbar above the keyboard fully customizable.
@@ -79,9 +80,7 @@ class _KeyboardToolbarState extends State<KeyboardToolbar>
 
   /// Checks if the current platform supports virtual keyboard.
   bool get keyboardSupported {
-    if (widget.toolbarBuilder == null ||
-        defaultTargetPlatform != TargetPlatform.iOS &&
-            defaultTargetPlatform != TargetPlatform.android) {
+    if (widget.toolbarBuilder == null || !isTouchPlatform()) {
       return false;
     }
     return true;

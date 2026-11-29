@@ -396,7 +396,7 @@ class GooSpinnerPainter extends SpinnerPainter {
       // The neck thins as the droplet pulls away and is gone at full
       // reach.
       final spread = .5 * (1 - _smoothstep(core * .6, far * .98, far * reach));
-      final neck = metaballNeck(Offset.zero, core, centre, r, spread);
+      final neck = _metaballNeck(Offset.zero, core, centre, r, spread);
       if (neck != null) canvas.drawPath(neck, paint);
       canvas.drawCircle(centre, r, paint);
     }
@@ -416,7 +416,7 @@ class GooSpinnerPainter extends SpinnerPainter {
 /// inside the other, or no spread. The path only bridges the gap; drawn
 /// with both circles it reads as one blob. After Hiroyuki Sato's metaball
 /// construction.
-Path? metaballNeck(
+Path? _metaballNeck(
   Offset c1,
   double r1,
   Offset c2,

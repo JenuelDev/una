@@ -2,12 +2,14 @@
 
 ## Controls are controlled
 
-Every control that holds a value follows Flutter's convention: it shows
-`value` and reports a change through `onChanged`, and the parent decides
-what the value becomes. A control that can sensibly hold its own state
-also takes `initialValue` instead (never both). A `controller` exists only
-where there is more to do than hold the value: opening and closing,
-scrolling, editing text.
+A control that holds a value shows `value` and reports a change through
+`onChanged`; the parent decides what the value becomes. One that can
+sensibly hold its own state also takes `initialValue` instead (never
+both). A `controller` exists only where there is more to do than hold the
+value: opening and closing, scrolling, editing text. Choosing from a set,
+the unnamed constructor holds one value and `.multiple` a set (`values`,
+`initialValues`, `onValuesChanged`): `Select`, `ToggleGroup`,
+`ChipGroup`. A null `onChanged` disables the control.
 
 ```dart
 class Preferences extends StatefulWidget {
@@ -54,14 +56,8 @@ class _PreferencesState extends State<Preferences> {
 }
 ```
 
-- Labels on controls are `label` and `description`; on surfaces (cards,
-  dialogs, sheets, toasts, alerts) `title` and `description`.
-- `enabled: false` disables, never `disabled: true`.
-- Activation names: `onPressed` on buttons and button-like controls,
-  `onTap` on rows, cards and text fields, `onSelected` for picking from a
-  list, `onChanged` for a value.
-- Text fields keep a `TextEditingController` when you need one; otherwise
-  `initialValue` + `onChanged`.
+Text fields take a `TextEditingController` when you need one; otherwise
+`initialValue` + `onChanged`.
 
 ## Pickers are fields
 
@@ -69,9 +65,9 @@ class _PreferencesState extends State<Preferences> {
 showing the value, and open a calendar in a popover on a desktop and a
 bottom sheet (calendar or wheels) on a phone. `DateField` and `TimeField`
 are typed, keyboard-first entry in small number fields. `Select` opens a
-list (a bottom sheet on a phone for the searchable and multiple variants).
-`presentation: PickerPresentation.popover` or `.sheet` forces one
-presentation; the default follows the form factor.
+list in a popover (on a phone, a bottom sheet for the searchable and
+multiple variants). `presentation: PickerPresentation.popover` or `.sheet`
+forces one; the default, `.auto`, follows the form factor.
 
 ## UnaForm
 
@@ -139,13 +135,17 @@ class _SignUpState extends State<SignUp> {
 ```
 
 - `saveAndValidate()` saves every field, validates them and moves the
-  focus to the first invalid one; `validate()`, `save()` and `reset()` do
-  one step each. `value` is the map of values by id;
+  focus to the first invalid one (`focusOnInvalid`); `validate()`,
+  `save()` and `reset()` do one step each. `value` is the map of values by id;
   `setFieldValue(id, value)` and `setFieldError(id, error)` change one.
 - A form field holds its own value: give it `initialValue` (or the form an
   `initialValue` map), not `value`.
 - `UnaForm.of(context)` reaches the form from below it.
-- `autovalidateMode` on the form or a field decides when errors appear.
+- `autovalidateMode` decides when errors appear: on the form an
+  `UnaAutovalidateMode` (default `alwaysAfterFirstValidation`), on a field
+  Flutter's `AutovalidateMode`.
+- A checkbox or switch field's own `label` is the field's; the text beside
+  the box is `inputLabel` (and `inputDescription`).
 
 ### Every form field
 
@@ -163,18 +163,19 @@ class _SignUpState extends State<SignUp> {
 | `TimePicker`, `TimeField` | `TimePickerFormField`, `TimeFormField` |
 | `ColorPicker` | `ColorPickerFormField` |
 
-A control of your own joins a form by extending `UnaFormField<T>`,
-whose `builder` gets the `FormFieldState<T>` (`value`, `didChange`,
-`errorText`).
+A control of your own joins a form as a `UnaFormField<T>(id:, builder:)`
+(or a subclass); `builder` gets the `FormFieldState<T>` (`value`,
+`didChange`, `errorText`).
 
 ## Text input details
 
 - `TextField` has `clearable`, `TextField.password` (with a reveal
   button), `showCounter`, and touch selection handles, toolbar and
   magnifier on phones. `SearchField` is a text field for a query (a
-  magnifier, a clear button, Escape clears).
-- A focused field is scrolled clear of the keyboard and of a scaffold's
-  footer by itself.
+  magnifier icon, a clear button; Escape clears, `clearOnEscape: false`
+  stops it).
+- A focused field scrolls itself clear of the keyboard and of a
+  scaffold's footer.
 - `KeyboardToolbar` puts previous/next/done above the software keyboard.
 
 See also: [text-field.md](../components/text-field.md),

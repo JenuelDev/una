@@ -103,13 +103,13 @@ class ButtonTheme with _$ButtonTheme {
 
   /// {@template Button.pressedBackgroundColor}
   /// The fill while the button is held. Null, the default, keeps
-  /// [hoverBackgroundColor].
+  /// [ButtonTheme.hoverBackgroundColor].
   /// {@endtemplate}
   final Color? pressedBackgroundColor;
 
   /// {@template Button.pressedForegroundColor}
   /// The colour of the label and icons while the button is held. Null, the
-  /// default, keeps [hoverForegroundColor].
+  /// default, keeps [ButtonTheme.hoverForegroundColor].
   /// {@endtemplate}
   final Color? pressedForegroundColor;
 

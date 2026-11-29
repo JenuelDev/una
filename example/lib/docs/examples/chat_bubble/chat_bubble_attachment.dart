@@ -11,10 +11,10 @@ class ChatBubbleAttachmentExample extends StatelessWidget {
     final theme = Theme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 4,
+        gap: GapSize.xs,
         children: [
           const ChatBubble(
             showTail: false,
@@ -25,9 +25,9 @@ class ChatBubbleAttachmentExample extends StatelessWidget {
             foregroundColor: theme.colorScheme.foreground,
             border: Border.all(color: theme.colorScheme.border),
             padding: const EdgeInsets.all(10),
-            child: Row(
+            child: UnaRow(
               mainAxisSize: MainAxisSize.min,
-              spacing: 10,
+              gap: GapSize.sm,
               children: [
                 const IconTile(icon: PhosphorIcon(PhosphorIconsRegular.image)),
                 Flexible(

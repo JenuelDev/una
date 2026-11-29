@@ -40,7 +40,7 @@ final tabBarDoc = ComponentDoc(
       title: 'Segmented',
       description:
           '`variant: TabBarVariant.segmented` is the strip with a pill. '
-          'It is as wide as its tabs unless `expand` is set. A tab can '
+          'It is as wide as its tabs unless `expandTabs` is set. A tab can '
           'have a `leading` and a `trailing` widget, a `tooltip`, and be '
           'disabled.',
       minPreviewHeight: 180,

@@ -1,6 +1,6 @@
 # Chat List
 
-A conversation: a lazily built list of messages that is anchored to its newest one and moves when it changes. `ChatList` is generic over your message type and controlled by its parent. Give it the messages, oldest first, an `idOf` and an `itemBuilder`, and it animates what is added, removed or resized, keeps the end in view while you are at it, and holds what you are reading still once you have scrolled away.
+A conversation: a lazily built list of messages, anchored to the newest. `ChatList` is generic over your message type and controlled by its parent: give it the messages, oldest first, an `idOf` and an `itemBuilder`. It animates what is added, removed or resized, keeps the end in view while the reader is there, and holds the view still once they have scrolled away.
 
 ## Messages arriving
 
@@ -76,10 +76,10 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        gap: GapSize.md,
         children: [
           SizedBox(
             height: 320,
@@ -109,9 +109,9 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
               },
             ),
           ),
-          Row(
+          UnaRow(
             mainAxisAlignment: MainAxisAlignment.end,
-            spacing: 8,
+            gap: GapSize.sm,
             children: [
               Button.outline(onPressed: _receive, child: const Text('Receive')),
               Button(onPressed: _send, child: const Text('Send')),
@@ -126,7 +126,7 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
 
 ## Following a streamed reply
 
-While the reader is within the `followDistance` of the theme from the end, the list follows content that grows. Scroll back while the reply is still being written and it holds the view exactly where it is; a `ChatListController` reports `atEnd` and `unseenCount` and scrolls back with `scrollToEnd`, which is what the round button does. Pass `showJumpToLatest: false` or a `jumpToLatestBuilder` for your own. Older messages added at the start, from `onStartReached`, never move the view.
+While the reader is within `ChatListTheme.followDistance` of the end, the list follows content that grows. Scroll back while the reply is still being written and the view holds exactly where it is. A `ChatListController` reports `atEnd` and `unseenCount` and scrolls back with `scrollToEnd`, which is what the round button does; pass `showJumpToLatest: false` to hide it or a `jumpToLatestBuilder` for your own. Older messages added at the start, from `onStartReached`, never move the view.
 
 ```dart
 import 'dart:async';
@@ -196,10 +196,10 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Column(
+      child: UnaColumn(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        gap: GapSize.md,
         children: [
           SizedBox(
             height: 320,

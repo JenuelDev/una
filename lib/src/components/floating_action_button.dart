@@ -27,13 +27,13 @@ enum FloatingActionButtonVariant {
 /// How large a [FloatingActionButton] is.
 enum FloatingActionButtonSize {
   /// A small button, for a secondary action beside a regular one.
-  small,
+  sm,
 
   /// The usual size.
   regular,
 
   /// A large button, for a screen that is about one action.
-  large,
+  lg,
 }
 
 /// A button that floats over the page for the screen's main action: compose,
@@ -117,7 +117,7 @@ class FloatingActionButton extends StatelessWidget {
     final enabled = onPressed != null;
 
     final (height, iconSize) = switch (size) {
-      FloatingActionButtonSize.small => (
+      FloatingActionButtonSize.sm => (
         fab.sizeSm ?? 40.0,
         fab.iconSizeSm ?? 20.0,
       ),
@@ -125,7 +125,7 @@ class FloatingActionButton extends StatelessWidget {
         fab.size ?? 48.0,
         fab.iconSize ?? 24.0,
       ),
-      FloatingActionButtonSize.large => (
+      FloatingActionButtonSize.lg => (
         fab.sizeLg ?? 64.0,
         fab.iconSizeLg ?? 28.0,
       ),
