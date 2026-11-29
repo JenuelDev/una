@@ -508,6 +508,9 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
               constraints: BoxConstraints.tightFor(width: effectiveMobileWidth),
             ),
             showCloseButton: false,
+            // A drawer: any pointer drags it shut, a mouse too, as it does
+            // a `Scaffold`'s.
+            draggable: true,
             // The sidebar owns its scrolling; the sheet's own scroll view
             // would hand it unbounded height and break its Expanded column.
             scrollable: false,

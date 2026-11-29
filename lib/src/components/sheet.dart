@@ -30,6 +30,7 @@ import 'package:una/src/utils/route_theme.dart';
 import 'package:una/src/utils/separated_iterable.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/spring.dart';
+import 'package:una/src/utils/swipe_away.dart';
 
 /// The widest a sheet from the left or right is by default: Tailwind's
 /// `max-w-sm` (24rem), which shadcn caps a side sheet at.
@@ -764,6 +765,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     _size.dispose();
     _over.dispose();
     _scroll.dispose();
+    _scrollSwipe.dispose();
     _handleFocus.dispose();
     super.dispose();
   }
@@ -1179,6 +1181,34 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     };
   }
 
+  // Two fingers on a Mac's trackpad, in a browser, on a sheet from a side:
+  // a sideways scroll towards its edge takes it there, as a finger does.
+  late final _scrollSwipe = ScrollSwipe(
+    direction: () => _side == SheetSide.right ? 1 : -1,
+    canStart: () =>
+        mounted &&
+        !_side.isVertical &&
+        _canDrag &&
+        (widget.draggable ?? _themeDraggable) != false,
+    onStart: () {
+      _dragStart(PointerDeviceKind.trackpad);
+      return true;
+    },
+    onUpdate: _dragBy,
+    onEnd: (peak, last) {
+      if (!mounted) return;
+      // Fingers that turned back leave it; a flick sends it off; without
+      // either, the middle decides.
+      _dragEnd(
+        last < 0
+            ? -2 * _flingVelocity
+            : peak > _flingVelocity
+            ? 2 * _flingVelocity
+            : 0,
+      );
+    },
+  );
+
   Widget _dragDetector({required bool handle, required Widget child}) {
     final devices = _devices(handle: handle);
     if (devices.isEmpty) return child;
@@ -1192,6 +1222,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
         ..onlyAcceptDragOnThreshold = true;
     }
 
+    final sideways = !handle && !_side.isVertical;
     return RawGestureDetector(
       excludeFromSemantics: true,
       behavior: handle ? HitTestBehavior.opaque : null,
@@ -1207,7 +1238,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
                 ),
                 configure,
               )
-        else
+        else if (_hasStops)
           ReleaseHorizontalDragGestureRecognizer:
               GestureRecognizerFactoryWithHandlers<
                 ReleaseHorizontalDragGestureRecognizer
@@ -1217,9 +1248,25 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
                   supportedDevices: devices,
                 ),
                 configure,
+              )
+        else
+          // With one size a sheet from a side only goes one way: towards
+          // its edge. A drag the other way is left to what is in it, and a
+          // click with a mouse that is not quite still stays a click.
+          SwipeAwayRecognizer:
+              GestureRecognizerFactoryWithHandlers<SwipeAwayRecognizer>(
+                () => SwipeAwayRecognizer(
+                  towardsLeaving: () => _side == SheetSide.right ? 1 : -1,
+                  mouseSlop: kTouchSlop,
+                  debugOwner: this,
+                  supportedDevices: devices,
+                ),
+                configure,
               ),
       },
-      child: child,
+      child: sideways
+          ? Listener(onPointerSignal: _scrollSwipe.handle, child: child)
+          : child,
     );
   }
 

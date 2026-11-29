@@ -507,6 +507,67 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('the mobile drawer is dragged shut by a finger and by a '
+        'mouse, and a click in it is still a click', (tester) async {
+      tester.view.physicalSize = const Size(500, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      var taps = 0;
+      final controller = SidebarController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        createTestWidget(
+          controller: controller,
+          children: [
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => taps++,
+              child: const SizedBox(height: 300, width: 200),
+            ),
+          ],
+        ),
+      );
+      await tester.pump();
+
+      Future<void> settle() async {
+        for (var i = 0; i < 16; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      for (final kind in [PointerDeviceKind.touch, PointerDeviceKind.mouse]) {
+        controller.openMobile();
+        await settle();
+        expect(find.byType(Sheet), findsOneWidget);
+
+        // A click with a hand that is not quite still.
+        final click = await tester.startGesture(
+          const Offset(100, 150),
+          kind: kind,
+        );
+        await click.moveBy(const Offset(-4, 0));
+        await click.up();
+        await settle();
+        expect(controller.isMobileOpen, isTrue);
+
+        final drag = await tester.startGesture(
+          const Offset(250, 500),
+          kind: kind,
+        );
+        await drag.moveBy(const Offset(-30, 0));
+        await drag.moveBy(const Offset(-200, 0));
+        await tester.pump(const Duration(milliseconds: 300));
+        await drag.up();
+        await settle();
+        expect(find.byType(Sheet), findsNothing, reason: '$kind');
+        expect(controller.isMobileOpen, isFalse);
+      }
+      expect(taps, 2);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('an open drawer survives nothing: unmounting the scaffold '
         'removes it without touching the dead state', (tester) async {
       tester.view.physicalSize = const Size(500, 800);

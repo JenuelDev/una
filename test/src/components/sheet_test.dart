@@ -139,6 +139,52 @@ void main() {
       expect(rect.height, _desktop.height);
     });
 
+    testWidgets('a sheet from a side goes with a drag towards its edge, and '
+        'on a Mac with two fingers on the trackpad', (tester) async {
+      await _open(
+        tester,
+        side: SheetSide.left,
+        builder: (context) => const Sheet(child: Text('Side')),
+      );
+      // Away from the edge is not the sheet's.
+      await tester.dragFrom(const Offset(100, 400), const Offset(150, 0));
+      await tester.pumpAndSettle();
+      expect(_surface(tester).left, 0);
+      await tester.dragFrom(const Offset(250, 400), const Offset(-220, 0));
+      await tester.pumpAndSettle();
+      expect(find.byType(Sheet), findsNothing);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        await _open(
+          tester,
+          side: SheetSide.right,
+          builder: (context) => const Sheet(child: Text('Side')),
+        );
+        final right = _surface(tester).right;
+        // Fingers to the right: the content is asked to scroll left.
+        for (var i = 0; i < 10; i++) {
+          tester.binding.handlePointerEvent(
+            PointerScrollEvent(
+              kind: PointerDeviceKind.trackpad,
+              position: const Offset(300, 400),
+              scrollDelta: const Offset(-25, 0),
+              timeStamp: Duration(milliseconds: 16 * i),
+            ),
+          );
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        expect(_surface(tester).right, greaterThan(right + 150));
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.pumpAndSettle();
+        expect(find.byType(Sheet), findsNothing);
+        await tester.pumpWidget(const SizedBox.shrink());
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
     for (final direction in TextDirection.values) {
       testWidgets('start and end follow the text direction ($direction)', (
         tester,

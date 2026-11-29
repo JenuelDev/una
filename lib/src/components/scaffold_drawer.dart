@@ -9,6 +9,7 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/shadow.dart';
+import 'package:una/src/utils/swipe_away.dart';
 
 // The drawer of a `Scaffold`: the route it is shown in and the gestures that
 // move it. Internal; `Scaffold` is the public face.
@@ -21,8 +22,9 @@ const _drawerWidthFraction = .85;
 /// the drawer's fate by its direction rather than by where it is.
 const _flingSpeed = 365.0;
 
-/// The pointers that can drag a drawer: a finger or a pen. A mouse opens it
-/// with the button and closes it on the scrim.
+/// The pointers that can drag a drawer out of its edge: a finger or a pen.
+/// A mouse opens it with the button; once it is open, any pointer drags it
+/// shut.
 const Set<PointerDeviceKind> drawerDragDevices = {
   PointerDeviceKind.touch,
   PointerDeviceKind.stylus,
@@ -207,27 +209,29 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
     }
   }
 
-  /// A drag began on the panel.
+  /// A drag of the open drawer began.
   void dragStart() {
     if (!isActive || !_slides) return;
     controller!.stop();
   }
 
-  /// The finger moved [delta] logical pixels, positive towards the end of
-  /// the line.
-  void dragUpdate(double delta) {
+  /// The drawer was dragged [closing] logical pixels towards its edge
+  /// (negative: back out of it).
+  void dragBy(double closing) {
     if (!isActive || !_slides) return;
     final controller = this.controller!;
-    final progress = (atEnd ? -delta : delta) / panelWidth;
-    controller.value = (controller.value + progress).clamp(0.0, 1.0);
+    controller.value = (controller.value - closing / panelWidth).clamp(
+      0.0,
+      1.0,
+    );
   }
 
-  /// The finger let go at [velocity] logical pixels per second, positive
-  /// towards the end of the line.
-  void dragEnd(double velocity) {
+  /// The drawer was let go at [closingVelocity] logical pixels per second
+  /// towards its edge.
+  void dragEnd(double closingVelocity) {
     if (!isActive || !_slides) return;
     final controller = this.controller!;
-    final opening = atEnd ? -velocity : velocity;
+    final opening = -closingVelocity;
     if (drawerSettlesOpen(controller.value, opening)) {
       controller.animateWith(
         motion.smooth.simulation(
@@ -251,7 +255,6 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
   ) {
-    final sign = Directionality.of(context) == TextDirection.ltr ? 1.0 : -1.0;
     Widget page = Semantics(
       scopesRoute: true,
       namesRoute: true,
@@ -261,10 +264,6 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
         content: content,
         atEnd: atEnd,
         onWidth: (width) => panelWidth = width,
-        onDragStart: dragStart,
-        onDragUpdate: (delta) => dragUpdate(delta * sign),
-        onDragEnd: (velocity) => dragEnd(velocity * sign),
-        onDragCancel: dragCancel,
       ),
     );
     if (theme case final theme?) page = Theme(data: theme, child: page);
@@ -282,22 +281,119 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
     // tick to the next, so updating them is a comparison, and the movement
     // itself is paint.
     if (!_slides) return FadeTransition(opacity: animation, child: child);
-    return DrawerSlide(progress: animation, atEnd: atEnd, child: child);
+    // The gestures listen around the slide: over the whole screen, the
+    // scrim too, wherever the panel has got to. Its state is kept from one
+    // tick to the next.
+    return _DrawerGestures(
+      route: this,
+      child: DrawerSlide(progress: animation, atEnd: atEnd, child: child),
+    );
   }
 }
 
-/// The panel: the drawer's surface against its edge, and the drag that
-/// closes it.
+/// The gestures that move an open drawer: a drag towards its edge with a
+/// finger, a pen or a mouse, from anywhere on the screen — the panel or
+/// the scrim beside it — and, on a Mac, two fingers on the trackpad.
+///
+/// A [Listener] around the whole route rather than a gesture detector on
+/// the panel: anything in the drawer that drags sideways itself (a slider)
+/// is deeper and is asked first, and a drag that starts on the scrim moves
+/// the drawer as one on the panel does, while a tap there still closes it.
+class _DrawerGestures extends StatefulWidget {
+  const _DrawerGestures({required this.route, required this.child});
+
+  final ScaffoldDrawerRoute route;
+  final Widget child;
+
+  @override
+  State<_DrawerGestures> createState() => _DrawerGesturesState();
+}
+
+class _DrawerGesturesState extends State<_DrawerGestures> {
+  SwipeAwayRecognizer? _recognizer;
+
+  ScaffoldDrawerRoute get _route => widget.route;
+
+  /// 1 when the drawer's edge is the right one, -1 the left.
+  double get _towardsEdge =>
+      _route.atEnd == (Directionality.of(context) == TextDirection.ltr)
+      ? 1
+      : -1;
+
+  bool get _mac => defaultTargetPlatform == TargetPlatform.macOS;
+
+  SwipeAwayRecognizer get _drag => _recognizer ??=
+      SwipeAwayRecognizer(
+          towardsLeaving: () => _towardsEdge,
+          // A click on a row of the drawer is not a drag of it.
+          mouseSlop: kTouchSlop,
+          debugOwner: this,
+          supportedDevices: {
+            ...drawerDragDevices,
+            PointerDeviceKind.mouse,
+            // Two fingers on a Mac's trackpad, in an app.
+            PointerDeviceKind.trackpad,
+          },
+        )
+        ..onStart = ((_) => _route.dragStart())
+        ..onUpdate = ((details) =>
+            _route.dragBy(_towardsEdge * (details.primaryDelta ?? 0)))
+        ..onEnd = ((details) => _route.dragEnd(
+          _towardsEdge * details.velocity.pixelsPerSecond.dx,
+        ))
+        ..onCancel = _route.dragCancel;
+
+  // Two fingers on a Mac's trackpad, in a browser.
+  late final _scrollSwipe = ScrollSwipe(
+    direction: () => _towardsEdge,
+    canStart: () => mounted && _route.isCurrent,
+    onStart: () {
+      _route.dragStart();
+      return true;
+    },
+    onUpdate: _route.dragBy,
+    onEnd: (peak, last) {
+      if (!mounted) return;
+      // Fingers that turned back leave it open; a flick shuts it; without
+      // either, the middle decides.
+      _route.dragEnd(
+        last < 0
+            ? -2 * _flingSpeed
+            : peak >= _flingSpeed
+            ? peak
+            : 0,
+      );
+    },
+  );
+
+  @override
+  void dispose() {
+    _recognizer?.dispose();
+    _scrollSwipe.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Listener(
+    behavior: HitTestBehavior.translucent,
+    onPointerDown: (event) {
+      if (_route.isCurrent) _drag.addPointer(event);
+    },
+    onPointerPanZoomStart: (event) {
+      if (_mac && _route.isCurrent) _drag.addPointerPanZoom(event);
+    },
+    onPointerSignal: _scrollSwipe.handle,
+    child: widget.child,
+  );
+}
+
+/// The panel: the drawer's surface against its edge.
 class DrawerPanel extends StatelessWidget {
   /// Creates the panel of a drawer.
   const DrawerPanel({
     required this.content,
     required this.atEnd,
     this.onWidth,
-    this.onDragStart,
-    this.onDragUpdate,
-    this.onDragEnd,
-    this.onDragCancel,
     super.key,
   });
 
@@ -309,19 +405,6 @@ class DrawerPanel extends StatelessWidget {
 
   /// Told the panel's width whenever it is laid out.
   final ValueChanged<double>? onWidth;
-
-  /// A drag began on the panel.
-  final VoidCallback? onDragStart;
-
-  /// The finger moved by this many logical pixels, positive rightwards.
-  final ValueChanged<double>? onDragUpdate;
-
-  /// The finger let go at this many logical pixels per second, positive
-  /// rightwards.
-  final ValueChanged<double>? onDragEnd;
-
-  /// The drag was cancelled.
-  final VoidCallback? onDragCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -386,29 +469,9 @@ class DrawerPanel extends StatelessWidget {
           child: SizedBox(
             width: width,
             height: constraints.maxHeight,
-            child: RawGestureDetector(
-              behavior: HitTestBehavior.opaque,
-              gestures: {
-                if (onDragUpdate != null)
-                  ReleaseHorizontalDragGestureRecognizer:
-                      GestureRecognizerFactoryWithHandlers<
-                        ReleaseHorizontalDragGestureRecognizer
-                      >(
-                        () => ReleaseHorizontalDragGestureRecognizer(
-                          debugOwner: this,
-                          supportedDevices: drawerDragDevices,
-                        ),
-                        (recognizer) => recognizer
-                          ..onStart = ((_) => onDragStart?.call())
-                          ..onUpdate = ((details) =>
-                              onDragUpdate?.call(details.primaryDelta!))
-                          ..onEnd = ((details) =>
-                              onDragEnd?.call(details.primaryVelocity!))
-                          ..onCancel = onDragCancel,
-                      ),
-              },
-              child: panel,
-            ),
+            // All of it is the drawer: a tap on a gap in its content is
+            // not a tap on the scrim behind it.
+            child: MetaData(behavior: HitTestBehavior.opaque, child: panel),
           ),
         );
       },

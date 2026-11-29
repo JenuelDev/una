@@ -66,8 +66,10 @@ final scaffoldDoc = ComponentDoc(
           '`GlobalKey<ScaffoldState>` opens one from anywhere else. On a '
           'touch screen a drag from the edge pulls the drawer out under '
           'the finger — only while the page cannot be popped, since that '
-          'edge is otherwise the way back. The scrim, Escape, the system '
-          'back gesture and a drag on the panel close it. '
+          'edge is otherwise the way back. A tap on the scrim, Escape '
+          'and the system back gesture close it, and so does swiping it '
+          'back to its edge: with a finger or a mouse, from the panel or '
+          'the scrim beside it, or with two fingers on a Mac\'s trackpad. '
           '`onDrawerChanged` reports each change.',
       minPreviewHeight: 620,
       padding: const EdgeInsets.all(24),

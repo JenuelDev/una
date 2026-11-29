@@ -249,7 +249,7 @@ class _ScaffoldFooterExampleState extends State<ScaffoldFooterExample> {
 
 ## Drawer
 
-`drawer` and `endDrawer` take any widget and open as modal panels from the start and end edges, at most 360 wide. An `AppBar` in the scaffold shows the menu button by itself; `Scaffold.of(context).openDrawer()` or a `GlobalKey<ScaffoldState>` opens one from anywhere else. On a touch screen a drag from the edge pulls the drawer out under the finger — only while the page cannot be popped, since that edge is otherwise the way back. The scrim, Escape, the system back gesture and a drag on the panel close it. `onDrawerChanged` reports each change.
+`drawer` and `endDrawer` take any widget and open as modal panels from the start and end edges, at most 360 wide. An `AppBar` in the scaffold shows the menu button by itself; `Scaffold.of(context).openDrawer()` or a `GlobalKey<ScaffoldState>` opens one from anywhere else. On a touch screen a drag from the edge pulls the drawer out under the finger — only while the page cannot be popped, since that edge is otherwise the way back. A tap on the scrim, Escape and the system back gesture close it, and so does swiping it back to its edge: with a finger or a mouse, from the panel or the scrim beside it, or with two fingers on a Mac's trackpad. `onDrawerChanged` reports each change.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';

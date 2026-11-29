@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -14,8 +13,8 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/back_edge_claims.dart';
 import 'package:una/src/utils/browser_back/browser_back.dart';
 import 'package:una/src/utils/entrance.dart';
-import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/route_on_top.dart';
+import 'package:una/src/utils/swipe_away.dart';
 
 /// The page route `UnaApp` uses by default.
 ///
@@ -752,8 +751,8 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
 
   // The edge's swipe is asked before anything on the page, the page's
   // after everything on it.
-  _BackSwipeRecognizer? _edgeRecognizer;
-  _BackSwipeRecognizer? _pageRecognizer;
+  SwipeAwayRecognizer? _edgeRecognizer;
+  SwipeAwayRecognizer? _pageRecognizer;
 
   /// The scaffold around this page's navigator, whose drawer would
   /// otherwise take the start edge: a shell's route never pops, so it
@@ -788,7 +787,7 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
     WidgetsBinding.instance.removeObserver(this);
     _edgeRecognizer?.dispose();
     _pageRecognizer?.dispose();
-    _scrollIdle?.cancel();
+    _scrollSwipe.dispose();
     // The navigator may not be told while the tree is being torn down.
     final route = widget.route;
     if (route._phase == _BackPhase.swipe) {
@@ -842,8 +841,8 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
   bool get _canSwipe =>
       widget.route.isCurrent && widget.route.popGestureEnabled;
 
-  _BackSwipeRecognizer _recognizer(Set<PointerDeviceKind> devices) =>
-      _BackSwipeRecognizer(
+  SwipeAwayRecognizer _recognizer(Set<PointerDeviceKind> devices) =>
+      SwipeAwayRecognizer(
           towardsLeaving: () => _towardsLeaving,
           debugOwner: this,
           supportedDevices: devices,
@@ -855,7 +854,7 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
 
   // A finger or a pen; on a Mac the mouse too, as Material's route there
   // takes it. Elsewhere a mouse drags to select.
-  _BackSwipeRecognizer get _edgeSwipe => _edgeRecognizer ??= _recognizer({
+  SwipeAwayRecognizer get _edgeSwipe => _edgeRecognizer ??= _recognizer({
     PointerDeviceKind.touch,
     PointerDeviceKind.stylus,
     PointerDeviceKind.invertedStylus,
@@ -864,7 +863,7 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
 
   // A finger or a pen; on a Mac two fingers on the trackpad too, as the
   // system's apps take them. Elsewhere a trackpad swipe is the system's.
-  _BackSwipeRecognizer get _pageSwipe => _pageRecognizer ??= _recognizer({
+  SwipeAwayRecognizer get _pageSwipe => _pageRecognizer ??= _recognizer({
     PointerDeviceKind.touch,
     PointerDeviceKind.stylus,
     PointerDeviceKind.invertedStylus,
@@ -908,85 +907,30 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
   }
 
   // Two fingers on a Mac's trackpad, in a browser: scroll events, with no
-  // touch-down or lift. The swipe starts once the scroll is clearly
-  // sideways towards leaving, follows it, and is let go when the scrolling
-  // stops — the momentum the system adds after the fingers lift carries it
-  // on, as a flick would.
-  Timer? _scrollIdle;
-  bool _scrollSwiping = false;
-  double _scrollPending = 0;
-  double _scrollPeak = 0;
-  double _scrollRecent = 0;
-  Duration? _scrollLast;
-
-  void _handlePointerSignal(PointerSignalEvent event) {
-    if (event is! PointerScrollEvent ||
-        event.kind != PointerDeviceKind.trackpad ||
-        !_mac) {
-      return;
-    }
-    // A scroll to the start is the fingers moving towards the end.
-    final along = -event.scrollDelta.dx * _towardsLeaving;
-    final across = event.scrollDelta.dy.abs();
-    if (!_scrollSwiping) {
-      if (!_canSwipe || widget.route._phase != _BackPhase.none) return;
-      if (along <= 0 || along.abs() < across * 2) {
-        _scrollPending = 0;
-        return;
-      }
-      _scrollPending += along;
-      // Claimed even before it starts, so the browser does not take the
-      // same scroll as a step back through its history.
-      GestureBinding.instance.pointerSignalResolver.register(event, (_) {});
-      if (_scrollPending < kTouchSlop) return;
-      _scrollSwiping = true;
-      _scrollPeak = 0;
-      _scrollRecent = 0;
-      _scrollLast = null;
+  // touch-down or lift (see [ScrollSwipe]).
+  late final _scrollSwipe = ScrollSwipe(
+    direction: () => _towardsLeaving,
+    canStart: () => _canSwipe && widget.route._phase == _BackPhase.none,
+    onStart: () {
       widget.route._swipeStart();
-      if (widget.route._phase != _BackPhase.swipe) {
-        _scrollSwiping = false;
-        return;
-      }
-    }
-    GestureBinding.instance.pointerSignalResolver.register(event, (_) {});
-    final delta = -event.scrollDelta.dx * _towardsLeaving;
-    widget.route._swipeBy(delta / _width);
-    // The speed, in widths a second, from the gap since the last event.
-    final last = _scrollLast;
-    _scrollLast = event.timeStamp;
-    if (last != null) {
-      final seconds =
-          (event.timeStamp - last).inMicroseconds /
-          Duration.microsecondsPerSecond;
-      if (seconds > 0) {
-        final speed = delta / _width / seconds;
-        _scrollRecent = speed;
-        if (speed > _scrollPeak) _scrollPeak = speed;
-      }
-    }
-    _scrollIdle?.cancel();
-    _scrollIdle = Timer(const Duration(milliseconds: 120), _scrollEnded);
-  }
-
-  void _scrollEnded() {
-    _scrollIdle = null;
-    if (!_scrollSwiping) return;
-    _scrollSwiping = false;
-    _scrollPending = 0;
-    if (!mounted) return;
-    // The scrolling stopped, momentum and all. A flick decides, unless the
-    // fingers turned back at the end; without one, the middle does.
-    final flicked = _scrollPeak > 1 && _scrollRecent >= 0;
-    final turnedBack = _scrollRecent < 0;
-    widget.route._swipeEnd(
-      turnedBack
-          ? -2
-          : flicked
-          ? 2
-          : 0,
-    );
-  }
+      return widget.route._phase == _BackPhase.swipe;
+    },
+    onUpdate: (delta) => widget.route._swipeBy(delta / _width),
+    onEnd: (peak, last) {
+      if (!mounted) return;
+      // A flick, of more than the page's width a second, decides, unless
+      // the fingers turned back at the end; without one, the middle does.
+      final flicked = peak / _width > 1 && last >= 0;
+      final turnedBack = last < 0;
+      widget.route._swipeEnd(
+        turnedBack
+            ? -2
+            : flicked
+            ? 2
+            : 0,
+      );
+    },
+  );
 
   void _handleUpdate(DragUpdateDetails details) {
     widget.route._swipeBy(
@@ -1006,7 +950,7 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
       behavior: HitTestBehavior.translucent,
       onPointerDown: widget.swipe ? _handlePageDown : null,
       onPointerPanZoomStart: widget.swipe ? _handlePanZoomStart : null,
-      onPointerSignal: widget.swipe ? _handlePointerSignal : null,
+      onPointerSignal: widget.swipe ? _scrollSwipe.handle : null,
       child: widget.child,
     );
     if (!widget.swipe) {
@@ -1029,38 +973,6 @@ class _BackGestureDetectorState extends State<_BackGestureDetector>
       ],
     );
   }
-}
-
-/// A drag that takes a page back: sideways towards [towardsLeaving] only,
-/// so a drag the other way is left to whatever else wants it, and never
-/// started by a tap, even when nothing else is listening.
-class _BackSwipeRecognizer extends ReleaseHorizontalDragGestureRecognizer {
-  _BackSwipeRecognizer({
-    required this.towardsLeaving,
-    super.debugOwner,
-    super.supportedDevices,
-  }) {
-    onlyAcceptDragOnThreshold = true;
-    // Any movement at the release counts, not only a fling: below the
-    // fling distance a recognizer reports no speed at all, and an
-    // unhurried swipe let go short of the middle sprang back.
-    minFlingDistance = 0;
-    minFlingVelocity = 0;
-  }
-
-  /// 1 when leaving is towards the right, -1 towards the left.
-  final double Function() towardsLeaving;
-
-  @override
-  bool hasSufficientGlobalDistanceToAccept(
-    PointerDeviceKind pointerDeviceKind,
-    double? deviceTouchSlop,
-  ) =>
-      super.hasSufficientGlobalDistanceToAccept(
-        pointerDeviceKind,
-        deviceTouchSlop,
-      ) &&
-      globalDistanceMoved * towardsLeaving() > 0;
 }
 
 /// Moves a page along its route's transition, in paint.

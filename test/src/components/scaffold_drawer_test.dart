@@ -1,5 +1,5 @@
-import 'dart:ui' show PointerDeviceKind;
-
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -578,6 +578,248 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
       expect(find.byKey(_panel), findsNothing);
+    });
+
+    testWidgets('a drag that starts on the scrim moves the panel too, and a '
+        'tap there still closes it', (tester) async {
+      await pumpApp(tester, scaffold());
+      state().openDrawer();
+      await tester.pumpAndSettle();
+      final width = panelRect(tester).width;
+      expect(width, lessThan(370));
+
+      // Beside the panel, on the scrim.
+      final gesture = await touchDown(tester, const Offset(380, 400));
+      await gesture.moveBy(const Offset(-30, 0));
+      await gesture.moveBy(const Offset(-100, 0));
+      await tester.pump();
+      // Point for point, once past the slop.
+      expect(panelRect(tester).left, closeTo(-100, .5));
+      await gesture.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_panel), findsNothing);
+      expect(log, ['start true', 'start false']);
+
+      state().openDrawer();
+      await tester.pumpAndSettle();
+      await tester.tapAt(const Offset(380, 400));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_panel), findsNothing);
+    });
+
+    testWidgets('what drags sideways inside the drawer is asked first', (
+      tester,
+    ) async {
+      var dragged = 0.0;
+      await pumpApp(
+        tester,
+        Scaffold(
+          key: scaffoldKey,
+          drawer: SizedBox.expand(
+            key: _panel,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onHorizontalDragUpdate: (details) =>
+                  dragged += details.primaryDelta!,
+            ),
+          ),
+          body: const SizedBox.expand(),
+        ),
+      );
+      state().openDrawer();
+      await tester.pumpAndSettle();
+      // A slider, a carousel: deeper than the drawer's own drag.
+      await tester.dragFrom(const Offset(200, 400), const Offset(-150, 0));
+      await tester.pumpAndSettle();
+      expect(dragged, lessThan(-100));
+      expect(panelRect(tester).left, 0);
+    });
+
+    testWidgets('a mouse drags an open drawer shut, from the panel or the '
+        'scrim, and a click on a row is still a click', (tester) async {
+      var taps = 0;
+      await pumpApp(
+        tester,
+        Scaffold(
+          key: scaffoldKey,
+          drawer: SizedBox.expand(
+            key: _panel,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => taps++,
+            ),
+          ),
+          body: const SizedBox.expand(),
+        ),
+      );
+      state().openDrawer();
+      await tester.pumpAndSettle();
+
+      // A click with a hand that is not quite still.
+      var mouse = await tester.startGesture(
+        const Offset(200, 400),
+        kind: PointerDeviceKind.mouse,
+      );
+      await mouse.moveBy(const Offset(-4, 0));
+      await mouse.up();
+      await tester.pumpAndSettle();
+      expect(taps, 1);
+      expect(panelRect(tester).left, 0);
+
+      mouse = await tester.startGesture(
+        const Offset(200, 400),
+        kind: PointerDeviceKind.mouse,
+      );
+      await mouse.moveBy(const Offset(-30, 0));
+      await mouse.moveBy(const Offset(-100, 0));
+      await tester.pump();
+      expect(panelRect(tester).left, closeTo(-100, .5));
+      await mouse.moveBy(const Offset(-120, 0));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await mouse.up();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_panel), findsNothing);
+
+      state().openDrawer();
+      await tester.pumpAndSettle();
+      await tester.dragFrom(
+        const Offset(380, 400),
+        const Offset(-250, 0),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(_panel), findsNothing);
+      expect(taps, 1);
+    });
+
+    testWidgets('the end drawer is dragged shut towards the end edge, and in '
+        'a right-to-left language both go the other way', (tester) async {
+      await pumpApp(tester, scaffold(endDrawer: true));
+      state().openEndDrawer();
+      await tester.pumpAndSettle();
+      expect(panelRect(tester, _endPanel).right, 390);
+      // Towards the start does nothing.
+      await tester.dragFrom(const Offset(200, 400), const Offset(-250, 0));
+      await tester.pumpAndSettle();
+      expect(panelRect(tester, _endPanel).right, 390);
+      await tester.dragFrom(const Offset(120, 400), const Offset(250, 0));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_endPanel), findsNothing);
+
+      await pumpApp(
+        tester,
+        scaffold(endDrawer: true),
+        direction: TextDirection.rtl,
+      );
+      state().openDrawer();
+      await tester.pumpAndSettle();
+      expect(panelRect(tester).right, 390);
+      await tester.dragFrom(const Offset(120, 400), const Offset(250, 0));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_panel), findsNothing);
+
+      state().openEndDrawer();
+      await tester.pumpAndSettle();
+      expect(panelRect(tester, _endPanel).left, 0);
+      await tester.dragFrom(const Offset(300, 400), const Offset(-250, 0));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_endPanel), findsNothing);
+    });
+
+    group('on a Mac', () {
+      Future<void> scroll(
+        WidgetTester tester,
+        double dx, {
+        required int at,
+      }) async {
+        tester.binding.handlePointerEvent(
+          PointerScrollEvent(
+            kind: PointerDeviceKind.trackpad,
+            position: const Offset(200, 400),
+            scrollDelta: Offset(dx, 0),
+            timeStamp: Duration(milliseconds: 16 * at),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+
+      testWidgets('two fingers on the trackpad, in a browser, swipe it '
+          'shut: it follows the scroll and leaves when it stops', (
+        tester,
+      ) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+        try {
+          await pumpApp(tester, scaffold());
+          state().openDrawer();
+          await tester.pumpAndSettle();
+          // Fingers to the left: the content is asked to scroll right.
+          for (var i = 0; i < 10; i++) {
+            await scroll(tester, 25, at: i);
+          }
+          final held = panelRect(tester).left;
+          expect(held, lessThan(-200));
+          expect(state().isDrawerOpen, isTrue);
+          await tester.pump(const Duration(milliseconds: 200));
+          await tester.pumpAndSettle();
+          expect(find.byKey(_panel), findsNothing);
+
+          // A short one, let go at rest before the middle, comes back.
+          state().openDrawer();
+          await tester.pumpAndSettle();
+          for (var i = 0; i < 4; i++) {
+            await scroll(tester, 10, at: 100 + i * 20);
+          }
+          expect(panelRect(tester).left, lessThan(0));
+          await tester.pump(const Duration(milliseconds: 200));
+          await tester.pumpAndSettle();
+          expect(panelRect(tester).left, 0);
+
+          // The other way is not the drawer's.
+          for (var i = 0; i < 10; i++) {
+            await scroll(tester, -25, at: 400 + i);
+          }
+          expect(panelRect(tester).left, 0);
+          await tester.pumpWidget(const SizedBox.shrink());
+        } finally {
+          debugDefaultTargetPlatformOverride = null;
+        }
+      });
+
+      testWidgets('two fingers on the trackpad, in an app, drag it', (
+        tester,
+      ) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+        try {
+          await pumpApp(tester, scaffold());
+          state().openDrawer();
+          await tester.pumpAndSettle();
+          final pan = await tester.createGesture(
+            kind: PointerDeviceKind.trackpad,
+          );
+          await pan.panZoomStart(const Offset(200, 400));
+          await pan.panZoomUpdate(
+            const Offset(200, 400),
+            pan: const Offset(-40, 0),
+          );
+          await pan.panZoomUpdate(
+            const Offset(200, 400),
+            pan: const Offset(-260, 0),
+          );
+          await tester.pump();
+          expect(panelRect(tester).left, lessThan(-150));
+          await tester.pump(const Duration(milliseconds: 300));
+          await pan.panZoomEnd();
+          await tester.pumpAndSettle();
+          expect(find.byKey(_panel), findsNothing);
+          await tester.pumpWidget(const SizedBox.shrink());
+        } finally {
+          debugDefaultTargetPlatformOverride = null;
+        }
+      });
     });
 
     testWidgets('in a right-to-left language the start edge is the right one', (
