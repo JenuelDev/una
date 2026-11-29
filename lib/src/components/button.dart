@@ -721,7 +721,8 @@ class _ButtonState extends State<Button> {
   }
 }
 
-/// How much of the glass colour a glass button lays over what is behind it.
+/// How much of the glass colour a frosted glass button lays over what is
+/// behind it.
 const double _clearGlassOpacity = .32;
 
 /// [child] on a piece of glass of [borderRadius], when [glass]: Liquid
@@ -750,15 +751,11 @@ class _GlassUnder extends StatelessWidget {
     if (!glass) return child;
     final theme = Theme.of(context);
     final radius = borderRadius.topLeft.x;
-    // Glass to see through: what is behind blurred and saturated as the
+    // Liquid Glass is the package's own, as it draws it. Frosted glass is
+    // una's, to see through: what is behind blurred and saturated as the
     // theme's glass is, under a third of the glass colour. The panels'
     // levels (.7, .9 of it) made a button over a photograph a solid disc.
-    // On Impeller Liquid Glass is the package's own; without shader filters
-    // (every browser) its lighter tier is all but clear over a picture,
-    // with nothing for the glyph to stand on, so it takes this tint, blur
-    // and saturation under its rim, as the frosted glass does.
     final glassTheme = theme.glassTheme;
-    final legible = !LiquidGlass.hasShaderFilters;
     final card = glassTheme.color ?? theme.colorScheme.card;
     final tint = card.withValues(alpha: card.a * _clearGlassOpacity);
     return Stack(
@@ -775,9 +772,6 @@ class _GlassUnder extends StatelessWidget {
                   // Rendered at the package's best: a control is lit by
                   // the finger.
                   interactive: true,
-                  tint: legible ? tint : null,
-                  blur: legible ? glassTheme.blur : null,
-                  saturation: legible ? glassTheme.saturation : null,
                   child: const SizedBox.expand(),
                 )
               : Glass(

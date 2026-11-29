@@ -80,10 +80,8 @@ void main() {
     }
   });
 
-  testWidgets('without shader filters Liquid Glass takes the frosted tint, '
-      'so a glyph has something to stand on over a photograph', (
-    tester,
-  ) async {
+  testWidgets("Liquid Glass is the package's own glass, with nothing of "
+      "una's laid on it", (tester) async {
     for (final shaders in [true, false]) {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       LiquidGlass.debugHasShaderFilters = shaders;
@@ -101,7 +99,9 @@ void main() {
         final surface = tester.widget<LiquidGlassSurface>(
           liquidOf(find.byType(IconButton)),
         );
-        expect(surface.tint, shaders ? isNull : isNotNull);
+        expect(surface.tint, isNull);
+        expect(surface.blur, isNull);
+        expect(surface.saturation, isNull);
       } finally {
         debugDefaultTargetPlatformOverride = null;
         LiquidGlass.debugHasShaderFilters = null;
