@@ -14,8 +14,9 @@ final dialogDoc = ComponentDoc(
       title: 'With a form',
       description:
           'A dialog has no close button of its own. Its actions close it, '
-          'as do Escape and a tap outside; pass `showCloseButton: true` '
-          'for an x in the corner.',
+          'as do Escape and a tap outside, so an x would only repeat them. '
+          '`showCloseButton: true` is for a dialog shown with '
+          '`barrierDismissible: false` that has no action to leave by.',
       builder: (_) => const DialogFormExample(),
     ),
     ComponentExample(

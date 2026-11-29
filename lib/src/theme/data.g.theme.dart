@@ -151,6 +151,11 @@ mixin _$ThemeData {
         b.linkButtonTheme,
         t,
       )!,
+      glassButtonTheme: ButtonTheme.lerp(
+        a.glassButtonTheme,
+        b.glassButtonTheme,
+        t,
+      )!,
       primaryBadgeTheme: BadgeTheme.lerp(
         a.primaryBadgeTheme,
         b.primaryBadgeTheme,
@@ -347,6 +352,7 @@ mixin _$ThemeData {
     ButtonTheme? outlineButtonTheme,
     ButtonTheme? ghostButtonTheme,
     ButtonTheme? linkButtonTheme,
+    ButtonTheme? glassButtonTheme,
     BadgeTheme? primaryBadgeTheme,
     BadgeTheme? secondaryBadgeTheme,
     BadgeTheme? destructiveBadgeTheme,
@@ -448,6 +454,7 @@ mixin _$ThemeData {
       outlineButtonTheme: outlineButtonTheme ?? _this.outlineButtonTheme,
       ghostButtonTheme: ghostButtonTheme ?? _this.ghostButtonTheme,
       linkButtonTheme: linkButtonTheme ?? _this.linkButtonTheme,
+      glassButtonTheme: glassButtonTheme ?? _this.glassButtonTheme,
       primaryBadgeTheme: primaryBadgeTheme ?? _this.primaryBadgeTheme,
       secondaryBadgeTheme: secondaryBadgeTheme ?? _this.secondaryBadgeTheme,
       destructiveBadgeTheme:
@@ -586,6 +593,7 @@ mixin _$ThemeData {
       ),
       ghostButtonTheme: _this.ghostButtonTheme.merge(other.ghostButtonTheme),
       linkButtonTheme: _this.linkButtonTheme.merge(other.linkButtonTheme),
+      glassButtonTheme: _this.glassButtonTheme.merge(other.glassButtonTheme),
       primaryBadgeTheme: _this.primaryBadgeTheme.merge(other.primaryBadgeTheme),
       secondaryBadgeTheme: _this.secondaryBadgeTheme.merge(
         other.secondaryBadgeTheme,
@@ -710,6 +718,7 @@ mixin _$ThemeData {
         _other.outlineButtonTheme == _this.outlineButtonTheme &&
         _other.ghostButtonTheme == _this.ghostButtonTheme &&
         _other.linkButtonTheme == _this.linkButtonTheme &&
+        _other.glassButtonTheme == _this.glassButtonTheme &&
         _other.primaryBadgeTheme == _this.primaryBadgeTheme &&
         _other.secondaryBadgeTheme == _this.secondaryBadgeTheme &&
         _other.destructiveBadgeTheme == _this.destructiveBadgeTheme &&
@@ -812,6 +821,7 @@ mixin _$ThemeData {
       _this.outlineButtonTheme,
       _this.ghostButtonTheme,
       _this.linkButtonTheme,
+      _this.glassButtonTheme,
       _this.primaryBadgeTheme,
       _this.secondaryBadgeTheme,
       _this.destructiveBadgeTheme,

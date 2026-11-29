@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/components/button_group.dart';
 import 'package:una/src/components/decorator.dart';
+import 'package:una/src/components/glass.dart';
 import 'package:una/src/components/spinner.dart';
 import 'package:una/src/i18n/localizations_delegate.dart';
+import 'package:una/src/liquid_glass/liquid_glass.dart';
 import 'package:una/src/raw_components/pressable.dart';
 import 'package:una/src/theme/components/button.dart';
 import 'package:una/src/theme/components/decorator.dart';
@@ -35,6 +37,18 @@ enum ButtonVariant {
 
   /// Looks like a text link, underlined on hover.
   link,
+
+  /// On a round piece of the theme's glass: for a button over a
+  /// photograph, a map or a video, where any fill would hide what is
+  /// under it.
+  ///
+  /// It is Liquid Glass wherever the app draws Liquid Glass (iOS and
+  /// macOS by default, see `LiquidGlassTheme.mode` and
+  /// `GlassTheme.liquidGlass`), and una's frosted glass elsewhere: a blur
+  /// of what is behind, the glass tint and a hairline. Each is a backdrop
+  /// filter, so it is for a few buttons over a picture, not for every row
+  /// of a list.
+  glass,
 }
 
 /// Size options available for the [Button] widget.
@@ -66,10 +80,13 @@ enum ButtonSize {
 /// )
 /// ```
 ///
-/// It comes in six variants — primary, secondary, outline, ghost,
-/// destructive and link — and three sizes. Pass [variant], or use the named
-/// constructors ([Button.outline], [Button.ghost], …), which are shortcuts
-/// for it. A button that holds only an icon is an `IconButton`.
+/// It comes in seven variants — primary, secondary, outline, ghost,
+/// destructive, link and glass — and three sizes. Pass [variant], or use
+/// the named constructors ([Button.outline], [Button.ghost], …), which are
+/// shortcuts for it. A button that holds only an icon is an `IconButton`.
+///
+/// Over a photograph, use [Button.glass]: Liquid Glass on Apple platforms,
+/// una's frosted glass elsewhere.
 ///
 /// How it looks comes from the variant's `ButtonTheme` in the theme. To
 /// change one button, pass a [style]: a `ButtonTheme` that is merged over
@@ -230,6 +247,30 @@ class Button extends StatefulWidget {
     this.style,
   }) : variant = ButtonVariant.link;
 
+  /// Creates a button on a round piece of glass: Liquid Glass where the
+  /// app draws it, frosted glass elsewhere. For a button over a picture.
+  /// See [ButtonVariant.glass].
+  const Button.glass({
+    super.key,
+    this.child,
+    this.leading,
+    this.trailing,
+    this.onPressed,
+    this.onLongPress,
+    this.size,
+    this.enabled = true,
+    this.loading = false,
+    this.expands,
+    this.focusNode,
+    this.autofocus = false,
+    this.statesController,
+    this.onHover,
+    this.onFocusChange,
+    this.mouseCursor,
+    this.semanticLabel,
+    this.style,
+  }) : variant = ButtonVariant.glass;
+
   /// {@template Button.onPressed}
   /// Called when the button is tapped, or activated from the keyboard with
   /// Enter or Space while it has the focus.
@@ -387,6 +428,7 @@ class Button extends StatefulWidget {
       ButtonVariant.ghost => theme.ghostButtonTheme,
       ButtonVariant.outline => theme.outlineButtonTheme,
       ButtonVariant.link => theme.linkButtonTheme,
+      ButtonVariant.glass => theme.glassButtonTheme,
     };
   }
 
@@ -405,10 +447,12 @@ class _ButtonState extends State<Button> {
     assert(debugCheckHasTheme(context));
     final theme = Theme.of(context);
     final iconTheme = IconTheme.of(context);
+    final variant = BarButtonScope.variantOf(context, widget.variant);
     final style = Button._variantTheme(
       theme,
-      BarButtonScope.variantOf(context, widget.variant),
+      variant,
     ).merge(BarButtonScope.styleOf(context, widget.style));
+    final glass = variant == ButtonVariant.glass;
 
     final sizes = style.sizesTheme;
     final sizeTheme = switch (widget.size ?? style.size ?? ButtonSize.regular) {
@@ -563,9 +607,12 @@ class _ButtonState extends State<Button> {
         // group its outline is a hairline shared with its neighbours, so
         // there only the fill and the content are dimmed: a disabled
         // button's edge would otherwise be a paler stretch of the group's.
+        // On glass too: an opacity around a backdrop filter takes its blur
+        // away.
         final dim = enabled ? 1.0 : theme.disabledOpacity;
-        final outerDim = group == null ? dim : 1.0;
-        final innerDim = group == null ? 1.0 : dim;
+        final dimsInside = group != null || glass;
+        final outerDim = dimsInside ? 1.0 : dim;
+        final innerDim = dimsInside ? dim : 1.0;
         Color? dimmed(Color? color) => color == null || innerDim == 1
             ? color
             : color.withValues(alpha: color.a * innerDim);
@@ -621,38 +668,44 @@ class _ButtonState extends State<Button> {
                     // And a height of 0 as tall.
                     maxHeight: height == 0 ? double.infinity : maxHeight,
                   ),
-                  child: AnimatedColorBuilder(
-                    color: dimmed(background ?? decoration.color),
-                    duration: transitionDuration,
-                    curve: motion.standard,
-                    builder: (context, color, child) => Decorator(
-                      decoration: color == null && innerDim == 1
-                          ? decoration
-                          : decoration.copyWith(
-                              color: color,
-                              shadows: shadows,
+                  child: _GlassUnder(
+                    glass: glass,
+                    borderRadius:
+                        (decoration.border?.borderRadius ?? theme.radii.full)
+                            .resolve(Directionality.of(context)),
+                    child: AnimatedColorBuilder(
+                      color: dimmed(background ?? decoration.color),
+                      duration: transitionDuration,
+                      curve: motion.standard,
+                      builder: (context, color, child) => Decorator(
+                        decoration: color == null && innerDim == 1
+                            ? decoration
+                            : decoration.copyWith(
+                                color: color,
+                                shadows: shadows,
+                              ),
+                        focused: states.contains(WidgetState.focused),
+                        child: child,
+                      ),
+                      child: SelectionContainer.disabled(
+                        child: Opacity(
+                          opacity: innerDim,
+                          child: Padding(
+                            padding: padding,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment:
+                                  style.crossAxisAlignment ??
+                                  CrossAxisAlignment.center,
+                              mainAxisAlignment:
+                                  style.mainAxisAlignment ??
+                                  MainAxisAlignment.center,
+                              children: [
+                                ?leading,
+                                ?child,
+                                ?widget.trailing,
+                              ].separatedBy(SizedBox(width: gap)),
                             ),
-                      focused: states.contains(WidgetState.focused),
-                      child: child,
-                    ),
-                    child: SelectionContainer.disabled(
-                      child: Opacity(
-                        opacity: innerDim,
-                        child: Padding(
-                          padding: padding,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment:
-                                style.crossAxisAlignment ??
-                                CrossAxisAlignment.center,
-                            mainAxisAlignment:
-                                style.mainAxisAlignment ??
-                                MainAxisAlignment.center,
-                            children: [
-                              ?leading,
-                              ?child,
-                              ?widget.trailing,
-                            ].separatedBy(SizedBox(width: gap)),
                           ),
                         ),
                       ),
@@ -664,6 +717,70 @@ class _ButtonState extends State<Button> {
           ),
         );
       },
+    );
+  }
+}
+
+/// [child] on a piece of glass of [borderRadius], when [glass]: Liquid
+/// Glass where the app draws it, the theme's frosted glass elsewhere.
+///
+/// The glass is behind the button, not around it: the button's fill and
+/// shadow are painted after it (a shadow sampled by the filter would be
+/// blurred back into the glass as a grey wash), and its focus ring, outside
+/// its edge, is not clipped by the glass. Any other variant is the child
+/// alone: the bars switch their buttons between ghost and outline as a
+/// picture comes and goes, never to glass, and every other button would
+/// pay for a stack.
+class _GlassUnder extends StatelessWidget {
+  const _GlassUnder({
+    required this.glass,
+    required this.borderRadius,
+    required this.child,
+  });
+
+  final bool glass;
+  final BorderRadius borderRadius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!glass) return child;
+    final theme = Theme.of(context);
+    final radius = borderRadius.topLeft.x;
+    // Without shader filters (every browser) the package draws a lighter
+    // glass that is all but clear over a photograph, with nothing for the
+    // glyph to stand on: there it takes the frosted glass's tint, blur and
+    // saturation under its rim, as `Glass` does.
+    final glassTheme = theme.glassTheme;
+    final legible = !LiquidGlass.hasShaderFilters;
+    final card = glassTheme.color ?? theme.colorScheme.card;
+    return Stack(
+      // The button's size constraints reach it unchanged: a loose stack let
+      // a 56-point disc shrink to its icon, in the disc's corner.
+      fit: StackFit.passthrough,
+      clipBehavior: Clip.none,
+      children: [
+        Positioned.fill(
+          child: LiquidGlass.isActive(context, theme.glassTheme.liquidGlass)
+              ? LiquidGlassSurface(
+                  capsule: radius >= 999,
+                  radius: radius,
+                  // Rendered at the package's best: a control is lit by
+                  // the finger.
+                  interactive: true,
+                  tint: legible
+                      ? card.withValues(
+                          alpha: card.a * (glassTheme.strongOpacity ?? .9),
+                        )
+                      : null,
+                  blur: legible ? glassTheme.blur : null,
+                  saturation: legible ? glassTheme.saturation : null,
+                  child: const SizedBox.expand(),
+                )
+              : Glass(level: GlassLevel.strong, borderRadius: borderRadius),
+        ),
+        child,
+      ],
     );
   }
 }

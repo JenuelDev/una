@@ -24,7 +24,9 @@ import 'package:una/src/utils/debug_check.dart';
 ///
 /// It takes the same variants as a button, except the link (pass `variant:`
 /// or use named constructors like [IconButton.ghost]), the same three
-/// sizes, and the same [style] object for anything else.
+/// sizes, and the same [style] object for anything else. Over a picture,
+/// [IconButton.glass] puts it on a disc of Liquid Glass on Apple platforms
+/// and of frosted glass elsewhere.
 class IconButton extends StatefulWidget {
   /// Creates an icon button: the primary variant unless [variant] says
   /// otherwise or, in an `AppBar` or `SliverAppBar`, the variant the bar
@@ -134,6 +136,29 @@ class IconButton extends StatefulWidget {
     this.tooltip,
     this.style,
   }) : variant = ButtonVariant.ghost;
+
+  /// Creates an icon button on a disc of glass: Liquid Glass where the app
+  /// draws it, frosted glass elsewhere. For a button over a picture — a
+  /// close button on a photo viewer, the actions on a cover. See
+  /// `ButtonVariant.glass`.
+  const IconButton.glass({
+    super.key,
+    required this.icon,
+    this.onPressed,
+    this.onLongPress,
+    this.size,
+    this.enabled = true,
+    this.loading = false,
+    this.focusNode,
+    this.autofocus = false,
+    this.statesController,
+    this.onHover,
+    this.onFocusChange,
+    this.mouseCursor,
+    this.semanticLabel,
+    this.tooltip,
+    this.style,
+  }) : variant = ButtonVariant.glass;
 
   /// {@macro Button.variant}
   final ButtonVariant? variant;
@@ -271,9 +296,11 @@ class _IconButtonState extends State<IconButton> {
     var decoration = style?.decoration;
     final radiusToken = theme.style.iconButtonRadius;
     // Not in a group: joined to its neighbours an icon button is one
-    // segment of a bar, and takes the bar's corners.
+    // segment of a bar, and takes the bar's corners. Not on glass, which is
+    // a disc.
     if (radiusToken != null &&
         decoration == null &&
+        variant != ButtonVariant.glass &&
         !ButtonGroupScope.isWithin(context)) {
       decoration = theme.buttonDecoration(
         radius: theme.radii.resolve(radiusToken),

@@ -115,6 +115,7 @@ abstract class BaseTheme {
     required this.outlineButtonTheme,
     required this.ghostButtonTheme,
     required this.linkButtonTheme,
+    required this.glassButtonTheme,
     required this.primaryBadgeTheme,
     required this.secondaryBadgeTheme,
     required this.destructiveBadgeTheme,
@@ -329,6 +330,10 @@ abstract class BaseTheme {
 
   /// The theme of link buttons, `Button.link`.
   final ButtonTheme linkButtonTheme;
+
+  /// The theme of glass buttons, `Button.glass`: what is drawn on the
+  /// glass. The glass itself is the theme's (`GlassTheme`).
+  final ButtonTheme glassButtonTheme;
 
   /// The theme of primary badges, `Badge`'s default variant.
   final BadgeTheme primaryBadgeTheme;
@@ -565,6 +570,9 @@ abstract class ThemeVariant {
 
   /// Builds the theme of link buttons, `Button.link`.
   ButtonTheme linkButtonTheme();
+
+  /// Builds the theme of glass buttons, `Button.glass`.
+  ButtonTheme glassButtonTheme();
 
   /// Builds the metrics of each `Button` size.
   ButtonSizesTheme buttonSizesTheme();

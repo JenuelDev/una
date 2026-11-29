@@ -20,6 +20,7 @@ ThemeData expandedActionsThemeOf(ThemeData theme) {
       outlineButtonTheme: expanded(theme.outlineButtonTheme),
       ghostButtonTheme: expanded(theme.ghostButtonTheme),
       destructiveButtonTheme: expanded(theme.destructiveButtonTheme),
+      glassButtonTheme: expanded(theme.glassButtonTheme),
     );
   }();
 }

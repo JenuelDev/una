@@ -586,7 +586,9 @@ class Dialog extends StatelessWidget {
   ///
   /// Null, the default, follows the theme, and the built-in themes say no:
   /// a dialog is closed by one of its actions — a Cancel or Close button —
-  /// by Escape or by a tap outside.
+  /// by Escape or by a tap outside. Leave it off for any dialog a tap
+  /// outside dismisses; it is for one shown with `barrierDismissible:
+  /// false` that has no action to leave by.
   /// {@endtemplate}
   final bool? showCloseButton;
 

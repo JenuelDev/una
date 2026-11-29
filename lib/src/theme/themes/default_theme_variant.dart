@@ -701,6 +701,31 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
+  ButtonTheme glassButtonTheme() {
+    // What lies on the glass: the foreground, and a wash of it under the
+    // pointer and the finger, so the response reads over any picture. The
+    // glass is drawn by the button (`GlassTheme`, Liquid Glass where the
+    // app draws it), and it is round: a capsule with a label, a circle
+    // without, as glass controls are on iOS.
+    return ButtonTheme(
+      textStyle: style.label.apply(effectiveTextTheme.small),
+      hoverBackgroundColor: _wash(colorScheme.foreground, .08),
+      pressedBackgroundColor: _wash(colorScheme.foreground, .14),
+      foregroundColor: colorScheme.foreground,
+      hoverForegroundColor: colorScheme.foreground,
+      decoration: UnaDecoration(
+        border: UnaBorder.all(
+          borderRadius: radii.full,
+          width: 0,
+          padding: focusReserve(0),
+        ),
+      ),
+      gap: scaled(style.buttonGap),
+      expands: false,
+    );
+  }
+
+  @override
   ButtonTheme linkButtonTheme() {
     return ButtonTheme(
       textStyle: style.label.apply(effectiveTextTheme.small),

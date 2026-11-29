@@ -13,6 +13,11 @@ final iconButtonDoc = ComponentDoc(
     ComponentExample(
       id: 'icon_button_variants',
       title: 'Variants',
+      description:
+          'The button variants except the link. Over a photograph, '
+          '`IconButton.glass` puts the icon on a disc of glass: Liquid Glass '
+          'on iOS and macOS, frosted elsewhere (see Button, Over a '
+          'picture).',
       builder: (_) => const IconButtonVariantsExample(),
     ),
     ComponentExample(

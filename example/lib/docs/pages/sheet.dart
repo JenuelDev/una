@@ -21,8 +21,8 @@ final sheetDoc = ComponentDoc(
           'handle and is pulled down to close. On a desktop it is centred '
           'and no wider than a readable column; a sheet from a side is the '
           'usual choice there. A tap outside, a drag and Escape dismiss '
-          'it, so it has no close button unless showCloseButton asks for '
-          'one.',
+          'it, so it has no close button: `showCloseButton` is for a sheet '
+          'shown with `dismissible: false`.',
       builder: (_) => const SheetSidesExample(),
     ),
     ComponentExample(

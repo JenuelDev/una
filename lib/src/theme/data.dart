@@ -119,6 +119,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
     ButtonTheme? outlineButtonTheme,
     ButtonTheme? ghostButtonTheme,
     ButtonTheme? linkButtonTheme,
+    ButtonTheme? glassButtonTheme,
     BadgeTheme? primaryBadgeTheme,
     BadgeTheme? secondaryBadgeTheme,
     BadgeTheme? destructiveBadgeTheme,
@@ -421,6 +422,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
         outlineButtonTheme: outlineButtonTheme,
         ghostButtonTheme: ghostButtonTheme,
         linkButtonTheme: linkButtonTheme,
+        glassButtonTheme: glassButtonTheme,
         primaryBadgeTheme: primaryBadgeTheme,
         secondaryBadgeTheme: secondaryBadgeTheme,
         destructiveBadgeTheme: destructiveBadgeTheme,
@@ -535,6 +537,9 @@ class ThemeData extends BaseTheme with _$ThemeData {
       ),
       linkButtonTheme: effectiveVariant.linkButtonTheme().merge(
         linkButtonTheme,
+      ),
+      glassButtonTheme: effectiveVariant.glassButtonTheme().merge(
+        glassButtonTheme,
       ),
       primaryBadgeTheme: effectiveVariant.primaryBadgeTheme().merge(
         primaryBadgeTheme,
@@ -708,6 +713,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
     required super.outlineButtonTheme,
     required super.ghostButtonTheme,
     required super.linkButtonTheme,
+    required super.glassButtonTheme,
     required super.primaryBadgeTheme,
     required super.secondaryBadgeTheme,
     required super.destructiveBadgeTheme,
@@ -819,6 +825,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
     ButtonTheme? outlineButtonTheme,
     ButtonTheme? ghostButtonTheme,
     ButtonTheme? linkButtonTheme,
+    ButtonTheme? glassButtonTheme,
     BadgeTheme? primaryBadgeTheme,
     BadgeTheme? secondaryBadgeTheme,
     BadgeTheme? destructiveBadgeTheme,
@@ -925,6 +932,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
       outlineButtonTheme: outlineButtonTheme ?? i.outlineButtonTheme,
       ghostButtonTheme: ghostButtonTheme ?? i.ghostButtonTheme,
       linkButtonTheme: linkButtonTheme ?? i.linkButtonTheme,
+      glassButtonTheme: glassButtonTheme ?? i.glassButtonTheme,
       primaryBadgeTheme: primaryBadgeTheme ?? i.primaryBadgeTheme,
       secondaryBadgeTheme: secondaryBadgeTheme ?? i.secondaryBadgeTheme,
       destructiveBadgeTheme: destructiveBadgeTheme ?? i.destructiveBadgeTheme,
@@ -1139,6 +1147,7 @@ final class _ThemeInputs {
     this.outlineButtonTheme,
     this.ghostButtonTheme,
     this.linkButtonTheme,
+    this.glassButtonTheme,
     this.primaryBadgeTheme,
     this.secondaryBadgeTheme,
     this.destructiveBadgeTheme,
@@ -1243,6 +1252,7 @@ final class _ThemeInputs {
   final ButtonTheme? outlineButtonTheme;
   final ButtonTheme? ghostButtonTheme;
   final ButtonTheme? linkButtonTheme;
+  final ButtonTheme? glassButtonTheme;
   final BadgeTheme? primaryBadgeTheme;
   final BadgeTheme? secondaryBadgeTheme;
   final BadgeTheme? destructiveBadgeTheme;

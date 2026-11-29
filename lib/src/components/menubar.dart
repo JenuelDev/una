@@ -388,6 +388,7 @@ class _MenubarItemState extends State<MenubarItem> {
       ButtonVariant.ghost => theme.ghostButtonTheme,
       ButtonVariant.outline => theme.outlineButtonTheme,
       ButtonVariant.link => theme.linkButtonTheme,
+      ButtonVariant.glass => theme.glassButtonTheme,
     }.decoration;
     final effectiveSelectOnHover =
         inherited.widget.selectOnHover ?? menubarTheme.selectOnHover ?? true;

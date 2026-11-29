@@ -189,6 +189,18 @@ void main() {
         lg.GlassContainer,
       ),
       'Toast': (const Toast(title: Text('Saved')), lg.GlassContainer),
+      'Button.glass': (
+        Button.glass(onPressed: () {}, child: const Text('Save')),
+        lg.GlassContainer,
+      ),
+      'IconButton.glass': (
+        IconButton.glass(
+          icon: const SizedBox.square(dimension: 16),
+          semanticLabel: 'Close',
+          onPressed: () {},
+        ),
+        lg.GlassContainer,
+      ),
       'AppBar': (
         AppBar(
           title: const Text('Title'),

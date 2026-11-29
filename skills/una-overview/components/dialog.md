@@ -4,7 +4,7 @@ A modal window overlaid on the page, rendering the content underneath inert.
 
 ## With a form
 
-A dialog has no close button of its own. Its actions close it, as do Escape and a tap outside; pass `showCloseButton: true` for an x in the corner.
+A dialog has no close button of its own. Its actions close it, as do Escape and a tap outside, so an x would only repeat them. `showCloseButton: true` is for a dialog shown with `barrierDismissible: false` that has no action to leave by.
 
 ```dart
 import 'package:flutter/widgets.dart';

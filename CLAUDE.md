@@ -209,6 +209,22 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   frosted fallback for what the package cannot express: a segmented
   control with no selection or an unnamed non-`Text` label, a docked bar,
   a popover with an arrow, a desktop top bar. Tooltips never switch.
+- **A glass button is a button on glass, not glass with a button in it.**
+  `ButtonVariant.glass` (`Button.glass`, `IconButton.glass`) is the
+  variant for a button over a picture, and the answer whenever an app
+  wraps a ghost button in `Glass` or draws its own white wash on a photo.
+  `ThemeData.glassButtonTheme` holds what lies on the glass; `Button`
+  draws the glass itself (`_GlassUnder` in `button.dart`) *behind* the
+  decorator in a `Stack`, so the hover fill and shadow are painted after
+  the backdrop and the focus ring outside the edge is not clipped — and
+  only for this variant: the bars switch between ghost and outline at
+  run time, and every other button would pay for the stack. The glass is
+  `LiquidGlassSurface(interactive: true)` where `GlassTheme.liquidGlass`
+  resolves to Liquid Glass and `Glass(level: strong)` elsewhere, round
+  (`radii.full`; an icon button skips the style's `iconButtonRadius`),
+  and a disabled one dims inside, as a button in a group does: an
+  `Opacity` around a backdrop filter loses the blur
+  (`test/src/components/button_glass_test.dart`).
 - **Every slider on glass is una's, with the package's thumb.**
   `LiquidGlassSliderThumb` is `GlassSlider`'s thumb (1.21) ported whole:
   the resting capsule (37:24, 1.6 thumb radii tall), the press (150 ms
@@ -1709,6 +1725,12 @@ ticks only for a finger's changes, as the board and the wheel do.
   asserts may not read `detents.length`. `showSheet`'s `builder` returns
   the `Sheet` (it may wrap it); `start`/`end` resolve against the opener's
   `Directionality`; the route's page gets loose constraints.
+- **No x on a panel that can be dismissed otherwise.** A dialog, sheet,
+  popover, menu or toast that a tap outside, a drag, a swipe or Escape
+  dismisses has no close button; `Dialog.showCloseButton` and
+  `Sheet.showCloseButton` stay false by default and are for a panel shown
+  with `barrierDismissible: false` / `dismissible: false`. The apps
+  follow it too.
 - **Pickers change presentation by form factor in one place**, the
   internal `PickerHost` (`picker.dart`): a popover on a desktop, a sheet on
   a phone (`PickerPresentation` overrides it). Its sheet route is captured

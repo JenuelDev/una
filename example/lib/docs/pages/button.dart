@@ -1,5 +1,6 @@
 import 'package:example/docs/docs.dart';
 import 'package:example/docs/examples/button/button_gestures.dart';
+import 'package:example/docs/examples/button/button_glass.dart';
 import 'package:example/docs/examples/button/button_icon.dart';
 import 'package:example/docs/examples/button/button_loading.dart';
 import 'package:example/docs/examples/button/button_sizes.dart';
@@ -10,7 +11,7 @@ final buttonDoc = ComponentDoc(
   slug: 'button',
   title: 'Button',
   description:
-      'A label that does something when pressed. Six variants share one '
+      'A label that does something when pressed. Seven variants share one '
       'small API: pick the one matching the action\'s weight, and say '
       'anything else about its look with one `style` object. A button that '
       'holds only an icon is an `IconButton`.',
@@ -24,6 +25,20 @@ final buttonDoc = ComponentDoc(
           'toolbars, and link for inline navigation. Pass `variant:` or use '
           'the named constructors.',
       builder: (_) => const ButtonVariantsExample(),
+    ),
+    ComponentExample(
+      id: 'button_glass',
+      title: 'Over a picture',
+      description:
+          '`Button.glass` and `IconButton.glass` put a button on a round '
+          'piece of the theme\'s glass, for a photograph, a map or a video '
+          'that any fill would hide. It is Liquid Glass wherever the app '
+          'draws Liquid Glass (iOS and macOS unless the theme says '
+          'otherwise) and una\'s frosted glass elsewhere: one button that '
+          'is right on every platform. Disabled, it dims what is on the '
+          'glass, not the glass. Each is a backdrop filter: a few over a '
+          'picture, not one on every row of a list.',
+      builder: (_) => const ButtonGlassExample(),
     ),
     ComponentExample(
       id: 'button_sizes',

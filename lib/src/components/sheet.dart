@@ -536,7 +536,9 @@ class Sheet extends StatefulWidget {
   /// {@template Sheet.showCloseButton}
   /// Whether the sheet has a close button in its top end corner. None by
   /// default (or as `SheetTheme.showCloseButton` says): a modal sheet is
-  /// dismissed by a tap outside it, a drag or the back gesture.
+  /// dismissed by a tap outside it, a drag or the back gesture, and an x
+  /// beside those is clutter. Leave it off for any sheet that can be
+  /// dismissed so; it is for one shown with `dismissible: false`.
   /// {@endtemplate}
   final bool? showCloseButton;
 

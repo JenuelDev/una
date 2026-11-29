@@ -4,6 +4,8 @@ A square button holding a single icon. It is a `Button` in the square sizes, wit
 
 ## Variants
 
+The button variants except the link. Over a photograph, `IconButton.glass` puts the icon on a disc of glass: Liquid Glass on iOS and macOS, frosted elsewhere (see Button, Over a picture).
+
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';

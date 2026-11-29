@@ -429,7 +429,17 @@ was measured from (Strand, until it moved), is its own repository,
   `Glass`, popovers, menus, a select's list, `Surface`, `Command` in a
   dialog, `Dialog`, `Sheet`, toasts, and the lens controls `Switch`,
   `Slider` and `SegmentedControl`. Tooltips, cards, list tiles, fields and
-  content buttons stay as they are.
+  content buttons stay as they are, except a glass one.
+- **A button for over a picture: `ButtonVariant.glass`.** `Button.glass`
+  and `IconButton.glass` put a button on a round piece of the theme's
+  glass — a capsule with a label, a disc without — which is Liquid Glass
+  wherever the app draws it and una's frosted glass elsewhere, so one
+  button is right on every platform: a viewer's close button, the actions
+  on a cover or a profile photograph. What is on the glass is
+  `ThemeData.glassButtonTheme` (the foreground, and a wash of it under the
+  pointer and the finger), and a `style` is merged over it as for any
+  variant; a coloured icon or a fill that grows with a gesture lies over
+  the glass. Disabled, it dims what is on the glass, not the glass.
 - `LiquidGlassTheme` passes on the package's options: `style`
   (`GlassStyle.ios27` or `ios26`), `quality` (`GlassQuality`),
   `adaptiveQuality`, `respectSystemAccessibility`, and `light`/`dark`

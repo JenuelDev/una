@@ -1,6 +1,6 @@
 # Button
 
-A label that does something when pressed. Six variants share one small API: pick the one matching the action's weight, and say anything else about its look with one `style` object. A button that holds only an icon is an `IconButton`.
+A label that does something when pressed. Seven variants share one small API: pick the one matching the action's weight, and say anything else about its look with one `style` object. A button that holds only an icon is an `IconButton`.
 
 ## Variants
 
@@ -45,6 +45,94 @@ class ButtonVariantsExample extends StatelessWidget {
           child: const Text('Link'),
         ),
       ],
+    );
+  }
+}
+```
+
+## Over a picture
+
+`Button.glass` and `IconButton.glass` put a button on a round piece of the theme's glass, for a photograph, a map or a video that any fill would hide. It is Liquid Glass wherever the app draws Liquid Glass (iOS and macOS unless the theme says otherwise) and una's frosted glass elsewhere: one button that is right on every platform. Disabled, it dims what is on the glass, not the glass. Each is a backdrop filter: a few over a picture, not one on every row of a list.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:una/una.dart';
+
+/// Buttons over a photograph, on the theme's glass: Liquid Glass on iOS
+/// and macOS, frosted glass elsewhere.
+class ButtonGlassExample extends StatefulWidget {
+  const ButtonGlassExample({super.key});
+
+  @override
+  State<ButtonGlassExample> createState() => _ButtonGlassExampleState();
+}
+
+class _ButtonGlassExampleState extends State<ButtonGlassExample> {
+  bool _saved = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: ClipRRect(
+        borderRadius: theme.radii.xl,
+        child: AspectRatio(
+          aspectRatio: 4 / 3,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(
+                'assets/images/photo_alpine_lake.jpg',
+                fit: BoxFit.cover,
+                semanticLabel: 'A lake under mountains',
+              ),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton.glass(
+                          icon: const PhosphorIcon(PhosphorIconsRegular.x),
+                          semanticLabel: 'Close',
+                          onPressed: () {},
+                        ),
+                        const Spacer(),
+                        IconButton.glass(
+                          icon: const PhosphorIcon(
+                            PhosphorIconsRegular.shareNetwork,
+                          ),
+                          semanticLabel: 'Share',
+                          onPressed: () {},
+                        ),
+                      ],
+                    ),
+                    const Spacer(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: 8,
+                      children: [
+                        Button.glass(
+                          leading: PhosphorIcon(
+                            _saved
+                                ? PhosphorIconsFill.bookmarkSimple
+                                : PhosphorIconsRegular.bookmarkSimple,
+                          ),
+                          onPressed: () => setState(() => _saved = !_saved),
+                          child: Text(_saved ? 'Saved' : 'Save'),
+                        ),
+                        const Button.glass(child: Text('Book')),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -184,7 +184,10 @@ Future<void> confirmDelete(BuildContext context) async {
 - `Dialog` has `title`, `description`, `child` and `actions`;
   `Dialog.alert` is the variant for a question. A dialog has no close
   button unless `showCloseButton: true` (`closeIcon` changes the glyph,
-  `closeButton` replaces the whole button).
+  `closeButton` replaces the whole button). Leave it off whenever a tap
+  outside, a drag or Escape dismisses the panel — a dialog, a sheet, a
+  popover: an x beside those is clutter. It is for a dialog shown with
+  `barrierDismissible: false` or a sheet with `dismissible: false`.
 - On a phone the dialog follows the form factor, not the window: its
   actions stack at the dialog's full width (except a row you build
   yourself), its text is centred, and where it has the screen's whole width
