@@ -34,7 +34,7 @@ final buttonDoc = ComponentDoc(
           'piece of the theme\'s glass, for a photograph, a map or a video '
           'that any fill would hide. It is Liquid Glass wherever the app '
           'draws Liquid Glass (iOS and macOS unless the theme says '
-          'otherwise) and una\'s frosted glass elsewhere: one button that '
+          'otherwise) and Una kit\'s frosted glass elsewhere: one button that '
           'is right on every platform. Disabled, it dims what is on the '
           'glass, not the glass. Each is a backdrop filter: a few over a '
           'picture, not one on every row of a list.',

@@ -1,6 +1,6 @@
 # Surface
 
-The popover and menu chrome as a widget, for floating UI una has no component for, and a popover anchored to any rectangle.
+The popover and menu chrome as a widget, for floating UI Una kit has no component for, and a popover anchored to any rectangle.
 
 ## Popover and menu surfaces
 

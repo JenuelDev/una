@@ -40,7 +40,7 @@ void main() {
     // Lands on the Introduction page, sidebar at the top.
     expect(find.text('Getting started'), findsWidgets);
     expect(
-      find.textContaining('una is a Flutter implementation'),
+      find.textContaining('Una kit is a Flutter implementation'),
       findsOneWidget,
     );
     final state = docs(tester);

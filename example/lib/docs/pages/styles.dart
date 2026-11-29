@@ -5,7 +5,7 @@ final stylesDoc = ComponentDoc(
   title: 'Styles',
   description:
       'A style is a complete preset for geometry, typography, shadows and '
-      'translucency. Four ship with una, switchable with one line.',
+      'translucency. Four ship with Una kit, switchable with one line.',
   body: (context) => const DocProse(
     children: [
       DocParagraph(

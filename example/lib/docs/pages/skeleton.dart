@@ -20,7 +20,7 @@ final skeletonDoc = ComponentDoc(
       title: 'Default',
       description:
           'A block of any size: `width` and `height`, or the size its parent '
-          'gives it; `Skeleton.circle` for a round one. In the una style '
+          'gives it; `Skeleton.circle` for a round one. In the default style '
           'a soft band of light sweeps across it; the shadcn styles pulse. '
           'Every skeleton moves to one clock, and the band is laid across '
           'the whole screen, so neighbours shimmer as one surface. Under '

@@ -49,7 +49,7 @@ final appBarDoc = ComponentDoc(
           'the phone and tablet sizes. In a browser that soft edge cannot '
           'be drawn by the renderer, so a glass bar is solid there unless '
           'it asks for `LiquidGlassMode.always` or the theme turns on '
-          '`LiquidGlassTheme.webScrollEdge`: then una draws it by blurring '
+          '`LiquidGlassTheme.webScrollEdge`: then Una kit draws it by blurring '
           'a snapshot of the page taken every frame the edge shows.',
       minPreviewHeight: 600,
       padding: const EdgeInsets.all(24),

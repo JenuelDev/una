@@ -9,7 +9,7 @@ final introductionDoc = ComponentDoc(
   body: (context) => const DocProse(
     children: [
       DocParagraph(
-        'una is a Flutter implementation of a complete design system. '
+        'Una kit is a Flutter implementation of a complete design system. '
         'It began as a port of shadcn/ui and still carries its component '
         'set and three of its styles, measured from the reference CSS. On '
         'top of that it has its own default look, soft blue glass, and '
@@ -63,12 +63,12 @@ final introductionDoc = ComponentDoc(
             'the app as an asset, so the two can never drift apart.',
           ),
           DocParagraph(
-            'This app is itself built with una. Open the theme editor '
+            'This app is itself built with Una kit. Open the theme editor '
             'with the paintbrush button in the top bar and change the '
             'style, palette, or radius: every page restyles.',
           ),
           DocParagraph(
-            'To see una in a whole app, try Demo, the small '
+            'To see Una kit in a whole app, try Demo, the small '
             'professional network the default theme was designed for: '
             '`https://vlidholt.github.io/una_demo/`. Its source is at '
             '`https://github.com/vlidholt/una_demo`.',

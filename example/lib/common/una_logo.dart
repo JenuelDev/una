@@ -13,7 +13,7 @@ class UnaLogo extends StatelessWidget {
   /// Called when the logo is tapped.
   final VoidCallback? onPressed;
 
-  /// Whether "una" is written beside the tile.
+  /// Whether "Una kit" is written beside the tile.
   final bool showWordmark;
 
   // Off the theme's scales on purpose: the mark is a brand asset.
@@ -38,7 +38,7 @@ class UnaLogo extends StatelessWidget {
     final tile = _tileSize(theme);
     if (!showWordmark) return tile;
     final painter = TextPainter(
-      text: TextSpan(text: 'una', style: _wordmarkStyle(theme)),
+      text: TextSpan(text: 'Una kit', style: _wordmarkStyle(theme)),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       maxLines: 1,
@@ -69,7 +69,7 @@ class UnaLogo extends StatelessWidget {
         if (showWordmark) ...[
           const Gap.raw(_wordmarkGap),
           Text(
-            'una',
+            'Una kit',
             maxLines: 1,
             softWrap: false,
             style: _wordmarkStyle(theme),
@@ -80,13 +80,13 @@ class UnaLogo extends StatelessWidget {
 
     if (onPressed == null) {
       return Semantics(
-        label: 'Una',
+        label: 'Una kit',
         child: ExcludeSemantics(child: logo),
       );
     }
     return Pressable(
       onPressed: onPressed,
-      semanticLabel: 'Una home',
+      semanticLabel: 'Una kit home',
       builder: (context, states) => FocusRing(
         visible: states.contains(WidgetState.focused),
         borderRadius: BorderRadius.circular(_tileRadius),
