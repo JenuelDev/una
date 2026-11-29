@@ -223,36 +223,60 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   (macOS included) is frosted unless `AppBarTheme.liquidGlass` is
   `always`. With shader filters (Impeller) `AppBarSurface(liquid: true)`
   puts a `LiquidGlassScrollEdge` behind the toolbar — a blur and a veil of
-  the page colour reaching `overhang` (24) below the bar, its sigma
+  the page colour reaching `overhang` (20) below the bar, its sigma
   following the bar's `visibility` — and no hairline. A leading *button*
   goes on a `LiquidGlassBarGroup` capsule, a logo or title stands bare;
   all actions share one capsule.
-- **A bar on glass is `whenScrolled` unless the page starts under it**:
-  the theme's `surfaceBehavior` is not asked on glass. Three bars keep
-  their edge at rest: one with a `bottom`, one that says
-  `surfaceBehavior: AppBarSurfaceBehavior.always` itself (the page knows
-  it put a picture under its bar; the bar cannot), and a
-  `SliverAppBar(overlapsContent: true)`.
-- **The scroll edge holds down the bar and lets go under it**
-  (`ScrollEdgeProfile`, `lib/src/utils/scroll_edge_profile.dart`, the one
-  shape for the Impeller blur, the browser's snapshot and a transparent
-  bar's scrim): full strength over the whole box the edge is given
-  (status bar, toolbar, `bottom`, a banner), then eased out over the box's
-  last 8 points (`lead`) and the overhang, on a cube (`falloff` 3). Do not
-  grade it over the whole height, as the package's `ProgressiveBlur`
-  does: the blur is spent under the status bar and little is left behind
-  the title. A gentler ease-out leaves blur on a page's first line at rest.
-- **On Impeller the edge is the package's shader with rectangles of our
-  own** (`ScrollEdgeBlur`, `lib/src/liquid_glass/scroll_edge_blur.dart`):
-  `progressive_blur.frag` takes the gradient's rectangle as uniforms and
-  holds full strength before it. **Not two `ProgressiveBlur`s, one flat
-  over one graded:** each is two passes, and the seam shows as a line
-  across the bar, shared `BackdropKey` or not. The passes run down first,
-  then across (the package's order leaves vertical streaks above text).
-  Tests never have the compiled program, so there it is the package's own
-  `ProgressiveBlur`; look at it in the iOS Simulator (a scratch app from
-  `flutter create --platforms=ios` can read a host file, saving a rebuild
-  per configuration).
+- **A bar on glass has no edge at rest unless it says so itself.** The
+  edge comes in with the scroll; the theme's `surfaceBehavior` is not
+  asked (it is for a filled bar), and a `bottom` or `overlapsContent: true`
+  changes nothing. Only a plain bar's own `surfaceBehavior:
+  AppBarSurfaceBehavior.always` keeps it at rest: the page knows it put a
+  picture under its title, the bar cannot. A large bar ignores it.
+  (`bottom` and `overlapsContent` used to keep it at rest by themselves; a
+  page that starts with a picture under its bar then showed it blurred,
+  which is not iOS.)
+- **The scroll edge is soft: graded from the screen's edge over its whole
+  length** (`ScrollEdgeProfile.soft`,
+  `lib/src/utils/scroll_edge_profile.dart`, the one shape for the Impeller
+  blur and the browser's snapshot), as iOS 26's and the package's
+  `GlassScrollEdgeEffect` are, with the package's figures: sigma 18 at the
+  top graded on a square (`softFalloff` 2) over the box the edge is given
+  (status bar, toolbar, `bottom`, a banner) and 20 points past it, under
+  the package's soft veil (`_kFadeCurves`: opaque at the top, .3 at 45 %,
+  gone at 92 %). So it is spent under the status bar and the page shows
+  through behind the toolbar: that is the look, and the buttons stand on
+  their capsules. **Do not hold it at full strength down the bar**: that
+  was built first and read as a slab over the page, with a line where it
+  let go. Only a transparent bar's scrim still holds (the default
+  constructor: `lead` 8, `falloff` 3), having no blur and no capsules.
+- **On Impeller the edge is the package's shader in a render object of
+  our own** (`ScrollEdgeBlur`, `lib/src/liquid_glass/scroll_edge_blur.dart`):
+  `progressive_blur.frag` takes the gradient's rectangle as uniforms, here
+  the box. Not the package's `ProgressiveBlur`, for its pass order: ours
+  run down first, then across (the package's order leaves vertical streaks
+  above text). **Never two blurs side by side**, one flat and one graded:
+  each is two passes, and the seam shows as a line across the bar, shared
+  `BackdropKey` or not. Tests never have the compiled program, so there it
+  is the package's own `ProgressiveBlur` (with our falloff); look at it in
+  the iOS Simulator (a scratch app from `flutter create --platforms=ios`
+  can read a host file, saving a rebuild per configuration).
+- **iOS blurs the status bar's strip itself** over a Flutter app with a
+  vertical scrollable, at rest too (seen in the iOS 27.2 Simulator: a bare
+  `CustomScrollView` under `runApp`, with no una in it, has it, and a page
+  with no scrollable has not). It is not una's edge, and nothing here
+  takes it away.
+- **A collapsed large bar on glass is frosted** (`AppBarFrost` in
+  `app_bar_layout.dart`, in the bar's `_BarSlot.edge`): iOS 27's
+  scroll-under surface as the package draws it
+  (`app_bar_scroll_under_surface.dart`: an even blur of 20, a tint at 22 %
+  in light and 30 % in dark, a hairline of one device pixel at a tenth of
+  black or white), with the bar's own colour for the tint. It comes in
+  over the end of the collapse (`_BarScroll.frost`: from where the title
+  line is under the toolbar, over 10 points at least), while the soft
+  edge, in as the title goes under, goes out (`softEdge`): both are the
+  scroll's, never a timer's, so neither pops in. A plain bar keeps the
+  soft edge alone.
 - **In a browser (no shader filters), a bar that would be glass is
   `solid` by default** — the bar colour opaque, its hairline, no blur or
   capsules, laid out as the frosted bar — and `liquid` only when the bar
@@ -295,8 +319,10 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   constraints** (`ScaffoldBarConstraints`, internal), so a Liquid Glass
   bar reaches its scroll edge under the banner; an inherited value would
   be a frame late.
-- **A bar's surface follows the scroll** (`_ScrolledUnder`): up over the
-  first 32 points, eased only for a jump of more than a quarter.
+- **A bar's surface follows the scroll** (`_ScrolledUnder`, and a plain
+  `SliverAppBar`'s `_onScroll`): up over the first 32 points, eased only
+  for a jump of more than a quarter. `_BarScroll.under` stops at 32, or a
+  collapsed pinned bar is repainted on every scroll frame.
 - **A page's own bar finds an enclosing scaffold's drawer**
   (`Scaffold.withDrawerOf`), so a page in a nested navigator inside a
   shell gets the shell's menu button (recipe with `go_router` in the
@@ -321,8 +347,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   a filled bar is no hero. On iOS and macOS at the phone and tablet form
   factors the route is the platform's whole-width slide (`_slidesIn`).
 - **A large bar settles** (`_settleLarge`) when the scroll stops part
-  way, by `ScrollPosition.animateTo`; a glass bar with a `bottom` keeps
-  its edge at rest.
+  way, by `ScrollPosition.animateTo`.
 - **A bar picks its buttons' look; apps do not ask which material it is
   on.** `Button.variant`/`IconButton.variant` are nullable, and the
   toolbar puts an internal `BarButtonScope` (`bar_button_scope.dart`)
@@ -1397,13 +1422,14 @@ ticks only for a finger's changes, as the board and the wheel do.
   (`_TitleScrim`, which paints nothing) but painted by the bar *with the
   picture*, in its clip and opacity. Painted in the title's slot it is cut
   off at the toolbar mid-collapse.
-- **A transparent bar is the glass edge without the glass.**
+- **A transparent bar has a scrim where a glass bar has its edge.**
   `AppBarVariant.transparent` (on `AppBar`, `SliverAppBar`,
   `AppBarTheme`) is for a bar that is *not* Liquid Glass: no fill,
-  hairline or filter, and an `AppBarScrim` where the glass bar has its
-  scroll edge, painted by the same `ScrollEdgeVeilPainter`, denser
-  (`density` 1.25, no blur to help) and let go earlier and further
-  (`scrimExtent` 32); `AppBarTheme.scrim` takes any `Gradient`. Where the
+  hairline or filter, and an `AppBarScrim`, painted by the same
+  `ScrollEdgeVeilPainter` but held down the bar (a title with no blur and
+  no capsule needs the ground), denser (`density` 1.25) and let go over
+  the bar's last 24 points and `scrimExtent` (32) past it;
+  `AppBarTheme.scrim` takes any `Gradient`. Where the
   material is liquid the variant gives way. The filled bar's layout is
   kept, so switching the variant moves nothing.
 - **`SliverAppBar(overlapsContent:)` is a sliver with no extent**: the
@@ -1411,8 +1437,8 @@ ticks only for a finger's changes, as the board and the wheel do.
   away by the viewport's offset. Only the plain bar: a large one
   collapses by its extent.
 - **A sliver bar's scroll edge is a part of the bar, as tall as the
-  collapsed bar** (`_BarSlot.edge`), with the bar's clip reaching the
-  overhang on glass; a `Positioned.fill` over the expanded box is cut on
+  collapsed bar** (`_BarSlot.edge`, a large glass bar's frost with it),
+  with the bar's clip reaching the overhang on glass; a `Positioned.fill` over the expanded box is cut on
   a line once collapsed. Never keep a picture behind a collapsed toolbar
   (a `pinBackground` option was removed: grey slab or nothing to stand on).
 - **A scroll-driven bar is written at layout and read at paint**

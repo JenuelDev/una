@@ -217,7 +217,6 @@ class SnapshotScrollEdge extends LeafRenderObjectWidget {
     required this.maxSigma,
     required this.strength,
     required this.fromBottom,
-    required this.fade,
     super.key,
   });
 
@@ -226,10 +225,6 @@ class SnapshotScrollEdge extends LeafRenderObjectWidget {
 
   /// The sigma at the screen's edge, and down the bar, at full [strength].
   final double maxSigma;
-
-  /// How much of the box, at its far end, the edge lets go over (see
-  /// [ScrollEdgeProfile]).
-  final double fade;
 
   /// How much of the edge shows, from 0 to 1: the blur's strength and the
   /// veil's opacity.
@@ -246,7 +241,6 @@ class SnapshotScrollEdge extends LeafRenderObjectWidget {
         maxSigma: maxSigma,
         strength: strength,
         fromBottom: fromBottom,
-        fade: fade,
       );
 
   @override
@@ -256,8 +250,7 @@ class SnapshotScrollEdge extends LeafRenderObjectWidget {
       ..color = color
       ..maxSigma = maxSigma
       ..strength = strength
-      ..fromBottom = fromBottom
-      ..fade = fade;
+      ..fromBottom = fromBottom;
   }
 }
 
@@ -268,12 +261,10 @@ class _RenderSnapshotScrollEdge extends RenderBox {
     required double maxSigma,
     required double strength,
     required bool fromBottom,
-    required double fade,
   }) : _color = color,
        _maxSigma = maxSigma,
        _strength = strength,
-       _fromBottom = fromBottom,
-       _fade = fade;
+       _fromBottom = fromBottom;
 
   ScrollEdgeSourceHandle? handle;
 
@@ -306,14 +297,6 @@ class _RenderSnapshotScrollEdge extends RenderBox {
   set fromBottom(bool value) {
     if (value == _fromBottom) return;
     _fromBottom = value;
-    markNeedsPaint();
-  }
-
-  double get fade => _fade;
-  double _fade;
-  set fade(double value) {
-    if (value == _fade) return;
-    _fade = value;
     markNeedsPaint();
   }
 
@@ -368,7 +351,6 @@ class _RenderSnapshotScrollEdge extends RenderBox {
       ..color = _color
       ..sigma = _maxSigma * _strength
       ..veilAlpha = _strength
-      ..fade = _fade
       ..fromBottom = _fromBottom;
     context.addLayer(layer);
   }
@@ -381,12 +363,10 @@ class _ScrollEdgeLayer extends Layer {
   Color color = const Color(0x00000000);
   double sigma = 0;
   double veilAlpha = 0;
-  double fade = 0;
   bool fromBottom = false;
 
-  /// The edge's shape down [rect].
-  ScrollEdgeProfile get _profile =>
-      ScrollEdgeProfile(extent: rect.height, fade: fade);
+  /// The edge's shape down [rect]: Liquid Glass's soft edge.
+  ScrollEdgeProfile get _profile => ScrollEdgeProfile.soft(extent: rect.height);
 
   /// Whether the snapshot is taken after the frame rather than while the
   /// scene is built: the edge is inside the page it snapshots.
@@ -518,13 +498,13 @@ class _ScrollEdgeLayer extends Layer {
     final to = fromBottom ? rect.topCenter : rect.bottomCenter;
 
     // The blur at [d], from 0 at the screen's edge to 1 at the far end:
-    // held down the bar, let go at its end.
+    // strongest at the screen's edge, graded down the whole edge.
     final profile = _profile;
     final extent = rect.height;
     double sigmaAt(double d) => sigma * profile.blurAt(d * extent);
 
-    // Closely spaced where the blur changes: each level comes in over a
-    // short stretch of the ease-out.
+    // Closely spaced: each level comes in over a short stretch of the
+    // edge.
     final stops = profile.stops(samples: 24);
     Shader mask(double Function(double sigma) alphaOf) => ui.Gradient.linear(
       from,

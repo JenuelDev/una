@@ -510,8 +510,8 @@ class AppBarSurface extends StatelessWidget {
   final bool transparent;
 
   /// Whether the bar is Liquid Glass: no fill and no hairline, only the
-  /// page under it blurred and faded into the page colour, more the
-  /// nearer the screen's edge and reaching a little below the bar (see
+  /// page under it blurred and faded into the page colour at the screen's
+  /// edge, less down the bar and gone a little below it (see
   /// `LiquidGlassScrollEdge`), so the bar has no edge of its own.
   final bool liquid;
 
@@ -660,6 +660,80 @@ class AppBarScrim extends StatelessWidget {
   }
 }
 
+/// The frosted surface a collapsed large bar of Liquid Glass takes: the
+/// page under the bar blurred evenly, behind a light tint and over a
+/// hairline, as iOS 27's bar is once content has scrolled under it. It
+/// fills the box it is given and follows [visibility] at paint time.
+///
+/// The figures are `liquid_glass_widgets`' for its
+/// `GlassAppBarSurfaceStyle.fullBlur`
+/// (`app_bar_scroll_under_surface.dart`), measured from iOS 27: a sigma of
+/// 20, a tint at 22 % in light and 30 % in dark, a hairline one device
+/// pixel thick at a tenth of black or white. The tint is the bar's own
+/// colour where the glass is tinted from the scheme.
+class AppBarFrost extends StatelessWidget {
+  /// Creates the frosted surface of a bar, shown by [visibility].
+  const AppBarFrost({
+    required this.visibility,
+    this.color,
+    this.showBorder = true,
+    super.key,
+  });
+
+  /// How much of the surface shows, from 0 to 1.
+  final Animation<double> visibility;
+
+  /// The bar's fill, whose colour the tint takes; null is the theme's.
+  final Color? color;
+
+  /// Whether the hairline is drawn under the surface.
+  final bool showBorder;
+
+  /// The sigma of the blur.
+  static const sigma = 20.0;
+
+  static const _tintLight = Color(0x38ffffff);
+  static const _tintDark = Color(0x4d1c1c1e);
+  static const _hairlineLight = Color(0x1a000000);
+  static const _hairlineDark = Color(0x1affffff);
+
+  /// The tint over the blur in [context], for a bar filled with [color].
+  static Color tintOf(BuildContext context, {Color? color}) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final base = dark ? _tintDark : _tintLight;
+    if (!theme.liquidGlass.tintFromColorScheme) return base;
+    final fill =
+        color ?? theme.appBarTheme.backgroundColor ?? theme.colorScheme.card;
+    return fill.withValues(alpha: base.a);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final ratio = MediaQuery.devicePixelRatioOf(context);
+    return IgnorePointer(
+      child: ClipRect(
+        child: FadingBackdrop(
+          visibility: visibility,
+          filter: Backdrop.filterFor(blur: sigma)!,
+          child: _FadingFill(
+            visibility: visibility,
+            color: tintOf(context, color: color),
+            borderColor: showBorder
+                ? theme.appBarTheme.borderColor ??
+                      (dark ? _hairlineDark : _hairlineLight)
+                : null,
+            borderWidth: ratio > 0 ? 1 / ratio : 1,
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A fill and a hairline under it, shown by [visibility].
 class _FadingFill extends SingleChildRenderObjectWidget {
   const _FadingFill({
@@ -667,15 +741,17 @@ class _FadingFill extends SingleChildRenderObjectWidget {
     required this.color,
     required this.borderColor,
     required super.child,
+    this.borderWidth = 1,
   });
 
   final Animation<double> visibility;
   final Color color;
   final Color? borderColor;
+  final double borderWidth;
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderFadingFill(visibility, color, borderColor);
+      _RenderFadingFill(visibility, color, borderColor, borderWidth);
 
   @override
   void updateRenderObject(
@@ -685,12 +761,26 @@ class _FadingFill extends SingleChildRenderObjectWidget {
     renderObject
       ..visibility = visibility
       ..color = color
-      ..borderColor = borderColor;
+      ..borderColor = borderColor
+      ..borderWidth = borderWidth;
   }
 }
 
 class _RenderFadingFill extends RenderProxyBox {
-  _RenderFadingFill(this._visibility, this._color, this._borderColor);
+  _RenderFadingFill(
+    this._visibility,
+    this._color,
+    this._borderColor,
+    this._borderWidth,
+  );
+
+  double get borderWidth => _borderWidth;
+  double _borderWidth;
+  set borderWidth(double value) {
+    if (value == _borderWidth) return;
+    _borderWidth = value;
+    markNeedsPaint();
+  }
 
   Animation<double> get visibility => _visibility;
   Animation<double> _visibility;
@@ -741,7 +831,12 @@ class _RenderFadingFill extends RenderProxyBox {
       );
       if (_borderColor case final border?) {
         context.canvas.drawRect(
-          Rect.fromLTRB(rect.left, rect.bottom - 1, rect.right, rect.bottom),
+          Rect.fromLTRB(
+            rect.left,
+            rect.bottom - _borderWidth,
+            rect.right,
+            rect.bottom,
+          ),
           Paint()..color = border.withValues(alpha: border.a * shown),
         );
       }

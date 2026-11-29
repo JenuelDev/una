@@ -5,10 +5,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:una/src/components/app_bar_layout.dart' show AppBarScrim;
+import 'package:una/src/components/app_bar_layout.dart'
+    show AppBarFrost, AppBarScrim, FadingBackdrop;
 import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart'
     show LiquidGlassScrollEdge;
+import 'package:una/src/liquid_glass/scroll_edge_blur.dart';
 import 'package:una/una.dart';
 
 import '../../frame_sampler.dart';
@@ -695,6 +697,127 @@ void main() {
       }
     });
 
+    testWidgets('on Liquid Glass a large bar ends up frosted: its soft edge '
+        'comes in as the title goes under the toolbar and gives way to a '
+        'blurred surface with a hairline over the end of the collapse, all '
+        'with the scroll and with no step anywhere', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      LiquidGlass.debugHasShaderFilters = true;
+      try {
+        for (final subtitle in [false, true]) {
+          await pump(
+            tester,
+            page(large(subtitle: subtitle ? const Text('128 albums') : null)),
+          );
+          final frost = tester
+              .widget<AppBarFrost>(find.byType(AppBarFrost))
+              .visibility;
+          final edge = tester
+              .widget<LiquidGlassScrollEdge>(find.byType(LiquidGlassScrollEdge))
+              .visibility!;
+          // At rest the bar is bare: the titles on the page, nothing
+          // blurred.
+          expect(frost.value, 0);
+          expect(edge.value, 0);
+          expect(find.byType(ScrollEdgeBlur), findsNothing);
+          final filter = tester.renderObject<RenderBackdropFilter>(
+            find.descendant(
+              of: find.byType(AppBarFrost),
+              matching: find.byType(FadingBackdrop),
+            ),
+          );
+          expect(filter.enabled, isFalse);
+
+          // The collapse, a point at a time, and well past its end.
+          final collapsed = tester.getRect(find.byType(AppBarFrost));
+          final expanded =
+              tester.getRect(find.byKey(_row)).top - collapsed.bottom;
+          expect(expanded, greaterThan(30));
+          var lastFrost = 0.0;
+          var lastEdge = 0.0;
+          var mostEdge = 0.0;
+          double? frostFrom;
+          for (var offset = 1.0; offset <= expanded + 40; offset++) {
+            await scrollTo(tester, offset);
+            final reason = 'at $offset of $expanded';
+            // The frost only ever comes in, never faster than iOS's own
+            // ten points for the whole of it.
+            expect(frost.value, greaterThanOrEqualTo(lastFrost));
+            expect(frost.value - lastFrost, lessThan(.11), reason: reason);
+            expect(
+              (edge.value - lastEdge).abs(),
+              lessThan(.15),
+              reason: reason,
+            );
+            if (frost.value > 0) frostFrom ??= offset;
+            // One gives way to the other: never both in full.
+            expect(edge.value + frost.value, lessThanOrEqualTo(1 + 1e-9));
+            mostEdge = math.max(mostEdge, edge.value);
+            lastFrost = frost.value;
+            lastEdge = edge.value;
+            if (offset >= expanded) {
+              expect(frost.value, 1, reason: reason);
+              expect(edge.value, 0, reason: reason);
+            }
+          }
+          // The soft edge was there on the way, before the frost: the
+          // frost waits for the title line to be under the toolbar.
+          expect(mostEdge, greaterThan(.5));
+          expect(frostFrom, greaterThan(expanded / 3));
+          expect(frostFrom, lessThanOrEqualTo(expanded - 10 + 1));
+
+          // Collapsed: the surface is the collapsed bar, to the top of
+          // the screen, blurred evenly, and the soft edge is not built.
+          await tester.pump();
+          expect(filter.enabled, isTrue);
+          expect(AppBarFrost.sigma, 20);
+          final surface = tester.getRect(find.byType(AppBarFrost));
+          expect(surface.top, 0);
+          expect(surface, collapsed);
+          expect(find.byType(ScrollEdgeBlur), findsNothing);
+          expect(smallTitleOpacity(tester), 1);
+
+          // And back, the same way.
+          await scrollTo(tester, 0);
+          expect(frost.value, 0);
+          expect(edge.value, 0);
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+        LiquidGlass.debugHasShaderFilters = null;
+      }
+    });
+
+    testWidgets("the frost's tint is the bar's colour at iOS 27's opacity, "
+        'and its hairline a device pixel', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      LiquidGlass.debugHasShaderFilters = true;
+      try {
+        for (final brightness in Brightness.values) {
+          await pump(
+            tester,
+            page(large()),
+            theme: ThemeData(brightness: brightness),
+          );
+          final context = tester.element(find.byType(AppBarFrost));
+          final tint = AppBarFrost.tintOf(context, color: _fill);
+          expect(
+            tint.a,
+            moreOrLessEquals(
+              brightness == Brightness.dark ? 0x4d / 255 : 0x38 / 255,
+              epsilon: .005,
+            ),
+          );
+          expect(tint.withValues(alpha: 1), _fill);
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+        LiquidGlass.debugHasShaderFilters = null;
+      }
+    });
+
     testWidgets('expandedHeight is a floor from the widget or the theme; '
         'the titles sit at its bottom', (tester) async {
       await pump(tester, page(large(expandedHeight: 180)));
@@ -913,8 +1036,9 @@ void main() {
         page(plain(behavior: AppBarSurfaceBehavior.whenScrolled)),
       );
       expect(await sampler.pixel(tester, const Offset(300, 20)), _page);
-      // The surface fades: see below.
-      await scrollTo(tester, 10);
+      // The surface comes with the scroll, over its first 32 points; a
+      // jump is eased: see below.
+      await scrollTo(tester, 40);
       await tester.pump(const Duration(milliseconds: 300));
       expect(await sampler.pixel(tester, const Offset(300, 20)), _fill);
       await scrollTo(tester, 0);
@@ -929,7 +1053,7 @@ void main() {
         page(plain(behavior: AppBarSurfaceBehavior.whenScrolled)),
       );
       const inToolbar = Offset(300, 20);
-      await scrollTo(tester, 10);
+      await scrollTo(tester, 40);
       final frames = await sampler.record(tester, inToolbar, frames: 16);
       expectMonotone(frames, reason: 'appearing');
       expect(frames.first, isNot(_fill), reason: 'snapped in');
@@ -1008,20 +1132,19 @@ void main() {
       await scrollTo(tester, 0);
     });
 
-    testWidgets('on Liquid Glass the edge shows once the page has scrolled '
-        'under the bar; at rest only for a bar the page starts under, one '
-        'with a row under its toolbar, or one that says so', (tester) async {
+    testWidgets('on Liquid Glass the edge comes in with the scroll and is '
+        'gone at rest: one the page starts under and one with a row under '
+        'its toolbar too', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       LiquidGlass.debugHasShaderFilters = true;
       try {
-        for (final (overlaps, behavior, bottom, atRest) in [
-          (false, null, false, false),
-          (true, null, false, true),
-          (false, AppBarSurfaceBehavior.always, false, true),
-          (true, AppBarSurfaceBehavior.whenScrolled, false, false),
-          (false, null, true, true),
-          // A row under the toolbar always has its ground.
-          (false, AppBarSurfaceBehavior.whenScrolled, true, true),
+        for (final (overlaps, behavior, bottom) in [
+          (false, null, false),
+          // A picture the page starts with, under the bar, is shown as it
+          // is while the page is at rest.
+          (true, null, false),
+          (true, AppBarSurfaceBehavior.whenScrolled, false),
+          (false, null, true),
         ]) {
           await pump(
             tester,
@@ -1038,16 +1161,82 @@ void main() {
             find.byType(LiquidGlassScrollEdge),
           );
           final reason = '$overlaps $behavior $bottom';
-          expect(edge.visibility == null, atRest, reason: reason);
-          if (!atRest) {
-            expect(edge.visibility!.value, 0, reason: reason);
-            await scrollTo(tester, 40);
-            await tester.pump(const Duration(milliseconds: 400));
-            expect(edge.visibility!.value, 1, reason: reason);
-            await scrollTo(tester, 0);
+          final visibility = edge.visibility!;
+          expect(visibility.value, 0, reason: reason);
+          // Nothing is blurred at rest.
+          expect(find.byType(ScrollEdgeBlur), findsNothing, reason: reason);
+          // With the scroll, point for point over its first 32, not on a
+          // timer: no frame is pumped between the scroll and the reading.
+          var last = 0.0;
+          for (var offset = 4.0; offset <= 40; offset += 4) {
+            await scrollTo(tester, offset);
+            final now = visibility.value;
+            expect(
+              now,
+              moreOrLessEquals((offset / 32).clamp(0, 1)),
+              reason: '$reason at $offset',
+            );
+            expect(now - last, lessThanOrEqualTo(.126), reason: reason);
+            last = now;
           }
+          expect(visibility.value, 1, reason: reason);
+          await tester.pump();
+          expect(find.byType(ScrollEdgeBlur), findsOneWidget, reason: reason);
+          // No frosted surface: that is a collapsed large bar's.
+          expect(find.byType(AppBarFrost), findsNothing, reason: reason);
+          await scrollTo(tester, 0);
+          await tester.pump(const Duration(milliseconds: 400));
+          expect(visibility.value, 0, reason: reason);
           await tester.pumpWidget(const SizedBox.shrink());
         }
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+        LiquidGlass.debugHasShaderFilters = null;
+      }
+    });
+
+    testWidgets('on Liquid Glass a plain bar that says always itself keeps '
+        'its edge at rest, laid over the page or not; a large one does '
+        'not', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      LiquidGlass.debugHasShaderFilters = true;
+      try {
+        for (final (overlaps, bottom) in [
+          (false, false),
+          (true, false),
+          (false, true),
+        ]) {
+          await pump(
+            tester,
+            page(
+              SliverAppBar(
+                title: const Text('Feed'),
+                overlapsContent: overlaps,
+                surfaceBehavior: AppBarSurfaceBehavior.always,
+                bottom: bottom ? const SizedBox(height: 40) : null,
+              ),
+            ),
+          );
+          final reason = '$overlaps $bottom';
+          final edge = tester.widget<LiquidGlassScrollEdge>(
+            find.byType(LiquidGlassScrollEdge),
+          );
+          // All of it, at rest.
+          expect(edge.visibility?.value ?? 1, 1, reason: reason);
+          expect(find.byType(ScrollEdgeBlur), findsOneWidget, reason: reason);
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
+        // The theme's always is for a filled bar.
+        await pump(
+          tester,
+          page(const SliverAppBar(title: Text('Feed'))),
+          theme: ThemeData(
+            appBarTheme: const AppBarTheme(
+              surfaceBehavior: AppBarSurfaceBehavior.always,
+            ),
+          ),
+        );
+        expect(find.byType(ScrollEdgeBlur), findsNothing);
       } finally {
         debugDefaultTargetPlatformOverride = null;
         LiquidGlass.debugHasShaderFilters = null;

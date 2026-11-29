@@ -821,8 +821,10 @@ void main() {
       });
     });
 
-    testWidgets('the scroll edge blurs the whole of its box, and its '
-        'overhang below it, letting go only at the end', (tester) async {
+    testWidgets('the scroll edge is one blur over its box and its overhang '
+        "below it, graded from the screen's edge as the package's is", (
+      tester,
+    ) async {
       LiquidGlass.debugHasShaderFilters = true;
       addTearDown(() => LiquidGlass.debugHasShaderFilters = null);
       for (final height in [50.0, 120.0]) {
@@ -841,13 +843,18 @@ void main() {
         // One blur over the box and its overhang: two side by side met on
         // a line.
         expect(tester.getRect(blur).top, 0);
-        expect(tester.getRect(blur).height, height + 24);
-        // Held down the box, however tall, less the few points of it that
-        // are already part of the ease-out.
+        expect(tester.getRect(blur).height, height + 20);
+        // The package's own sigma and reach for a scroll edge.
         final edge = tester.widget<ScrollEdgeBlur>(blur);
-        expect(edge.fade, ScrollEdgeProfile.lead + 24);
-        expect(edge.maxSigma, 12);
+        expect(edge.maxSigma, 18);
         expect(edge.fromBottom, isFalse);
+        // Headless, the package's blur stands in: graded over the whole
+        // box, with its scroll edge's falloff.
+        final standIn = tester.widget<lg.ProgressiveBlur>(
+          find.byType(lg.ProgressiveBlur),
+        );
+        expect(standIn.falloff, ScrollEdgeProfile.softFalloff);
+        expect(standIn.maxSigma, 18);
         // The veil is the same shape.
         final veil = tester
             .widgetList<CustomPaint>(
@@ -859,7 +866,7 @@ void main() {
             .map((paint) => paint.painter)
             .whereType<ScrollEdgeVeilPainter>()
             .single;
-        expect(veil.fade, edge.fade);
+        expect(veil.fade, isNull);
       }
     });
 
@@ -884,7 +891,7 @@ void main() {
       final blur = find.byType(ScrollEdgeBlur);
       final screen = tester.getRect(find.byType(Align).first);
       expect(tester.getRect(blur).bottom, screen.bottom);
-      expect(tester.getRect(blur).top, screen.bottom - 80 - 24);
+      expect(tester.getRect(blur).top, screen.bottom - 80 - 20);
       expect(tester.widget<ScrollEdgeBlur>(blur).fromBottom, isTrue);
     });
 

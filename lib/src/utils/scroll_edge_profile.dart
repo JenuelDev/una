@@ -4,33 +4,47 @@ import 'dart:ui' as ui;
 import 'package:flutter/animation.dart';
 import 'package:flutter/rendering.dart';
 
-// The shape of a bar's soft scroll edge along its length: how strong the
-// blur and how dense the veil of page colour are at each distance from the
+// The shape of a bar's scroll edge along its length: how strong the blur
+// and how dense the veil of page colour are at each distance from the
 // screen's edge. Internal.
 //
-// One profile for every way the edge is drawn — the package's graduated
-// blur on Impeller, the snapshot in a browser, the gradient alone under a
-// transparent bar — so they are the same edge.
+// One class for every way an edge is drawn — the package's graduated blur
+// on Impeller, the snapshot in a browser, the gradient alone under a
+// transparent bar — in two shapes.
 //
-// The edge is in two parts. Over the bar itself it holds: the blur is at
-// full strength behind the title, the buttons and whatever row is under
-// them, however tall the bar. It lets go over [ScrollEdgeProfile.fade]
-// points, a few at the bar's lower edge and the rest past it, so the page
-// dissolves into the bar rather than meeting a line. A blur graded over the
-// whole height instead was spent before it reached the toolbar: under the
-// status bar it was strong, and behind the title, where the page has to be
-// out of the way, there was next to none.
+// Liquid Glass's edge is *soft* ([ScrollEdgeProfile.soft]): strongest at
+// the screen's edge and graded over the whole of its length, as iOS 26's
+// soft scroll edge and `liquid_glass_widgets`' `GlassScrollEdgeEffect`
+// are. Most of it is spent under the status bar; behind the toolbar there
+// is a little left, and it is gone a few points below the bar. The page
+// shows through the bar, which is the look: the buttons stand on capsules
+// of glass, not on the edge.
+//
+// A transparent bar that is not glass has no blur and no capsules, only
+// the veil for its title to stand on, so its edge *holds*: at strength
+// down the bar and let go over [ScrollEdgeProfile.fade] at its end. (The
+// glass edge held too at first, at full blur behind the whole toolbar; it
+// read as a slab over the page, not as Liquid Glass.)
 
-/// The profile of a scroll edge [extent] long, the last [fade] of it eased
-/// out.
+/// The profile of a scroll edge [extent] long.
 class ScrollEdgeProfile {
-  /// The profile of an edge [extent] long, from the screen's edge to where
-  /// it ends, of which the last [fade] is the ease-out.
+  /// The profile of an edge that holds: [extent] long, from the screen's
+  /// edge to where it ends, of which the last [fade] is the ease-out.
   const ScrollEdgeProfile({
     required this.extent,
     required double fade,
     this.density = 1,
-  }) : fade = fade > extent ? extent : fade;
+  }) : fade = fade > extent ? extent : fade,
+       isSoft = false;
+
+  /// The profile of Liquid Glass's soft edge: graded over the whole of
+  /// [extent], strongest at the screen's edge.
+  const ScrollEdgeProfile.soft({required this.extent, this.density = 1})
+    : fade = extent,
+      isSoft = true;
+
+  /// Whether the edge is graded over its whole length rather than held.
+  final bool isSoft;
 
   /// How dense the veil is, as a share of the veil that lies over a blur:
   /// above 1 for an edge with no blur, which has only its veil to set the
@@ -40,35 +54,49 @@ class ScrollEdgeProfile {
   /// How long the edge is, from the screen's edge.
   final double extent;
 
-  /// How much of [extent], at its far end, the edge lets go over.
+  /// How much of [extent], at its far end, the edge lets go over: all of
+  /// it when the edge [isSoft].
   final double fade;
 
   /// How much of a bar's own box, at its lower edge, is part of the
-  /// ease-out: the blur starts to let go just above the bar's edge, so it is
-  /// well on its way where the bar ends.
+  /// ease-out of an edge that holds.
   static const lead = 8.0;
 
-  /// How fast the edge lets go: its strength is the remaining share of the
-  /// ease-out to this power. The package's graduated blur takes it as its
-  /// `falloff`.
-  ///
-  /// Steep, on purpose. A bar that keeps its edge while the page is at
-  /// rest — one with a row under its toolbar — has the page's first line a
-  /// few points under it, and with a square the top of that line was out
-  /// of focus: at 2 a third of the blur was left eight points below the
-  /// bar, at 3 an eighth.
+  /// How fast an edge that holds lets go: its strength is the remaining
+  /// share of the ease-out to this power.
   static const falloff = 3.0;
 
-  /// The veil's opacity at the screen's edge and where the ease-out starts.
+  /// How the soft edge's blur is graded: the remaining share of the edge,
+  /// squared. The package's `GlassScrollEdgeEffect` gives its graduated
+  /// blur the same `falloff`, so the page stays sharp until it is well
+  /// inside the bar.
+  static const softFalloff = 2.0;
+
+  /// The soft edge's veil: the page colour's opacity at each share of the
+  /// edge, the package's own curve for `GlassScrollEdgeStyle.soft`
+  /// (`_kFadeCurves`). Opaque at the screen's edge, a third left at the
+  /// middle, and a long faint tail that ends before the edge does, so
+  /// there is no seam where it stops.
+  static const _softStops = <double>[0, .15, .45, .75, .92, 1];
+  static const _softVeil = <double>[1, .7, .3, .04, 0, 0];
+
+  /// The veil's opacity at the screen's edge and where the ease-out
+  /// starts, of an edge that holds.
   static const _veilEdge = .8;
   static const _veilHold = .55;
 
-  /// How long the edge holds at full strength.
+  /// How long the edge holds at full strength: not at all when it
+  /// [isSoft].
   double get hold => extent - fade;
 
   /// The blur at [distance] from the screen's edge, as a share of the
   /// strongest.
   double blurAt(double distance) {
+    if (extent <= 0) return 0;
+    if (isSoft) {
+      final rest = (1 - distance / extent).clamp(0.0, 1.0);
+      return math.pow(rest, softFalloff).toDouble();
+    }
     if (distance <= hold) return 1;
     if (fade <= 0 || distance >= extent) return 0;
     final rest = 1 - (distance - hold) / fade;
@@ -76,10 +104,20 @@ class ScrollEdgeProfile {
   }
 
   /// The veil's opacity at [distance] from the screen's edge: densest at
-  /// the edge, lighter down the bar, and eased out with the blur, so the
-  /// fade has no knee where it ends.
+  /// the edge and eased out, with no knee where it ends.
   double veilAt(double distance) {
     if (extent <= 0) return 0;
+    if (isSoft) {
+      final at = (distance / extent).clamp(0.0, 1.0);
+      for (var i = 1; i < _softStops.length; i++) {
+        if (at > _softStops[i]) continue;
+        final t =
+            (at - _softStops[i - 1]) / (_softStops[i] - _softStops[i - 1]);
+        final veil = _softVeil[i - 1] + (_softVeil[i] - _softVeil[i - 1]) * t;
+        return math.min(veil * density, 1);
+      }
+      return 0;
+    }
     final edge = math.min(_veilEdge * density, 1);
     final held = math.min(_veilHold * density, 1);
     if (distance <= hold) {
@@ -94,9 +132,15 @@ class ScrollEdgeProfile {
 
   /// The places along the edge, as shares of [extent], that describe it
   /// well: its two ends, where the hold ends, and [samples] steps down the
-  /// ease-out.
+  /// ease-out — and, of a soft edge, the corners of its veil.
   List<double> stops({int samples = 12}) {
     if (extent <= 0) return const [0, 1];
+    if (isSoft) {
+      return <double>{
+        for (var i = 0; i <= samples; i++) i / samples,
+        ..._softStops,
+      }.toList()..sort();
+    }
     final from = hold / extent;
     return [
       if (from > 0) 0,
@@ -128,14 +172,15 @@ class ScrollEdgeProfile {
 
 /// Paints a scroll edge's veil over the box it is given, whose top is the
 /// screen's edge (its bottom, when [fromBottom]): the page [color] by the
-/// edge's own profile, or a [gradient] of the caller's.
+/// edge's own profile — soft, or with a [fade], held — or a [gradient] of
+/// the caller's.
 ///
 /// It follows [visibility] at paint time: nothing is rebuilt while it runs.
 class ScrollEdgeVeilPainter extends CustomPainter {
   /// Creates the painter of a veil.
   ScrollEdgeVeilPainter({
     required this.color,
-    required this.fade,
+    this.fade,
     this.opacity = 1,
     this.density = 1,
     this.visibility,
@@ -149,8 +194,9 @@ class ScrollEdgeVeilPainter extends CustomPainter {
   /// The page colour the content fades into.
   final Color color;
 
-  /// How much of the box, at its far end, the veil eases out over.
-  final double fade;
+  /// How much of the box, at its far end, the veil of an edge that holds
+  /// eases out over; null is the soft edge, graded over the whole box.
+  final double? fade;
 
   /// How much of the veil shows, from 0 to 1.
   final double opacity;
@@ -178,11 +224,17 @@ class ScrollEdgeVeilPainter extends CustomPainter {
             (shown >= 1 ? gradient : gradient?.scale(shown))?.createShader(
               rect,
             ) ??
-            ScrollEdgeProfile(
-              extent: size.height,
-              fade: fade,
-              density: density,
-            ).veil(rect, color, opacity: shown, fromBottom: fromBottom),
+            (switch (fade) {
+              null => ScrollEdgeProfile.soft(
+                extent: size.height,
+                density: density,
+              ),
+              final fade => ScrollEdgeProfile(
+                extent: size.height,
+                fade: fade,
+                density: density,
+              ),
+            }).veil(rect, color, opacity: shown, fromBottom: fromBottom),
     );
   }
 

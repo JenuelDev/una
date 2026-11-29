@@ -59,8 +59,8 @@ void main() {
       expect(edge.bottom, banner.bottom);
     });
 
-    testWidgets('with a row under its toolbar it keeps its edge at rest, '
-        'so the row stands on something over a photograph', (tester) async {
+    testWidgets('at rest it has no edge, with a row under its toolbar '
+        'either: nothing is snapshot until the page scrolls', (tester) async {
       await pumpUna(
         tester,
         const Scaffold(
@@ -72,7 +72,8 @@ void main() {
           body: SizedBox.expand(),
         ),
       );
-      expect(find.byType(SnapshotScrollEdge), findsOneWidget);
+      expect(find.byType(LiquidGlassScrollEdge), findsOneWidget);
+      expect(find.byType(SnapshotScrollEdge), findsNothing);
     });
 
     testWidgets('its edge rises with the scroll rather than popping in', (

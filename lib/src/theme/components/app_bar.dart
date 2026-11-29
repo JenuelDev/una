@@ -72,8 +72,8 @@ class AppBarTheme with _$AppBarTheme {
 
   /// The scrim of an [AppBarVariant.transparent] bar: a gradient over the
   /// bar's box and [scrimExtent] below it. Null, the default, is the page
-  /// colour as Liquid Glass's scroll edge veils it: densest at the top of
-  /// the screen, lighter down the bar, eased out past it.
+  /// colour: densest at the top of the screen, lighter down the bar, eased
+  /// out past it.
   ///
   /// For light text over a photograph, a dark one — with
   /// [foregroundColor] to match:
@@ -132,7 +132,7 @@ class AppBarTheme with _$AppBarTheme {
 
   /// When the bar shows its surface. A bar of Liquid Glass does not ask
   /// the theme: its scroll edge shows once the page has scrolled under it,
-  /// unless the bar itself says otherwise.
+  /// unless the bar itself says [AppBarSurfaceBehavior.always].
   final AppBarSurfaceBehavior? surfaceBehavior;
 
   /// The style of the large title of a `SliverAppBar.large`.

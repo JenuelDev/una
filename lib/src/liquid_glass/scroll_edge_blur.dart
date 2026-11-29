@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -9,30 +8,28 @@ import 'package:liquid_glass_widgets/src/engine/internal/transform_tracking_repa
 import 'package:una/src/utils/scroll_edge_profile.dart';
 
 // The blur of a Liquid Glass bar's scroll edge on Impeller: the package's
-// graduated blur, held at full strength down the bar. Internal.
+// graduated blur, with una's own render object around its shader. Internal.
 //
-// `liquid_glass_widgets`' `ProgressiveBlur` grades its blur over the whole
-// of its own box: strongest at one edge, sharp at the other. Over a bar
-// that is the wrong shape — spent under the status bar, next to nothing
-// behind the title. Its shader (`progressive_blur.frag`, 1.21) takes the
-// rectangle the gradient runs over as uniforms, though, and holds the full
-// strength before that rectangle begins. So this is the package's widget
-// with two rectangles where it has one: the blur is written to the whole
-// box, and the gradient runs over the last stretch of it only.
+// It is graded as `liquid_glass_widgets`' `GlassScrollEdgeEffect` grades
+// its `ProgressiveBlur`: strongest at the screen's edge, over the whole of
+// the box, with a `falloff` of 2 (`ScrollEdgeProfile.softFalloff`). The
+// shader (`progressive_blur.frag`, 1.21) takes the rectangle the gradient
+// runs over as uniforms; here that is the box itself.
 //
-// Not two of the package's blurs, one flat and one graded, side by side:
-// the shader blurs across and then down, and the rows under the flat one
-// had been blurred across at less than its strength by the graded one's
-// first pass and at full strength by its own. Where the two met a line
-// showed across the bar, on one copy of the backdrop or two.
+// Not the package's widget: it blurs across and then down, and since the
+// strength changes down the edge the rows that are to be blurred less came
+// up sharp, in thin streaks above a line of text. Here the passes run down
+// first. Nor two blurs side by side, one flat and one graded, which was how
+// an edge held at full strength down the bar was first drawn: where the two
+// met a line showed across the bar, on one copy of the backdrop or two.
 
 /// The asset the package ships its graduated blur in.
 const _shaderAsset =
     'packages/liquid_glass_widgets/shaders/progressive_blur.frag';
 
-/// The backdrop under its box blurred by [maxSigma], and over the last
-/// [fade] of the box eased out to sharp (see `ScrollEdgeProfile`): at the
-/// bottom of the box, or at its top when [fromBottom].
+/// The backdrop under its box blurred by [maxSigma] at the top of the box
+/// and graded to sharp at its bottom (see `ScrollEdgeProfile.soft`) — or
+/// from the bottom up, when [fromBottom].
 ///
 /// Until the shader has loaded, and wherever it cannot (a test), it is the
 /// package's own `ProgressiveBlur` over the box.
@@ -40,16 +37,12 @@ class ScrollEdgeBlur extends StatefulWidget {
   /// Creates the blur of a scroll edge.
   const ScrollEdgeBlur({
     required this.maxSigma,
-    required this.fade,
     this.fromBottom = false,
     super.key,
   });
 
-  /// The sigma of the blur where it is held.
+  /// The sigma of the blur at the screen's edge.
   final double maxSigma;
-
-  /// How much of the box, at its far end, the blur eases out over.
-  final double fade;
 
   /// Whether the screen's edge is at the bottom of the box.
   final bool fromBottom;
@@ -113,6 +106,7 @@ class _ScrollEdgeBlurState extends State<ScrollEdgeBlur> {
         !ui.ImageFilter.isShaderFilterSupported) {
       return lg.ProgressiveBlur(
         maxSigma: widget.maxSigma,
+        falloff: ScrollEdgeProfile.softFalloff,
         direction: widget.fromBottom
             ? lg.ProgressiveBlurDirection.bottomToTop
             : lg.ProgressiveBlurDirection.topToBottom,
@@ -126,7 +120,6 @@ class _ScrollEdgeBlurState extends State<ScrollEdgeBlur> {
         across: across,
         down: down,
         maxSigma: widget.maxSigma,
-        fade: widget.fade,
         fromBottom: widget.fromBottom,
         devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
       ),
@@ -139,7 +132,6 @@ class _ScrollEdgeBlurLayer extends SingleChildRenderObjectWidget {
     required this.across,
     required this.down,
     required this.maxSigma,
-    required this.fade,
     required this.fromBottom,
     required this.devicePixelRatio,
   }) : super(child: const SizedBox.expand());
@@ -147,7 +139,6 @@ class _ScrollEdgeBlurLayer extends SingleChildRenderObjectWidget {
   final ui.FragmentShader across;
   final ui.FragmentShader down;
   final double maxSigma;
-  final double fade;
   final bool fromBottom;
   final double devicePixelRatio;
 
@@ -157,7 +148,6 @@ class _ScrollEdgeBlurLayer extends SingleChildRenderObjectWidget {
         across: across,
         down: down,
         maxSigma: maxSigma,
-        fade: fade,
         fromBottom: fromBottom,
         devicePixelRatio: devicePixelRatio,
       );
@@ -170,7 +160,6 @@ class _ScrollEdgeBlurLayer extends SingleChildRenderObjectWidget {
     across: across,
     down: down,
     maxSigma: maxSigma,
-    fade: fade,
     fromBottom: fromBottom,
     devicePixelRatio: devicePixelRatio,
   );
@@ -185,20 +174,17 @@ class _RenderScrollEdgeBlur extends RenderProxyBox
     required ui.FragmentShader across,
     required ui.FragmentShader down,
     required double maxSigma,
-    required double fade,
     required bool fromBottom,
     required double devicePixelRatio,
   }) : _across = across,
        _down = down,
        _maxSigma = maxSigma,
-       _fade = fade,
        _fromBottom = fromBottom,
        _devicePixelRatio = devicePixelRatio;
 
   ui.FragmentShader _across;
   ui.FragmentShader _down;
   double _maxSigma;
-  double _fade;
   bool _fromBottom;
   double _devicePixelRatio;
 
@@ -210,14 +196,12 @@ class _RenderScrollEdgeBlur extends RenderProxyBox
     required ui.FragmentShader across,
     required ui.FragmentShader down,
     required double maxSigma,
-    required double fade,
     required bool fromBottom,
     required double devicePixelRatio,
   }) {
     if (identical(across, _across) &&
         identical(down, _down) &&
         maxSigma == _maxSigma &&
-        fade == _fade &&
         fromBottom == _fromBottom &&
         devicePixelRatio == _devicePixelRatio) {
       return;
@@ -225,7 +209,6 @@ class _RenderScrollEdgeBlur extends RenderProxyBox
     _across = across;
     _down = down;
     _maxSigma = maxSigma;
-    _fade = fade;
     _fromBottom = fromBottom;
     _devicePixelRatio = devicePixelRatio;
     _filter = null;
@@ -275,22 +258,19 @@ class _RenderScrollEdgeBlur extends RenderProxyBox
   }
 
   /// The shader's uniforms after the texture's size, which the engine
-  /// sets: the strongest sigma, how fast it lets go, the edge it is
-  /// strongest at (0 top, 1 bottom), the pass's axis, and the rectangle
-  /// the gradient runs over, in device pixels. Before that rectangle the
-  /// blur is at full strength, which is the hold.
+  /// sets: the strongest sigma, how it is graded, the edge it is strongest
+  /// at (0 top, 1 bottom), the pass's axis, and the rectangle the gradient
+  /// runs over, in device pixels: the box.
   void _configure(ui.FragmentShader shader, double axis, Offset origin) {
     final ratio = _devicePixelRatio;
-    final fade = math.min(_fade, size.height);
-    final top = _fromBottom ? origin.dy : origin.dy + size.height - fade;
     shader
       ..setFloat(2, _maxSigma * ratio)
-      ..setFloat(3, ScrollEdgeProfile.falloff)
+      ..setFloat(3, ScrollEdgeProfile.softFalloff)
       ..setFloat(4, _fromBottom ? 1 : 0)
       ..setFloat(5, axis)
       ..setFloat(6, origin.dx * ratio)
-      ..setFloat(7, top * ratio)
+      ..setFloat(7, origin.dy * ratio)
       ..setFloat(8, size.width * ratio)
-      ..setFloat(9, fade * ratio);
+      ..setFloat(9, size.height * ratio);
   }
 }

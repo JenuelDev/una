@@ -597,35 +597,41 @@ class LiquidGlassBarGroup extends StatelessWidget {
 /// under it blurred and faded into the page colour, as iOS 26 softens a
 /// scroll edge.
 ///
-/// The blur is at full strength over the whole of the box it is given —
-/// the bar: its status bar, its toolbar and any row under that, however
-/// tall — so the title and the buttons always stand on a blurred page, and
-/// lets go over the last few points of the box and [overhang] past it (see
-/// `ScrollEdgeProfile`), so the content dissolves into the bar instead of
-/// meeting a line where the bar ends; the box it sits in must not clip.
+/// It is soft: strongest at the screen's edge and graded over the whole of
+/// the box it is given — the bar: its status bar, its toolbar and any row
+/// under that — and [overhang] past it (see `ScrollEdgeProfile.soft`). So
+/// most of it lies under the status bar, a little is left behind the
+/// toolbar, where the page shows through, and the content dissolves into
+/// the bar instead of meeting a line where the bar ends; the box it sits in
+/// must not clip. The shape, the sigma and the reach are those of
+/// `liquid_glass_widgets`' `GlassScrollEdgeEffect`.
 ///
 /// [visibility] shows it from 0 (nothing) to 1. The blur's strength is
 /// what changes, not an opacity: a backdrop filter under an opacity layer
 /// does not survive on every renderer. The blur is the package's graduated
-/// blur with its gradient run over the ease-out only (`ScrollEdgeBlur`),
-/// which needs shader filters (Impeller). Without them — every browser — a
-/// bar that
-/// would be Liquid Glass is drawn solid by default (see `AppBar`); with
-/// `LiquidGlassTheme.webScrollEdge` the edge is Skia's blur over a
-/// snapshot of the page under it, taken from the `Scaffold`'s body.
+/// blur (`ScrollEdgeBlur`), which needs shader filters (Impeller). Without
+/// them — every browser — a bar that would be Liquid Glass is drawn solid
+/// by default (see `AppBar`); with `LiquidGlassTheme.webScrollEdge` the
+/// edge is Skia's blur over a snapshot of the page under it, taken from the
+/// `Scaffold`'s body.
 class LiquidGlassScrollEdge extends StatelessWidget {
   /// Creates the scroll edge of a bar, faded in by [visibility].
   const LiquidGlassScrollEdge({
     required this.color,
     this.visibility,
-    this.maxSigma = 12,
+    this.maxSigma = defaultMaxSigma,
     this.overhang = defaultOverhang,
     this.fromBottom = false,
     super.key,
   });
 
-  /// How far an edge reaches past its bar unless it is told otherwise.
-  static const defaultOverhang = 24.0;
+  /// How far an edge reaches past its bar unless it is told otherwise:
+  /// the package's `GlassScaffold.topEdgeFadeExtent`.
+  static const defaultOverhang = 20.0;
+
+  /// The sigma of the blur at the screen's edge unless it is told
+  /// otherwise: the package's `GlassScrollEdgeEffect.maxSigma`.
+  static const defaultMaxSigma = 18.0;
 
   /// The page colour the content fades into.
   final Color color;
@@ -633,7 +639,7 @@ class LiquidGlassScrollEdge extends StatelessWidget {
   /// How much of the edge shows; null is all of it.
   final Animation<double>? visibility;
 
-  /// The sigma of the blur over the bar.
+  /// The sigma of the blur at the screen's edge.
   final double maxSigma;
 
   /// How far the edge reaches past the box it is given: below it, or
@@ -643,9 +649,6 @@ class LiquidGlassScrollEdge extends StatelessWidget {
   /// Whether this is the bottom edge of the screen — under a docked bottom
   /// bar — blurred most at the bottom and fading upwards.
   final bool fromBottom;
-
-  /// How much of the edge, at its far end, is the ease-out.
-  double get _fade => ScrollEdgeProfile.lead + overhang;
 
   Widget _build(double t) {
     if (t <= 0) return const SizedBox.expand();
@@ -658,22 +661,16 @@ class LiquidGlassScrollEdge extends StatelessWidget {
         maxSigma: maxSigma,
         strength: t,
         fromBottom: fromBottom,
-        fade: _fade,
       );
     }
     return Stack(
       fit: StackFit.expand,
       children: [
-        ScrollEdgeBlur(
-          maxSigma: maxSigma * t,
-          fade: _fade,
-          fromBottom: fromBottom,
-        ),
+        ScrollEdgeBlur(maxSigma: maxSigma * t, fromBottom: fromBottom),
         CustomPaint(
           painter: ScrollEdgeVeilPainter(
             color: color,
             opacity: t,
-            fade: _fade,
             fromBottom: fromBottom,
           ),
         ),

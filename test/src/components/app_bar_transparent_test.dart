@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/src/components/app_bar_layout.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
+import 'package:una/src/liquid_glass/scroll_edge_blur.dart';
 import 'package:una/src/utils/scroll_edge_profile.dart';
 import 'package:una/una.dart';
 
@@ -316,7 +317,7 @@ void main() {
     });
   });
 
-  group('a Liquid Glass AppBar keeps its edge at rest', () {
+  group('a Liquid Glass AppBar has no edge at rest', () {
     Future<LiquidGlassScrollEdge> edgeOf(
       WidgetTester tester,
       AppBar bar,
@@ -327,52 +328,77 @@ void main() {
       );
     }
 
-    testWidgets('only when it says so, or has a row under its toolbar: '
-        'otherwise it comes with the scroll, whatever the theme says', (
-      tester,
-    ) async {
+    testWidgets('whatever its theme says, and with a row under its '
+        'toolbar: the edge comes with the scroll, so a picture the page '
+        'starts with is shown as it is', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       LiquidGlass.debugHasShaderFilters = true;
       try {
-        // The theme's answer (always) is for a filled bar.
-        var edge = await edgeOf(tester, const AppBar(title: Text('Plain')));
-        expect(edge.visibility, isNotNull);
-        expect(edge.visibility!.value, 0);
-        controller.jumpTo(120);
-        for (var i = 0; i < 12; i++) {
-          await tester.pump(const Duration(milliseconds: 50));
-        }
-        expect(edge.visibility!.value, 1);
-        controller.jumpTo(0);
-        await tester.pumpWidget(const SizedBox.shrink());
-
-        // A page that starts under its bar, with a picture, says so.
-        edge = await edgeOf(
-          tester,
-          const AppBar(
-            title: Text('Over a picture'),
-            surfaceBehavior: AppBarSurfaceBehavior.always,
-          ),
-        );
-        expect(edge.visibility, isNull);
-        await tester.pumpWidget(const SizedBox.shrink());
-
-        edge = await edgeOf(
-          tester,
-          const AppBar(
+        for (final bar in const [
+          // The theme's answer (always) is for a filled bar.
+          AppBar(title: Text('Plain')),
+          AppBar(
             title: Text('Tabs'),
             bottom: SizedBox(key: Key('row'), height: 48),
           ),
-        );
-        expect(edge.visibility, isNull);
-        // And the edge is as tall as the bar with its row: the blur is
-        // held to the row's end.
-        final bar = tester.getRect(find.byType(AppBar));
-        final row = tester.getRect(find.byKey(const Key('row')));
-        expect(tester.getRect(find.byType(LiquidGlassScrollEdge)), bar);
-        expect(row.bottom, lessThanOrEqualTo(bar.bottom));
-        expect(row.bottom, greaterThan(bar.bottom - 2));
-        await tester.pumpWidget(const SizedBox.shrink());
+        ]) {
+          final edge = await edgeOf(tester, bar);
+          final visibility = edge.visibility!;
+          expect(visibility.value, 0);
+          // Nothing is blurred while the page is at its top.
+          expect(find.byType(ScrollEdgeBlur), findsNothing);
+          // It rises with the scroll, over its first 32 points.
+          controller.jumpTo(8);
+          await tester.pump();
+          expect(visibility.value, moreOrLessEquals(.25));
+          controller.jumpTo(16);
+          await tester.pump();
+          expect(visibility.value, moreOrLessEquals(.5));
+          await tester.pump();
+          expect(find.byType(ScrollEdgeBlur), findsOneWidget);
+          controller.jumpTo(120);
+          for (var i = 0; i < 12; i++) {
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+          expect(visibility.value, 1);
+          // The edge is as tall as the bar, with any row under its
+          // toolbar, and reaches its overhang below it.
+          final box = tester.getRect(find.byType(AppBar));
+          expect(tester.getRect(find.byType(LiquidGlassScrollEdge)), box);
+          final blur = tester.getRect(find.byType(ScrollEdgeBlur));
+          expect(blur.top, box.top);
+          expect(blur.bottom, box.bottom + 20);
+          controller.jumpTo(0);
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+        LiquidGlass.debugHasShaderFilters = null;
+      }
+    });
+
+    testWidgets('unless the bar says always itself: the page knows it put a '
+        'picture under its title', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      LiquidGlass.debugHasShaderFilters = true;
+      try {
+        for (final bar in const [
+          AppBar(
+            title: Text('Over a picture'),
+            surfaceBehavior: AppBarSurfaceBehavior.always,
+          ),
+          AppBar(
+            title: Text('Tabs over a picture'),
+            surfaceBehavior: AppBarSurfaceBehavior.always,
+            bottom: SizedBox(key: Key('row'), height: 48),
+          ),
+        ]) {
+          final edge = await edgeOf(tester, bar);
+          // All of it, while the page is at its top.
+          expect(edge.visibility?.value ?? 1, 1);
+          expect(find.byType(ScrollEdgeBlur), findsOneWidget);
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
       } finally {
         debugDefaultTargetPlatformOverride = null;
         LiquidGlass.debugHasShaderFilters = null;

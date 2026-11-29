@@ -158,7 +158,7 @@ class SliverAppBar extends StatefulWidget {
   ///
   /// It goes with the page as the bar collapses, fading out as it goes,
   /// and the collapsed bar is the bar it always is: its surface, or on
-  /// Liquid Glass the page blurred under it. A picture kept behind a
+  /// Liquid Glass its frost over the page. A picture kept behind a
   /// collapsed toolbar is never right: veiled it is a grey slab, and left
   /// clear the toolbar has nothing to stand on.
   final Widget? background;
@@ -229,9 +229,10 @@ class SliverAppBar extends StatefulWidget {
   /// above them: it takes no room in the scroll view, and the page starts
   /// at the top of the screen, under the bar. For a page that opens with a
   /// picture or a map, which then shows behind the bar — through its
-  /// translucent fill, under a transparent bar's scrim, or blurred by
-  /// Liquid Glass's scroll edge, which such a bar keeps while the page is
-  /// at rest too.
+  /// translucent fill, under a transparent bar's scrim, or, on Liquid
+  /// Glass, as it is until the page scrolls and the scroll edge comes in
+  /// (unless the bar says [AppBarSurfaceBehavior.always], which keeps the
+  /// edge at rest for a title on a picture).
   ///
   /// The page is left to keep its own first lines clear of the bar:
   /// `AppBar.heightOf` is how tall the bar is.
@@ -245,11 +246,16 @@ class _SliverAppBarState extends State<SliverAppBar>
     with TickerProviderStateMixin {
   final _scroll = _BarScroll();
 
-  // A bar with no expanded area takes its surface when the page has
-  // scrolled at all: in one fade, as an `AppBar` does, rather than at
-  // once. A bar that collapses fades its surface with the collapse.
+  // A bar with no expanded area takes its surface as the page scrolls
+  // under it, with the scroll, as an `AppBar` does: run on a timer as soon
+  // as anything was under it, a surface popped in over the page's first
+  // lines. A bar that collapses fades its surface with the collapse.
   late final _scrolledUnder = AnimationController(vsync: this);
-  bool? _wasScrolled;
+  double? _underTarget;
+
+  /// The largest step the surface takes with the scroll in one go (a jump
+  /// further is eased): an `AppBar`'s.
+  static const _maxStep = .25;
 
   // The settle of a floating bar that the reader left half shown.
   late final _snap = SpringController(vsync: this, tolerance: .05);
@@ -262,6 +268,16 @@ class _SliverAppBarState extends State<SliverAppBar>
   late final Animation<double> _cover = ComputedAnimation(
     _scroll,
     () => _scroll.cover,
+  );
+  // A large bar of Liquid Glass: the frosted surface it takes once its
+  // title has gone under the toolbar, and its soft scroll edge until then.
+  late final Animation<double> _frost = ComputedAnimation(
+    _scroll,
+    () => _scroll.frost,
+  );
+  late final Animation<double> _softEdge = ComputedAnimation(
+    _scroll,
+    () => _scroll.softEdge,
   );
   late final Animation<double> _smallTitle = ComputedAnimation(
     _scroll,
@@ -276,19 +292,22 @@ class _SliverAppBarState extends State<SliverAppBar>
   }
 
   void _onScroll() {
-    final scrolled = _scroll.scrolled;
-    if (scrolled == _wasScrolled) return;
-    final first = _wasScrolled == null;
-    _wasScrolled = scrolled;
-    // As it is laid out the first time: nothing to fade from.
-    if (first) {
-      _scrolledUnder.value = scrolled ? 1 : 0;
+    final target = (_scroll.under / _BarScroll.underReach).clamp(0.0, 1.0);
+    if (target == _underTarget) return;
+    final first = _underTarget == null;
+    _underTarget = target;
+    // As it is laid out the first time there is nothing to fade from; and
+    // a step the scroll takes is followed as it is.
+    if (first ||
+        ((target - _scrolledUnder.value).abs() <= _maxStep &&
+            !_scrolledUnder.isAnimating)) {
+      _scrolledUnder.value = target;
       return;
     }
     final motion = Motion.of(context);
     _scrolledUnder.animateTo(
-      scrolled ? 1 : 0,
-      duration: motion.fast,
+      target,
+      duration: motion.normal,
       curve: motion.standard,
     );
   }
@@ -399,19 +418,15 @@ class _SliverAppBarState extends State<SliverAppBar>
         ? appBarTopInset(context, liquid: liquid)
         : 0.0;
     // On Liquid Glass the scroll edge shows once content is under the bar,
-    // as on iOS: at the top it would only blur the page's own first lines.
-    // A solid bar is there at rest too, unless it is large.
-    // A small bar on glass with a row under its toolbar keeps its edge at
-    // rest, as an `AppBar` does: the row would have nothing to stand on.
-    // So does one laid over the page, whose first item is behind it, and
-    // one that says so itself.
-    final behavior = liquid && !large && widget.bottom != null
+    // as on iOS, whatever the theme says: at the top it would only blur the
+    // page's own first lines, or the picture a bar laid over the page
+    // starts on. Unless the plain bar asks for it itself, as an `AppBar`
+    // may. A solid bar is there at rest too, unless it is large.
+    final behavior =
+        liquid &&
+            !large &&
+            widget.surfaceBehavior == AppBarSurfaceBehavior.always
         ? AppBarSurfaceBehavior.always
-        : liquid && !large
-        ? widget.surfaceBehavior ??
-              (widget.overlapsContent
-                  ? AppBarSurfaceBehavior.always
-                  : AppBarSurfaceBehavior.whenScrolled)
         : large || liquid
         ? AppBarSurfaceBehavior.whenScrolled
         : solid
@@ -620,8 +635,15 @@ class _SliverAppBarState extends State<SliverAppBar>
     // transparent bar has neither as well: only its scrim.
     final bare = liquid || transparent;
     final hairline = widget.showBorder && !bare;
+    // A large bar of Liquid Glass ends up frosted: its soft edge is there
+    // while the title goes under the toolbar, and gives way to the frost.
+    final frosts = liquid && large;
     // Over a large title, as it goes under the toolbar.
-    final edgeVisibility = always ? null : (large ? _cover : _surface);
+    final edgeVisibility = always
+        ? null
+        : frosts
+        ? _softEdge
+        : (large ? _cover : _surface);
     Widget body = _SliverBarFill(
       scroll: _scroll,
       visibility: always ? null : _surface,
@@ -638,16 +660,31 @@ class _SliverAppBarState extends State<SliverAppBar>
         cover: bare ? null : fill,
         children: [
           // On Liquid Glass: the page under the collapsed bar, blurred and
-          // faded into the page colour, reaching its overhang below it.
-          // As tall as the collapsed bar, not the whole box: stretched
-          // over that, only its top showed once the bar had collapsed,
-          // cut off on a line where the blur was still strong.
+          // faded into the page colour at the top of the screen, reaching
+          // its overhang below the bar. As tall as the collapsed bar, not
+          // the whole box: stretched over that, only its top showed once
+          // the bar had collapsed. A large bar's frost is as tall.
           if (liquid)
             _BarPart(
               slot: _BarSlot.edge,
-              child: LiquidGlassScrollEdge(
-                color: scheme.background,
-                visibility: edgeVisibility,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned.fill(
+                    child: LiquidGlassScrollEdge(
+                      color: scheme.background,
+                      visibility: edgeVisibility,
+                    ),
+                  ),
+                  if (frosts)
+                    Positioned.fill(
+                      child: AppBarFrost(
+                        visibility: _frost,
+                        color: barFill,
+                        showBorder: widget.showBorder,
+                      ),
+                    ),
+                ],
               ),
             )
           // Transparent: the same edge without the blur.
@@ -739,6 +776,15 @@ class _BarScroll extends ChangeNotifier {
   /// Whether the page has scrolled at all.
   bool scrolled = false;
 
+  /// How far the page has scrolled under the bar's place, up to
+  /// [underReach]: past that nothing of the bar follows it, and a bar that
+  /// is collapsed and pinned is not told that the page moved.
+  double under = 0;
+
+  /// How far the page scrolls under a bar with no expanded area for its
+  /// surface to come in all the way: an `AppBar`'s.
+  static const underReach = 32.0;
+
   /// The heights the bar measured: its expanded area, everything that
   /// stays when that is gone, and both together.
   double expandedExtent = 0;
@@ -825,6 +871,34 @@ class _BarScroll extends ChangeNotifier {
     return surface;
   }
 
+  /// The shortest stretch of the collapse, at its end, that a large bar of
+  /// Liquid Glass takes its frost over, however little there is under its
+  /// titles: the distance iOS 27's bar takes its surface over (the
+  /// package's `surfaceAppearanceExtent`).
+  static const _frostReach = 10.0;
+
+  /// How much of a large bar's frosted surface shows on Liquid Glass: it
+  /// comes in over the end of the collapse, once the title line is under
+  /// the toolbar, and is all there when the bar has collapsed. Tied to
+  /// the collapse, never to a timer, so it has no moment at which it
+  /// appears.
+  double get frost {
+    if (expandedExtent <= 0) return 0;
+    final from = math.min<double>(
+      math.max<double>(
+        expandedExtent - _fade,
+        _titled ? titleTop + titleLine : 0,
+      ),
+      expandedExtent - _frostReach,
+    );
+    return _ramp(math.max<double>(from, 0), expandedExtent);
+  }
+
+  /// How much of the soft scroll edge of a large bar of Liquid Glass
+  /// shows: in as the title goes under the toolbar, and out again as the
+  /// frost takes its place.
+  double get softEdge => cover * (1 - frost);
+
   /// How much of the small title shows: it comes in once the large one is
   /// half under the bar.
   double get smallTitle {
@@ -852,8 +926,10 @@ class _BarScroll extends ChangeNotifier {
     required double away,
     required double hidden,
     required bool scrolled,
+    double under = 0,
   }) {
     if (!_measured &&
+        under == this.under &&
         collapse == this.collapse &&
         stretch == this.stretch &&
         away == this.away &&
@@ -867,6 +943,7 @@ class _BarScroll extends ChangeNotifier {
     this.away = away;
     this.hidden = hidden;
     this.scrolled = scrolled;
+    this.under = under;
     notifyListeners();
   }
 
@@ -1078,6 +1155,7 @@ class _RenderSliverBar extends RenderSliverSingleBoxAdapter {
       away: away,
       hidden: floating ? _hidden : 0,
       scrolled: offset > 0,
+      under: offset.clamp(0.0, _BarScroll.underReach),
     );
   }
 
@@ -1554,7 +1632,10 @@ class _RenderSliverBarBody extends RenderBox
     // The scroll edge is as tall as the collapsed bar: it shows only once
     // content is under it, which is once the bar has collapsed.
     _part(_BarSlot.edge)?.layout(
-      BoxConstraints.tightFor(width: width, height: toolbar + bottom),
+      BoxConstraints.tightFor(
+        width: width,
+        height: toolbar + bottom + hairline,
+      ),
     );
     (_part(_BarSlot.edge)?.parentData as _BarPartData?)?.offset = Offset.zero;
     // Where the titles are in the expanded area, unscaled.

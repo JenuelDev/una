@@ -138,12 +138,13 @@ class AppBar extends StatelessWidget {
   /// [AppBarSurfaceBehavior.whenScrolled] needs a `Scaffold` above the bar:
   /// that is what tells it the page has scrolled.
   ///
-  /// A bar of Liquid Glass does not ask the theme. Its scroll edge shows
-  /// once the page has scrolled under it, since over a page at rest it
-  /// would only blur the page's own first lines — unless the bar has a
-  /// [bottom], or says [AppBarSurfaceBehavior.always] itself: the bar of a
-  /// page that starts *under* it, with a picture or a map, which the title
-  /// could not be read on bare.
+  /// A bar of Liquid Glass does not ask the theme. Its scroll edge comes
+  /// in as the page scrolls under it and is gone while the page is at its
+  /// top, as on iOS: a picture the page starts with, under the bar, is
+  /// shown as it is. A bar that says [AppBarSurfaceBehavior.always] itself
+  /// keeps its edge at rest: the bar of a page that starts with a picture
+  /// or a map its title could not be read on bare. The theme's answer is
+  /// for a filled bar.
   final AppBarSurfaceBehavior? surfaceBehavior;
 
   /// The style of the system's status bar over this bar. Defaults to
@@ -229,16 +230,14 @@ class AppBar extends StatelessWidget {
     final fill = solid ? barFill.withValues(alpha: 1) : barFill;
     final topInset = primary ? appBarTopInset(context, liquid: liquid) : 0.0;
     // On Liquid Glass the scroll edge shows once content is under the bar,
-    // as on iOS: at the top it would only blur the page's own first lines.
-    // Not with a row under the toolbar: tabs over a photograph had nothing
-    // to stand on, so that bar keeps its edge. Nor when the bar says so
-    // itself: the theme's answer is for a filled bar, but a page that
-    // starts under its bar, with a picture, knows it does. A solid bar is
-    // there at rest too.
+    // as on iOS, whatever the theme says: at the top it would only blur the
+    // page's own first lines, or the picture the page starts with. Unless
+    // the bar asks for it itself: the page knows it put a picture under its
+    // title, the theme cannot. A solid bar is there at rest too.
     final behavior = liquid
-        ? bottom == null
-              ? surfaceBehavior ?? AppBarSurfaceBehavior.whenScrolled
-              : AppBarSurfaceBehavior.always
+        ? surfaceBehavior == AppBarSurfaceBehavior.always
+              ? AppBarSurfaceBehavior.always
+              : AppBarSurfaceBehavior.whenScrolled
         : solid
         ? AppBarSurfaceBehavior.always
         : surfaceBehavior ??
