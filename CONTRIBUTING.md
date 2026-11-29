@@ -4,7 +4,7 @@ Thank you for your interest in contributing. This guide covers project setup, th
 
 ## Ways to contribute
 
-- Report bugs and reproduce or triage [existing issues](https://github.com/vlidholt/una/issues).
+- Report bugs and reproduce or triage [existing issues](https://github.com/serverpod/una/issues).
 - Add or improve tests.
 - Add a missing component, or improve an existing one.
 - Improve the documentation in the example app or in `skills/una-overview/`.

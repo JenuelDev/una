@@ -1,22 +1,22 @@
 # una
 
 [![pub package](https://img.shields.io/pub/v/una.svg)](https://pub.dev/packages/una)
-[![Flutter test](https://github.com/vlidholt/una/actions/workflows/flutter-test.yaml/badge.svg)](https://github.com/vlidholt/una/actions/workflows/flutter-test.yaml)
+[![Flutter test](https://github.com/serverpod/una/actions/workflows/flutter-test.yaml/badge.svg)](https://github.com/serverpod/una/actions/workflows/flutter-test.yaml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A design system for Flutter: more than a hundred widgets themed by one `ThemeData`, with frosted-glass surfaces that become Liquid Glass on iOS and macOS, desktop and phone metrics in the same theme, motion on springs, and no dependency on Material.
 
-![A dashboard on a desktop and a conversation on a phone, both built with una](https://raw.githubusercontent.com/vlidholt/una/main/doc/images/hero.webp)
+![A dashboard on a desktop and a conversation on a phone, both built with una](https://raw.githubusercontent.com/serverpod/una/main/doc/images/hero.webp)
 
-See it in a whole app in [Demo](https://vlidholt.github.io/una_demo/), a small professional network built from `una` widgets ([source](https://github.com/vlidholt/una_demo)), and browse every component in the [component library](https://vlidholt.github.io/una/).
+See it in a whole app in [Demo](https://vlidholt.github.io/una_demo/), a small professional network built from `una` widgets ([source](https://github.com/vlidholt/una_demo)), and browse every component in the [component library](https://docs.serverpod.dev/una/).
 
 `una` is a fork of [shad](https://pub.dev/packages/shad), a Flutter port of [shadcn/ui](https://ui.shadcn.com). It keeps that component set and theming model, drops the `Shad` prefix, and adds its own default look and the pieces an app needs around the components: a scaffold, app and navigation bars, sheets, pickers, lists, page layout, and theme-driven spacing and motion.
 
 ## Gallery
 
-![Cards, forms, a calendar, list sections, a one-time code field, toasts and more in the default light theme](https://raw.githubusercontent.com/vlidholt/una/main/doc/images/components-light.webp)
+![Cards, forms, a calendar, list sections, a one-time code field, toasts and more in the default light theme](https://raw.githubusercontent.com/serverpod/una/main/doc/images/components-light.webp)
 
-![The same components in the dark theme](https://raw.githubusercontent.com/vlidholt/una/main/doc/images/components-dark.webp)
+![The same components in the dark theme](https://raw.githubusercontent.com/serverpod/una/main/doc/images/components-dark.webp)
 
 ## Features
 
@@ -106,11 +106,11 @@ ThemeData(
 
 Four styles ship with the package. `fluid` is the default; `crisp`, `pebble` and `sharp` are made from shadcn/ui's styles (Nova, Maia and Lyra):
 
-![The same card in the fluid, crisp, pebble and sharp styles](https://raw.githubusercontent.com/vlidholt/una/main/doc/images/styles.webp)
+![The same card in the fluid, crisp, pebble and sharp styles](https://raw.githubusercontent.com/serverpod/una/main/doc/images/styles.webp)
 
 Seven colour schemes, each a light and a dark palette made from one ladder of lightness, so none is louder than another (`ColorSchemes` lists them):
 
-![The Slate, Ocean, Graphite, Forest, Iris, Ember and Rose colour schemes, light and dark](https://raw.githubusercontent.com/vlidholt/una/main/doc/images/palettes.webp)
+![The Slate, Ocean, Graphite, Forest, Iris, Ember and Rose colour schemes, light and dark](https://raw.githubusercontent.com/serverpod/una/main/doc/images/palettes.webp)
 
 Any colour of a scheme can be changed with `copyWith`, or the accent from one colour with `applyAccent`.
 
@@ -129,7 +129,7 @@ Every component also has its own theme on `ThemeData` (`cardTheme`, `chipTheme`,
 
 ## Form factors
 
-![One settings screen in a desktop window and on a phone: the same widgets, with the phone's larger controls and a floating tab bar](https://raw.githubusercontent.com/vlidholt/una/main/doc/images/form-factors.webp)
+![One settings screen in a desktop window and on a phone: the same widgets, with the phone's larger controls and a floating tab bar](https://raw.githubusercontent.com/serverpod/una/main/doc/images/form-factors.webp)
 
 `UnaApp` uses the phone metrics when the window is narrower than the theme's `md` breakpoint (768) and the desktop metrics otherwise; `formFactor:` pins one. Widgets size themselves from the theme, so most screens need no branching. Where a screen is *arranged* differently on a phone, branch on the theme rather than on the window:
 
@@ -242,7 +242,7 @@ Android, iOS, macOS, Windows, Linux and the web, including WebAssembly. The pack
 | --- | --- |
 | `lib/` | The `una` package. |
 | `fonts/phosphor/` | The bundled Phosphor icon fonts and their licence. |
-| `example/` | The component library: a page per component with live previews and their source, guides, and a theme editor that restyles it all. Deployed to <https://vlidholt.github.io/una/>. The demo app is in its own repository, [una_demo](https://github.com/vlidholt/una_demo). |
+| `example/` | The component library: a page per component with live previews and their source, guides, and a theme editor that restyles it all. Deployed to <https://docs.serverpod.dev/una/>. The demo app is in its own repository, [una_demo](https://github.com/vlidholt/una_demo). |
 | `test/` | The package's test suite. |
 | `skills/una-overview/` | An [Agent Skill](https://agentskills.io) describing `una`'s API, for coding agents. |
 

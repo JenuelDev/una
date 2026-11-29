@@ -16,7 +16,7 @@ To try this branch, add the following to your `pubspec.yaml`:
 ```yaml
 una:
     git:
-      url: https://github.com/vlidholt/una
+      url: https://github.com/serverpod/una
       ref: your-branch-name-here
 ```
 
@@ -32,5 +32,5 @@ una:
 - [ ] I updated the `CHANGELOG.md` file with a summary of changes made following the format already used.
 
 <!-- Links -->
-[Contributor Guide]: https://github.com/vlidholt/una/blob/main/CONTRIBUTING.md
+[Contributor Guide]: https://github.com/serverpod/una/blob/main/CONTRIBUTING.md
 [Flutter Style Guide]: https://github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md

@@ -1418,6 +1418,14 @@ weight, another font, at or above the reference — is a plain `Icon`.
   `raw.githubusercontent.com` URL on `main` (pub.dev does not resolve
   relative images), and `.pubignore` keeps `doc/` out of the package. The
   scenes use only the package, not the example app.
+- **The repositories are in the `serverpod` organisation** (`una`, and
+  the apps `una_scaffolding`, `una_social`, `una_cowork`, `una_dating`,
+  `una_banking`; Demo stays at `vlidholt/una_demo`). The organisation's
+  own Pages site has the custom domain `docs.serverpod.dev`, and GitHub
+  serves every project site under it: the docs are
+  <https://docs.serverpod.dev/una/>, an app
+  `https://docs.serverpod.dev/una_<app>/`, never `serverpod.github.io`.
+  The path is the repository's name, so `--base-href /<repo>/` holds.
 - Releases are manual: bump `pubspec.yaml` + `CHANGELOG.md` on main. The
   workflows shad used to tag a release, post it to Discord and publish to
   pub.dev (`create-release.yaml`, `publish.yaml`) were removed with the fork;
@@ -2223,7 +2231,7 @@ layer (`ChartInteraction`) — is in `chart_support.dart`, not exported.
 `example/` is the **component library** (docs browser) under one
 `AppShell` (`common/app_shell.dart`), with the **theme editor**, a panel
 docked beside it. It is what the Pages site
-(<https://vlidholt.github.io/una/>) shows. App-wide state — theme mode,
+(<https://docs.serverpod.dev/una/>) shows. App-wide state — theme mode,
 text direction, the editor's configuration and whether its panel is open —
 is solidart signals behind disco providers in `common/app_state.dart`,
 provided above `UnaApp`. The shell hosts a nested `Navigator` for the

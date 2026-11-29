@@ -1,6 +1,6 @@
 # una docs site
 
-The source of <https://vlidholt.github.io/una/>: the component browser
+The source of <https://docs.serverpod.dev/una/>: the component browser
 with the docs for every component, and a theme editor that restyles it live.
 
 For a minimal app, see [example.md](example.md). For a whole one, see

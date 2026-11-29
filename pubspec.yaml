@@ -4,9 +4,9 @@ description: >-
   desktop and mobile metrics in one theme, Liquid Glass on iOS and macOS,
   and no Material dependency.
 version: 0.1.0
-homepage: https://github.com/vlidholt/una
-repository: https://github.com/vlidholt/una
-issue_tracker: https://github.com/vlidholt/una/issues
+homepage: https://github.com/serverpod/una
+repository: https://github.com/serverpod/una
+issue_tracker: https://github.com/serverpod/una/issues
 topics:
   - user-interface
   - design-system

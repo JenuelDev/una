@@ -6,7 +6,8 @@ package as it is, compared with shad.
 
 It needs Flutter 3.50 or later (Dart 3.14).
 
-The example app is the component library: a page per component and guide,
+The example app is the component library, at
+<https://docs.serverpod.dev/una/>: a page per component and guide,
 and a theme editor that restyles it live. Demo, the app the default look
 was measured from (Strand, until it moved), is its own repository,
 [una_demo](https://github.com/vlidholt/una_demo), deployed to
