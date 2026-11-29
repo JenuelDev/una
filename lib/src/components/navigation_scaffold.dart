@@ -75,6 +75,7 @@ class NavigationScaffold extends StatelessWidget {
     this.mobileAppBar,
     this.showMobileAppBar = true,
     this.showBottomNavigationBar = true,
+    this.bottomBarBuilder,
     this.railExtended = false,
     this.railTrailing,
     this.backgroundColor,
@@ -122,6 +123,15 @@ class NavigationScaffold extends StatelessWidget {
   /// Whether the bottom bar layout shows its bottom bar. Turn it off for a
   /// screen that needs the whole height, such as a conversation.
   final bool showBottomNavigationBar;
+
+  /// Wraps the bottom bar the scaffold builds, in the bottom bar layout:
+  /// a `Theme` for a bar that lies on a photograph on some pages (dark
+  /// glass and light ink while it does), a `Hero`, a semantics node.
+  ///
+  /// Return the bar inside the same wrappers whatever the page, so that it
+  /// keeps its state — the selection's lens, its springs — when only the
+  /// wrapper's settings change.
+  final Widget Function(BuildContext context, Widget bar)? bottomBarBuilder;
 
   /// Whether the rail shows its labels beside the icons, in a wider rail,
   /// rather than under them. A change is animated on the theme's
@@ -239,11 +249,16 @@ class NavigationScaffold extends StatelessWidget {
                     AppBar(leading: leading, actions: mobileActions ?? actions),
           bottomNavigationBar: !showBottomNavigationBar
               ? null
-              : BottomNavigationBar(
-                  destinations: [for (final i in indices) destinations[i]],
-                  selectedIndex: selected,
-                  onDestinationSelected: selects(indices),
-                  action: action,
+              : Builder(
+                  builder: (context) {
+                    final bar = BottomNavigationBar(
+                      destinations: [for (final i in indices) destinations[i]],
+                      selectedIndex: selected,
+                      onDestinationSelected: selects(indices),
+                      action: action,
+                    );
+                    return bottomBarBuilder?.call(context, bar) ?? bar;
+                  },
                 ),
           body: page(),
         );

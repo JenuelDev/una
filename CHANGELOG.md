@@ -602,7 +602,10 @@ was measured from (Strand, until it moved), is its own repository,
   (`NavigationRailTheme`; translucent, and frosted only with `blur`) and
   `NavigationScaffold`, which places them by
   `layout` (`NavigationLayout.auto`, `bottomBar`, `topBar`, `rail`).
-  `NavigationDestination.showInRail`.
+  `NavigationDestination.showInRail`. `NavigationScaffold.bottomBarBuilder`
+  wraps the bottom bar it builds — a `Theme` for a bar that lies on a
+  photograph on some pages, dark glass there and the app's own elsewhere —
+  and the bar keeps its state when only the wrapper changes.
 - `DestinationStack`: the destinations' pages, each built on first visit
   and kept alive.
 - `NavigationMenu`, `NavigationMenuItem`, `NavigationMenuLink`,

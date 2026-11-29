@@ -994,6 +994,38 @@ void main() {
       expect(seen.top, 60 + 1 + 44);
     });
 
+    testWidgets('bottomBarBuilder wraps the bar, which keeps its state when '
+        'only the wrapper changes', (tester) async {
+      final dark = ThemeData(brightness: Brightness.dark);
+      Widget screen({required bool onPhoto}) => NavigationScaffold(
+        destinations: _destinations(),
+        selectedIndex: 0,
+        bottomBarBuilder: (context, bar) => Theme(
+          data: onPhoto ? dark : Theme.of(context),
+          child: bar,
+        ),
+        body: const SizedBox.expand(),
+      );
+      await pumpUna(
+        tester,
+        screen(onPhoto: true),
+        formFactor: FormFactor.mobile,
+      );
+      final bar = find.byType(BottomNavigationBar);
+      expect(bar, findsOneWidget);
+      expect(Theme.of(tester.element(bar)).brightness, Brightness.dark);
+      final element = tester.element(bar);
+
+      await pumpUna(
+        tester,
+        screen(onPhoto: false),
+        formFactor: FormFactor.mobile,
+      );
+      expect(Theme.of(tester.element(bar)).brightness, Brightness.light);
+      expect(identical(tester.element(bar), element), isTrue);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('five destinations, a logo, a search field and two actions '
         'fit the narrowest desktop window', (tester) async {
       await pumpUna(
