@@ -71,7 +71,7 @@ class AppBarBasicExample extends StatelessWidget {
 
 ## Filled or Liquid Glass
 
-On Liquid Glass the bar has no fill and no hairline: its buttons stand on capsules of glass, and once the page has scrolled under it the page is blurred more the nearer it is to the top and faded into the page colour. Over a picture at the top of the page, nothing is blurred until the page moves. `liquidGlass` chooses per bar, `AppBarTheme.liquidGlass` for the app; `auto` (the default) is Liquid Glass on iOS and macOS at the phone and tablet sizes. In a browser that soft edge cannot be drawn by the renderer, so a glass bar is solid there unless it asks for `LiquidGlassMode.always` or the theme turns on `LiquidGlassTheme.webScrollEdge`: then una draws it with its own shader, over a snapshot of the page taken every frame the edge shows.
+On Liquid Glass the bar has no fill and no hairline: its buttons stand on capsules of glass, and once the page has scrolled under it the page is blurred more the nearer it is to the top and faded into the page colour. Over a picture at the top of the page, nothing is blurred until the page moves. `liquidGlass` chooses per bar, `AppBarTheme.liquidGlass` for the app; `auto` (the default) is Liquid Glass on iOS and macOS at the phone and tablet sizes. In a browser that soft edge cannot be drawn by the renderer, so a glass bar is solid there unless it asks for `LiquidGlassMode.always` or the theme turns on `LiquidGlassTheme.webScrollEdge`: then una draws it by blurring a snapshot of the page taken every frame the edge shows.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -94,7 +94,7 @@ class AppBarLiquidGlassExample extends StatelessWidget {
       children: [
         _Screen(label: 'Filled', liquidGlass: LiquidGlassMode.never),
         // `always` asks for the glass on every platform. In a browser its
-        // soft edge is then una's own shader over a snapshot of the page.
+        // soft edge is then drawn from a snapshot of the page.
         _Screen(label: 'Liquid Glass', liquidGlass: LiquidGlassMode.always),
       ],
     );

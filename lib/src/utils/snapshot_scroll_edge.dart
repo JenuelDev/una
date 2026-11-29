@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -10,10 +10,16 @@ import 'package:flutter/widgets.dart';
 //
 // The package's graduated blur is a shader image filter, which only
 // Impeller has. Without one, a graduated blur built from backdrop filters
-// showed bands. This draws it as iOS does, in one pass: the page under the
-// bar is snapshot at a third of its resolution and blurred in
-// `shaders/scroll_edge.frag`, the sigma falling from the screen's edge to
-// nothing, and the page colour laid over it.
+// showed bands. This draws it from a snapshot instead: the page under the
+// bar is taken at a third of its resolution, and Skia's own blur draws it
+// a few times over, a sigma twice the last each time, each copy faded in
+// down the edge where the blur reaches it. The page shows sharp where the
+// blur ends, and the page colour is laid over it all.
+//
+// A blur of our own in a fragment shader was tried first: nine taps a side
+// over a third-resolution image, spread 2.5 texels apart at the strongest,
+// left the texels standing in stripes a texel wide, and taps close enough
+// to hide them cost hundreds of reads a pixel.
 //
 // The snapshot is taken while the frame's scene is built, not while it is
 // painted: by then everything under the bar has been painted this frame,
@@ -30,39 +36,18 @@ import 'package:flutter/widgets.dart';
 // in the next, asking for one more frame so that the page at rest is what
 // it shows: a frame late, under a blur.
 
-/// The fragment program, loaded once for the app.
-abstract final class ScrollEdgeShader {
-  static ui.FragmentProgram? _program;
-  static Future<void>? _loading;
+/// Texels of the snapshot per logical pixel. The edge is blurred by up to
+/// a dozen points, so a third of the resolution loses nothing the eye can
+/// see and makes the copy, and every blur of it, cheap.
+const double _texScale = 1 / 3;
 
-  /// The edges waiting for the program, repainted when it arrives.
-  static final loaded = ValueNotifier<ui.FragmentProgram?>(null);
+/// The blur a snapshot texel already has once it is drawn bilinearly at
+/// the page's size: about half a texel, in logical pixels.
+const double _texelSigma = .5 / _texScale;
 
-  /// The program, or null while it is loading or if it failed to load.
-  static ui.FragmentProgram? get program => _program;
-
-  /// Starts loading the program, once. In an app the shader is the
-  /// package's asset; in this package's own tests it is its own.
-  static Future<void> load() => _loading ??= () async {
-    for (final key in const [
-      'packages/una/shaders/scroll_edge.frag',
-      'shaders/scroll_edge.frag',
-    ]) {
-      try {
-        _program = await ui.FragmentProgram.fromAsset(key);
-        loaded.value = _program;
-        return;
-      } on Object {
-        // The next name, or none: the edge is then the veil alone.
-      }
-    }
-  }();
-
-  /// Texels of the snapshot per logical pixel. The edge is blurred by up to
-  /// a dozen points, so a third of the resolution loses nothing the eye can
-  /// see and makes the copy, and every tap of the kernel, cheap.
-  static const texScale = 1 / 3;
-}
+/// The sigmas the snapshot is drawn at, the first as it is. Each is twice
+/// the last: a blend of two Gaussians that far apart still reads as one.
+const List<double> _levels = [_texelSigma, 3, 6, 12, 24, 48];
 
 /// Where a [ScrollEdgeSource] registers itself for the edges around it.
 class ScrollEdgeSourceHandle {
@@ -221,13 +206,12 @@ class _ExclusionLayer extends OffsetLayer {
   }
 }
 
-/// The scroll edge drawn with una's shader: the page under the box,
-/// blurred by up to [maxSigma] at the screen's edge and faded into
-/// [color]. Without a page to take it from, or before the shader has
-/// loaded, the veil of [color] alone.
-class ShaderScrollEdge extends LeafRenderObjectWidget {
+/// The scroll edge drawn from a snapshot: the page under the box, blurred
+/// by up to [maxSigma] at the screen's edge and faded into [color].
+/// Without a page to take it from, the veil of [color] alone.
+class SnapshotScrollEdge extends LeafRenderObjectWidget {
   /// Creates the edge.
-  const ShaderScrollEdge({
+  const SnapshotScrollEdge({
     required this.color,
     required this.maxSigma,
     required this.strength,
@@ -250,7 +234,7 @@ class ShaderScrollEdge extends LeafRenderObjectWidget {
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderShaderScrollEdge(
+      _RenderSnapshotScrollEdge(
         handle: ScrollEdgeSourceScope.maybeOf(context),
         color: color,
         maxSigma: maxSigma,
@@ -260,7 +244,7 @@ class ShaderScrollEdge extends LeafRenderObjectWidget {
 
   @override
   void updateRenderObject(BuildContext context, RenderObject renderObject) {
-    (renderObject as _RenderShaderScrollEdge)
+    (renderObject as _RenderSnapshotScrollEdge)
       ..handle = ScrollEdgeSourceScope.maybeOf(context)
       ..color = color
       ..maxSigma = maxSigma
@@ -269,8 +253,8 @@ class ShaderScrollEdge extends LeafRenderObjectWidget {
   }
 }
 
-class _RenderShaderScrollEdge extends RenderBox {
-  _RenderShaderScrollEdge({
+class _RenderSnapshotScrollEdge extends RenderBox {
+  _RenderSnapshotScrollEdge({
     required this.handle,
     required Color color,
     required double maxSigma,
@@ -316,21 +300,6 @@ class _RenderShaderScrollEdge extends RenderBox {
   }
 
   final _layer = LayerHandle<_ScrollEdgeLayer>();
-
-  @override
-  void attach(PipelineOwner owner) {
-    super.attach(owner);
-    if (ScrollEdgeShader.program == null) {
-      ScrollEdgeShader.loaded.addListener(markNeedsPaint);
-      unawaited(ScrollEdgeShader.load());
-    }
-  }
-
-  @override
-  void detach() {
-    ScrollEdgeShader.loaded.removeListener(markNeedsPaint);
-    super.detach();
-  }
 
   @override
   void dispose() {
@@ -399,7 +368,6 @@ class _ScrollEdgeLayer extends Layer {
   /// scene is built: the edge is inside the page it snapshots.
   bool deferred = false;
 
-  ui.FragmentShader? _shader;
   ui.Image? _image;
   ui.Picture? _picture;
 
@@ -425,7 +393,7 @@ class _ScrollEdgeLayer extends Layer {
       ui.Image? image;
       _taking = true;
       try {
-        image = source.snapshot(region, ScrollEdgeShader.texScale);
+        image = source.snapshot(region, _texScale);
       } finally {
         _taking = false;
       }
@@ -455,12 +423,10 @@ class _ScrollEdgeLayer extends Layer {
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
 
-    final program = ScrollEdgeShader.program;
     final source = this.source;
     final region = this.region;
     ui.Image? image;
     final ready =
-        program != null &&
         source != null &&
         source.attached &&
         region != null &&
@@ -474,30 +440,12 @@ class _ScrollEdgeLayer extends Layer {
     } else if (ready) {
       _taking = true;
       try {
-        image = source.snapshot(region, ScrollEdgeShader.texScale);
+        image = source.snapshot(region, _texScale);
       } finally {
         _taking = false;
       }
     }
-    if (image != null) {
-      final shader = _shader ??= program!.fragmentShader();
-      shader
-        ..setFloat(0, rect.left)
-        ..setFloat(1, rect.top)
-        ..setFloat(2, rect.width)
-        ..setFloat(3, rect.height)
-        ..setFloat(4, sigma)
-        ..setFloat(5, ScrollEdgeShader.texScale)
-        ..setFloat(6, fromBottom ? 1 : 0)
-        // The page colour, premultiplied, opaque: the snapshot holds the
-        // page's content, not the background it is painted on.
-        ..setFloat(7, color.r)
-        ..setFloat(8, color.g)
-        ..setFloat(9, color.b)
-        ..setFloat(10, 1)
-        ..setImageSampler(0, image);
-      canvas.drawRect(rect, Paint()..shader = shader);
-    }
+    if (image != null) _drawBlurred(canvas, image);
 
     // The page colour over it, eased so the fade has no knee where it ends.
     final a = color.a * veilAlpha;
@@ -527,16 +475,123 @@ class _ScrollEdgeLayer extends Layer {
     _image = image;
   }
 
+  /// [image], the page under [rect], blurred by [sigma] at the screen's
+  /// edge and less towards the far end, over the page colour.
+  ///
+  /// Drawn once per level, from the sharpest: each copy is the page colour
+  /// with the snapshot blurred over it, opaque, shown where the edge's
+  /// blur has reached its level and faded in over the stretch from the
+  /// level before. So between two levels the edge is a blend of the two,
+  /// and every level is Skia's own Gaussian blur, which is smooth at any
+  /// sigma. The whole fades out where the blur is lighter than the
+  /// snapshot can show, and the page underneath, sharp, takes over.
+  void _drawBlurred(Canvas canvas, ui.Image image) {
+    final src = Rect.fromLTWH(
+      0,
+      0,
+      image.width.toDouble(),
+      image.height.toDouble(),
+    );
+    // The snapshot holds the page's content, not the background it is
+    // painted on: text on a plain page blurred to nothing would otherwise
+    // stay sharp beneath.
+    final background = Paint()..color = color.withValues(alpha: 1);
+    final from = fromBottom ? rect.bottomCenter : rect.topCenter;
+    final to = fromBottom ? rect.topCenter : rect.bottomCenter;
+
+    // The blur at [d], from 0 at the screen's edge to 1 at the far end:
+    // eased at both ends, strongest held near the edge, no knee at the end.
+    double sigmaAt(double d) {
+      final s = 1 - d * d * (3 - 2 * d);
+      return sigma * s * s;
+    }
+
+    Shader mask(double Function(double sigma) alphaOf) {
+      const samples = 24;
+      return ui.Gradient.linear(
+        from,
+        to,
+        [
+          for (var i = 0; i <= samples; i++)
+            Color.from(
+              alpha: alphaOf(sigmaAt(i / samples)).clamp(0.0, 1.0),
+              red: 0,
+              green: 0,
+              blue: 0,
+            ),
+        ],
+        [for (var i = 0; i <= samples; i++) i / samples],
+      );
+    }
+
+    Paint snapshotPaint(double blur) => Paint()
+      // Bilinear: a paint's default, nearest, draws every texel as a block
+      // three points square.
+      ..filterQuality = FilterQuality.low
+      ..imageFilter = blur == 0
+          ? null
+          : ui.ImageFilter.blur(
+              sigmaX: blur,
+              sigmaY: blur,
+              // The page goes on past the snapshot's sides.
+              tileMode: TileMode.clamp,
+            );
+
+    // The sharpest copy is the snapshot as it is, everywhere; each level
+    // after it is faded in over the stretch from the level before.
+    canvas
+      ..saveLayer(rect, Paint())
+      ..drawRect(rect, background)
+      ..drawImageRect(image, src, rect, snapshotPaint(0));
+    for (var i = 1; i < _levels.length && _levels[i - 1] < sigma; i++) {
+      final level = _levels[i];
+      final lower = math.log(_levels[i - 1]);
+      final span = math.log(level) - lower;
+      canvas
+        ..saveLayer(rect, Paint())
+        ..drawRect(rect, background)
+        ..drawImageRect(
+          image,
+          src,
+          rect,
+          snapshotPaint(
+            math.sqrt(level * level - _texelSigma * _texelSigma),
+          ),
+        )
+        ..drawRect(
+          rect,
+          Paint()
+            ..blendMode = BlendMode.dstIn
+            ..shader = mask((s) => s <= 0 ? 0 : (math.log(s) - lower) / span),
+        )
+        ..restore();
+    }
+    // Where the blur is lighter than about a texel and a half the snapshot
+    // cannot show it: the sharp page underneath shows instead.
+    canvas
+      ..drawRect(
+        rect,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = mask((s) {
+            final t = ((s - _texelSigma) / (1.8 * _texelSigma)).clamp(
+              0.0,
+              1.0,
+            );
+            return t * t * (3 - 2 * t);
+          }),
+      )
+      ..restore();
+  }
+
   @override
   void dispose() {
     _picture?.dispose();
     _image?.dispose();
     _next?.dispose();
     _next = null;
-    _shader?.dispose();
     _picture = null;
     _image = null;
-    _shader = null;
     super.dispose();
   }
 }

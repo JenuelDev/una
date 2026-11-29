@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
-import 'package:una/src/utils/scroll_edge_shader.dart';
+import 'package:una/src/utils/snapshot_scroll_edge.dart';
 import 'package:una/una.dart';
 
 import '../../una_harness.dart';
@@ -72,7 +72,7 @@ void main() {
           body: SizedBox.expand(),
         ),
       );
-      expect(find.byType(ShaderScrollEdge), findsOneWidget);
+      expect(find.byType(SnapshotScrollEdge), findsOneWidget);
     });
 
     testWidgets('its edge rises with the scroll rather than popping in', (
@@ -83,7 +83,7 @@ void main() {
         find.byType(Scrollable),
       );
       double strength() => tester
-          .widget<ShaderScrollEdge>(find.byType(ShaderScrollEdge))
+          .widget<SnapshotScrollEdge>(find.byType(SnapshotScrollEdge))
           .strength;
       scrollable.position.jumpTo(8);
       await tester.pump();
@@ -106,7 +106,7 @@ void main() {
       try {
         await pumpUna(tester, screen(), formFactor: FormFactor.mobile);
         expect(find.byType(LiquidGlassBarGroup), findsNothing);
-        expect(find.byType(ShaderScrollEdge), findsNothing);
+        expect(find.byType(SnapshotScrollEdge), findsNothing);
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }
@@ -120,12 +120,12 @@ void main() {
       );
       expect(find.byType(LiquidGlassBarGroup), findsOneWidget);
       // At the top, nothing is under the bar to blur.
-      expect(find.byType(ShaderScrollEdge), findsNothing);
+      expect(find.byType(SnapshotScrollEdge), findsNothing);
       await tester.drag(find.byType(ListView), const Offset(0, -300));
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(ShaderScrollEdge), findsOneWidget);
+      expect(find.byType(SnapshotScrollEdge), findsOneWidget);
     });
 
     testWidgets('the theme can turn the edge on for every bar', (

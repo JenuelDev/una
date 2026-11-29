@@ -89,8 +89,8 @@ class LiquidGlassTheme {
   /// the top and faded into the page colour. On Impeller the package draws
   /// that graduated blur in one pass. A browser cannot, so there the bar is
   /// a solid bar by default (false): no blur and no transparency, which
-  /// costs nothing. True draws the edge there as well, with una's own
-  /// shader over a small snapshot of the page under the bar, taken every
+  /// costs nothing. True draws the edge there as well, blurring a small
+  /// snapshot of the page under the bar, taken every
   /// frame the edge shows. That copy of the page is the price: smooth to
   /// the eye, but more of a phone's frames come late while a page scrolls.
   ///

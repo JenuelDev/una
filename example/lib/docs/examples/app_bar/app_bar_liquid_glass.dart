@@ -18,7 +18,7 @@ class AppBarLiquidGlassExample extends StatelessWidget {
       children: [
         _Screen(label: 'Filled', liquidGlass: LiquidGlassMode.never),
         // `always` asks for the glass on every platform. In a browser its
-        // soft edge is then una's own shader over a snapshot of the page.
+        // soft edge is then drawn from a snapshot of the page.
         _Screen(label: 'Liquid Glass', liquidGlass: LiquidGlassMode.always),
       ],
     );

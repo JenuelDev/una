@@ -364,12 +364,12 @@ was measured from (Strand, until it moved), is its own repository,
 - **The soft scroll edge in a browser, on request.** A browser cannot draw
   the graduated blur under a Liquid Glass bar, so by default the bar is
   solid there, as before. `LiquidGlassTheme.webScrollEdge` (or a bar asking
-  for `LiquidGlassMode.always`) draws it with una's own fragment shader
-  (`shaders/scroll_edge.frag`) over a third-resolution snapshot of the
-  `Scaffold`'s body, taken while the frame's scene is built: the page under
-  the bar blurred more the nearer it is to the top and faded into the page
-  colour, with no line where it ends, over a list or a picture at the top
-  of the page alike. The snapshot costs a copy of that strip every frame
+  for `LiquidGlassMode.always`) draws it from a third-resolution snapshot
+  of the `Scaffold`'s body, taken while the frame's scene is built and
+  blurred by Skia at a few sigmas cross-faded down the edge: the page
+  under the bar blurred more the nearer it is to the top and faded into
+  the page colour, smooth, with no line where it ends, over a list or a
+  picture at the top of the page alike. The snapshot costs a copy of that strip every frame
   the edge shows, which is why it is not the default.
 - **A detached action on the floating bottom bar.**
   `BottomNavigationBar.actionPlacement` /

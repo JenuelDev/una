@@ -38,7 +38,7 @@ enum AppBarMaterial {
   /// filters (every browser), by default: the bar colour at full opacity,
   /// with its hairline, no blur and no capsules, shown at rest too. The
   /// scroll edge needs a graduated blur, which only shader filters draw in
-  /// one pass; una's own shader draws it there too, at the cost of a
+  /// one pass; una draws it there too, from a snapshot, at the cost of a
   /// snapshot of the page every frame, when the theme asks for it (see
   /// `LiquidGlassTheme.webScrollEdge`).
   solid,
@@ -55,8 +55,8 @@ enum AppBarMaterial {
 /// Where the renderer has no shader filters — every browser — a bar that
 /// would be Liquid Glass is solid, unless it asks for the glass outright
 /// ([LiquidGlassMode.always]) or the theme's
-/// `LiquidGlassTheme.webScrollEdge` is on: then its scroll edge is una's
-/// own shader over a snapshot of the page.
+/// `LiquidGlassTheme.webScrollEdge` is on: then its scroll edge is drawn
+/// from a snapshot of the page.
 AppBarMaterial appBarMaterial(BuildContext context, LiquidGlassMode? mode) {
   if (Theme.of(context).formFactor == FormFactor.desktop &&
       mode != LiquidGlassMode.always) {

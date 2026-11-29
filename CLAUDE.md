@@ -276,28 +276,39 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   24 strips side by side; a `ShaderMask` over a `BackdropFilter`, which
   the web ignores; a perspective `ImageFilter.matrix`, which smears;
   colour-filter alpha mixing), and each is paid every frame of a scroll.
-- **The web scroll edge is una's shader over a snapshot**
-  (`lib/src/utils/scroll_edge_shader.dart`, `shaders/scroll_edge.frag`).
-  `LiquidGlassScrollEdge` without shader filters builds a
-  `ShaderScrollEdge`, a leaf whose layer (`alwaysNeedsAddToScene`), while
-  the frame's *scene* is built — after every dirty boundary has painted,
-  which is why not in paint — takes `toImageSync` of the `Scaffold` body's
-  layer (`ScrollEdgeSource`, a repaint boundary the scaffold always puts
-  around its body, found through `ScrollEdgeSourceScope`) at a third of
-  its resolution and draws it through a 9 × 9 Gaussian whose sigma falls
-  from the screen's edge to nothing, fading into the sharp page where the
-  blur is lighter than a texel and a half, then the page-colour veil. A
-  `SliverAppBar` is inside the body it snapshots, so on glass without
-  shader filters it wraps itself in a `ScrollEdgeExclusion`, a layer that
-  adds nothing while a snapshot is taken (the module's `_taking` flag), or
-  its own buttons would be blurred into its edge. With no source (no
-  scaffold) or before the shader has loaded, the edge is the veil alone.
-  The asset path `packages/una/shaders/` is the one the CI's font-path
-  grep allows. The cost is why it is opt-in: CanvasKit reads every
+- **The web scroll edge is Skia's blur over a snapshot**
+  (`lib/src/utils/snapshot_scroll_edge.dart`). `LiquidGlassScrollEdge`
+  without shader filters builds a `SnapshotScrollEdge`, a leaf whose layer
+  (`alwaysNeedsAddToScene`), while the frame's *scene* is built — after
+  every dirty boundary has painted, which is why not in paint — takes
+  `toImageSync` of the `Scaffold` body's layer (`ScrollEdgeSource`, a
+  repaint boundary the scaffold always puts around its body, found through
+  `ScrollEdgeSourceScope`) at a third of its resolution. It draws that
+  snapshot over the page colour several times, from the sharpest: as it
+  is, then blurred by Skia at sigma 3, 6 and 12 (`_levels`, each twice the
+  last, as far as the edge's sigma reaches), each copy in a layer masked
+  (`dstIn`, a 24-stop gradient) to fade in where the edge's sigma passes
+  from the level before to its own, so between two levels the edge is a
+  blend of the two. The whole is faded out where the blur is lighter than
+  a texel and a half and the sharp page shows, then the page-colour veil.
+  Every image is drawn with `FilterQuality.low`: a paint's default,
+  nearest, shows each texel as a block three points square. **Do not go
+  back to a blur of our own in a fragment shader.** One existed
+  (`shaders/scroll_edge.frag`, nine taps a side spread up to 2.5 texels
+  apart); it read as blocks and stripes a texel wide, and taps dense
+  enough to hide them cost hundreds of reads a pixel. A `SliverAppBar` is
+  inside the body it snapshots, so on glass without shader filters it
+  wraps itself in a `ScrollEdgeExclusion`, a layer that adds nothing while
+  a snapshot is taken (the module's `_taking` flag), or its own buttons
+  would be blurred into its edge. With no source (no scaffold) the edge is
+  the veil alone. The cost is why it is opt-in: CanvasKit reads every
   snapshot back from the GPU (about 2.5 ms a frame on a Mac), and on an
   iPhone's Safari the prototype had the most late frames of every edge
-  measured. Under `flutter test` a frame that takes the snapshot does not
-  complete, so the drawing is checked in a browser only.
+  measured; the blurs themselves are GPU work on a small image. Under
+  `flutter test` a frame that takes the snapshot does not complete, so the
+  drawing is checked in a browser only — and an app built against a local
+  una needs `flutter pub get` after its lock was made against git, or it
+  builds the cached git copy.
 - **A filled bar's toolbar has room around its buttons; a glass bar
   floats.** `appBarStyleHeight` floors a frosted or solid bar's toolbar
   at an icon button plus `gap(sm)` above and below (60 on a phone, where

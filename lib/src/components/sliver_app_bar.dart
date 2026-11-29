@@ -11,7 +11,7 @@ import 'package:una/src/theme/components/app_bar.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
-import 'package:una/src/utils/scroll_edge_shader.dart';
+import 'package:una/src/utils/snapshot_scroll_edge.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/system_overlay_style.dart';
 
@@ -656,7 +656,7 @@ class _SliverAppBarState extends State<SliverAppBar>
       // scroll frame, and without one the bar went with them, collapsed and
       // still or not. Its pieces repaint themselves when the bar moves.
       child: RepaintBoundary(
-        // A scroll edge drawn by una's shader takes its picture of the page
+        // A scroll edge drawn from a snapshot takes its picture of the page
         // this bar is in: the bar itself, its buttons and title, stay out.
         child: ScrollEdgeExclusion(
           active: liquid && !LiquidGlass.hasShaderFilters,

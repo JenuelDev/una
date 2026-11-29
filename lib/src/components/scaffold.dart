@@ -16,7 +16,7 @@ import 'package:una/src/utils/back_edge_claims.dart';
 import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/expand_reveal.dart';
 import 'package:una/src/utils/overlay_insets.dart';
-import 'package:una/src/utils/scroll_edge_shader.dart';
+import 'package:una/src/utils/snapshot_scroll_edge.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/system_overlay_style.dart';
 
@@ -252,7 +252,7 @@ class Scaffold extends StatefulWidget {
 /// )
 /// ```
 class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
-  // The body, for a bar's scroll edge drawn by una's shader.
+  // The body, for a bar's scroll edge drawn from a snapshot.
   final _edgeSource = ScrollEdgeSourceHandle();
   final _backEdge = BackEdgeClaims();
 
@@ -688,7 +688,7 @@ class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
           // The page learns its insets from the layout that measured the
           // bars: in the same frame, with nothing estimated.
           // The page a bar's scroll edge is a picture of, where it is
-          // drawn by una's shader (see `LiquidGlassTheme.webScrollEdge`).
+          // drawn from a snapshot (see `LiquidGlassTheme.webScrollEdge`).
           ScrollEdgeSource(
             handle: _edgeSource,
             child: LayoutBuilder(
