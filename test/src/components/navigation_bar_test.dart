@@ -4,6 +4,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:una/src/components/bottom_bar_surface.dart';
+import 'package:una/src/liquid_glass/tab_bar.dart';
 import 'package:una/src/utils/moving_indicator.dart';
 import 'package:una/una.dart';
 
@@ -841,31 +843,116 @@ void main() {
       );
     }
 
-    testWidgets('floating with labels, the lens takes in the label too; '
-        'docked, it is behind the icon only', (tester) async {
+    testWidgets('with labels the lens takes in the label, floating or '
+        'docked, and the bar is no taller for them', (tester) async {
       Rect lens() => tester.getRect(
         find.byWidgetPredicate(
           (w) => w is MovingIndicatorTarget && w.selected,
         ),
       );
-      await pumpUna(
-        tester,
-        bar(floating: true, showLabels: true),
-        formFactor: FormFactor.mobile,
-      );
-      final label = tester.getRect(find.text('Home'));
-      expect(lens().top, lessThan(label.top));
-      expect(lens().bottom, greaterThanOrEqualTo(label.bottom));
+      Rect surface() => tester.getRect(find.byType(BottomBarSurface));
+      for (final floating in [true, false]) {
+        await pumpUna(
+          tester,
+          bar(floating: floating),
+          formFactor: FormFactor.mobile,
+        );
+        final plain = surface().height;
+        final plainLens = lens();
 
+        await pumpUna(
+          tester,
+          bar(floating: floating, showLabels: true),
+          formFactor: FormFactor.mobile,
+        );
+        final label = tester.getRect(find.text('Home'));
+        final icon = tester.getRect(find.byKey(const Key('Home-selected')));
+        // The icon over its label, both on the lens, clear of its ends.
+        expect(icon.bottom, lessThanOrEqualTo(label.top));
+        expect(lens().top, lessThan(icon.top));
+        expect(lens().bottom, greaterThan(label.bottom));
+        expect(lens().left, lessThanOrEqualTo(label.left - 4));
+        expect(lens().right, greaterThanOrEqualTo(label.right + 4));
+        expect(lens().height, plainLens.height, reason: 'floating: $floating');
+        expect(surface().height, plain, reason: 'floating: $floating');
+        // A pill, not a disc with a word across it.
+        expect(lens().width, greaterThan(lens().height));
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
+    testWidgets('a floating bar with labels is the size of the Liquid Glass '
+        'one: tabs as wide as the longest label needs', (tester) async {
+      Widget labelled(List<String> labels) => Align(
+        alignment: Alignment.bottomCenter,
+        child: BottomNavigationBar(
+          selectedIndex: 1,
+          onDestinationSelected: (_) {},
+          showLabels: true,
+          floating: true,
+          destinations: [
+            for (final (i, label) in labels.indexed)
+              NavigationDestination(
+                icon: Icon(PhosphorIconsRegular.house, key: Key('icon-$i')),
+                label: label,
+              ),
+          ],
+        ),
+      );
+      // Short: the test font's letters are as wide as they are tall.
+      const labels = ['Go', 'Places', 'Me'];
+      await pumpUna(tester, labelled(labels), formFactor: FormFactor.mobile);
+      final context = tester.element(find.byType(BottomNavigationBar));
+      final theme = Theme.of(context);
+      final bar = theme.bottomNavigationBarTheme;
+      final padding = bar.padding!.resolve(TextDirection.ltr);
+      final width = LiquidGlassTabBar.tabWidthFor(
+        context,
+        labels: labels,
+        iconSize: bar.iconSize!,
+        barHeight: bar.itemHeight! + padding.vertical,
+        showLabels: true,
+        labelStyle: bar.labelStyle ?? theme.textTheme.caption,
+      );
+      final items = find.descendant(
+        of: find.byType(BottomNavigationBar),
+        matching: find.byType(Pressable),
+      );
+      expect(items, findsNWidgets(3));
+      for (final item in tester.widgetList(items)) {
+        final size = tester.getSize(find.byWidget(item));
+        expect(size.width, width);
+        expect(size.height, bar.itemHeight);
+      }
+      // The longest label is whole.
+      final label = tester.getSize(find.text('Places'));
+      expect(label.width, lessThanOrEqualTo(width - 8));
+      final painter = TextPainter(
+        text: TextSpan(
+          text: 'Places',
+          style: bar.labelStyle ?? theme.textTheme.caption,
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      expect(label.width, moreOrLessEquals(painter.width, epsilon: .5));
+      painter.dispose();
+
+      // Under scaled text the destinations grow with the label rather than
+      // cut it off.
+      await tester.pumpWidget(const SizedBox.shrink());
       await pumpUna(
         tester,
-        bar(floating: false, showLabels: true),
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: labelled(const ['Go', 'Me']),
+        ),
         formFactor: FormFactor.mobile,
       );
-      expect(
-        lens().bottom,
-        lessThanOrEqualTo(tester.getRect(find.text('Home')).top),
-      );
+      expect(tester.takeException(), isNull);
+      final scaled = tester.getRect(find.text('Go'));
+      final item = tester.getRect(items.first);
+      expect(item.top, lessThan(scaled.top));
+      expect(item.bottom, greaterThan(scaled.bottom));
     });
 
     NavigationAction action([VoidCallback? onPressed]) => NavigationAction(

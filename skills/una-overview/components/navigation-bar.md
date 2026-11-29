@@ -243,7 +243,7 @@ class _NavigationBarDockedExampleState
 
 ## With labels
 
-`showLabels` puts each label under its icon, in the caption style; the selection stays behind the icon. Set it for a whole app with the theme's `bottomNavigationBarTheme`.
+`showLabels` puts each label under its icon, in the caption style, on the same lens: the bar is no taller for them, and a floating bar's destinations are as wide as the longest label needs, frosted or Liquid Glass. Set it for a whole app with the theme's `bottomNavigationBarTheme`.
 
 ```dart
 import 'package:flutter/widgets.dart';

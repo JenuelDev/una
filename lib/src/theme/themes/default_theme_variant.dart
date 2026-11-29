@@ -2231,8 +2231,6 @@ class DefaultThemeVariant extends ThemeVariant {
       labelStyle: style.caption
           .apply(effectiveTextTheme.small)
           .copyWith(height: 1),
-      // Room for a short word under the icon.
-      labeledItemWidth: scaled(style.bottomNavigationItemWidth + 16),
     );
   }
 

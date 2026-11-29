@@ -55,8 +55,10 @@ final navigationBarDoc = ComponentDoc(
       title: 'With labels',
       description:
           '`showLabels` puts each label under its icon, in the caption '
-          'style; the selection stays behind the icon. Set it for a whole '
-          "app with the theme's `bottomNavigationBarTheme`.",
+          'style, on the same lens: the bar is no taller for them, and a '
+          "floating bar's destinations are as wide as the longest label "
+          'needs, frosted or Liquid Glass. Set it for a whole app with '
+          "the theme's `bottomNavigationBarTheme`.",
       minPreviewHeight: 280,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 32),
       builder: (_) => const NavigationBarLabelsExample(),

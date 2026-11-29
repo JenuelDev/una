@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/bottom_bar_surface.dart';
@@ -431,33 +433,44 @@ class BottomNavigationBar extends StatelessWidget {
   final bool? floating;
 
   /// Whether each destination shows its label under its icon. Defaults to
-  /// the theme's, which is icons only. A bar with labels is as much
-  /// taller as a line of the label.
+  /// the theme's, which is icons only. A bar with labels is as tall as one
+  /// without: the label is on the same lens as its icon, and a floating
+  /// bar's destinations are as wide as the longest label needs.
   final bool? showLabels;
 
   /// {@macro NavigationBar.semanticLabel}
   final String? semanticLabel;
 
-  /// How much taller a bar with labels is than one without, in [context]:
-  /// the gap under the icon and one line of the label.
-  static double _labelExtent(BuildContext context) {
+  /// The height of one destination in [context]: the theme's, or — with
+  /// labels, once the text is scaled up — what the icon and a line of the
+  /// label need.
+  static double _itemHeight(BuildContext context, {required bool labeled}) {
     final theme = Theme.of(context);
-    final style =
-        theme.bottomNavigationBarTheme.labelStyle ?? theme.textTheme.caption;
-    return _labelGap +
+    final bar = theme.bottomNavigationBarTheme;
+    final height = bar.itemHeight ?? 48;
+    if (!labeled) return height;
+    final style = bar.labelStyle ?? theme.textTheme.caption;
+    final line =
         MediaQuery.textScalerOf(context).scale(style.fontSize ?? 12) *
-            (style.height ?? 1.2) +
-        _labelGap;
+        (style.height ?? 1.2);
+    return math.max(
+      height,
+      (bar.iconSize ?? 26) + _labelGap + line + 2 * _labelInset,
+    );
   }
 
+  /// The gap between a destination's icon and its label.
   static const _labelGap = 2.0;
+
+  /// The least room above the icon and below the label of a destination
+  /// that shows both.
+  static const _labelInset = 4.0;
 
   /// The height a [BottomNavigationBar] takes in [context], including its
   /// margin and the bottom safe area. A `Scaffold` uses it to inset its body.
   static double heightOf(BuildContext context) {
     final bar = Theme.of(context).bottomNavigationBarTheme;
-    return (bar.itemHeight ?? 48) +
-        ((bar.showLabels ?? false) ? _labelExtent(context) : 0) +
+    return _itemHeight(context, labeled: bar.showLabels ?? false) +
         BottomBarSurface.extentAround(
           context,
           floating: BottomBarSurface.floatsIn(context),
@@ -506,11 +519,20 @@ class BottomNavigationBar extends StatelessWidget {
     final itemCount =
         destinations.length + (action == null || detached ? 0 : 1);
     final labeled = showLabels ?? bar.showLabels ?? false;
-    final baseWidth = bar.itemWidth ?? 52;
-    var itemWidth = labeled
-        ? bar.labeledItemWidth ?? (baseWidth + 16)
-        : baseWidth;
     final labelStyle = bar.labelStyle ?? theme.textTheme.caption;
+    // With labels a destination is as wide as the longest of them needs,
+    // as on the Liquid Glass bar: the lens takes in the label.
+    var itemWidth = labeled
+        ? bar.labeledItemWidth ??
+              LiquidGlassTabBar.tabWidthFor(
+                context,
+                labels: [for (final d in destinations) d.label],
+                iconSize: bar.iconSize ?? 26,
+                barHeight: itemHeight + barPadding.vertical,
+                showLabels: true,
+                labelStyle: labelStyle,
+              )
+        : bar.itemWidth ?? 52;
     final motion = Motion.of(context);
     if (isFloating && maxWidth.isFinite && itemCount > 0) {
       const sideMargin = 16.0;
@@ -526,11 +548,12 @@ class BottomNavigationBar extends StatelessWidget {
       if (fit < itemWidth) itemWidth = fit < 0 ? 0 : fit;
     }
     final itemRadius = isFloating ? theme.radii.full : theme.radii.lg;
-    // On a floating bar the lens and the hover wash take in the label as
-    // well, as the Liquid Glass bar's lens does: a pill behind the icon
-    // alone, with the label hanging under it, read as two things. A
-    // docked bar keeps Material's pill behind the icon.
-    final wholeItem = labeled && isFloating;
+    // With labels a destination is still one item of the bar's own height:
+    // the icon over its label, both on the lens, as the Liquid Glass bar
+    // draws them. A lens behind the icon alone, with the label hanging
+    // under it and the bar a line taller, read as two things, and in a
+    // floating bar a round lens cut the label's ends off.
+    final labeledHeight = _itemHeight(context, labeled: true);
 
     // The lens: one pill behind the selected destination, painted by the
     // row and travelling between them.
@@ -579,46 +602,51 @@ class BottomNavigationBar extends StatelessWidget {
             borderRadius: itemRadius,
             child: child,
           );
-          final glyph = Center(
-            child: ExcludeSemantics(
-              child: icon(ink, iconSize ?? bar.iconSize ?? 26),
-            ),
+          final glyph = ExcludeSemantics(
+            child: icon(ink, iconSize ?? bar.iconSize ?? 26),
           );
-          final box = SizedBox(
-            width: width ?? (isFloating ? itemWidth : null),
-            height: bar.itemHeight ?? 48,
-            child: wholeItem && selected != null ? glyph : filled(glyph),
-          );
-          Widget content = !labeled
-              ? box
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: _labelGap,
-                  children: [
-                    box,
-                    // Under the lens, not on it. The action has none: it
-                    // is a button, not a place.
-                    Container(
-                      width: isFloating ? itemWidth : null,
-                      // A little air between the label and the bar's
-                      // rounded edge.
-                      padding: const EdgeInsets.only(bottom: _labelGap),
-                      child: AnimatedColorBuilder(
-                        color: selected == null ? const Color(0x00000000) : ink,
-                        duration: motion.fast,
-                        curve: motion.standard,
-                        builder: (context, color, _) => Text(
-                          selected == null ? '' : label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: labelStyle.copyWith(color: color),
-                        ),
-                      ),
+          final boxWidth = width ?? (isFloating ? itemWidth : null);
+          // The action has no label: it is a button, not a place.
+          final content = filled(
+            !labeled || selected == null
+                ? SizedBox(
+                    width: boxWidth,
+                    height: bar.itemHeight ?? 48,
+                    child: Center(child: glyph),
+                  )
+                : ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minWidth: boxWidth ?? 0,
+                      maxWidth: boxWidth ?? double.infinity,
+                      minHeight: labeledHeight,
                     ),
-                  ],
-                );
-          if (wholeItem && selected != null) content = filled(content);
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: _labelGap,
+                      children: [
+                        glyph,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: _labelInset,
+                          ),
+                          child: AnimatedColorBuilder(
+                            color: ink,
+                            duration: motion.fast,
+                            curve: motion.standard,
+                            builder: (context, color, _) => Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: labelStyle.copyWith(color: color),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+          );
           return FocusRing(
             visible: states.contains(WidgetState.focused),
             borderRadius: itemRadius,
@@ -630,28 +658,11 @@ class BottomNavigationBar extends StatelessWidget {
       if (selected != null) {
         // Outside the pressable, not inside it: a press shrinks the icon,
         // not the lens under it.
-        child = labeled && !wholeItem
-            ? Stack(
-                children: [
-                  // Behind the icon only; the label sits below the lens.
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: bar.itemHeight ?? 48,
-                    child: MovingIndicatorTarget(
-                      selected: isSelected,
-                      decoration: lens,
-                    ),
-                  ),
-                  child,
-                ],
-              )
-            : MovingIndicatorTarget(
-                selected: isSelected,
-                decoration: lens,
-                child: child,
-              );
+        child = MovingIndicatorTarget(
+          selected: isSelected,
+          decoration: lens,
+          child: child,
+        );
       }
       return isFloating ? child : Expanded(child: child);
     }
@@ -731,7 +742,6 @@ class BottomNavigationBar extends StatelessWidget {
       child: MovingIndicator(
         child: Row(
           mainAxisSize: isFloating ? MainAxisSize.min : MainAxisSize.max,
-          crossAxisAlignment: CrossAxisAlignment.start,
           spacing: gap,
           children: children,
         ),
@@ -799,6 +809,7 @@ extension on BottomNavigationBar {
       selectedColor: selectedColor,
       unselectedColor: color,
       showLabels: showLabels ?? bar.showLabels ?? false,
+      labelStyle: bar.labelStyle,
       bottomMargin: margin.bottom,
     );
   }

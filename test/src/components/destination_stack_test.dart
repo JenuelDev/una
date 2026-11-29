@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -412,8 +414,9 @@ void main() {
       expect(find.text('Home'), findsNothing);
     });
 
-    testWidgets('shown, each label is under its icon and the bar is a line '
-        'taller, floating or docked, in every style', (tester) async {
+    testWidgets('shown, each label is under its icon on the same lens, and '
+        'the bar is no taller than they need, floating or docked, in every '
+        'style', (tester) async {
       for (final style in [StyleTokens.fluid, StyleTokens.crisp]) {
         for (final floating in [true, false]) {
           await pumpUna(
@@ -438,8 +441,19 @@ void main() {
           final labelled = tester
               .getSize(find.byType(BottomNavigationBar))
               .height;
-          final line = theme.bottomNavigationBarTheme.labelStyle!.fontSize!;
-          expect(labelled - plain, moreOrLessEquals(line + 4, epsilon: .01));
+          // The icon, its label and a little air fit a destination of
+          // the style's own height where that is a phone's; a shorter one
+          // grows by what is missing, not by a line.
+          final navigation = theme.bottomNavigationBarTheme;
+          final line = navigation.labelStyle!.fontSize!;
+          final needed = navigation.iconSize! + 2 + line + 8;
+          expect(
+            labelled - plain,
+            moreOrLessEquals(
+              math.max(0, needed - navigation.itemHeight!),
+              epsilon: .01,
+            ),
+          );
           for (final destination in destinations) {
             final label = tester.getRect(find.text(destination.label));
             final icon = tester.getRect(
@@ -453,21 +467,18 @@ void main() {
           }
           // The action is a button, not a place: it has no label.
           expect(find.text('Compose'), findsNothing);
-          // Docked, the lens is behind the icon, not the label; floating,
-          // it takes in the label as well, as the Liquid Glass lens does.
+          // The lens takes in the label as well, as the Liquid Glass
+          // lens does, floating or docked.
           final lens = tester.getRect(
             find.byWidgetPredicate(
               (w) => w is MovingIndicatorTarget && w.selected,
             ),
           );
           final home = tester.getRect(find.text('Home'));
-          if (floating) {
-            expect(lens.top, lessThan(home.top));
-            expect(lens.bottom, greaterThanOrEqualTo(home.bottom));
-          } else {
-            expect(lens.bottom, lessThanOrEqualTo(home.top));
-            expect(lens.height, theme.bottomNavigationBarTheme.itemHeight);
-          }
+          expect(lens.top, lessThan(home.top));
+          expect(lens.bottom, greaterThan(home.bottom));
+          expect(lens.left, lessThan(home.left));
+          expect(lens.right, greaterThan(home.right));
           await tester.pumpWidget(const SizedBox.shrink());
         }
       }

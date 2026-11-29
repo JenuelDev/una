@@ -132,16 +132,17 @@ class BottomNavigationBarTheme with _$BottomNavigationBarTheme {
   /// The colour of the central action's icon.
   final Color? actionForegroundColor;
 
-  /// Whether each destination shows its label under its icon. Without
-  /// it — the default — the bar is icons only and the labels are read to
-  /// assistive technology.
+  /// Whether each destination shows its label under its icon, on the
+  /// same lens. Without it — the default — the bar is icons only and the
+  /// labels are read to assistive technology.
   final bool? showLabels;
 
   /// The style of a destination's label, when labels are shown.
   final TextStyle? labelStyle;
 
-  /// The width of a destination in a floating bar that shows labels: wider
-  /// than an icon needs, so that a short word fits under it.
+  /// The width of a destination in a floating bar that shows labels. Null,
+  /// the default, is as wide as the longest label needs, as the Liquid
+  /// Glass bar's destinations are.
   final double? labeledItemWidth;
 
   /// Linearly interpolates between two themes.

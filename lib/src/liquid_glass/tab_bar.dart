@@ -70,6 +70,7 @@ class LiquidGlassTabBar extends StatelessWidget {
     required this.unselectedColor,
     this.action,
     this.showLabels = false,
+    this.labelStyle,
     this.horizontalMargin = 16,
     this.bottomMargin = 22,
     super.key,
@@ -103,6 +104,9 @@ class LiquidGlassTabBar extends StatelessWidget {
   /// Whether the tabs show their labels under their icons.
   final bool showLabels;
 
+  /// The style of the labels; null is the theme's caption.
+  final TextStyle? labelStyle;
+
   /// The space between the bar and the sides of the screen.
   final double horizontalMargin;
 
@@ -112,16 +116,36 @@ class LiquidGlassTabBar extends StatelessWidget {
   /// The width of one tab: an icon with room for the lens around it, or a
   /// label with its own padding, whichever is wider.
   @visibleForTesting
-  double naturalTabWidth(BuildContext context) {
+  double naturalTabWidth(BuildContext context) => tabWidthFor(
+    context,
+    labels: [for (final tab in tabs) tab.label],
+    iconSize: iconSize,
+    barHeight: barHeight,
+    showLabels: showLabels,
+    labelStyle: labelStyle ?? Theme.of(context).textTheme.caption,
+  );
+
+  /// The width of one tab of a bar [barHeight] tall with icons of
+  /// [iconSize]: an icon with room for the lens around it, or — with
+  /// [showLabels] — the longest of [labels] in [labelStyle] with its own
+  /// padding, whichever is wider. The frosted bar's tabs are as wide, so a
+  /// bar with labels is the same bar with either material.
+  static double tabWidthFor(
+    BuildContext context, {
+    required List<String> labels,
+    required double iconSize,
+    required double barHeight,
+    required bool showLabels,
+    required TextStyle labelStyle,
+  }) {
     // The lens is a capsule round the icon; iOS leaves about an icon's
     // width either side of it.
     var width = math.max(iconSize * 2.3, barHeight - 8);
     if (showLabels) {
-      final style = Theme.of(context).textTheme.caption;
       final scaler = MediaQuery.textScalerOf(context);
-      for (final tab in tabs) {
+      for (final label in labels) {
         final painter = TextPainter(
-          text: TextSpan(text: tab.label, style: style),
+          text: TextSpan(text: label, style: labelStyle),
           textDirection: TextDirection.ltr,
           textScaler: scaler,
           maxLines: 1,
@@ -136,7 +160,7 @@ class LiquidGlassTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final label = theme.textTheme.caption;
+    final label = labelStyle ?? theme.textTheme.caption;
     final action = this.action;
     final onSelected = this.onSelected;
     final selected = selectedIndex;
