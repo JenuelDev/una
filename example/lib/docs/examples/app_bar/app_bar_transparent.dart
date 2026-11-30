@@ -2,10 +2,10 @@ import 'package:example/docs/phone_frame.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `AppBarVariant.transparent`: no fill, no hairline and no blur. The page
-/// starts under the bar, with a picture, and shows through it under a scrim
-/// of the page colour that fades out a little below the bar. It is Liquid
-/// Glass's soft scroll edge without the glass.
+/// `AppBarVariant.transparent`: nothing behind the title and the buttons.
+/// The page starts under the bar, with a picture, and shows through it as
+/// it is. What the title is read on is the app's: here `scrim`, a gradient
+/// of the page colour behind the bar.
 class AppBarTransparentExample extends StatelessWidget {
   const AppBarTransparentExample({super.key});
 
@@ -13,12 +13,22 @@ class AppBarTransparentExample extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final gap = theme.layoutTheme.gap;
+    final page = theme.colorScheme.background;
     return PhoneFrame(
       height: 460,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Lofoten'),
           variant: AppBarVariant.transparent,
+          scrim: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [page.withValues(alpha: .9), page.withValues(alpha: 0)],
+              ),
+            ),
+          ),
           // Not Liquid Glass here, wherever the docs are read.
           liquidGlass: LiquidGlassMode.never,
           actions: [

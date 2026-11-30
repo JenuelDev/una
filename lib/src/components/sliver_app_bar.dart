@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -41,11 +42,12 @@ import 'package:una/src/utils/system_overlay_style.dart';
 ///
 /// **[SliverAppBar.large]** sets the title large under the toolbar, at the
 /// page margin, as it is on a top-level screen on iOS and Android. As the
-/// page scrolls, the large title slides under the toolbar, the same title
-/// fades in small, and the bar takes its surface. A `background` — a
-/// photograph, a gradient — fills the expanded area, moves at half the
-/// page's speed and fades. With bouncing physics the expanded area grows
-/// when the page is pulled down, and the title with it a little.
+/// page scrolls, the large title goes with it and dissolves as it passes
+/// under the toolbar, the same title comes in small, and the bar takes its
+/// surface. A `background` — a photograph, a gradient — fills the expanded
+/// area and scrolls away with the page, behind the toolbar. With bouncing
+/// physics the expanded area grows when the page is pulled down, and the
+/// title with it a little.
 ///
 /// The bar follows the scroll at paint time: scrolling builds nothing and
 /// lays out nothing in it. It is measured, so [bottom] can be any widget.
@@ -77,6 +79,7 @@ class SliverAppBar extends StatefulWidget {
     this.primary = true,
     this.liquidGlass,
     this.variant,
+    this.scrim,
     this.overlapsContent = false,
     super.key,
   }) : _large = false,
@@ -110,6 +113,7 @@ class SliverAppBar extends StatefulWidget {
     this.primary = true,
     this.liquidGlass,
     this.variant,
+    this.scrim,
     super.key,
   }) : _large = true,
        middle = null,
@@ -151,21 +155,38 @@ class SliverAppBar extends StatefulWidget {
   /// search field, a `TabBar`, filter chips. Any height.
   final Widget? bottom;
 
-  /// What fills the expanded area of a large bar, behind the title: an
-  /// image, a gradient. The titles stand on the page colour, which rises
-  /// into the picture just above them, so they read on any picture in
-  /// either brightness.
+  /// What fills the expanded area of a large bar, behind the toolbar and
+  /// the titles: any widget — an image, a gradient, a map, a stack of
+  /// them.
   ///
-  /// It goes with the page as the bar collapses, fading out as it goes,
-  /// and the collapsed bar is the bar it always is: its surface, or on
-  /// Liquid Glass its frost over the page. A picture kept behind a
-  /// collapsed toolbar is never right: veiled it is a grey slab, and left
-  /// clear the toolbar has nothing to stand on.
+  /// It is shown as it is, and scrolls away with the page, under the
+  /// toolbar, like the page's own first item. The bar adds nothing to it:
+  /// titles that need a ground to be read on get one from the widget
+  /// itself, a gradient over the picture's lower end.
+  ///
+  /// ```dart
+  /// background: Stack(
+  ///   fit: StackFit.expand,
+  ///   children: [
+  ///     Image.asset('assets/lake.jpg', fit: BoxFit.cover),
+  ///     const DecoratedBox(
+  ///       decoration: BoxDecoration(
+  ///         gradient: LinearGradient(
+  ///           begin: Alignment.topCenter,
+  ///           end: Alignment.bottomCenter,
+  ///           colors: [Color(0x00000000), Color(0x99000000)],
+  ///           stops: [.5, 1],
+  ///         ),
+  ///       ),
+  ///     ),
+  ///   ],
+  /// )
+  /// ```
   final Widget? background;
 
   /// The height of the area under the toolbar of a large bar while it is
   /// fully expanded. Defaults to the theme's, and then to the height of the
-  /// title and subtitle with the layout gap above and below.
+  /// title and subtitle with the layout gaps above and below.
   final double? expandedHeight;
 
   /// Whether pulling the page down past its top grows the expanded area of
@@ -222,14 +243,20 @@ class SliverAppBar extends StatefulWidget {
   final LiquidGlassMode? liquidGlass;
 
   /// How a bar that is not Liquid Glass draws its surface: filled, or
-  /// transparent over a scrim. See `AppBar.variant`.
+  /// transparent. See `AppBar.variant`.
   final AppBarVariant? variant;
+
+  /// What a transparent bar's toolbar stands on: any widget, laid behind
+  /// the collapsed bar. See `AppBar.scrim`. It comes in with the bar's
+  /// surface: once the page has scrolled under a plain bar that shows its
+  /// surface when scrolled, as the title goes under a large one.
+  final Widget? scrim;
 
   /// Whether the plain bar is laid *over* the slivers after it rather than
   /// above them: it takes no room in the scroll view, and the page starts
   /// at the top of the screen, under the bar. For a page that opens with a
   /// picture or a map, which then shows behind the bar — through its
-  /// translucent fill, under a transparent bar's scrim, or, on Liquid
+  /// translucent fill, as it is under a transparent bar, or, on Liquid
   /// Glass, as it is until the page scrolls and the scroll edge comes in
   /// (unless the bar says [AppBarSurfaceBehavior.always], which keeps the
   /// edge at rest for a title on a picture).
@@ -269,20 +296,17 @@ class _SliverAppBarState extends State<SliverAppBar>
     _scroll,
     () => _scroll.cover,
   );
-  // A large bar of Liquid Glass: the frosted surface it takes once its
-  // title has gone under the toolbar, and its soft scroll edge until then.
-  late final Animation<double> _frost = ComputedAnimation(
-    _scroll,
-    () => _scroll.frost,
+  // A large bar's small title, in the toolbar: it comes in on a timer once
+  // the large one is most of the way under the toolbar, and goes as it
+  // comes back, as iOS's does, rather than with the scroll.
+  late final _inlineTitle = AnimationController(
+    vsync: this,
+    value: widget._large ? 0 : 1,
   );
-  late final Animation<double> _softEdge = ComputedAnimation(
-    _scroll,
-    () => _scroll.softEdge,
-  );
-  late final Animation<double> _smallTitle = ComputedAnimation(
-    _scroll,
-    () => _scroll.smallTitle,
-  );
+  bool? _inlineShown;
+
+  /// How long the small title takes to come in or go.
+  static const _inlineDuration = Duration(milliseconds: 180);
 
   @override
   void initState() {
@@ -292,6 +316,7 @@ class _SliverAppBarState extends State<SliverAppBar>
   }
 
   void _onScroll() {
+    _followInlineTitle();
     final target = (_scroll.under / _BarScroll.underReach).clamp(0.0, 1.0);
     if (target == _underTarget) return;
     final first = _underTarget == null;
@@ -310,6 +335,33 @@ class _SliverAppBarState extends State<SliverAppBar>
       duration: motion.normal,
       curve: motion.standard,
     );
+  }
+
+  void _followInlineTitle() {
+    final shown = !widget._large || _scroll.inlineTitle;
+    if (shown == _inlineShown) return;
+    final first = _inlineShown == null;
+    _inlineShown = shown;
+    final target = shown ? 1.0 : 0.0;
+    // As it is laid out the first time there is nothing to come in from.
+    if (first || Motion.of(context).normal == Duration.zero) {
+      _inlineTitle.value = target;
+      return;
+    }
+    _inlineTitle.animateTo(
+      target,
+      duration: _inlineDuration,
+      curve: Curves.easeOut,
+    );
+  }
+
+  @override
+  void didUpdateWidget(SliverAppBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget._large != widget._large) {
+      _inlineShown = null;
+      _followInlineTitle();
+    }
   }
 
   @override
@@ -387,6 +439,7 @@ class _SliverAppBarState extends State<SliverAppBar>
     _scroll.removeListener(_onScroll);
     _scroll.dispose();
     _scrolledUnder.dispose();
+    _inlineTitle.dispose();
     super.dispose();
   }
 
@@ -403,7 +456,7 @@ class _SliverAppBarState extends State<SliverAppBar>
       widget.liquidGlass ?? bar.liquidGlass,
     );
     final liquid = material == AppBarMaterial.liquid;
-    // No fill at all: the page under a scrim.
+    // No fill at all: the page, and whatever scrim the app gives the bar.
     final transparent = appBarIsTransparent(
       context,
       widget.variant,
@@ -457,24 +510,20 @@ class _SliverAppBarState extends State<SliverAppBar>
         leadingIsButton: implied != null,
       );
     }
-    // A solid bar over a picture keeps its fill at rest, with the picture
-    // below it, rather than floating its buttons on the picture: in a
-    // browser there is no status bar for them to hang under.
-    final filledOverPicture = solid && large && widget.background != null;
     final toolbarHeight = appBarToolbarHeight(
       context,
       appBarStyleHeight(context, widget.height, liquid: liquid),
     );
     final buttonVariant = appBarButtonVariant(
       material: material,
-      overPicture: widget.background != null && !filledOverPicture,
+      overPicture: widget.background != null,
     );
     // In a large bar the small title is there for assistive technology
     // all along, and for the eye once the large one has gone under.
     final smallTitle = large && title != null
-        ? FadeTransition(
-            opacity: _smallTitle,
-            alwaysIncludeSemantics: true,
+        ? _InlineTitle(
+            visibility: _inlineTitle,
+            rises: !motion.reduced,
             child: title,
           )
         : title;
@@ -513,15 +562,13 @@ class _SliverAppBarState extends State<SliverAppBar>
             gap: widget.gap,
             actionsGap: widget.actionsGap,
           );
-    Widget toolbar = Padding(
+    final toolbar = Padding(
       padding: EdgeInsets.only(top: topInset),
       child: toolbarRow,
     );
 
-    if (filledOverPicture) toolbar = ColoredBox(color: fill, child: toolbar);
-
     Widget? expanded;
-    Widget? background;
+    final background = large ? widget.background : null;
     var titleInset = 0.0;
     if (large) {
       final margin =
@@ -530,11 +577,14 @@ class _SliverAppBarState extends State<SliverAppBar>
                   const EdgeInsets.symmetric(horizontal: 24))
               .resolve(direction);
       final gap = theme.layoutTheme.gapMd ?? 12;
+      // More under the titles than over them, as under iOS's large title:
+      // the toolbar is their own, what follows is the page's.
+      final below = theme.layoutTheme.gapXl ?? 24;
       titleInset = direction == TextDirection.ltr ? margin.left : margin.right;
       final height = widget.expandedHeight ?? bar.expandedHeight;
-      // Marked, so the bar knows where the titles are: the bar's surface
-      // and its small title come in as the large one goes under the
-      // toolbar.
+      // Marked, so the bar knows where the titles are: they dissolve, and
+      // the bar's surface and its small title come in, as the large one
+      // goes under the toolbar.
       final titles = _TitleMark(
         part: _TitlePart.block,
         child: Column(
@@ -566,8 +616,7 @@ class _SliverAppBarState extends State<SliverAppBar>
           ],
         ),
       );
-      final page = scheme.background;
-      Widget block = Align(
+      final block = Align(
         alignment: Alignment.topCenter,
         heightFactor: 1,
         child: ConstrainedBox(
@@ -575,7 +624,7 @@ class _SliverAppBarState extends State<SliverAppBar>
             maxWidth: widget.maxWidth ?? bar.maxWidth ?? double.infinity,
           ),
           child: Padding(
-            padding: EdgeInsets.fromLTRB(margin.left, gap, margin.right, gap),
+            padding: EdgeInsets.fromLTRB(margin.left, gap, margin.right, below),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               heightFactor: 1,
@@ -584,44 +633,12 @@ class _SliverAppBarState extends State<SliverAppBar>
           ),
         ),
       );
-      if (widget.background != null) {
-        // The titles stand on the page colour, which rises into the
-        // picture above them: measured from the titles, not from the bar,
-        // so a long name or a second line of headline is never set on the
-        // picture itself, in either brightness.
-        block = _TitleScrim(color: page, fade: gap * 4, child: block);
-      }
       // As tall as it is asked to be, with the titles at its bottom start
       // corner, inside the page's margins.
       expanded = ConstrainedBox(
         constraints: BoxConstraints(minHeight: height ?? 0),
         child: Align(alignment: Alignment.bottomCenter, child: block),
       );
-      if (widget.background case final picture?) {
-        background = filledOverPicture
-            ? picture
-            : Stack(
-                fit: StackFit.expand,
-                children: [
-                  picture,
-                  // The page colour comes down behind the toolbar's buttons, so
-                  // they read on any picture; the titles bring their own.
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          page.withValues(alpha: .6),
-                          page.withValues(alpha: 0),
-                        ],
-                        stops: const [0, .3],
-                      ),
-                    ),
-                  ),
-                ],
-              );
-      }
     }
 
     final filter = solid || transparent
@@ -632,18 +649,11 @@ class _SliverAppBarState extends State<SliverAppBar>
           );
     // On Liquid Glass the bar has no fill and no hairline: the page
     // scrolled under it is blurred and faded into the page colour. A
-    // transparent bar has neither as well: only its scrim.
+    // transparent bar has neither as well.
     final bare = liquid || transparent;
     final hairline = widget.showBorder && !bare;
-    // A large bar of Liquid Glass ends up frosted: its soft edge is there
-    // while the title goes under the toolbar, and gives way to the frost.
-    final frosts = liquid && large;
     // Over a large title, as it goes under the toolbar.
-    final edgeVisibility = always
-        ? null
-        : frosts
-        ? _softEdge
-        : (large ? _cover : _surface);
+    final edgeVisibility = always ? null : (large ? _cover : _surface);
     Widget body = _SliverBarFill(
       scroll: _scroll,
       visibility: always ? null : _surface,
@@ -654,44 +664,28 @@ class _SliverAppBarState extends State<SliverAppBar>
         hairline: widget.showBorder ? 1 : 0,
         reduceMotion: motion.reduced,
         titleInset: titleInset,
-        backgroundBelowToolbar: filledOverPicture,
         // On Liquid Glass the scroll edge covers the titles instead, and
-        // under a transparent bar its scrim.
+        // nothing does under a transparent bar.
         cover: bare ? null : fill,
         children: [
           // On Liquid Glass: the page under the collapsed bar, blurred and
           // faded into the page colour at the top of the screen, reaching
           // its overhang below the bar. As tall as the collapsed bar, not
           // the whole box: stretched over that, only its top showed once
-          // the bar had collapsed. A large bar's frost is as tall.
+          // the bar had collapsed.
           if (liquid)
             _BarPart(
               slot: _BarSlot.edge,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned.fill(
-                    child: LiquidGlassScrollEdge(
-                      color: scheme.background,
-                      visibility: edgeVisibility,
-                    ),
-                  ),
-                  if (frosts)
-                    Positioned.fill(
-                      child: AppBarFrost(
-                        visibility: _frost,
-                        color: barFill,
-                        showBorder: widget.showBorder,
-                      ),
-                    ),
-                ],
+              child: LiquidGlassScrollEdge(
+                color: scheme.background,
+                visibility: edgeVisibility,
               ),
             )
-          // Transparent: the same edge without the blur.
-          else if (transparent)
+          // Transparent: what the app gives the toolbar to stand on.
+          else if (widget.scrim case final scrim? when transparent)
             _BarPart(
               slot: _BarSlot.edge,
-              child: AppBarScrim(visibility: edgeVisibility),
+              child: AppBarScrim(visibility: edgeVisibility, child: scrim),
             ),
           if (background != null)
             _BarPart(slot: _BarSlot.background, child: background),
@@ -713,11 +707,7 @@ class _SliverAppBarState extends State<SliverAppBar>
     body = ClipRect(
       clipper: _BarClipper(
         _scroll,
-        overhang: liquid
-            ? LiquidGlassScrollEdge.defaultOverhang
-            : transparent
-            ? appBarScrimExtent(context)
-            : 0,
+        overhang: liquid ? LiquidGlassScrollEdge.defaultOverhang : 0,
       ),
       child: body,
     );
@@ -743,6 +733,7 @@ class _SliverAppBarState extends State<SliverAppBar>
       floating: _floats,
       overlaps: widget.overlapsContent,
       stretch: widget.stretch && !motion.reduced,
+      tracksPast: background != null,
       // A layer of its own: the viewport paints its slivers again on every
       // scroll frame, and without one the bar went with them, collapsed and
       // still or not. Its pieces repaint themselves when the bar moves.
@@ -775,6 +766,11 @@ class _BarScroll extends ChangeNotifier {
 
   /// Whether the page has scrolled at all.
   bool scrolled = false;
+
+  /// How far the page has scrolled on under a pinned bar since it
+  /// collapsed, up to the height of what stays: a large bar's picture goes
+  /// that much further, under the toolbar and away.
+  double past = 0;
 
   /// How far the page has scrolled under the bar's place, up to
   /// [underReach]: past that nothing of the bar follows it, and a bar that
@@ -871,50 +867,37 @@ class _BarScroll extends ChangeNotifier {
     return surface;
   }
 
-  /// The shortest stretch of the collapse, at its end, that a large bar of
-  /// Liquid Glass takes its frost over, however little there is under its
-  /// titles: the distance iOS 27's bar takes its surface over (the
-  /// package's `surfaceAppearanceExtent`).
-  static const _frostReach = 10.0;
+  /// How much of the title line is under the toolbar when it starts to
+  /// dissolve, and when the small title takes over: iOS's figures (11 and
+  /// 33 points of a 41-point line), as shares of the line.
+  static const _dissolveFrom = 11 / 41;
+  static const _inlineFrom = 33 / 41;
 
-  /// How much of a large bar's frosted surface shows on Liquid Glass: it
-  /// comes in over the end of the collapse, once the title line is under
-  /// the toolbar, and is all there when the bar has collapsed. Tied to
-  /// the collapse, never to a timer, so it has no moment at which it
-  /// appears.
-  double get frost {
-    if (expandedExtent <= 0) return 0;
-    final from = math.min<double>(
-      math.max<double>(
-        expandedExtent - _fade,
-        _titled ? titleTop + titleLine : 0,
-      ),
-      expandedExtent - _frostReach,
-    );
-    return _ramp(math.max<double>(from, 0), expandedExtent);
-  }
+  /// The sigma of the blur of a large title that has dissolved.
+  static const _titleSigma = 6.0;
 
-  /// How much of the soft scroll edge of a large bar of Liquid Glass
-  /// shows: in as the title goes under the toolbar, and out again as the
-  /// frost takes its place.
-  double get softEdge => cover * (1 - frost);
-
-  /// How much of the small title shows: it comes in once the large one is
-  /// half under the bar.
-  double get smallTitle {
-    if (expandedExtent <= 0) return 1;
+  /// Whether the small title shows: once the large one is most of the way
+  /// under the toolbar. A bar with no large title always shows it.
+  bool get inlineTitle {
+    if (expandedExtent <= 0) return true;
     if (_titled) {
-      return _ramp(titleTop + titleLine * .5, titleTop + titleLine * 1.5);
+      return collapse >=
+          math.min(titleTop + titleLine * _inlineFrom, expandedExtent);
     }
-    return surface;
+    return surface > 0;
   }
 
-  /// How much of the large titles shows: they thin out as they go under
-  /// the toolbar, and are gone once the last line is under it.
+  /// How much of the large titles shows: they dissolve in place as they
+  /// go under the toolbar, and are gone once the last line is under it.
   double get titles {
-    if (_titled) return 1 - _ramp(titleTop, titlesBottom);
+    if (_titled) {
+      return 1 - _ramp(titleTop + titleLine * _dissolveFrom, titlesBottom);
+    }
     return (1 - (progress - .35) / .5).clamp(0.0, 1.0);
   }
+
+  /// The sigma of the blur the large titles dissolve through.
+  double get titleBlur => _titleSigma * (1 - titles);
 
   /// How far collapsed the expanded area is, from 0 to 1.
   double get progress =>
@@ -927,9 +910,11 @@ class _BarScroll extends ChangeNotifier {
     required double hidden,
     required bool scrolled,
     double under = 0,
+    double past = 0,
   }) {
     if (!_measured &&
         under == this.under &&
+        past == this.past &&
         collapse == this.collapse &&
         stretch == this.stretch &&
         away == this.away &&
@@ -944,6 +929,7 @@ class _BarScroll extends ChangeNotifier {
     this.hidden = hidden;
     this.scrolled = scrolled;
     this.under = under;
+    this.past = past;
     notifyListeners();
   }
 
@@ -988,6 +974,7 @@ class _SliverBar extends SingleChildRenderObjectWidget {
     required this.floating,
     required this.overlaps,
     required this.stretch,
+    required this.tracksPast,
     required super.child,
   });
 
@@ -997,6 +984,10 @@ class _SliverBar extends SingleChildRenderObjectWidget {
   final bool overlaps;
   final bool stretch;
 
+  /// Whether the bar has something that goes on with the page once it has
+  /// collapsed (a picture), and so is told how far the page has gone.
+  final bool tracksPast;
+
   @override
   RenderObject createRenderObject(BuildContext context) => _RenderSliverBar(
     scroll: scroll,
@@ -1004,6 +995,7 @@ class _SliverBar extends SingleChildRenderObjectWidget {
     floating: floating,
     overlaps: overlaps,
     stretch: stretch,
+    tracksPast: tracksPast,
   );
 
   @override
@@ -1012,7 +1004,8 @@ class _SliverBar extends SingleChildRenderObjectWidget {
       ..pinned = pinned
       ..floating = floating
       ..overlaps = overlaps
-      ..stretch = stretch;
+      ..stretch = stretch
+      ..tracksPast = tracksPast;
   }
 }
 
@@ -1023,10 +1016,12 @@ class _RenderSliverBar extends RenderSliverSingleBoxAdapter {
     required bool floating,
     required bool overlaps,
     required bool stretch,
+    required bool tracksPast,
   }) : _pinned = pinned,
        _floating = floating,
        _overlaps = overlaps,
-       _stretch = stretch;
+       _stretch = stretch,
+       _tracksPast = tracksPast;
 
   final _BarScroll scroll;
 
@@ -1052,6 +1047,18 @@ class _RenderSliverBar extends RenderSliverSingleBoxAdapter {
   set stretch(bool value) {
     if (value == _stretch) return;
     _stretch = value;
+    markNeedsLayout();
+  }
+
+  /// Whether the bar is told how far the page has scrolled on since it
+  /// collapsed: only a bar with a picture, which goes that far with it. A
+  /// bar that is collapsed and pinned is otherwise not told that the page
+  /// moved, and paints nothing.
+  bool get tracksPast => _tracksPast;
+  bool _tracksPast;
+  set tracksPast(bool value) {
+    if (value == _tracksPast) return;
+    _tracksPast = value;
     markNeedsLayout();
   }
 
@@ -1156,6 +1163,9 @@ class _RenderSliverBar extends RenderSliverSingleBoxAdapter {
       hidden: floating ? _hidden : 0,
       scrolled: offset > 0,
       under: offset.clamp(0.0, _BarScroll.underReach),
+      past: pinned && tracksPast
+          ? (offset - expanded).clamp(0.0, full - expanded)
+          : 0,
     );
   }
 
@@ -1267,98 +1277,6 @@ class _RenderSliverBarFill extends RenderProxyBox {
   }
 }
 
-/// Marks a large bar's titles as standing on the page colour [color],
-/// which rises [fade] above them into the picture.
-///
-/// It paints nothing itself: the bar paints the scrim with the picture —
-/// in the picture's clip and opacity, but where the titles are — so it is
-/// not cut off at the toolbar with the titles, and as the titles go under
-/// the toolbar the page covers the picture behind it instead of ending on
-/// a line.
-class _TitleScrim extends SingleChildRenderObjectWidget {
-  const _TitleScrim({
-    required this.color,
-    required this.fade,
-    required super.child,
-  });
-
-  final Color color;
-  final double fade;
-
-  @override
-  _RenderTitleScrim createRenderObject(BuildContext context) =>
-      _RenderTitleScrim(color, fade);
-
-  @override
-  void updateRenderObject(BuildContext context, _RenderTitleScrim scrim) {
-    scrim
-      ..color = color
-      ..fade = fade;
-  }
-}
-
-class _RenderTitleScrim extends RenderProxyBox {
-  _RenderTitleScrim(this._color, this._fade);
-
-  // The bar paints from these, in the same paint pass: no repaint
-  // boundary lies between the two.
-  Color get color => _color;
-  Color _color;
-  set color(Color value) {
-    if (value == _color) return;
-    _color = value;
-    markNeedsPaint();
-  }
-
-  double get fade => _fade;
-  double _fade;
-  set fade(double value) {
-    if (value == _fade) return;
-    _fade = value;
-    markNeedsPaint();
-  }
-
-  /// Paints the scrim on [canvas], in the coordinates of [ancestor].
-  void paintScrim(Canvas canvas, RenderObject ancestor, {double opacity = 1}) {
-    final box = MatrixUtils.transformRect(
-      getTransformTo(ancestor),
-      Offset.zero & size,
-    );
-    final color = _color.withValues(alpha: _color.a * opacity);
-    canvas.drawRect(box, Paint()..color = color);
-    if (_fade <= 0) return;
-    final rise = Rect.fromLTRB(box.left, box.top - _fade, box.right, box.top);
-    Color at(double t) => color.withValues(alpha: color.a * t);
-    canvas.drawRect(
-      rise,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          // Eased, so the picture has no edge where it ends.
-          colors: [at(0), at(.25), at(.7), at(1)],
-          stops: const [0, .35, .7, 1],
-        ).createShader(rise),
-    );
-  }
-}
-
-/// The [_RenderTitleScrim] in [part], a few single-child boxes down.
-_RenderTitleScrim? _scrimIn(RenderObject part) {
-  _RenderTitleScrim? found;
-  void visit(RenderObject child) {
-    if (found != null) return;
-    if (child is _RenderTitleScrim) {
-      found = child;
-    } else {
-      child.visitChildren(visit);
-    }
-  }
-
-  part.visitChildren(visit);
-  return found;
-}
-
 /// Which part of a large bar's titles a [_TitleMark] marks.
 enum _TitlePart { line, block }
 
@@ -1441,7 +1359,6 @@ class _SliverBarBody extends MultiChildRenderObjectWidget {
     required this.hairline,
     required this.reduceMotion,
     required this.titleInset,
-    required this.backgroundBelowToolbar,
     required this.cover,
     required super.children,
   });
@@ -1450,7 +1367,6 @@ class _SliverBarBody extends MultiChildRenderObjectWidget {
   final double hairline;
   final bool reduceMotion;
   final double titleInset;
-  final bool backgroundBelowToolbar;
   final Color? cover;
 
   @override
@@ -1460,7 +1376,6 @@ class _SliverBarBody extends MultiChildRenderObjectWidget {
     reduceMotion: reduceMotion,
     textDirection: Directionality.of(context),
     titleInset: titleInset,
-    backgroundBelowToolbar: backgroundBelowToolbar,
     cover: cover,
   );
 
@@ -1474,7 +1389,6 @@ class _SliverBarBody extends MultiChildRenderObjectWidget {
       ..reduceMotion = reduceMotion
       ..textDirection = Directionality.of(context)
       ..titleInset = titleInset
-      ..backgroundBelowToolbar = backgroundBelowToolbar
       ..cover = cover;
   }
 }
@@ -1489,14 +1403,12 @@ class _RenderSliverBarBody extends RenderBox
     required bool reduceMotion,
     required TextDirection textDirection,
     required double titleInset,
-    required bool backgroundBelowToolbar,
     required Color? cover,
   }) : _cover = cover,
        _hairline = hairline,
        _reduceMotion = reduceMotion,
        _textDirection = textDirection,
-       _titleInset = titleInset,
-       _backgroundBelowToolbar = backgroundBelowToolbar;
+       _titleInset = titleInset;
 
   /// The bar's surface, laid over the toolbar's part of the titles as they
   /// go under it; null where something else covers them (the scroll edge
@@ -1508,19 +1420,6 @@ class _RenderSliverBarBody extends RenderBox
     _cover = value;
     markNeedsLayout();
   }
-
-  /// Whether the picture starts below the toolbar, which has a fill of
-  /// its own, instead of reaching up behind it.
-  bool get backgroundBelowToolbar => _backgroundBelowToolbar;
-  bool _backgroundBelowToolbar;
-  set backgroundBelowToolbar(bool value) {
-    if (value == _backgroundBelowToolbar) return;
-    _backgroundBelowToolbar = value;
-    markNeedsLayout();
-  }
-
-  /// The top of the picture's box: under the toolbar or behind it.
-  double get _backgroundTop => _backgroundBelowToolbar ? _toolbarHeight : 0;
 
   final _BarScroll scroll;
 
@@ -1556,9 +1455,6 @@ class _RenderSliverBarBody extends RenderBox
     _titleInset = value;
     markNeedsPaint();
   }
-
-  /// How fast the background moves, as a share of the page's speed.
-  static const _parallax = .5;
 
   /// How much the large title grows when the page is pulled down, at most,
   /// and the pull that takes it there.
@@ -1609,13 +1505,9 @@ class _RenderSliverBarBody extends RenderBox
     final toolbar = _toolbarHeight = layout(_BarSlot.toolbar);
     final expanded = _expandedHeight = layout(_BarSlot.expanded);
     final bottom = layout(_BarSlot.bottom);
-    // The picture is behind the toolbar as well as the title, unless the
-    // toolbar is filled.
+    // The picture is behind the toolbar as well as the title.
     _part(_BarSlot.background)?.layout(
-      BoxConstraints.tightFor(
-        width: width,
-        height: toolbar + expanded - _backgroundTop,
-      ),
+      BoxConstraints.tightFor(width: width, height: toolbar + expanded),
     );
     (_part(_BarSlot.toolbar)?.parentData as _BarPartData?)?.offset =
         Offset.zero;
@@ -1696,22 +1588,17 @@ class _RenderSliverBarBody extends RenderBox
       ..translateByDouble(-anchor.dx, -anchor.dy, 0, 1);
   }
 
-  /// Where the picture is painted: lagging behind the page as it scrolls,
-  /// and grown from the top to cover when the page is pulled down.
+  /// Where the picture is painted: with the page, up under the toolbar and
+  /// away — past the end of the collapse too, when the toolbar stays — and
+  /// grown from the top to cover when the page is pulled down.
   Matrix4 _backgroundTransform() {
-    final top = _backgroundTop;
-    if (reduceMotion) return Matrix4.translationValues(0, top, 0);
     if (scroll.stretch <= 0) {
-      return Matrix4.translationValues(
-        0,
-        top - scroll.collapse * _parallax,
-        0,
-      );
+      return Matrix4.translationValues(0, -scroll.collapse - scroll.past, 0);
     }
-    final full = _toolbarHeight + _expandedHeight - top;
+    final full = _toolbarHeight + _expandedHeight;
     final scale = full <= 0 ? 1.0 : (full + scroll.stretch) / full;
     return Matrix4.identity()
-      ..translateByDouble(size.width / 2, top, 0, 1)
+      ..translateByDouble(size.width / 2, 0, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1)
       ..translateByDouble(-size.width / 2, 0, 0, 1);
   }
@@ -1742,7 +1629,6 @@ class _RenderSliverBarBody extends RenderBox
     final expanded = _part(_BarSlot.expanded);
     final bottom = _part(_BarSlot.bottom);
     final background = _part(_BarSlot.background);
-    final progress = scroll.progress;
     // What is left of the expanded area, under the toolbar.
     final window = Rect.fromLTWH(
       0,
@@ -1758,48 +1644,27 @@ class _RenderSliverBarBody extends RenderBox
     // fades them into the page as they do.
     if (edge != null && !goUnder) context.paintChild(edge, offset);
 
-    // The large titles thin out as they go under the toolbar.
-    final titleFade = scroll.titles;
-    if (background != null && progress < 1) {
-      final top = _backgroundTop;
-      final shown = Rect.fromLTRB(
-        0,
-        top,
-        size.width,
-        math.max(window.bottom, top),
+    // The picture goes with the page: what is left of it, above the page.
+    final pictureBottom =
+        _toolbarHeight + _expandedHeight + _lift - scroll.past;
+    if (background != null && pictureBottom > 0) {
+      context.pushClipRect(
+        needsCompositing,
+        offset,
+        Rect.fromLTRB(0, 0, size.width, pictureBottom),
+        (context, offset) =>
+            _paintMoved(context, offset, background, _backgroundTransform()),
       );
-      final alpha = ((1 - progress) * 255).round().clamp(0, 255);
-      final scrim = expanded == null ? null : _scrimIn(expanded);
-      void paintPicture(PaintingContext context, Offset offset) {
-        context.pushClipRect(needsCompositing, offset, shown, (
-          context,
-          offset,
-        ) {
-          _paintMoved(context, offset, background, _backgroundTransform());
-          // The page colour behind the titles, where they are, going with
-          // them.
-          if (scrim != null && titleFade > 0) {
-            context.canvas
-              ..save()
-              ..translate(offset.dx, offset.dy)
-              ..transform(_expandedTransform(expanded!).storage);
-            scrim.paintScrim(context.canvas, expanded, opacity: titleFade);
-            context.canvas.restore();
-          }
-        });
-      }
-
-      if (alpha >= 255) {
-        paintPicture(context, offset);
-      } else if (alpha > 0) {
-        context.pushOpacity(offset, alpha, paintPicture);
-      }
     }
 
+    // The large titles dissolve as they go under the toolbar: thinner and
+    // out of focus, where they are.
+    final titleFade = scroll.titles;
     if (expanded != null && window.height > 0) {
       final alpha = (titleFade * 255).round();
+      final sigma = scroll.titleBlur;
       // Going under the bar, the titles are cut at its top, not at the
-      // toolbar's lower edge: the toolbar's part of them is covered below.
+      // toolbar's lower edge.
       final clip = Rect.fromLTRB(0, 0, size.width, window.bottom);
       void paintTitle(PaintingContext context, Offset offset) =>
           context.pushClipRect(
@@ -1817,7 +1682,20 @@ class _RenderSliverBarBody extends RenderBox
       if (alpha >= 255) {
         paintTitle(context, offset);
       } else if (alpha > 0) {
-        context.pushOpacity(offset, alpha, paintTitle);
+        context.pushOpacity(offset, alpha, (context, offset) {
+          if (sigma < .05) return paintTitle(context, offset);
+          context.pushLayer(
+            ImageFilterLayer(
+              imageFilter: ImageFilter.blur(
+                sigmaX: sigma,
+                sigmaY: sigma,
+                tileMode: TileMode.decal,
+              ),
+            ),
+            paintTitle,
+            offset,
+          );
+        });
       }
     }
 
@@ -1851,10 +1729,9 @@ class _RenderSliverBarBody extends RenderBox
     if (toolbar != null) context.paintChild(toolbar, offset);
   }
 
-  // The title and the picture are faded through layers of their own.
+  // The titles dissolve through layers of their own.
   @override
-  bool get alwaysNeedsCompositing =>
-      _part(_BarSlot.expanded) != null || _part(_BarSlot.background) != null;
+  bool get alwaysNeedsCompositing => _part(_BarSlot.expanded) != null;
 
   Matrix4 _transformOf(RenderBox child) {
     final data = child.parentData! as _BarPartData;
@@ -1906,5 +1783,107 @@ class _RenderSliverBarBody extends RenderBox
       final part = _part(slot);
       if (part != null) visitor(part);
     }
+  }
+}
+
+/// A large bar's small title, in the toolbar: [child] shown by
+/// [visibility], sharp and in place at 1 and, on the way there, rising a
+/// little from below as it comes into focus, as iOS's does. It follows the
+/// animation at paint time, and is read by assistive technology all along.
+class _InlineTitle extends SingleChildRenderObjectWidget {
+  const _InlineTitle({
+    required this.visibility,
+    required this.rises,
+    required super.child,
+  });
+
+  final Animation<double> visibility;
+
+  /// Whether it moves as it comes in; a plain fade when motion is reduced.
+  final bool rises;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderInlineTitle(visibility, rises: rises);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderInlineTitle renderObject,
+  ) {
+    renderObject
+      ..visibility = visibility
+      ..rises = rises;
+  }
+}
+
+class _RenderInlineTitle extends RenderProxyBox {
+  _RenderInlineTitle(this._visibility, {required bool rises}) : _rises = rises;
+
+  /// How far below its place the title starts, as a share of its height,
+  /// and the sigma of the blur it starts with.
+  static const _rise = .45;
+  static const _sigma = 5.0;
+
+  Animation<double> get visibility => _visibility;
+  Animation<double> _visibility;
+  set visibility(Animation<double> value) {
+    if (identical(value, _visibility)) return;
+    if (attached) _visibility.removeListener(markNeedsPaint);
+    _visibility = value;
+    if (attached) _visibility.addListener(markNeedsPaint);
+    markNeedsPaint();
+  }
+
+  bool get rises => _rises;
+  bool _rises;
+  set rises(bool value) {
+    if (value == _rises) return;
+    _rises = value;
+    markNeedsPaint();
+  }
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _visibility.addListener(markNeedsPaint);
+  }
+
+  @override
+  void detach() {
+    _visibility.removeListener(markNeedsPaint);
+    super.detach();
+  }
+
+  @override
+  bool get alwaysNeedsCompositing => child != null;
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final child = this.child;
+    if (child == null) return;
+    final shown = _visibility.value.clamp(0.0, 1.0);
+    final alpha = (shown * 255).round();
+    if (alpha <= 0) return;
+    if (alpha >= 255) return context.paintChild(child, offset);
+    final hidden = 1 - shown;
+    final at = _rises
+        ? offset + Offset(0, size.height * _rise * hidden)
+        : offset;
+    final sigma = _rises ? _sigma * hidden : 0.0;
+    context.pushOpacity(at, alpha, (context, offset) {
+      if (sigma < .05) return context.paintChild(child, offset);
+      context.pushLayer(
+        ImageFilterLayer(
+          imageFilter: ImageFilter.blur(
+            sigmaX: sigma,
+            sigmaY: sigma,
+            tileMode: TileMode.decal,
+          ),
+        ),
+        (context, offset) => context.paintChild(child, offset),
+        offset,
+      );
+    });
   }
 }

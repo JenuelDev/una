@@ -28,8 +28,6 @@ mixin _$AppBarTheme {
     return AppBarTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       variant: t < 0.5 ? a.variant : b.variant,
-      scrim: Gradient.lerp(a.scrim, b.scrim, t),
-      scrimExtent: lerpDouble$(a.scrimExtent, b.scrimExtent, t),
       height: lerpDouble$(a.height, b.height, t),
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       foregroundColor: Color.lerp(a.foregroundColor, b.foregroundColor, t),
@@ -50,8 +48,6 @@ mixin _$AppBarTheme {
   AppBarTheme copyWith({
     LiquidGlassMode? liquidGlass,
     AppBarVariant? variant,
-    Gradient? scrim,
-    double? scrimExtent,
     double? height,
     Color? backgroundColor,
     Color? foregroundColor,
@@ -72,8 +68,6 @@ mixin _$AppBarTheme {
     return AppBarTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       variant: variant ?? _this.variant,
-      scrim: scrim ?? _this.scrim,
-      scrimExtent: scrimExtent ?? _this.scrimExtent,
       height: height ?? _this.height,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       foregroundColor: foregroundColor ?? _this.foregroundColor,
@@ -105,8 +99,6 @@ mixin _$AppBarTheme {
     return copyWith(
       liquidGlass: other.liquidGlass,
       variant: other.variant,
-      scrim: other.scrim,
-      scrimExtent: other.scrimExtent,
       height: other.height,
       backgroundColor: other.backgroundColor,
       foregroundColor: other.foregroundColor,
@@ -141,8 +133,6 @@ mixin _$AppBarTheme {
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.variant == _this.variant &&
-        _other.scrim == _this.scrim &&
-        _other.scrimExtent == _this.scrimExtent &&
         _other.height == _this.height &&
         _other.backgroundColor == _this.backgroundColor &&
         _other.foregroundColor == _this.foregroundColor &&
@@ -167,8 +157,6 @@ mixin _$AppBarTheme {
       runtimeType,
       _this.liquidGlass,
       _this.variant,
-      _this.scrim,
-      _this.scrimExtent,
       _this.height,
       _this.backgroundColor,
       _this.foregroundColor,

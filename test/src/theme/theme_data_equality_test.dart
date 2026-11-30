@@ -343,34 +343,6 @@ void main() {
       );
       expect(build(), build());
     });
-
-    test('an app bar scrim written inline is a value: a gradient built per '
-        'build, with its own lists of colours and stops', () {
-      // Not const, as an app writes it from its colours.
-      ThemeData build(int alpha) => ThemeData(
-        colorScheme: const GraphiteColorScheme.light(),
-        brightness: Brightness.light,
-        appBarTheme: AppBarTheme(
-          variant: AppBarVariant.transparent,
-          scrimExtent: 40,
-          scrim: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color.fromARGB(alpha, 0, 0, 0),
-              const Color(0x00000000),
-            ],
-            stops: [0, 1.0 * shadows().length],
-          ),
-        ),
-      );
-      expect(build(0x99), build(0x99));
-      expect(build(0x99).hashCode, build(0x99).hashCode);
-      expect(build(0x99), isNot(build(0x66)));
-      expect(build(0x99).appBarTheme.variant, AppBarVariant.transparent);
-      // The style's own values are still under it.
-      expect(build(0x99).appBarTheme.height, isNotNull);
-    });
   });
 
   group('the default theme and the una component themes', () {

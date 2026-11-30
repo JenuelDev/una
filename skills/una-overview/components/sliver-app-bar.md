@@ -4,7 +4,7 @@ An app bar that lives in the scroll view: it can carry a large title that collap
 
 ## Large title
 
-`SliverAppBar.large` sets the title large under the toolbar, at the page margin. As the page scrolls the large title slides under the toolbar, the same title fades in small and the bar takes its fill, hairline and blur. With bouncing physics, pulling down grows the expanded area and the title a little (`stretch`). The style comes from `AppBarTheme.largeTitleStyle`.
+`SliverAppBar.large` sets the title large under the toolbar, at the page margin. As the page scrolls the large title goes with it and dissolves as it passes under the toolbar, the same title comes in small, and the bar takes its fill, hairline and blur (on Liquid Glass, only its scroll edge). With bouncing physics, pulling down grows the expanded area and the title a little (`stretch`). The style comes from `AppBarTheme.largeTitleStyle`.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -141,23 +141,25 @@ class _SliverAppBarBottomExampleState extends State<SliverAppBarBottomExample> {
 
 ## With a picture
 
-`background` fills the expanded area behind the title and the toolbar. It lags behind the page, fades as the bar collapses and grows when the page is pulled down. `expandedHeight` gives it room. With reduced motion it neither lags nor grows.
+`background` fills the expanded area behind the title and the toolbar, and takes any widget. It is shown as it is and scrolls away with the page, under the toolbar; pulled down, it grows. The bar adds nothing to it: titles that need a ground on a picture get one from the widget itself, as the gradient of the page colour here. `expandedHeight` gives it room.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// A picture behind the large title. It moves at half the page's speed,
-/// fades as the bar collapses, and grows when the page is pulled down. The
-/// page colour is brought up behind the title, so the title reads on any
-/// picture in either brightness.
+/// A picture behind the large title. `background` takes any widget and the
+/// bar adds nothing to it: here the picture, and over its lower half a
+/// gradient of the page colour for the titles to be read on. It scrolls
+/// away with the page, under the toolbar, and grows when the page is pulled
+/// down.
 class SliverAppBarBackgroundExample extends StatelessWidget {
   const SliverAppBarBackgroundExample({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final page = theme.colorScheme.background;
     return PhoneFrame(
       child: Scaffold(
         body: CustomScrollView(
@@ -169,9 +171,24 @@ class SliverAppBarBackgroundExample extends StatelessWidget {
               title: const Text('Lofoten'),
               subtitle: const Text('Seven days above the Arctic Circle'),
               expandedHeight: 220,
-              background: Image.asset(
-                'assets/images/photo_alpine_lake.jpg',
-                fit: BoxFit.cover,
+              background: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    'assets/images/photo_alpine_lake.jpg',
+                    fit: BoxFit.cover,
+                  ),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [page.withValues(alpha: 0), page],
+                        stops: const [.45, 1],
+                      ),
+                    ),
+                  ),
+                ],
               ),
               leading: BackButton(onPressed: () {}),
               actions: [
@@ -208,7 +225,7 @@ class SliverAppBarBackgroundExample extends StatelessWidget {
 
 ## Filled or Liquid Glass, over a picture
 
-Over a `background` picture both bars put their buttons on discs. The picture goes with the page as the bar collapses. Collapsed, the filled bar is its own surface and ends on its hairline, with no blur. On Liquid Glass the bar has no fill: the page scrolled under it is blurred and faded into the page colour, and the buttons stand on capsules of glass. In a browser the glass bar keeps that soft edge only with `LiquidGlassMode.always` or `LiquidGlassTheme.webScrollEdge`.
+Over a `background` picture both bars put their buttons on discs. The picture goes with the page as the bar collapses, under the toolbar. The filled bar takes its surface as the title goes under it and ends on its hairline. On Liquid Glass the bar has no fill and nothing comes in behind it but its scroll edge: what is under the bar is blurred and faded into the page colour, and the buttons stand on capsules of glass. In a browser the glass bar keeps that soft edge only when the bar or the app says `LiquidGlassMode.always`, or with `LiquidGlassTheme.webScrollEdge`.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -245,6 +262,7 @@ class _Screen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final page = theme.colorScheme.background;
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
@@ -263,9 +281,25 @@ class _Screen extends StatelessWidget {
                   title: const Text('Summit Stage'),
                   subtitle: const Text('Three nights in the mountains'),
                   expandedHeight: 200,
-                  background: Image.asset(
-                    'assets/images/photo_summit_stage.jpg',
-                    fit: BoxFit.cover,
+                  // The picture, and the app's own ground for the titles.
+                  background: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        'assets/images/photo_summit_stage.jpg',
+                        fit: BoxFit.cover,
+                      ),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [page.withValues(alpha: 0), page],
+                            stops: const [.45, 1],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   leading: BackButton(onPressed: () {}),
                   actions: [
@@ -306,7 +340,7 @@ class _Screen extends StatelessWidget {
 
 ## Over the page
 
-`overlapsContent` lays the plain bar over the slivers after it rather than above them: it takes no room in the scroll view, and a page that opens with a picture starts at the top of the screen, behind the bar. Here the bar is transparent (`variant: AppBarVariant.transparent`) and floating. On Liquid Glass such a bar keeps its scroll edge while the page is at rest, so the picture shows blurred behind the title.
+`overlapsContent` lays the plain bar over the slivers after it rather than above them: it takes no room in the scroll view, and a page that opens with a picture starts at the top of the screen, behind the bar. Here the bar is transparent (`variant: AppBarVariant.transparent`, over a `scrim` of its own) and floating. On Liquid Glass the bar is glass instead, bare until the page scrolls under it unless it says `AppBarSurfaceBehavior.always`.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -316,13 +350,15 @@ import 'package:una/una.dart';
 /// `overlapsContent` lays the plain bar over the page instead of above it:
 /// the picture that opens the page starts at the top of the screen, behind
 /// the bar. Floating, the bar scrolls away with the picture and comes back
-/// over the list.
+/// over the list. The bar is transparent, which draws nothing by itself:
+/// `scrim` is the app's own gradient for the title to be read on.
 class SliverAppBarOverlapsExample extends StatelessWidget {
   const SliverAppBarOverlapsExample({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final page = theme.colorScheme.background;
     return PhoneFrame(
       child: Scaffold(
         body: CustomScrollView(
@@ -333,6 +369,18 @@ class SliverAppBarOverlapsExample extends StatelessWidget {
               pinned: false,
               floating: true,
               variant: AppBarVariant.transparent,
+              scrim: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      page.withValues(alpha: .9),
+                      page.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
               leading: BackButton(onPressed: () {}),
             ),
             SliverToBoxAdapter(

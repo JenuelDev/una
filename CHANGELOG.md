@@ -207,7 +207,8 @@ The example app is the component library, at
   `PageContainer`, `ThemeData.layoutTheme`; `Scaffold` (bars over the body,
   `drawer`, `endDrawer`, `banner`, `footer`, `bottomSheet`,
   `floatingActionButton`, `Scaffold.withDrawerOf`); `AppBar`
-  (`AppBarVariant.transparent`), `SliverAppBar`, `SliverAppBar.large`,
+  (`AppBarVariant.transparent` with a `scrim` of the app's own,
+  `AppBar.usesLiquidGlass`), `SliverAppBar`, `SliverAppBar.large`,
   `BackButton`, `CloseButton`, `FloatingActionButton`, `Toolbar`,
   `ListDetailLayout`, `OverlayInsets`.
 - **Navigation**: `NavigationScaffold` (`layout`: `NavigationLayout.auto`,

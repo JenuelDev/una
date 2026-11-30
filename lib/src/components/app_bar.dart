@@ -77,6 +77,7 @@ class AppBar extends StatelessWidget {
     this.primary = true,
     this.liquidGlass,
     this.variant,
+    this.scrim,
     super.key,
   });
 
@@ -180,18 +181,59 @@ class AppBar extends StatelessWidget {
   final LiquidGlassMode? liquidGlass;
 
   /// How a bar that is not Liquid Glass draws its surface: filled, or
-  /// transparent over a scrim. Defaults to the theme's, which is filled.
+  /// transparent. Defaults to the theme's, which is filled.
   ///
-  /// [AppBarVariant.transparent] has no fill, no hairline and no blur: the
-  /// page shows through the bar, under the theme's scrim
-  /// (`AppBarTheme.scrim`) — by default the page colour, fading out a
-  /// little below the bar — which the title and the buttons stand on. It
-  /// is what Liquid Glass's scroll edge is without the blur, so a bar that
-  /// is glass where there is glass and transparent elsewhere looks like one
-  /// design; and it is the bar for a page that starts with a picture. With
-  /// [AppBarSurfaceBehavior.whenScrolled] the scrim comes in once the page
-  /// has scrolled under the bar.
+  /// [AppBarVariant.transparent] draws nothing behind the title and the
+  /// buttons: no fill, no hairline, no blur. The page shows through the
+  /// bar as it is. It is the bar for a page that starts with a picture or
+  /// a map; what the title is read on is the page's own business, or the
+  /// bar's [scrim]. The bar is laid out as the filled one is.
   final AppBarVariant? variant;
+
+  /// What a transparent bar ([variant]) stands on: any widget, laid
+  /// behind the title and the buttons and filling the bar's box, status
+  /// bar included. Null, the default, is nothing.
+  ///
+  /// A gradient for a light title over a photograph, say, with the theme's
+  /// `AppBarTheme.foregroundColor` to match:
+  ///
+  /// ```dart
+  /// AppBar(
+  ///   variant: AppBarVariant.transparent,
+  ///   scrim: const DecoratedBox(
+  ///     decoration: BoxDecoration(
+  ///       gradient: LinearGradient(
+  ///         begin: Alignment.topCenter,
+  ///         end: Alignment.bottomCenter,
+  ///         colors: [Color(0x99000000), Color(0x00000000)],
+  ///       ),
+  ///     ),
+  ///   ),
+  /// )
+  /// ```
+  ///
+  /// It takes no touches. With [AppBarSurfaceBehavior.whenScrolled] it
+  /// fades in once the page has scrolled under the bar. A filled bar and a
+  /// bar of Liquid Glass have their own surface and do not show it.
+  final Widget? scrim;
+
+  /// Whether a bar at the top of the page is drawn with Liquid Glass in
+  /// [context]: an `AppBar` or a `SliverAppBar` whose own mode is
+  /// [liquidGlass], null for one that leaves it to its theme.
+  ///
+  /// A bar of glass has no fill, so a page may start under it, with a
+  /// picture; under a filled bar the same picture would be covered, and
+  /// belongs below it. This is how a page that is laid out for both asks
+  /// which it has: the answer follows the theme's Liquid Glass mode, the
+  /// platform, the form factor (a desktop's top bar is una's own) and the
+  /// renderer (see `LiquidGlassTheme.webScrollEdge`), as the bar does.
+  static bool usesLiquidGlass(
+    BuildContext context, {
+    LiquidGlassMode? liquidGlass,
+  }) => appBarUsesLiquidGlass(
+    context,
+    liquidGlass ?? Theme.of(context).appBarTheme.liquidGlass,
+  );
 
   /// The height an [AppBar] without a `bottom` takes in [context],
   /// including the status bar when [primary], at the text scale of
@@ -221,7 +263,7 @@ class AppBar extends StatelessWidget {
       context,
       appBarStyleHeight(context, height, liquid: liquid),
     );
-    // No fill at all: the page under a scrim.
+    // No fill at all: the page, and whatever scrim the app gives the bar.
     final transparent = appBarIsTransparent(context, variant, liquid: liquid);
     // Liquid Glass without shader filters: the bar colour, opaque.
     final solid = material == AppBarMaterial.solid && !transparent;
@@ -318,6 +360,7 @@ class AppBar extends StatelessWidget {
           visibility: visibility,
           liquid: liquid,
           transparent: transparent,
+          scrim: scrim,
           edgeBelow: edgeBelow,
           child: content,
         );

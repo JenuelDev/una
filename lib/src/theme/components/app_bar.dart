@@ -21,11 +21,9 @@ enum AppBarVariant {
   /// The bar's fill over the blurred page, with a hairline under it.
   filled,
 
-  /// No fill and no hairline: the page shows through the bar, under a
-  /// scrim — by default the page colour, densest at the top of the screen
-  /// and fading out a little past the bar — for the title and the buttons
-  /// to stand on. It is Liquid Glass's soft scroll edge without the blur,
-  /// and the way to lay a bar over a picture.
+  /// Nothing behind the title and the buttons: no fill, no hairline, no
+  /// blur. The page shows through the bar as it is; a bar that needs a
+  /// ground for its title is given one by the app (`AppBar.scrim`).
   transparent,
 }
 
@@ -38,8 +36,6 @@ class AppBarTheme with _$AppBarTheme {
     bool canMerge = true,
     this.liquidGlass,
     this.variant,
-    this.scrim,
-    this.scrimExtent,
     this.height,
     this.backgroundColor,
     this.foregroundColor,
@@ -69,32 +65,6 @@ class AppBarTheme with _$AppBarTheme {
   /// How a bar that is not Liquid Glass draws its surface; null is
   /// [AppBarVariant.filled].
   final AppBarVariant? variant;
-
-  /// The scrim of an [AppBarVariant.transparent] bar: a gradient over the
-  /// bar's box and [scrimExtent] below it. Null, the default, is the page
-  /// colour: densest at the top of the screen, lighter down the bar, eased
-  /// out past it.
-  ///
-  /// For light text over a photograph, a dark one — with
-  /// [foregroundColor] to match:
-  ///
-  /// ```dart
-  /// AppBarTheme(
-  ///   variant: AppBarVariant.transparent,
-  ///   foregroundColor: const Color(0xffffffff),
-  ///   scrim: const LinearGradient(
-  ///     begin: Alignment.topCenter,
-  ///     end: Alignment.bottomCenter,
-  ///     colors: [Color(0x99000000), Color(0x00000000)],
-  ///   ),
-  /// )
-  /// ```
-  final Gradient? scrim;
-
-  /// How far below the bar the scrim of an [AppBarVariant.transparent] bar
-  /// reaches, so the page dissolves into the bar instead of meeting a line
-  /// where it ends. Null is 32.
-  final double? scrimExtent;
 
   /// The bar's height, not counting the safe area above it.
   final double? height;

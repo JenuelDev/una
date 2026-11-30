@@ -81,11 +81,15 @@ style's bar opacity over a blur.
   that way; when the page *starts under the bar* (a picture, a map), pass
   `surfaceBehavior: AppBarSurfaceBehavior.always` so its edge is there at
   rest and the title can be read.
-- `variant: AppBarVariant.transparent` is a bar with no fill: the page
-  shows through under a scrim (`AppBarTheme.scrim`, by default the page
-  colour fading out below the bar). It is the bar for a page that opens
-  with a picture where there is no Liquid Glass. Never fake one with
-  `backgroundColor:` and a gradient of your own.
+- `variant: AppBarVariant.transparent` is a bar with nothing behind its
+  title and buttons: no fill, no hairline, no blur, no scrim. The page
+  shows through as it is. It is the bar for a page that opens with a
+  picture where there is no Liquid Glass. If the title needs a ground,
+  give the bar a `scrim:` (any widget, laid behind the bar: a gradient);
+  never fake a transparent bar with `backgroundColor:`.
+- A page that puts a picture *behind* its bar asks
+  `AppBar.usesLiquidGlass(context)` first: under a filled bar the
+  picture's top is covered, so it starts below the bar there.
 - The bar's content is capped at the page width (`maxWidth`), so it lines
   up with a `PageContainer` below it. A full-bleed tool (a docs browser,
   an editor) passes `maxWidth: double.infinity`.
@@ -142,13 +146,13 @@ scroll in paint, so a collapse builds and lays out nothing.
   it, so a picture or map starts at the top of the screen behind the bar.
 - `SliverAppBar.large(title:, subtitle:)` sets the title large at the
   page margin under the toolbar, with a muted line under it; as the page
-  scrolls it slides under the toolbar and comes back small there. The
+  scrolls it dissolves under the toolbar and comes back small there. The
   top-level screen of a phone app (Settings, Library, Inbox).
-- On `.large`, `background:` fills the expanded area with a picture or a
-  gradient, which moves at half the page's speed; `expandedHeight:` sizes
-  it. The titles stand on the page colour rising into the picture, so
-  they read on any photo. The picture fades out as the bar collapses;
-  never keep one behind a collapsed toolbar.
+- On `.large`, `background:` fills the expanded area, behind the toolbar
+  and the titles, with any widget; `expandedHeight:` sizes it. It is
+  shown as it is and scrolls away with the page. The bar adds no ground
+  for the titles: over a photo, put your own gradient in the background
+  (a `Stack` of the picture and a `DecoratedBox`).
 - Wrap each action of a large bar in a `RepaintBoundary` when the bar
   collapses over a picture: the buttons then move instead of repainting.
 

@@ -46,9 +46,9 @@ final appBarDoc = ComponentDoc(
           '`AppBarTheme.liquidGlass` for the app; `auto`, the default, is '
           'Liquid Glass on iOS and macOS at the mobile form factor. A '
           'browser cannot draw that soft edge, so there a glass bar is '
-          'solid unless it asks for `LiquidGlassMode.always` or the theme '
-          'turns on `LiquidGlassTheme.webScrollEdge`, which blurs a '
-          'snapshot of the page every frame the edge shows.',
+          'solid unless the bar or the app says `LiquidGlassMode.always`, '
+          'or the theme turns on `LiquidGlassTheme.webScrollEdge`, which '
+          'blurs a snapshot of the page every frame the edge shows.',
       minPreviewHeight: 600,
       padding: const EdgeInsets.all(24),
       builder: (_) => const AppBarLiquidGlassExample(),
@@ -118,20 +118,22 @@ final appBarDoc = ComponentDoc(
       id: 'app_bar_transparent',
       title: 'Transparent, over a picture',
       description:
-          '`variant: AppBarVariant.transparent` is a bar with no fill, no '
-          'hairline and no blur: the page shows through it, under a scrim '
-          'for the title and buttons. The default scrim is the page '
-          'colour, densest at the top of the screen and eased out a little '
-          'below the bar — Liquid Glass\'s scroll edge without the glass, '
-          'so a bar that is glass on an iPhone and transparent elsewhere is '
-          'one design. `AppBarTheme.scrim` takes your own gradient (a dark '
-          'one under a light `foregroundColor`, say), `scrimExtent` (32 by '
-          'default) how far below the bar it reaches, and '
-          '`AppBarTheme.variant` makes every bar transparent. Where the bar '
-          'is Liquid Glass, the glass wins; as its edge shows only once the '
-          'page has scrolled, a page that starts under the bar, as this '
-          'one does, wants `surfaceBehavior: AppBarSurfaceBehavior.always` '
-          'so the title can be read at rest.',
+          '`variant: AppBarVariant.transparent` is a bar with nothing '
+          'behind its title and buttons: no fill, no hairline, no blur and '
+          'no scrim. The page shows through it as it is, and the bar is '
+          'laid out as the filled one is. What the title is read on is '
+          'yours to give: `scrim` takes any widget and lays it behind the '
+          'bar, filling its box. Here it is a gradient of the page colour; '
+          'a dark one goes with a light `AppBarTheme.foregroundColor`. With '
+          '`AppBarSurfaceBehavior.whenScrolled` the scrim fades in once the '
+          'page has scrolled under the bar. `AppBarTheme.variant` makes '
+          'every bar transparent. Where the bar is Liquid Glass, the glass '
+          'wins and the scrim is not shown; as its edge shows only once '
+          'the page has scrolled, a page that starts under the bar, as '
+          'this one does, wants `surfaceBehavior: '
+          'AppBarSurfaceBehavior.always` so the title can be read at rest. '
+          '`AppBar.usesLiquidGlass(context)` says which a page has: under a '
+          'filled bar a picture belongs below the bar, not behind it.',
       minPreviewHeight: 520,
       padding: const EdgeInsets.all(24),
       builder: (_) => const AppBarTransparentExample(),

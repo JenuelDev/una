@@ -94,8 +94,10 @@ class LiquidGlassTheme {
   /// frame the edge shows. That copy of the page is the price: smooth to
   /// the eye, but more of a phone's frames come late while a page scrolls.
   ///
-  /// A bar whose own `liquidGlass` is `LiquidGlassMode.always` asks for the
-  /// glass outright and keeps the edge either way.
+  /// Glass that is asked for outright keeps the edge either way: a bar
+  /// whose own `liquidGlass` is `LiquidGlassMode.always`, and, when [mode]
+  /// is `always`, every bar that leaves the choice to the theme. This is
+  /// for [LiquidGlassMode.auto], the platform's glass.
   final bool webScrollEdge;
 
   /// Material settings for a light theme, over the package's and the

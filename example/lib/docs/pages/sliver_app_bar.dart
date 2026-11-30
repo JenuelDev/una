@@ -23,9 +23,10 @@ final sliverAppBarDoc = ComponentDoc(
       title: 'Large title',
       description:
           '`SliverAppBar.large` sets the title large under the toolbar, at '
-          'the page margin. As the page scrolls the large title slides '
-          'under the toolbar, the same title fades in small and the bar '
-          'takes its fill, hairline and blur. With bouncing physics, '
+          'the page margin. As the page scrolls the large title goes with '
+          'it and dissolves as it passes under the toolbar, the same title '
+          'comes in small, and the bar takes its fill, hairline and blur '
+          '(on Liquid Glass, only its scroll edge). With bouncing physics, '
           'pulling down grows the expanded area and the title a little '
           '(`stretch`). The style comes from '
           '`AppBarTheme.largeTitleStyle`.',
@@ -49,9 +50,11 @@ final sliverAppBarDoc = ComponentDoc(
       title: 'With a picture',
       description:
           '`background` fills the expanded area behind the title and the '
-          'toolbar. It lags behind the page, fades as the bar collapses and '
-          'grows when the page is pulled down. `expandedHeight` gives it '
-          'room. With reduced motion it neither lags nor grows.',
+          'toolbar, and takes any widget. It is shown as it is and scrolls '
+          'away with the page, under the toolbar; pulled down, it grows. '
+          'The bar adds nothing to it: titles that need a ground on a '
+          'picture get one from the widget itself, as the gradient of the '
+          'page colour here. `expandedHeight` gives it room.',
       minPreviewHeight: 620,
       padding: const EdgeInsets.all(24),
       builder: (_) => const SliverAppBarBackgroundExample(),
@@ -61,13 +64,14 @@ final sliverAppBarDoc = ComponentDoc(
       title: 'Filled or Liquid Glass, over a picture',
       description:
           'Over a `background` picture both bars put their buttons on '
-          'discs. The picture goes with the page as the bar collapses. '
-          'Collapsed, the filled bar is its own surface and ends on its '
-          'hairline, with no blur. On Liquid Glass the bar has no fill: the '
-          'page scrolled under it is blurred and faded into the page '
-          'colour, and the buttons stand on capsules of glass. In a browser '
-          'the glass bar keeps that '
-          'soft edge only with `LiquidGlassMode.always` or '
+          'discs. The picture goes with the page as the bar collapses, '
+          'under the toolbar. The filled bar takes its surface as the '
+          'title goes under it and ends on its hairline. On Liquid Glass '
+          'the bar has no fill and nothing comes in behind it but its '
+          'scroll edge: what is under the bar is blurred and faded into '
+          'the page colour, and the buttons stand on capsules of glass. In '
+          'a browser the glass bar keeps that soft edge only when the bar '
+          'or the app says `LiquidGlassMode.always`, or with '
           '`LiquidGlassTheme.webScrollEdge`.',
       minPreviewHeight: 600,
       padding: const EdgeInsets.all(24),
@@ -81,9 +85,10 @@ final sliverAppBarDoc = ComponentDoc(
           'rather than above them: it takes no room in the scroll view, '
           'and a page that opens with a picture starts at the top of the '
           'screen, behind the bar. Here the bar is transparent '
-          '(`variant: AppBarVariant.transparent`) and floating. On Liquid '
-          'Glass such a bar keeps its scroll edge while the page is at '
-          'rest, so the picture shows blurred behind the title.',
+          '(`variant: AppBarVariant.transparent`, over a `scrim` of its '
+          'own) and floating. On Liquid Glass the bar is glass instead, '
+          'bare until the page scrolls under it unless it says '
+          '`AppBarSurfaceBehavior.always`.',
       minPreviewHeight: 620,
       padding: const EdgeInsets.all(24),
       builder: (_) => const SliverAppBarOverlapsExample(),

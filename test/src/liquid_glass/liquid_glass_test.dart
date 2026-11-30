@@ -866,7 +866,7 @@ void main() {
             .map((paint) => paint.painter)
             .whereType<ScrollEdgeVeilPainter>()
             .single;
-        expect(veil.fade, isNull);
+        expect(veil.opacity, 1);
       }
     });
 

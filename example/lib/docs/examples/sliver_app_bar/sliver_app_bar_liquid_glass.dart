@@ -32,6 +32,7 @@ class _Screen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final page = theme.colorScheme.background;
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
@@ -50,9 +51,25 @@ class _Screen extends StatelessWidget {
                   title: const Text('Summit Stage'),
                   subtitle: const Text('Three nights in the mountains'),
                   expandedHeight: 200,
-                  background: Image.asset(
-                    'assets/images/photo_summit_stage.jpg',
-                    fit: BoxFit.cover,
+                  // The picture, and the app's own ground for the titles.
+                  background: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        'assets/images/photo_summit_stage.jpg',
+                        fit: BoxFit.cover,
+                      ),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [page.withValues(alpha: 0), page],
+                            stops: const [.45, 1],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   leading: BackButton(onPressed: () {}),
                   actions: [

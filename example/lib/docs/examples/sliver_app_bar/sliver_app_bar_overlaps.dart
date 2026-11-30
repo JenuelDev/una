@@ -5,13 +5,15 @@ import 'package:una/una.dart';
 /// `overlapsContent` lays the plain bar over the page instead of above it:
 /// the picture that opens the page starts at the top of the screen, behind
 /// the bar. Floating, the bar scrolls away with the picture and comes back
-/// over the list.
+/// over the list. The bar is transparent, which draws nothing by itself:
+/// `scrim` is the app's own gradient for the title to be read on.
 class SliverAppBarOverlapsExample extends StatelessWidget {
   const SliverAppBarOverlapsExample({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final page = theme.colorScheme.background;
     return PhoneFrame(
       child: Scaffold(
         body: CustomScrollView(
@@ -22,6 +24,18 @@ class SliverAppBarOverlapsExample extends StatelessWidget {
               pinned: false,
               floating: true,
               variant: AppBarVariant.transparent,
+              scrim: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      page.withValues(alpha: .9),
+                      page.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
               leading: BackButton(onPressed: () {}),
             ),
             SliverToBoxAdapter(
