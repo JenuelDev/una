@@ -17,8 +17,9 @@ AnimatedFill
 AnimatedTheme
 AppBar
 AppBarSurfaceBehavior
+AppBarSurfaceBuilder
+AppBarSurfaceState
 AppBarTheme
-AppBarVariant
 Autocomplete
 AutocompleteFormField
 Avatar

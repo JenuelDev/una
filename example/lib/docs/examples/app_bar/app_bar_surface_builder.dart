@@ -2,12 +2,13 @@ import 'package:example/docs/phone_frame.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `AppBarVariant.transparent`: nothing behind the title and the buttons.
-/// The page starts under the bar, with a picture, and shows through it as
-/// it is. What the title is read on is the app's: here `scrim`, a gradient
-/// of the page colour behind the bar.
-class AppBarTransparentExample extends StatelessWidget {
-  const AppBarTransparentExample({super.key});
+/// `surfaceBuilder`: the app builds what is behind the title and the
+/// buttons, and the bar draws nothing of its own. The page starts under
+/// the bar, with a picture, which shows as it is while the page is at its
+/// top; as the page scrolls under the bar, a gradient of the page colour
+/// comes in, by how far the builder is told the page has scrolled.
+class AppBarSurfaceBuilderExample extends StatelessWidget {
+  const AppBarSurfaceBuilderExample({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,18 +20,20 @@ class AppBarTransparentExample extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Lofoten'),
-          variant: AppBarVariant.transparent,
-          scrim: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [page.withValues(alpha: .9), page.withValues(alpha: 0)],
+          surfaceBuilder: (context, state) => Opacity(
+            // From 0, at the top of the page, to 1, 32 points on.
+            opacity: state.scrolledUnder,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [page, page, page.withValues(alpha: 0)],
+                  stops: const [0, .7, 1],
+                ),
               ),
             ),
           ),
-          // Not Liquid Glass here, wherever the docs are read.
-          liquidGlass: LiquidGlassMode.never,
           actions: [
             IconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork),

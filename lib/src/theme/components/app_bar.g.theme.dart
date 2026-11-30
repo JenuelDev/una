@@ -27,7 +27,7 @@ mixin _$AppBarTheme {
 
     return AppBarTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
-      variant: t < 0.5 ? a.variant : b.variant,
+      translucent: t < 0.5 ? a.translucent : b.translucent,
       height: lerpDouble$(a.height, b.height, t),
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       foregroundColor: Color.lerp(a.foregroundColor, b.foregroundColor, t),
@@ -47,7 +47,7 @@ mixin _$AppBarTheme {
 
   AppBarTheme copyWith({
     LiquidGlassMode? liquidGlass,
-    AppBarVariant? variant,
+    bool? translucent,
     double? height,
     Color? backgroundColor,
     Color? foregroundColor,
@@ -67,7 +67,7 @@ mixin _$AppBarTheme {
 
     return AppBarTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
-      variant: variant ?? _this.variant,
+      translucent: translucent ?? _this.translucent,
       height: height ?? _this.height,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       foregroundColor: foregroundColor ?? _this.foregroundColor,
@@ -98,7 +98,7 @@ mixin _$AppBarTheme {
 
     return copyWith(
       liquidGlass: other.liquidGlass,
-      variant: other.variant,
+      translucent: other.translucent,
       height: other.height,
       backgroundColor: other.backgroundColor,
       foregroundColor: other.foregroundColor,
@@ -132,7 +132,7 @@ mixin _$AppBarTheme {
     final _other = (other as AppBarTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
-        _other.variant == _this.variant &&
+        _other.translucent == _this.translucent &&
         _other.height == _this.height &&
         _other.backgroundColor == _this.backgroundColor &&
         _other.foregroundColor == _this.foregroundColor &&
@@ -156,7 +156,7 @@ mixin _$AppBarTheme {
     return Object.hash(
       runtimeType,
       _this.liquidGlass,
-      _this.variant,
+      _this.translucent,
       _this.height,
       _this.backgroundColor,
       _this.foregroundColor,

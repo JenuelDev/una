@@ -59,8 +59,23 @@ Scaffold(
 ## Bars
 
 `AppBar` is a logo or back button, a title and actions. Its height follows
-the form factor (and grows when large text needs it), and its fill is the
-style's bar opacity over a blur.
+the form factor (and grows when large text needs it).
+
+There are three kinds of top bar, on `AppBar` and `SliverAppBar` alike:
+with a `title`, with only its buttons, and with a background of your own
+(`surfaceBuilder`). What the first two stand on follows two settings, each
+the theme's with the bar's own over it: Liquid Glass (`liquidGlass`,
+`AppBarTheme.liquidGlass`, `ThemeData.liquidGlass`) and `translucent`
+(`AppBarTheme.translucent`; a top bar's only).
+
+| | `translucent: true` | `translucent: false` |
+| --- | --- | --- |
+| Una's own bar | the bar colour over the blurred page, a hairline, bare buttons | the bar colour, opaque, a hairline, bare buttons |
+| Liquid Glass, with a title | frosted glass, a straight edge, no hairline, buttons on glass capsules | the bar colour, opaque, no hairline, buttons on glass capsules |
+| Liquid Glass, no title | only the buttons on their capsules, and a soft blur of the page once it scrolls under them | as with a title |
+
+With neither said, a glass bar is translucent and una's own bar is where
+the style's bar colour is (`barOpacity`; the default look's is).
 
 - **Leading is implied.** With no `leading`, a bar on a page that can be
   popped shows a `BackButton`, on a full-screen dialog a `CloseButton`,
@@ -77,19 +92,24 @@ style's bar opacity over a blur.
   `TabsController` with the `TabBarView` in the body), a search field,
   filter chips.
 - `surfaceBehavior: AppBarSurfaceBehavior.whenScrolled` keeps the bar bare
-  until the page scrolls beneath it. A Liquid Glass bar already behaves
-  that way; when the page *starts under the bar* (a picture, a map), pass
-  `surfaceBehavior: AppBarSurfaceBehavior.always` so its edge is there at
-  rest and the title can be read.
-- `variant: AppBarVariant.transparent` is a bar with nothing behind its
-  title and buttons: no fill, no hairline, no blur, no scrim. The page
-  shows through as it is. It is the bar for a page that opens with a
-  picture where there is no Liquid Glass. If the title needs a ground,
-  give the bar a `scrim:` (any widget, laid behind the bar: a gradient);
-  never fake a transparent bar with `backgroundColor:`.
-- A page that puts a picture *behind* its bar asks
-  `AppBar.usesLiquidGlass(context)` first: under a filled bar the
-  picture's top is covered, so it starts below the bar there.
+  until the page scrolls beneath it. The soft edge of a Liquid Glass bar
+  with no title already behaves that way (pass
+  `AppBarSurfaceBehavior.always` on the bar to keep it at rest).
+- `surfaceBuilder: (context, state) => ...` builds what the bar stands on
+  instead: a gradient, a tint that comes in with the scroll. The bar then
+  draws no fill, hairline, blur or scroll edge, and still lays out its
+  title and buttons (on glass capsules on Liquid Glass). `state` is an
+  `AppBarSurfaceState`: `scrollOffset`, `scrolledUnder` (0 to 1 over the
+  first 32 points), `size`, `topInset`, and on a `SliverAppBar`
+  `overscroll`, `collapse` and `inlineTitle`. Return null for nothing: a
+  bar the page shows through as it is. Never fake that with
+  `backgroundColor:`.
+- A page that puts a picture *behind* its bar needs a bar the picture
+  shows through: translucent, `whenScrolled`, or with a `surfaceBuilder`.
+  Under an opaque bar the picture's top is covered, so it starts below
+  the bar there. `AppBar.usesLiquidGlass(context)` says whether the bar is
+  Liquid Glass, which is laid out a little differently
+  (`AppBar.heightOf(context)` is its height).
 - The bar's content is capped at the page width (`maxWidth`), so it lines
   up with a `PageContainer` below it. A full-bleed tool (a docs browser,
   an editor) passes `maxWidth: double.infinity`.
@@ -147,12 +167,18 @@ scroll in paint, so a collapse builds and lays out nothing.
 - `SliverAppBar.large(title:, subtitle:)` sets the title large at the
   page margin under the toolbar, with a muted line under it; as the page
   scrolls it dissolves under the toolbar and comes back small there. The
-  top-level screen of a phone app (Settings, Library, Inbox).
+  bar is bare until then, only its buttons over the page, and takes its
+  surface with the small title. The top-level screen of a phone app
+  (Settings, Library, Inbox).
 - On `.large`, `background:` fills the expanded area, behind the toolbar
   and the titles, with any widget; `expandedHeight:` sizes it. It is
-  shown as it is and scrolls away with the page. The bar adds no ground
-  for the titles: over a photo, put your own gradient in the background
-  (a `Stack` of the picture and a `DecoratedBox`).
+  shown as it is, scrolls away with the page and stretches when the page
+  is pulled down past its top. The bar adds no ground for the titles: over
+  a photo, put your own gradient in the background (a `Stack` of the
+  picture and a `DecoratedBox`) and make the large title light with
+  `largeTitleStyle: TextStyle(color: ...)`; the small title in the
+  collapsed bar keeps the bar's colour, and the `subtitle` is styled on
+  its own `Text`.
 - Wrap each action of a large bar in a `RepaintBoundary` when the bar
   collapses over a picture: the buttons then move instead of repainting.
 

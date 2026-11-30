@@ -2,10 +2,12 @@ import 'package:example/docs/phone_frame.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// The same screen twice: una's filled bar, and the bar on Liquid Glass —
-/// no fill, its buttons on capsules of glass, the page under it blurred
-/// and faded into the page colour once it has scrolled there. The photo
-/// starts under the bar; scroll either list to bring the rows under it.
+/// The same screen three times: una's own bar, with its bare buttons and
+/// its hairline; the bar on Liquid Glass, frosted, with a straight edge,
+/// its buttons on capsules of glass; and the glass bar with no title, which
+/// is only its buttons, the page under them blurred and faded into the
+/// page colour once it has scrolled there. The photo starts under the bar;
+/// scroll a list to bring the rows under it.
 class AppBarLiquidGlassExample extends StatelessWidget {
   const AppBarLiquidGlassExample({super.key});
 
@@ -16,20 +18,31 @@ class AppBarLiquidGlassExample extends StatelessWidget {
       runSpacing: 24,
       alignment: WrapAlignment.center,
       children: [
-        _Screen(label: 'Filled', liquidGlass: LiquidGlassMode.never),
-        // `always` asks for the glass on every platform. In a browser its
-        // soft edge is then drawn from a snapshot of the page.
+        _Screen(label: 'Una\'s own', liquidGlass: LiquidGlassMode.never),
+        // `always` asks for the glass on every platform.
         _Screen(label: 'Liquid Glass', liquidGlass: LiquidGlassMode.always),
+        // In a browser this bar's soft edge is drawn from a snapshot of the
+        // page.
+        _Screen(
+          label: 'Liquid Glass, no title',
+          liquidGlass: LiquidGlassMode.always,
+          titled: false,
+        ),
       ],
     );
   }
 }
 
 class _Screen extends StatelessWidget {
-  const _Screen({required this.label, required this.liquidGlass});
+  const _Screen({
+    required this.label,
+    required this.liquidGlass,
+    this.titled = true,
+  });
 
   final String label;
   final LiquidGlassMode liquidGlass;
+  final bool titled;
 
   static const _places = [
     ('Reine', 'A fishing village under the peaks'),
@@ -61,7 +74,7 @@ class _Screen extends StatelessWidget {
           child: Scaffold(
             appBar: AppBar(
               liquidGlass: liquidGlass,
-              title: const Text('Lofoten'),
+              title: titled ? const Text('Lofoten') : null,
               leading: BackButton(onPressed: () {}),
               actions: [
                 IconButton(

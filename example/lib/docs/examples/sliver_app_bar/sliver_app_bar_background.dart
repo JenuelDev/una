@@ -4,16 +4,16 @@ import 'package:una/una.dart';
 
 /// A picture behind the large title. `background` takes any widget and the
 /// bar adds nothing to it: here the picture, and over its lower half a
-/// gradient of the page colour for the titles to be read on. It scrolls
-/// away with the page, under the toolbar, and grows when the page is pulled
-/// down.
+/// shade for the titles to be read on, which are white (`largeTitleStyle`;
+/// the small title in the collapsed bar keeps the bar's colour). It
+/// scrolls away with the page, under the toolbar, and stretches when the
+/// page is pulled down.
 class SliverAppBarBackgroundExample extends StatelessWidget {
   const SliverAppBarBackgroundExample({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final page = theme.colorScheme.background;
     return PhoneFrame(
       child: Scaffold(
         body: CustomScrollView(
@@ -23,7 +23,11 @@ class SliverAppBarBackgroundExample extends StatelessWidget {
           slivers: [
             SliverAppBar.large(
               title: const Text('Lofoten'),
-              subtitle: const Text('Seven days above the Arctic Circle'),
+              subtitle: const Text(
+                'Seven days above the Arctic Circle',
+                style: TextStyle(color: Color(0xd9ffffff)),
+              ),
+              largeTitleStyle: const TextStyle(color: Color(0xffffffff)),
               expandedHeight: 220,
               background: Stack(
                 fit: StackFit.expand,
@@ -32,13 +36,13 @@ class SliverAppBarBackgroundExample extends StatelessWidget {
                     'assets/images/photo_alpine_lake.jpg',
                     fit: BoxFit.cover,
                   ),
-                  DecoratedBox(
+                  const DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [page.withValues(alpha: 0), page],
-                        stops: const [.45, 1],
+                        colors: [Color(0x00000000), Color(0x99000000)],
+                        stops: [.45, 1],
                       ),
                     ),
                   ),

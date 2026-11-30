@@ -217,25 +217,78 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   `BackdropSurface`, fading the glass by `LiquidGlassSettings.visibility`
   and its content in a `FadeTransition`: the shader does not survive an
   opacity layer either.
-- **The app bar has no fill and no edge on glass, and only on a phone or
-  a tablet.** `appBarMaterial` (in `app_bar_layout.dart`) picks
-  `frosted` (una's own bar), `liquid` or `solid`; a desktop's top bar
-  (macOS included) is frosted unless `AppBarTheme.liquidGlass` is
-  `always`. With shader filters (Impeller) `AppBarSurface(liquid: true)`
-  puts a `LiquidGlassScrollEdge` behind the toolbar — a blur and a veil of
-  the page colour reaching `overhang` (20) below the bar, its sigma
-  following the bar's `visibility` — and no hairline. A leading *button*
-  goes on a `LiquidGlassBarGroup` capsule, a logo or title stands bare;
-  all actions share one capsule.
-- **A bar on glass has no edge at rest unless it says so itself.** The
-  edge comes in with the scroll; the theme's `surfaceBehavior` is not
-  asked (it is for a filled bar), and a `bottom` or `overlapsContent: true`
-  changes nothing. Only a plain bar's own `surfaceBehavior:
-  AppBarSurfaceBehavior.always` keeps it at rest: the page knows it put a
-  picture under its title, the bar cannot. A large bar ignores it.
-  (`bottom` and `overlapsContent` used to keep it at rest by themselves; a
-  page that starts with a picture under its bar then showed it blurred,
-  which is not iOS.)
+- **Three kinds of top bar, two settings.** On `AppBar` and `SliverAppBar`
+  alike a bar has a title, has only its buttons, or stands on a surface of
+  the app's own (`surfaceBuilder`). What the first two stand on is resolved
+  in one place, `appBarSurfaceSpec` (`app_bar_layout.dart`), from the
+  material (`appBarMaterial`: `frosted`, which is una's own bar, `liquid`
+  or `solid`) and `translucent` (the bar's, over `AppBarTheme.translucent`;
+  with neither, glass is translucent and una's own bar is where its colour
+  is, the style's `barOpacity`). It answers a panel, the soft edge or
+  custom (`AppBarSurfaceKind`):
+  - una's own, translucent: the bar colour as themed over the style's glass
+    filter (at 80 % over a sigma of 20 where the style has none), with the
+    hairline. Not translucent: the colour at full opacity, **not**
+    `barOpacity`, with the hairline. Ghost buttons either way.
+  - Liquid Glass, translucent, **with a title**: a frosted panel with a
+    straight lower edge and no hairline (sigma 20 under a tint of the bar
+    colour at 22 %, 30 % in dark: the figures of the `AppBarFrost` that
+    came before), there at rest. **With no title**: no panel, only the
+    capsules and `LiquidGlassScrollEdge`, clear at rest.
+  - Liquid Glass, not translucent: the bar colour, opaque, no hairline.
+  - `solid` (see the browser below): una's own, opaque, whatever
+    `translucent` says.
+  A leading *button* goes on a `LiquidGlassBarGroup` capsule, a logo or
+  title stands bare; all actions share one capsule. Glass is only for a
+  phone or a tablet: a desktop's top bar (macOS included) is una's own
+  unless `AppBarTheme.liquidGlass` is `always`. There is no
+  `AppBarVariant` and no `scrim` any more: a transparent bar is
+  `surfaceBuilder: (_, _) => null`.
+- **`surfaceBehavior` is a panel's.** A panel asks the bar, then the
+  theme, and is always there otherwise (`appBarSurfaceBehavior`);
+  `whenScrolled` is how a titled bar is bare over a picture, on glass too.
+  The soft edge of a glass bar with no title does not ask the theme: it
+  comes in with the scroll, and only the bar's own
+  `AppBarSurfaceBehavior.always` keeps it at rest (the page knows it put a
+  picture under its buttons, the bar cannot; a `bottom` or
+  `overlapsContent: true` changes nothing). A `surfaceBuilder` decides
+  for itself.
+- **A large bar is bare until its title is in the toolbar, and its
+  surface is the small title's.** Every `SliverAppBar.large` shows only
+  its buttons over the page or the picture, and takes its panel on
+  `_inlineTitle`, the 180 ms flip of the small title: one animation, in
+  and out, not a scroll range of its own (a surface that came in with the
+  scroll, `_BarScroll.cover`, and a scroll edge behind a large glass bar,
+  were both built and taken out). The one exception is an opaque bar of
+  Liquid Glass with no `background`, which is filled from the start,
+  expanded area and all, with its titles on the fill (`panelBehind`) and
+  cut at the toolbar's lower edge.
+- **A sliver bar's panel is a part of the bar, painted after its picture
+  and its titles** (`_BarSlot.panel`, `_SliverBarPanel`): laid out at the
+  bar's full size and filled down to wherever the collapse has the bar's
+  lower edge (`visibleExtent`), with its own clip for the backdrop
+  filter. So a frosted bar blurs the picture and the titles going under
+  it, and an opaque one hides them. Around the whole bar, as it was, the
+  filter saw only the page: the picture, a child of the bar, lay sharp on
+  top of the tint.
+- **An app's surface is built during layout** (`AppBarCustomSurface`, an
+  `AbstractLayoutBuilder` whose layout info is the `AppBarSurfaceState`):
+  a sliver bar learns where it is in its own `performLayout`, after its
+  child is laid out, so `_RenderSliverBar` writes `_BarScroll` inside
+  `invokeLayoutCallback` and the builder's box, a relayout boundary, is
+  laid out again in the same frame. A `ListenableBuilder` there would be
+  a frame late. Only a bar with a builder is told the raw scroll offset
+  (`tracksOffset`); any other is still not told that the page moved once
+  it has collapsed.
+- **An `AppBar` of Liquid Glass is built in a `LayoutBuilder`, whatever
+  it stands on.** Its toolbar is a `Hero` (below), and a page opened
+  *under* another (a deep link) is built but not laid out: swiped back to,
+  its hero had no box and the flight's own assertion failed. Built in
+  layout, the hero is not there before its box is
+  (`app_bar_surface_test.dart`).
+- **A bar's panel is in the way of the page under it** (`_FadingFill`
+  hit-tests while it shows), as the `Container` it replaced was; a bare
+  bar and an app's surface are not.
 - **The scroll edge is soft: graded from the screen's edge over its whole
   length** (`ScrollEdgeProfile.soft`,
   `lib/src/utils/scroll_edge_profile.dart`, the one shape for the Impeller
@@ -265,13 +318,6 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   `CustomScrollView` under `runApp`, with no una in it, has it, and a page
   with no scrollable has not). It is not una's edge, and nothing here
   takes it away.
-- **Nothing comes in behind a large bar on glass but its scroll edge.**
-  As a `SliverAppBar.large` collapses, the large title dissolves and the
-  small one comes in, and the glass bar's own soft edge rises with the
-  scroll as the title line goes under the toolbar (`_BarScroll.cover`),
-  as a plain glass bar's does over its first 32 points. No frosted slab
-  (an `AppBarFrost` faded in over the end of the collapse was built and
-  taken out), no fill, no ground of the page colour.
 - **A large bar's titles are iOS's, by its figures** (ported from the
   Flutter fallback of a native bar, measured against SwiftUI). The large
   title goes with the page point for point and dissolves in place as it
@@ -284,15 +330,22 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   settles (`_InlineTitle`, painted, read by assistive technology all
   along; no rise under reduced motion). The shares scale with the title's
   own line, so another `largeTitleStyle` behaves the same.
+  `SliverAppBar.large(largeTitleStyle:)` is merged over the theme's for the
+  large title only: the small one is the same widget and keeps the bar's
+  colour, which is why a white title on a picture is not styled on the
+  `Text`. The subtitle is shown once and is styled where it is.
 - **In a browser (no shader filters), a bar that would be glass is
-  `solid` by default** — the bar colour opaque, its hairline, no blur or
-  capsules, laid out as the frosted bar — and `liquid` only when the glass
+  `solid` by default** — una's own bar, opaque, its hairline, no blur or
+  capsules, with or without a title, whatever `translucent` says — and
+  `liquid` only when the glass
   is asked for outright (`LiquidGlassMode.always`, by the bar or, for a
   bar with no mode of its own, by `ThemeData.liquidGlass.mode`: a bar that
   follows the app follows an app that says always) or the theme sets
   `LiquidGlassTheme.webScrollEdge`. `AppBar.usesLiquidGlass(context)` is
-  the public form of `appBarMaterial(...) == liquid`, for a page that
-  puts a picture behind a glass bar and below a filled one. Test
+  the public form of `appBarMaterial(...) == liquid`, for a page that is
+  laid out for both. (Only the soft edge of a bar with no title needs the
+  snapshot; a titled glass bar's frost is an ordinary backdrop filter.
+  The fallback was kept whole all the same.) Test
   `LiquidGlass.hasShaderFilters`, not
   `kIsWeb` (`debugHasShaderFilters` in tests). Grading a blur from backdrop
   filters bands on a photograph every way it was tried (nested bands,
@@ -322,13 +375,16 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   floats.** `appBarStyleHeight` floors a frosted or solid bar's toolbar
   at an icon button plus `gap(sm)` above and below (60 on a phone, over
   the style's 44, or una's button discs meet the bar's edges). A Liquid
-  Glass bar keeps the style's height and `gap(sm)` above it
-  (`appBarTopInset`). `AppBar.heightOf` counts both; tests use
-  `test/app_bar_metrics.dart`.
+  Glass bar keeps the style's height, with `gap(sm)` above it where there
+  is no status bar (`appBarTopInset`) and `gap(sm)` under it
+  (`appBarBottomInset`): its capsules are as tall as its toolbar and met
+  the straight lower edge of the frosted panel. `AppBar.heightOf` counts
+  all of it; tests use `test/app_bar_metrics.dart`.
 - **A scaffold tells its app bar about its banner in the bar's
   constraints** (`ScaffoldBarConstraints`, internal), so a Liquid Glass
-  bar reaches its scroll edge under the banner; an inherited value would
-  be a frame late.
+  bar reaches its scroll edge under the banner, and an app's surface
+  (`surfaceBuilder`) reaches there too; an inherited value would be a
+  frame late. A panel ends with the bar.
 - **A bar's surface follows the scroll** (`_ScrolledUnder`, and a plain
   `SliverAppBar`'s `_onScroll`): up over the first 32 points, eased only
   for a jump of more than a quarter. `_BarScroll.under` stops at 32, or a
@@ -1437,33 +1493,26 @@ ticks only for a finger's changes, as the board and the wheel do.
   every material: under the toolbar and on once the bar has collapsed
   (`_BarScroll.past`, which a pinned bar is told until the picture has
   gone), with no parallax, no fade and no picture kept behind the
-  collapsed toolbar. Pulled down, it grows from the top to cover. Over a
-  picture a bar that is not glass puts its buttons on outline discs. The
+  collapsed toolbar. Pulled down, it grows from the top to cover
+  (`app_bar_surface_test.dart` holds it on both materials). Over a
+  picture a bar that is not glass puts its buttons on outline discs, and
+  keeps them once it has collapsed. The
   titles have `gapMd` over them and `gapXl` under.
-- **A transparent bar is transparent.** `AppBarVariant.transparent` (on
-  `AppBar`, `SliverAppBar`, `AppBarTheme`) is for a bar that is *not*
-  Liquid Glass: no fill, hairline, filter or scrim (a default scrim of the
-  page colour, and `AppBarTheme.scrim`/`scrimExtent`, were taken out).
-  What the title is read on is the app's: `scrim:` on the bar takes any
-  widget, laid behind the collapsed bar's box under an `IgnorePointer`
-  (`AppBarScrim`), reaching under a scaffold's banner, and shown with the
-  bar's surface: always, with the scroll for `whenScrolled`, as the title
-  goes under for a large bar. A filled bar and a glass bar do not show
-  it. Where the material is liquid the variant gives way. The filled
-  bar's layout is kept, so switching the variant moves nothing.
 - **`SliverAppBar(overlapsContent:)` is a sliver with no extent**: the
   next sliver starts under the bar, which still pins, floats or scrolls
   away by the viewport's offset. Only the plain bar: a large one
   collapses by its extent.
 - **A sliver bar's scroll edge is a part of the bar, as tall as the
-  collapsed bar** (`_BarSlot.edge`; a transparent bar's `scrim` is in the
-  same slot), with the bar's clip reaching the overhang on glass; a
+  collapsed bar** (`_BarSlot.edge`; an app's `surfaceBuilder` widget is
+  in the same slot), with the bar's clip reaching the overhang for the
+  edge; a
   `Positioned.fill` over the expanded box is cut on a line once
   collapsed. Never keep a picture behind a collapsed toolbar (a
   `pinBackground` option was removed: grey slab or nothing to stand on).
 - **A scroll-driven bar is written at layout and read at paint**
   (`AppBarSurfaceBehavior.whenScrolled`, `SliverAppBar`): its listeners are
-  render objects, never builders. A header's semantics merge into the
+  render objects, never builders (an app's `surfaceBuilder` is built in
+  layout; see "Liquid Glass"). A header's semantics merge into the
   bar's container unless the heading is a container itself.
 - An `AppBar` with no `leading` shows the back, close or menu button that
   applies (`automaticallyImplyLeading`), and with no `actions` over a

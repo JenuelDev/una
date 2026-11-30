@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:una/src/components/app_bar_layout.dart'
+    show AppBarPanel, AppBarSurfaceSpec;
 import 'package:una/una.dart';
 
 import '../../app_bar_metrics.dart';
@@ -17,14 +19,15 @@ void main() {
     );
   }
 
-  /// The bar's own box: fill and hairline.
-  Finder surface() => find.descendant(
-    of: find.byType(AppBar),
-    matching: find.byType(Container),
-  );
-
-  BoxDecoration decorationOf(WidgetTester tester) =>
-      tester.widget<Container>(surface().first).decoration! as BoxDecoration;
+  /// The bar's own panel: fill, blur and hairline.
+  AppBarSurfaceSpec panelOf(WidgetTester tester) => tester
+      .widget<AppBarPanel>(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.byType(AppBarPanel),
+        ),
+      )
+      .spec;
 
   group('AppBarTheme', () {
     test('follows the form factor', () {
@@ -415,13 +418,10 @@ void main() {
           theme: ThemeData(brightness: brightness),
         );
         final theme = themeOf(tester, find.byType(AppBar));
-        final decoration = decorationOf(tester);
-        final border = decoration.border! as Border;
+        final panel = panelOf(tester);
 
-        expect(decoration.color, theme.appBarTheme.backgroundColor);
-        expect(border.bottom.color, theme.colorScheme.border);
-        expect(border.bottom.width, 1);
-        expect(border.top, BorderSide.none);
+        expect(panel.color, theme.appBarTheme.backgroundColor);
+        expect(panel.borderColor, theme.colorScheme.border);
       }
     });
 
@@ -448,7 +448,7 @@ void main() {
           ),
         ),
       );
-      expect(decorationOf(tester).border, isNull);
+      expect(panelOf(tester).borderColor, isNull);
       expect(tester.getSize(find.byType(AppBar)).height, 64);
       expect(tester.getSize(find.byKey(const Key('content'))).height, 64);
     });
@@ -491,7 +491,7 @@ void main() {
         tester,
         top(const AppBar(backgroundColor: colour, title: Text('Jobs'))),
       );
-      expect(decorationOf(tester).color, colour);
+      expect(panelOf(tester).color, colour);
     });
 
     testWidgets('a translucent bar blurs what scrolls beneath it', (
@@ -521,7 +521,7 @@ void main() {
         ),
       );
       expect(find.byType(BackdropFilter), findsNothing);
-      expect(decorationOf(tester).color!.a, 1);
+      expect(panelOf(tester).color.a, 1);
     });
 
     testWidgets('the title takes the title style in the foreground', (
@@ -572,7 +572,7 @@ void main() {
         ),
       );
       expect(tester.getSize(find.byType(AppBar)).height, 52 + 1);
-      expect(decorationOf(tester).color, fill);
+      expect(panelOf(tester).color, fill);
       expect(
         DefaultTextStyle.of(tester.element(find.text('Jobs'))).style.color,
         ink,

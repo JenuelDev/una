@@ -15,9 +15,9 @@ void main() {
   Widget screen({LiquidGlassMode? mode, Widget? body, Widget? banner}) =>
       Scaffold(
         banner: banner,
+        // No title: on Liquid Glass, only the buttons and the soft edge.
         appBar: AppBar(
           liquidGlass: mode,
-          title: const Text('Inbox'),
           actions: [
             IconButton.ghost(
               icon: const PhosphorIcon(PhosphorIconsRegular.bell),
@@ -66,7 +66,6 @@ void main() {
         const Scaffold(
           appBar: AppBar(
             liquidGlass: LiquidGlassMode.always,
-            title: Text('Explore'),
             bottom: SizedBox(height: 44, child: Text('Tabs')),
           ),
           body: SizedBox.expand(),

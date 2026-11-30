@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as lg;
 import 'package:liquid_glass_widgets/widgets/shared/glass_effect.dart';
+import 'package:una/src/components/app_bar_layout.dart' show AppBarPanel;
 import 'package:una/src/liquid_glass/controls.dart' show LiquidGlassSliderThumb;
 import 'package:una/src/liquid_glass/liquid_glass.dart'
     show
@@ -215,7 +216,8 @@ void main() {
           height: 400,
           child: CustomScrollView(
             slivers: [
-              SliverAppBar(title: Text('Title')),
+              // No title: only the buttons, and the soft edge.
+              SliverAppBar(),
               SliverToBoxAdapter(child: SizedBox(height: 800)),
             ],
           ),
@@ -390,16 +392,28 @@ void main() {
       });
     });
 
-    testWidgets('the app bar blurs the scroll edge and groups its actions', (
+    testWidgets('an app bar with no title blurs the scroll edge and groups '
+        'its actions; with a title it is frosted glass instead', (
       tester,
     ) async {
       await onPlatform(TargetPlatform.iOS, () async {
         await pump(
           tester,
+          const Column(children: [AppBar(title: Text('Title'))]),
+        );
+        expect(find.byType(LiquidGlassScrollEdge), findsNothing);
+        expect(
+          find.descendant(
+            of: find.byType(AppBar),
+            matching: find.byType(BackdropFilter),
+          ),
+          findsOneWidget,
+        );
+        await pump(
+          tester,
           Column(
             children: [
               AppBar(
-                title: const Text('Title'),
                 actions: [
                   IconButton(icon: const SizedBox(), onPressed: () {}),
                   IconButton(icon: const SizedBox(), onPressed: () {}),
@@ -769,7 +783,7 @@ void main() {
             appBarTheme: const AppBarTheme(liquidGlass: LiquidGlassMode.always),
           ),
         );
-        expect(find.byType(LiquidGlassScrollEdge), findsOneWidget);
+        expect(find.byType(LiquidGlassBarGroup), findsOneWidget);
       });
     });
 
@@ -921,21 +935,16 @@ void main() {
           findsNothing,
         );
         // The bar colour, opaque, with the bar's hairline, at rest too.
-        final fills = tester
-            .widgetList<Container>(
-              find.descendant(of: bar, matching: find.byType(Container)),
-            )
-            .map((c) => c.decoration)
-            .whereType<BoxDecoration>()
-            .where((d) => d.color != null)
-            .toList();
-        expect(fills, hasLength(1));
+        final panel = tester.widget<AppBarPanel>(
+          find.descendant(of: bar, matching: find.byType(AppBarPanel)),
+        );
         final theme = Theme.of(tester.element(bar));
+        expect(panel.visibility, isNull);
         expect(
-          fills.single.color,
+          panel.spec.color,
           theme.appBarTheme.backgroundColor!.withValues(alpha: 1),
         );
-        expect(fills.single.border, isNotNull);
+        expect(panel.spec.borderColor, isNotNull);
       });
     });
 

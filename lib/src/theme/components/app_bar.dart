@@ -4,8 +4,9 @@ import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 
 part 'app_bar.g.theme.dart';
 
-/// When an app bar shows its surface: the fill, the hairline under it and
-/// the blur of what scrolls beneath.
+/// When an app bar shows its surface: its panel (the fill, the blur of
+/// what scrolls beneath and the hairline under it) or, for a bar of Liquid
+/// Glass with no title, its soft scroll edge.
 enum AppBarSurfaceBehavior {
   /// The surface is always there.
   always,
@@ -16,17 +17,6 @@ enum AppBarSurfaceBehavior {
   whenScrolled,
 }
 
-/// How an app bar that is not Liquid Glass draws its surface.
-enum AppBarVariant {
-  /// The bar's fill over the blurred page, with a hairline under it.
-  filled,
-
-  /// Nothing behind the title and the buttons: no fill, no hairline, no
-  /// blur. The page shows through the bar as it is; a bar that needs a
-  /// ground for its title is given one by the app (`AppBar.scrim`).
-  transparent,
-}
-
 /// The theme of `AppBar`: every value the widget does not set itself.
 @themeGen
 @immutable
@@ -35,7 +25,7 @@ class AppBarTheme with _$AppBarTheme {
   const AppBarTheme({
     bool canMerge = true,
     this.liquidGlass,
-    this.variant,
+    this.translucent,
     this.height,
     this.backgroundColor,
     this.foregroundColor,
@@ -62,14 +52,19 @@ class AppBarTheme with _$AppBarTheme {
   /// `ThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
-  /// How a bar that is not Liquid Glass draws its surface; null is
-  /// [AppBarVariant.filled].
-  final AppBarVariant? variant;
+  /// Whether the bar's surface is translucent: the page under it blurred
+  /// and tinted with the bar's colour. False is a bar of its colour,
+  /// opaque. A top bar's setting only; see `AppBar.translucent`.
+  ///
+  /// Null follows the material: a bar of Liquid Glass is translucent, and
+  /// una's own bar is where its [backgroundColor] is.
+  final bool? translucent;
 
   /// The bar's height, not counting the safe area above it.
   final double? height;
 
-  /// The bar's fill. A translucent colour blurs what scrolls beneath.
+  /// The bar's colour. A translucent one blurs what scrolls beneath; a
+  /// bar that is not [translucent] is filled with it at full opacity.
   final Color? backgroundColor;
 
   /// The colour of the bar's icons and text.
@@ -78,7 +73,8 @@ class AppBarTheme with _$AppBarTheme {
   /// The colour of the hairline under the bar.
   final Color? borderColor;
 
-  /// The sigma of the backdrop blur under a translucent bar.
+  /// The sigma of the backdrop blur under una's own bar when it is
+  /// translucent.
   final double? blur;
 
   /// How much the backdrop is saturated.
@@ -100,12 +96,15 @@ class AppBarTheme with _$AppBarTheme {
   /// leading widget.
   final bool? centerTitle;
 
-  /// When the bar shows its surface. A bar of Liquid Glass does not ask
-  /// the theme: its scroll edge shows once the page has scrolled under it,
-  /// unless the bar itself says [AppBarSurfaceBehavior.always].
+  /// When a bar shows its panel. The soft scroll edge of a bar of Liquid
+  /// Glass with no title does not ask the theme: it shows once the page
+  /// has scrolled under it, unless the bar itself says
+  /// [AppBarSurfaceBehavior.always].
   final AppBarSurfaceBehavior? surfaceBehavior;
 
-  /// The style of the large title of a `SliverAppBar.large`.
+  /// The style of the large title of a `SliverAppBar.large`, under
+  /// `SliverAppBar.largeTitleStyle`. The small title in the collapsed bar
+  /// keeps [titleStyle] and [foregroundColor].
   final TextStyle? largeTitleStyle;
 
   /// The height of the area under the toolbar of a `SliverAppBar.large`

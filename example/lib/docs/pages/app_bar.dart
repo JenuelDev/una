@@ -6,8 +6,9 @@ import 'package:example/docs/examples/app_bar/app_bar_leading.dart';
 import 'package:example/docs/examples/app_bar/app_bar_liquid_glass.dart';
 import 'package:example/docs/examples/app_bar/app_bar_middle.dart';
 import 'package:example/docs/examples/app_bar/app_bar_scrolled.dart';
+import 'package:example/docs/examples/app_bar/app_bar_surface_builder.dart';
 import 'package:example/docs/examples/app_bar/app_bar_tabs.dart';
-import 'package:example/docs/examples/app_bar/app_bar_transparent.dart';
+import 'package:example/docs/examples/app_bar/app_bar_translucent.dart';
 import 'package:flutter/widgets.dart';
 
 final appBarDoc = ComponentDoc(
@@ -15,10 +16,13 @@ final appBarDoc = ComponentDoc(
   title: 'App Bar',
   description:
       'The bar across the top of a screen: a logo or back button, a title, '
-      'and actions. Its height follows the form factor and its fill the '
-      'bar opacity of the style. Put it in a `Scaffold` so the page scrolls '
-      'beneath it. For a bar that scrolls with the page or carries a large '
-      'title, see `SliverAppBar`.',
+      'and actions. There are three kinds: with a title, with only its '
+      'buttons, and with a background of your own (`surfaceBuilder`). What '
+      'the first two stand on follows two settings, whether the bar is '
+      'Liquid Glass and whether it is translucent. Its height follows the '
+      'form factor. Put it in a `Scaffold` so the page scrolls beneath it. '
+      'For a bar that scrolls with the page or carries a large title, see '
+      '`SliverAppBar`.',
   examples: [
     ComponentExample(
       id: 'app_bar_basic',
@@ -37,21 +41,43 @@ final appBarDoc = ComponentDoc(
     ),
     ComponentExample(
       id: 'app_bar_liquid_glass',
-      title: 'Filled or Liquid Glass',
+      title: 'Una\'s own bar or Liquid Glass',
       description:
-          'On Liquid Glass the bar has no fill and no hairline: its '
-          'buttons stand on capsules of glass, and once the page scrolls '
-          'under it the page is blurred more the nearer it is to the top '
-          'and faded into the page colour. `liquidGlass` chooses per bar, '
+          'Una\'s own bar has bare buttons and a hairline under it. On '
+          'Liquid Glass the buttons stand on capsules of glass and the bar '
+          'has no hairline: with a title it is frosted glass with a '
+          'straight lower edge, there from the start; with no title it is '
+          'only its buttons, and once the page scrolls under them the page '
+          'is blurred more the nearer it is to the top and faded into the '
+          'page colour. `liquidGlass` chooses per bar, '
           '`AppBarTheme.liquidGlass` for the app; `auto`, the default, is '
           'Liquid Glass on iOS and macOS at the mobile form factor. A '
-          'browser cannot draw that soft edge, so there a glass bar is '
-          'solid unless the bar or the app says `LiquidGlassMode.always`, '
-          'or the theme turns on `LiquidGlassTheme.webScrollEdge`, which '
-          'blurs a snapshot of the page every frame the edge shows.',
+          'browser cannot draw the soft edge, so there a glass bar is '
+          'una\'s own, opaque, unless the bar or the app says '
+          '`LiquidGlassMode.always`, or the theme turns on '
+          '`LiquidGlassTheme.webScrollEdge`, which blurs a snapshot of the '
+          'page every frame the edge shows. '
+          '`AppBar.usesLiquidGlass(context)` says which a page has.',
       minPreviewHeight: 600,
       padding: const EdgeInsets.all(24),
       builder: (_) => const AppBarLiquidGlassExample(),
+    ),
+    ComponentExample(
+      id: 'app_bar_translucent',
+      title: 'Translucent or opaque',
+      description:
+          '`translucent` says whether the page shows through the bar: '
+          'true is the page blurred and tinted with the bar colour, false '
+          'is the bar colour at full opacity. On una\'s own bar both keep '
+          'the hairline; on Liquid Glass neither has one, and a '
+          'translucent bar with no title is only its buttons. It is the '
+          'top bar\'s setting: `AppBarTheme.translucent` for the app, the '
+          'bar\'s own over it. With neither, a glass bar is translucent '
+          'and una\'s own is where the style\'s bar colour is (its '
+          '`barOpacity`).',
+      minPreviewHeight: 520,
+      padding: const EdgeInsets.all(24),
+      builder: (_) => const AppBarTranslucentExample(),
     ),
     ComponentExample(
       id: 'app_bar_leading',
@@ -107,36 +133,36 @@ final appBarDoc = ComponentDoc(
       title: 'A surface only when scrolled',
       description:
           'With `surfaceBehavior: AppBarSurfaceBehavior.whenScrolled` the '
-          'fill, the hairline and the blur are absent while the page is at '
-          'its top and fade in once content scrolls under the bar. It '
-          'needs a `Scaffold` above it to learn that the page has moved.',
+          'bar\'s panel (the fill, the hairline and the blur) is absent '
+          'while the page is at its top and comes in once content scrolls '
+          'under the bar. It needs a `Scaffold` above it to learn that the '
+          'page has moved. The soft edge of a Liquid Glass bar with no '
+          'title always works this way, unless the bar itself says '
+          '`AppBarSurfaceBehavior.always`.',
       minPreviewHeight: 480,
       padding: const EdgeInsets.all(24),
       builder: (_) => const AppBarScrolledExample(),
     ),
     ComponentExample(
-      id: 'app_bar_transparent',
-      title: 'Transparent, over a picture',
+      id: 'app_bar_surface_builder',
+      title: 'A background of your own',
       description:
-          '`variant: AppBarVariant.transparent` is a bar with nothing '
-          'behind its title and buttons: no fill, no hairline, no blur and '
-          'no scrim. The page shows through it as it is, and the bar is '
-          'laid out as the filled one is. What the title is read on is '
-          'yours to give: `scrim` takes any widget and lays it behind the '
-          'bar, filling its box. Here it is a gradient of the page colour; '
-          'a dark one goes with a light `AppBarTheme.foregroundColor`. With '
-          '`AppBarSurfaceBehavior.whenScrolled` the scrim fades in once the '
-          'page has scrolled under the bar. `AppBarTheme.variant` makes '
-          'every bar transparent. Where the bar is Liquid Glass, the glass '
-          'wins and the scrim is not shown; as its edge shows only once '
-          'the page has scrolled, a page that starts under the bar, as '
-          'this one does, wants `surfaceBehavior: '
-          'AppBarSurfaceBehavior.always` so the title can be read at rest. '
-          '`AppBar.usesLiquidGlass(context)` says which a page has: under a '
-          'filled bar a picture belongs below the bar, not behind it.',
+          '`surfaceBuilder` builds what the bar stands on, and the bar '
+          'draws nothing of its own: no fill, no hairline, no blur, no '
+          'scroll edge. The title and the buttons are laid out over it as '
+          'always, on glass capsules where the bar is Liquid Glass. The '
+          'widget fills the bar\'s box, status bar included, takes no '
+          'touches, and is built again as its `AppBarSurfaceState` '
+          'changes: `scrollOffset` and `scrolledUnder` (how far the page '
+          'has scrolled under the bar), `size`, `topInset` and, on a '
+          '`SliverAppBar`, `overscroll`, `collapse` and `inlineTitle`. Here '
+          'a gradient of the page colour comes in with the scroll. A '
+          'builder that returns null leaves the bar with nothing behind '
+          'it: the page shows through as it is. A dark background goes '
+          'with a light `AppBarTheme.foregroundColor`.',
       minPreviewHeight: 520,
       padding: const EdgeInsets.all(24),
-      builder: (_) => const AppBarTransparentExample(),
+      builder: (_) => const AppBarSurfaceBuilderExample(),
     ),
     ComponentExample(
       id: 'app_bar_middle',

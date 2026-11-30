@@ -1,7 +1,11 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/app_bar_layout.dart';
 import 'package:una/src/components/app_bar_morph.dart';
+import 'package:una/src/components/app_bar_surface.dart';
 import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 import 'package:una/src/theme/components/app_bar.dart';
 import 'package:una/src/theme/motion.dart';
@@ -42,14 +46,25 @@ import 'package:una/src/utils/system_overlay_style.dart';
 /// and above the hairline: a `TabBar`, a search field, a row of filter
 /// chips. It adds its own height.
 ///
-/// **The surface.** The bar's height follows the theme's form factor and
-/// its fill follows the style's bar opacity: a translucent bar blurs
-/// whatever scrolls beneath it, which is the reason to put it in a
-/// `Scaffold` rather than a `Column`. With
+/// **The surface.** What the bar stands on follows two settings, each the
+/// theme's with the bar's own over it: whether it is Liquid Glass
+/// ([liquidGlass]) and whether it is [translucent].
+///
+/// - una's own bar has bare buttons and a hairline under it, on the bar
+///   colour: over the blurred page when translucent, opaque when not.
+/// - A bar of Liquid Glass has its buttons on capsules of glass and no
+///   hairline. Translucent and with a [title], it is frosted glass with a
+///   straight lower edge; translucent with no title, only the buttons, and
+///   a soft blur of the page once it scrolls under them. Not translucent,
+///   it is the bar colour, opaque.
+///
+/// A translucent bar blurs whatever scrolls beneath it, which is the
+/// reason to put it in a `Scaffold` rather than a `Column`. With
 /// [AppBarSurfaceBehavior.whenScrolled] the bar is bare while the page is
-/// at its top and takes its fill, hairline and blur once content scrolls
-/// under it. A primary bar also styles the system's status bar so that its
-/// icons read on the bar.
+/// at its top and takes its surface once content scrolls under it. A
+/// [surfaceBuilder] replaces all of it with the app's own background,
+/// under the same title and buttons. A primary bar also styles the
+/// system's status bar so that its icons read on the bar.
 ///
 /// The content is centred and capped at the width of a `PageContainer`'s
 /// padding box, so on a wide screen the bar's ends sit one page margin
@@ -76,8 +91,8 @@ class AppBar extends StatelessWidget {
     this.actionsGap,
     this.primary = true,
     this.liquidGlass,
-    this.variant,
-    this.scrim,
+    this.translucent,
+    this.surfaceBuilder,
     super.key,
   });
 
@@ -127,25 +142,25 @@ class AppBar extends StatelessWidget {
   /// margin.
   final EdgeInsetsGeometry? padding;
 
-  /// The bar's fill. Defaults to the theme's.
+  /// The bar's colour. Defaults to the theme's. A bar that is not
+  /// [translucent] is filled with it at full opacity.
   final Color? backgroundColor;
 
-  /// Whether a hairline is drawn under the bar.
+  /// Whether a hairline is drawn under una's own bar. A bar of Liquid
+  /// Glass has none.
   final bool showBorder;
 
-  /// When the bar shows its fill, hairline and blur. Defaults to the
-  /// theme's, which is always.
+  /// When the bar shows its surface. Defaults to the theme's, which is
+  /// always.
   ///
   /// [AppBarSurfaceBehavior.whenScrolled] needs a `Scaffold` above the bar:
   /// that is what tells it the page has scrolled.
   ///
-  /// A bar of Liquid Glass does not ask the theme. Its scroll edge comes
-  /// in as the page scrolls under it and is gone while the page is at its
-  /// top, as on iOS: a picture the page starts with, under the bar, is
-  /// shown as it is. A bar that says [AppBarSurfaceBehavior.always] itself
-  /// keeps its edge at rest: the bar of a page that starts with a picture
-  /// or a map its title could not be read on bare. The theme's answer is
-  /// for a filled bar.
+  /// The soft scroll edge of a bar of Liquid Glass with no [title] does
+  /// not ask the theme. It comes in as the page scrolls under the bar and
+  /// is gone while the page is at its top, as on iOS: a picture the page
+  /// starts with, under the bar, is shown as it is. A bar that says
+  /// [AppBarSurfaceBehavior.always] itself keeps its edge at rest.
   final AppBarSurfaceBehavior? surfaceBehavior;
 
   /// The style of the system's status bar over this bar. Defaults to
@@ -169,64 +184,75 @@ class AppBar extends StatelessWidget {
   /// the status bar.
   final bool primary;
 
-  /// Whether the bar is Liquid Glass: no fill and no hairline, its buttons
-  /// on capsules of glass, and the page that scrolls under it blurred and
-  /// faded into the page colour. Over `AppBarTheme.liquidGlass`, which is
-  /// over `ThemeData.liquidGlass`.
+  /// Whether the bar is Liquid Glass: its buttons on capsules of glass
+  /// and no hairline, over frosted glass, an opaque bar or — with no
+  /// [title] — a soft blur of the page that scrolls under it (see
+  /// [translucent]). Over `AppBarTheme.liquidGlass`, which is over
+  /// `ThemeData.liquidGlass`.
   ///
   /// [LiquidGlassMode.always] asks for the glass on every platform and form
   /// factor, and in a browser too (see `LiquidGlassTheme.webScrollEdge`
-  /// for what the edge costs there). [LiquidGlassMode.never] keeps una's
-  /// own bar.
+  /// for what the soft edge costs there). [LiquidGlassMode.never] keeps
+  /// una's own bar.
   final LiquidGlassMode? liquidGlass;
 
-  /// How a bar that is not Liquid Glass draws its surface: filled, or
-  /// transparent. Defaults to the theme's, which is filled.
+  /// Whether the bar's surface is translucent. Over
+  /// `AppBarTheme.translucent`; with neither, a bar of Liquid Glass is and
+  /// una's own bar is where the theme's bar colour is (the style's
+  /// `barOpacity`).
   ///
-  /// [AppBarVariant.transparent] draws nothing behind the title and the
-  /// buttons: no fill, no hairline, no blur. The page shows through the
-  /// bar as it is. It is the bar for a page that starts with a picture or
-  /// a map; what the title is read on is the page's own business, or the
-  /// bar's [scrim]. The bar is laid out as the filled one is.
-  final AppBarVariant? variant;
+  /// True is the page under the bar blurred and tinted with the bar's
+  /// colour: a frosted bar. False is the bar's colour, opaque. On Liquid
+  /// Glass a translucent bar with no [title] is not a panel at all: only
+  /// its buttons, and the soft scroll edge.
+  final bool? translucent;
 
-  /// What a transparent bar ([variant]) stands on: any widget, laid
-  /// behind the title and the buttons and filling the bar's box, status
-  /// bar included. Null, the default, is nothing.
+  /// Builds what the bar stands on, instead of the bar's own surface: a
+  /// gradient, a tint that comes in with the scroll, a picture. The bar
+  /// lays its title and buttons out over it as it always does (on glass
+  /// capsules where it is Liquid Glass), and draws no fill, hairline, blur
+  /// or scroll edge of its own; a builder that returns null leaves the bar
+  /// with nothing behind it, the page showing through as it is.
   ///
-  /// A gradient for a light title over a photograph, say, with the theme's
-  /// `AppBarTheme.foregroundColor` to match:
+  /// The widget fills the bar's box, status bar included, and takes no
+  /// touches. It is built again as its [AppBarSurfaceState] changes: how
+  /// far the page has scrolled under the bar, the bar's size, the height of
+  /// the status bar in it.
   ///
   /// ```dart
   /// AppBar(
-  ///   variant: AppBarVariant.transparent,
-  ///   scrim: const DecoratedBox(
-  ///     decoration: BoxDecoration(
-  ///       gradient: LinearGradient(
-  ///         begin: Alignment.topCenter,
-  ///         end: Alignment.bottomCenter,
-  ///         colors: [Color(0x99000000), Color(0x00000000)],
+  ///   title: const Text('Lofoten'),
+  ///   surfaceBuilder: (context, state) => Opacity(
+  ///     opacity: state.scrolledUnder,
+  ///     child: const DecoratedBox(
+  ///       decoration: BoxDecoration(
+  ///         gradient: LinearGradient(
+  ///           begin: Alignment.topCenter,
+  ///           end: Alignment.bottomCenter,
+  ///           colors: [Color(0x99000000), Color(0x00000000)],
+  ///         ),
   ///       ),
   ///     ),
   ///   ),
   /// )
   /// ```
   ///
-  /// It takes no touches. With [AppBarSurfaceBehavior.whenScrolled] it
-  /// fades in once the page has scrolled under the bar. A filled bar and a
-  /// bar of Liquid Glass have their own surface and do not show it.
-  final Widget? scrim;
+  /// The title and the bare buttons keep the theme's
+  /// `AppBarTheme.foregroundColor`: a bar on a dark picture is given a
+  /// light one there. [surfaceBehavior] and [translucent] say nothing
+  /// about such a bar.
+  final AppBarSurfaceBuilder? surfaceBuilder;
 
   /// Whether a bar at the top of the page is drawn with Liquid Glass in
   /// [context]: an `AppBar` or a `SliverAppBar` whose own mode is
   /// [liquidGlass], null for one that leaves it to its theme.
   ///
-  /// A bar of glass has no fill, so a page may start under it, with a
-  /// picture; under a filled bar the same picture would be covered, and
-  /// belongs below it. This is how a page that is laid out for both asks
-  /// which it has: the answer follows the theme's Liquid Glass mode, the
-  /// platform, the form factor (a desktop's top bar is una's own) and the
-  /// renderer (see `LiquidGlassTheme.webScrollEdge`), as the bar does.
+  /// A bar of Liquid Glass and una's own are laid out differently — the
+  /// glass floats, in a shorter toolbar, on capsules — and a page that is
+  /// laid out for both asks here which it has. The answer follows the
+  /// theme's Liquid Glass mode, the platform, the form factor (a desktop's
+  /// top bar is una's own) and the renderer (see
+  /// `LiquidGlassTheme.webScrollEdge`), as the bar does.
   static bool usesLiquidGlass(
     BuildContext context, {
     LiquidGlassMode? liquidGlass,
@@ -248,6 +274,7 @@ class AppBar extends StatelessWidget {
           context,
           appBarStyleHeight(context, null, liquid: liquid),
         ) +
+        appBarBottomInset(context, liquid: liquid) +
         // The hairline under the bar.
         1 +
         (primary ? appBarTopInset(context, liquid: liquid) : 0);
@@ -263,28 +290,17 @@ class AppBar extends StatelessWidget {
       context,
       appBarStyleHeight(context, height, liquid: liquid),
     );
-    // No fill at all: the page, and whatever scrim the app gives the bar.
-    final transparent = appBarIsTransparent(context, variant, liquid: liquid);
-    // Liquid Glass without shader filters: the bar colour, opaque.
-    final solid = material == AppBarMaterial.solid && !transparent;
-    final barFill =
-        backgroundColor ?? bar.backgroundColor ?? theme.colorScheme.card;
-    final fill = solid ? barFill.withValues(alpha: 1) : barFill;
+    final spec = appBarSurfaceSpec(
+      context,
+      material: material,
+      titled: title != null || middle != null,
+      custom: surfaceBuilder != null,
+      translucent: translucent,
+      backgroundColor: backgroundColor,
+      showBorder: showBorder,
+    );
     final topInset = primary ? appBarTopInset(context, liquid: liquid) : 0.0;
-    // On Liquid Glass the scroll edge shows once content is under the bar,
-    // as on iOS, whatever the theme says: at the top it would only blur the
-    // page's own first lines, or the picture the page starts with. Unless
-    // the bar asks for it itself: the page knows it put a picture under its
-    // title, the theme cannot. A solid bar is there at rest too.
-    final behavior = liquid
-        ? surfaceBehavior == AppBarSurfaceBehavior.always
-              ? AppBarSurfaceBehavior.always
-              : AppBarSurfaceBehavior.whenScrolled
-        : solid
-        ? AppBarSurfaceBehavior.always
-        : surfaceBehavior ??
-              bar.surfaceBehavior ??
-              AppBarSurfaceBehavior.always;
+    final behavior = appBarSurfaceBehavior(context, spec, surfaceBehavior);
 
     final implied = leading == null && automaticallyImplyLeading
         ? impliedLeading(context)
@@ -338,46 +354,61 @@ class AppBar extends StatelessWidget {
             gap: gap,
             actionsGap: actionsGap,
           );
+    final bottomInset = appBarBottomInset(context, liquid: liquid);
+    final toolbarRow = bottomInset > 0
+        ? Padding(
+            padding: EdgeInsets.only(bottom: bottomInset),
+            child: toolbar,
+          )
+        : toolbar;
     final content = bottom == null
-        ? toolbar
+        ? toolbarRow
         : Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [toolbar, bottom!],
+            children: [toolbarRow, bottom!],
           );
 
-    Widget surface(Animation<double>? visibility, double edgeBelow) =>
-        AppBarSurface(
-          color: fill,
-          borderColor: showBorder
-              ? bar.borderColor ?? theme.colorScheme.border
-              : null,
-          blur: solid ? 0 : bar.blur ?? 0,
-          saturation: solid ? 1 : bar.saturation ?? 1,
-          // The hairline is added to the height rather than taken from it, so
-          // a 64-point bar has 64 points for its content.
-          padding: EdgeInsets.only(top: topInset),
-          visibility: visibility,
-          liquid: liquid,
-          transparent: transparent,
-          scrim: scrim,
-          edgeBelow: edgeBelow,
-          child: content,
-        );
+    Widget surface(_PageScroll? scroll, double edgeBelow) => AppBarSurface(
+      spec: spec,
+      reserveHairline: showBorder,
+      padding: EdgeInsets.only(top: topInset),
+      visibility: behavior == AppBarSurfaceBehavior.always
+          ? null
+          : scroll?.under,
+      custom: switch ((surfaceBuilder, scroll)) {
+        (final builder?, final scroll?) => AppBarCustomSurface(
+          builder: builder,
+          listenable: scroll.offset,
+          stateOf: (size) => AppBarSurfaceState(
+            size: size,
+            topInset: topInset,
+            scrollOffset: scroll.offset.value,
+          ),
+        ),
+        _ => null,
+      },
+      edgeBelow: edgeBelow,
+      child: content,
+    );
 
-    Widget surfaceFor(double edgeBelow) =>
-        behavior == AppBarSurfaceBehavior.always
-        ? surface(null, edgeBelow)
-        : _ScrolledUnder(
-            builder: (visibility) => surface(visibility, edgeBelow),
-          );
+    // A bar that is always there, on a surface of una's own, hears nothing
+    // of the page.
+    final follows =
+        behavior != AppBarSurfaceBehavior.always || surfaceBuilder != null;
+    Widget surfaceFor(double edgeBelow) => follows
+        ? _ScrolledUnder(builder: (scroll) => surface(scroll, edgeBelow))
+        : surface(null, edgeBelow);
 
     Widget result = Semantics(
       container: true,
-      // On Liquid Glass the scroll edge reaches down under a scaffold's
-      // banner too, which the scaffold says in the bar's constraints; so
-      // does a transparent bar's scrim.
-      child: liquid || transparent
+      // The soft scroll edge reaches down under a scaffold's banner too,
+      // which the scaffold says in the bar's constraints; so does the
+      // app's own surface. Every bar of Liquid Glass is built in layout:
+      // its toolbar is a `Hero`, and one in a page that was opened under
+      // another, and so never laid out, has no box to fly to when that
+      // page is swiped away.
+      child: liquid || !spec.isPanel
           ? LayoutBuilder(
               builder: (context, constraints) =>
                   surfaceFor(ScaffoldBarConstraints.belowOf(constraints)),
@@ -389,10 +420,10 @@ class AppBar extends StatelessWidget {
         value:
             systemOverlayStyle ??
             systemOverlayStyleFor(
-              // A transparent bar stands on the page.
-              transparent
-                  ? theme.brightness
-                  : surfaceBrightness(fill, theme.colorScheme.background),
+              // A bar with no panel, or none yet, stands on the page.
+              spec.isPanel && behavior == AppBarSurfaceBehavior.always
+                  ? surfaceBrightness(spec.color, theme.colorScheme.background)
+                  : theme.brightness,
             ),
         child: result,
       );
@@ -401,15 +432,27 @@ class AppBar extends StatelessWidget {
   }
 }
 
-/// Runs an animation up to 1 while the page under the nearest `Scaffold`
-/// has scrolled away from its top, and back to 0 when it returns.
+/// What a bar hears of the page under the nearest `Scaffold`.
+class _PageScroll {
+  _PageScroll(this.under, this.offset);
+
+  /// Up to 1 while the page has scrolled away from its top, and back to 0
+  /// when it returns.
+  final Animation<double> under;
+
+  /// How far the page has scrolled under the bar.
+  final ValueListenable<double> offset;
+}
+
+/// Follows the page under the nearest `Scaffold` as it scrolls away from
+/// its top and back.
 ///
 /// The builder runs once: what it builds follows the animation at paint
 /// time.
 class _ScrolledUnder extends StatefulWidget {
   const _ScrolledUnder({required this.builder});
 
-  final Widget Function(Animation<double> scrolledUnder) builder;
+  final Widget Function(_PageScroll scroll) builder;
 
   @override
   State<_ScrolledUnder> createState() => _ScrolledUnderState();
@@ -418,6 +461,8 @@ class _ScrolledUnder extends StatefulWidget {
 class _ScrolledUnderState extends State<_ScrolledUnder>
     with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(vsync: this);
+  final _offset = ValueNotifier<double>(0);
+  late final _scroll = _PageScroll(_controller, _offset);
   ScrollNotificationObserverState? _observer;
   double _target = 0;
 
@@ -425,7 +470,7 @@ class _ScrolledUnderState extends State<_ScrolledUnder>
   /// all the way. Tied to the scroll, the surface rises with the page as
   /// iOS's scroll edge does; run on a timer as soon as anything was under
   /// it, a blur popped in over the page's first lines.
-  static const _reach = 32.0;
+  static const _reach = AppBarSurfaceState.scrolledUnderExtent;
 
   /// The largest step the surface takes with the scroll in one go; a jump
   /// further (a page restored mid-way, a programmatic scroll) is eased.
@@ -454,6 +499,7 @@ class _ScrolledUnderState extends State<_ScrolledUnder>
       AxisDirection.left || AxisDirection.right => null,
     };
     if (under == null) return;
+    _offset.value = math.max(under, 0);
     final target = (under / _reach).clamp(0.0, 1.0);
     if (target == _target) return;
     _target = target;
@@ -474,9 +520,10 @@ class _ScrolledUnderState extends State<_ScrolledUnder>
   void dispose() {
     _observer?.removeListener(_onScroll);
     _controller.dispose();
+    _offset.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => widget.builder(_controller);
+  Widget build(BuildContext context) => widget.builder(_scroll);
 }

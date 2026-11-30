@@ -5,11 +5,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:una/src/components/app_bar_layout.dart'
-    show AppBarScrim, FadingBackdrop;
+import 'package:una/src/components/app_bar_layout.dart' show FadingBackdrop;
 import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart'
-    show LiquidGlassScrollEdge;
+    show LiquidGlassBarGroup, LiquidGlassScrollEdge;
 import 'package:una/src/liquid_glass/scroll_edge_blur.dart';
 import 'package:una/una.dart';
 
@@ -253,9 +252,9 @@ void main() {
       expect(tester.getRect(largeTitle('Library')).top, start);
     });
 
-    testWidgets('the large title goes under the toolbar, which takes its '
-        'surface over it as it does, instead of being cut off at the '
-        "toolbar's edge", (tester) async {
+    testWidgets('the large title goes under a bare toolbar, and the bar '
+        'takes its surface over it with the small title, on its timer, '
+        'not with the scroll', (tester) async {
       await pump(tester, page(large(subtitle: const Text('128 albums'))));
       final toolbar = toolbarHeight(tester);
       final title = tester.getRect(largeTitle('Library'));
@@ -266,28 +265,42 @@ void main() {
         tester,
         Offset(title.left + 4, toolbar - 3),
       );
-      // Not the bare page there, nor the bar's surface alone: the title,
-      // under the surface coming in.
+      // Not the bare page there, nor the bar's surface: the title, in a
+      // toolbar that is still bare.
       expect(inBand, isNot(_page));
       expect(inBand, isNot(_fill));
-      final band = await sampler.pixel(tester, const Offset(300, 20));
-      expect(band.r, greaterThan(_page.r));
-      expect(band, isNot(_fill));
+      expect(await sampler.pixel(tester, const Offset(300, 20)), _page);
       // The small title is not in yet: the large one has only begun.
       expect(smallTitleOpacity(tester), 0);
       // Below the toolbar the titles still stand on the bare page.
       expect(await sampler.pixel(tester, Offset(300, toolbar + 4)), _page);
 
-      // Once the title line is under, the toolbar is the bar's surface,
-      // and the small title is coming in.
+      // Once the title line is under, the small title is coming in, and
+      // the bar's surface with it.
       await scrollTo(tester, under - 6 + title.height + 2);
-      expect(await sampler.pixel(tester, const Offset(300, 20)), _fill);
       await tester.pump(const Duration(milliseconds: 60));
-      expect(smallTitleOpacity(tester), greaterThan(0));
-      // The fill is laid on once: the toolbar reads as the collapsed bar.
+      final coming = smallTitleOpacity(tester);
+      expect(coming, inExclusiveRange(0, 1));
+      final band = await sampler.pixel(tester, const Offset(300, 20));
+      expect(band.r, greaterThan(_page.r));
+      expect(band, isNot(_fill));
+      // There, however far the page has or has not gone since.
+      await settleTitle(tester);
+      expect(smallTitleOpacity(tester), 1);
+      expect(await sampler.pixel(tester, const Offset(300, 20)), _fill);
+      // All of the bar that shows, down to the hairline: nothing of the
+      // titles through it.
+      expect(await sampler.pixel(tester, Offset(300, toolbar - 3)), _fill);
       await scrollTo(tester, 400);
       expect(await sampler.pixel(tester, const Offset(300, 20)), _fill);
       expect(barHeight(tester) + topInset(tester), toolbar);
+
+      // And out again with the small title, on the way back.
+      await scrollTo(tester, 0);
+      await tester.pump(const Duration(milliseconds: 60));
+      expect(smallTitleOpacity(tester), inExclusiveRange(0, 1));
+      await settleTitle(tester);
+      expect(await sampler.pixel(tester, const Offset(300, 20)), _page);
     });
 
     testWidgets('the large title dissolves where it is as it goes under '
@@ -402,6 +415,7 @@ void main() {
         ),
       );
       await scrollTo(tester, 400);
+      await settleTitle(tester);
       expect(blurred(), isFalse);
       // Collapsed, the bar is its own surface: the picture has gone.
       expect(await sampler.pixel(tester, const Offset(300, 20)), _fill);
@@ -419,8 +433,9 @@ void main() {
           ),
         );
         await scrollTo(tester, 400);
+        await settleTitle(tester);
         // The picture is not kept behind the toolbar: what is there is the
-        // page, under the scroll edge.
+        // page, under the frosted bar.
         final sample = await sampler.pixel(tester, const Offset(300, 20));
         expect(sample.g, lessThan(.9));
       } finally {
@@ -562,6 +577,7 @@ void main() {
       expect(bottom.height, 44);
       await tester.tap(find.byKey(_bottom));
       expect(taps, 2);
+      await settleTitle(tester);
       // The surface reaches down behind it; the page is below.
       expect(await sampler.pixel(tester, Offset(300, toolbar + 20)), _fill);
       expect(await sampler.pixel(tester, Offset(300, toolbar + 60)), _page);
@@ -741,6 +757,7 @@ void main() {
       expect(rect().bottom, moreOrLessEquals(toolbar / 2));
       await scrollTo(tester, 400);
       expect(rect().bottom, lessThanOrEqualTo(0));
+      await settleTitle(tester);
       expect(await sampler.pixel(tester, const Offset(300, 20)), _fill);
     });
 
@@ -789,6 +806,7 @@ void main() {
 
         // Collapsed, the bar is its colour, opaque.
         await scrollTo(tester, 400);
+        await settleTitle(tester);
         expect(await sampler.pixel(tester, const Offset(200, 10)), _fill);
       } finally {
         debugDefaultTargetPlatformOverride = null;
@@ -796,89 +814,87 @@ void main() {
       }
     });
 
-    testWidgets("on Liquid Glass the scroll edge is the collapsed bar's "
-        'height and reaches below it', (tester) async {
-      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-      LiquidGlass.debugHasShaderFilters = true;
-      try {
-        await pump(tester, page(large(expandedHeight: 200)));
-        await scrollTo(tester, 600);
-        // A glass bar keeps iOS's height, with a margin above it.
-        final theme = themeOf(tester, bar());
-        final toolbar =
-            theme.layoutTheme.gap(GapSize.sm) + theme.appBarTheme.height!;
-        final edge = find.byType(LiquidGlassScrollEdge);
-        expect(edge, findsOneWidget);
-        // The collapsed bar (with the glass bar's margin above its
-        // toolbar), not the whole expanded box: only its top would show.
-        expect(
-          tester.getSize(edge).height,
-          inInclusiveRange(toolbar, toolbar + 12),
-        );
-        // Its fade below the bar is not cut off at the bar's edge.
-        final clip = tester.renderObject<RenderClipRect>(
-          find.ancestor(of: edge, matching: find.byType(ClipRect)).first,
-        );
-        expect(
-          clip.clipper!.getClip(clip.size).bottom,
-          greaterThan(toolbar + 20),
-        );
-      } finally {
-        debugDefaultTargetPlatformOverride = null;
-        LiquidGlass.debugHasShaderFilters = null;
-      }
-    });
-
-    testWidgets('on Liquid Glass nothing happens behind a large bar as it '
-        "collapses but the glass bar's own scroll edge, which comes in "
-        'with the scroll as the title goes under the toolbar and stays: no '
-        'frosted surface, no fill, no hairline', (tester) async {
+    testWidgets('on Liquid Glass a large bar is bare, its buttons on their '
+        'capsules, until the title is in the toolbar; then it is frosted '
+        'glass with a straight edge and no hairline, in and out with the '
+        'small title, and never the soft scroll edge', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       LiquidGlass.debugHasShaderFilters = true;
       try {
         for (final subtitle in [false, true]) {
           await pump(
             tester,
-            page(large(subtitle: subtitle ? const Text('128 albums') : null)),
+            page(
+              SliverAppBar.large(
+                title: const Text('Library'),
+                subtitle: subtitle ? const Text('128 albums') : null,
+                actions: [
+                  IconButton(
+                    icon: const Icon(PhosphorIconsRegular.bell),
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+            ),
           );
-          final edge = tester
-              .widget<LiquidGlassScrollEdge>(find.byType(LiquidGlassScrollEdge))
-              .visibility!;
-          // At rest the bar is bare: the titles on the page, nothing
-          // blurred.
-          expect(edge.value, 0);
+          expect(find.byType(LiquidGlassScrollEdge), findsNothing);
           expect(find.byType(ScrollEdgeBlur), findsNothing);
-          // No backdrop filter of the bar's own, ever.
-          expect(inBar(find.byType(FadingBackdrop)), findsNothing);
-          expect(inBar(find.byType(BackdropFilter)), findsNothing);
+          expect(inBar(find.byType(LiquidGlassBarGroup)), findsOneWidget);
+          // One filter, the frost, shown by the small title's own
+          // animation: at rest, nothing.
+          final frost = tester.widget<FadingBackdrop>(
+            inBar(find.byType(FadingBackdrop)),
+          );
+          final fill = _fillOf(tester);
+          expect(identical(frost.visibility, fill.visibility), isTrue);
+          expect(frost.visibility.value, 0);
+          expect(smallTitleOpacity(tester), 0);
+          // A tint of the bar colour, and no hairline on glass.
+          expect(fill.color.a, inExclusiveRange(.1, .5));
+          expect(fill.borderColor, isNull);
+          final backdrop = tester.renderObject<RenderBackdropFilter>(
+            inBar(find.byType(FadingBackdrop)),
+          );
+          expect(backdrop.enabled, isFalse);
 
-          final collapsed = tester.getRect(find.byType(LiquidGlassScrollEdge));
-          final expanded =
-              tester.getRect(find.byKey(_row)).top - collapsed.bottom;
+          final theme = themeOf(tester, bar());
+          final collapsed =
+              2 * theme.layoutTheme.gap(GapSize.sm) +
+              theme.appBarTheme.height! +
+              1;
+          final expanded = tester.getRect(find.byKey(_row)).top - collapsed;
           expect(expanded, greaterThan(30));
-          var last = 0.0;
-          for (var offset = 1.0; offset <= expanded + 40; offset++) {
+          // The scroll alone brings nothing in: only the small title's
+          // flip does, and the frost is as far along as the title is.
+          for (var offset = 2.0; offset <= expanded + 40; offset += 2) {
             await scrollTo(tester, offset);
-            final reason = 'at $offset of $expanded';
-            // Only ever in, with the scroll, and with no step.
-            expect(edge.value, greaterThanOrEqualTo(last), reason: reason);
-            expect(edge.value - last, lessThan(.15), reason: reason);
-            last = edge.value;
-            if (offset >= expanded) expect(edge.value, 1, reason: reason);
-            // The bar never fills.
             expect(
-              await sampler.pixel(tester, Offset(388, collapsed.bottom - 2)),
-              isNot(_fill),
-              reason: reason,
+              frost.visibility.value,
+              smallTitleOpacity(tester),
+              reason: 'at $offset of $expanded',
             );
           }
           await settleTitle(tester);
-          expect(find.byType(ScrollEdgeBlur), findsOneWidget);
+          expect(frost.visibility.value, 1);
           expect(smallTitleOpacity(tester), 1);
+          expect(backdrop.enabled, isTrue);
+          // Its edge is the bar's: cut straight where the bar ends, with
+          // nothing reaching below it.
+          final clip = tester.renderObject<RenderClipRect>(
+            find
+                .ancestor(
+                  of: find.byType(FadingBackdrop),
+                  matching: find.byType(ClipRect),
+                )
+                .first,
+          );
+          expect(clip.clipper!.getClip(clip.size).bottom, collapsed);
 
-          // And back, the same way.
+          // And back out, with the title.
           await scrollTo(tester, 0);
-          expect(edge.value, 0);
+          await settleTitle(tester);
+          expect(frost.visibility.value, 0);
+          expect(backdrop.enabled, isFalse);
           await tester.pumpWidget(const SizedBox.shrink());
         }
       } finally {
@@ -1190,9 +1206,11 @@ void main() {
       await scrollTo(tester, 0);
     });
 
-    testWidgets('on Liquid Glass the edge comes in with the scroll and is '
-        'gone at rest: one the page starts under and one with a row under '
-        'its toolbar too', (tester) async {
+    testWidgets('on Liquid Glass a bar with no title has only its soft '
+        'edge, which comes in with the scroll and is gone at rest: one the '
+        'page starts under and one with a row under its toolbar too', (
+      tester,
+    ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       LiquidGlass.debugHasShaderFilters = true;
       try {
@@ -1208,7 +1226,6 @@ void main() {
             tester,
             page(
               SliverAppBar(
-                title: const Text('Feed'),
                 overlapsContent: overlaps,
                 surfaceBehavior: behavior,
                 bottom: bottom ? const SizedBox(height: 40) : null,
@@ -1251,9 +1268,9 @@ void main() {
       }
     });
 
-    testWidgets('on Liquid Glass a plain bar that says always itself keeps '
-        'its edge at rest, laid over the page or not; a large one does '
-        'not', (tester) async {
+    testWidgets('on Liquid Glass a bar with no title that says always '
+        'itself keeps its edge at rest, laid over the page or not; the '
+        "theme's always is not asked", (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       LiquidGlass.debugHasShaderFilters = true;
       try {
@@ -1266,7 +1283,6 @@ void main() {
             tester,
             page(
               SliverAppBar(
-                title: const Text('Feed'),
                 overlapsContent: overlaps,
                 surfaceBehavior: AppBarSurfaceBehavior.always,
                 bottom: bottom ? const SizedBox(height: 40) : null,
@@ -1282,10 +1298,10 @@ void main() {
           expect(find.byType(ScrollEdgeBlur), findsOneWidget, reason: reason);
           await tester.pumpWidget(const SizedBox.shrink());
         }
-        // The theme's always is for a filled bar.
+        // The theme's always is for a bar's panel.
         await pump(
           tester,
-          page(const SliverAppBar(title: Text('Feed'))),
+          page(const SliverAppBar()),
           theme: ThemeData(
             appBarTheme: const AppBarTheme(
               surfaceBehavior: AppBarSurfaceBehavior.always,
@@ -1299,14 +1315,19 @@ void main() {
       }
     });
 
-    testWidgets('transparent: no fill, no hairline, no blur and no scrim, '
-        'the page as it is; as tall as a filled bar. With a scrim of the '
-        "app's own, that, behind the collapsed bar", (tester) async {
+    testWidgets('surfaceBuilder: no fill, no hairline and no blur of the '
+        "bar's own; a builder with nothing to show leaves the page as it "
+        "is, and what it builds is the collapsed bar's size, told how far "
+        'the page has scrolled in the frame it is drawn', (tester) async {
       await pump(tester, page(plain()));
       final filledRow = tester.getRect(find.byKey(_row)).top;
       await tester.pumpWidget(const SizedBox.shrink());
 
-      Widget dark({Widget? scrim, bool large = false}) => sampler.wrap(
+      final states = <AppBarSurfaceState>[];
+      Widget dark({
+        required AppBarSurfaceBuilder builder,
+        bool large = false,
+      }) => sampler.wrap(
         Scaffold(
           backgroundColor: const Color(0xff000000),
           body: CustomScrollView(
@@ -1315,14 +1336,12 @@ void main() {
               if (large)
                 SliverAppBar.large(
                   title: const SizedBox(width: 10, height: 30),
-                  variant: AppBarVariant.transparent,
-                  scrim: scrim,
+                  surfaceBuilder: builder,
                 )
               else
                 SliverAppBar(
                   title: const SizedBox.shrink(),
-                  variant: AppBarVariant.transparent,
-                  scrim: scrim,
+                  surfaceBuilder: builder,
                 ),
               const SliverToBoxAdapter(
                 child: SizedBox(key: _row, height: 3000),
@@ -1332,10 +1351,9 @@ void main() {
         ),
       );
 
-      await pump(tester, dark());
+      await pump(tester, dark(builder: (context, state) => null));
       expect(tester.getRect(find.byKey(_row)).top, filledRow);
       expect(inBar(find.byType(BackdropFilter)), findsNothing);
-      expect(find.byType(AppBarScrim), findsNothing);
       // At rest and scrolled, the page shows as it is, everywhere.
       final bottom = toolbarHeight(tester) + 1;
       for (final offset in [0.0, 400.0]) {
@@ -1348,14 +1366,26 @@ void main() {
       await scrollTo(tester, 0);
       await tester.pumpWidget(const SizedBox.shrink());
 
-      // The app's own scrim: any widget, the collapsed bar's size.
-      const white = ColoredBox(key: Key('scrim'), color: Color(0xffffffff));
-      await pump(tester, dark(scrim: white));
-      expect(find.byType(AppBarScrim), findsOneWidget);
+      // The app's own surface: any widget, the collapsed bar's size.
+      const white = ColoredBox(key: Key('surface'), color: Color(0xffffffff));
+      await pump(
+        tester,
+        dark(
+          builder: (context, state) {
+            states.add(state);
+            return white;
+          },
+        ),
+      );
       expect(
-        tester.getRect(find.byKey(const Key('scrim'))),
+        tester.getRect(find.byKey(const Key('surface'))),
         Rect.fromLTWH(0, 0, 390, bottom),
       );
+      expect(states.last.size, Size(390, bottom));
+      expect(states.last.scrollOffset, 0);
+      expect(states.last.scrolledUnder, 0);
+      expect(states.last.collapse, 1);
+      expect(states.last.inlineTitle, 1);
       expect(
         await sampler.pixel(tester, const Offset(200, 10)),
         const Color(0xffffffff),
@@ -1364,18 +1394,46 @@ void main() {
         await sampler.pixel(tester, Offset(200, bottom + 2)),
         const Color(0xff000000),
       );
+      // One frame: the builder has run for where the page is now, and goes
+      // on being told, far past the bar.
+      controller.jumpTo(16);
+      await tester.pump();
+      expect(states.last.scrollOffset, 16);
+      expect(states.last.scrolledUnder, .5);
+      controller.jumpTo(700);
+      await tester.pump();
+      expect(states.last.scrollOffset, 700);
+      expect(states.last.scrolledUnder, 1);
+      await scrollTo(tester, 0);
       await tester.pumpWidget(const SizedBox.shrink());
 
-      // Under a large title it comes in as the title goes under the
-      // toolbar, and is the collapsed bar's size, not the expanded one's.
-      await pump(tester, dark(scrim: white, large: true));
+      // Under a large title it is the collapsed bar's size, not the
+      // expanded one's, and is told how far the bar has collapsed and how
+      // much of the small title shows.
+      states.clear();
+      await pump(
+        tester,
+        dark(
+          large: true,
+          builder: (context, state) {
+            states.add(state);
+            return state.inlineTitle > 0
+                ? Opacity(opacity: state.inlineTitle, child: white)
+                : null;
+          },
+        ),
+      );
+      expect(states.last.collapse, 0);
+      expect(states.last.inlineTitle, 0);
       expect(
         await sampler.pixel(tester, const Offset(200, 10)),
         const Color(0xff000000),
       );
-      expect(tester.getSize(find.byKey(const Key('scrim'))).height, bottom);
       await scrollTo(tester, 400);
-      await tester.pump();
+      expect(states.last.collapse, 1);
+      await settleTitle(tester);
+      expect(states.last.inlineTitle, 1);
+      expect(tester.getSize(find.byKey(const Key('surface'))).height, bottom);
       expect(
         await sampler.pixel(tester, const Offset(200, 10)),
         const Color(0xffffffff),
@@ -1518,4 +1576,25 @@ class _CountingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CountingPainter oldDelegate) => false;
+}
+
+/// The fill of a sliver bar's panel: a private widget's colour, hairline
+/// and visibility.
+({Color color, Color? borderColor, Animation<double>? visibility}) _fillOf(
+  WidgetTester tester,
+) {
+  final dynamic fill = tester.widget(
+    find.byWidgetPredicate(
+      (widget) => '${widget.runtimeType}' == '_SliverBarFill',
+    ),
+  );
+  final (color, border, visibility) = (
+    // ignore: avoid_dynamic_calls
+    fill.color as Color,
+    // ignore: avoid_dynamic_calls
+    fill.borderColor as Color?,
+    // ignore: avoid_dynamic_calls
+    fill.visibility as Animation<double>?,
+  );
+  return (color: color, borderColor: border, visibility: visibility);
 }

@@ -2,10 +2,11 @@ import 'package:example/docs/phone_frame.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// A large bar over a photograph, filled and on Liquid Glass. The picture
-/// goes with the page; collapsed, the filled bar is its surface and ends
-/// on its hairline, and the glass bar has no fill: the page under it is
-/// blurred and faded into the page colour.
+/// A large bar over a photograph, una's own and on Liquid Glass. Both are
+/// bare at first: only their buttons, over the picture, which goes with the
+/// page. When the title is in the toolbar the bar takes its surface: una's
+/// own its colour and hairline, the glass bar frosted glass with a
+/// straight edge.
 class SliverAppBarLiquidGlassExample extends StatelessWidget {
   const SliverAppBarLiquidGlassExample({super.key});
 
@@ -16,7 +17,7 @@ class SliverAppBarLiquidGlassExample extends StatelessWidget {
       runSpacing: 24,
       alignment: WrapAlignment.center,
       children: [
-        _Screen(label: 'Filled', liquidGlass: LiquidGlassMode.never),
+        _Screen(label: 'Una\'s own', liquidGlass: LiquidGlassMode.never),
         _Screen(label: 'Liquid Glass', liquidGlass: LiquidGlassMode.always),
       ],
     );
@@ -32,7 +33,6 @@ class _Screen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final page = theme.colorScheme.background;
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
@@ -49,9 +49,13 @@ class _Screen extends StatelessWidget {
                 SliverAppBar.large(
                   liquidGlass: liquidGlass,
                   title: const Text('Summit Stage'),
-                  subtitle: const Text('Three nights in the mountains'),
+                  subtitle: const Text(
+                    'Three nights in the mountains',
+                    style: TextStyle(color: Color(0xd9ffffff)),
+                  ),
+                  largeTitleStyle: const TextStyle(color: Color(0xffffffff)),
                   expandedHeight: 200,
-                  // The picture, and the app's own ground for the titles.
+                  // The picture, and the app's own shade for the white titles.
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
@@ -59,13 +63,13 @@ class _Screen extends StatelessWidget {
                         'assets/images/photo_summit_stage.jpg',
                         fit: BoxFit.cover,
                       ),
-                      DecoratedBox(
+                      const DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [page.withValues(alpha: 0), page],
-                            stops: const [.45, 1],
+                            colors: [Color(0x00000000), Color(0x99000000)],
+                            stops: [.45, 1],
                           ),
                         ),
                       ),

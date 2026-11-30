@@ -593,9 +593,10 @@ class LiquidGlassBarGroup extends StatelessWidget {
   }
 }
 
-/// The top edge of a page under a Liquid Glass bar: the content scrolled
-/// under it blurred and faded into the page colour, as iOS 26 softens a
-/// scroll edge.
+/// The top edge of a page under a Liquid Glass bar with no title — only
+/// its buttons, on their capsules: the content scrolled under it blurred
+/// and faded into the page colour, as iOS 26 softens a scroll edge. (A bar
+/// with a title stands on a frosted panel instead; see `AppBar`.)
 ///
 /// It is soft: strongest at the screen's edge and graded over the whole of
 /// the box it is given — the bar: its status bar, its toolbar and any row

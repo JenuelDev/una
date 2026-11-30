@@ -207,8 +207,11 @@ The example app is the component library, at
   `PageContainer`, `ThemeData.layoutTheme`; `Scaffold` (bars over the body,
   `drawer`, `endDrawer`, `banner`, `footer`, `bottomSheet`,
   `floatingActionButton`, `Scaffold.withDrawerOf`); `AppBar`
-  (`AppBarVariant.transparent` with a `scrim` of the app's own,
-  `AppBar.usesLiquidGlass`), `SliverAppBar`, `SliverAppBar.large`,
+  (`translucent` and `AppBarTheme.translucent`: frosted or opaque, on
+  una's own bar and on Liquid Glass; `surfaceBuilder`, a background of the
+  app's own built from an `AppBarSurfaceState`; `AppBar.usesLiquidGlass`),
+  `SliverAppBar`, `SliverAppBar.large` (bare until its title is in the
+  toolbar; `largeTitleStyle`),
   `BackButton`, `CloseButton`, `FloatingActionButton`, `Toolbar`,
   `ListDetailLayout`, `OverlayInsets`.
 - **Navigation**: `NavigationScaffold` (`layout`: `NavigationLayout.auto`,

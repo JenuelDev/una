@@ -95,7 +95,7 @@ ThemeData(
 
 | una | On Liquid Glass |
 | --- | --- |
-| `AppBar` (phone and tablet) | No fill, no hairline; the content under it is blurred more the nearer the top and faded into the page, a little past the bar. A leading button and the actions sit on glass capsules (round buttons, no clip, so a badge hangs over the edge); a logo or title stands bare. A desktop top bar stays solid unless `AppBarTheme(liquidGlass: LiquidGlassMode.always)`. |
+| `AppBar` (phone and tablet) | A leading button and the actions sit on glass capsules (round buttons, no clip, so a badge hangs over the edge); a logo or title stands bare. No hairline. With a title the bar is frosted glass with a straight lower edge (`translucent: false`: the bar colour, opaque). With no title it is only the capsules, and the content under them is blurred more the nearer the top and faded into the page, a little past the bar, once the page scrolls. A `SliverAppBar.large` is bare until its title is in the toolbar. A desktop top bar stays una's own unless `AppBarTheme(liquidGlass: LiquidGlassMode.always)`. |
 | `BottomNavigationBar` (floating, with a selection) | The package's `GlassTabBar.bottom`: a lens slides between tabs; `action` floats beside the tabs on its own capsule. |
 | `Toolbar` and a docked bottom bar | No slab: the page under them blurred and faded into the page colour from the bottom up, the controls standing on it (without shader filters, solid with a hairline). A floating `Toolbar` is a glass capsule. |
 | `NavigationScaffold`'s rail | Glass material, una layout. |
@@ -118,12 +118,11 @@ The full material needs Impeller's shader filters (iOS, macOS, Android).
 On the web and Skia the package draws its `standard` tier by itself (blur,
 rim, highlights, no refraction), and una adjusts:
 
-- A top bar that would be Liquid Glass is solid: the bar colour, opaque,
-  with its hairline, no scroll edge and no capsules; a `SliverAppBar.large`
-  keeps its toolbar filled and its picture starts below it.
-  `LiquidGlassTheme(webScrollEdge: true)`, or the bar's own
-  `liquidGlass: LiquidGlassMode.always`, keeps the soft edge, at the cost
-  of a snapshot of the page under the bar every frame.
+- A top bar that would be Liquid Glass is solid: una's own bar, its colour
+  opaque, with its hairline and no capsules.
+  `LiquidGlassTheme(webScrollEdge: true)`, or `LiquidGlassMode.always`
+  from the bar or the app, keeps the glass; the soft edge of a bar with no
+  title then costs a snapshot of the page under the bar every frame.
 - The presets' invisible 0.6 blur is dropped, so it costs no backdrop pass.
 - Overlays are made legible: a stronger blur, a whitened body and una's
   hairline edge (the package's `frost`, which iOS uses for that, is

@@ -3,6 +3,7 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
+import 'package:una/src/components/app_bar_surface.dart';
 import 'package:una/src/components/back_button.dart';
 import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/components/button.dart';
@@ -24,25 +25,26 @@ import 'package:una/src/utils/backdrop.dart';
 // The parts `AppBar` and `SliverAppBar` are both made of: the toolbar row,
 // the bar's surface, and the leading button a bar shows by itself. Internal.
 
-/// How a bar at the top of the page is drawn.
+/// How a bar at the top of the page is drawn. What it stands on is
+/// decided after it ([appBarSurfaceSpec]).
 enum AppBarMaterial {
-  /// una's own bar: the style's bar colour, over its glass filter where
-  /// the colour is translucent, with a hairline under it.
+  /// una's own bar: a panel of the bar colour — opaque, or translucent
+  /// over the style's glass filter — with a hairline under it, and bare
+  /// (ghost) buttons.
   frosted,
 
-  /// Liquid Glass: no fill and no hairline, the page under the bar blurred
-  /// and faded into the page colour (`LiquidGlassScrollEdge`), the buttons
-  /// on glass capsules.
+  /// Liquid Glass: the buttons on glass capsules, over a frosted panel
+  /// with no hairline, an opaque one, or — a bar with no title — the soft
+  /// scroll edge (`LiquidGlassScrollEdge`).
   liquid,
 
   /// A bar that would be Liquid Glass where the renderer has no shader
-  /// filters (every browser), by default: the bar colour at full opacity,
-  /// with its hairline, no blur and no capsules, shown at rest too. The
-  /// scroll edge needs a graduated blur, which only shader filters draw in
-  /// one pass; una draws it there too, from a snapshot, at the cost of a
-  /// snapshot of the page every frame, when the theme asks for it (see
-  /// `LiquidGlassTheme.webScrollEdge`) or the glass is asked for outright
-  /// (`LiquidGlassMode.always`).
+  /// filters (every browser), by default: una's own bar, opaque, with its
+  /// hairline and no capsules. The scroll edge needs a graduated blur,
+  /// which only shader filters draw in one pass; una draws it there too,
+  /// from a snapshot, at the cost of a snapshot of the page every frame,
+  /// when the theme asks for it (see `LiquidGlassTheme.webScrollEdge`) or
+  /// the glass is asked for outright (`LiquidGlassMode.always`).
   solid,
 }
 
@@ -81,17 +83,181 @@ AppBarMaterial appBarMaterial(BuildContext context, LiquidGlassMode? mode) {
 bool appBarUsesLiquidGlass(BuildContext context, LiquidGlassMode? mode) =>
     appBarMaterial(context, mode) == AppBarMaterial.liquid;
 
-/// Whether a bar that asks for [variant] — or leaves it to its theme — is
-/// drawn transparent in [context]: no fill, no hairline, no blur. Never a
-/// bar of Liquid Glass ([liquid]), which has its capsules and scroll edge.
-bool appBarIsTransparent(
+/// What a bar stands on.
+enum AppBarSurfaceKind {
+  /// A panel with a straight lower edge: the bar's colour, opaque, or a
+  /// tint of it over the blurred page; una's own has a hairline under it.
+  panel,
+
+  /// Liquid Glass's soft scroll edge (`LiquidGlassScrollEdge`): the page
+  /// under the bar blurred and faded into the page colour, with no edge of
+  /// its own. A bar of Liquid Glass with no title has it.
+  edge,
+
+  /// Whatever the app builds (`AppBar.surfaceBuilder`), or nothing.
+  custom,
+}
+
+/// What a bar stands on in one place, resolved from its material, whether
+/// it is translucent and whether it has a title (see [appBarSurfaceSpec]).
+@immutable
+class AppBarSurfaceSpec {
+  /// A panel of [color], with [blur] and [saturation] of what is behind it
+  /// and a hairline of [borderColor] under it.
+  const AppBarSurfaceSpec.panel({
+    required this.color,
+    this.borderColor,
+    this.blur = 0,
+    this.saturation = 1,
+  }) : kind = AppBarSurfaceKind.panel;
+
+  /// The soft scroll edge of Liquid Glass, fading into [color].
+  const AppBarSurfaceSpec.edge({required this.color})
+    : kind = AppBarSurfaceKind.edge,
+      borderColor = null,
+      blur = 0,
+      saturation = 1;
+
+  /// The app's own surface.
+  const AppBarSurfaceSpec.custom()
+    : kind = AppBarSurfaceKind.custom,
+      color = const Color(0x00000000),
+      borderColor = null,
+      blur = 0,
+      saturation = 1;
+
+  /// Which of the three it is.
+  final AppBarSurfaceKind kind;
+
+  /// A panel's fill; the page colour an edge fades into.
+  final Color color;
+
+  /// The colour of the hairline under a panel; null for none.
+  final Color? borderColor;
+
+  /// The sigma of the blur of what is behind a panel; 0 for none.
+  final double blur;
+
+  /// How much what is behind a panel is saturated.
+  final double saturation;
+
+  /// Whether it is a panel.
+  bool get isPanel => kind == AppBarSurfaceKind.panel;
+
+  /// Whether it is a panel nothing shows through.
+  bool get isOpaque => isPanel && color.a >= 1;
+}
+
+/// The sigma of the blur of a frosted bar of Liquid Glass, and of una's
+/// own translucent bar in a style that names none.
+const _frostSigma = 20.0;
+
+/// The tint over the blur of a frosted bar of Liquid Glass: iOS's
+/// scroll-under surface as `liquid_glass_widgets` draws it.
+const _frostTintLight = Color(0x38ffffff);
+const _frostTintDark = Color(0x4d1c1c1e);
+
+/// How much of its colour una's own bar keeps when it is asked to be
+/// translucent in a style whose bar colour is opaque.
+const _translucentOpacity = .8;
+
+/// What a bar of [material] stands on in [context].
+///
+/// - [custom] (the bar has a `surfaceBuilder`): the app's own, whatever
+///   else is said.
+/// - Liquid Glass, translucent: with a title ([titled]) a frosted panel
+///   with a straight edge and no hairline; with none, the soft scroll edge.
+/// - Liquid Glass, not translucent: the bar colour, opaque, no hairline.
+/// - una's own bar, translucent: the bar colour as the theme has it (or at
+///   80 % where the style's is opaque) over the blurred page, with a
+///   hairline.
+/// - una's own bar, not translucent: the bar colour, opaque, with a
+///   hairline. So is a bar that would be glass where it cannot be afforded
+///   ([AppBarMaterial.solid]), whatever [translucent] says.
+///
+/// [translucent] is the bar's own answer, over the theme's
+/// (`AppBarTheme.translucent`); with neither, glass is translucent and
+/// una's own bar is where its colour is.
+AppBarSurfaceSpec appBarSurfaceSpec(
+  BuildContext context, {
+  required AppBarMaterial material,
+  required bool titled,
+  bool custom = false,
+  bool? translucent,
+  Color? backgroundColor,
+  bool showBorder = true,
+}) {
+  if (custom) return const AppBarSurfaceSpec.custom();
+  final theme = Theme.of(context);
+  final bar = theme.appBarTheme;
+  final scheme = theme.colorScheme;
+  final fill = backgroundColor ?? bar.backgroundColor ?? scheme.card;
+  final liquid = material == AppBarMaterial.liquid;
+  final seeThrough =
+      material != AppBarMaterial.solid &&
+      (translucent ?? bar.translucent ?? (liquid || fill.a < 1));
+  if (liquid) {
+    if (!seeThrough) {
+      return AppBarSurfaceSpec.panel(color: fill.withValues(alpha: 1));
+    }
+    if (!titled) return AppBarSurfaceSpec.edge(color: scheme.background);
+    final tint = theme.brightness == Brightness.dark
+        ? _frostTintDark
+        : _frostTintLight;
+    return AppBarSurfaceSpec.panel(
+      color: theme.liquidGlass.tintFromColorScheme
+          ? fill.withValues(alpha: tint.a)
+          : tint,
+      blur: _frostSigma,
+    );
+  }
+  final border = showBorder ? bar.borderColor ?? scheme.border : null;
+  if (!seeThrough) {
+    return AppBarSurfaceSpec.panel(
+      color: fill.withValues(alpha: 1),
+      borderColor: border,
+    );
+  }
+  // The style's own glass where it has one for its bars; a bar asked to be
+  // translucent in a style with none is given one.
+  final themed = (bar.blur ?? 0) > 0;
+  final styleBlur = theme.style.glassBlur;
+  return AppBarSurfaceSpec.panel(
+    color: fill.a < 1 ? fill : fill.withValues(alpha: _translucentOpacity),
+    borderColor: border,
+    blur: themed
+        ? bar.blur!
+        : styleBlur > 0
+        ? styleBlur
+        : _frostSigma,
+    saturation: themed ? bar.saturation ?? 1 : theme.style.glassSaturation,
+  );
+}
+
+/// When a bar standing on [spec] shows it: [own] is the bar's own answer.
+///
+/// A panel asks the bar, then the theme, and is always there otherwise.
+/// The soft edge of Liquid Glass shows once the page has scrolled under
+/// it, as on iOS, whatever the theme says — at the top it would only blur
+/// the page's own first lines, or the picture the page starts with —
+/// unless the bar says always itself: the page knows it put a picture
+/// under its buttons, the theme cannot. An app's own surface is the app's
+/// to show or hide.
+AppBarSurfaceBehavior appBarSurfaceBehavior(
   BuildContext context,
-  AppBarVariant? variant, {
-  required bool liquid,
-}) =>
-    !liquid &&
-    (variant ?? Theme.of(context).appBarTheme.variant) ==
-        AppBarVariant.transparent;
+  AppBarSurfaceSpec spec,
+  AppBarSurfaceBehavior? own,
+) => switch (spec.kind) {
+  AppBarSurfaceKind.custom => AppBarSurfaceBehavior.always,
+  AppBarSurfaceKind.edge =>
+    own == AppBarSurfaceBehavior.always
+        ? AppBarSurfaceBehavior.always
+        : AppBarSurfaceBehavior.whenScrolled,
+  AppBarSurfaceKind.panel =>
+    own ??
+        Theme.of(context).appBarTheme.surfaceBehavior ??
+        AppBarSurfaceBehavior.always,
+};
 
 /// The space above a primary bar's toolbar in [context]: the status bar,
 /// or — where there is none (a browser, a desktop window, a phone frame in
@@ -107,6 +273,14 @@ double appBarTopInset(BuildContext context, {required bool liquid}) {
   if (!liquid) return 0;
   return Theme.of(context).layoutTheme.gap(GapSize.sm);
 }
+
+/// The space under a bar's toolbar in [context]: the small gap under the
+/// capsules of a bar of Liquid Glass, which are as tall as its toolbar and
+/// would otherwise meet the straight lower edge of the bar's panel, or the
+/// row under them. una's own bar has the room inside its toolbar (see
+/// [appBarStyleHeight]).
+double appBarBottomInset(BuildContext context, {required bool liquid}) =>
+    liquid ? Theme.of(context).layoutTheme.gap(GapSize.sm) : 0;
 
 /// The constraints a `Scaffold` lays its app bar out with: the screen's
 /// width, and how far the scaffold's banner reaches below the bar
@@ -477,63 +651,41 @@ double appBarToolbarHeight(BuildContext context, double height) {
   return math.max(height, line.ceilToDouble());
 }
 
-/// The surface of a bar: its fill over the blurred page, and the hairline
-/// under it.
+/// A bar's content on what it stands on ([spec]): a panel, the soft scroll
+/// edge of Liquid Glass, or the app's own surface.
 ///
-/// With a [visibility], the whole surface — fill, hairline and blur — is
-/// shown by that much, from 0 (a bare bar: only the content) to 1. It
-/// follows the animation at paint time: nothing is rebuilt while it runs.
+/// With a [visibility], a panel or an edge is shown by that much, from 0
+/// (a bare bar: only the content) to 1. It follows the animation at paint
+/// time: nothing is rebuilt while it runs.
 class AppBarSurface extends StatelessWidget {
   /// Creates the surface of a bar around [child].
   const AppBarSurface({
     required this.child,
-    required this.color,
-    this.borderColor,
-    this.blur = 0,
-    this.saturation = 1,
+    required this.spec,
+    this.reserveHairline = true,
     this.padding = EdgeInsets.zero,
     this.visibility,
-    this.liquid = false,
-    this.transparent = false,
-    this.scrim,
+    this.custom,
     this.edgeBelow = 0,
     super.key,
   });
 
-  /// Whether the bar is transparent: no fill, no hairline and no blur,
-  /// only its [scrim], if it has one, behind the content.
-  final bool transparent;
+  /// What the bar stands on.
+  final AppBarSurfaceSpec spec;
 
-  /// What a [transparent] bar's content stands on, filling the bar's box
-  /// behind it: nothing unless the app gives the bar something.
-  final Widget? scrim;
+  /// The app's own surface, for [AppBarSurfaceKind.custom].
+  final Widget? custom;
 
-  /// Whether the bar is Liquid Glass: no fill and no hairline, only the
-  /// page under it blurred and faded into the page colour at the screen's
-  /// edge, less down the bar and gone a little below it (see
-  /// `LiquidGlassScrollEdge`), so the bar has no edge of its own.
-  final bool liquid;
+  /// Whether a point is kept under the content for the hairline, drawn or
+  /// not, so the bar is as tall whatever it stands on.
+  final bool reserveHairline;
 
   /// How far past the bar's own box its scroll edge reaches on Liquid
-  /// Glass, or the [scrim] of a transparent bar: a scaffold's banner under
-  /// the bar.
+  /// Glass, or the app's own surface: a scaffold's banner under the bar.
   final double edgeBelow;
 
   /// The bar's content.
   final Widget child;
-
-  /// The fill.
-  final Color color;
-
-  /// The colour of the hairline under the bar; null for none. The hairline
-  /// is added below the content, not laid over it.
-  final Color? borderColor;
-
-  /// The sigma of the blur of what is behind the bar.
-  final double blur;
-
-  /// How much what is behind the bar is saturated.
-  final double saturation;
 
   /// Padding between the surface's edge and the content: the status bar.
   final EdgeInsets padding;
@@ -543,101 +695,199 @@ class AppBarSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final border = borderColor;
     final visibility = this.visibility;
-    if (liquid || transparent) {
-      final theme = Theme.of(context);
-      return Stack(
-        // The scroll edge reaches below the bar.
-        clipBehavior: Clip.none,
-        children: [
-          if (liquid)
-            Positioned(
-              left: 0,
-              top: 0,
-              right: 0,
-              bottom: -edgeBelow,
-              child: LiquidGlassScrollEdge(
-                color: theme.colorScheme.background,
-                visibility: visibility,
-              ),
-            )
-          else if (scrim case final scrim?)
-            Positioned(
-              left: 0,
-              top: 0,
-              right: 0,
-              bottom: -edgeBelow,
-              child: AppBarScrim(visibility: visibility, child: scrim),
-            ),
-          Padding(
-            // The hairline's point, as the frosted bar reserves it, so the
-            // bar is as tall either way.
-            padding: padding + EdgeInsets.only(bottom: border == null ? 0 : 1),
-            child: child,
+    final behind = switch (spec.kind) {
+      AppBarSurfaceKind.panel => AppBarPanel(
+        spec: spec,
+        visibility: visibility,
+      ),
+      AppBarSurfaceKind.edge => LiquidGlassScrollEdge(
+        color: spec.color,
+        visibility: visibility,
+      ),
+      AppBarSurfaceKind.custom => custom,
+    };
+    return Stack(
+      // The scroll edge reaches below the bar.
+      clipBehavior: Clip.none,
+      children: [
+        if (behind != null)
+          Positioned(
+            left: 0,
+            top: 0,
+            right: 0,
+            bottom: spec.isPanel ? 0 : -edgeBelow,
+            child: behind,
           ),
-        ],
-      );
-    }
-    if (visibility == null) {
-      return Backdrop(
-        blur: blur,
-        saturation: saturation,
-        child: Container(
-          padding: padding,
-          decoration: BoxDecoration(
-            color: color,
-            border: border == null
-                ? null
-                : Border(bottom: BorderSide(color: border)),
-          ),
+        Padding(
+          // The hairline is added to the height rather than taken from
+          // it, so a 64-point bar has 64 points for its content.
+          padding: padding + EdgeInsets.only(bottom: reserveHairline ? 1 : 0),
           child: child,
         ),
-      );
-    }
-    Widget surface = _FadingFill(
-      visibility: visibility,
-      color: color,
-      borderColor: border,
-      child: Padding(
-        // The hairline's point, as a `Container` would reserve it.
-        padding: padding + EdgeInsets.only(bottom: border == null ? 0 : 1),
-        child: child,
-      ),
+      ],
     );
-    final filter = Backdrop.filterFor(blur: blur, saturation: saturation);
-    if (filter != null) {
-      surface = ClipRect(
-        child: FadingBackdrop(
-          visibility: visibility,
-          filter: filter,
-          child: surface,
-        ),
-      );
-    }
-    return surface;
   }
 }
 
-/// The scrim an app gives a transparent bar, behind the bar's content:
-/// [child], which takes no touches, shown by [visibility].
-class AppBarScrim extends StatelessWidget {
-  /// Creates the scrim of a bar from [child], shown by [visibility].
-  const AppBarScrim({required this.child, this.visibility, super.key});
+/// A bar's panel, filling its box: the fill of [spec] over its blur of
+/// what is behind, and its hairline along the bottom, shown by
+/// [visibility].
+class AppBarPanel extends StatelessWidget {
+  /// Creates a panel from [spec].
+  const AppBarPanel({required this.spec, this.visibility, super.key});
 
-  /// How much of the scrim shows, from 0 to 1. Null is all of it, always.
+  /// The panel's fill, blur and hairline.
+  final AppBarSurfaceSpec spec;
+
+  /// How much of the panel shows, from 0 to 1. Null is all of it, always.
   final Animation<double>? visibility;
 
-  /// The app's widget: a gradient, a wash, anything.
-  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final visibility = this.visibility;
+    final Widget fill = _FadingFill(
+      visibility: visibility ?? kAlwaysCompleteAnimation,
+      color: spec.color,
+      borderColor: spec.borderColor,
+      child: const SizedBox.expand(),
+    );
+    final filter = Backdrop.filterFor(
+      blur: spec.blur,
+      saturation: spec.saturation,
+    );
+    if (filter == null) return fill;
+    return ClipRect(
+      child: visibility == null
+          ? BackdropFilter(filter: filter, child: fill)
+          // Not an opacity around a filter: the filter's own result is
+          // faded.
+          : FadingBackdrop(visibility: visibility, filter: filter, child: fill),
+    );
+  }
+}
+
+/// The app's own surface under a bar: [builder]'s widget, which takes no
+/// touches, built again whenever [listenable] says that what [stateOf]
+/// answers has changed.
+///
+/// It is built during layout, as a `LayoutBuilder`'s child is, so a
+/// `SliverAppBar`, which learns where it is in its own layout, shows the
+/// surface for the frame being drawn rather than the one before.
+class AppBarCustomSurface extends StatelessWidget {
+  /// Creates the app's surface under a bar.
+  const AppBarCustomSurface({
+    required this.builder,
+    required this.listenable,
+    required this.stateOf,
+    super.key,
+  });
+
+  /// The app's builder.
+  final AppBarSurfaceBuilder builder;
+
+  /// What tells that the bar's state has changed.
+  final Listenable listenable;
+
+  /// The bar's state, for a surface of the given size.
+  final AppBarSurfaceState Function(Size size) stateOf;
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
-    child: switch (visibility) {
-      null => child,
-      final visibility => FadeTransition(opacity: visibility, child: child),
-    },
+    child: _SurfaceBuilder(
+      surfaceBuilder: builder,
+      listenable: listenable,
+      stateOf: stateOf,
+    ),
   );
+}
+
+class _SurfaceBuilder extends AbstractLayoutBuilder<AppBarSurfaceState> {
+  const _SurfaceBuilder({
+    required this.surfaceBuilder,
+    required this.listenable,
+    required this.stateOf,
+  });
+
+  final AppBarSurfaceBuilder surfaceBuilder;
+  final Listenable listenable;
+  final AppBarSurfaceState Function(Size size) stateOf;
+
+  @override
+  Widget Function(BuildContext context, AppBarSurfaceState state) get builder =>
+      (context, state) =>
+          surfaceBuilder(context, state) ?? const SizedBox.shrink();
+
+  @override
+  _RenderSurfaceBuilder createRenderObject(BuildContext context) =>
+      _RenderSurfaceBuilder(listenable, stateOf);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderSurfaceBuilder renderObject,
+  ) {
+    renderObject
+      ..listenable = listenable
+      ..stateOf = stateOf;
+  }
+}
+
+class _RenderSurfaceBuilder extends RenderBox
+    with
+        RenderObjectWithChildMixin<RenderBox>,
+        RenderObjectWithLayoutCallbackMixin,
+        RenderAbstractLayoutBuilderMixin<AppBarSurfaceState, RenderBox> {
+  _RenderSurfaceBuilder(this._listenable, this._stateOf);
+
+  Listenable get listenable => _listenable;
+  Listenable _listenable;
+  set listenable(Listenable value) {
+    if (identical(value, _listenable)) return;
+    if (attached) _listenable.removeListener(markNeedsLayout);
+    _listenable = value;
+    if (attached) _listenable.addListener(markNeedsLayout);
+    markNeedsLayout();
+  }
+
+  AppBarSurfaceState Function(Size size) get stateOf => _stateOf;
+  AppBarSurfaceState Function(Size size) _stateOf;
+  set stateOf(AppBarSurfaceState Function(Size size) value) {
+    if (value == _stateOf) return;
+    _stateOf = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _listenable.addListener(markNeedsLayout);
+  }
+
+  @override
+  void detach() {
+    _listenable.removeListener(markNeedsLayout);
+    super.detach();
+  }
+
+  @override
+  AppBarSurfaceState get layoutInfo => _stateOf(constraints.biggest);
+
+  @override
+  void performLayout() {
+    runLayoutCallback();
+    size = constraints.biggest;
+    child?.layout(BoxConstraints.tight(size));
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      child?.hitTest(result, position: position) ?? false;
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    if (child case final child?) context.paintChild(child, offset);
+  }
 }
 
 /// A fill and a hairline under it, shown by [visibility].
@@ -709,6 +959,11 @@ class _RenderFadingFill extends RenderProxyBox {
     _visibility.removeListener(markNeedsPaint);
     super.detach();
   }
+
+  // A bar that shows its panel is in the way of what is under it, as a
+  // filled box is.
+  @override
+  bool hitTestSelf(Offset position) => _visibility.value > 0;
 
   @override
   void paint(PaintingContext context, Offset offset) {
