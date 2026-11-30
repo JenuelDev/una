@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/src/utils/scroll_edge_profile.dart';
 
@@ -48,66 +47,20 @@ void main() {
           taller.blurAt(share * taller.extent),
           moreOrLessEquals(profile.blurAt(share * profile.extent)),
         );
-        expect(
-          taller.veilAt(share * taller.extent),
-          moreOrLessEquals(profile.veilAt(share * profile.extent)),
-        );
       }
     });
 
-    test("the veil is the package's soft curve: the page colour, opaque "
-        "at the screen's edge, a third of it half way and a long faint "
-        'tail that ends before the edge does', () {
-      final extent = profile.extent;
-      expect(profile.veilAt(0), 1);
-      expect(profile.veilAt(.15 * extent), moreOrLessEquals(.7));
-      expect(profile.veilAt(.45 * extent), moreOrLessEquals(.3));
-      expect(profile.veilAt(.75 * extent), moreOrLessEquals(.04));
-      expect(profile.veilAt(.92 * extent), moreOrLessEquals(0));
-      expect(profile.veilAt(extent), 0);
-      // Behind the toolbar the page shows through it.
-      expect(profile.veilAt(status + 22), lessThan(.15));
-      var last = profile.veilAt(0);
-      for (var y = 0.0; y <= extent; y += .5) {
-        final now = profile.veilAt(y);
-        expect(now, lessThanOrEqualTo(last + 1e-9), reason: 'at $y');
-        expect(last - now, lessThan(.02), reason: 'a step at $y');
-        last = now;
-      }
-    });
-
-    test("its stops are in order, with the veil's corners among them, so "
-        'a gradient through them is the curve', () {
+    test('its stops are even and in order, so a gradient through them '
+        'is the curve', () {
       final stops = profile.stops(samples: 24);
+      expect(stops, hasLength(25));
       expect(stops.first, 0);
       expect(stops.last, 1);
       for (var i = 1; i < stops.length; i++) {
-        expect(stops[i], greaterThan(stops[i - 1]));
+        expect(stops[i] - stops[i - 1], moreOrLessEquals(1 / 24));
       }
-      expect(stops, containsAll(<double>[.15, .45, .75, .92]));
       expect(const ScrollEdgeProfile.soft(extent: 0).stops(), [0, 1]);
       expect(const ScrollEdgeProfile.soft(extent: 0).blurAt(0), 0);
-    });
-  });
-
-  group('ScrollEdgeVeilPainter', () {
-    test('repaints for what it paints', () {
-      ScrollEdgeVeilPainter painter({
-        Color color = const Color(0xffffffff),
-        double opacity = 1,
-        bool fromBottom = false,
-      }) => ScrollEdgeVeilPainter(
-        color: color,
-        opacity: opacity,
-        fromBottom: fromBottom,
-      );
-      expect(painter().shouldRepaint(painter()), isFalse);
-      expect(painter().shouldRepaint(painter(opacity: .5)), isTrue);
-      expect(painter().shouldRepaint(painter(fromBottom: true)), isTrue);
-      expect(
-        painter().shouldRepaint(painter(color: const Color(0xff000000))),
-        isTrue,
-      );
     });
   });
 }

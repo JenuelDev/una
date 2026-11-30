@@ -38,7 +38,10 @@ import 'package:una/src/utils/system_overlay_style.dart';
 /// **The plain bar** looks like an `AppBar`. [pinned], the default, keeps it
 /// at the top; unpinned it scrolls away with the page, and with [floating]
 /// it comes back as soon as the page is scrolled the other way, settling
-/// fully in or out when the scrolling stops.
+/// fully in or out when the scrolling stops. With no [title] it is only
+/// its buttons while the page is at its top — on capsules of Liquid Glass,
+/// or on una's own bar as discs — and takes its surface as the page scrolls
+/// under it (see [surfaceBehavior]).
 ///
 /// **[SliverAppBar.large]** sets the title large under the toolbar, at the
 /// page margin, as it is on a top-level screen on iOS and Android. As the
@@ -230,6 +233,13 @@ class SliverAppBar extends StatefulWidget {
 
   /// When the plain bar shows its surface. Defaults to the theme's. See
   /// `AppBar.surfaceBehavior`.
+  ///
+  /// A bar with no [title] (nor [middle]) does not ask the theme, on
+  /// Liquid Glass or off it: it is only its buttons while the page is at
+  /// its top — on una's own bar as discs, which they stay — and takes its
+  /// surface as the page scrolls under it. A bar that says
+  /// [AppBarSurfaceBehavior.always] itself keeps its surface at rest, with
+  /// bare buttons on it.
   ///
   /// A large bar does not ask: it is bare until its title is in the
   /// toolbar. The one exception is an opaque bar of Liquid Glass with no
@@ -476,10 +486,11 @@ class _SliverAppBarState extends State<SliverAppBar>
     );
     final liquid = material == AppBarMaterial.liquid;
     final background = large ? widget.background : null;
+    final titled = widget.title != null || widget.middle != null;
     final spec = appBarSurfaceSpec(
       context,
       material: material,
-      titled: widget.title != null || widget.middle != null,
+      titled: titled,
       custom: widget.surfaceBuilder != null,
       translucent: widget.translucent,
       backgroundColor: widget.backgroundColor,
@@ -492,11 +503,23 @@ class _SliverAppBarState extends State<SliverAppBar>
     // until its title is in the toolbar, and takes its surface with it.
     // Only an opaque bar of Liquid Glass is opaque from the start, large
     // title and all, unless a picture goes under it. A plain bar is asked,
-    // as an `AppBar` is.
+    // as an `AppBar` is — and una's own with no title, which is only its
+    // buttons, is bare until the page scrolls under it, as the glass one
+    // is clear: its panel over the page's first lines, or the picture the
+    // page starts with, was a header with nothing in it.
     final always = large
         ? liquid && spec.isOpaque && background == null
-        : appBarSurfaceBehavior(context, spec, widget.surfaceBehavior) ==
+        : appBarSurfaceBehavior(
+                context,
+                spec,
+                widget.surfaceBehavior,
+                bareAtRest: !titled && !liquid,
+              ) ==
               AppBarSurfaceBehavior.always;
+    // Buttons that stand on the page at rest have a surface of their own,
+    // and keep it once the bar's has come in: they do not change under the
+    // finger.
+    final bareButtons = !large && !titled && !liquid && !always && spec.isPanel;
     final visibility = always
         ? null
         : large
@@ -530,7 +553,7 @@ class _SliverAppBarState extends State<SliverAppBar>
     );
     final buttonVariant = appBarButtonVariant(
       material: material,
-      overPicture: widget.background != null,
+      overPage: widget.background != null || bareButtons,
     );
     // In a large bar the small title is there for assistive technology
     // all along, and for the eye once the large one has gone under.
@@ -564,8 +587,9 @@ class _SliverAppBarState extends State<SliverAppBar>
             // more room gets it.
             height: toolbarHeight,
             leading: leading,
-            // Over a picture a bare glyph would be lost: the buttons are
-            // discs, there and once the bar has collapsed over the picture.
+            // Over a picture, or the page under a bar with no title, a
+            // bare glyph would be lost: the buttons are discs, there and
+            // once the bar has its surface.
             buttonVariant: buttonVariant,
             title: smallTitle,
             middle: widget.middle,
@@ -688,8 +712,8 @@ class _SliverAppBarState extends State<SliverAppBar>
             ),
           ],
           // On Liquid Glass with no title: the page under the collapsed
-          // bar, blurred and faded into the page colour at the top of the
-          // screen, reaching its overhang below the bar. As tall as the
+          // bar, blurred at the top of the screen and nothing more,
+          // reaching its overhang below the bar. As tall as the
           // collapsed bar, not the whole box: stretched over that, only its
           // top showed once the bar had collapsed.
           AppBarSurfaceKind.edge => [

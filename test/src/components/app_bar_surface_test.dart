@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/src/components/app_bar_layout.dart';
+import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
 import 'package:una/src/liquid_glass/scroll_edge_blur.dart';
 import 'package:una/una.dart';
@@ -691,17 +692,65 @@ void main() {
                   findsNothing,
                   reason: reason,
                 );
-                expect(fill!.visibility, isNull, reason: reason);
+                // una's own bar with no title is only its buttons until
+                // the page scrolls under it; every other panel is there
+                // from the start.
+                final bare = !glass && !titled;
+                expect(
+                  BarButtonScope.maybeOf(
+                    tester.element(inBar(IconButton)),
+                  )!.variant,
+                  bare ? ButtonVariant.outline : ButtonVariant.ghost,
+                  reason: reason,
+                );
+                if (bare) {
+                  final shown = fill!.visibility!;
+                  expect(shown.value, 0, reason: reason);
+                  // The page, not a header, behind the buttons.
+                  expect(
+                    await sampler.pixel(tester, const Offset(200, 12)),
+                    _page,
+                    reason: reason,
+                  );
+                  await scrollTo(tester, 8);
+                  await scrollTo(tester, 16);
+                  expect(shown.value, moreOrLessEquals(.5), reason: reason);
+                  await scrollTo(tester, 200);
+                  await settle(tester);
+                  expect(shown.value, 1, reason: reason);
+                  if (!translucent) {
+                    expect(
+                      await sampler.pixel(tester, const Offset(200, 12)),
+                      fill.color,
+                      reason: reason,
+                    );
+                  }
+                  // Discs still, on the bar's surface.
+                  expect(
+                    BarButtonScope.maybeOf(
+                      tester.element(inBar(IconButton)),
+                    )!.variant,
+                    ButtonVariant.outline,
+                    reason: reason,
+                  );
+                  await scrollTo(tester, 0);
+                  await settle(tester);
+                  expect(shown.value, 0, reason: reason);
+                } else {
+                  expect(fill!.visibility, isNull, reason: reason);
+                }
                 expectPanel(
                   tester,
                   color: fill.color,
                   borderColor: fill.borderColor,
-                  filtered: inBar(BackdropFilter).evaluate().isNotEmpty,
+                  filtered: inBar(bare ? FadingBackdrop : BackdropFilter)
+                      .evaluate()
+                      .isNotEmpty,
                   glass: glass,
                   translucent: translucent,
                   reason: reason,
                 );
-                if (!translucent) {
+                if (!translucent && !bare) {
                   for (final offset in [0.0, 200.0]) {
                     await scrollTo(tester, offset);
                     expect(
@@ -718,6 +767,53 @@ void main() {
           }
         }
       });
+    });
+
+    testWidgets("una's own bar with no title that says always keeps its "
+        'surface at rest, with bare buttons on it; the theme is not asked, '
+        'and a title is all it takes to be a header again', (tester) async {
+      for (final translucent in [true, false]) {
+        await pumpHome(
+          tester,
+          sliverScreen(
+            SliverAppBar(
+              actions: actions,
+              translucent: translucent,
+              surfaceBehavior: AppBarSurfaceBehavior.always,
+            ),
+          ),
+        );
+        expect(_fillOf(tester)!.visibility, isNull);
+        expect(
+          BarButtonScope.maybeOf(
+            tester.element(
+              find.descendant(
+                of: find.byType(SliverAppBar),
+                matching: find.byType(IconButton),
+              ),
+            ),
+          )!.variant,
+          ButtonVariant.ghost,
+        );
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+      // A theme that says always does not put the header back…
+      const always = AppBarTheme(surfaceBehavior: AppBarSurfaceBehavior.always);
+      await pumpHome(
+        tester,
+        sliverScreen(SliverAppBar(actions: actions)),
+        theme: ThemeData(appBarTheme: always),
+      );
+      expect(_fillOf(tester)!.visibility!.value, 0);
+      await tester.pumpWidget(const SizedBox.shrink());
+      // …and a bar with something in the middle is a bar with a title.
+      await pumpHome(
+        tester,
+        sliverScreen(
+          SliverAppBar(middle: const Text('Search'), actions: actions),
+        ),
+      );
+      expect(_fillOf(tester)!.visibility, isNull);
     });
 
     testWidgets('large: bare until the title is in the toolbar, then its '

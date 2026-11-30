@@ -72,7 +72,7 @@ the theme's with the bar's own over it: Liquid Glass (`liquidGlass`,
 | --- | --- | --- |
 | Una's own bar | the bar colour over the blurred page, a hairline, bare buttons | the bar colour, opaque, a hairline, bare buttons |
 | Liquid Glass, with a title | frosted glass, a straight edge, no hairline, buttons on glass capsules | the bar colour, opaque, no hairline, buttons on glass capsules |
-| Liquid Glass, no title | only the buttons on their capsules, and a soft blur of the page once it scrolls under them | as with a title |
+| Liquid Glass, no title | only the buttons on their capsules, and a soft blur of the page once it scrolls under them (a blur only: no wash of the page colour) | as with a title |
 
 With neither said, a glass bar is translucent and una's own bar is where
 the style's bar colour is (`barOpacity`; the default look's is).
@@ -93,8 +93,11 @@ the style's bar colour is (`barOpacity`; the default look's is).
   filter chips.
 - `surfaceBehavior: AppBarSurfaceBehavior.whenScrolled` keeps the bar bare
   until the page scrolls beneath it. The soft edge of a Liquid Glass bar
-  with no title already behaves that way (pass
-  `AppBarSurfaceBehavior.always` on the bar to keep it at rest).
+  with no title already behaves that way, and so does una's own
+  `SliverAppBar` with no title: only its buttons at rest, as discs, then
+  the bar's surface (pass `AppBarSurfaceBehavior.always` on the bar to
+  keep it at rest). An `AppBar` with no title on una's own bar keeps its
+  surface.
 - `surfaceBuilder: (context, state) => ...` builds what the bar stands on
   instead: a gradient, a tint that comes in with the scroll. The bar then
   draws no fill, hairline, blur or scroll edge, and still lays out its

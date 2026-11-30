@@ -17,7 +17,9 @@ import 'package:una/src/icons/phosphor_icons_regular.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
 import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 import 'package:una/src/theme/components/app_bar.dart';
+import 'package:una/src/theme/components/button.dart';
 import 'package:una/src/theme/components/layout.dart';
+import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/form_factor.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
@@ -90,8 +92,8 @@ enum AppBarSurfaceKind {
   panel,
 
   /// Liquid Glass's soft scroll edge (`LiquidGlassScrollEdge`): the page
-  /// under the bar blurred and faded into the page colour, with no edge of
-  /// its own. A bar of Liquid Glass with no title has it.
+  /// under the bar blurred, with nothing over the blur and no edge of its
+  /// own. A bar of Liquid Glass with no title has it.
   edge,
 
   /// Whatever the app builds (`AppBar.surfaceBuilder`), or nothing.
@@ -111,7 +113,7 @@ class AppBarSurfaceSpec {
     this.saturation = 1,
   }) : kind = AppBarSurfaceKind.panel;
 
-  /// The soft scroll edge of Liquid Glass, fading into [color].
+  /// The soft scroll edge of Liquid Glass, over a page of [color].
   const AppBarSurfaceSpec.edge({required this.color})
     : kind = AppBarSurfaceKind.edge,
       borderColor = null,
@@ -129,7 +131,7 @@ class AppBarSurfaceSpec {
   /// Which of the three it is.
   final AppBarSurfaceKind kind;
 
-  /// A panel's fill; the page colour an edge fades into.
+  /// A panel's fill; the page colour under an edge.
   final Color color;
 
   /// The colour of the hairline under a panel; null for none.
@@ -243,13 +245,22 @@ AppBarSurfaceSpec appBarSurfaceSpec(
 /// unless the bar says always itself: the page knows it put a picture
 /// under its buttons, the theme cannot. An app's own surface is the app's
 /// to show or hide.
+///
+/// [bareAtRest] says the same of a panel: una's own `SliverAppBar` with no
+/// title, which is only its buttons while the page is at its top, takes
+/// its panel as the page scrolls under it, unless it says always itself.
 AppBarSurfaceBehavior appBarSurfaceBehavior(
   BuildContext context,
   AppBarSurfaceSpec spec,
-  AppBarSurfaceBehavior? own,
-) => switch (spec.kind) {
+  AppBarSurfaceBehavior? own, {
+  bool bareAtRest = false,
+}) => switch (spec.kind) {
   AppBarSurfaceKind.custom => AppBarSurfaceBehavior.always,
   AppBarSurfaceKind.edge =>
+    own == AppBarSurfaceBehavior.always
+        ? AppBarSurfaceBehavior.always
+        : AppBarSurfaceBehavior.whenScrolled,
+  AppBarSurfaceKind.panel when bareAtRest =>
     own == AppBarSurfaceBehavior.always
         ? AppBarSurfaceBehavior.always
         : AppBarSurfaceBehavior.whenScrolled,
@@ -355,13 +366,14 @@ bool _isBarButton(Widget leading) => switch (leading) {
 
 /// The variant a bar gives the buttons in it that name none (see
 /// `BarButtonScope`): ghost on the bar's own surface and on a capsule of
-/// Liquid Glass, which is the surface there; an outline — a disc with a
-/// hairline — over a picture the bar is drawn on, where a bare glyph would
-/// be lost.
+/// Liquid Glass, which is the surface there; an outline — a solid disc
+/// with a hairline — where una's own bar is bare over the page
+/// ([overPage]): over a picture the bar is drawn on, or a bar with no title
+/// before the page has scrolled, where a bare glyph would be lost.
 ButtonVariant appBarButtonVariant({
   required AppBarMaterial material,
-  bool overPicture = false,
-}) => overPicture && material != AppBarMaterial.liquid
+  bool overPage = false,
+}) => overPage && material != AppBarMaterial.liquid
     ? ButtonVariant.outline
     : ButtonVariant.ghost;
 
@@ -441,6 +453,29 @@ List<Widget> impliedActions(BuildContext context, List<Widget> actions) {
     ),
   ];
 }
+
+/// The fills of the discs a bar's buttons are where the bar is bare over
+/// the page or a picture: the outline button's own, made opaque over the
+/// page colour. A style's outline fill may be a wash (the default look's
+/// is the card at 90 %, shadcn's dark one 30 % of the input colour), and
+/// the picture showed through the buttons. Each state's fill is opaque, so
+/// hover and press still show and fade between solid colours.
+final _solidDiscsOf = Expando<ButtonTheme>();
+ButtonTheme _solidDiscs(ThemeData theme) => _solidDiscsOf[theme] ??= () {
+  final outline = theme.outlineButtonTheme;
+  final page = theme.colorScheme.background.withValues(alpha: 1);
+  final rest = Color.alphaBlend(
+    outline.backgroundColor ?? const Color(0x00000000),
+    page,
+  );
+  Color? over(Color? fill) =>
+      fill == null ? null : Color.alphaBlend(fill, rest);
+  return ButtonTheme(
+    backgroundColor: rest,
+    hoverBackgroundColor: over(outline.hoverBackgroundColor),
+    pressedBackgroundColor: over(outline.pressedBackgroundColor),
+  );
+}();
 
 /// The least a pulled-out button at an end keeps from the edge of the bar.
 const _minEdgeMargin = 4.0;
@@ -616,6 +651,9 @@ class AppBarToolbar extends StatelessWidget {
                 data: IconThemeData(color: foreground),
                 child: BarButtonScope(
                   variant: buttonVariant,
+                  outlineStyle: buttonVariant == ButtonVariant.outline
+                      ? _solidDiscs(theme)
+                      : null,
                   // A bar in a colour of its own — light on a dark scrim —
                   // draws its bare buttons in it too.
                   foregroundColor: foreground == theme.colorScheme.foreground

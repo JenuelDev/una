@@ -71,7 +71,7 @@ class AppBarBasicExample extends StatelessWidget {
 
 ## Una's own bar or Liquid Glass
 
-Una's own bar has bare buttons and a hairline under it. On Liquid Glass the buttons stand on capsules of glass and the bar has no hairline: with a title it is frosted glass with a straight lower edge, there from the start; with no title it is only its buttons, and once the page scrolls under them the page is blurred more the nearer it is to the top and faded into the page colour. `liquidGlass` chooses per bar, `AppBarTheme.liquidGlass` for the app; `auto`, the default, is Liquid Glass on iOS and macOS at the mobile form factor. A browser cannot draw the soft edge, so there a glass bar is una's own, opaque, unless the bar or the app says `LiquidGlassMode.always`, or the theme turns on `LiquidGlassTheme.webScrollEdge`, which blurs a snapshot of the page every frame the edge shows. `AppBar.usesLiquidGlass(context)` says which a page has.
+Una's own bar has bare buttons and a hairline under it. On Liquid Glass the buttons stand on capsules of glass and the bar has no hairline: with a title it is frosted glass with a straight lower edge, there from the start; with no title it is only its buttons, and once the page scrolls under them the page is blurred more the nearer it is to the top, with nothing laid over the blur. `liquidGlass` chooses per bar, `AppBarTheme.liquidGlass` for the app; `auto`, the default, is Liquid Glass on iOS and macOS at the mobile form factor. A browser cannot draw the soft edge, so there a glass bar is una's own, opaque, unless the bar or the app says `LiquidGlassMode.always`, or the theme turns on `LiquidGlassTheme.webScrollEdge`, which blurs a snapshot of the page every frame the edge shows. `AppBar.usesLiquidGlass(context)` says which a page has.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';
@@ -81,8 +81,8 @@ import 'package:una/una.dart';
 /// The same screen three times: una's own bar, with its bare buttons and
 /// its hairline; the bar on Liquid Glass, frosted, with a straight edge,
 /// its buttons on capsules of glass; and the glass bar with no title, which
-/// is only its buttons, the page under them blurred and faded into the
-/// page colour once it has scrolled there. The photo starts under the bar;
+/// is only its buttons, the page under them blurred, and no more than
+/// blurred, once it has scrolled there. The photo starts under the bar;
 /// scroll a list to bring the rows under it.
 class AppBarLiquidGlassExample extends StatelessWidget {
   const AppBarLiquidGlassExample({super.key});

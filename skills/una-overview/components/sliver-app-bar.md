@@ -425,7 +425,7 @@ class SliverAppBarOverlapsExample extends StatelessWidget {
 
 ## Floating
 
-The plain constructor looks like an `AppBar`. `pinned`, the default, keeps it at the top. Unpinned it scrolls away, and with `floating` it returns as soon as the page moves the other way, wherever the page is.
+The plain constructor looks like an `AppBar`. `pinned`, the default, keeps it at the top. Unpinned it scrolls away, and with `floating` it returns as soon as the page moves the other way, wherever the page is. With no `title` the plain bar is only its buttons while the page is at its top, on Liquid Glass on their capsules and on una's own bar as discs, and takes its surface as the page scrolls under it: the soft blur on glass, the bar colour, translucent or opaque, with its hairline on una's own. `surfaceBehavior: AppBarSurfaceBehavior.always` on the bar keeps the surface at rest.
 
 ```dart
 import 'package:example/docs/phone_frame.dart';

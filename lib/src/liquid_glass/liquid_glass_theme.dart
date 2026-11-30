@@ -86,7 +86,7 @@ class LiquidGlassTheme {
   /// renderer has no shader image filters — every browser.
   ///
   /// The edge is the page under the bar blurred more the nearer it is to
-  /// the top and faded into the page colour. On Impeller the package draws
+  /// the top, and nothing over the blur. On Impeller the package draws
   /// that graduated blur in one pass. A browser cannot, so there the bar is
   /// a solid bar by default (false): no blur and no transparency, which
   /// costs nothing. True draws the edge there as well, blurring a small

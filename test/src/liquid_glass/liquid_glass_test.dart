@@ -41,6 +41,11 @@ Future<void> onPlatform(
   }
 }
 
+/// Nothing drawn on the canvas: a clip, a save or a layer for a backdrop
+/// filter is not a wash of colour.
+final _drawsNothing = paints
+  ..everything((method, arguments) => !'$method'.contains('draw'));
+
 void main() {
   group('LiquidGlass.resolve', () {
     test('auto means Liquid Glass on iOS and macOS only', () {
@@ -869,18 +874,16 @@ void main() {
         );
         expect(standIn.falloff, ScrollEdgeProfile.softFalloff);
         expect(standIn.maxSigma, 18);
-        // The veil is the same shape.
-        final veil = tester
-            .widgetList<CustomPaint>(
-              find.descendant(
-                of: find.byType(LiquidGlassScrollEdge),
-                matching: find.byType(CustomPaint),
-              ),
-            )
-            .map((paint) => paint.painter)
-            .whereType<ScrollEdgeVeilPainter>()
-            .single;
-        expect(veil.opacity, 1);
+        // And nothing else: no wash of the page colour over the blur,
+        // which was white over a picture.
+        expect(
+          find.descendant(
+            of: find.byType(LiquidGlassScrollEdge),
+            matching: find.byType(CustomPaint),
+          ),
+          findsNothing,
+        );
+        expect(find.byType(LiquidGlassScrollEdge), _drawsNothing);
       }
     });
 
@@ -907,6 +910,15 @@ void main() {
       expect(tester.getRect(blur).bottom, screen.bottom);
       expect(tester.getRect(blur).top, screen.bottom - 80 - 20);
       expect(tester.widget<ScrollEdgeBlur>(blur).fromBottom, isTrue);
+      // A blur and no wash here either.
+      expect(
+        find.descendant(
+          of: find.byType(LiquidGlassScrollEdge),
+          matching: find.byType(CustomPaint),
+        ),
+        findsNothing,
+      );
+      expect(find.byType(LiquidGlassScrollEdge), _drawsNothing);
     });
 
     testWidgets('without shader filters a glass app bar is solid', (
@@ -1022,6 +1034,8 @@ void main() {
         );
         expect(edge.fromBottom, isTrue);
         expect(find.byType(LiquidGlassSurface), findsNothing);
+        // The page blurred, with no wash of the page colour over it.
+        expect(find.byType(LiquidGlassScrollEdge), _drawsNothing);
       });
       // Without shader filters, solid with its hairline, as the top bar is.
       await onPlatform(TargetPlatform.iOS, shaderFilters: false, () async {

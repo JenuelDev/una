@@ -105,7 +105,13 @@ final sliverAppBarDoc = ComponentDoc(
           'The plain constructor looks like an `AppBar`. `pinned`, the '
           'default, keeps it at the top. Unpinned it scrolls away, and '
           'with `floating` it returns as soon as the page moves the other '
-          'way, wherever the page is.',
+          'way, wherever the page is. With no `title` the plain bar is '
+          'only its buttons while the page is at its top, on Liquid Glass '
+          'on their capsules and on una\'s own bar as discs, and takes its '
+          'surface as the page scrolls under it: the soft blur on glass, '
+          'the bar colour, translucent or opaque, with its hairline on '
+          'una\'s own. `surfaceBehavior: AppBarSurfaceBehavior.always` on '
+          'the bar keeps the surface at rest.',
       minPreviewHeight: 620,
       padding: const EdgeInsets.all(24),
       builder: (_) => const SliverAppBarFloatingExample(),

@@ -229,7 +229,8 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   - una's own, translucent: the bar colour as themed over the style's glass
     filter (at 80 % over a sigma of 20 where the style has none), with the
     hairline. Not translucent: the colour at full opacity, **not**
-    `barOpacity`, with the hairline. Ghost buttons either way.
+    `barOpacity`, with the hairline. Ghost buttons either way — except a
+    `SliverAppBar` with no title, below.
   - Liquid Glass, translucent, **with a title**: a frosted panel with a
     straight lower edge and no hairline (sigma 20 under a tint of the bar
     colour at 22 %, 30 % in dark: the figures of the `AppBarFrost` that
@@ -253,6 +254,23 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   picture under its buttons, the bar cannot; a `bottom` or
   `overlapsContent: true` changes nothing). A `surfaceBuilder` decides
   for itself.
+- **Una's own `SliverAppBar` with no title is only its buttons at rest**
+  (frosted or `solid`; `appBarSurfaceBehavior(bareAtRest:)`): its panel,
+  translucent or opaque, with its hairline, comes in on `_scrolledUnder`
+  as the glass bar's edge does, the theme not asked, and only the bar's
+  own `AppBarSurfaceBehavior.always` keeps it at rest. Its buttons are
+  outline discs (`appBarButtonVariant(overPage:)`, as over a large bar's
+  `background`), at rest and once the panel is in: they do not change
+  under the finger. **A bar's discs are solid**, there and over a large
+  bar's `background`: the toolbar's `BarButtonScope.outlineStyle`
+  (`_solidDiscs`, cached per theme) blends the outline button's rest,
+  hover and pressed fills over the page colour, since a style's outline
+  fill may be a wash (`fluid`'s is the card at 90 %) and the picture
+  showed through. Only outline buttons take it
+  (`app_bar_buttons_test.dart`). With `always` they are ghost, on the panel. A
+  `middle` counts as a title. An untitled `AppBar` keeps its panel: it
+  has no scroll to hear of outside a `Scaffold`, and its page starts
+  below it.
 - **A large bar is bare until its title is in the toolbar, and its
   surface is the small title's.** Every `SliverAppBar.large` shows only
   its buttons over the page or the picture, and takes its panel on
@@ -295,9 +313,13 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   blur and the browser's snapshot), as iOS 26's and the package's
   `GlassScrollEdgeEffect` are, with the package's figures: sigma 18 at the
   top graded on a square (`softFalloff` 2) over the box the edge is given
-  (status bar, toolbar, `bottom`, a banner) and 20 points past it, under
-  the package's soft veil (`_kFadeCurves`: opaque at the top, .3 at 45 %,
-  gone at 92 %). So it is spent under the status bar and the page shows
+  (status bar, toolbar, `bottom`, a banner) and 20 points past it. **It
+  is a blur and nothing else, on every path** (Impeller, the stand-in in
+  tests, the browser's snapshot, the docked bottom bar's): the package's
+  soft veil of the page colour (`_kFadeCurves`) was laid over it at first
+  and was a white wash at the top of the screen over a picture, and
+  `ScrollEdgeVeilPainter` is gone. A bar that wants a wash builds it
+  (`surfaceBuilder`). So it is spent under the status bar and the page shows
   through behind the toolbar: that is the look, and the buttons stand on
   their capsules. **Do not hold it at full strength down the bar**: that
   was built first and read as a slab over the page, with a line where it
@@ -358,7 +380,9 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   `ScrollEdgeSource` boundary while the scene is built (after every dirty
   boundary has painted, so not in paint), at a third of its resolution,
   and draws it at sigma 0, 3, 6 and 12 (`_levels`), each masked (`dstIn`)
-  to fade in where the edge's sigma reaches it, then the page-colour veil.
+  to fade in where the edge's sigma reaches it. The page colour is under
+  each blurred copy (the snapshot holds the page's content, not what it is
+  painted on), never over it.
   Draw every image with `FilterQuality.low` (the default, nearest, shows
   three-point blocks). **Do not go back to a blur of our own in a
   fragment shader**: it read as blocks and stripes, and enough taps to

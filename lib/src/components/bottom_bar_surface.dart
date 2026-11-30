@@ -179,8 +179,8 @@ extension on BottomBarSurface {
       final theme = Theme.of(context);
       // Docked, the bar is drawn as the top bar is on Liquid Glass: no slab
       // of glass with a rim along the screen's edges, but the page under it
-      // blurred and faded into the page colour, rising from the bottom,
-      // with the controls standing on it (iOS 26's scroll edge). Without
+      // blurred, more the nearer the bottom, with the controls standing on
+      // it (iOS 26's scroll edge) and no wash of the page colour. Without
       // shader filters that blur shows bands, so the bar is solid there,
       // with its hairline, as the top bar is.
       final Widget docked;

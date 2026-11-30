@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as lg;
+import 'package:una/src/components/bar_button_scope.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart'
     show LiquidGlassBarGroup;
 import 'package:una/una.dart';
@@ -115,6 +116,99 @@ void main() {
       variantOf(tester, find.byType(BackButton)),
       ButtonVariant.outline,
     );
+  });
+
+  testWidgets('the discs are solid: over a picture and on a bar with no '
+      'title the outline fill is opaque in every state, in every style, '
+      'light and dark, and hover still shows; a button of another variant '
+      'is left alone', (tester) async {
+    for (final style in StyleTokens.all) {
+      for (final brightness in Brightness.values) {
+        for (final large in [true, false]) {
+          final reason = '${style.name} $brightness large: $large';
+          final theme = ThemeData(style: style, brightness: brightness);
+          await pumpUna(
+            tester,
+            SizedBox(
+              height: 400,
+              child: CustomScrollView(
+                slivers: [
+                  if (large)
+                    SliverAppBar.large(
+                      title: const Text('Title'),
+                      background: const ColoredBox(color: Color(0xFF336699)),
+                      actions: [
+                        IconButton(
+                          key: iconKey,
+                          icon: const SizedBox.square(dimension: 16),
+                          onPressed: () {},
+                        ),
+                      ],
+                    )
+                  else
+                    SliverAppBar(
+                      actions: [
+                        IconButton(
+                          key: iconKey,
+                          icon: const SizedBox.square(dimension: 16),
+                          onPressed: () {},
+                        ),
+                      ],
+                    ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 800)),
+                ],
+              ),
+            ),
+            theme: theme,
+            darkTheme: theme,
+            formFactor: FormFactor.mobile,
+          );
+          final element = tester.element(find.byKey(iconKey));
+          expect(
+            variantOf(tester, find.byKey(iconKey)),
+            ButtonVariant.outline,
+            reason: reason,
+          );
+          final outline = Theme.of(element).outlineButtonTheme;
+          final disc = BarButtonScope.styleOf(
+            element,
+            null,
+            variant: ButtonVariant.outline,
+          )!;
+          expect(disc.backgroundColor!.a, 1, reason: reason);
+          if (outline.hoverBackgroundColor != null) {
+            expect(disc.hoverBackgroundColor!.a, 1, reason: reason);
+            expect(
+              disc.hoverBackgroundColor,
+              isNot(disc.backgroundColor),
+              reason: reason,
+            );
+          }
+          if (outline.pressedBackgroundColor != null) {
+            expect(disc.pressedBackgroundColor!.a, 1, reason: reason);
+          }
+          // What is painted is that fill.
+          final fill = Button.variantTheme(
+            Theme.of(element),
+            ButtonVariant.outline,
+          ).merge(disc).backgroundColor;
+          expect(fill, disc.backgroundColor, reason: reason);
+          // Not a ghost or primary button's.
+          for (final other in [ButtonVariant.ghost, ButtonVariant.primary]) {
+            expect(
+              BarButtonScope.styleOf(
+                element,
+                null,
+                variant: other,
+              )?.backgroundColor,
+              isNull,
+              reason: reason,
+            );
+          }
+          await tester.pumpWidget(const SizedBox.shrink());
+        }
+      }
+    }
   });
 
   testWidgets('on Liquid Glass the buttons are round, on an unclipped '

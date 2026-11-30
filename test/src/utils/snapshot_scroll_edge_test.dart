@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
@@ -146,6 +147,55 @@ void main() {
         debugDefaultTargetPlatformOverride = null;
       }
     });
+  });
+
+  testWidgets('the edge lays no page colour over what is under it: with no '
+      'page to blur it draws nothing', (tester) async {
+    const under = Color(0xFFCC2200);
+    final key = GlobalKey();
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: RepaintBoundary(
+            key: key,
+            child: const SizedBox(
+              width: 40,
+              height: 80,
+              child: ColoredBox(
+                color: under,
+                child: SnapshotScrollEdge(
+                  color: Color(0xFFFFFFFF),
+                  maxSigma: 18,
+                  strength: 1,
+                  fromBottom: false,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final boundary = tester.renderObject<RenderRepaintBoundary>(
+      find.byKey(key),
+    );
+    final bytes = await tester.runAsync(() async {
+      final image = await boundary.toImage();
+      final data = await image.toByteData();
+      image.dispose();
+      return data!;
+    });
+    // Every pixel is what was under the edge, at its top too, where the
+    // veil of the page colour was opaque.
+    for (var y = 0; y < 80; y += 4) {
+      final at = (y * 40 + 20) * 4;
+      expect(
+        [bytes!.getUint8(at), bytes.getUint8(at + 1), bytes.getUint8(at + 2)],
+        [0xCC, 0x22, 0x00],
+        reason: 'row $y',
+      );
+    }
   });
 
   testWidgets('a scaffold marks its body as the page the edge is taken from', (

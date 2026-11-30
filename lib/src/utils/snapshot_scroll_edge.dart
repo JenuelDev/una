@@ -15,7 +15,8 @@ import 'package:una/src/utils/scroll_edge_profile.dart';
 // bar is taken at a third of its resolution, and Skia's own blur draws it
 // a few times over, a sigma twice the last each time, each copy faded in
 // down the edge where the blur reaches it. The page shows sharp where the
-// blur ends, and the page colour is laid over it all.
+// blur ends. Nothing is laid over it: the edge is a blur, not a wash of the
+// page colour.
 //
 // A blur of our own in a fragment shader was tried first: nine taps a side
 // over a third-resolution image, spread 2.5 texels apart at the strongest,
@@ -208,8 +209,8 @@ class _ExclusionLayer extends OffsetLayer {
 }
 
 /// The scroll edge drawn from a snapshot: the page under the box, blurred
-/// by up to [maxSigma] at the screen's edge and faded into [color].
-/// Without a page to take it from, the veil of [color] alone.
+/// by up to [maxSigma] at the screen's edge. Without a page to take it
+/// from, nothing.
 class SnapshotScrollEdge extends LeafRenderObjectWidget {
   /// Creates the edge.
   const SnapshotScrollEdge({
@@ -220,14 +221,14 @@ class SnapshotScrollEdge extends LeafRenderObjectWidget {
     super.key,
   });
 
-  /// The page colour the content fades into.
+  /// The page colour: what the snapshot, which holds the page's content
+  /// and not what it is painted on, is blurred over.
   final Color color;
 
   /// The sigma at the screen's edge, and down the bar, at full [strength].
   final double maxSigma;
 
-  /// How much of the edge shows, from 0 to 1: the blur's strength and the
-  /// veil's opacity.
+  /// How much of the edge shows, from 0 to 1: the blur's strength.
   final double strength;
 
   /// Whether the screen's edge is at the bottom of the box.
@@ -350,7 +351,6 @@ class _RenderSnapshotScrollEdge extends RenderBox {
       ..region = region
       ..color = _color
       ..sigma = _maxSigma * _strength
-      ..veilAlpha = _strength
       ..fromBottom = _fromBottom;
     context.addLayer(layer);
   }
@@ -362,7 +362,6 @@ class _ScrollEdgeLayer extends Layer {
   Rect? region;
   Color color = const Color(0x00000000);
   double sigma = 0;
-  double veilAlpha = 0;
   bool fromBottom = false;
 
   /// The edge's shape down [rect]: Liquid Glass's soft edge.
@@ -450,18 +449,6 @@ class _ScrollEdgeLayer extends Layer {
       }
     }
     if (image != null) _drawBlurred(canvas, image);
-
-    // The page colour over it.
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = _profile.veil(
-          rect,
-          color,
-          opacity: veilAlpha,
-          fromBottom: fromBottom,
-        ),
-    );
 
     final picture = recorder.endRecording();
     builder.addPicture(Offset.zero, picture);

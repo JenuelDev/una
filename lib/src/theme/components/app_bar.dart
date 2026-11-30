@@ -97,8 +97,9 @@ class AppBarTheme with _$AppBarTheme {
   final bool? centerTitle;
 
   /// When a bar shows its panel. The soft scroll edge of a bar of Liquid
-  /// Glass with no title does not ask the theme: it shows once the page
-  /// has scrolled under it, unless the bar itself says
+  /// Glass with no title does not ask the theme, nor does the panel of
+  /// una's own `SliverAppBar` with no title: each shows once the page has
+  /// scrolled under it, unless the bar itself says
   /// [AppBarSurfaceBehavior.always].
   final AppBarSurfaceBehavior? surfaceBehavior;
 

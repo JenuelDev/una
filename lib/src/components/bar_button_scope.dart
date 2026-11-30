@@ -21,6 +21,7 @@ class BarButtonScope extends InheritedWidget {
     required super.child,
     this.variant,
     this.style,
+    this.outlineStyle,
     this.foregroundColor,
     super.key,
   });
@@ -29,6 +30,7 @@ class BarButtonScope extends InheritedWidget {
   const BarButtonScope.none({required super.child, super.key})
     : variant = null,
       style = null,
+      outlineStyle = null,
       foregroundColor = null;
 
   /// The variant of a button that names none. Null leaves it primary.
@@ -36,6 +38,11 @@ class BarButtonScope extends InheritedWidget {
 
   /// Merged under every button's own style.
   final ButtonTheme? style;
+
+  /// Merged under the style of an outline button only: the solid fills of
+  /// the discs a bar's buttons are where the bar is bare over the page or
+  /// a picture, which must not show through.
+  final ButtonTheme? outlineStyle;
 
   /// The colour of the bar's own text and icons, when the bar's theme sets
   /// one that is not the scheme's: a ghost button — a bare glyph on the bar
@@ -64,6 +71,10 @@ class BarButtonScope extends InheritedWidget {
     final scope = maybeOf(context);
     if (scope == null) return style;
     var under = scope.style;
+    if (scope.outlineStyle case final outline?
+        when variant == ButtonVariant.outline) {
+      under = under?.merge(outline) ?? outline;
+    }
     if (scope.foregroundColor case final color?
         when variant == ButtonVariant.ghost) {
       final ink = ButtonTheme(
@@ -81,5 +92,6 @@ class BarButtonScope extends InheritedWidget {
   bool updateShouldNotify(BarButtonScope oldWidget) =>
       variant != oldWidget.variant ||
       style != oldWidget.style ||
+      outlineStyle != oldWidget.outlineStyle ||
       foregroundColor != oldWidget.foregroundColor;
 }

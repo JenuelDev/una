@@ -39,7 +39,7 @@ final liquidGlassDoc = ComponentDoc(
             items: [
               'Navigation chrome. On a phone or a tablet, `AppBar` has no '
                   'fill or edge of its own: the page under it is blurred '
-                  'more the nearer the top and faded into the page colour, '
+                  'more the nearer the top, and only blurred, '
                   'with a leading button and the actions on glass '
                   'capsules. A desktop\'s top bar stays solid. Also the '
                   'floating `BottomNavigationBar` and `NavigationScaffold`\'s '

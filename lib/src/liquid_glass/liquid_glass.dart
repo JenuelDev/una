@@ -23,7 +23,6 @@ import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/platform.dart' as platforms;
-import 'package:una/src/utils/scroll_edge_profile.dart';
 import 'package:una/src/utils/snapshot_scroll_edge.dart';
 
 /// Liquid Glass in una: setting it up, and asking whether a component
@@ -594,9 +593,10 @@ class LiquidGlassBarGroup extends StatelessWidget {
 }
 
 /// The top edge of a page under a Liquid Glass bar with no title — only
-/// its buttons, on their capsules: the content scrolled under it blurred
-/// and faded into the page colour, as iOS 26 softens a scroll edge. (A bar
-/// with a title stands on a frosted panel instead; see `AppBar`.)
+/// its buttons, on their capsules: the content scrolled under it blurred,
+/// as iOS 26 softens a scroll edge, and nothing else — no wash of the page
+/// colour over it, which was white over a picture. (A bar with a title
+/// stands on a frosted panel instead; see `AppBar`.)
 ///
 /// It is soft: strongest at the screen's edge and graded over the whole of
 /// the box it is given — the bar: its status bar, its toolbar and any row
@@ -634,7 +634,9 @@ class LiquidGlassScrollEdge extends StatelessWidget {
   /// otherwise: the package's `GlassScrollEdgeEffect.maxSigma`.
   static const defaultMaxSigma = 18.0;
 
-  /// The page colour the content fades into.
+  /// The page colour. Only the edge drawn from a snapshot (a browser's)
+  /// uses it, as what the page's content is blurred over; nothing is
+  /// painted in it over the blur.
   final Color color;
 
   /// How much of the edge shows; null is all of it.
@@ -664,19 +666,7 @@ class LiquidGlassScrollEdge extends StatelessWidget {
         fromBottom: fromBottom,
       );
     }
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        ScrollEdgeBlur(maxSigma: maxSigma * t, fromBottom: fromBottom),
-        CustomPaint(
-          painter: ScrollEdgeVeilPainter(
-            color: color,
-            opacity: t,
-            fromBottom: fromBottom,
-          ),
-        ),
-      ],
-    );
+    return ScrollEdgeBlur(maxSigma: maxSigma * t, fromBottom: fromBottom);
   }
 
   @override

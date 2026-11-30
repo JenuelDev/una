@@ -5,8 +5,8 @@ import 'package:una/una.dart';
 /// The same screen three times: una's own bar, with its bare buttons and
 /// its hairline; the bar on Liquid Glass, frosted, with a straight edge,
 /// its buttons on capsules of glass; and the glass bar with no title, which
-/// is only its buttons, the page under them blurred and faded into the
-/// page colour once it has scrolled there. The photo starts under the bar;
+/// is only its buttons, the page under them blurred, and no more than
+/// blurred, once it has scrolled there. The photo starts under the bar;
 /// scroll a list to bring the rows under it.
 class AppBarLiquidGlassExample extends StatelessWidget {
   const AppBarLiquidGlassExample({super.key});

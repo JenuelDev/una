@@ -210,7 +210,9 @@ The example app is the component library, at
   (`translucent` and `AppBarTheme.translucent`: frosted or opaque, on
   una's own bar and on Liquid Glass; `surfaceBuilder`, a background of the
   app's own built from an `AppBarSurfaceState`; `AppBar.usesLiquidGlass`),
-  `SliverAppBar`, `SliverAppBar.large` (bare until its title is in the
+  `SliverAppBar` (with no title only its buttons while the page is at its
+  top, as discs on una's own bar, and its surface once the page scrolls
+  under it), `SliverAppBar.large` (bare until its title is in the
   toolbar; `largeTitleStyle`),
   `BackButton`, `CloseButton`, `FloatingActionButton`, `Toolbar`,
   `ListDetailLayout`, `OverlayInsets`.
@@ -263,7 +265,9 @@ The example app is the component library, at
   bars, floating surfaces, dialogs, sheets, `Switch`, `Slider` and
   `SegmentedControl`. `ThemeData(liquidGlass: LiquidGlassTheme(mode:))`
   with `LiquidGlassMode.auto`, `always` or `never`, overridable per
-  component theme; `LiquidGlass.initialize()` before `runApp`.
+  component theme; `LiquidGlass.initialize()` before `runApp`. The soft
+  scroll edge under a glass bar with no title, and a docked bottom bar's,
+  is a blur of the page and nothing over it: no wash of the page colour.
 - **Icons and utilities**: `PhosphorIcon` keeps a small icon's line weight
   (`PhosphorIconTheme`); `Haptics` (`ThemeData(haptics: false)`);
   `DismissShortcut`, `isShownOnTop`, `Focusable.visibleOnly`.

@@ -160,7 +160,9 @@ class AppBar extends StatelessWidget {
   /// not ask the theme. It comes in as the page scrolls under the bar and
   /// is gone while the page is at its top, as on iOS: a picture the page
   /// starts with, under the bar, is shown as it is. A bar that says
-  /// [AppBarSurfaceBehavior.always] itself keeps its edge at rest.
+  /// [AppBarSurfaceBehavior.always] itself keeps its edge at rest. (Una's
+  /// own `SliverAppBar` with no title is bare at rest in the same way; an
+  /// `AppBar` keeps its panel.)
   final AppBarSurfaceBehavior? surfaceBehavior;
 
   /// The style of the system's status bar over this bar. Defaults to
