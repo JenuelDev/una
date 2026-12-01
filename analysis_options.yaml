@@ -6,6 +6,7 @@ analyzer:
     discarded_futures: ignore
     cascade_invocations: ignore
   exclude:
+    - demo/**
     - build/**
     - reference/**
     - "**/*.g.dart"
