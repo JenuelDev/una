@@ -138,9 +138,6 @@ class UnaTextareaFormField extends UnaFormField<String> {
     /// {@macro UnaTextarea.strutStyle}
     StrutStyle? strutStyle,
 
-    /// {@macro UnaTextarea.scribbleEnabled}
-    bool scribbleEnabled = true,
-
     /// {@macro UnaTextarea.stylusHandwritingEnabled}
     bool stylusHandwritingEnabled = true,
 
@@ -271,7 +268,6 @@ class UnaTextareaFormField extends UnaFormField<String> {
              cursorHeight: cursorHeight,
              cursorRadius: cursorRadius,
              cursorOpacityAnimates: cursorOpacityAnimates,
-             scribbleEnabled: scribbleEnabled,
              stylusHandwritingEnabled: stylusHandwritingEnabled,
              enableIMEPersonalizedLearning: enableIMEPersonalizedLearning,
              contextMenuBuilder: contextMenuBuilder,

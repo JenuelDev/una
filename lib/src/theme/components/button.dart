@@ -178,7 +178,8 @@ class UnaButtonTheme with _$UnaButtonTheme {
 
   /// {@template UnaButton.gap}
   /// The space between the leading widget, the label and the trailing
-  /// widget. Defaults to 8.
+  /// widget. Every variant's theme sets the style's `buttonGap`; null is
+  /// 8.
   /// {@endtemplate}
   final double? gap;
 

@@ -5,9 +5,8 @@ import 'package:una/src/theme/color_scheme/base.dart';
 import 'package:una/src/theme/color_scheme/ocean.dart';
 
 // `UnaColorScheme.fromSeed`: a whole scheme from one colour, made the way the
-// seven built-in schemes are (scripts/generate_color_schemes.dart): Ocean's
-// lightness, token by token, with the seed's hue for the accent and a
-// breath of it in the greys.
+// seven built-in schemes are: Ocean's lightness, token by token, with the
+// seed's hue for the accent and a breath of it in the greys.
 
 /// How a token follows the seed.
 enum _Role { neutral, accent, fixed }

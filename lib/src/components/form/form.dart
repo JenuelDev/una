@@ -2,21 +2,21 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/form/field.dart';
 import 'package:una/src/utils/extensions/map.dart';
 
-/// Used to configure the auto validation of [FormField] and [UnaForm]
+/// Used to configure the auto validation of [UnaFormField] and [UnaForm]
 /// widgets.
 enum UnaAutovalidateMode {
   /// No auto validation will occur.
   disabled,
 
-  /// Used to auto-validate [UnaForm] and [FormField] even without user
+  /// Used to auto-validate [UnaForm] and [UnaFormField] even without user
   /// interaction.
   always,
 
-  /// Used to auto-validate [UnaForm] and [FormField] only after each user
+  /// Used to auto-validate [UnaForm] and [UnaFormField] only after each user
   /// interaction.
   onUserInteraction,
 
-  /// Used to auto-validate [UnaForm] and [FormField] every time after the
+  /// Used to auto-validate [UnaForm] and [UnaFormField] every time after the
   /// first validation.
   alwaysAfterFirstValidation,
 }

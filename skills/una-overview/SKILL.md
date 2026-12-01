@@ -248,7 +248,7 @@ check the result against [mistakes.md](guides/mistakes.md).**
 | [board-and-chat.md](guides/board-and-chat.md) | `UnaBoard`, `UnaChatList`, `UnaChatBubble`, `UnaStreamingText`. |
 | [motion.md](guides/motion.md) | The `Motion` tokens, what already moves, springs and the motion primitives, rules. |
 | [building-blocks.md](guides/building-blocks.md) | Restyling buttons, `Pressable`, `FocusRing`, `AnimatedFill`, focus helpers, haptics. |
-| [accessibility.md](guides/accessibility.md) | Semantics, keyboard, text scale, right to left, reduced motion, localized strings. |
+| [accessibility.md](guides/accessibility.md) | Semantics, keyboard, text scale, right to left, reduced motion, localised strings. |
 | [performance.md](guides/performance.md) | The rules that keep an app cheap per frame. |
 
 ## Components by job

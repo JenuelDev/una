@@ -151,9 +151,7 @@ class UnaSlider extends StatefulWidget {
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template Widget.onFocusChange}
-  /// Called when the focus state of this widget changes.
-  /// {@endtemplate}
+  /// {@macro Widget.onFocusChange}
   final ValueChanged<bool>? onFocusChange;
 
   /// {@template UnaSlider.autofocus}
@@ -1031,7 +1029,7 @@ class _SliderCoreState extends State<_SliderCore> {
       builder: (layoutContext, constraints) {
         assert(
           constraints.hasBoundedWidth,
-          'Slider requires a bounded width',
+          'UnaSlider requires a bounded width',
         );
         // Calculate the effective width available for the track
         final effectiveTrackWidth = constraints.maxWidth;

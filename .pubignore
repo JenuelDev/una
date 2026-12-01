@@ -9,6 +9,8 @@
 /windows/
 /reference/
 /scripts/
+# The demo reel: a macOS app of its own that renders the promo video.
+/demo/
 # These test the scripts, which are not in the archive.
 /test/scripts/
 # The README's images, served from GitHub by absolute URL.
@@ -18,8 +20,13 @@
 /coverage/
 failures/
 example/build/
-example/fonts/
 example/macos/
 example/web/
 example/test_driver/
+# It writes the web icons into example/web/, which is not in the archive.
+example/scripts/
 .DS_Store
+*.log
+*.iml
+lcov.info
+migrate_working_dir/

@@ -44,10 +44,9 @@ UnaThemeData(
           DocParagraph(
             '`crisp`, `pebble` and `sharp` are made from three of the '
             "styles of shadcn/ui (Nova, Maia and Lyra), measured from its "
-            "CSS. `fluid` is the package's own, measured from the designs "
-            'of the five demo apps — Una Social, Una Cowork, Una Banking, '
-            'Una Dating and Una Scaffolding — live at '
-            '`https://social.unakit.dev/` and the matching '
+            "CSS. `fluid` is the package's own. The four demo apps — Una "
+            'Social, Una Cowork, Una Banking and Una Dating — are built on '
+            'it, live at `https://social.unakit.dev/` and the matching '
             'addresses for the others.',
           ),
           DocParagraph(

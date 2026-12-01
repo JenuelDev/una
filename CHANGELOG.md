@@ -10,6 +10,11 @@ The example app is the component library, at
 
 ### Changed from shad
 
+Types that are gone or renamed are written as shad spelled them
+(`ShadRadioController`). A member that is gone or renamed is written on
+the class's new name (`UnaPopoverController.show` was
+`ShadPopoverController.show`).
+
 #### Names and vocabulary
 
 - **The `Shad` prefix is `Una`**: `ShadButton` → `UnaButton`, `ShadTheme.of`
@@ -58,7 +63,8 @@ The example app is the component library, at
   `UnaAccordionTheme.icon`, `UnaResizableTheme.handleIcon` and the calendar's
   navigation icons are const widgets.
 - **No `textDirection` parameters** (`UnaAlert`, `UnaBreadcrumb`, `UnaButton`,
-  `UnaResizablePanelGroup`, `RovingFocus`, their themes, `UnaSelectOption.direction`):
+  `UnaResizablePanelGroup`, `ShadRovingFocus`, their themes,
+  `UnaSelectOption.direction`):
   use a `Directionality`.
 - **Smaller renames**: `UnaPopover(popover:)` → `builder:`;
   `UnaCommand.onItemSelected` → `onSelected`; `UnaProgressBar.semanticsLabel`/
@@ -66,14 +72,15 @@ The example app is the component library, at
   `backgroundColor`/`minHeight` → `trackColor`/`height`;
   `UnaSidebarMenuButton.isActive`/`UnaSidebarMenuSubButton.isActive` → `selected`;
   `UnaCalendar.hideNavigation`/`hideWeekdayNames` →
-  `showNavigation`/`showWeekdayNames`; `Disabled(disabled:)` →
+  `showNavigation`/`showWeekdayNames`; `ShadDisabled(disabled:)` →
   `Disabled(enabled:)`; `sublabel` → `description` and `direction` →
   `controlAffinity` on checkboxes, radios and switches.
-- **No longer exported**: state classes (`AccordionState`,
-  `CollapsibleState`, `ContextMenuState`, `CommandState`, `OtpFieldState`,
-  `SelectState`, `*FormFieldState`), `MouseAreaSurface`, `PopoverTapGroups`,
-  `DefaultResizeGrip`, `PanelInfo`, `ResizeResult`,
-  `IndeterminateProgressBar` and `DeterminateProgressBar`.
+- **No longer exported**: state classes (`ShadAccordionState`,
+  `ShadCollapsibleState`, `ShadContextMenuState`, `ShadCommandState`,
+  `ShadInputOTPState`, `ShadSelectState`, every form field's state),
+  `ShadMouseAreaSurface`, `ShadDefaultResizeGrip`, `ShadPanelInfo`,
+  `ShadResizeResult`, `ShadIndeterminateProgress` and
+  `ShadDeterminateProgress`.
 
 #### Look and theme
 
@@ -85,16 +92,17 @@ The example app is the component library, at
   `StyleTokens.copyWith`.
 - **Seven colour schemes**: Slate (default), Ocean, Graphite, Forest, Iris,
   Ember and Rose (`ColorSchemes`, `SlateColorScheme`, …), light and dark.
-  `BlueColorScheme`, `NeutralColorScheme`, `ZincColorScheme`,
-  `StoneColorScheme`, `AccentScheme` and `applyAccentScheme` are gone: use
+  `ShadBlueColorScheme`, `ShadNeutralColorScheme`, `ShadZincColorScheme`,
+  `ShadStoneColorScheme`, `ShadAccentScheme` and `applyAccentScheme` are
+  gone: use
   `copyWith`, `UnaColorScheme.applyAccent` or `UnaColorScheme.fromSeed`.
 - **Icons are Phosphor**, not Lucide, bundled in six weights
   (`PhosphorIconsRegular`, `PhosphorIconsBold`, `PhosphorIconsFill`,
   `PhosphorIconsLight`, `PhosphorIconsThin`, `PhosphorIconsDuotone`). In a
   test, find them with `find.bySubtype<Icon>()`.
 - **Floating surfaces are glass in `fluid`** (popovers, menus, select lists,
-  the command palette, tooltips, toasts); `UnaThemeData.menuTranslucent` is
-  three-state (null follows the style). Menu highlights are a wash of the
+  the command palette, tooltips, toasts); `UnaThemeData(menuTranslucent:)`
+  is three-state (null follows the style). Menu highlights are a wash of the
   menu's foreground, and `UnaMenuAccent.bold` no longer rewrites the scheme's
   accent.
 - Table rows have a faint hover and a tinted selection
@@ -112,7 +120,7 @@ The example app is the component library, at
   `duration`/`curve` on overlays, accordion, collapsible, checkbox, radio,
   switch and their themes; `showUnaDialog(animateIn:, animateOut:, variant:)`
   and `UnaDialogTheme.animateIn`/`animateOut`; the toast motion parameters;
-  `EntranceEffect`, `SizeEffect`, `PaddingEffect`, `AnimEffect` and the
+  `ShadSizeEffect`, `ShadPaddingEffect`, `ShadAnimEffect` and the
   `flutter_animate` re-export. Use `UnaThemeData(motion:)` (`Motion.none` for
   none).
 - Controls scale slightly while pressed (`UnaButtonTheme(pressScale: 1)` turns
@@ -129,7 +137,8 @@ The example app is the component library, at
 - **A label wider than its button ends in an ellipsis** instead of
   overflowing: `UnaButton` lays its `child` out in the room that is left.
 - **Rarer gestures are a `UnaGestureDetector` around the button**.
-  `hoverStrategies`, `longPressDuration`, `HoverStrategies`, `HoverStrategy`,
+  `hoverStrategies`, `longPressDuration`, `ShadHoverStrategies`,
+  `ShadHoverStrategy`,
   `UnaThemeData.hoverStrategies` and `UnaButton.canRequestFocus` are gone.
 - A `UnaButton` or `UnaIconButton` with no `onPressed`, no `onLongPress` and not
   loading is disabled. `UnaButtonSize.icon` is removed: use `UnaIconButton`.
@@ -143,8 +152,13 @@ The example app is the component library, at
 #### Overlays
 
 - **One `UnaPopoverController`** for popovers, context menus, tooltips and
-  hover cards; `TooltipController` and `UnaContextMenuController` are gone,
-  `showAt` → `openAt`.
+  hover cards; `ShadTooltipController` and `ShadContextMenuController` are
+  gone, `showAt` → `openAt`.
+- **A controlled `open` hears its dismissal**: `UnaPopover`,
+  `UnaContextMenu` and `UnaContextMenuRegion` take `onOpenChanged`, called
+  when a tap outside, Escape or the controller opens or closes the overlay.
+  One that was dismissed stays closed until the parent changes `open`.
+  `UnaCollapsible` takes a controlled `open` too.
 - **Tap-region plumbing is internal**: `UnaPopover.areaGroupId`,
   `useSameGroupIdForChild`, the context menus' `groupId`, `onHoverArea` and
   tap callbacks, and `groupId` on `UnaSelect`, `UnaCalendar` and `UnaTimeField` are
@@ -172,10 +186,15 @@ The example app is the component library, at
 
 #### Inputs and pickers
 
+- `scribbleEnabled` is gone from `UnaTextField`, `UnaTextarea` and their
+  form fields: use `stylusHandwritingEnabled`, as Flutter does.
+- `UnaSelect` asserts that it is given `value` or `initialValue`, not both
+  (`values` or `initialValues` on `.multiple`).
 - **Value controls are controlled** (`value` + `onChanged`, or
   `initialValue`): the controllers of `UnaSlider`, `UnaRangeSlider`,
-  `UnaRadioGroup` (`RadioController`), `UnaToggleGroup`
-  (`ToggleGroupController`) and `UnaSelect` (`SelectController`) are gone;
+  `UnaRadioGroup` (`ShadRadioController`), `UnaToggleGroup`
+  (`ShadToggleGroupController`) and `UnaSelect` (`ShadSelectController`)
+  are gone;
   `UnaSelect.popoverController` → `controller`, `UnaSlider.label` →
   `semanticLabel`, `UnaCalendar.selected`/`UnaDatePicker.selected` → `value`,
   `UnaCalendar.fromMonth`/`toMonth` → `min`/`max`.
@@ -183,14 +202,14 @@ The example app is the component library, at
   hold one value, `.multiple` a set (`values`, `initialValues`,
   `onValuesChanged`); `UnaAccordion.multiple` takes `initialValues`.
   `UnaToggleGroup` takes `items` (was `children`) and `variant` (was
-  `toggleVariant`); `ToggleGroupVariant` is gone. `allowDeselection` is
+  `toggleVariant`); `ShadToggleGroupVariant` is gone. `allowDeselection` is
   shared by selects, toggle groups and pickers.
 - A null callback disables a `UnaToggleGroup`, `UnaRadioGroup` or `UnaSelect`.
 - **Pickers**: the inline time picker is `UnaTimeField` (`UnaTimeFormField`);
   `UnaTimePicker` opens it in a popover, or wheels on a phone.
-  `UnaDatePicker.range` → `UnaDateRangePicker`. `TimePickerController`,
-  `TimePickerField`, `TimePickerVariant`, `UnaDatePicker.raw` and
-  `DatePickerVariant` are gone; `closeOnSelection` defaults to true;
+  `UnaDatePicker.range` → `UnaDateRangePicker`. `ShadTimePickerController`,
+  `ShadTimePickerField`, `ShadTimePickerVariant`, `UnaDatePicker.raw` and
+  `ShadDatePickerVariant` are gone; `closeOnSelection` defaults to true;
   `TimeOfDay` has no `period`. Picker triggers look like a text field
   unless given a `variant:`.
 - Text fields on a touch screen have selection handles, a toolbar and a

@@ -59,6 +59,7 @@ class UnaContextMenuRegion extends StatefulWidget {
     this.items = const [],
     this.itemsBuilder,
     this.open,
+    this.onOpenChanged,
     this.constraints,
     this.padding,
     this.shadows,
@@ -88,6 +89,9 @@ class UnaContextMenuRegion extends StatefulWidget {
 
   /// {@macro UnaContextMenu.open}
   final bool? open;
+
+  /// {@macro UnaContextMenu.onOpenChanged}
+  final ValueChanged<bool>? onOpenChanged;
 
   /// {@macro UnaContextMenu.constraints}
   final BoxConstraints? constraints;
@@ -145,16 +149,56 @@ class _ContextMenuRegionState extends State<UnaContextMenuRegion> {
       (_controller ??= UnaPopoverController(isOpen: widget.open ?? false));
   Offset? offset;
 
+  UnaPopoverController? _listened;
+
+  /// Whether the menu was open when [UnaContextMenuRegion.onOpenChanged]
+  /// last heard of it, or when the parent last set it.
+  bool _reportedOpen = false;
+
+  /// Whether the controller is being changed for the parent: a change the
+  /// parent made is not reported back to it.
+  bool _followingParent = false;
+
+  void _listen() {
+    final controller = this.controller;
+    if (identical(controller, _listened)) return;
+    _listened?.removeListener(_reportOpen);
+    _listened = controller..addListener(_reportOpen);
+    _reportedOpen = controller.isOpen;
+  }
+
+  void _reportOpen() {
+    final open = controller.isOpen;
+    if (open == _reportedOpen) return;
+    _reportedOpen = open;
+    if (!_followingParent) widget.onOpenChanged?.call(open);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _listen();
+  }
+
   @override
   void didUpdateWidget(covariant UnaContextMenuRegion oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.open != null) {
-      controller.setOpen(widget.open!);
+    _listen();
+    // Only a change of [UnaContextMenuRegion.open] moves the menu: one
+    // that closed itself stays closed until the parent says open again.
+    if (widget.open != null && widget.open != oldWidget.open) {
+      _followingParent = true;
+      try {
+        controller.setOpen(widget.open!);
+      } finally {
+        _followingParent = false;
+      }
     }
   }
 
   @override
   void dispose() {
+    _listened?.removeListener(_reportOpen);
     _controller?.dispose();
     super.dispose();
   }
@@ -302,6 +346,7 @@ class UnaContextMenu extends StatefulWidget {
     this.itemsBuilder,
     this.anchor,
     this.open,
+    this.onOpenChanged,
     this.constraints,
     this.padding,
     this.shadows,
@@ -330,6 +375,7 @@ class UnaContextMenu extends StatefulWidget {
     this.itemsBuilder,
     this.anchor,
     this.open,
+    this.onOpenChanged,
     this.constraints,
     this.padding,
     this.shadows,
@@ -404,10 +450,21 @@ class UnaContextMenu extends StatefulWidget {
   final AnchorBase? anchor;
 
   /// {@template UnaContextMenu.open}
-  /// Whether the context menu is open. Null, the default, leaves that to
-  /// the controller.
+  /// Whether the menu is open, for a parent that holds that state itself.
+  /// Null, the default, leaves that to the controller.
+  ///
+  /// The menu still closes itself on a tap outside, Escape or a chosen
+  /// row, and says so through `onOpenChanged`; it then stays closed until
+  /// the parent changes this value.
   /// {@endtemplate}
   final bool? open;
+
+  /// {@template UnaContextMenu.onOpenChanged}
+  /// Called when the menu opens or closes: a tap outside, Escape, a chosen
+  /// row, the controller. Not called when `open` changes, which the parent
+  /// did itself.
+  /// {@endtemplate}
+  final ValueChanged<bool>? onOpenChanged;
 
   /// {@template UnaContextMenu.constraints}
   /// The constraints of the context menu, defaults to
@@ -560,10 +617,23 @@ class _ContextMenuState extends State<UnaContextMenu> {
     if (identical(controller, _listened)) return;
     _listened?.removeListener(_onOpenChanged);
     _listened = controller..addListener(_onOpenChanged);
+    _reportedOpen = controller.isOpen;
   }
+
+  /// Whether the menu was open when [UnaContextMenu.onOpenChanged] last
+  /// heard of it, or when the parent last set it.
+  bool _reportedOpen = false;
+
+  /// Whether the controller is being changed for the parent: a change the
+  /// parent made is not reported back to it.
+  bool _followingParent = false;
 
   void _onOpenChanged() {
     final controller = this.controller;
+    if (controller.isOpen != _reportedOpen) {
+      _reportedOpen = controller.isOpen;
+      if (!_followingParent) widget.onOpenChanged?.call(_reportedOpen);
+    }
     // A menu opened at a point is a una popover, never a morph.
     if (_builtMorph && controller.position != null) setState(() {});
     // Closed from inside while its parent still says open.
@@ -811,8 +881,15 @@ class _ContextMenuState extends State<UnaContextMenu> {
   void didUpdateWidget(covariant UnaContextMenu oldWidget) {
     super.didUpdateWidget(oldWidget);
     _listenTo(controller);
-    if (widget.open != null) {
-      controller.setOpen(widget.open!);
+    // Only a change of [UnaContextMenu.open] moves the menu: one that
+    // closed itself stays closed until the parent says open again.
+    if (widget.open != null && widget.open != oldWidget.open) {
+      _followingParent = true;
+      try {
+        controller.setOpen(widget.open!);
+      } finally {
+        _followingParent = false;
+      }
     }
   }
 

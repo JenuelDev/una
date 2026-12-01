@@ -27,14 +27,20 @@ class UnaTheme extends StatelessWidget {
   static UnaThemeData of(BuildContext context, {bool listen = true}) {
     final provider = maybeOf(context, listen: listen);
     if (provider == null) {
-      throw FlutterError(
-        '''
-        UnaTheme.of() called with a context that does not contain a UnaTheme.\n
-        No UnaTheme ancestor could be found starting from the context that was passed to UnaTheme.of(). 
-        This can happen because you do not have a UnaApp widget (which introduces a UnaTheme), 
-        or it can happen if the context you use comes from a widget above this widget.\n
-        The context used was: $context''',
-      );
+      throw FlutterError.fromParts(<DiagnosticsNode>[
+        ErrorSummary(
+          'UnaTheme.of() called with a context that does not contain a '
+          'UnaTheme.',
+        ),
+        ErrorDescription(
+          'No UnaTheme ancestor could be found starting from the context '
+          'that was passed to UnaTheme.of(). This can happen because you do '
+          'not have a UnaApp widget (which introduces a UnaTheme), or it can '
+          'happen if the context you use comes from a widget above this '
+          'widget.',
+        ),
+        context.describeElement('The context used was'),
+      ]);
     }
     return provider;
   }

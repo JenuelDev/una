@@ -7,10 +7,9 @@ that restyles it all live.
 For a minimal app, see [example.md](example.md). For whole apps built with
 `una`, see [Una Social](https://social.unakit.dev/),
 [Una Cowork](https://cowork.unakit.dev/),
-[Una Banking](https://banking.unakit.dev/),
-[Una Dating](https://dating.unakit.dev/) and
-[Una Scaffolding](https://scaffolding.unakit.dev/), each with its
-source at `github.com/serverpod/una_<name>`.
+[Una Banking](https://banking.unakit.dev/) and
+[Una Dating](https://dating.unakit.dev/), each with its source at
+`github.com/serverpod/una_<name>`.
 
 ## Running it
 
@@ -20,7 +19,9 @@ flutter pub get
 flutter run -d chrome
 ```
 
-It also runs on macOS, Windows, Linux, iOS and Android.
+It also runs on macOS, Windows, Linux, iOS and Android. The copy that ships
+in the package on pub.dev has no platform folders, so run
+`flutter create --platforms=web .` in it first, or clone the repository.
 
 - **Fonts.** The app loads its fonts from Google Fonts at runtime
   (`google_fonts`), so on macOS it needs network access. `macos/` is not

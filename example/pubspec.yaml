@@ -30,7 +30,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/
     # Photos, portraits and logos the docs examples show; see
     # assets/images/README.md.
     - assets/images/

@@ -1048,7 +1048,6 @@ class UnaThemeData extends BaseTheme with _$UnaThemeData {
   BorderRadius cornerRadius(BorderRadius radius) =>
       style.cardRadius == RadiusToken.none ? BorderRadius.zero : radius;
 
-  /// The shadcn/ui style this theme renders.
   /// The style's metrics for this theme's [formFactor]. Components read
   /// this.
   ///

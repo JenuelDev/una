@@ -119,6 +119,7 @@ class UnaPopover extends StatefulWidget {
     required this.builder,
     this.controller,
     this.open,
+    this.onOpenChanged,
     this.closeOnTapOutside = true,
     this.requestFocus = true,
     this.anchor,
@@ -148,6 +149,7 @@ class UnaPopover extends StatefulWidget {
     required this.builder,
     this.controller,
     this.open,
+    this.onOpenChanged,
     this.closeOnTapOutside = true,
     this.requestFocus = true,
     this.anchor,
@@ -186,8 +188,20 @@ class UnaPopover extends StatefulWidget {
   /// {@template UnaPopover.open}
   /// Whether the popover is open, for a parent that holds that state
   /// itself. Give this or a [controller], not both.
+  ///
+  /// The popover still closes itself on a tap outside or Escape, and says
+  /// so through `onOpenChanged`; it then stays closed until the parent
+  /// changes this value. A parent that keeps this in step with
+  /// `onOpenChanged` always knows whether the popover is open.
   /// {@endtemplate}
   final bool? open;
+
+  /// {@template UnaPopover.onOpenChanged}
+  /// Called when the popover opens or closes: a tap outside, Escape, the
+  /// controller. Not called when [open] changes, which the parent did
+  /// itself.
+  /// {@endtemplate}
+  final ValueChanged<bool>? onOpenChanged;
 
   /// {@template UnaPopover.closeOnTapOutside}
   /// Closes the popover when the user taps outside, defaults to true.
@@ -399,7 +413,23 @@ class _PopoverState extends State<UnaPopover>
     );
     animationController.addStatusListener(_onAnimationStatusChanged);
     controller.addListener(_onPopoverToggle);
+    _reportedOpen = controller.isOpen;
     _onPopoverToggle();
+  }
+
+  /// Whether the popover was open when [UnaPopover.onOpenChanged] last
+  /// heard of it, or when the parent last set it.
+  bool _reportedOpen = false;
+
+  /// Whether the controller is being changed for the parent, in
+  /// [didUpdateWidget]: a change the parent made is not reported back to it.
+  bool _followingParent = false;
+
+  void _reportOpen() {
+    final open = controller.isOpen;
+    if (open == _reportedOpen) return;
+    _reportedOpen = open;
+    if (!_followingParent) widget.onOpenChanged?.call(open);
   }
 
   /// Whether [Portal] should be showing its overlay.
@@ -493,29 +523,38 @@ class _PopoverState extends State<UnaPopover>
     if (widget.exitDuration != oldWidget.exitDuration) {
       _syncExitDuration();
     }
-    if (widget.controller != oldWidget.controller) {
-      // To a controller of the caller's, from one or from this popover's
-      // own; or back to an own one, which carries on from where the
-      // caller's was.
-      final previous = oldWidget.controller ?? _controller!;
-      previous.removeListener(_onPopoverToggle);
-      if (widget.controller == null) {
-        _controller = UnaPopoverController(isOpen: previous.isOpen);
-      } else if (oldWidget.controller == null) {
-        _controller!.dispose();
-        _controller = null;
+    _followingParent = true;
+    try {
+      if (widget.controller != oldWidget.controller) {
+        // To a controller of the caller's, from one or from this popover's
+        // own; or back to an own one, which carries on from where the
+        // caller's was.
+        final previous = oldWidget.controller ?? _controller!;
+        previous.removeListener(_onPopoverToggle);
+        if (widget.controller == null) {
+          _controller = UnaPopoverController(isOpen: previous.isOpen);
+        } else if (oldWidget.controller == null) {
+          _controller!.dispose();
+          _controller = null;
+        }
+        controller.addListener(_onPopoverToggle);
+        if (controller.isOpen != previous.isOpen) _onPopoverToggle();
       }
-      controller.addListener(_onPopoverToggle);
-      if (controller.isOpen != previous.isOpen) _onPopoverToggle();
-    }
 
-    if (widget.open != null) {
-      if (widget.open! && !controller.isOpen) {
-        controller.open();
-      } else if (!widget.open! && controller.isOpen) {
-        controller.close();
+      // Only a change of [UnaPopover.open] moves the popover: one the
+      // popover closed itself stays closed through the parent's other
+      // rebuilds, until the parent says open again.
+      if (widget.open != null && widget.open != oldWidget.open) {
+        if (widget.open! && !controller.isOpen) {
+          controller.open();
+        } else if (!widget.open! && controller.isOpen) {
+          controller.close();
+        }
       }
+    } finally {
+      _followingParent = false;
     }
+    _reportedOpen = controller.isOpen;
   }
 
   @override
@@ -542,6 +581,7 @@ class _PopoverState extends State<UnaPopover>
   bool _built = false;
 
   void _onPopoverToggle() {
+    _reportOpen();
     // The anchor is resolved in build, so a new `openAt` point needs one.
     if (_built && mounted && controller.position != _builtPosition) {
       setState(() {});

@@ -4,7 +4,7 @@ final introductionDoc = ComponentDoc(
   slug: 'introduction',
   title: 'Introduction',
   description:
-      'A design system for Flutter with more than sixty components, four '
+      'A design system for Flutter with over a hundred components, four '
       'styles and one theme, laid out for desktop and phone alike.',
   body: (context) => const DocProse(
     children: [
@@ -76,7 +76,7 @@ final introductionDoc = ComponentDoc(
         title: 'Demo apps',
         children: [
           DocParagraph(
-            'Five whole apps show Una kit in use. Each runs at '
+            'Four whole apps show Una kit in use. Each runs at '
             '`https://<name>.unakit.dev/`, with its source at '
             '`https://github.com/serverpod/una_<name>`.',
           ),
@@ -89,8 +89,6 @@ final introductionDoc = ComponentDoc(
                   'savings.',
               'Una Dating (`dating`) has profiles to swipe, matches and '
                   'chat.',
-              'Una Scaffolding (`scaffolding`) shows every way to frame a '
-                  'screen, with live toggles.',
             ],
           ),
         ],

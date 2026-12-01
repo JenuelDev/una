@@ -117,7 +117,7 @@ class UnaSelect<T> extends StatefulWidget {
     this.searchFocusNode,
     this.onSearchSubmitted,
   }) : values = null,
-       initialValues = const {},
+       initialValues = null,
        onValuesChanged = null,
        selectedOptionsBuilder = null,
        assert(
@@ -125,6 +125,10 @@ class UnaSelect<T> extends StatefulWidget {
              variant == UnaSelectVariant.search,
          'UnaSelect() holds one value: use UnaSelect.multiple for the multiple '
          'variants',
+       ),
+       assert(
+         value == null || initialValue == null,
+         'Give value (controlled) or initialValue (uncontrolled), not both',
        ),
        assert(
          options != null || optionsBuilder != null,
@@ -192,7 +196,11 @@ class UnaSelect<T> extends StatefulWidget {
        selectedOptionsBuilder = null,
        onValuesChanged = null,
        values = null,
-       initialValues = const {},
+       initialValues = null,
+       assert(
+         value == null || initialValue == null,
+         'Give value (controlled) or initialValue (uncontrolled), not both',
+       ),
        assert(
          options != null || optionsBuilder != null,
          'Either options or optionsBuilder must be provided',
@@ -222,7 +230,7 @@ class UnaSelect<T> extends StatefulWidget {
     this.placeholderStyle,
     this.semanticLabel,
     this.values,
-    this.initialValues = const {},
+    this.initialValues,
     this.onValuesChanged,
     this.focusNode,
     this.autofocus = false,
@@ -269,6 +277,10 @@ class UnaSelect<T> extends StatefulWidget {
          'single variants',
        ),
        assert(
+         values == null || initialValues == null,
+         'Give values (controlled) or initialValues (uncontrolled), not both',
+       ),
+       assert(
          options != null || optionsBuilder != null,
          'Either options or optionsBuilder must be provided',
        ),
@@ -302,7 +314,7 @@ class UnaSelect<T> extends StatefulWidget {
     this.placeholderStyle,
     this.semanticLabel,
     this.values,
-    this.initialValues = const {},
+    this.initialValues,
     this.focusNode,
     this.autofocus = false,
     this.onFocusChange,
@@ -335,6 +347,10 @@ class UnaSelect<T> extends StatefulWidget {
        onChanged = null,
        value = null,
        initialValue = null,
+       assert(
+         values == null || initialValues == null,
+         'Give values (controlled) or initialValues (uncontrolled), not both',
+       ),
        assert(
          options != null || optionsBuilder != null,
          'Either options or optionsBuilder must be provided',
@@ -412,9 +428,10 @@ class UnaSelect<T> extends StatefulWidget {
   final T? initialValue;
 
   /// {@template UnaSelect.initialValues}
-  /// The initial values of the [UnaSelect], defaults to `[]`.
+  /// The values a multiple select starts with when it keeps its own
+  /// selection. Null, the default, starts with none.
   /// {@endtemplate}
-  final Set<T> initialValues;
+  final Set<T>? initialValues;
 
   /// {@template UnaSelect.placeholder}
   /// The widget to display as a placeholder when no option is selected.
@@ -490,15 +507,10 @@ class UnaSelect<T> extends StatefulWidget {
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template Widget.autofocus}
-  /// Whether this widget should be focused when first shown.
-  /// Defaults to `false`.
-  /// {@endtemplate}
+  /// {@macro Widget.autofocus}
   final bool autofocus;
 
-  /// {@template Widget.onFocusChange}
-  /// Called when the focus state of this widget changes.
-  /// {@endtemplate}
+  /// {@macro Widget.onFocusChange}
   final ValueChanged<bool>? onFocusChange;
 
   /// {@template UnaSelect.closeOnTapOutside}
@@ -755,7 +767,7 @@ class SelectState<T> extends State<UnaSelect<T>> {
     ...?_given,
     if (_given == null) ...{
       if (widget.initialValue is T) widget.initialValue as T,
-      ...widget.initialValues,
+      ...?widget.initialValues,
     },
   });
 
@@ -922,7 +934,7 @@ class SelectState<T> extends State<UnaSelect<T>> {
     // By value: a parent that writes the set out in its build passes a
     // new one every time, and the choice made since would be thrown away.
     if (!setEquals(widget.initialValues, oldWidget.initialValues)) {
-      next = {...widget.initialValues};
+      next = {...?widget.initialValues};
     }
     // What the parent holds comes last and wins; a value taken away is an
     // empty selection.

@@ -67,11 +67,19 @@ class UnaCollapsible extends StatefulWidget {
     required this.child,
     this.trigger,
     this.controller,
+    this.open,
     this.initiallyOpen = false,
     this.onOpenChanged,
     this.crossAxisAlignment,
     this.maintainState = false,
-  });
+  }) : assert(
+         controller == null || open == null,
+         'Give a controller or open, not both',
+       ),
+       assert(
+         open == null || !initiallyOpen,
+         'Cannot provide both open and initiallyOpen',
+       );
 
   /// The collapsible content.
   final Widget child;
@@ -87,13 +95,23 @@ class UnaCollapsible extends StatefulWidget {
 
   /// An external controller for the open state.
   ///
-  /// When null an internal one is created, seeded from [initiallyOpen].
+  /// When null an internal one is created, seeded from [initiallyOpen] or
+  /// [open].
   final UnaCollapsibleController? controller;
 
-  /// Whether the collapsible starts open. Ignored when [controller] is set.
+  /// Whether the content is shown, for a parent that holds that state
+  /// itself. Non-null, the collapsible is controlled: the [trigger]'s
+  /// toggle only calls [onOpenChanged], and the content opens and closes
+  /// when the parent changes this value. Null leaves the state to the
+  /// collapsible, or to its [controller].
+  final bool? open;
+
+  /// Whether the collapsible starts open, when neither [open] nor a
+  /// [controller] says.
   final bool initiallyOpen;
 
-  /// Called whenever the open state changes.
+  /// Called whenever the open state changes, and, when [open] is set, with
+  /// the state the [trigger] asks for.
   final ValueChanged<bool>? onOpenChanged;
 
   /// {@template UnaCollapsible.crossAxisAlignment}
@@ -137,7 +155,7 @@ class _CollapsibleState extends State<UnaCollapsible>
     super.initState();
     if (widget.controller == null) {
       _internalController = UnaCollapsibleController(
-        isOpen: widget.initiallyOpen,
+        isOpen: widget.open ?? widget.initiallyOpen,
       );
     }
     controller.addListener(_onOpenChanged);
@@ -146,13 +164,36 @@ class _CollapsibleState extends State<UnaCollapsible>
   @override
   void didUpdateWidget(UnaCollapsible oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.controller != oldWidget.controller) {
-      (oldWidget.controller ?? _internalController)?.removeListener(
-        _onOpenChanged,
-      );
-      controller.addListener(_onOpenChanged);
-      _onOpenChanged();
+    // The parent's own changes are not reported back to it.
+    _followingParent = true;
+    try {
+      if (widget.controller != oldWidget.controller) {
+        (oldWidget.controller ?? _internalController)?.removeListener(
+          _onOpenChanged,
+        );
+        if (widget.controller == null) {
+          _internalController ??= UnaCollapsibleController(
+            isOpen: oldWidget.controller?.isOpen ?? widget.initiallyOpen,
+          );
+        }
+        controller.addListener(_onOpenChanged);
+        _onOpenChanged();
+      }
+      if (widget.open != null) controller.setOpen(widget.open!);
+    } finally {
+      _followingParent = false;
     }
+  }
+
+  /// Whether the controller is being changed for the parent, in
+  /// [didUpdateWidget].
+  bool _followingParent = false;
+
+  /// The trigger's toggle: asks the parent when it holds the state.
+  void _toggle() {
+    final open = widget.open;
+    if (open == null) return controller.toggle();
+    widget.onOpenChanged?.call(!open);
   }
 
   @override
@@ -170,7 +211,9 @@ class _CollapsibleState extends State<UnaCollapsible>
     } else {
       _animationController.reverse();
     }
-    widget.onOpenChanged?.call(controller.isOpen);
+    if (!_followingParent && widget.open == null) {
+      widget.onOpenChanged?.call(controller.isOpen);
+    }
     if (mounted) setState(() {});
   }
 
@@ -208,7 +251,7 @@ class _CollapsibleState extends State<UnaCollapsible>
           MergeSemantics(
             child: Semantics(
               expanded: open,
-              child: widget.trigger!(context, open, controller.toggle),
+              child: widget.trigger!(context, open, _toggle),
             ),
           ),
         AnimatedBuilder(

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/text_field.dart';
@@ -66,7 +67,6 @@ class UnaTextarea extends StatefulWidget {
     this.contentInsertionConfiguration,
     this.clipBehavior = Clip.hardEdge,
     this.restorationId,
-    this.scribbleEnabled = true,
     this.enableIMEPersonalizedLearning = true,
     this.contextMenuBuilder,
     this.spellCheckConfiguration,
@@ -351,11 +351,6 @@ class UnaTextarea extends StatefulWidget {
   /// {@endtemplate}
   final String? restorationId;
 
-  /// {@template UnaTextarea.scribbleEnabled}
-  /// Enables or disables Apple Pencil Scribble input on iPad.
-  /// {@endtemplate}
-  final bool scribbleEnabled;
-
   /// {@template UnaTextarea.stylusHandwritingEnabled}
   /// Enables handwriting input using a stylus on supported platforms.
   /// {@endtemplate}
@@ -527,21 +522,6 @@ class _TextareaState extends State<UnaTextarea> {
     }
   }
 
-  /// Calculates the number of visible text lines that can fit in
-  /// the current [_textareaHeight], based on the given [TextStyle].
-  ///
-  /// Falls back to the theme's [UnaTheme.of(context).textTheme.bodyMedium]
-  /// style or a default
-  /// size of 14px and line height of 20/4 if not provided.
-  ///
-  /// Returns a clamped value between 1 and 100.
-  int _calculateLineCount(TextStyle style) {
-    final fontSize = style.fontSize ?? 14;
-    final heightFactor = style.height ?? 20 / 4;
-    final lineHeight = fontSize * heightFactor;
-    return (_textareaHeight / lineHeight).floor().clamp(1, 100);
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = UnaTheme.of(context);
@@ -553,7 +533,7 @@ class _TextareaState extends State<UnaTextarea> {
         .merge(theme.textareaTheme.style)
         .merge(widget.style);
 
-    final lineCount = _calculateLineCount(effectiveTextStyle);
+    final lineCount = textareaLineCount(effectiveTextStyle, _textareaHeight);
 
     final effectiveDecoration =
         (theme.textareaTheme.decoration ?? const UnaDecoration()).merge(
@@ -667,7 +647,6 @@ class _TextareaState extends State<UnaTextarea> {
             contentInsertionConfiguration: widget.contentInsertionConfiguration,
             clipBehavior: widget.clipBehavior,
             restorationId: widget.restorationId,
-            scribbleEnabled: widget.scribbleEnabled,
             stylusHandwritingEnabled: widget.stylusHandwritingEnabled,
             enableIMEPersonalizedLearning: widget.enableIMEPersonalizedLearning,
             contextMenuBuilder: widget.contextMenuBuilder,
@@ -782,4 +761,21 @@ class _ResizeGripPainter extends CustomPainter {
   bool shouldRepaint(covariant _ResizeGripPainter oldDelegate) {
     return oldDelegate.color != color;
   }
+}
+
+/// How many lines of [style] fit in a textarea [height] points tall: the
+/// number of lines the textarea's field is given.
+///
+/// [style] is the textarea's resolved text style (the theme's `muted`
+/// style in the foreground colour, under the textarea theme's `style` and
+/// the widget's). Where it has no `fontSize` the line is 14 points, and
+/// where it has no `height` a line is 20/14 of the font size, the 20-point
+/// line of the default 14-point text. The count is at least 1 and at most
+/// 100.
+@internal
+int textareaLineCount(TextStyle style, double height) {
+  final fontSize = style.fontSize ?? 14;
+  final heightFactor = style.height ?? 20 / 14;
+  final lineHeight = fontSize * heightFactor;
+  return (height / lineHeight).floor().clamp(1, 100);
 }

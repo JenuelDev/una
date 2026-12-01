@@ -122,7 +122,6 @@ class UnaTextField extends StatefulWidget {
     this.contentInsertionConfiguration,
     this.clipBehavior = Clip.hardEdge,
     this.restorationId,
-    this.scribbleEnabled = true,
     this.enableIMEPersonalizedLearning = true,
     this.contextMenuBuilder,
     this.spellCheckConfiguration,
@@ -586,12 +585,6 @@ class UnaTextField extends StatefulWidget {
   /// Defaults to null (no restoration).
   /// {@endtemplate}
   final String? restorationId;
-
-  /// {@template UnaTextField.scribbleEnabled}
-  /// Whether scribble (handwriting) input is enabled.
-  /// Defaults to true.
-  /// {@endtemplate}
-  final bool scribbleEnabled;
 
   /// {@template UnaTextField.stylusHandwritingEnabled}
   /// Whether a stylus can write text into the field on platforms that
@@ -1146,8 +1139,7 @@ class UnaTextFieldState extends State<UnaTextField>
     }
 
     if (cause == SelectionChangedCause.longPress ||
-        // ignore: deprecated_member_use
-        cause == SelectionChangedCause.scribble) {
+        cause == SelectionChangedCause.stylusHandwriting) {
       return true;
     }
 
@@ -1499,8 +1491,6 @@ class UnaTextFieldState extends State<UnaTextField>
                         autofillHints: widget.autofillHints,
                         clipBehavior: widget.clipBehavior,
                         restorationId: 'editable',
-                        // ignore: deprecated_member_use
-                        scribbleEnabled: widget.scribbleEnabled,
                         stylusHandwritingEnabled:
                             widget.stylusHandwritingEnabled,
                         enableIMEPersonalizedLearning:

@@ -178,9 +178,6 @@ class UnaTextFormField extends UnaFormField<String> {
     /// {@macro UnaTextField.clipBehavior}
     Clip clipBehavior = Clip.hardEdge,
 
-    /// {@macro UnaTextField.scribbleEnabled}
-    bool scribbleEnabled = true,
-
     /// {@macro UnaTextField.enableIMEPersonalizedLearning}
     bool enableIMEPersonalizedLearning = true,
 
@@ -315,7 +312,6 @@ class UnaTextFormField extends UnaFormField<String> {
              scrollPhysics: scrollPhysics,
              autofillHints: autofillHints,
              clipBehavior: clipBehavior,
-             scribbleEnabled: scribbleEnabled,
              enableIMEPersonalizedLearning: enableIMEPersonalizedLearning,
              contentInsertionConfiguration: contentInsertionConfiguration,
              contextMenuBuilder: contextMenuBuilder,

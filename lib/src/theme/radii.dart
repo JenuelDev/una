@@ -105,7 +105,7 @@ class RadiusScale {
 /// --radius-xl: calc(var(--radius) * 1.4);
 /// ```
 ///
-/// This package's `ThemeData.radius` is the *component* radius — the
+/// This package's `UnaThemeData.radius` is the *component* radius — the
 /// `rounded-md` step, since that is what button and input use — so the
 /// multipliers here are expressed relative to `md`. With an 8px base and the
 /// default [RadiusScale] that reproduces shadcn's scale exactly: sm 6, md 8,

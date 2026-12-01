@@ -10,7 +10,8 @@ final installationDoc = ComponentDoc(
         title: 'Install the package',
         children: [
           DocParagraph(
-            'Add `una` to your project from the command line.',
+            'Add `una` to your project from the command line. It needs '
+            'Flutter 3.50 or later.',
           ),
           CodeBlock(code: 'flutter pub add una'),
           DocParagraph(
@@ -90,7 +91,6 @@ UnaButton(
   leading: const PhosphorIcon(PhosphorIconsRegular.envelopeSimple),
   onPressed: () {},
   child: const Text('Log in with email'),
-
 )''',
           ),
           DocParagraph(
@@ -125,6 +125,20 @@ class HomePage extends StatelessWidget {
             'yours, Form Factors and Layout and Spacing how it adapts to '
             'a phone, and each component page pairs a live preview with '
             'the code that renders it.',
+          ),
+        ],
+      ),
+      DocSection(
+        title: 'Skills for coding agents',
+        children: [
+          DocParagraph(
+            'The repository has an Agent Skill in `skills/una-overview`. It '
+            'holds the API as an agent reads it, with a page per component '
+            'and guides on app structure, theming, layout, forms and the '
+            'mistakes to avoid. Copy the folder into your project\'s skills '
+            'directory (`.claude/skills/` for Claude Code) and the agent '
+            'writes Una kit the way these pages do. Its component pages are '
+            'generated from this documentation, so the two do not drift.',
           ),
         ],
       ),

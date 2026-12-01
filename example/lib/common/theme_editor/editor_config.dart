@@ -1034,41 +1034,63 @@ class ThemeEditorConfig {
     ];
   }
 
-  /// The style expression, ending in a comma.
-  List<String> _styleCode() {
+  /// The style the export writes, before it is text: the `copyWith`
+  /// arguments on the style, and on its phone metrics where those have to
+  /// be spelled out.
+  ///
+  /// Built the way [styleTokens] is, so the code reproduces the tokens the
+  /// editor shows on either form factor: an explicit `mobile:` is used as
+  /// given, so it carries the desktop edits the phone shares as well as its
+  /// own.
+  StyleExport get styleExport {
     final resolved = _resolveStyle();
-    final name = 'StyleTokens.${style.name}';
-    String edit(StyleField field, Object value) =>
-        '${field.name}: ${field.toSource(value)}';
-    final desktopLines = [
-      ...resolved.desktop.code,
-      for (final field in styleFields)
-        if (styleEdits[field.name] case final value?) edit(field, value),
-    ];
-    final mobileLines = [
-      ...resolved.mobile.code,
-      for (final field in styleFields)
-        if (mobileStyleEdits[field.name] case final value?) edit(field, value),
-    ];
-    if (desktopLines.isEmpty && !resolved.explicitMobile) return ['$name,'];
+    final base = style.tokens;
+    final mobileBase = base.forFormFactor(FormFactor.mobile);
 
-    final mobileName = '$name.forFormFactor(FormFactor.mobile)';
-    return [
-      '$name.copyWith(',
-      for (final line in desktopLines) '  $line,',
-      // The phone metrics are a second token set. Where the overrides
-      // above do not leave it as it should be, it is spelled out.
-      if (resolved.explicitMobile)
-        if (mobileLines.isEmpty)
-          '  mobile: $mobileName,'
-        else ...[
-          '  mobile: $mobileName.copyWith(',
-          for (final line in mobileLines) '    $line,',
-          '  ),',
-        ],
-      '),',
-    ];
+    // In the order they are written: the quick controls' overrides, then
+    // the edits in the table's order. A later layer wins, as it does in
+    // [_resolveStyle], keeping the field's place; an argument that leaves
+    // the field as [tokens] has it is no argument.
+    Map<String, Object> arguments(
+      StyleTokens tokens,
+      StyleOverrides overrides,
+      List<StyleEdits> edits,
+    ) {
+      final values = {...overrides.values};
+      for (final layer in edits) {
+        for (final field in styleFields) {
+          if (layer[field.name] case final value?) values[field.name] = value;
+        }
+      }
+      final fields = {for (final field in styleFields) field.name: field};
+      return values..removeWhere((name, value) {
+        final current = fields[name]!.read(tokens);
+        return value is List && current is List
+            ? listEquals(value, current)
+            : value == current;
+      });
+    }
+
+    final desktop = arguments(base, resolved.desktop, [styleEdits]);
+    return StyleExport(
+      style: style,
+      desktop: desktop,
+      mobile: resolved.explicitMobile
+          ? arguments(mobileBase, resolved.mobile, [
+              StyleEdits({
+                for (final field in styleFields)
+                  if (styleEdits[field.name] case final value?
+                      when _shared(field))
+                    field.name: value,
+              }),
+              mobileStyleEdits,
+            ])
+          : null,
+    );
   }
+
+  /// The style expression, ending in a comma.
+  List<String> _styleCode() => styleExport.code;
 
   static List<String> _prefixed(String prefix, List<String> lines) => [
     '$prefix${lines.first}',
@@ -1220,21 +1242,22 @@ class StyleOverrides {
           bottomNavigationFloating: bottomNavigationFloating,
         );
 
-  /// The `copyWith` arguments [apply] passes, as source: `cardOpacity: 0.7`.
-  List<String> get code => [
-    if (cardOpacity != null) 'cardOpacity: ${_number(cardOpacity!)}',
-    if (cardOpacityDark != null)
-      'cardOpacityDark: ${_number(cardOpacityDark!)}',
-    if (cardBlur != null) 'cardBlur: $cardBlur',
-    if (barOpacity != null) 'barOpacity: ${_number(barOpacity!)}',
-    if (barOpacityDark != null) 'barOpacityDark: ${_number(barOpacityDark!)}',
-    if (glassBlur != null) 'glassBlur: ${_number(glassBlur!)}',
-    if (pagePaddingX != null) 'pagePaddingX: ${_number(pagePaddingX!)}',
-    if (pagePaddingY != null) 'pagePaddingY: ${_number(pagePaddingY!)}',
-    if (cardPadding != null) 'cardPadding: ${_number(cardPadding!)}',
-    if (bottomNavigationFloating != null)
-      'bottomNavigationFloating: $bottomNavigationFloating',
-  ];
+  /// The `copyWith` arguments [apply] passes, by field name, in this order.
+  Map<String, Object> get values => {
+    'cardOpacity': ?cardOpacity,
+    'cardOpacityDark': ?cardOpacityDark,
+    'cardBlur': ?cardBlur,
+    'barOpacity': ?barOpacity,
+    'barOpacityDark': ?barOpacityDark,
+    'glassBlur': ?glassBlur,
+    'pagePaddingX': ?pagePaddingX,
+    'pagePaddingY': ?pagePaddingY,
+    'cardPadding': ?cardPadding,
+    'bottomNavigationFloating': ?bottomNavigationFloating,
+  };
+
+  /// [values] as source: `cardOpacity: 0.7`.
+  List<String> get code => _argumentsCode(values);
 
   @override
   bool operator ==(Object other) {
@@ -1250,4 +1273,63 @@ class StyleOverrides {
 
   @override
   int get hashCode => Object.hashAll(_values);
+}
+
+/// `name: source` for each `copyWith` argument in [arguments].
+List<String> _argumentsCode(Map<String, Object> arguments) {
+  final fields = {for (final field in styleFields) field.name: field};
+  return [
+    for (final MapEntry(:key, :value) in arguments.entries)
+      '$key: ${fields[key]!.toSource(value)}',
+  ];
+}
+
+/// The `StyleTokens` expression a [ThemeEditorConfig] exports, before it is
+/// text (`ThemeEditorConfig.styleExport`).
+///
+/// It is the style's `copyWith` with the [desktop] arguments and, when
+/// [mobile] is not null, a `mobile:` argument: the style's
+/// `forFormFactor(FormFactor.mobile)` with the [mobile] arguments.
+@immutable
+class StyleExport {
+  const StyleExport({
+    required this.style,
+    required this.desktop,
+    required this.mobile,
+  });
+
+  final StylePreset style;
+
+  /// The `copyWith` arguments on the style, by field name, in the order
+  /// they are written.
+  final Map<String, Object> desktop;
+
+  /// The `copyWith` arguments on the style's phone metrics, or null when
+  /// the export passes no `mobile:` (the desktop arguments leave the phone
+  /// as it should be).
+  final Map<String, Object>? mobile;
+
+  /// The expression as source lines, the last ending in a comma.
+  List<String> get code {
+    final name = 'StyleTokens.${style.name}';
+    final mobile = this.mobile;
+    if (desktop.isEmpty && mobile == null) return ['$name,'];
+
+    final mobileName = '$name.forFormFactor(FormFactor.mobile)';
+    return [
+      '$name.copyWith(',
+      for (final line in _argumentsCode(desktop)) '  $line,',
+      // The phone metrics are a second token set. Where the arguments
+      // above do not leave it as it should be, it is spelled out.
+      if (mobile != null)
+        if (mobile.isEmpty)
+          '  mobile: $mobileName,'
+        else ...[
+          '  mobile: $mobileName.copyWith(',
+          for (final line in _argumentsCode(mobile)) '    $line,',
+          '  ),',
+        ],
+      '),',
+    ];
+  }
 }

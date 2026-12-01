@@ -51,7 +51,7 @@ class MyApp extends StatelessWidget {
 - `UnaApp.custom` puts una inside a `MaterialApp` or `CupertinoApp`
   of your own (see [theming.md](theming.md)).
 - The package's strings (Cancel, Back, the date picker's labels...) are
-  localized into some 80 languages by `GlobalUnaLocalizations`, which
+  localised into 82 languages by `GlobalUnaLocalizations`, which
   `UnaApp` adds. Pass `locale` / `supportedLocales` as usual; read a
   string with `UnaLocalizations.of(context)`.
 

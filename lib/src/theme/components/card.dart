@@ -43,24 +43,28 @@ class UnaCardTheme with _$UnaCardTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// The padding inside the card, surrounding all content.
-  /// Defaults to EdgeInsets.all(24) if not specified.
+  /// The padding inside the card, surrounding all content. The theme's
+  /// is the style's `cardPadding` on every side.
   final EdgeInsetsGeometry? padding;
 
-  /// The background color of the card.
-  /// Defaults to the theme’s card color if not specified.
+  /// The background color of the card. The theme's is the colour
+  /// scheme's `card` at the style's `cardOpacity` (`cardOpacityDark` in
+  /// dark mode).
   final Color? backgroundColor;
 
-  /// The border radius of the card’s corners.
-  /// Defaults to the theme’s radius if not specified.
+  /// The border radius of the card’s corners. The theme's is the style's
+  /// `cardRadius` step of the radius scale.
   final BorderRadius? borderRadius;
 
-  /// The border surrounding the card.
-  /// Defaults to a border with the theme’s border color if not specified.
+  /// The border surrounding the card. The theme's is a one-point hairline
+  /// of the scheme's `foreground` at the style's `cardBorderOpacity`
+  /// (`cardBorderOpacityDark` in dark mode), shadcn's
+  /// `ring-foreground/10`.
   final UnaBorder? border;
 
-  /// The list of box shadows applied to the card for elevation.
-  /// Defaults to the theme’s card shadows if not specified.
+  /// The list of box shadows applied to the card for elevation. The
+  /// theme's are the style's `cardShadow` (`cardShadowDark` in dark
+  /// mode).
   final List<BoxShadow>? shadows;
 
   /// The explicit width of the card.
@@ -99,21 +103,27 @@ class UnaCardTheme with _$UnaCardTheme {
   /// Defaults to [Clip.antiAlias] if not specified.
   final Clip? clipBehavior;
 
-  /// The text style of the card's `title`.
+  /// The text style of the card's `title`. The theme's is the style's
+  /// `title` role over the text theme's `large`.
   final TextStyle? titleStyle;
 
-  /// The text style of the card's `description`.
+  /// The text style of the card's `description`. The theme's is the
+  /// style's `body` role over the text theme's `muted`.
   final TextStyle? descriptionStyle;
 
-  /// The vertical space between the title, description, content and footer.
+  /// The vertical space between the title and its description. The
+  /// theme's is the style's `cardGap`.
   final double? gap;
 
   /// The space between a card's sections — header, content and footer —
   /// shadcn's `gap-(--card-spacing)`. [gap] stays the small gap between the
-  /// title and its description. Null falls back to [gap].
+  /// title and its description. The theme's is the style's `cardPadding`;
+  /// null falls back to [gap].
   final double? sectionGap;
 
   /// The sigma of the backdrop blur behind a translucent card; 0 for none.
+  /// The theme's is the style's `glassBlur` where the style's `cardBlur`
+  /// is set, and 0 otherwise.
   final double? blur;
 
   /// How much a blurred card saturates its backdrop; 1 leaves it alone.

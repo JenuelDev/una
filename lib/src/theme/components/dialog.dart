@@ -70,52 +70,55 @@ class UnaDialogTheme with _$UnaDialogTheme {
   /// a constant.
   final Widget? closeIcon;
 
-  /// The position of the close icon within the dialog.
-  /// Defaults to top-end (8, 8) if not specified.
+  /// The position of the close icon within the dialog. Null puts it 8
+  /// points from the top and the end edge.
   final Position? closeIconPosition;
 
-  /// The border radius of the dialog’s corners.
-  /// Defaults to the theme’s radius if not specified.
+  /// The border radius of the dialog’s corners. The theme's is the
+  /// style's `dialogRadius` step of the radius scale.
   final BorderRadius? borderRadius;
 
-  /// The background color of the dialog.
-  /// Defaults to the theme’s background color if not specified.
+  /// The background color of the dialog. The theme's is the colour
+  /// scheme's `popover`, shadcn's `bg-popover`.
   final Color? backgroundColor;
 
-  /// The padding inside the dialog, surrounding all content.
-  /// Defaults to EdgeInsets.all(24) if not specified.
+  /// The padding inside the dialog, surrounding all content. The theme's
+  /// is the style's `dialogPadding` on every side.
   final EdgeInsetsGeometry? padding;
 
-  /// The gap between content elements (title, description, child, actions).
-  /// Defaults to 8 if not specified.
+  /// The gap between content elements (title, description, child,
+  /// actions). The theme's is the style's `dialogGap`.
   final double? gap;
 
-  /// Constraints applied to the dialog’s layout.
-  /// Defaults to a max width of 512 if not specified.
+  /// Constraints applied to the dialog’s layout. The theme's are a maximum
+  /// width of 512, shadcn's `sm:max-w-lg`.
   final BoxConstraints? constraints;
 
   /// The axis along which actions are arranged (horizontal or vertical).
   /// Follows the theme's form factor if not specified.
   final Axis? actionsAxis;
 
-  /// The main axis size of the actions layout.
-  /// Defaults to [MainAxisSize.max] if not specified.
+  /// The main axis size of the actions layout. Null is
+  /// [MainAxisSize.min].
   final MainAxisSize? actionsMainAxisSize;
 
-  /// The main axis alignment of the actions.
-  /// Defaults to [MainAxisAlignment.end] if not specified.
+  /// The main axis alignment of the actions. Null is
+  /// [MainAxisAlignment.end].
   final MainAxisAlignment? actionsMainAxisAlignment;
 
   /// The vertical direction of the actions layout when vertical.
   /// Follows the theme's form factor if not specified.
   final VerticalDirection? actionsVerticalDirection;
 
-  /// The border surrounding the dialog.
-  /// Defaults to a border with the theme’s border color if not specified.
+  /// The border surrounding the dialog. The theme's is a hairline of the
+  /// scheme's `foreground` at the style's `dialogBorderOpacity` (or its
+  /// `surfaceBorderOpacity` where it has none; the `…Dark` ones in dark
+  /// mode).
   final BoxBorder? border;
 
-  /// The list of box shadows applied to the dialog for elevation.
-  /// Defaults to large shadows if not specified.
+  /// The list of box shadows applied to the dialog for elevation. The
+  /// theme's are the style's `dialogShadow`, or `Shadows.lg` where the
+  /// style has none.
   final List<BoxShadow>? shadows;
 
   /// A filter applied to what is behind the dialog, for a translucent
@@ -123,12 +126,12 @@ class UnaDialogTheme with _$UnaDialogTheme {
   /// applies none.
   final ImageFilter? filter;
 
-  /// The text style for the title.
-  /// Defaults to the theme’s large text style if not specified.
+  /// The text style for the title. The theme's is the style's `title`
+  /// role over the text theme's `large`.
   final TextStyle? titleStyle;
 
-  /// The text style for the description.
-  /// Defaults to the theme’s muted text style if not specified.
+  /// The text style for the description. The theme's is the style's
+  /// `body` role over the text theme's `muted`.
   final TextStyle? descriptionStyle;
 
   /// The text alignment for the title.
@@ -139,16 +142,16 @@ class UnaDialogTheme with _$UnaDialogTheme {
   /// Follows the theme's form factor if not specified.
   final TextAlign? descriptionTextAlign;
 
-  /// The alignment of the dialog within its parent container.
-  /// Defaults to [Alignment.center] if not specified.
+  /// The alignment of the dialog within its parent container. The
+  /// theme's is [Alignment.center].
   final Alignment? alignment;
 
-  /// The main axis alignment of the dialog’s column content.
-  /// Defaults to [MainAxisAlignment.start] if not specified.
+  /// The main axis alignment of the dialog’s column content. The theme's
+  /// is [MainAxisAlignment.start].
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// The cross axis alignment of the dialog’s column content.
-  /// Defaults to [CrossAxisAlignment.start] if not specified.
+  /// The cross axis alignment of the dialog’s column content. The theme's
+  /// is [CrossAxisAlignment.start].
   final CrossAxisAlignment? crossAxisAlignment;
 
   /// {@macro UnaDialog.scrollable}
@@ -160,9 +163,7 @@ class UnaDialogTheme with _$UnaDialogTheme {
   /// content.
   final EdgeInsetsGeometry? scrollPadding;
 
-  /// The gap between action buttons.
-
-  /// Defaults to 8 if not specified.
+  /// The gap between action buttons, 8 by default.
   final double? actionsGap;
 
   /// {@macro UnaDialog.useSafeArea}

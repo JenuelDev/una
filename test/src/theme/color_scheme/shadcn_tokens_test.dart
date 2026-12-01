@@ -2,8 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// The built-in schemes (scripts/generate_color_schemes.dart) and the
-/// optional tokens' fallbacks.
+/// The built-in schemes and the optional tokens' fallbacks.
 void main() {
   group('built-in colour schemes', () {
     test('every one is reachable by name, light and dark', () {

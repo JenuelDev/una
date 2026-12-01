@@ -20,8 +20,7 @@
 library;
 
 import 'package:flutter/cupertino.dart' show CupertinoLocalizations;
-import 'package:flutter/material.dart'
-    hide ColorScheme, TextTheme, Theme, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' as m;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalCupertinoLocalizations, GlobalMaterialLocalizations;

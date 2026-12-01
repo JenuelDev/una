@@ -168,7 +168,10 @@ clips each toast to its slot in paint with room for the shadow; a plain
 
 On iOS and macOS (natively and in a browser, where Flutter reports the
 browser's platform) una draws its chrome, floating surfaces and lens
-controls with `liquid_glass_widgets` (1.21, MIT, a hard dependency).
+controls with `liquid_glass_widgets` (MIT, a hard dependency, 1.21 to
+1.24: two files import from its `src/`, so the upper bound in
+`pubspec.yaml` is the last minor version they were checked against; raise
+it after checking that both files are still there).
 `UnaThemeData.liquidGlass` is a `LiquidGlassTheme` (`mode`: `auto`/`always`/
 `never`, the package's `style`, `quality`, `adaptiveQuality`,
 `respectSystemAccessibility`, `light`/`dark` `GlassThemeSettings`,
@@ -848,19 +851,19 @@ weight, another font, at or above the reference — is a plain `Icon`.
 - **Seven colour schemes, one ladder of lightness.** `ColorSchemes`:
   `slate` (the default: Ocean's ladder at `accentChroma` .45), `ocean` (a
   blue that keeps 4.5:1 for white text), `graphite` (monochrome), `forest`,
-  `iris`, `ember`, `rose`. They are *generated*
-  (`dart run scripts/generate_color_schemes.dart`): Ocean is the template,
-  hand-tuned against the contrast tests, and every other scheme keeps its
-  OKLCH lightness token by token with hues of its own, so none is louder
-  than another. Do not hand-edit the generated files; tune the template or
-  the specs and rerun. Other colours come from `applyAccent(Color)` and
+  `iris`, `ember`, `rose`. Ocean is the template, hand-tuned against the
+  contrast tests, and every other scheme keeps its OKLCH lightness token by
+  token with hues of its own, so none is louder than another: a token
+  changed in one scheme is changed to the same lightness in the others
+  (`lib/src/theme/color_scheme/`; the script that first made them is gone).
+  Other colours come from `applyAccent(Color)` and
   `UnaColorScheme.fromSeed` (no per-accent schemes: shadcn's varied wildly in
   lightness); any token is a `copyWith`.
 - **Charts are green in every scheme**, not the accent: the template's
-  `chart*` tokens are `UnaChartPalette.green` with the `fixed` role, in the
-  generator and in `fromSeed`. `UnaThemeData(chartPalette:)` writes another
-  palette into the scheme's five chart tokens after resolving the
-  brightness (so `copyWith` re-applies it); `UnaChartTheme.palette` still
+  `chart*` tokens are `UnaChartPalette.green`, in the seven schemes and
+  (with the `fixed` role) in `fromSeed`. `UnaThemeData(chartPalette:)`
+  writes another palette into the scheme's five chart tokens after
+  resolving the brightness (so `copyWith` re-applies it); `UnaChartTheme.palette` still
   wins. The presets' shades alternate around the first (600, 400, 800, …)
   so neighbouring slices stay apart. In the editor, with a chart colour
   picked by hand the snippet states the colours instead of naming the

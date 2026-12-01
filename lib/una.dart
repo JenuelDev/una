@@ -1,12 +1,33 @@
-// App
+/// A design system for Flutter: over a hundred components, four styles,
+/// seven colour schemes, layouts for a desktop and for a phone, and Liquid
+/// Glass on Apple platforms. It does not depend on Material.
+///
+/// An app starts with a `UnaApp` and a `UnaThemeData`:
+///
+/// ```dart
+/// void main() {
+///   runApp(
+///     UnaApp(
+///       theme: UnaThemeData(),
+///       darkTheme: UnaThemeData(brightness: Brightness.dark),
+///       home: const HomePage(),
+///     ),
+///   );
+/// }
+/// ```
+///
+/// `UnaThemeData(style:)` picks one of the four looks (`StyleTokens.all`)
+/// and `colorScheme:` a palette, such as `ColorSchemes.forest.light`; every
+/// component theme follows from them.
+///
+/// Components and their theme types carry the `Una` prefix (`UnaButton`,
+/// `UnaButtonTheme`); utilities such as `Gap` and `Pressable` do not.
+library;
+
 // External libraries.
 //
-// Only what the package's own public API requires is re-exported. `boxy`,
-// `flutter_svg` and `universal_image` used to be re-exported wholesale even
-// though they appear nowhere in a Una* signature; importing una dumped
-// several hundred unrelated symbols (BoxyDelegate, RenderBoxy, SvgPicture, …)
-// into the caller's namespace. Depend on those packages directly if you need
-// them.
+// Only what the package's own public API requires is re-exported. Depend on
+// any other package una uses directly if you need it.
 
 // DateFormat/NumberFormat are what the calendar, date picker and pagination
 // docs use. The rest of `intl` (Intl, Bidi, plural/gender helpers, …) is not
@@ -167,7 +188,7 @@ export 'src/components/tag_field.dart';
 export 'src/components/text_field.dart';
 export 'src/components/text_magnifier.dart';
 export 'src/components/text_selection.dart';
-export 'src/components/textarea.dart';
+export 'src/components/textarea.dart' hide textareaLineCount;
 export 'src/components/time_field.dart';
 export 'src/components/time_picker.dart';
 export 'src/components/time_wheel_picker.dart';
@@ -304,10 +325,10 @@ export 'src/utils/content_switch.dart';
 export 'src/utils/dismiss_shortcut.dart';
 export 'src/utils/entrance.dart' hide EntranceSpec, OverlayEntrance;
 export 'src/utils/expand_reveal.dart';
-// Extensions on core Dart/Flutter types (double, Duration, List, Map, Set,
-// TextStyle, TapDownDetails) are no longer re-exported. They silently added
-// methods — and, for Duration, `+ - * /` operator overloads — to every type in
-// every file that imported this package. They remain internal.
+// The package's extensions on core Dart and Flutter types (double,
+// Duration, List, Map, Set, TextStyle, TapDownDetails) are internal: exported,
+// they would add methods, and operators on Duration, to those types in every
+// file that imports una.
 export 'src/utils/extensions/breakpoints.dart';
 export 'src/utils/gesture_detector.dart';
 export 'src/utils/haptics.dart';

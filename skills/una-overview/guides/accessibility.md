@@ -78,7 +78,7 @@ Read motion with `Motion.of(context)`; it returns the reduced form when
 the platform asks for less motion: no springs, scaling or travel, short
 fades only. Every component already does. See [motion.md](motion.md).
 
-## Localized strings
+## Localised strings
 
 The package's own strings come from `UnaLocalizations.of(context)`, in
 some 80 languages. A string in your own control that duplicates one of

@@ -38,7 +38,7 @@ enum _Part { day, month, year }
 /// wheels. It is the sibling of `UnaTimeField`, and takes its look from the
 /// same theme (`UnaTimeFieldTheme`), on purpose, so the two match in a form:
 /// each field has a text field's text, outline, fill and height. There is
-/// no `DateFieldTheme`.
+/// no `UnaDateFieldTheme`.
 ///
 /// Typing fills a field and moves on to the next once it is full, or once
 /// no further digit could follow (a 4 is a whole month). The up and down

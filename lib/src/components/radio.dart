@@ -497,15 +497,10 @@ class UnaRadio<T> extends StatefulWidget {
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template Widget.autofocus}
-  /// Whether this widget should be focused when first shown.
-  /// Defaults to `false`.
-  /// {@endtemplate}
+  /// {@macro Widget.autofocus}
   final bool autofocus;
 
-  /// {@template Widget.onFocusChange}
-  /// Called when the focus state of this widget changes.
-  /// {@endtemplate}
+  /// {@macro Widget.onFocusChange}
   final ValueChanged<bool>? onFocusChange;
 
   /// {@template UnaRadio.decoration}

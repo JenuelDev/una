@@ -18,29 +18,6 @@ abstract class MouseAreaRegistry {
   static MouseAreaRegistry? maybeOf(BuildContext context) {
     return context.findAncestorRenderObjectOfType<MouseAreaSurfaceRenderBox>();
   }
-
-  /// Allows finding of the nearest [MouseAreaRegistry], such as a
-  /// [MouseAreaSurfaceRenderBox].
-  ///
-  /// Will throw if a [MouseAreaRegistry] isn't found.
-  static MouseAreaRegistry of(BuildContext context) {
-    final registry = maybeOf(context);
-    assert(() {
-      if (registry == null) {
-        throw FlutterError(
-          '''
-MouseRegionRegistry.of() was called with a context that does not contain a MouseRegionSurface widget.\n
-  No MouseRegionSurface widget ancestor could be found starting from the context that was passed to 
-  MouseRegionRegistry.of().\n
-  The context used was:\n
-    $context
-''',
-        );
-      }
-      return true;
-    }());
-    return registry!;
-  }
 }
 
 /// The render object of a [MouseAreaSurface].
@@ -68,7 +45,7 @@ class MouseAreaSurfaceRenderBox extends RenderProxyBoxWithHitTestBehavior
         }
         return true;
       }(),
-      'A MouseAreaRegion was registered when it was disabled.',
+      'A MouseArea was registered when it was disabled.',
     );
 
     if (_registeredRegions.isEmpty) {

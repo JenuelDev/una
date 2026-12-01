@@ -26,15 +26,17 @@ dependencies:
   collection: ^1.18.0
   # The package's glyphs (chevrons, the search field's magnifier) are
   # CupertinoIcons; without the font they draw as boxes.
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ">=1.0.8 <3.0.0"
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.0
   # Liquid Glass on iOS and macOS. Only lib/src/liquid_glass/ imports it
-  # (and, through it, Cupertino): see CLAUDE.md, "Liquid Glass".
-  liquid_glass_widgets: ^1.21.0
+  # (and, through it, Cupertino): see CLAUDE.md, "Liquid Glass". Two of
+  # those files import from the package's `src/`, so the upper bound is the
+  # last minor version they were checked against, not the next major.
+  liquid_glass_widgets: ">=1.21.0 <1.25.0"
   slang: ^4.19.0
   slang_flutter: ^4.19.0
   theme_extensions_builder_annotation: ^7.1.0
@@ -46,7 +48,6 @@ dev_dependencies:
   build_runner: ^2.12.2
   flutter_test:
     sdk: flutter
-  mocktail: ^1.0.4
   slang_build_runner: ^4.19.0
   theme_extensions_builder: ^7.1.0
   very_good_analysis: ^10.0.0

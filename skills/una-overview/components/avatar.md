@@ -20,8 +20,8 @@ class AvatarDefaultExample extends StatelessWidget {
       spacing: 8,
       children: [
         UnaAvatar(
-          'https://avatars.githubusercontent.com/u/124599?v=4',
-          fallback: Text('CN'),
+          'assets/images/avatar_claire_dubois.jpg',
+          fallback: Text('CD'),
         ),
         // The fallback shows while loading, or if the image fails.
         UnaAvatar('', fallback: Text('AB')),

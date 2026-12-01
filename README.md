@@ -57,8 +57,6 @@ Four apps that showcase what you can build with `una`. The apps adapt seamlessly
   </tr>
 </table>
 
-A fifth, [Una Scaffolding](https://scaffolding.unakit.dev/), shows every way a `UnaScaffold` frames a screen, with live toggles.
-
 ## Liquid Glass on Apple platforms
 
 ![Five phone screens from the iOS Simulator, with a glass tab bar over a photograph, a glass sheet over a blurred feed, a glass segmented control, switch and slider, and glass bar buttons](https://raw.githubusercontent.com/serverpod/una/main/doc/images/liquid-glass.webp)
@@ -196,7 +194,7 @@ The [component library](https://unakit.dev/) is the full reference, with a page 
 - **Fonts.** `una` bundles no text fonts, so text is set in the platform's font until you choose one. Use `UnaThemeData(textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.inter))` with [`google_fonts`](https://pub.dev/packages/google_fonts), or `UnaTextTheme(family: 'Inter')` with your own files. The default look was designed around [Geist](https://vercel.com/font).
 - **Material and Cupertino.** Opt in with `package:una/material.dart` and wrap the app in a `UnaMaterial`, as in `UnaApp(builder: (context, child) => UnaMaterial(child: child!), ...)`. It derives a Material theme from the `una` theme.
 - **Accessibility.** Reviewed against the WAI-ARIA patterns and WCAG 2.2 AA. A control is one named node, a composite is one Tab stop walked with the arrow keys, and what changes out of focus is announced.
-- **Localized** in 82 locales.
+- **Localised** in 82 locales.
 - **Platforms.** Android, iOS, macOS, Windows, Linux and the web, including WebAssembly. Requires Flutter 3.50 or later (Dart 3.14).
 - **Versioning.** `una` is at 0.x, so the API can still change between minor versions, with no deprecation shims. Every change is in the [changelog](CHANGELOG.md).
 

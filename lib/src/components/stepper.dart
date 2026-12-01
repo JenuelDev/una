@@ -329,7 +329,7 @@ class _StepperState extends State<UnaStepper> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    assert(widget.steps.isNotEmpty, 'A Stepper needs at least one step');
+    assert(widget.steps.isNotEmpty, 'A UnaStepper needs at least one step');
     final theme = UnaTheme.of(context);
     final axis =
         widget.axis ??
