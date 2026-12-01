@@ -5,7 +5,7 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-/// [ListDetailLayout]: two panes on a desktop, a list with its detail
+/// [UnaListDetailLayout]: two panes on a desktop, a list with its detail
 /// pushed over it on a phone.
 
 /// Counts taps, to tell whether its state was kept.
@@ -45,7 +45,7 @@ class _MailState extends State<_Mail> {
 
   @override
   Widget build(BuildContext context) {
-    return ListDetailLayout(
+    return UnaListDetailLayout(
       resizable: widget.resizable,
       list: Column(
         children: [

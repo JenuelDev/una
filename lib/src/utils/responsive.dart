@@ -5,7 +5,7 @@ import 'package:una/src/theme/theme.dart';
 
 /// The screen widths at which the layout changes, as in Tailwind CSS.
 ///
-/// Read the current set from the `breakpoints` of [Theme], and the
+/// Read the current set from the `breakpoints` of [UnaTheme], and the
 /// current breakpoint with [ResponsiveBuilder].
 @immutable
 class Breakpoints {
@@ -201,7 +201,7 @@ class ResponsiveBuilder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final breakpoints = Theme.of(context).breakpoints;
+    final breakpoints = UnaTheme.of(context).breakpoints;
     final breakpoint = breakpoints.fromWidth(width);
     return builder(context, breakpoint);
   }

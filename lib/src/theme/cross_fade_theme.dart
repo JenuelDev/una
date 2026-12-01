@@ -13,8 +13,8 @@ import 'package:una/src/theme/theme.dart';
 /// palette to another. The new theme is applied **at once**, in one build,
 /// and a picture of the last frame painted under the old one is laid over
 /// the result and faded out. On screen that is the same cross-fade as
-/// interpolating every colour, at a fraction of the cost: `AnimatedTheme`
-/// builds a new [ThemeData] on every frame of its 200 ms and with it
+/// interpolating every colour, at a fraction of the cost: `UnaAnimatedTheme`
+/// builds a new [UnaThemeData] on every frame of its 200 ms and with it
 /// rebuilds, lays out and paints every widget that reads the theme, which
 /// is every widget — a dozen full rebuilds of the app in a row, each of
 /// them several frames long on a phone.
@@ -28,9 +28,9 @@ import 'package:una/src/theme/theme.dart';
 ///   theme follows the pointer directly.
 ///
 /// With `MediaQuery.disableAnimations` nothing fades.
-class CrossFadeTheme extends StatefulWidget {
+class UnaCrossFadeTheme extends StatefulWidget {
   /// Creates a theme that cross-fades when [data] changes.
-  const CrossFadeTheme({
+  const UnaCrossFadeTheme({
     required this.data,
     required this.child,
     this.duration = const Duration(milliseconds: 200),
@@ -39,7 +39,7 @@ class CrossFadeTheme extends StatefulWidget {
   });
 
   /// The theme for [child].
-  final ThemeData data;
+  final UnaThemeData data;
 
   /// How long the previous look takes to fade away.
   final Duration duration;
@@ -51,10 +51,10 @@ class CrossFadeTheme extends StatefulWidget {
   final Widget child;
 
   @override
-  State<CrossFadeTheme> createState() => _CrossFadeThemeState();
+  State<UnaCrossFadeTheme> createState() => _CrossFadeThemeState();
 }
 
-class _CrossFadeThemeState extends State<CrossFadeTheme>
+class _CrossFadeThemeState extends State<UnaCrossFadeTheme>
     with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(
     vsync: this,
@@ -81,7 +81,7 @@ class _CrossFadeThemeState extends State<CrossFadeTheme>
   }
 
   @override
-  void didUpdateWidget(CrossFadeTheme oldWidget) {
+  void didUpdateWidget(UnaCrossFadeTheme oldWidget) {
     super.didUpdateWidget(oldWidget);
     _controller.duration = widget.duration;
     if (widget.data == oldWidget.data) return;
@@ -130,7 +130,7 @@ class _CrossFadeThemeState extends State<CrossFadeTheme>
       // A layer of its own, so a frame of the fade moves no paint but the
       // picture's.
       child: RepaintBoundary(
-        child: Theme(data: widget.data, child: widget.child),
+        child: UnaTheme(data: widget.data, child: widget.child),
       ),
     );
   }

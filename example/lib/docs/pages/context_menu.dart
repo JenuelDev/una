@@ -7,7 +7,7 @@ final contextMenuDoc = ComponentDoc(
   slug: 'context_menu',
   title: 'Context Menu',
   description:
-      'A menu at the pointer. `ContextMenuRegion` opens it on a right '
+      'A menu at the pointer. `UnaContextMenuRegion` opens it on a right '
       'click, and on Android and iOS on a long press or a tap '
       '(`longPressEnabled`, `tapEnabled`).',
   examples: [
@@ -35,7 +35,7 @@ final contextMenuDoc = ComponentDoc(
       id: 'context_menu_show_menu',
       title: 'At a point',
       description:
-          '`showMenu` opens a menu where there is no widget to anchor it '
+          '`showUnaMenu` opens a menu where there is no widget to anchor it '
           'to, either at a `position` on a canvas or under an '
           '`anchorRect`, both in global coordinates. Its future completes '
           'with the `value` of the row chosen, or null.',

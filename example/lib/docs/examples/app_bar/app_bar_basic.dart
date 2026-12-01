@@ -9,7 +9,7 @@ class AppBarBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       width: 520,
       clipBehavior: Clip.antiAlias,
@@ -25,22 +25,22 @@ class AppBarBasicExample extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          AppBar(
+          UnaAppBar(
             // Not at the top of the screen here, so no status bar inset.
             primary: false,
-            leading: IconButton(
+            leading: UnaIconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.arrowLeft),
               semanticLabel: 'Back',
               onPressed: () {},
             ),
             title: const Text('Messages'),
             actions: [
-              IconButton(
+              UnaIconButton(
                 icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
                 semanticLabel: 'Search',
                 onPressed: () {},
               ),
-              IconButton(
+              UnaIconButton(
                 icon: const PhosphorIcon(PhosphorIconsRegular.notePencil),
                 semanticLabel: 'New message',
                 onPressed: () {},

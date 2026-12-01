@@ -15,8 +15,8 @@ import 'package:una/src/utils/pop_in.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/spring_size.dart';
 
-/// What a [Step] of a [Stepper] shows itself as.
-enum StepState {
+/// What a [UnaStep] of a [UnaStepper] shows itself as.
+enum UnaStepState {
   /// Decided by the step's place: completed before the current step,
   /// current on it, still to come after it.
   auto,
@@ -32,16 +32,16 @@ enum StepState {
   disabled,
 }
 
-/// One step of a [Stepper]: what it is called and, while it is the current
+/// One step of a [UnaStepper]: what it is called and, while it is the current
 /// one, what it shows.
 @immutable
-class Step {
+class UnaStep {
   /// Creates a step.
-  const Step({
+  const UnaStep({
     required this.title,
     this.subtitle,
     this.content,
-    this.state = StepState.auto,
+    this.state = UnaStepState.auto,
     this.icon,
   });
 
@@ -57,20 +57,20 @@ class Step {
   /// in state above the stepper.
   final Widget? content;
 
-  /// How the step shows itself; see [StepState].
-  final StepState state;
+  /// How the step shows itself; see [UnaStepState].
+  final UnaStepState state;
 
   /// Shown in the step's circle in place of its number. A completed step
   /// shows a check and a step in error a mark, whatever this is.
   final Widget? icon;
 }
 
-/// What a [Stepper] hands its `controlsBuilder`: where the user is, and
+/// What a [UnaStepper] hands its `controlsBuilder`: where the user is, and
 /// what Continue and Cancel do.
 @immutable
-class StepperControls {
+class UnaStepperControls {
   /// Creates the description of a stepper's controls.
-  const StepperControls({
+  const UnaStepperControls({
     required this.currentStep,
     required this.stepCount,
     this.onContinue,
@@ -100,15 +100,15 @@ class StepperControls {
 /// sign-up, a set-up wizard.
 ///
 /// ```dart
-/// Stepper(
+/// UnaStepper(
 ///   currentStep: _step,
 ///   onStepTapped: (step) => setState(() => _step = step),
 ///   onContinue: () => setState(() => _step++),
 ///   onCancel: () => setState(() => _step--),
 ///   steps: const [
-///     Step(title: Text('Account'), content: AccountForm()),
-///     Step(title: Text('Address'), content: AddressForm()),
-///     Step(title: Text('Payment'), content: PaymentForm()),
+///     UnaStep(title: Text('Account'), content: AccountForm()),
+///     UnaStep(title: Text('Address'), content: AddressForm()),
+///     UnaStep(title: Text('Payment'), content: PaymentForm()),
 ///   ],
 /// )
 /// ```
@@ -124,9 +124,9 @@ class StepperControls {
 ///
 /// With an [onContinue] or an [onCancel] the stepper shows its own Continue
 /// and Cancel buttons under the content; [controlsBuilder] replaces them.
-class Stepper extends StatefulWidget {
+class UnaStepper extends StatefulWidget {
   /// Creates a stepper.
-  const Stepper({
+  const UnaStepper({
     required this.steps,
     required this.currentStep,
     this.onStepTapped,
@@ -138,14 +138,14 @@ class Stepper extends StatefulWidget {
   }) : assert(currentStep >= 0, 'currentStep must not be negative');
 
   /// The steps, in order.
-  final List<Step> steps;
+  final List<UnaStep> steps;
 
   /// The index of the step that is open.
   final int currentStep;
 
   /// Called with a step's index when its header is tapped, or activated
   /// from the keyboard. Null makes the headers plain labels. A
-  /// [StepState.disabled] step is never reported.
+  /// [UnaStepState.disabled] step is never reported.
   final ValueChanged<int>? onStepTapped;
 
   /// The direction the steps run in. Null follows the form factor:
@@ -160,17 +160,17 @@ class Stepper extends StatefulWidget {
 
   /// Builds the controls under the current step's content, in place of the
   /// Continue and Cancel buttons.
-  final Widget Function(BuildContext context, StepperControls controls)?
+  final Widget Function(BuildContext context, UnaStepperControls controls)?
   controlsBuilder;
 
   @override
-  State<Stepper> createState() => _StepperState();
+  State<UnaStepper> createState() => _StepperState();
 }
 
 /// How a step is drawn.
 enum _Look { upcoming, current, complete, error }
 
-class _StepperState extends State<Stepper> with TickerProviderStateMixin {
+class _StepperState extends State<UnaStepper> with TickerProviderStateMixin {
   /// How far the line after each step has filled, 0 to 1; one per step but
   /// the last.
   final _connectors = <SpringController>[];
@@ -190,7 +190,7 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(Stepper oldWidget) {
+  void didUpdateWidget(UnaStepper oldWidget) {
     super.didUpdateWidget(oldWidget);
     _syncConnectors(animate: true);
     if (widget.currentStep != oldWidget.currentStep) {
@@ -224,16 +224,16 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
       widget.currentStep.clamp(0, (widget.steps.length - 1).clamp(0, 1 << 30));
 
   bool _isComplete(int index) => switch (widget.steps[index].state) {
-    StepState.complete => true,
-    StepState.auto => index < _current,
-    StepState.error || StepState.disabled => false,
+    UnaStepState.complete => true,
+    UnaStepState.auto => index < _current,
+    UnaStepState.error || UnaStepState.disabled => false,
   };
 
   _Look _lookOf(int index) => switch (widget.steps[index].state) {
-    StepState.error => _Look.error,
-    StepState.complete => _Look.complete,
-    StepState.disabled => _Look.upcoming,
-    StepState.auto =>
+    UnaStepState.error => _Look.error,
+    UnaStepState.complete => _Look.complete,
+    UnaStepState.disabled => _Look.upcoming,
+    UnaStepState.auto =>
       index < _current
           ? _Look.complete
           : index == _current
@@ -252,7 +252,7 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
         _connectors.add(SpringController(vsync: this, value: target));
       } else if (_connectors[i].target != target) {
         if (animate) {
-          final theme = Theme.of(context).stepperTheme;
+          final theme = UnaTheme.of(context).stepperTheme;
           _connectors[i].animateTo(
             target,
             spring: theme.connectorSpring ?? Motion.of(context).smooth,
@@ -265,7 +265,7 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
   }
 
   Widget? _controls(BuildContext context, int index) {
-    final controls = StepperControls(
+    final controls = UnaStepperControls(
       currentStep: index,
       stepCount: widget.steps.length,
       onContinue: widget.onContinue,
@@ -274,19 +274,19 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
     final builder = widget.controlsBuilder;
     if (builder != null) return builder(context, controls);
     if (widget.onContinue == null && widget.onCancel == null) return null;
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final strings = UnaLocalizations.of(context).stepper;
     return Wrap(
       spacing: theme.stepperTheme.gap ?? 12,
       runSpacing: 8,
       children: [
-        Button(
+        UnaButton(
           onPressed: widget.onContinue,
           enabled: widget.onContinue != null,
           child: Text(controls.isLast ? strings.finish : strings.next),
         ),
         if (widget.onCancel != null)
-          Button.ghost(
+          UnaButton.ghost(
             onPressed: widget.onCancel,
             child: Text(strings.cancel),
           ),
@@ -306,7 +306,7 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
       controls = KeyedSubtree(key: _controlsKey, child: controls);
     }
     if (content == null && controls == null) return null;
-    final theme = Theme.of(context).stepperTheme;
+    final theme = UnaTheme.of(context).stepperTheme;
     return Padding(
       padding: theme.contentPadding ?? const EdgeInsets.only(top: 12),
       child: Column(
@@ -330,7 +330,7 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
     assert(widget.steps.isNotEmpty, 'A Stepper needs at least one step');
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final axis =
         widget.axis ??
         (theme.formFactor == FormFactor.mobile
@@ -348,7 +348,7 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
   _StepHeader _header(int index, Axis axis) {
     final step = widget.steps[index];
     final tappable =
-        widget.onStepTapped != null && step.state != StepState.disabled;
+        widget.onStepTapped != null && step.state != UnaStepState.disabled;
     return _StepHeader(
       step: step,
       index: index,
@@ -365,7 +365,7 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
   }
 
   Widget _buildHorizontal(BuildContext context) {
-    final theme = Theme.of(context).stepperTheme;
+    final theme = UnaTheme.of(context).stepperTheme;
     final body = _body(context, _current);
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -395,7 +395,7 @@ class _StepperState extends State<Stepper> with TickerProviderStateMixin {
   }
 
   Widget _buildVertical(BuildContext context) {
-    final theme = Theme.of(context).stepperTheme;
+    final theme = UnaTheme.of(context).stepperTheme;
     final motion = Motion.of(context);
     final size = theme.indicatorSize ?? 28;
     final gap = theme.gap ?? 12;
@@ -494,7 +494,7 @@ class _StepHeader extends StatelessWidget {
     required this.onPressed,
   });
 
-  final Step step;
+  final UnaStep step;
   final int index;
   final int count;
   final _Look look;
@@ -508,7 +508,7 @@ class _StepHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final stepperTheme = theme.stepperTheme;
     final scheme = theme.colorScheme;
     final strings = UnaLocalizations.of(context).stepper;
@@ -517,7 +517,7 @@ class _StepHeader extends StatelessWidget {
     final gap = stepperTheme.gap ?? 12;
     final connectorGap = stepperTheme.connectorGap ?? 4;
     final horizontal = axis == Axis.horizontal;
-    final disabled = step.state == StepState.disabled;
+    final disabled = step.state == UnaStepState.disabled;
 
     final titleStyle = stepperTheme.titleStyle ?? theme.textTheme.small;
     final titleColor = switch (look) {
@@ -684,7 +684,7 @@ class _StepIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final stepperTheme = theme.stepperTheme;
     final scheme = theme.colorScheme;
     final size = stepperTheme.indicatorSize ?? 28;
@@ -777,7 +777,7 @@ class _Connector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final stepperTheme = theme.stepperTheme;
     final thickness = stepperTheme.connectorThickness ?? 2;
     return CustomPaint(

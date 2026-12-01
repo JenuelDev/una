@@ -16,7 +16,7 @@ Iterable<String> _filter(TextEditingValue value) {
 
 Widget _app(
   Widget child, {
-  ThemeData? theme,
+  UnaThemeData? theme,
   TextDirection direction = TextDirection.ltr,
   VoidCallback? onEscape,
   FocusNode? after,
@@ -72,7 +72,7 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Future<void> _type(WidgetTester tester, String text) async {
-  await tester.enterText(find.byType(TextField), text);
+  await tester.enterText(find.byType(UnaTextField), text);
   await _settle(tester);
 }
 
@@ -106,13 +106,13 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      _app(const Autocomplete<String>(optionsBuilder: _filter)),
+      _app(const UnaAutocomplete<String>(optionsBuilder: _filter)),
     );
     expect(_shown(tester), isEmpty);
 
     await _type(tester, 'a');
     expect(_shown(tester), ['Apple', 'Apricot', 'Avocado']);
-    final field = tester.getRect(find.byType(TextField));
+    final field = tester.getRect(find.byType(UnaTextField));
     final first = tester.getRect(find.text('Apple'));
     expect(first.top, greaterThan(field.bottom));
     // The surface is the field's width.
@@ -139,7 +139,7 @@ void main() {
     String? selected;
     await tester.pumpWidget(
       _app(
-        Autocomplete<String>(
+        UnaAutocomplete<String>(
           optionsBuilder: _filter,
           focusNode: focusNode,
           onSelected: (value) => selected = value,
@@ -169,7 +169,7 @@ void main() {
       String? selected;
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             optionsBuilder: _filter,
             onChanged: changes.add,
             onSubmitted: submitted.add,
@@ -178,7 +178,7 @@ void main() {
         ),
       );
       await _type(tester, 'a');
-      final theme = Theme.of(tester.element(find.byType(TextField)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaTextField)));
       final lit = theme.selectOptionTheme.hoveredBackgroundColor;
       // Nothing is highlighted until an arrow says so.
       expect(_fillOf(tester, 'Apple'), isNull);
@@ -214,7 +214,7 @@ void main() {
       String? selected;
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             optionsBuilder: _filter,
             onSubmitted: submitted.add,
             onSelected: (value) => selected = value,
@@ -234,7 +234,7 @@ void main() {
       String? selected;
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             optionsBuilder: _filter,
             autoHighlight: true,
             onSelected: (value) => selected = value,
@@ -242,7 +242,7 @@ void main() {
         ),
       );
       await _type(tester, 'b');
-      final theme = Theme.of(tester.element(find.byType(TextField)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaTextField)));
       expect(
         _fillOf(tester, 'Banana'),
         theme.selectOptionTheme.hoveredBackgroundColor,
@@ -259,7 +259,7 @@ void main() {
       var escaped = 0;
       await tester.pumpWidget(
         _app(
-          const Autocomplete<String>(optionsBuilder: _filter),
+          const UnaAutocomplete<String>(optionsBuilder: _filter),
           onEscape: () => escaped++,
         ),
       );
@@ -292,7 +292,7 @@ void main() {
       addTearDown(after.dispose);
       await tester.pumpWidget(
         _app(
-          const Autocomplete<String>(optionsBuilder: _filter),
+          const UnaAutocomplete<String>(optionsBuilder: _filter),
           after: after,
         ),
       );
@@ -310,7 +310,7 @@ void main() {
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             optionsBuilder: _filter,
             controller: controller,
             autofocus: true,
@@ -331,10 +331,10 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        _app(const Autocomplete<String>(optionsBuilder: _filter)),
+        _app(const UnaAutocomplete<String>(optionsBuilder: _filter)),
       );
       await _type(tester, 'a');
-      final theme = Theme.of(tester.element(find.byType(TextField)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaTextField)));
       final lit = theme.selectOptionTheme.hoveredBackgroundColor;
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: const Offset(1, 1));
@@ -355,14 +355,14 @@ void main() {
     testWidgets('a tap outside closes the list; a tap on the field brings '
         'it back', (tester) async {
       await tester.pumpWidget(
-        _app(const Autocomplete<String>(optionsBuilder: _filter)),
+        _app(const UnaAutocomplete<String>(optionsBuilder: _filter)),
       );
       await _type(tester, 'a');
       await tester.tapAt(const Offset(700, 500));
       await _settle(tester);
       expect(_shown(tester), isEmpty);
 
-      await tester.tap(find.byType(TextField));
+      await tester.tap(find.byType(UnaTextField));
       await _settle(tester);
       expect(_shown(tester), ['Apple', 'Apricot', 'Avocado']);
     });
@@ -374,7 +374,7 @@ void main() {
       final selected = <String>[];
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             optionsBuilder: _filter,
             onSelected: selected.add,
           ),
@@ -406,7 +406,7 @@ void main() {
       final selected = <String>[];
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             optionsBuilder: _filter,
             onSelected: selected.add,
           ),
@@ -428,7 +428,7 @@ void main() {
 
     testWidgets('the list keeps its options while it leaves', (tester) async {
       await tester.pumpWidget(
-        _app(const Autocomplete<String>(optionsBuilder: _filter)),
+        _app(const UnaAutocomplete<String>(optionsBuilder: _filter)),
       );
       await _type(tester, 'ap');
       await tester.tap(find.text('Apricot'));
@@ -450,7 +450,7 @@ void main() {
       final answers = <String, Completer<Iterable<String>>>{};
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             debounce: Duration.zero,
             optionsBuilder: (value) {
               final completer = Completer<Iterable<String>>();
@@ -476,7 +476,7 @@ void main() {
       final asked = <String>[];
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             debounce: const Duration(milliseconds: 300),
             optionsBuilder: (value) async {
               asked.add(value.text);
@@ -487,13 +487,13 @@ void main() {
       );
       // The first question is asked at once: nothing says yet that the
       // builder is slow.
-      await tester.enterText(find.byType(TextField), 'a');
+      await tester.enterText(find.byType(UnaTextField), 'a');
       await tester.pump();
       expect(asked, ['a']);
 
-      await tester.enterText(find.byType(TextField), 'ap');
+      await tester.enterText(find.byType(UnaTextField), 'ap');
       await tester.pump(const Duration(milliseconds: 100));
-      await tester.enterText(find.byType(TextField), 'apr');
+      await tester.enterText(find.byType(UnaTextField), 'apr');
       await tester.pump(const Duration(milliseconds: 100));
       expect(asked, ['a']);
       await tester.pump(const Duration(milliseconds: 300));
@@ -508,7 +508,7 @@ void main() {
       final asked = <String>[];
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             optionsBuilder: (value) {
               asked.add(value.text);
               return _filter(value);
@@ -516,8 +516,8 @@ void main() {
           ),
         ),
       );
-      await tester.enterText(find.byType(TextField), 'a');
-      await tester.enterText(find.byType(TextField), 'ap');
+      await tester.enterText(find.byType(UnaTextField), 'a');
+      await tester.enterText(find.byType(UnaTextField), 'ap');
       await tester.pump();
       expect(asked, ['a', 'ap']);
     });
@@ -528,7 +528,7 @@ void main() {
       final answer = Completer<Iterable<String>>();
       await tester.pumpWidget(
         _app(
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             optionsBuilder: (value) => answer.future,
             loadingBuilder: (context) => const Text('Searching'),
             emptyBuilder: (context) => const Text('Nothing found'),
@@ -546,9 +546,9 @@ void main() {
     testWidgets('an answer after the field is gone is ignored', (tester) async {
       final answer = Completer<Iterable<String>>();
       await tester.pumpWidget(
-        _app(Autocomplete<String>(optionsBuilder: (value) => answer.future)),
+        _app(UnaAutocomplete<String>(optionsBuilder: (value) => answer.future)),
       );
-      await tester.enterText(find.byType(TextField), 'a');
+      await tester.enterText(find.byType(UnaTextField), 'a');
       await tester.pump();
       await tester.pumpWidget(const SizedBox.shrink());
       answer.complete(['Apple']);
@@ -560,7 +560,7 @@ void main() {
   testWidgets('openOnFocus asks before anything is typed', (tester) async {
     await tester.pumpWidget(
       _app(
-        Autocomplete<String>(
+        UnaAutocomplete<String>(
           openOnFocus: true,
           optionsBuilder: (value) =>
               value.text.isEmpty ? _fruits.take(2) : _filter(value),
@@ -568,7 +568,7 @@ void main() {
       ),
     );
     expect(_shown(tester), isEmpty);
-    await tester.tap(find.byType(TextField));
+    await tester.tap(find.byType(UnaTextField));
     await _settle(tester);
     expect(_shown(tester), ['Apple', 'Apricot']);
   });
@@ -580,7 +580,7 @@ void main() {
     const people = [(name: 'Ada', id: 1), (name: 'Alan', id: 2)];
     await tester.pumpWidget(
       _app(
-        Autocomplete<({String name, int id})>(
+        UnaAutocomplete<({String name, int id})>(
           optionsBuilder: (value) => people.where(
             (p) => p.name.toLowerCase().startsWith(value.text.toLowerCase()),
           ),
@@ -601,12 +601,12 @@ void main() {
   testWidgets('opens above when there is no room below', (tester) async {
     await tester.pumpWidget(
       _app(
-        const Autocomplete<String>(optionsBuilder: _filter),
+        const UnaAutocomplete<String>(optionsBuilder: _filter),
         alignment: Alignment.bottomCenter,
       ),
     );
     await _type(tester, 'a');
-    final field = tester.getRect(find.byType(TextField));
+    final field = tester.getRect(find.byType(UnaTextField));
     expect(tester.getRect(find.text('Apple')).bottom, lessThan(field.top));
   });
 
@@ -615,7 +615,7 @@ void main() {
     final many = [for (var i = 0; i < 40; i++) 'Option $i'];
     await tester.pumpWidget(
       _app(
-        Autocomplete<String>(
+        UnaAutocomplete<String>(
           maxOptionsHeight: 160,
           optionsBuilder: (value) => value.text.isEmpty ? const [] : many,
         ),
@@ -657,7 +657,7 @@ void main() {
           ),
     );
     await tester.pumpWidget(
-      _app(const Autocomplete<String>(optionsBuilder: _filter)),
+      _app(const UnaAutocomplete<String>(optionsBuilder: _filter)),
     );
     await _type(tester, 'a');
     await _type(tester, 'ban');
@@ -673,7 +673,7 @@ void main() {
       'selected', (tester) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(
-      _app(const Autocomplete<String>(optionsBuilder: _filter)),
+      _app(const UnaAutocomplete<String>(optionsBuilder: _filter)),
     );
     await _type(tester, 'a');
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
@@ -703,8 +703,8 @@ void main() {
       for (final formFactor in FormFactor.values) {
         await tester.pumpWidget(
           _app(
-            const Autocomplete<String>(optionsBuilder: _filter),
-            theme: ThemeData(style: style).withFormFactor(formFactor),
+            const UnaAutocomplete<String>(optionsBuilder: _filter),
+            theme: UnaThemeData(style: style).withFormFactor(formFactor),
             direction: TextDirection.rtl,
             textScale: 2,
           ),
@@ -721,9 +721,9 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      _app(const Autocomplete<String>(optionsBuilder: _filter)),
+      _app(const UnaAutocomplete<String>(optionsBuilder: _filter)),
     );
-    await tester.enterText(find.byType(TextField), 'a');
+    await tester.enterText(find.byType(UnaTextField), 'a');
     // The caret blinks on a timer, not a ticker: this returns only if the
     // popover's entrance comes to rest.
     await tester.pumpAndSettle();
@@ -737,7 +737,7 @@ void main() {
     var asked = 0;
     await tester.pumpWidget(
       _app(
-        Autocomplete<String>(
+        UnaAutocomplete<String>(
           enabled: false,
           openOnFocus: true,
           optionsBuilder: (value) {
@@ -747,7 +747,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.byType(TextField), warnIfMissed: false);
+    await tester.tap(find.byType(UnaTextField), warnIfMissed: false);
     await _settle(tester);
     expect(_shown(tester), isEmpty);
     expect(asked, 0);

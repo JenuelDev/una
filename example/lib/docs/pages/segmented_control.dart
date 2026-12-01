@@ -10,9 +10,9 @@ final segmentedControlDoc = ComponentDoc(
       'Picks one of a few values that are all in view, drawn as a filled '
       'strip with a raised thumb on the chosen segment. It is controlled '
       'with `value` and `onChanged`, and announced as a group of radio '
-      'buttons. To show one of several views, use `Tabs` or a `TabBar`, '
+      'buttons. To show one of several views, use `UnaTabs` or a `UnaTabBar`, '
       'which look the same and mean something else; where none or several '
-      'can be on, use a `ToggleGroup`.',
+      'can be on, use a `UnaToggleGroup`.',
   examples: [
     ComponentExample(
       id: 'segmented_control_basic',
@@ -29,7 +29,7 @@ final segmentedControlDoc = ComponentDoc(
       id: 'segmented_control_icons',
       title: 'Icons',
       description:
-          'A `Segment` has a `label`, an `icon` or both. Give an icon on '
+          'A `UnaSegment` has a `label`, an `icon` or both. Give an icon on '
           'its own a `semanticLabel` and a `tooltip`.',
       minPreviewHeight: 220,
       builder: (_) => const SegmentedControlIconsExample(),

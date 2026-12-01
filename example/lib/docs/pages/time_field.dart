@@ -9,9 +9,9 @@ final timeFieldDoc = ComponentDoc(
   description:
       'A time typed into small number fields for hours, minutes and, '
       'optionally, seconds, with a day period on the 12-hour clock. It is '
-      'the inline, keyboard-first way to enter a time; `TimePicker` is '
+      'the inline, keyboard-first way to enter a time; `UnaTimePicker` is '
       'the button that opens one in a popover, or wheels on a phone. '
-      '`TimeFormField` puts it in a form.',
+      '`UnaTimeFormField` puts it in a form.',
   examples: [
     ComponentExample(
       id: 'time_field_basic',

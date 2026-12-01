@@ -27,13 +27,13 @@ class _WheelPickerDisabledExampleState
 
   @override
   Widget build(BuildContext context) {
-    return WheelPicker<String>(
+    return UnaWheelPicker<String>(
       semanticLabel: 'Time slot',
       value: slot,
       onChanged: (value) => setState(() => slot = value),
       items: [
         for (final MapEntry(key: time, value: free) in _slots.entries)
-          WheelPickerItem(value: time, label: time, enabled: free),
+          UnaWheelPickerItem(value: time, label: time, enabled: free),
       ],
     );
   }

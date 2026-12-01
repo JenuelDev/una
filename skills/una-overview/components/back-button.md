@@ -1,6 +1,6 @@
 # Back Button
 
-The two buttons that leave a page. `BackButton` is a caret pointing at the start of the line; `CloseButton` is a cross. Each pops the page it is on, and an `AppBar` shows the right one by itself, which is a back button on a page that can be popped and a close button on a full-screen dialog.
+The two buttons that leave a page. `UnaBackButton` is a caret pointing at the start of the line; `UnaCloseButton` is a cross. Each pops the page it is on, and a `UnaAppBar` shows the right one by itself, which is a back button on a page that can be popped and a close button on a full-screen dialog.
 
 ## Back and close
 
@@ -21,8 +21,8 @@ class BackButtonBasicExample extends StatelessWidget {
     return UnaRow(
       mainAxisSize: MainAxisSize.min,
       children: [
-        BackButton(onPressed: () {}),
-        CloseButton(onPressed: () {}),
+        UnaBackButton(onPressed: () {}),
+        UnaCloseButton(onPressed: () {}),
       ],
     );
   }
@@ -47,17 +47,17 @@ class BackButtonCustomExample extends StatelessWidget {
     return UnaRow(
       mainAxisSize: MainAxisSize.min,
       children: [
-        BackButton(
+        UnaBackButton(
           icon: const PhosphorIcon(PhosphorIconsRegular.arrowLeft),
           semanticLabel: 'Back to inbox',
           onPressed: () {},
         ),
-        CloseButton(
+        UnaCloseButton(
           icon: const PhosphorIcon(PhosphorIconsRegular.caretDown),
           semanticLabel: 'Minimise',
           onPressed: () {},
         ),
-        const BackButton(enabled: false),
+        const UnaBackButton(enabled: false),
       ],
     );
   }

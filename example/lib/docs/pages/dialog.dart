@@ -7,7 +7,7 @@ final dialogDoc = ComponentDoc(
   title: 'Dialog',
   description:
       'A modal window over the page, which is inert beneath it. '
-      '`showDialog` pushes it and completes with the value it was popped '
+      '`showUnaDialog` pushes it and completes with the value it was popped '
       'with.',
   examples: [
     ComponentExample(
@@ -24,7 +24,7 @@ final dialogDoc = ComponentDoc(
       id: 'dialog_alert',
       title: 'Alert dialog',
       description:
-          '`Dialog.alert` asks a question that needs an answer, with an '
+          '`UnaDialog.alert` asks a question that needs an answer, with an '
           'action for each.',
       builder: (_) => const DialogAlertExample(),
     ),

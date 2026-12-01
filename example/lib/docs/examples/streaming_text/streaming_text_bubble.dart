@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// In a `ChatBubble`: three dots while nothing has arrived, then the text,
+/// In a `UnaChatBubble`: three dots while nothing has arrived, then the text,
 /// the bubble growing with it — wider, then a line at a time — with its
 /// tail corner staying where it is.
 class StreamingTextBubbleExample extends StatefulWidget {
@@ -70,8 +70,8 @@ class _StreamingTextBubbleExampleState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12,
         children: [
-          const ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          const UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: Text('Does the deck hold together?'),
           ),
           // As tall as the whole reply, against its bottom edge: the
@@ -80,18 +80,18 @@ class _StreamingTextBubbleExampleState
             height: 132,
             child: Align(
               alignment: AlignmentDirectional.bottomStart,
-              child: ChatBubble(
-                child: StreamingText(
+              child: UnaChatBubble(
+                child: UnaStreamingText(
                   _text,
                   streaming: _streaming,
-                  placeholder: const TypingIndicator(),
+                  placeholder: const UnaTypingIndicator(),
                 ),
               ),
             ),
           ),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: Button.outline(
+            child: UnaButton.outline(
               onPressed: _play,
               child: const Text('Replay'),
             ),

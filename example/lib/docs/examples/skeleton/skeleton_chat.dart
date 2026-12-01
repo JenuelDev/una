@@ -13,14 +13,14 @@ class SkeletonChatExample extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
         children: [
-          SkeletonChatBubble(),
-          SkeletonChatBubble(lines: 1, widthFactor: .45),
-          SkeletonChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaSkeletonChatBubble(),
+          UnaSkeletonChatBubble(lines: 1, widthFactor: .45),
+          UnaSkeletonChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             lines: 3,
           ),
-          SkeletonChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaSkeletonChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             lines: 1,
             widthFactor: .3,
           ),

@@ -187,7 +187,7 @@ class MotionSpringCurve extends Curve {
 /// component animates with.
 ///
 /// A style carries one (`StyleTokens.motion`), so `fluid` is lively and the
-/// other styles are calmer, and `ThemeData(motion: ...)` replaces it for a
+/// other styles are calmer, and `UnaThemeData(motion: ...)` replaces it for a
 /// whole app — [Motion.none] switches every transition off. Components do not
 /// read it from the theme directly: they call [Motion.of], which also honours
 /// the platform's reduced-motion setting.
@@ -297,7 +297,7 @@ class Motion {
   /// Every component reads its motion through this, never from the style
   /// directly, so the accessibility setting is honoured in one place.
   static Motion of(BuildContext context) {
-    final motion = Theme.of(context).motion;
+    final motion = UnaTheme.of(context).motion;
     return MediaQuery.maybeDisableAnimationsOf(context) ?? false
         ? motion.reduce()
         : motion;

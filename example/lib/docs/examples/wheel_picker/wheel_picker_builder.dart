@@ -22,10 +22,10 @@ class _WheelPickerBuilderExampleState extends State<WheelPickerBuilderExample> {
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.lg,
       children: [
-        WheelPicker<int>.builder(
+        UnaWheelPicker<int>.builder(
           semanticLabel: 'Year',
           itemCount: 301,
-          itemBuilder: (index) => WheelPickerItem(
+          itemBuilder: (index) => UnaWheelPickerItem(
             value: _first + index,
             label: '${_first + index}',
           ),
@@ -33,7 +33,7 @@ class _WheelPickerBuilderExampleState extends State<WheelPickerBuilderExample> {
           value: year,
           onChanged: (value) => setState(() => year = value),
         ),
-        Button.outline(
+        UnaButton.outline(
           onPressed: () => setState(() => year = DateTime.now().year),
           child: const Text('This year'),
         ),

@@ -9,10 +9,10 @@ part of 'tabs.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TabsTheme {
+mixin _$UnaTabsTheme {
   bool get canMerge => true;
 
-  static TabsTheme? lerp(TabsTheme? a, TabsTheme? b, double t) {
+  static UnaTabsTheme? lerp(UnaTabsTheme? a, UnaTabsTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$TabsTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TabsTheme(
+    return UnaTabsTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       gap: lerpDouble$(a.gap, b.gap, t),
       tabsGap: lerpDouble$(a.tabsGap, b.tabsGap, t),
@@ -143,7 +143,7 @@ mixin _$TabsTheme {
     );
   }
 
-  TabsTheme copyWith({
+  UnaTabsTheme copyWith({
     LiquidGlassMode? liquidGlass,
     double? gap,
     double? tabsGap,
@@ -169,7 +169,7 @@ mixin _$TabsTheme {
     TextStyle? tabTextStyle,
     List<BoxShadow>? tabShadows,
     List<BoxShadow>? tabSelectedShadows,
-    ButtonSize? tabSize,
+    UnaButtonSize? tabSize,
     double? tabHeight,
     MouseCursor? tabMouseCursor,
     Color? tabHoverForegroundColor,
@@ -189,9 +189,9 @@ mixin _$TabsTheme {
     TextStyle? underlineTextStyle,
     Color? underlineColor,
   }) {
-    final _this = (this as TabsTheme);
+    final _this = (this as UnaTabsTheme);
 
-    return TabsTheme(
+    return UnaTabsTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       gap: gap ?? _this.gap,
       tabsGap: tabsGap ?? _this.tabsGap,
@@ -252,8 +252,8 @@ mixin _$TabsTheme {
     );
   }
 
-  TabsTheme merge(TabsTheme? other) {
-    final _this = (this as TabsTheme);
+  UnaTabsTheme merge(UnaTabsTheme? other) {
+    final _this = (this as UnaTabsTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -328,8 +328,8 @@ mixin _$TabsTheme {
       return false;
     }
 
-    final _this = (this as TabsTheme);
-    final _other = (other as TabsTheme);
+    final _this = (this as UnaTabsTheme);
+    final _other = (other as UnaTabsTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.gap == _this.gap &&
@@ -380,7 +380,7 @@ mixin _$TabsTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TabsTheme);
+    final _this = (this as UnaTabsTheme);
 
     return Object.hashAll([
       runtimeType,

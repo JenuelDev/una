@@ -4,7 +4,7 @@ Columns of cards that are dragged to reorder them and to move them between colum
 
 ## Default
 
-The board does not own the cards. It reports a `BoardMove` through `onMove` and the parent updates its lists, here with `move.apply`. A `Card` inside a board takes the tighter padding and radius of the board. Give the board a height; the columns fill it.
+The board does not own the cards. It reports a `UnaBoardMove` through `onMove` and the parent updates its lists, here with `move.apply`. A `UnaCard` inside a board takes the tighter padding and radius of the board. Give the board a height; the columns fill it.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -40,12 +40,12 @@ class _BoardBasicExampleState extends State<BoardBasicExample> {
       // A board fills the height it is given; each column scrolls its own
       // cards.
       height: 420,
-      child: Board<String>(
+      child: UnaBoard<String>(
         columns: [
           for (final MapEntry(key: name, value: tasks) in columns.entries)
-            BoardColumn(id: name, label: name, items: tasks),
+            UnaBoardColumn(id: name, label: name, items: tasks),
         ],
-        itemBuilder: (context, task, details) => Card(child: Text(task)),
+        itemBuilder: (context, task, details) => UnaCard(child: Text(task)),
         onMove: (move) => setState(() {
           move.apply(columns[move.fromColumn]!, columns[move.toColumn]!);
         }),
@@ -57,7 +57,7 @@ class _BoardBasicExampleState extends State<BoardBasicExample> {
 
 ## A limit, custom cards and a grip
 
-`BoardColumn.limit` caps a column, so a card dragged over a full one is refused and springs back. `canAccept` on a column and `canMove` on the board refuse by any rule. With `dragTrigger: BoardDragTrigger.handle` only a `BoardDragHandle` drags, at once for a finger too. `footer` pins a row under the cards and `itemId` tells cards apart when `==` will not do.
+`UnaBoardColumn.limit` caps a column, so a card dragged over a full one is refused and springs back. `canAccept` on a column and `canMove` on the board refuse by any rule. With `dragTrigger: UnaBoardDragTrigger.handle` only a `UnaBoardDragHandle` drags, at once for a finger too. `footer` pins a row under the cards and `itemId` tells cards apart when `==` will not do.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -67,7 +67,7 @@ import 'package:una/una.dart';
 ///
 /// "In review" takes two tickets: drag a third over it and the column says
 /// no, and the ticket springs back when it is let go. With
-/// `BoardDragTrigger.handle` only the grip drags, so the rest of the card
+/// `UnaBoardDragTrigger.handle` only the grip drags, so the rest of the card
 /// stays free for its own gestures.
 class BoardLimitExample extends StatefulWidget {
   const BoardLimitExample({super.key});
@@ -105,25 +105,25 @@ class _BoardLimitExampleState extends State<BoardLimitExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       height: 440,
-      child: Board<_Ticket>(
+      child: UnaBoard<_Ticket>(
         // Tickets are told apart by their number, so one keeps its place
         // and its state when its other fields change.
         itemId: (ticket) => ticket.id,
         itemSemanticLabel: (ticket) => ticket.title,
-        dragTrigger: BoardDragTrigger.handle,
+        dragTrigger: UnaBoardDragTrigger.handle,
         columns: [
           for (final MapEntry(key: name, value: tickets) in columns.entries)
-            BoardColumn(
+            UnaBoardColumn(
               id: name,
               label: name,
               items: tickets,
               limit: name == 'In review' ? 2 : null,
               footer: name == 'Backlog'
-                  ? Button.ghost(
-                      style: ButtonTheme(
+                  ? UnaButton.ghost(
+                      style: UnaButtonTheme(
                         width: double.infinity,
                         mainAxisAlignment: MainAxisAlignment.start,
                       ),
@@ -134,10 +134,10 @@ class _BoardLimitExampleState extends State<BoardLimitExample> {
                   : null,
             ),
         ],
-        itemBuilder: (context, ticket, details) => Card(
+        itemBuilder: (context, ticket, details) => UnaCard(
           leading: Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
-            child: BoardDragHandle(
+            child: UnaBoardDragHandle(
               child: PhosphorIcon(
                 PhosphorIconsRegular.dotsSixVertical,
                 size: 18,
@@ -154,7 +154,7 @@ class _BoardLimitExampleState extends State<BoardLimitExample> {
               Row(
                 spacing: 8,
                 children: [
-                  Badge.secondary(child: Text(ticket.area)),
+                  UnaBadge.secondary(child: Text(ticket.area)),
                   Text('#${ticket.id}', style: theme.textTheme.muted),
                   const Spacer(),
                   Text('${ticket.points} pt', style: theme.textTheme.muted),
@@ -200,15 +200,15 @@ class _BoardManyExampleState extends State<BoardManyExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       height: 440,
-      child: Board<int>(
+      child: UnaBoard<int>(
         columns: [
           for (final MapEntry(key: name, value: cards) in columns.entries)
-            BoardColumn(id: name, label: name, items: cards),
+            UnaBoardColumn(id: name, label: name, items: cards),
         ],
-        itemBuilder: (context, number, details) => Card(
+        itemBuilder: (context, number, details) => UnaCard(
           child: Row(
             spacing: 8,
             children: [

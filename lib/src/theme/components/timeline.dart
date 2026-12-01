@@ -3,12 +3,12 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'timeline.g.theme.dart';
 
-/// The theme of `Timeline`: every value the widget does not set itself.
+/// The theme of `UnaTimeline`: every value the widget does not set itself.
 @themeGen
 @immutable
-class TimelineTheme with _$TimelineTheme {
+class UnaTimelineTheme with _$UnaTimelineTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const TimelineTheme({
+  const UnaTimelineTheme({
     bool canMerge = true,
     this.lineColor,
     this.lineWidth,
@@ -39,6 +39,9 @@ class TimelineTheme with _$TimelineTheme {
   final double? lineGap;
 
   /// Linearly interpolates between two themes.
-  static TimelineTheme? lerp(TimelineTheme? a, TimelineTheme? b, double t) =>
-      _$TimelineTheme.lerp(a, b, t);
+  static UnaTimelineTheme? lerp(
+    UnaTimelineTheme? a,
+    UnaTimelineTheme? b,
+    double t,
+  ) => _$UnaTimelineTheme.lerp(a, b, t);
 }

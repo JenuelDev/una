@@ -6,7 +6,7 @@ import 'package:una/una.dart';
 /// it is open restyles it too. It used to keep the theme it was opened with.
 void main() {
   testWidgets('an open dialog follows a light/dark switch', (tester) async {
-    final mode = ValueNotifier(ThemeMode.light);
+    final mode = ValueNotifier(UnaThemeMode.light);
     addTearDown(mode.dispose);
     Brightness? seen;
 
@@ -15,23 +15,23 @@ void main() {
         valueListenable: mode,
         builder: (context, themeMode, _) => UnaApp(
           themeMode: themeMode,
-          theme: ThemeData(
+          theme: UnaThemeData(
             brightness: Brightness.light,
             colorScheme: const IrisColorScheme.light(),
           ),
-          darkTheme: ThemeData(
+          darkTheme: UnaThemeData(
             brightness: Brightness.dark,
             colorScheme: const IrisColorScheme.dark(),
           ),
           home: Builder(
             builder: (context) => Center(
-              child: Button(
-                onPressed: () => showDialog<void>(
+              child: UnaButton(
+                onPressed: () => showUnaDialog<void>(
                   context: context,
-                  builder: (context) => Dialog(
+                  builder: (context) => UnaDialog(
                     child: Builder(
                       builder: (context) {
-                        seen = Theme.of(context).brightness;
+                        seen = UnaTheme.of(context).brightness;
                         return const Text('content');
                       },
                     ),
@@ -49,7 +49,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(seen, Brightness.light);
 
-    mode.value = ThemeMode.dark;
+    mode.value = UnaThemeMode.dark;
     await tester.pumpAndSettle();
     expect(find.text('content'), findsOneWidget);
     expect(seen, Brightness.dark);
@@ -61,24 +61,24 @@ void main() {
     Brightness? seen;
     await tester.pumpWidget(
       UnaApp(
-        theme: ThemeData(
+        theme: UnaThemeData(
           brightness: Brightness.light,
           colorScheme: const IrisColorScheme.light(),
         ),
-        home: ThemeScope(
-          data: ThemeData(
+        home: UnaThemeScope(
+          data: UnaThemeData(
             brightness: Brightness.dark,
             colorScheme: const IrisColorScheme.dark(),
           ),
           child: Builder(
             builder: (context) => Center(
-              child: Button(
-                onPressed: () => showDialog<void>(
+              child: UnaButton(
+                onPressed: () => showUnaDialog<void>(
                   context: context,
-                  builder: (context) => Dialog(
+                  builder: (context) => UnaDialog(
                     child: Builder(
                       builder: (context) {
-                        seen = Theme.of(context).brightness;
+                        seen = UnaTheme.of(context).brightness;
                         return const Text('content');
                       },
                     ),

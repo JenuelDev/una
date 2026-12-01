@@ -12,7 +12,7 @@ typedef _Look = ({
   String style,
   String scheme,
   StyleTokens tokens,
-  ColorScheme colors,
+  UnaColorScheme colors,
   Brightness brightness,
 });
 
@@ -185,15 +185,15 @@ class _Sample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
+    final theme = UnaTheme.of(context);
+    return UnaCard(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Avatar(
+              UnaAvatar(
                 '',
                 size: const Size.square(36),
                 backgroundColor: theme.colorScheme.accent,
@@ -220,45 +220,45 @@ class _Sample extends StatelessWidget {
                   ],
                 ),
               ),
-              const Badge(child: Text('Pro')),
+              const UnaBadge(child: Text('Pro')),
             ],
           ),
           const Gap.md(),
-          Tabs<String>(
+          UnaTabs<String>(
             value: 'profile',
             onChanged: (_) {},
             expandTabs: true,
             tabs: const [
-              Tab(value: 'profile', child: Text('Profile')),
-              Tab(value: 'billing', child: Text('Billing')),
+              UnaTab(value: 'profile', child: Text('Profile')),
+              UnaTab(value: 'billing', child: Text('Billing')),
             ],
           ),
           const Gap.md(),
-          const TextField(
+          const UnaTextField(
             initialValue: 'Maya',
             leading: PhosphorIcon(PhosphorIconsRegular.user),
           ),
           const Gap.md(),
-          Switch(
+          UnaSwitch(
             value: true,
             onChanged: (_) {},
             controlAffinity: ControlAffinity.trailing,
             label: const Text('Show online status'),
           ),
           const Gap.md(),
-          const Slider(initialValue: 56, max: 100),
+          const UnaSlider(initialValue: 56, max: 100),
           const Gap.md(),
           Row(
             children: [
               Expanded(
-                child: Button.outline(
+                child: UnaButton.outline(
                   onPressed: () {},
                   child: const Text('Cancel'),
                 ),
               ),
               const Gap.sm(),
               Expanded(
-                child: Button(onPressed: () {}, child: const Text('Save')),
+                child: UnaButton(onPressed: () {}, child: const Text('Save')),
               ),
             ],
           ),

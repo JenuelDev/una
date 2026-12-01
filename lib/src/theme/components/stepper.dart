@@ -4,16 +4,16 @@ import 'package:una/src/theme/motion.dart';
 
 part 'stepper.g.theme.dart';
 
-/// The theme of `Stepper`: every value the widget does not set itself.
+/// The theme of `UnaStepper`: every value the widget does not set itself.
 ///
 /// [connectorSpring] is null by default and resolved from the theme's
-/// motion when the stepper builds, so it follows `ThemeData(motion: ...)`
+/// motion when the stepper builds, so it follows `UnaThemeData(motion: ...)`
 /// and the platform's reduced-motion setting.
 @themeGen
 @immutable
-class StepperTheme with _$StepperTheme {
+class UnaStepperTheme with _$UnaStepperTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const StepperTheme({
+  const UnaStepperTheme({
     bool canMerge = true,
     this.indicatorSize,
     this.indicatorColor,
@@ -101,6 +101,9 @@ class StepperTheme with _$StepperTheme {
   final MotionSpring? connectorSpring;
 
   /// Linearly interpolates between two themes.
-  static StepperTheme? lerp(StepperTheme? a, StepperTheme? b, double t) =>
-      _$StepperTheme.lerp(a, b, t);
+  static UnaStepperTheme? lerp(
+    UnaStepperTheme? a,
+    UnaStepperTheme? b,
+    double t,
+  ) => _$UnaStepperTheme.lerp(a, b, t);
 }

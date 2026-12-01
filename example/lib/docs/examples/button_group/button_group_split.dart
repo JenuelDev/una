@@ -8,24 +8,24 @@ class ButtonGroupSplitExample extends StatelessWidget {
   Widget build(BuildContext context) {
     // A split button is a group, not a widget of its own: the action, a
     // separator (these two have no outline to share) and a menu.
-    return ButtonGroup(
+    return UnaButtonGroup(
       children: [
-        Button.secondary(onPressed: () {}, child: const Text('Send')),
-        const ButtonGroupSeparator(),
-        DropdownMenu(
+        UnaButton.secondary(onPressed: () {}, child: const Text('Send')),
+        const UnaButtonGroupSeparator(),
+        UnaDropdownMenu(
           items: [
-            MenuItem(
+            UnaMenuItem(
               leading: const PhosphorIcon(PhosphorIconsRegular.clock),
               onPressed: () {},
               child: const Text('Send later'),
             ),
-            MenuItem(
+            UnaMenuItem(
               leading: const PhosphorIcon(PhosphorIconsRegular.floppyDisk),
               onPressed: () {},
               child: const Text('Save as draft'),
             ),
           ],
-          builder: (context, controller, _) => IconButton.secondary(
+          builder: (context, controller, _) => UnaIconButton.secondary(
             tooltip: 'More ways to send',
             onPressed: controller.toggle,
             icon: const PhosphorIcon(PhosphorIconsRegular.caretDown),

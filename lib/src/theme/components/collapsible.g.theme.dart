@@ -9,12 +9,12 @@ part of 'collapsible.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$CollapsibleTheme {
+mixin _$UnaCollapsibleTheme {
   bool get canMerge => true;
 
-  static CollapsibleTheme? lerp(
-    CollapsibleTheme? a,
-    CollapsibleTheme? b,
+  static UnaCollapsibleTheme? lerp(
+    UnaCollapsibleTheme? a,
+    UnaCollapsibleTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,21 +29,21 @@ mixin _$CollapsibleTheme {
       return t == 0.0 ? a : null;
     }
 
-    return CollapsibleTheme(
+    return UnaCollapsibleTheme(
       crossAxisAlignment: t < 0.5 ? a.crossAxisAlignment : b.crossAxisAlignment,
     );
   }
 
-  CollapsibleTheme copyWith({CrossAxisAlignment? crossAxisAlignment}) {
-    final _this = (this as CollapsibleTheme);
+  UnaCollapsibleTheme copyWith({CrossAxisAlignment? crossAxisAlignment}) {
+    final _this = (this as UnaCollapsibleTheme);
 
-    return CollapsibleTheme(
+    return UnaCollapsibleTheme(
       crossAxisAlignment: crossAxisAlignment ?? _this.crossAxisAlignment,
     );
   }
 
-  CollapsibleTheme merge(CollapsibleTheme? other) {
-    final _this = (this as CollapsibleTheme);
+  UnaCollapsibleTheme merge(UnaCollapsibleTheme? other) {
+    final _this = (this as UnaCollapsibleTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -66,15 +66,15 @@ mixin _$CollapsibleTheme {
       return false;
     }
 
-    final _this = (this as CollapsibleTheme);
-    final _other = (other as CollapsibleTheme);
+    final _this = (this as UnaCollapsibleTheme);
+    final _other = (other as UnaCollapsibleTheme);
 
     return _other.crossAxisAlignment == _this.crossAxisAlignment;
   }
 
   @override
   int get hashCode {
-    final _this = (this as CollapsibleTheme);
+    final _this = (this as UnaCollapsibleTheme);
 
     return Object.hash(runtimeType, _this.crossAxisAlignment);
   }

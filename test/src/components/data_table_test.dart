@@ -18,30 +18,30 @@ void main() {
     _User('3', 'Bob', 35),
   ];
 
-  List<DataTableColumn<_User>> columns() => [
-    DataTableColumn(
+  List<UnaDataTableColumn<_User>> columns() => [
+    UnaDataTableColumn(
       id: 'name',
       header: 'Name',
       cellBuilder: (context, user) => Text(user.name),
       compare: (a, b) => a.name.compareTo(b.name),
     ),
-    DataTableColumn(
+    UnaDataTableColumn(
       id: 'age',
       header: 'Age',
       cellBuilder: (context, user) => Text('${user.age}'),
       compare: (a, b) => a.age.compareTo(b.age),
     ),
     // Not sortable: no comparator.
-    DataTableColumn(
+    UnaDataTableColumn(
       id: 'id',
       header: 'ID',
       cellBuilder: (context, user) => Text(user.id),
     ),
   ];
 
-  group('DataTableController', () {
-    DataTableController<_User> build({int? pageSize}) {
-      final controller = DataTableController<_User>(
+  group('UnaDataTableController', () {
+    UnaDataTableController<_User> build({int? pageSize}) {
+      final controller = UnaDataTableController<_User>(
         rows: users,
         pageSize: pageSize,
       );
@@ -57,7 +57,7 @@ void main() {
         UnaApp(
           home: SizedBox(
             height: 400,
-            child: DataTable<_User>(
+            child: UnaDataTable<_User>(
               columns: columns(),
               controller: controller,
               height: 300,
@@ -102,7 +102,7 @@ void main() {
       final controller = build();
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             height: 300,
@@ -122,7 +122,7 @@ void main() {
     });
 
     test('sorting never mutates the source rows', () {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
       controller.filteredRows.sort((a, b) => a.name.compareTo(b.name));
       expect(controller.rows.map((u) => u.name), [
@@ -133,7 +133,7 @@ void main() {
     });
 
     test('filters rows and resets to the first page', () {
-      final controller = DataTableController<_User>(
+      final controller = UnaDataTableController<_User>(
         rows: users,
         pageSize: 1,
       );
@@ -152,7 +152,7 @@ void main() {
     });
 
     test('pages the visible rows', () {
-      final controller = DataTableController<_User>(
+      final controller = UnaDataTableController<_User>(
         rows: users,
         pageSize: 2,
       );
@@ -167,7 +167,7 @@ void main() {
     });
 
     test('clamps the page to the available range', () {
-      final controller = DataTableController<_User>(
+      final controller = UnaDataTableController<_User>(
         rows: users,
         pageSize: 2,
       );
@@ -180,14 +180,14 @@ void main() {
     });
 
     test('pageCount is 1 when there are no rows', () {
-      final controller = DataTableController<_User>(pageSize: 10);
+      final controller = UnaDataTableController<_User>(pageSize: 10);
       addTearDown(controller.dispose);
       expect(controller.pageCount, 1);
       expect(controller.visibleRows, isEmpty);
     });
 
     test('tracks selection by key', () {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
 
       controller.toggleSelected('1');
@@ -202,7 +202,7 @@ void main() {
     });
 
     test('selection survives a re-sort', () {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
       controller
         ..toggleSelected('2')
@@ -211,14 +211,14 @@ void main() {
     });
   });
 
-  group('DataTable', () {
+  group('UnaDataTable', () {
     testWidgets('renders headers and cells', (tester) async {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             height: 400,
@@ -234,12 +234,12 @@ void main() {
     });
 
     testWidgets('tapping a sortable header sorts the table', (tester) async {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             height: 400,
@@ -274,12 +274,12 @@ void main() {
     testWidgets('a sortable header is a button that takes the focus and '
         'says how the table is sorted', (tester) async {
       final handle = tester.ensureSemantics();
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             height: 400,
@@ -325,12 +325,12 @@ void main() {
     });
 
     testWidgets('a non-sortable header does not sort', (tester) async {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             height: 400,
@@ -347,12 +347,12 @@ void main() {
     testWidgets('shows the empty state when there are no rows', (
       tester,
     ) async {
-      final controller = DataTableController<_User>();
+      final controller = UnaDataTableController<_User>();
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             height: 400,
@@ -361,19 +361,19 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(Empty), findsOneWidget);
+      expect(find.byType(UnaEmpty), findsOneWidget);
     });
 
     testWidgets('hides columns marked invisible', (tester) async {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: [
               ...columns().where((c) => c.id != 'age'),
-              DataTableColumn(
+              UnaDataTableColumn(
                 id: 'age',
                 header: 'Age',
                 visible: false,
@@ -394,12 +394,12 @@ void main() {
     testWidgets('selectable renders checkboxes and tracks selection', (
       tester,
     ) async {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             keyOf: (user) => user.id,
@@ -411,9 +411,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // One per row plus the select-all in the header.
-      expect(find.byType(Checkbox), findsNWidgets(users.length + 1));
+      expect(find.byType(UnaCheckbox), findsNWidgets(users.length + 1));
 
-      await tester.tap(find.byType(Checkbox).at(1));
+      await tester.tap(find.byType(UnaCheckbox).at(1));
       await tester.pumpAndSettle();
       expect(controller.selectedKeys, hasLength(1));
     });
@@ -421,12 +421,12 @@ void main() {
     testWidgets('the header checkbox selects and clears every row', (
       tester,
     ) async {
-      final controller = DataTableController<_User>(rows: users);
+      final controller = UnaDataTableController<_User>(rows: users);
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             keyOf: (user) => user.id,
@@ -437,11 +437,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(Checkbox).first);
+      await tester.tap(find.byType(UnaCheckbox).first);
       await tester.pumpAndSettle();
       expect(controller.selectedKeys, {'1', '2', '3'});
 
-      await tester.tap(find.byType(Checkbox).first);
+      await tester.tap(find.byType(UnaCheckbox).first);
       await tester.pumpAndSettle();
       expect(controller.selectedKeys, isEmpty);
     });
@@ -449,7 +449,7 @@ void main() {
     testWidgets('shows a pagination bar when a pageSize is set', (
       tester,
     ) async {
-      final controller = DataTableController<_User>(
+      final controller = UnaDataTableController<_User>(
         rows: users,
         pageSize: 2,
       );
@@ -457,7 +457,7 @@ void main() {
 
       await tester.pumpWidget(
         UnaApp(
-          home: DataTable<_User>(
+          home: UnaDataTable<_User>(
             columns: columns(),
             controller: controller,
             height: 300,
@@ -466,7 +466,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(PaginationCompact), findsOneWidget);
+      expect(find.byType(UnaPaginationCompact), findsOneWidget);
       expect(find.text('Charlie'), findsOneWidget);
       expect(find.text('Bob'), findsNothing);
 

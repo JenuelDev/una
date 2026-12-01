@@ -9,12 +9,12 @@ part of 'swipe_actions.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SwipeActionsTheme {
+mixin _$UnaSwipeActionsTheme {
   bool get canMerge => true;
 
-  static SwipeActionsTheme? lerp(
-    SwipeActionsTheme? a,
-    SwipeActionsTheme? b,
+  static UnaSwipeActionsTheme? lerp(
+    UnaSwipeActionsTheme? a,
+    UnaSwipeActionsTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,26 +29,26 @@ mixin _$SwipeActionsTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SwipeActionsTheme(
+    return UnaSwipeActionsTheme(
       edgeShadowColor: Color.lerp(a.edgeShadowColor, b.edgeShadowColor, t),
       edgeShadowWidth: lerpDouble$(a.edgeShadowWidth, b.edgeShadowWidth, t),
     );
   }
 
-  SwipeActionsTheme copyWith({
+  UnaSwipeActionsTheme copyWith({
     Color? edgeShadowColor,
     double? edgeShadowWidth,
   }) {
-    final _this = (this as SwipeActionsTheme);
+    final _this = (this as UnaSwipeActionsTheme);
 
-    return SwipeActionsTheme(
+    return UnaSwipeActionsTheme(
       edgeShadowColor: edgeShadowColor ?? _this.edgeShadowColor,
       edgeShadowWidth: edgeShadowWidth ?? _this.edgeShadowWidth,
     );
   }
 
-  SwipeActionsTheme merge(SwipeActionsTheme? other) {
-    final _this = (this as SwipeActionsTheme);
+  UnaSwipeActionsTheme merge(UnaSwipeActionsTheme? other) {
+    final _this = (this as UnaSwipeActionsTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -74,8 +74,8 @@ mixin _$SwipeActionsTheme {
       return false;
     }
 
-    final _this = (this as SwipeActionsTheme);
-    final _other = (other as SwipeActionsTheme);
+    final _this = (this as UnaSwipeActionsTheme);
+    final _other = (other as UnaSwipeActionsTheme);
 
     return _other.edgeShadowColor == _this.edgeShadowColor &&
         _other.edgeShadowWidth == _this.edgeShadowWidth;
@@ -83,7 +83,7 @@ mixin _$SwipeActionsTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SwipeActionsTheme);
+    final _this = (this as UnaSwipeActionsTheme);
 
     return Object.hash(
       runtimeType,

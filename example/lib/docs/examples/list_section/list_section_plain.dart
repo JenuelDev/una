@@ -14,16 +14,16 @@ class ListSectionPlainExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final overline = Theme.of(context).style.overline;
+    final overline = UnaTheme.of(context).style.overline;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: ListSection(
-        variant: ListSectionVariant.plain,
+      child: UnaListSection(
+        variant: UnaListSectionVariant.plain,
         header: Text(overline.applyCase('Suggested')),
         children: [
           for (final (photo, name, company) in _people)
-            ListTile(
-              leading: Avatar(photo, fallback: Text(name[0])),
+            UnaListTile(
+              leading: UnaAvatar(photo, fallback: Text(name[0])),
               title: Text(name),
               subtitle: Text(company),
               showChevron: true,

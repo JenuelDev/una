@@ -24,8 +24,9 @@ import 'package:una/src/theme/form_factor.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
 
-// The parts `AppBar` and `SliverAppBar` are both made of: the toolbar row,
-// the bar's surface, and the leading button a bar shows by itself. Internal.
+// The parts `UnaAppBar` and `UnaSliverAppBar` are both made of: the toolbar
+// row, the bar's surface, and the leading button a bar shows by itself.
+// Internal.
 
 /// How a bar at the top of the page is drawn. What it stands on is
 /// decided after it ([appBarSurfaceSpec]).
@@ -65,7 +66,7 @@ enum AppBarMaterial {
 /// `LiquidGlassTheme.webScrollEdge` is on: then its scroll edge is drawn
 /// from a snapshot of the page.
 AppBarMaterial appBarMaterial(BuildContext context, LiquidGlassMode? mode) {
-  final theme = Theme.of(context);
+  final theme = UnaTheme.of(context);
   if (theme.formFactor == FormFactor.desktop &&
       mode != LiquidGlassMode.always) {
     return AppBarMaterial.frosted;
@@ -96,7 +97,7 @@ enum AppBarSurfaceKind {
   /// own. A bar of Liquid Glass with no title has it.
   edge,
 
-  /// Whatever the app builds (`AppBar.surfaceBuilder`), or nothing.
+  /// Whatever the app builds (`UnaAppBar.surfaceBuilder`), or nothing.
   custom,
 }
 
@@ -178,7 +179,7 @@ const _translucentOpacity = .8;
 ///   ([AppBarMaterial.solid]), whatever [translucent] says.
 ///
 /// [translucent] is the bar's own answer, over the theme's
-/// (`AppBarTheme.translucent`); with neither, glass is translucent and
+/// (`UnaAppBarTheme.translucent`); with neither, glass is translucent and
 /// una's own bar is where its colour is.
 AppBarSurfaceSpec appBarSurfaceSpec(
   BuildContext context, {
@@ -190,7 +191,7 @@ AppBarSurfaceSpec appBarSurfaceSpec(
   bool showBorder = true,
 }) {
   if (custom) return const AppBarSurfaceSpec.custom();
-  final theme = Theme.of(context);
+  final theme = UnaTheme.of(context);
   final bar = theme.appBarTheme;
   final scheme = theme.colorScheme;
   final fill = backgroundColor ?? bar.backgroundColor ?? scheme.card;
@@ -246,28 +247,28 @@ AppBarSurfaceSpec appBarSurfaceSpec(
 /// under its buttons, the theme cannot. An app's own surface is the app's
 /// to show or hide.
 ///
-/// [bareAtRest] says the same of a panel: una's own `SliverAppBar` with no
+/// [bareAtRest] says the same of a panel: una's own `UnaSliverAppBar` with no
 /// title, which is only its buttons while the page is at its top, takes
 /// its panel as the page scrolls under it, unless it says always itself.
-AppBarSurfaceBehavior appBarSurfaceBehavior(
+UnaAppBarSurfaceBehavior appBarSurfaceBehavior(
   BuildContext context,
   AppBarSurfaceSpec spec,
-  AppBarSurfaceBehavior? own, {
+  UnaAppBarSurfaceBehavior? own, {
   bool bareAtRest = false,
 }) => switch (spec.kind) {
-  AppBarSurfaceKind.custom => AppBarSurfaceBehavior.always,
+  AppBarSurfaceKind.custom => UnaAppBarSurfaceBehavior.always,
   AppBarSurfaceKind.edge =>
-    own == AppBarSurfaceBehavior.always
-        ? AppBarSurfaceBehavior.always
-        : AppBarSurfaceBehavior.whenScrolled,
+    own == UnaAppBarSurfaceBehavior.always
+        ? UnaAppBarSurfaceBehavior.always
+        : UnaAppBarSurfaceBehavior.whenScrolled,
   AppBarSurfaceKind.panel when bareAtRest =>
-    own == AppBarSurfaceBehavior.always
-        ? AppBarSurfaceBehavior.always
-        : AppBarSurfaceBehavior.whenScrolled,
+    own == UnaAppBarSurfaceBehavior.always
+        ? UnaAppBarSurfaceBehavior.always
+        : UnaAppBarSurfaceBehavior.whenScrolled,
   AppBarSurfaceKind.panel =>
     own ??
-        Theme.of(context).appBarTheme.surfaceBehavior ??
-        AppBarSurfaceBehavior.always,
+        UnaTheme.of(context).appBarTheme.surfaceBehavior ??
+        UnaAppBarSurfaceBehavior.always,
 };
 
 /// The space above a primary bar's toolbar in [context]: the status bar,
@@ -282,7 +283,7 @@ double appBarTopInset(BuildContext context, {required bool liquid}) {
   // A filled bar's toolbar has room around its buttons of its own (see
   // [appBarStyleHeight]); capsules of glass float, and need the margin.
   if (!liquid) return 0;
-  return Theme.of(context).layoutTheme.gap(GapSize.sm);
+  return UnaTheme.of(context).layoutTheme.gap(GapSize.sm);
 }
 
 /// The space under a bar's toolbar in [context]: the small gap under the
@@ -291,9 +292,9 @@ double appBarTopInset(BuildContext context, {required bool liquid}) {
 /// row under them. una's own bar has the room inside its toolbar (see
 /// [appBarStyleHeight]).
 double appBarBottomInset(BuildContext context, {required bool liquid}) =>
-    liquid ? Theme.of(context).layoutTheme.gap(GapSize.sm) : 0;
+    liquid ? UnaTheme.of(context).layoutTheme.gap(GapSize.sm) : 0;
 
-/// The constraints a `Scaffold` lays its app bar out with: the screen's
+/// The constraints a `UnaScaffold` lays its app bar out with: the screen's
 /// width, and how far the scaffold's banner reaches below the bar
 /// ([below]). A bar of Liquid Glass reaches its scroll edge down under the
 /// banner as well, so the page scrolled under the two is blurred as one.
@@ -342,7 +343,7 @@ double appBarStyleHeight(
   required bool liquid,
 }) {
   if (height != null) return height;
-  final theme = Theme.of(context);
+  final theme = UnaTheme.of(context);
   final styled = theme.appBarTheme.height ?? 64;
   if (liquid) return styled;
   return math.max(
@@ -354,12 +355,12 @@ double appBarStyleHeight(
 /// Whether [leading] is a button, which iOS 26 puts on a capsule of glass:
 /// a logo or a title at the start of the bar stands on the page bare.
 bool _isBarButton(Widget leading) => switch (leading) {
-  IconButton() || Button() || BackButton() || CloseButton() => true,
+  UnaIconButton() || UnaButton() || UnaBackButton() || UnaCloseButton() => true,
   // A button kept on a layer of its own, as a bar that repaints while it
   // scrolls keeps its buttons, or with a badge or a tooltip.
   RepaintBoundary(:final child?) ||
-  IndicatorBadge(:final child?) ||
-  Tooltip(:final child) ||
+  UnaIndicatorBadge(:final child?) ||
+  UnaTooltip(:final child) ||
   KeyedSubtree(:final child) => _isBarButton(child),
   _ => false,
 };
@@ -370,24 +371,24 @@ bool _isBarButton(Widget leading) => switch (leading) {
 /// with a hairline — where una's own bar is bare over the page
 /// ([overPage]): over a picture the bar is drawn on, or a bar with no title
 /// before the page has scrolled, where a bare glyph would be lost.
-ButtonVariant appBarButtonVariant({
+UnaButtonVariant appBarButtonVariant({
   required AppBarMaterial material,
   bool overPage = false,
 }) => overPage && material != AppBarMaterial.liquid
-    ? ButtonVariant.outline
-    : ButtonVariant.ghost;
+    ? UnaButtonVariant.outline
+    : UnaButtonVariant.ghost;
 
 /// Whether [widget], at an end of a bar whose buttons take [barVariant], is
 /// an icon button with no surface of its own: its glyph, not its box, then
 /// stands on the bar's margin, as a bar's title does. Seen through the
 /// wrappers a bar's buttons come in.
-bool _isBareIconButton(Widget widget, ButtonVariant barVariant) =>
+bool _isBareIconButton(Widget widget, UnaButtonVariant barVariant) =>
     switch (widget) {
-      IconButton(:final variant) => (variant ?? barVariant) == .ghost,
-      BackButton() || CloseButton() => barVariant == .ghost,
+      UnaIconButton(:final variant) => (variant ?? barVariant) == .ghost,
+      UnaBackButton() || UnaCloseButton() => barVariant == .ghost,
       RepaintBoundary(:final child?) ||
-      IndicatorBadge(:final child?) ||
-      Tooltip(:final child) ||
+      UnaIndicatorBadge(:final child?) ||
+      UnaTooltip(:final child) ||
       KeyedSubtree(:final child) => _isBareIconButton(child, barVariant),
       _ => false,
     };
@@ -404,7 +405,7 @@ bool _isBareIconButton(Widget widget, ButtonVariant barVariant) =>
   double? actionsGap,
   bool leadingIsButton = false,
 }) {
-  final theme = Theme.of(context);
+  final theme = UnaTheme.of(context);
   return (
     leading == null || !(leadingIsButton || _isBarButton(leading))
         ? leading
@@ -426,11 +427,13 @@ bool _isBareIconButton(Widget widget, ButtonVariant barVariant) =>
 /// around the navigator it is in) — or nothing.
 Widget? impliedLeading(BuildContext context) {
   final route = ModalRoute.of(context);
-  if (route is PageRoute && route.fullscreenDialog) return const CloseButton();
-  if (route?.impliesAppBarDismissal ?? false) return const BackButton();
-  final scaffold = Scaffold.withDrawerOf(context);
+  if (route is PageRoute && route.fullscreenDialog) {
+    return const UnaCloseButton();
+  }
+  if (route?.impliesAppBarDismissal ?? false) return const UnaBackButton();
+  final scaffold = UnaScaffold.withDrawerOf(context);
   if (scaffold != null) {
-    return IconButton.ghost(
+    return UnaIconButton.ghost(
       icon: const PhosphorIcon(PhosphorIconsRegular.list),
       semanticLabel: UnaLocalizations.of(context).navigation.openMenu,
       onPressed: scaffold.openDrawer,
@@ -443,10 +446,10 @@ Widget? impliedLeading(BuildContext context) {
 /// an end drawer (see [impliedLeading]) — the button that opens it.
 List<Widget> impliedActions(BuildContext context, List<Widget> actions) {
   if (actions.isNotEmpty) return actions;
-  final scaffold = Scaffold.withDrawerOf(context, end: true);
+  final scaffold = UnaScaffold.withDrawerOf(context, end: true);
   if (scaffold == null) return actions;
   return [
-    IconButton.ghost(
+    UnaIconButton.ghost(
       icon: const PhosphorIcon(PhosphorIconsRegular.list),
       semanticLabel: UnaLocalizations.of(context).navigation.openMenu,
       onPressed: scaffold.openEndDrawer,
@@ -460,8 +463,8 @@ List<Widget> impliedActions(BuildContext context, List<Widget> actions) {
 /// is the card at 90 %, shadcn's dark one 30 % of the input colour), and
 /// the picture showed through the buttons. Each state's fill is opaque, so
 /// hover and press still show and fade between solid colours.
-final _solidDiscsOf = Expando<ButtonTheme>();
-ButtonTheme _solidDiscs(ThemeData theme) => _solidDiscsOf[theme] ??= () {
+final _solidDiscsOf = Expando<UnaButtonTheme>();
+UnaButtonTheme _solidDiscs(UnaThemeData theme) => _solidDiscsOf[theme] ??= () {
   final outline = theme.outlineButtonTheme;
   final page = theme.colorScheme.background.withValues(alpha: 1);
   final rest = Color.alphaBlend(
@@ -470,7 +473,7 @@ ButtonTheme _solidDiscs(ThemeData theme) => _solidDiscsOf[theme] ??= () {
   );
   Color? over(Color? fill) =>
       fill == null ? null : Color.alphaBlend(fill, rest);
-  return ButtonTheme(
+  return UnaButtonTheme(
     backgroundColor: rest,
     hoverBackgroundColor: over(outline.hoverBackgroundColor),
     pressedBackgroundColor: over(outline.pressedBackgroundColor),
@@ -491,7 +494,7 @@ class AppBarToolbar extends StatelessWidget {
     this.middle,
     this.actions = const [],
     this.centerTitle = false,
-    this.buttonVariant = ButtonVariant.ghost,
+    this.buttonVariant = UnaButtonVariant.ghost,
     this.padding,
     this.maxWidth,
     this.gap,
@@ -526,7 +529,7 @@ class AppBarToolbar extends StatelessWidget {
   /// title does: the box is moved out towards the edge by its own inner
   /// inset, as far as the margin allows. A button with a surface (an
   /// outline disc, a capsule of glass) stands with its edge on it.
-  final ButtonVariant buttonVariant;
+  final UnaButtonVariant buttonVariant;
 
   /// Padding around the row. Defaults to the theme's.
   final EdgeInsetsGeometry? padding;
@@ -542,7 +545,7 @@ class AppBarToolbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bar = theme.appBarTheme;
     final effectiveGap = gap ?? bar.gap ?? 24;
     final foreground = bar.foregroundColor ?? theme.colorScheme.foreground;
@@ -651,7 +654,7 @@ class AppBarToolbar extends StatelessWidget {
                 data: IconThemeData(color: foreground),
                 child: BarButtonScope(
                   variant: buttonVariant,
-                  outlineStyle: buttonVariant == ButtonVariant.outline
+                  outlineStyle: buttonVariant == UnaButtonVariant.outline
                       ? _solidDiscs(theme)
                       : null,
                   // A bar in a colour of its own — light on a dark scrim —
@@ -682,7 +685,7 @@ class AppBarToolbar extends StatelessWidget {
 double appBarToolbarHeight(BuildContext context, double height) {
   final scaler = MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling;
   if (scaler == TextScaler.noScaling) return height;
-  final theme = Theme.of(context);
+  final theme = UnaTheme.of(context);
   final style = theme.appBarTheme.titleStyle ?? theme.textTheme.large;
   final fontSize = style.fontSize ?? 14;
   final line = scaler.scale(fontSize) * (style.height ?? 1.2);
@@ -810,7 +813,7 @@ class AppBarPanel extends StatelessWidget {
 /// answers has changed.
 ///
 /// It is built during layout, as a `LayoutBuilder`'s child is, so a
-/// `SliverAppBar`, which learns where it is in its own layout, shows the
+/// `UnaSliverAppBar`, which learns where it is in its own layout, shows the
 /// surface for the frame being drawn rather than the one before.
 class AppBarCustomSurface extends StatelessWidget {
   /// Creates the app's surface under a bar.
@@ -822,13 +825,13 @@ class AppBarCustomSurface extends StatelessWidget {
   });
 
   /// The app's builder.
-  final AppBarSurfaceBuilder builder;
+  final UnaAppBarSurfaceBuilder builder;
 
   /// What tells that the bar's state has changed.
   final Listenable listenable;
 
   /// The bar's state, for a surface of the given size.
-  final AppBarSurfaceState Function(Size size) stateOf;
+  final UnaAppBarSurfaceState Function(Size size) stateOf;
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
@@ -840,19 +843,20 @@ class AppBarCustomSurface extends StatelessWidget {
   );
 }
 
-class _SurfaceBuilder extends AbstractLayoutBuilder<AppBarSurfaceState> {
+class _SurfaceBuilder extends AbstractLayoutBuilder<UnaAppBarSurfaceState> {
   const _SurfaceBuilder({
     required this.surfaceBuilder,
     required this.listenable,
     required this.stateOf,
   });
 
-  final AppBarSurfaceBuilder surfaceBuilder;
+  final UnaAppBarSurfaceBuilder surfaceBuilder;
   final Listenable listenable;
-  final AppBarSurfaceState Function(Size size) stateOf;
+  final UnaAppBarSurfaceState Function(Size size) stateOf;
 
   @override
-  Widget Function(BuildContext context, AppBarSurfaceState state) get builder =>
+  Widget Function(BuildContext context, UnaAppBarSurfaceState state)
+  get builder =>
       (context, state) =>
           surfaceBuilder(context, state) ?? const SizedBox.shrink();
 
@@ -875,7 +879,7 @@ class _RenderSurfaceBuilder extends RenderBox
     with
         RenderObjectWithChildMixin<RenderBox>,
         RenderObjectWithLayoutCallbackMixin,
-        RenderAbstractLayoutBuilderMixin<AppBarSurfaceState, RenderBox> {
+        RenderAbstractLayoutBuilderMixin<UnaAppBarSurfaceState, RenderBox> {
   _RenderSurfaceBuilder(this._listenable, this._stateOf);
 
   Listenable get listenable => _listenable;
@@ -888,9 +892,9 @@ class _RenderSurfaceBuilder extends RenderBox
     markNeedsLayout();
   }
 
-  AppBarSurfaceState Function(Size size) get stateOf => _stateOf;
-  AppBarSurfaceState Function(Size size) _stateOf;
-  set stateOf(AppBarSurfaceState Function(Size size) value) {
+  UnaAppBarSurfaceState Function(Size size) get stateOf => _stateOf;
+  UnaAppBarSurfaceState Function(Size size) _stateOf;
+  set stateOf(UnaAppBarSurfaceState Function(Size size) value) {
     if (value == _stateOf) return;
     _stateOf = value;
     markNeedsLayout();
@@ -909,7 +913,7 @@ class _RenderSurfaceBuilder extends RenderBox
   }
 
   @override
-  AppBarSurfaceState get layoutInfo => _stateOf(constraints.biggest);
+  UnaAppBarSurfaceState get layoutInfo => _stateOf(constraints.biggest);
 
   @override
   void performLayout() {

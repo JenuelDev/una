@@ -8,7 +8,7 @@ class TextareaCounterExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
-      child: const Textarea(
+      child: const UnaTextarea(
         placeholder: Text('Tell us a little about yourself'),
         // The count sits at the end, under the text.
         maxLength: 160,

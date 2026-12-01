@@ -36,16 +36,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return UnaApp(
       title: 'My app',
-      theme: ThemeData(),
-      darkTheme: ThemeData(brightness: Brightness.dark),
-      themeMode: ThemeMode.system,
+      theme: UnaThemeData(),
+      darkTheme: UnaThemeData(brightness: Brightness.dark),
+      themeMode: UnaThemeMode.system,
       home: const HomePage(),
     );
   }
 }
 ```
 
-- `themeMode` is una's own `ThemeMode` (`system`, `light`, `dark`).
+- `themeMode` is una's own `UnaThemeMode` (`system`, `light`, `dark`).
   A switch between themes is one rebuild and a short cross-fade.
 - An app on the `Router` API uses `UnaApp.router(routerConfig: ...)`.
 - `UnaApp.custom` puts una inside a `MaterialApp` or `CupertinoApp`
@@ -57,8 +57,8 @@ class MyApp extends StatelessWidget {
 
 ## A first screen
 
-A screen is a `Scaffold` with an `AppBar`. Its content goes in a
-`PageContainer`, which supplies the page margins and the maximum width,
+A screen is a `UnaScaffold` with a `UnaAppBar`. Its content goes in a
+`UnaPageContainer`, which supplies the page margins and the maximum width,
 and its rhythm comes from the gap scale:
 
 ```dart
@@ -67,19 +67,19 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const AppBar(title: Text('Home')),
-      body: PageContainer(
+    return UnaScaffold(
+      appBar: const UnaAppBar(title: Text('Home')),
+      body: UnaPageContainer(
         scrollable: true,
         child: UnaColumn(
           gap: GapSize.lg,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Card(
+            const UnaCard(
               title: Text('Welcome'),
               description: Text('Everything here follows the theme.'),
             ),
-            Button(
+            UnaButton(
               leading: const PhosphorIcon(PhosphorIconsRegular.plus),
               onPressed: () {},
               child: const Text('New post'),
@@ -93,9 +93,9 @@ class HomePage extends StatelessWidget {
 ```
 
 The bars are laid over the body, and the body's `MediaQuery` padding
-includes their heights, so a `PageContainer`, a `ListView` or a `SafeArea`
+includes their heights, so a `UnaPageContainer`, a `ListView` or a `SafeArea`
 clears them without being told. An app with several top-level
-destinations uses `NavigationScaffold` instead; see
+destinations uses `UnaNavigationScaffold` instead; see
 [app-structure.md](app-structure.md).
 
 ## Next

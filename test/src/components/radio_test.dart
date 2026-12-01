@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Radio;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -27,8 +27,8 @@ void main() {
           const UnaRadioGroup<String>(
             onChanged: _ignore,
             items: [
-              Radio(value: 'option1', label: Text('Option 1')),
-              Radio(value: 'option2', label: Text('Option 2')),
+              UnaRadio(value: 'option1', label: Text('Option 1')),
+              UnaRadio(value: 'option2', label: Text('Option 2')),
             ],
           ),
         ),
@@ -36,13 +36,13 @@ void main() {
 
       // Check both radios are rendered (use a more specific finder)
       final radioFinder = find.byWidgetPredicate(
-        (widget) => widget is Radio<String>,
-        description: 'Radio<String>',
+        (widget) => widget is UnaRadio<String>,
+        description: 'UnaRadio<String>',
       );
       expect(
         radioFinder,
         findsNWidgets(2),
-        reason: 'Should find 2 Radio<String> widgets',
+        reason: 'Should find 2 UnaRadio<String> widgets',
       );
 
       // Check label texts are present
@@ -73,8 +73,8 @@ void main() {
             onChanged: _ignore,
             initialValue: 'option1',
             items: [
-              Radio(value: 'option1', label: Text('Option 1')),
-              Radio(value: 'option2', label: Text('Option 2')),
+              UnaRadio(value: 'option1', label: Text('Option 1')),
+              UnaRadio(value: 'option2', label: Text('Option 2')),
             ],
           ),
         ),
@@ -99,8 +99,8 @@ void main() {
           UnaRadioGroup<String>(
             onChanged: (value) => selectedValue = value,
             items: const [
-              Radio(value: 'option1', label: Text('Option 1')),
-              Radio(value: 'option2', label: Text('Option 2')),
+              UnaRadio(value: 'option1', label: Text('Option 1')),
+              UnaRadio(value: 'option2', label: Text('Option 2')),
             ],
           ),
         ),
@@ -150,8 +150,8 @@ void main() {
             enabled: false,
             onChanged: (value) => selectedValue = value,
             items: const [
-              Radio(value: 'option1', label: Text('Option 1')),
-              Radio(value: 'option2', label: Text('Option 2')),
+              UnaRadio(value: 'option1', label: Text('Option 1')),
+              UnaRadio(value: 'option2', label: Text('Option 2')),
             ],
           ),
         ),
@@ -159,7 +159,7 @@ void main() {
 
       // Attempt to tap the Radio widget instead of the Text
       final radioFinder = find.byWidgetPredicate(
-        (widget) => widget is Radio<String> && widget.value == 'option1',
+        (widget) => widget is UnaRadio<String> && widget.value == 'option1',
         description: 'Radio with value "option1"',
       );
       expect(
@@ -207,7 +207,7 @@ void main() {
           const UnaRadioGroup<String>(
             onChanged: _ignore,
             items: [
-              Radio(
+              UnaRadio(
                 value: 'option1',
                 label: Text('Option 1'),
                 size: customSize,
@@ -219,8 +219,8 @@ void main() {
 
       // Verify Radio is rendered
       final radioFinder = find.byWidgetPredicate(
-        (widget) => widget is Radio<String>,
-        description: 'Radio<String>',
+        (widget) => widget is UnaRadio<String>,
+        description: 'UnaRadio<String>',
       );
       expect(
         radioFinder,
@@ -262,7 +262,7 @@ void main() {
             onChanged: _ignore,
             initialValue: 'option1',
             items: [
-              Radio(
+              UnaRadio(
                 value: 'option1',
                 label: Text('Option 1'),
                 color: customColor,
@@ -294,8 +294,8 @@ void main() {
             onChanged: _ignore,
             spacing: customSpacing,
             items: [
-              Radio(value: 'option1', label: Text('Option 1')),
-              Radio(value: 'option2', label: Text('Option 2')),
+              UnaRadio(value: 'option1', label: Text('Option 1')),
+              UnaRadio(value: 'option2', label: Text('Option 2')),
             ],
           ),
         ),
@@ -315,7 +315,7 @@ void main() {
           UnaRadioGroup<String>(
             onChanged: _ignore,
             items: [
-              Radio(
+              UnaRadio(
                 value: 'option1',
                 label: const Text('Option 1'),
                 focusNode: focusNode,
@@ -354,7 +354,7 @@ void main() {
           const UnaRadioGroup<String>(
             onChanged: _ignore,
             items: [
-              Radio(
+              UnaRadio(
                 value: 'option1',
                 label: Text('Option 1'),
                 description: Text('Sublabel'),
@@ -386,8 +386,8 @@ void main() {
             key: ValueKey('initial'),
             initialValue: 'option1',
             items: [
-              Radio(value: 'option1', label: Text('Option 1')),
-              Radio(value: 'option2', label: Text('Option 2')),
+              UnaRadio(value: 'option1', label: Text('Option 1')),
+              UnaRadio(value: 'option2', label: Text('Option 2')),
             ],
           ),
         ),
@@ -410,8 +410,8 @@ void main() {
             key: ValueKey('updated'),
             initialValue: 'option2',
             items: [
-              Radio(value: 'option1', label: Text('Option 1')),
-              Radio(value: 'option2', label: Text('Option 2')),
+              UnaRadio(value: 'option1', label: Text('Option 1')),
+              UnaRadio(value: 'option2', label: Text('Option 2')),
             ],
           ),
         ),
@@ -433,7 +433,7 @@ void main() {
             onChanged: _ignore,
             items: List.generate(
               3,
-              (index) => Radio<bool>(
+              (index) => UnaRadio<bool>(
                 value: index.isEven,
                 label: Text('Label $index'),
                 description: Text('Sublabel $index'),

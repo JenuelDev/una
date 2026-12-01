@@ -11,17 +11,17 @@ final tabBarDoc = ComponentDoc(
   description:
       'The list of tabs, in two looks. One is text tabs with a line under '
       'the selected one, the other a filled strip with a raised pill. '
-      '`TabBar` reports which tab was chosen through `value` and '
-      '`onChanged`; a `TabBarView` shows the matching page, and `Tabs` is '
+      '`UnaTabBar` reports which tab was chosen through `value` and '
+      '`onChanged`; a `UnaTabBarView` shows the matching page, and `UnaTabs` is '
       'the two put together. To pick a value rather than show a view, use '
-      'a `SegmentedControl`.',
+      'a `UnaSegmentedControl`.',
   examples: [
     ComponentExample(
       id: 'tab_bar_expanded',
       title: 'Underline',
       description:
           'The default look, for the sections of a page. The tabs share '
-          'the width equally, and each `Tab` has the `value` the bar '
+          'the width equally, and each `UnaTab` has the `value` the bar '
           'reports when it is chosen. The bar is one stop for the Tab '
           'key, and the arrow keys, Home and End move the selection.',
       builder: (_) => const TabBarExpandedExample(),
@@ -39,7 +39,7 @@ final tabBarDoc = ComponentDoc(
       id: 'tab_bar_segmented',
       title: 'Segmented',
       description:
-          '`variant: TabBarVariant.segmented` is the strip with a pill. '
+          '`variant: UnaTabBarVariant.segmented` is the strip with a pill. '
           'It is as wide as its tabs unless `expandTabs` is set. A tab can '
           'have a `leading` and a `trailing` widget, a `tooltip`, and be '
           'disabled.',
@@ -48,10 +48,10 @@ final tabBarDoc = ComponentDoc(
     ),
     ComponentExample(
       id: 'tab_bar_view',
-      title: 'With a TabBarView',
+      title: 'With a UnaTabBarView',
       description:
           'When the bar and its pages are placed apart, give both the '
-          'same `TabsController`. `TabBarView` takes a page builder per '
+          'same `UnaTabsController`. `UnaTabBarView` takes a page builder per '
           'value. Swipe a page and it follows the finger, with the line '
           'under the tabs travelling between them; let go and it springs '
           'to the nearer page. Given a height, as here, the view fills '

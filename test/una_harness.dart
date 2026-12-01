@@ -32,16 +32,16 @@ const List<UnaLayout> kLayouts = [
 /// [Directionality] for [textDirection].
 ///
 /// Frames are pumped at fixed intervals rather than with `pumpAndSettle`:
-/// several widgets under test animate forever (`TypingIndicator`), and a
+/// several widgets under test animate forever (`UnaTypingIndicator`), and a
 /// theme change between two calls is itself a 200 ms animation.
 Future<void> pumpUna(
   WidgetTester tester,
   Widget child, {
   FormFactor formFactor = FormFactor.desktop,
   TextDirection textDirection = TextDirection.ltr,
-  ThemeData? theme,
-  ThemeData? darkTheme,
-  ThemeMode? themeMode,
+  UnaThemeData? theme,
+  UnaThemeData? darkTheme,
+  UnaThemeMode? themeMode,
   Size? surfaceSize,
   bool pinFormFactor = true,
 }) async {
@@ -78,7 +78,7 @@ Future<void> settle(WidgetTester tester) async {
 Future<void> expectBuildsInEveryLayout(
   WidgetTester tester,
   Widget Function(UnaLayout layout) builder, {
-  ThemeData? theme,
+  UnaThemeData? theme,
   Future<void> Function(UnaLayout layout)? check,
 }) async {
   for (final layout in kLayouts) {
@@ -129,8 +129,8 @@ Future<TestGesture> hoverAt(WidgetTester tester, Offset position) async {
 }
 
 /// The theme the widget found by [finder] sees.
-ThemeData themeOf(WidgetTester tester, Finder finder) =>
-    Theme.of(tester.element(finder));
+UnaThemeData themeOf(WidgetTester tester, Finder finder) =>
+    UnaTheme.of(tester.element(finder));
 
 /// A 1×1 transparent PNG, for tests that need a real image.
 const List<int> kTransparentPng = <int>[

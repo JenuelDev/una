@@ -11,29 +11,29 @@ Widget _menubar({TextDirection direction = TextDirection.ltr}) =>
       textDirection: direction,
       child: const Align(
         alignment: AlignmentDirectional.topStart,
-        child: Menubar(
+        child: UnaMenubar(
           items: [
-            MenubarItem(
+            UnaMenubarItem(
               items: [
-                MenuItem(child: Text('New file')),
-                MenuItem(
-                  items: [MenuItem(child: Text('Recent one'))],
+                UnaMenuItem(child: Text('New file')),
+                UnaMenuItem(
+                  items: [UnaMenuItem(child: Text('Recent one'))],
                   child: Text('Open recent'),
                 ),
               ],
               child: Text('File'),
             ),
-            MenubarItem(
-              items: [MenuItem(child: Text('Undo'))],
+            UnaMenubarItem(
+              items: [UnaMenuItem(child: Text('Undo'))],
               child: Text('Edit'),
             ),
-            MenubarItem(
+            UnaMenubarItem(
               enabled: false,
-              items: [MenuItem(child: Text('Zoom'))],
+              items: [UnaMenuItem(child: Text('Zoom'))],
               child: Text('View'),
             ),
-            MenubarItem(
-              items: [MenuItem(child: Text('About'))],
+            UnaMenubarItem(
+              items: [UnaMenuItem(child: Text('About'))],
               child: Text('Help'),
             ),
           ],
@@ -56,7 +56,7 @@ Future<void> _key(WidgetTester tester, LogicalKeyboardKey key) async {
 bool _focused(WidgetTester tester, String label) {
   final node = FocusManager.instance.primaryFocus;
   // A scope, or a menu's content, holds every control below it.
-  if (node is FocusScopeNode || node?.debugLabel == 'ContextMenu content') {
+  if (node is FocusScopeNode || node?.debugLabel == 'UnaContextMenu content') {
     return false;
   }
   final focus = node?.context;
@@ -99,7 +99,7 @@ void main() {
       expect(_focused(tester, 'New file'), isTrue);
       expect(
         FocusManager.instance.primaryFocus?.debugLabel,
-        isNot('ContextMenu content'),
+        isNot('UnaContextMenu content'),
       );
     });
   }

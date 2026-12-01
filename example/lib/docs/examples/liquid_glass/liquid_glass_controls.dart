@@ -16,9 +16,9 @@ class LiquidGlassControlsExample extends StatefulWidget {
 
 /// One derived theme per ambient theme and mode: `copyWith` re-runs the
 /// whole theme factory, which is not something to do on every build.
-final _themes = Expando<Map<LiquidGlassMode, ThemeData>>();
+final _themes = Expando<Map<LiquidGlassMode, UnaThemeData>>();
 
-ThemeData _themeFor(ThemeData ambient, LiquidGlassMode mode) {
+UnaThemeData _themeFor(UnaThemeData ambient, LiquidGlassMode mode) {
   final byMode = _themes[ambient] ??= {};
   return byMode[mode] ??= ambient.copyWith(
     liquidGlass: ambient.liquidGlass.copyWith(mode: mode),
@@ -34,21 +34,21 @@ class _LiquidGlassControlsExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 16,
       children: [
-        SegmentedControl<LiquidGlassMode>(
+        UnaSegmentedControl<LiquidGlassMode>(
           value: mode,
           onChanged: (value) => setState(() => mode = value),
           segments: const [
-            Segment(value: LiquidGlassMode.auto, label: Text('Auto')),
-            Segment(value: LiquidGlassMode.always, label: Text('Liquid')),
-            Segment(value: LiquidGlassMode.never, label: Text('Frosted')),
+            UnaSegment(value: LiquidGlassMode.auto, label: Text('Auto')),
+            UnaSegment(value: LiquidGlassMode.always, label: Text('Liquid')),
+            UnaSegment(value: LiquidGlassMode.never, label: Text('Frosted')),
           ],
         ),
-        Theme(
+        UnaTheme(
           data: _themeFor(theme, mode),
           child: ClipRRect(
             borderRadius: theme.radii.xl2,
@@ -67,7 +67,7 @@ class _LiquidGlassControlsExampleState
               ),
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Glass(
+                child: UnaGlass(
                   padding: const EdgeInsets.all(16),
                   child: SizedBox(
                     width: 300,
@@ -76,23 +76,23 @@ class _LiquidGlassControlsExampleState
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: 16,
                       children: [
-                        Switch(
+                        UnaSwitch(
                           value: wifi,
                           onChanged: (value) => setState(() => wifi = value),
                           label: const Text('Wi-Fi'),
                         ),
-                        Slider(
+                        UnaSlider(
                           value: volume,
                           onChanged: (value) => setState(() => volume = value),
                         ),
-                        SegmentedControl<String>(
+                        UnaSegmentedControl<String>(
                           value: range,
                           expands: true,
                           onChanged: (value) => setState(() => range = value),
                           segments: const [
-                            Segment(value: 'Day', label: Text('Day')),
-                            Segment(value: 'Week', label: Text('Week')),
-                            Segment(value: 'Month', label: Text('Month')),
+                            UnaSegment(value: 'Day', label: Text('Day')),
+                            UnaSegment(value: 'Week', label: Text('Week')),
+                            UnaSegment(value: 'Month', label: Text('Month')),
                           ],
                         ),
                       ],

@@ -14,23 +14,23 @@ class NavigationBarDockedExample extends StatefulWidget {
 class _NavigationBarDockedExampleState
     extends State<NavigationBarDockedExample> {
   static const _destinations = [
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.house),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
       label: 'Home',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
       selectedIcon: PhosphorIcon(PhosphorIconsBold.magnifyingGlass),
       label: 'Search',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.bell),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.bell),
       label: 'Notifications',
       showBadge: true,
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.user),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.user),
       label: 'Profile',
@@ -41,7 +41,7 @@ class _NavigationBarDockedExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       width: 360,
       clipBehavior: Clip.antiAlias,
@@ -66,7 +66,7 @@ class _NavigationBarDockedExampleState
               ),
             ),
           ),
-          BottomNavigationBar(
+          UnaBottomNavigationBar(
             floating: false,
             selectedIndex: index,
             onDestinationSelected: (i) => setState(() => index = i),

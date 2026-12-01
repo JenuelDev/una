@@ -4,8 +4,8 @@ import 'package:una/una.dart';
 
 void main() {
   Widget wrap(Widget child, {Spacing spacing = const Spacing()}) {
-    return Theme(
-      data: ThemeData(spacing: spacing),
+    return UnaTheme(
+      data: UnaThemeData(spacing: spacing),
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Center(child: child),

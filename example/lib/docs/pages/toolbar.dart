@@ -9,7 +9,7 @@ final toolbarDoc = ComponentDoc(
   description:
       'A bar of actions along the bottom of a screen, for what can be done '
       'with what is showing. It has the surface of a '
-      "`BottomNavigationBar` and follows the same theme, so in a style "
+      "`UnaBottomNavigationBar` and follows the same theme, so in a style "
       'whose bottom bar floats it is a glass pill, and otherwise it spans '
       'the bottom edge.',
   examples: [
@@ -17,9 +17,9 @@ final toolbarDoc = ComponentDoc(
       id: 'toolbar_basic',
       title: 'In a Scaffold',
       description:
-          'Give it to a `Scaffold` as its `bottomNavigationBar`, and the '
+          'Give it to a `UnaScaffold` as its `bottomNavigationBar`, and the '
           'page scrolls beneath it and is told how far to keep clear. '
-          '`children` are the actions, usually `IconButton.ghost`s, and '
+          '`children` are the actions, usually `UnaIconButton.ghost`s, and '
           '`trailing` the one that stands apart. The arrow keys move the '
           'focus along the bar.',
       minPreviewHeight: 480,

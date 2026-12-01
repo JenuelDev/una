@@ -6,18 +6,18 @@ import 'package:una/src/components/chart_data.dart';
 /// with round ticks, gridlines and a tooltip.
 ///
 /// ```dart
-/// BarChart(
+/// UnaBarChart(
 ///   labels: const ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
 ///   series: const [
-///     ChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-///     ChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
+///     UnaChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+///     UnaChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
 ///   ],
 /// )
 /// ```
 ///
 /// Each series takes the next colour of the theme's chart palette
-/// (`ColorScheme.chart1`…`chart5`) unless it names its own. A bar's end is
-/// rounded by `ChartTheme.barRadius` (the style's row radius); a [stacked]
+/// (`UnaColorScheme.chart1`…`chart5`) unless it names its own. A bar's end is
+/// rounded by `UnaChartTheme.barRadius` (the style's row radius); a [stacked]
 /// chart rounds only the end of each stack. Negative values grow the other
 /// way from the zero line.
 ///
@@ -37,11 +37,11 @@ import 'package:una/src/components/chart_data.dart';
 ///
 /// The chart fills the width it is given, which must be bounded. Its
 /// height is the one it is held to (a `SizedBox`, an `Expanded`), and
-/// `ChartTheme.height` (240) where it is free to choose. In a
+/// `UnaChartTheme.height` (240) where it is free to choose. In a
 /// right-to-left reading direction the categories run from the right.
-class BarChart extends StatelessWidget {
+class UnaBarChart extends StatelessWidget {
   /// Creates a bar chart of [series] over [labels].
-  const BarChart({
+  const UnaBarChart({
     required this.series,
     required this.labels,
     this.stacked = false,
@@ -58,7 +58,7 @@ class BarChart extends StatelessWidget {
   });
 
   /// The series, each with a value per category.
-  final List<ChartSeries> series;
+  final List<UnaChartSeries> series;
 
   /// A label per category.
   final List<String> labels;
@@ -73,11 +73,11 @@ class BarChart extends StatelessWidget {
 
   /// Writes a value for the tooltip and assistive technology (a currency,
   /// a unit). Defaults to the locale's number format, to two decimals.
-  final ChartValueFormatter? valueFormatter;
+  final UnaChartValueFormatter? valueFormatter;
 
   /// Writes a tick of the value axis. Defaults to as many decimals as the
   /// ticks' step has, compact (`12K`) for large numbers.
-  final ChartValueFormatter? tickFormatter;
+  final UnaChartValueFormatter? tickFormatter;
 
   /// The low end of the value axis. Defaults to zero, or the round number
   /// below the lowest value when that is negative.
@@ -106,7 +106,7 @@ class BarChart extends StatelessWidget {
   Widget build(BuildContext context) {
     return CartesianChart(
       kind: CartesianKind.bar,
-      name: 'BarChart',
+      name: 'UnaBarChart',
       series: series,
       labels: labels,
       stacked: stacked,

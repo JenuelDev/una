@@ -9,12 +9,12 @@ part of 'streaming_text.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$StreamingTextTheme {
+mixin _$UnaStreamingTextTheme {
   bool get canMerge => true;
 
-  static StreamingTextTheme? lerp(
-    StreamingTextTheme? a,
-    StreamingTextTheme? b,
+  static UnaStreamingTextTheme? lerp(
+    UnaStreamingTextTheme? a,
+    UnaStreamingTextTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$StreamingTextTheme {
       return t == 0.0 ? a : null;
     }
 
-    return StreamingTextTheme(
+    return UnaStreamingTextTheme(
       revealRate: lerpDouble$(a.revealRate, b.revealRate, t),
       catchUpDuration: lerpDuration$(a.catchUpDuration, b.catchUpDuration, t),
       fadeDuration: lerpDuration$(a.fadeDuration, b.fadeDuration, t),
@@ -42,7 +42,7 @@ mixin _$StreamingTextTheme {
     );
   }
 
-  StreamingTextTheme copyWith({
+  UnaStreamingTextTheme copyWith({
     double? revealRate,
     Duration? catchUpDuration,
     Duration? fadeDuration,
@@ -53,9 +53,9 @@ mixin _$StreamingTextTheme {
     double? caretGap,
     Duration? caretPulse,
   }) {
-    final _this = (this as StreamingTextTheme);
+    final _this = (this as UnaStreamingTextTheme);
 
-    return StreamingTextTheme(
+    return UnaStreamingTextTheme(
       revealRate: revealRate ?? _this.revealRate,
       catchUpDuration: catchUpDuration ?? _this.catchUpDuration,
       fadeDuration: fadeDuration ?? _this.fadeDuration,
@@ -68,8 +68,8 @@ mixin _$StreamingTextTheme {
     );
   }
 
-  StreamingTextTheme merge(StreamingTextTheme? other) {
-    final _this = (this as StreamingTextTheme);
+  UnaStreamingTextTheme merge(UnaStreamingTextTheme? other) {
+    final _this = (this as UnaStreamingTextTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -102,8 +102,8 @@ mixin _$StreamingTextTheme {
       return false;
     }
 
-    final _this = (this as StreamingTextTheme);
-    final _other = (other as StreamingTextTheme);
+    final _this = (this as UnaStreamingTextTheme);
+    final _other = (other as UnaStreamingTextTheme);
 
     return _other.revealRate == _this.revealRate &&
         _other.catchUpDuration == _this.catchUpDuration &&
@@ -118,7 +118,7 @@ mixin _$StreamingTextTheme {
 
   @override
   int get hashCode {
-    final _this = (this as StreamingTextTheme);
+    final _this = (this as UnaStreamingTextTheme);
 
     return Object.hash(
       runtimeType,

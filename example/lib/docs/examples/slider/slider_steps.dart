@@ -13,8 +13,8 @@ class SliderStepsExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 24,
         children: [
-          Slider(initialValue: 50, max: 100, divisions: 10),
-          Slider(
+          UnaSlider(initialValue: 50, max: 100, divisions: 10),
+          UnaSlider(
             initialValue: 50,
             max: 100,
             divisions: 10,

@@ -8,20 +8,20 @@ class ChartsSparklineExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tiles = [
-      const StatTile(
+      const UnaStatTile(
         value: Text('2,350'),
         label: Text('Visitors'),
-        trailing: Sparkline(
+        trailing: UnaSparkline(
           values: [12, 18, 15, 22, 19, 28, 31],
           semanticLabel: 'Visitors this week',
         ),
       ),
-      StatTile(
+      UnaStatTile(
         value: const Text('38%'),
         label: const Text('Bounce rate'),
-        trailing: Sparkline(
+        trailing: UnaSparkline(
           values: const [46, 44, 45, 41, 42, 39, 38],
           color: theme.colorScheme.success,
           semanticLabel: 'Bounce rate this week',

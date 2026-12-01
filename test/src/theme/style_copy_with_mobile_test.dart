@@ -236,11 +236,11 @@ void main() {
     });
   });
 
-  group('a copied style through ThemeData', () {
+  group('a copied style through UnaThemeData', () {
     test('a shared override reaches the component themes on a phone', () {
       final style = una.copyWith(glassBlur: 12, buttonHeight: 40);
-      final desktop = ThemeData(style: style);
-      final mobile = ThemeData(style: style, formFactor: FormFactor.mobile);
+      final desktop = UnaThemeData(style: style);
+      final mobile = UnaThemeData(style: style, formFactor: FormFactor.mobile);
 
       expect(desktop.baseStyle, style);
       expect(mobile.baseStyle, style);
@@ -252,16 +252,16 @@ void main() {
       expect(mobile.bottomNavigationBarTheme.blur, 12);
       // Without the carry-over a phone kept the stock 24.
       expect(
-        ThemeData(formFactor: FormFactor.mobile).glassTheme.blur,
+        UnaThemeData(formFactor: FormFactor.mobile).glassTheme.blur,
         una.glassBlur,
       );
     });
 
     test("the phone's own metrics are untouched by a desktop override", () {
       final style = una.copyWith(glassBlur: 12, buttonHeight: 40);
-      final desktop = ThemeData(style: style);
-      final mobile = ThemeData(style: style, formFactor: FormFactor.mobile);
-      final stock = ThemeData(formFactor: FormFactor.mobile);
+      final desktop = UnaThemeData(style: style);
+      final mobile = UnaThemeData(style: style, formFactor: FormFactor.mobile);
+      final stock = UnaThemeData(formFactor: FormFactor.mobile);
 
       expect(desktop.style.buttonHeight, 40);
       expect(mobile.style.buttonHeight, 44);
@@ -276,9 +276,9 @@ void main() {
         dividerMargin: 8,
         timelineLineGap: 10,
         progressTinted: false,
-        secondaryButtonFill: SurfaceFill.secondary,
+        secondaryButtonFill: UnaSurfaceFill.secondary,
       );
-      final mobile = ThemeData(style: style, formFactor: FormFactor.mobile);
+      final mobile = UnaThemeData(style: style, formFactor: FormFactor.mobile);
       expect(
         mobile.dividerTheme.horizontalMargin,
         const EdgeInsets.symmetric(vertical: 8),
@@ -295,13 +295,16 @@ void main() {
       'withFormFactor and copyWith(style:) agree with building directly',
       () {
         final style = una.copyWith(glassBlur: 12, buttonHeight: 40);
-        final direct = ThemeData(style: style, formFactor: FormFactor.mobile);
+        final direct = UnaThemeData(
+          style: style,
+          formFactor: FormFactor.mobile,
+        );
         expect(
-          ThemeData(style: style).withFormFactor(FormFactor.mobile),
+          UnaThemeData(style: style).withFormFactor(FormFactor.mobile),
           direct,
         );
         expect(
-          ThemeData(formFactor: FormFactor.mobile).copyWith(style: style),
+          UnaThemeData(formFactor: FormFactor.mobile).copyWith(style: style),
           direct,
         );
         expect(direct.copyWith(style: direct.baseStyle), direct);
@@ -313,7 +316,7 @@ void main() {
         dividerMargin: 4,
         buttonHeight: 40,
       );
-      final mobile = ThemeData(style: style, formFactor: FormFactor.mobile);
+      final mobile = UnaThemeData(style: style, formFactor: FormFactor.mobile);
       expect(mobile.baseStyle, style);
       expect(
         mobile.dividerTheme.horizontalMargin,
@@ -331,10 +334,10 @@ void main() {
         glassBlur: 12,
         mobile: una.mobile!.copyWith(glassBlur: 3, buttonHeight: 50),
       );
-      final mobile = ThemeData(style: style, formFactor: FormFactor.mobile);
+      final mobile = UnaThemeData(style: style, formFactor: FormFactor.mobile);
       expect(mobile.glassTheme.blur, 3);
       expect(mobile.buttonSizesTheme.regular!.height, 50);
-      expect(ThemeData(style: style).glassTheme.blur, 12);
+      expect(UnaThemeData(style: style).glassTheme.blur, 12);
     });
   });
 }

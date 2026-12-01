@@ -11,12 +11,12 @@ void main() {
       UnaApp(
         home: Align(
           alignment: alignment,
-          child: DropdownMenu(
+          child: UnaDropdownMenu(
             items: const [
-              MenuItem(child: Text('Profile')),
-              MenuItem(child: Text('Log out')),
+              UnaMenuItem(child: Text('Profile')),
+              UnaMenuItem(child: Text('Log out')),
             ],
-            builder: (context, controller, _) => Button(
+            builder: (context, controller, _) => UnaButton(
               onPressed: controller.toggle,
               child: const Text('Account'),
             ),
@@ -41,7 +41,7 @@ void main() {
     await pump(tester, Alignment.topLeft);
     await tester.tap(find.text('Account'));
     await tester.pumpAndSettle();
-    final trigger = tester.getRect(find.byType(Button).first);
+    final trigger = tester.getRect(find.byType(UnaButton).first);
     final rect = menu(tester);
     expect(rect.left, moreOrLessEquals(trigger.left, epsilon: 1));
     expect(rect.top, moreOrLessEquals(trigger.bottom + 4, epsilon: 1));
@@ -57,7 +57,7 @@ void main() {
     await pump(tester, Alignment.bottomRight);
     await tester.tap(find.text('Account'));
     await tester.pumpAndSettle();
-    final trigger = tester.getRect(find.byType(Button).first);
+    final trigger = tester.getRect(find.byType(UnaButton).first);
     final rect = menu(tester);
     expect(rect.right, lessThanOrEqualTo(800));
     expect(rect.bottom, moreOrLessEquals(trigger.top - 4, epsilon: 1));

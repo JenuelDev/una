@@ -9,12 +9,12 @@ part of 'navigation_menu.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$NavigationMenuTheme {
+mixin _$UnaNavigationMenuTheme {
   bool get canMerge => true;
 
-  static NavigationMenuTheme? lerp(
-    NavigationMenuTheme? a,
-    NavigationMenuTheme? b,
+  static UnaNavigationMenuTheme? lerp(
+    UnaNavigationMenuTheme? a,
+    UnaNavigationMenuTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$NavigationMenuTheme {
       return t == 0.0 ? a : null;
     }
 
-    return NavigationMenuTheme(
+    return UnaNavigationMenuTheme(
       gap: lerpDouble$(a.gap, b.gap, t),
       selectedColor: Color.lerp(a.selectedColor, b.selectedColor, t),
       panelOffset: lerpDouble$(a.panelOffset, b.panelOffset, t),
@@ -60,7 +60,7 @@ mixin _$NavigationMenuTheme {
     );
   }
 
-  NavigationMenuTheme copyWith({
+  UnaNavigationMenuTheme copyWith({
     double? gap,
     Color? selectedColor,
     double? panelOffset,
@@ -77,9 +77,9 @@ mixin _$NavigationMenuTheme {
     Duration? openDelay,
     Duration? closeDelay,
   }) {
-    final _this = (this as NavigationMenuTheme);
+    final _this = (this as UnaNavigationMenuTheme);
 
-    return NavigationMenuTheme(
+    return UnaNavigationMenuTheme(
       gap: gap ?? _this.gap,
       selectedColor: selectedColor ?? _this.selectedColor,
       panelOffset: panelOffset ?? _this.panelOffset,
@@ -98,8 +98,8 @@ mixin _$NavigationMenuTheme {
     );
   }
 
-  NavigationMenuTheme merge(NavigationMenuTheme? other) {
-    final _this = (this as NavigationMenuTheme);
+  UnaNavigationMenuTheme merge(UnaNavigationMenuTheme? other) {
+    final _this = (this as UnaNavigationMenuTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -144,8 +144,8 @@ mixin _$NavigationMenuTheme {
       return false;
     }
 
-    final _this = (this as NavigationMenuTheme);
-    final _other = (other as NavigationMenuTheme);
+    final _this = (this as UnaNavigationMenuTheme);
+    final _other = (other as UnaNavigationMenuTheme);
 
     return _other.gap == _this.gap &&
         _other.selectedColor == _this.selectedColor &&
@@ -166,7 +166,7 @@ mixin _$NavigationMenuTheme {
 
   @override
   int get hashCode {
-    final _this = (this as NavigationMenuTheme);
+    final _this = (this as UnaNavigationMenuTheme);
 
     return Object.hash(
       runtimeType,

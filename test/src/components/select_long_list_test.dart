@@ -12,12 +12,12 @@ void main() {
       tester,
       Align(
         alignment: Alignment.topCenter,
-        child: Select<int>(
+        child: UnaSelect<int>(
           onChanged: (_) {},
           placeholder: const Text('Pick'),
           options: [
             for (var i = 0; i < 60; i++)
-              SelectOption(value: i, child: Text('Option $i')),
+              UnaSelectOption(value: i, child: Text('Option $i')),
           ],
           selectedOptionBuilder: (context, value) => Text('$value'),
         ),

@@ -3,13 +3,13 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'refresh_indicator.g.theme.dart';
 
-/// The theme of `RefreshIndicator`: every value the widget does not set
+/// The theme of `UnaRefreshIndicator`: every value the widget does not set
 /// itself.
 @themeGen
 @immutable
-class RefreshIndicatorTheme with _$RefreshIndicatorTheme {
+class UnaRefreshIndicatorTheme with _$UnaRefreshIndicatorTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const RefreshIndicatorTheme({
+  const UnaRefreshIndicatorTheme({
     bool canMerge = true,
     this.size,
     this.strokeWidth,
@@ -50,9 +50,9 @@ class RefreshIndicatorTheme with _$RefreshIndicatorTheme {
   final double? displacement;
 
   /// Linearly interpolates between two themes.
-  static RefreshIndicatorTheme? lerp(
-    RefreshIndicatorTheme? a,
-    RefreshIndicatorTheme? b,
+  static UnaRefreshIndicatorTheme? lerp(
+    UnaRefreshIndicatorTheme? a,
+    UnaRefreshIndicatorTheme? b,
     double t,
-  ) => _$RefreshIndicatorTheme.lerp(a, b, t);
+  ) => _$UnaRefreshIndicatorTheme.lerp(a, b, t);
 }

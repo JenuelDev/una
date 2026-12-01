@@ -21,7 +21,7 @@ class _BoardColumnView<T extends Object> extends StatefulWidget {
   });
 
   final _BoardState<T> board;
-  final BoardColumn<T> column;
+  final UnaBoardColumn<T> column;
   final int index;
   final double width;
 
@@ -390,7 +390,7 @@ class _BoardColumnState<T extends Object> extends State<_BoardColumnView<T>> {
 class _BoardColumnHeader<T> extends StatelessWidget {
   const _BoardColumnHeader({required this.column, required this.style});
 
-  final BoardColumn<T> column;
+  final UnaBoardColumn<T> column;
   final _BoardStyle style;
 
   @override
@@ -527,7 +527,7 @@ class _BoardSlot<T extends Object> extends StatefulWidget {
 
   final _BoardState<T> board;
   final _BoardColumnState<T> columnState;
-  final BoardColumn<T> column;
+  final UnaBoardColumn<T> column;
   final int index;
   final T item;
   final Object id;
@@ -661,7 +661,7 @@ class _BoardItem<T extends Object> extends StatefulWidget {
   });
 
   final _BoardState<T> board;
-  final BoardColumn<T> column;
+  final UnaBoardColumn<T> column;
   final int index;
   final T item;
   final Object id;
@@ -736,24 +736,24 @@ class _BoardItemState<T extends Object> extends State<_BoardItem<T>> {
     // Every wrapper below is there whether or not the board is enabled and
     // whatever starts a drag: one that came and went would rebuild the item
     // from scratch each time.
-    Widget child = Theme(
+    Widget child = UnaTheme(
       data: style.itemTheme,
       // A finger held on the item lifts it: a menu region inside must not
       // open on the same press.
       child: LongPressTaken(
-        taken: draggable && config.dragTrigger == BoardDragTrigger.item,
+        taken: draggable && config.dragTrigger == UnaBoardDragTrigger.item,
         child: Builder(
           builder: (context) => config.itemBuilder(
             context,
             widget.item,
-            BoardItemDetails<T>(column: column, index: widget.index),
+            UnaBoardItemDetails<T>(column: column, index: widget.index),
           ),
         ),
       ),
     );
 
     child = Listener(
-      onPointerDown: draggable && config.dragTrigger == BoardDragTrigger.item
+      onPointerDown: draggable && config.dragTrigger == UnaBoardDragTrigger.item
           ? (event) => board._itemPointerDown(event, id, immediate: false)
           : null,
       child: child,

@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'select_option.g.theme.dart';
 
-/// {@template SelectOptionTheme}
-/// Theme for the `SelectOption` widget.
+/// {@template UnaSelectOptionTheme}
+/// Theme for the `UnaSelectOption` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class SelectOptionTheme with _$SelectOptionTheme {
-  /// {@macro SelectOptionTheme}
-  const SelectOptionTheme({
+class UnaSelectOptionTheme with _$UnaSelectOptionTheme {
+  /// {@macro UnaSelectOptionTheme}
+  const UnaSelectOptionTheme({
     bool canMerge = true,
     this.hoveredBackgroundColor,
     this.selectedBackgroundColor,
@@ -36,7 +36,7 @@ class SelectOptionTheme with _$SelectOptionTheme {
   /// The padding around the row's content.
   final EdgeInsetsGeometry? padding;
 
-  /// The row's corner radius. Defaults to `ThemeData.radius`.
+  /// The row's corner radius. Defaults to `UnaThemeData.radius`.
   final BorderRadius? borderRadius;
 
   /// The row's background at rest.
@@ -59,9 +59,9 @@ class SelectOptionTheme with _$SelectOptionTheme {
   final Color? selectedHoveredIconColor;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SelectOptionTheme? lerp(
-    SelectOptionTheme? a,
-    SelectOptionTheme? b,
+  static UnaSelectOptionTheme? lerp(
+    UnaSelectOptionTheme? a,
+    UnaSelectOptionTheme? b,
     double t,
-  ) => _$SelectOptionTheme.lerp(a, b, t);
+  ) => _$UnaSelectOptionTheme.lerp(a, b, t);
 }

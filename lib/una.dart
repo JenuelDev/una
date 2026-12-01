@@ -160,7 +160,7 @@ export 'src/components/swipe_actions.dart';
 export 'src/components/switch.dart';
 export 'src/components/tab_bar.dart';
 export 'src/components/tab_bar_view.dart' hide TabPages;
-export 'src/components/tab_list.dart' show TabBarVariant;
+export 'src/components/tab_list.dart' show UnaTabBarVariant;
 export 'src/components/table.dart';
 export 'src/components/tabs.dart' hide tabListItems;
 export 'src/components/tag_field.dart';

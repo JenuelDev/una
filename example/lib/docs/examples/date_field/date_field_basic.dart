@@ -16,14 +16,14 @@ class _DateFieldBasicExampleState extends State<DateFieldBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final date = this.date;
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       gap: GapSize.md,
       children: [
-        DateField(
+        UnaDateField(
           value: date,
           max: DateTime.now(),
           onChanged: (value) => setState(() => this.date = value),

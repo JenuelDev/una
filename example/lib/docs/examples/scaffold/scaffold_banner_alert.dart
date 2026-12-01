@@ -2,7 +2,7 @@ import 'package:example/docs/phone_frame.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// An `Alert` as the scaffold's `banner`. Its close button folds it away,
+/// A `UnaAlert` as the scaffold's `banner`. Its close button folds it away,
 /// and `onDismissed` takes it out of the scaffold once it has.
 class ScaffoldBannerAlertExample extends StatefulWidget {
   const ScaffoldBannerAlertExample({super.key});
@@ -18,15 +18,15 @@ class _ScaffoldBannerAlertExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
-      child: Scaffold(
-        appBar: const AppBar(title: Text('Payments')),
+      child: UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Payments')),
         banner: _shown
             ? Padding(
                 padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.sm)),
-                child: Alert(
-                  variant: AlertVariant.warning,
+                child: UnaAlert(
+                  variant: UnaAlertVariant.warning,
                   icon: const PhosphorIcon(PhosphorIconsRegular.creditCard),
                   title: const Text('Your card expires this month'),
                   description: const Text(
@@ -38,7 +38,7 @@ class _ScaffoldBannerAlertExampleState
             : null,
         body: ListView(
           children: [
-            ListTile(
+            UnaListTile(
               title: const Text('Show the reminder again'),
               leading: const PhosphorIcon(PhosphorIconsRegular.bell),
               onTap: () => setState(() => _shown = true),
@@ -51,7 +51,7 @@ class _ScaffoldBannerAlertExampleState
               ('July', '€9.00'),
               ('June', '€9.00'),
             ])
-              ListTile(
+              UnaListTile(
                 title: Text(month),
                 subtitle: const Text('Pro plan'),
                 trailing: Text(amount, style: theme.textTheme.small),

@@ -9,7 +9,7 @@ import 'package:una/una.dart';
 import '../../una_harness.dart';
 
 /// One glyph a cell: the test font is an em wide per glyph.
-const _smallDays = CalendarTheme(
+const _smallDays = UnaCalendarTheme(
   dayButtonTextStyle: TextStyle(fontSize: 8),
   selectedDayButtonTextStyle: TextStyle(fontSize: 8),
   insideRangeDayButtonTextStyle: TextStyle(fontSize: 8),
@@ -51,13 +51,13 @@ void main() {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Button(
+            UnaButton(
               focusNode: before,
               onPressed: () {},
               child: const Text('Before'),
             ),
             calendar,
-            Button(onPressed: () {}, child: const Text('After')),
+            UnaButton(onPressed: () {}, child: const Text('After')),
           ],
         ),
       ),
@@ -83,7 +83,7 @@ void main() {
     testWidgets('the days are one Tab stop, the selected day', (tester) async {
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           value: sept17,
           initialMonth: sept17,
           onChanged: (_) {},
@@ -108,7 +108,7 @@ void main() {
         'that can be chosen', (tester) async {
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           initialMonth: DateTime(2025, 9),
           min: DateTime(2025, 9, 3),
           onChanged: (_) {},
@@ -123,7 +123,7 @@ void main() {
         'ends of the week', (tester) async {
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           value: sept17,
           initialMonth: sept17,
           onChanged: (_) {},
@@ -161,7 +161,7 @@ void main() {
     ) async {
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           value: sept17,
           initialMonth: sept17,
           onChanged: (_) {},
@@ -181,7 +181,7 @@ void main() {
       final months = <DateTime>[];
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           value: DateTime(2025, 9, 30),
           initialMonth: DateTime(2025, 9),
           onChanged: (_) {},
@@ -211,7 +211,7 @@ void main() {
         'stop the focus', (tester) async {
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           value: sept17,
           initialMonth: sept17,
           max: DateTime(2025, 9, 20),
@@ -235,7 +235,7 @@ void main() {
       final chosen = <DateTime?>[];
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           value: sept17,
           initialMonth: sept17,
           onChanged: chosen.add,
@@ -256,7 +256,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           value: sept17,
           initialMonth: sept17,
           onChanged: (_) {},
@@ -300,7 +300,7 @@ void main() {
       final today = DateTime(now.year, now.month, now.day);
       await pump(
         tester,
-        Calendar(initialMonth: today, onChanged: (_) {}),
+        UnaCalendar(initialMonth: today, onChanged: (_) {}),
       );
       final label = DateFormat.yMMMMEEEEd().format(today);
       expect(
@@ -310,7 +310,7 @@ void main() {
 
       await pump(
         tester,
-        Calendar.range(
+        UnaCalendar.range(
           range: DateTimeRange(start: sept17, end: DateTime(2025, 9, 19)),
           initialMonth: sept17,
           onRangeChanged: (_) {},
@@ -356,7 +356,7 @@ void main() {
       );
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           initialMonth: DateTime(2025, 9),
           onChanged: (_) {},
           calendarTheme: _smallDays,
@@ -365,7 +365,7 @@ void main() {
       await tester.tap(
         find.byWidgetPredicate(
           (widget) =>
-              widget is IconButton && widget.semanticLabel == 'Next month',
+              widget is UnaIconButton && widget.semanticLabel == 'Next month',
         ),
       );
       await tester.pump();
@@ -378,9 +378,9 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        Calendar(
+        UnaCalendar(
           initialMonth: DateTime(2025, 9),
-          captionLayout: CalendarCaptionLayout.dropdown,
+          captionLayout: UnaCalendarCaptionLayout.dropdown,
           onChanged: (_) {},
           calendarTheme: _smallDays,
         ),

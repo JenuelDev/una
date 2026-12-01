@@ -3,12 +3,12 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/platform.dart';
 
-/// {@template KeyboardToolbar}
+/// {@template UnaKeyboardToolbar}
 /// Renders a toolbar above the keyboard fully customizable.
 /// {@endtemplate}
-class KeyboardToolbar extends StatefulWidget {
-  /// {@macro KeyboardToolbar}
-  const KeyboardToolbar({
+class UnaKeyboardToolbar extends StatefulWidget {
+  /// {@macro UnaKeyboardToolbar}
+  const UnaKeyboardToolbar({
     super.key,
     this.toolbarBuilder,
     required this.child,
@@ -16,33 +16,33 @@ class KeyboardToolbar extends StatefulWidget {
     this.hideThreshold,
   });
 
-  /// {@template KeyboardToolbar.child}
+  /// {@template UnaKeyboardToolbar.child}
   /// The child widget that will trigger the keyboard toolbar, typically and
   /// input field.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@template KeyboardToolbar.toolbarBuilder}
+  /// {@template UnaKeyboardToolbar.toolbarBuilder}
   /// A builder function that returns the toolbar widget.
   /// {@endtemplate}
   final WidgetBuilder? toolbarBuilder;
 
-  /// {@template KeyboardToolbar.focusNode}
+  /// {@template UnaKeyboardToolbar.focusNode}
   /// The focus node of the child widget that will trigger the keyboard toolbar.
   /// {@endtemplate}
   final FocusNode focusNode;
 
-  /// {@template KeyboardToolbar.hideThreshold}
+  /// {@template UnaKeyboardToolbar.hideThreshold}
   /// The threshold in pixels for hiding the toolbar when the keyboard is
   /// dismissed. Defaults to 20 pixels.
   /// {@endtemplate}
   final double? hideThreshold;
 
   @override
-  State<KeyboardToolbar> createState() => _KeyboardToolbarState();
+  State<UnaKeyboardToolbar> createState() => _KeyboardToolbarState();
 }
 
-class _KeyboardToolbarState extends State<KeyboardToolbar>
+class _KeyboardToolbarState extends State<UnaKeyboardToolbar>
     with WidgetsBindingObserver {
   final controller = OverlayPortalController();
   final keyboardHeight = ValueNotifier<double>(0);
@@ -90,7 +90,7 @@ class _KeyboardToolbarState extends State<KeyboardToolbar>
   Widget build(BuildContext context) {
     if (!keyboardSupported) return widget.child;
 
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveHideThreshold =
         widget.hideThreshold ??

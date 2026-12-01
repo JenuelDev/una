@@ -9,10 +9,10 @@ part of 'radio.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$RadioTheme {
+mixin _$UnaRadioTheme {
   bool get canMerge => true;
 
-  static RadioTheme? lerp(RadioTheme? a, RadioTheme? b, double t) {
+  static UnaRadioTheme? lerp(UnaRadioTheme? a, UnaRadioTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$RadioTheme {
       return t == 0.0 ? a : null;
     }
 
-    return RadioTheme(
+    return UnaRadioTheme(
       color: Color.lerp(a.color, b.color, t),
       size: lerpDouble$(a.size, b.size, t),
       decoration: UnaDecoration.lerp(a.decoration, b.decoration, t),
@@ -46,7 +46,7 @@ mixin _$RadioTheme {
     );
   }
 
-  RadioTheme copyWith({
+  UnaRadioTheme copyWith({
     Color? color,
     double? size,
     UnaDecoration? decoration,
@@ -61,9 +61,9 @@ mixin _$RadioTheme {
     WrapCrossAlignment? crossAxisAlignment,
     EdgeInsetsGeometry? radioPadding,
   }) {
-    final _this = (this as RadioTheme);
+    final _this = (this as UnaRadioTheme);
 
-    return RadioTheme(
+    return UnaRadioTheme(
       color: color ?? _this.color,
       size: size ?? _this.size,
       decoration: decoration ?? _this.decoration,
@@ -80,8 +80,8 @@ mixin _$RadioTheme {
     );
   }
 
-  RadioTheme merge(RadioTheme? other) {
-    final _this = (this as RadioTheme);
+  UnaRadioTheme merge(UnaRadioTheme? other) {
+    final _this = (this as UnaRadioTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -120,8 +120,8 @@ mixin _$RadioTheme {
       return false;
     }
 
-    final _this = (this as RadioTheme);
-    final _other = (other as RadioTheme);
+    final _this = (this as UnaRadioTheme);
+    final _other = (other as UnaRadioTheme);
 
     return _other.color == _this.color &&
         _other.size == _this.size &&
@@ -140,7 +140,7 @@ mixin _$RadioTheme {
 
   @override
   int get hashCode {
-    final _this = (this as RadioTheme);
+    final _this = (this as UnaRadioTheme);
 
     return Object.hash(
       runtimeType,

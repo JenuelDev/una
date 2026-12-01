@@ -70,12 +70,12 @@ Future<ComponentsScreenState> _pumpDocs(
     UnaApp(
       debugShowCheckedModeBanner: false,
       themeMode: brightness == Brightness.dark
-          ? ThemeMode.dark
-          : ThemeMode.light,
-      theme: ThemeData(textTheme: TextTheme(family: _family)),
-      darkTheme: ThemeData(
+          ? UnaThemeMode.dark
+          : UnaThemeMode.light,
+      theme: UnaThemeData(textTheme: UnaTextTheme(family: _family)),
+      darkTheme: UnaThemeData(
         brightness: Brightness.dark,
-        textTheme: TextTheme(family: _family),
+        textTheme: UnaTextTheme(family: _family),
       ),
       // The docs pages use Material's SelectionArea, as the example app does
       // under the UnaMaterial that wraps all of it.
@@ -259,7 +259,9 @@ void main() {
             size: size,
             brightness: brightness,
           );
-          final theme = Theme.of(tester.element(find.byType(ComponentsScreen)));
+          final theme = UnaTheme.of(
+            tester.element(find.byType(ComponentsScreen)),
+          );
           expect(theme.brightness, brightness);
           expect(
             theme.formFactor,

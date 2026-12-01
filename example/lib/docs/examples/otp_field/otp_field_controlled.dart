@@ -16,12 +16,12 @@ class _OtpFieldControlledExampleState extends State<OtpFieldControlledExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        OtpField(
+        UnaOtpField(
           maxLength: 4,
           value: _code,
           keyboardType: TextInputType.number,
@@ -32,12 +32,12 @@ class _OtpFieldControlledExampleState extends State<OtpFieldControlledExample> {
           // Called once, when the last empty slot is filled.
           onCompleted: (code) => setState(() => _checked = code),
           children: const [
-            OtpFieldGroup(
+            UnaOtpFieldGroup(
               children: [
-                OtpFieldSlot(),
-                OtpFieldSlot(),
-                OtpFieldSlot(),
-                OtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
               ],
             ),
           ],
@@ -48,8 +48,8 @@ class _OtpFieldControlledExampleState extends State<OtpFieldControlledExample> {
               : 'Checking $_checked…',
           style: theme.textTheme.muted,
         ),
-        Button.outline(
-          size: ButtonSize.sm,
+        UnaButton.outline(
+          size: UnaButtonSize.sm,
           // Setting the value from outside empties every slot.
           onPressed: () => setState(() {
             _code = '';

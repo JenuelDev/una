@@ -33,7 +33,7 @@ class EditorFont {
 
   /// The `GoogleFonts` method for this family, as a `FontBuilder`.
   ///
-  /// A static tear-off, so it is the same object every time: `TextTheme`
+  /// A static tear-off, so it is the same object every time: `UnaTextTheme`
   /// compares `googleFontBuilder` by identity, and theme equality is
   /// load-bearing (see CLAUDE.md).
   final FontBuilder builder;
@@ -41,11 +41,11 @@ class EditorFont {
   final FontCategory category;
 
   /// One text theme per family.
-  static final _textThemes = <String, TextTheme>{};
+  static final _textThemes = <String, UnaTextTheme>{};
 
   /// Builds the text theme for this font.
-  TextTheme textTheme() =>
-      _textThemes[family] ??= TextTheme.fromGoogleFont(builder);
+  UnaTextTheme textTheme() =>
+      _textThemes[family] ??= UnaTextTheme.fromGoogleFont(builder);
 
   /// The regular face, for showing the font's own name in a picker.
   ///

@@ -29,13 +29,13 @@ class TimelineExperienceExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: Timeline(
+      child: UnaTimeline(
         entries: [
           for (final (logo, role, company, years) in _roles)
-            TimelineEntry(
+            UnaTimelineEntry(
               marker: ClipRRect(
                 borderRadius: theme.radii.lg,
                 child: Image.asset(logo, width: 42, height: 42),

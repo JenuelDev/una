@@ -16,7 +16,7 @@ void main() {
   const wide = Size(1400, 1200);
 
   Finder inSidebar(Finder finder) =>
-      find.descendant(of: find.byType(Sidebar), matching: finder);
+      find.descendant(of: find.byType(UnaSidebar), matching: finder);
 
   /// Opens the docs page called [name] from the sidebar, folding its
   /// component category open first if it is shut. The list grows with the
@@ -42,7 +42,7 @@ void main() {
 
   /// The window's top bar: the one the logo is in.
   final topBar = find
-      .ancestor(of: find.byType(UnaLogo), matching: find.byType(AppBar))
+      .ancestor(of: find.byType(UnaLogo), matching: find.byType(UnaAppBar))
       .first;
 
   ComponentsScreenState docs(WidgetTester tester) =>
@@ -71,7 +71,7 @@ void main() {
       await pumpApp(tester, size: wide);
 
       expect(find.byType(ComponentsSection), findsOneWidget);
-      expect(find.byType(Sidebar), findsOneWidget);
+      expect(find.byType(UnaSidebar), findsOneWidget);
       expect(find.text('Components'), findsWidgets);
       expect(
         find.textContaining('Una kit is a Flutter implementation'),
@@ -102,7 +102,7 @@ void main() {
     testWidgets('the search box filters the sidebar', (tester) async {
       await pumpApp(tester, size: wide);
 
-      await tester.enterText(inSidebar(find.byType(TextField)), 'badge');
+      await tester.enterText(inSidebar(find.byType(UnaTextField)), 'badge');
       await settle(tester);
 
       expect(inSidebar(find.text('Badge')), findsOneWidget);
@@ -116,7 +116,7 @@ void main() {
 
       await tester.tap(find.byIcon(PhosphorIconsRegular.sun));
       await settle(tester);
-      expect(Theme.of(appContext(tester)).brightness, Brightness.dark);
+      expect(UnaTheme.of(appContext(tester)).brightness, Brightness.dark);
 
       await tester.tap(find.byIcon(PhosphorIconsRegular.textAlignLeft));
       await settle(tester);
@@ -240,7 +240,7 @@ void main() {
 
     testWidgets('on a phone the three are in the bottom bar', (tester) async {
       await pumpApp(tester, size: mobileSize);
-      final bar = find.byType(BottomNavigationBar);
+      final bar = find.byType(UnaBottomNavigationBar);
       expect(bar, findsOneWidget);
       // Icons only, as a phone's bar is by default.
       Finder inBar(IconData icon) =>
@@ -295,8 +295,8 @@ void main() {
         'the room it is left with, and keeps the open page', (tester) async {
       await pumpApp(tester, size: const Size(1000, 900));
       await openPage(tester, 'Badge');
-      ThemeData theme() =>
-          Theme.of(tester.element(find.byType(ComponentsScreen)));
+      UnaThemeData theme() =>
+          UnaTheme.of(tester.element(find.byType(ComponentsScreen)));
       expect(theme().formFactor, FormFactor.desktop);
 
       editorOpenSignal(tester).value = true;

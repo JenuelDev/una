@@ -9,12 +9,12 @@ part of 'time_picker.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TimePickerTheme {
+mixin _$UnaTimePickerTheme {
   bool get canMerge => true;
 
-  static TimePickerTheme? lerp(
-    TimePickerTheme? a,
-    TimePickerTheme? b,
+  static UnaTimePickerTheme? lerp(
+    UnaTimePickerTheme? a,
+    UnaTimePickerTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$TimePickerTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TimePickerTheme(
+    return UnaTimePickerTheme(
       buttonVariant: t < 0.5 ? a.buttonVariant : b.buttonVariant,
       width: lerpDouble$(a.width, b.width, t),
       popoverPadding: EdgeInsetsGeometry.lerp(
@@ -43,17 +43,17 @@ mixin _$TimePickerTheme {
     );
   }
 
-  TimePickerTheme copyWith({
-    ButtonVariant? buttonVariant,
+  UnaTimePickerTheme copyWith({
+    UnaButtonVariant? buttonVariant,
     double? width,
     EdgeInsetsGeometry? popoverPadding,
     AnchorBase? anchor,
     bool? allowDeselection,
     int? sheetWheelItems,
   }) {
-    final _this = (this as TimePickerTheme);
+    final _this = (this as UnaTimePickerTheme);
 
-    return TimePickerTheme(
+    return UnaTimePickerTheme(
       buttonVariant: buttonVariant ?? _this.buttonVariant,
       width: width ?? _this.width,
       popoverPadding: popoverPadding ?? _this.popoverPadding,
@@ -63,8 +63,8 @@ mixin _$TimePickerTheme {
     );
   }
 
-  TimePickerTheme merge(TimePickerTheme? other) {
-    final _this = (this as TimePickerTheme);
+  UnaTimePickerTheme merge(UnaTimePickerTheme? other) {
+    final _this = (this as UnaTimePickerTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -94,8 +94,8 @@ mixin _$TimePickerTheme {
       return false;
     }
 
-    final _this = (this as TimePickerTheme);
-    final _other = (other as TimePickerTheme);
+    final _this = (this as UnaTimePickerTheme);
+    final _other = (other as UnaTimePickerTheme);
 
     return _other.buttonVariant == _this.buttonVariant &&
         _other.width == _this.width &&
@@ -107,7 +107,7 @@ mixin _$TimePickerTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TimePickerTheme);
+    final _this = (this as UnaTimePickerTheme);
 
     return Object.hash(
       runtimeType,

@@ -9,10 +9,14 @@ part of 'divider.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$DividerTheme {
+mixin _$UnaDividerTheme {
   bool get canMerge => true;
 
-  static DividerTheme? lerp(DividerTheme? a, DividerTheme? b, double t) {
+  static UnaDividerTheme? lerp(
+    UnaDividerTheme? a,
+    UnaDividerTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$DividerTheme {
       return t == 0.0 ? a : null;
     }
 
-    return DividerTheme(
+    return UnaDividerTheme(
       color: Color.lerp(a.color, b.color, t),
       thickness: lerpDouble$(a.thickness, b.thickness, t),
       verticalMargin: EdgeInsetsGeometry.lerp(
@@ -46,16 +50,16 @@ mixin _$DividerTheme {
     );
   }
 
-  DividerTheme copyWith({
+  UnaDividerTheme copyWith({
     Color? color,
     double? thickness,
     EdgeInsetsGeometry? verticalMargin,
     EdgeInsetsGeometry? horizontalMargin,
     BorderRadiusGeometry? borderRadius,
   }) {
-    final _this = (this as DividerTheme);
+    final _this = (this as UnaDividerTheme);
 
-    return DividerTheme(
+    return UnaDividerTheme(
       color: color ?? _this.color,
       thickness: thickness ?? _this.thickness,
       verticalMargin: verticalMargin ?? _this.verticalMargin,
@@ -64,8 +68,8 @@ mixin _$DividerTheme {
     );
   }
 
-  DividerTheme merge(DividerTheme? other) {
-    final _this = (this as DividerTheme);
+  UnaDividerTheme merge(UnaDividerTheme? other) {
+    final _this = (this as UnaDividerTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -94,8 +98,8 @@ mixin _$DividerTheme {
       return false;
     }
 
-    final _this = (this as DividerTheme);
-    final _other = (other as DividerTheme);
+    final _this = (this as UnaDividerTheme);
+    final _other = (other as UnaDividerTheme);
 
     return _other.color == _this.color &&
         _other.thickness == _this.thickness &&
@@ -106,7 +110,7 @@ mixin _$DividerTheme {
 
   @override
   int get hashCode {
-    final _this = (this as DividerTheme);
+    final _this = (this as UnaDividerTheme);
 
     return Object.hash(
       runtimeType,

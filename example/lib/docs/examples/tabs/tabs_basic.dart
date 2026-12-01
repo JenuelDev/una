@@ -17,19 +17,19 @@ class _TabsBasicExampleState extends State<TabsBasicExample> {
     // the box around the whole control is what lines it up with its panel.
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: Tabs<String>(
+      child: UnaTabs<String>(
         value: tab,
         onChanged: (value) => setState(() => tab = value),
         tabs: [
-          Tab(
+          UnaTab(
             value: 'account',
-            content: Card(
+            content: UnaCard(
               title: const Text('Account'),
               description: const Text(
                 "Make changes to your account here. Click save when you're "
                 'done.',
               ),
-              footer: Button(
+              footer: UnaButton(
                 onPressed: () {},
                 child: const Text('Save changes'),
               ),
@@ -37,12 +37,12 @@ class _TabsBasicExampleState extends State<TabsBasicExample> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(height: 16),
-                  TextFormField(
+                  UnaTextFormField(
                     label: const Text('Name'),
                     initialValue: 'Ale',
                   ),
                   const SizedBox(height: 8),
-                  TextFormField(
+                  UnaTextFormField(
                     label: const Text('Username'),
                     initialValue: 'nank1ro',
                   ),
@@ -52,27 +52,27 @@ class _TabsBasicExampleState extends State<TabsBasicExample> {
             ),
             child: const Text('Account'),
           ),
-          Tab(
+          UnaTab(
             value: 'password',
-            content: Card(
+            content: UnaCard(
               title: const Text('Password'),
               description: const Text(
                 "Change your password here. After saving, you'll be logged "
                 'out.',
               ),
-              footer: Button(
+              footer: UnaButton(
                 onPressed: () {},
                 child: const Text('Save password'),
               ),
               child: Column(
                 children: [
                   const SizedBox(height: 16),
-                  TextFormField(
+                  UnaTextFormField(
                     label: const Text('Current password'),
                     obscureText: true,
                   ),
                   const SizedBox(height: 8),
-                  TextFormField(
+                  UnaTextFormField(
                     label: const Text('New password'),
                     obscureText: true,
                   ),

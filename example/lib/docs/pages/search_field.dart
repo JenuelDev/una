@@ -10,8 +10,8 @@ final searchFieldDoc = ComponentDoc(
   description:
       'A text field for a search, with a magnifier, a clear button while '
       'it has text and the keyboard\'s search action, at the metrics of '
-      '`TextField`. For suggestions under the field see `Autocomplete`; '
-      'for a full-screen search, `showSearch`.',
+      '`UnaTextField`. For suggestions under the field see `UnaAutocomplete`; '
+      'for a full-screen search, `showUnaSearch`.',
   examples: [
     ComponentExample(
       id: 'search_field_basic',
@@ -26,7 +26,7 @@ final searchFieldDoc = ComponentDoc(
       title: 'With a shortcut hint',
       description:
           '`trailing` takes a hint or an action. '
-          '`SearchField.shortcutLabel` names the platform\'s search chord.',
+          '`UnaSearchField.shortcutLabel` names the platform\'s search chord.',
       builder: (_) => const SearchFieldShortcutExample(),
     ),
     ComponentExample(

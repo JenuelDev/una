@@ -3,18 +3,18 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'swipe_actions.g.theme.dart';
 
-/// The theme of `SwipeActions`.
+/// The theme of `UnaSwipeActions`.
 ///
 /// ```dart
-/// ThemeData(
-///   swipeActionsTheme: const SwipeActionsTheme(edgeShadowWidth: 0),
+/// UnaThemeData(
+///   swipeActionsTheme: const UnaSwipeActionsTheme(edgeShadowWidth: 0),
 /// )
 /// ```
 @themeGen
 @immutable
-class SwipeActionsTheme with _$SwipeActionsTheme {
+class UnaSwipeActionsTheme with _$UnaSwipeActionsTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const SwipeActionsTheme({
+  const UnaSwipeActionsTheme({
     bool canMerge = true,
     this.edgeShadowColor,
     this.edgeShadowWidth,
@@ -35,9 +35,9 @@ class SwipeActionsTheme with _$SwipeActionsTheme {
   final double? edgeShadowWidth;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SwipeActionsTheme? lerp(
-    SwipeActionsTheme? a,
-    SwipeActionsTheme? b,
+  static UnaSwipeActionsTheme? lerp(
+    UnaSwipeActionsTheme? a,
+    UnaSwipeActionsTheme? b,
     double t,
-  ) => _$SwipeActionsTheme.lerp(a, b, t);
+  ) => _$UnaSwipeActionsTheme.lerp(a, b, t);
 }

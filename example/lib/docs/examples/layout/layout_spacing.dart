@@ -12,27 +12,27 @@ class LayoutSpacingExample extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 4,
       children: [
-        Card(
+        UnaCard(
           child: UnaRow(
             mainAxisSize: MainAxisSize.min,
             spacing: 2,
             children: [
               for (final label in ['One', 'Two', 'Three'])
-                Badge.secondary(child: Text(label)),
+                UnaBadge.secondary(child: Text(label)),
             ],
           ),
         ),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 320),
-          child: Card(
+          child: UnaCard(
             child: UnaColumn(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               spacing: 3,
               children: [
-                const TextField(placeholder: Text('Email')),
-                const TextField(placeholder: Text('Password')),
-                Button(onPressed: () {}, child: const Text('Sign in')),
+                const UnaTextField(placeholder: Text('Email')),
+                const UnaTextField(placeholder: Text('Password')),
+                UnaButton(onPressed: () {}, child: const Text('Sign in')),
               ],
             ),
           ),

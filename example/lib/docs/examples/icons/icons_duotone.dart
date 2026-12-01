@@ -8,7 +8,7 @@ class IconsDuotoneExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return IconTheme.merge(
       data: const IconThemeData(size: 40),
       child: Wrap(

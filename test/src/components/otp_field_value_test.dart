@@ -8,16 +8,16 @@ import '../../una_harness.dart';
 const _invisible = '​';
 
 const _slots = [
-  OtpFieldGroup(
-    children: [OtpFieldSlot(), OtpFieldSlot(), OtpFieldSlot()],
+  UnaOtpFieldGroup(
+    children: [UnaOtpFieldSlot(), UnaOtpFieldSlot(), UnaOtpFieldSlot()],
   ),
-  OtpFieldGroup(
-    children: [OtpFieldSlot(), OtpFieldSlot(), OtpFieldSlot()],
+  UnaOtpFieldGroup(
+    children: [UnaOtpFieldSlot(), UnaOtpFieldSlot(), UnaOtpFieldSlot()],
   ),
 ];
 
 Finder _slot(int index) => find.descendant(
-  of: find.byType(OtpFieldSlot).at(index),
+  of: find.byType(UnaOtpFieldSlot).at(index),
   matching: find.byType(EditableText),
 );
 
@@ -44,14 +44,18 @@ Future<void> _type(WidgetTester tester, int index, String text) async {
 }
 
 void main() {
-  group('OtpField, uncontrolled', () {
+  group('UnaOtpField, uncontrolled', () {
     testWidgets('starts from initialValue; a space skips a slot', (
       tester,
     ) async {
       await pumpUna(
         tester,
         const Center(
-          child: OtpField(maxLength: 6, initialValue: '12 4', children: _slots),
+          child: UnaOtpField(
+            maxLength: 6,
+            initialValue: '12 4',
+            children: _slots,
+          ),
         ),
       );
       expect(_shown(tester), '12 4  ');
@@ -65,7 +69,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             onChanged: changes.add,
             onCompleted: completed.add,
@@ -102,7 +106,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             initialValue: '123',
             onChanged: changes.add,
@@ -143,7 +147,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             initialValue: '123',
             onChanged: changes.add,
@@ -172,7 +176,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             onChanged: changes.add,
             onCompleted: completed.add,
@@ -196,7 +200,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             onChanged: changes.add,
             children: _slots,
@@ -217,7 +221,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             initialValue: '12',
             onChanged: changes.add,
@@ -245,7 +249,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             onChanged: changes.add,
             children: _slots,
@@ -274,7 +278,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: OtpField(maxLength: 6, autofillHints: [], children: _slots),
+          child: UnaOtpField(maxLength: 6, autofillHints: [], children: _slots),
         ),
       );
       expect(_editable(tester, 0).autofillHints, isEmpty);
@@ -285,7 +289,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             onChanged: changes.add,
@@ -309,7 +313,11 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: OtpField(maxLength: 6, initialValue: '123', children: _slots),
+          child: UnaOtpField(
+            maxLength: 6,
+            initialValue: '123',
+            children: _slots,
+          ),
         ),
         textDirection: TextDirection.rtl,
       );
@@ -334,19 +342,19 @@ void main() {
     });
   });
 
-  group('OtpField, controlled', () {
+  group('UnaOtpField, controlled', () {
     testWidgets('shows the value it is given, padded or not', (tester) async {
       await pumpUna(
         tester,
         const Center(
-          child: OtpField(maxLength: 6, value: '12', children: _slots),
+          child: UnaOtpField(maxLength: 6, value: '12', children: _slots),
         ),
       );
       expect(_shown(tester), '12    ');
       await pumpUna(
         tester,
         const Center(
-          child: OtpField(maxLength: 6, value: '1 3   ', children: _slots),
+          child: UnaOtpField(maxLength: 6, value: '1 3   ', children: _slots),
         ),
       );
       expect(_shown(tester), '1 3   ');
@@ -354,7 +362,11 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: OtpField(maxLength: 6, value: '123456789', children: _slots),
+          child: UnaOtpField(
+            maxLength: 6,
+            value: '123456789',
+            children: _slots,
+          ),
         ),
       );
       expect(_shown(tester), '123456');
@@ -367,7 +379,7 @@ void main() {
         tester,
         StatefulBuilder(
           builder: (context, setState) => Center(
-            child: OtpField(
+            child: UnaOtpField(
               maxLength: 6,
               value: code,
               onChanged: (value) {
@@ -394,7 +406,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: OtpField(
+          child: UnaOtpField(
             maxLength: 6,
             value: '12',
             // Reported, never applied.
@@ -427,7 +439,7 @@ void main() {
           builder: (context, setState) {
             rebuild = setState;
             return Center(
-              child: OtpField(
+              child: UnaOtpField(
                 maxLength: 6,
                 value: code,
                 onChanged: (value) {
@@ -465,7 +477,7 @@ void main() {
 
     testWidgets('value and initialValue together are refused', (tester) async {
       expect(
-        () => OtpField(
+        () => UnaOtpField(
           maxLength: 6,
           value: '1',
           initialValue: '2',
@@ -476,7 +488,7 @@ void main() {
     });
   });
 
-  group('OtpFormField', () {
+  group('UnaOtpFormField', () {
     testWidgets('holds the value: validates, saves, resets and is set', (
       tester,
     ) async {
@@ -487,7 +499,7 @@ void main() {
         Center(
           child: UnaForm(
             key: formKey,
-            child: OtpFormField(
+            child: UnaOtpFormField(
               id: 'code',
               maxLength: 6,
               initialValue: '12',

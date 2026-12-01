@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// How a calendar looks is the theme's `CalendarTheme`. `calendarTheme`
+/// How a calendar looks is the theme's `UnaCalendarTheme`. `calendarTheme`
 /// overrides part of it for one calendar: here larger, rounder cells, the
 /// week starting on Sunday and one-letter weekday names.
 class CalendarThemeExample extends StatefulWidget {
@@ -18,15 +18,15 @@ class _CalendarThemeExampleState extends State<CalendarThemeExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Calendar(
+    final theme = UnaTheme.of(context);
+    return UnaCalendar(
       value: day,
       onChanged: (value) => setState(() => day = value),
       weekStartsOn: DateTime.sunday,
-      calendarTheme: CalendarTheme(
+      calendarTheme: UnaCalendarTheme(
         dayButtonSize: 44,
         dayButtonBorderRadius: theme.radii.full,
-        todayButtonVariant: ButtonVariant.outline,
+        todayButtonVariant: UnaButtonVariant.outline,
         formatWeekday: (date) => _letters[date.weekday - 1],
       ),
     );

@@ -17,10 +17,10 @@ import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// One action behind a row of [SwipeActions].
+/// One action behind a row of [UnaSwipeActions].
 ///
 /// ```dart
-/// SwipeAction(
+/// UnaSwipeAction(
 ///   icon: const PhosphorIcon(PhosphorIconsRegular.trash),
 ///   label: 'Delete',
 ///   destructive: true,
@@ -31,9 +31,9 @@ import 'package:una/src/utils/spring.dart';
 /// )
 /// ```
 @immutable
-class SwipeAction {
+class UnaSwipeAction {
   /// Creates an action.
-  const SwipeAction({
+  const UnaSwipeAction({
     required this.icon,
     required this.label,
     required this.onPressed,
@@ -71,22 +71,22 @@ class SwipeAction {
 /// or delete a message, mark a notification read.
 ///
 /// ```dart
-/// SwipeActions(
+/// UnaSwipeActions(
 ///   trailing: [
-///     SwipeAction(
+///     UnaSwipeAction(
 ///       icon: const PhosphorIcon(PhosphorIconsRegular.trash),
 ///       label: 'Delete',
 ///       destructive: true,
 ///       onPressed: () => _delete(message),
 ///     ),
-///     SwipeAction(
+///     UnaSwipeAction(
 ///       icon: const PhosphorIcon(PhosphorIconsRegular.archive),
 ///       label: 'Archive',
 ///       onPressed: () => _archive(message),
 ///     ),
 ///   ],
 ///   onRemoved: () => setState(() => messages.remove(message)),
-///   child: ListTile(title: Text(message.subject), onTap: _open),
+///   child: UnaListTile(title: Text(message.subject), onTap: _open),
 /// )
 /// ```
 ///
@@ -107,16 +107,16 @@ class SwipeAction {
 /// there.
 ///
 /// The row casts a soft shadow onto the actions it uncovers, at its edge;
-/// its colour and reach are the theme's `SwipeActionsTheme`.
+/// its colour and reach are the theme's `UnaSwipeActionsTheme`.
 ///
 /// The first of a side's actions is the one at the outer edge. In a
 /// right-to-left layout the sides swap with the text. A drag that starts in
 /// the first 20 logical pixels of the screen's leading edge is left alone
 /// while the route can be popped: that edge belongs to the back swipe. Put
-/// a [SwipeActionsScope] around a list to keep one row open at a time.
-class SwipeActions extends StatefulWidget {
+/// a [UnaSwipeActionsScope] around a list to keep one row open at a time.
+class UnaSwipeActions extends StatefulWidget {
   /// Creates a row with swipe actions behind [child].
-  const SwipeActions({
+  const UnaSwipeActions({
     required this.child,
     this.leading = const [],
     this.trailing = const [],
@@ -135,11 +135,11 @@ class SwipeActions extends StatefulWidget {
 
   /// The actions at the start of the row, uncovered by swiping towards the
   /// end. The first is outermost.
-  final List<SwipeAction> leading;
+  final List<UnaSwipeAction> leading;
 
   /// The actions at the end of the row, uncovered by swiping towards the
   /// start. The first is outermost.
-  final List<SwipeAction> trailing;
+  final List<UnaSwipeAction> trailing;
 
   /// Whether swiping across most of the row runs the first action of that
   /// side.
@@ -168,10 +168,10 @@ class SwipeActions extends StatefulWidget {
   final VoidCallback? onRemoved;
 
   @override
-  State<SwipeActions> createState() => _SwipeActionsState();
+  State<UnaSwipeActions> createState() => _SwipeActionsState();
 }
 
-class _SwipeActionsState extends State<SwipeActions>
+class _SwipeActionsState extends State<UnaSwipeActions>
     with TickerProviderStateMixin {
   /// How far from the screen's leading edge a drag has to begin to be this
   /// row's rather than the route's back swipe.
@@ -188,7 +188,7 @@ class _SwipeActionsState extends State<SwipeActions>
 
   late final _frame = Listenable.merge([_shift.animation, _spread.animation]);
 
-  final _menu = PopoverController();
+  final _menu = UnaPopoverController();
 
   /// Which action of the uncovered side spreads over the others: the first
   /// on a full swipe, the one that removed the row otherwise.
@@ -216,7 +216,7 @@ class _SwipeActionsState extends State<SwipeActions>
     return shift;
   }
 
-  /// Whether the row has gone and [SwipeActions.onRemoved] was called.
+  /// Whether the row has gone and [UnaSwipeActions.onRemoved] was called.
   bool _removed = false;
   ScrollPosition? _scrollPosition;
   _SwipeActionsScopeState? _scope;
@@ -224,17 +224,18 @@ class _SwipeActionsState extends State<SwipeActions>
   bool get _ltr => Directionality.of(context) == TextDirection.ltr;
 
   /// The actions uncovered when the row is shifted to the right.
-  List<SwipeAction> get _leftActions => _ltr ? widget.leading : widget.trailing;
+  List<UnaSwipeAction> get _leftActions =>
+      _ltr ? widget.leading : widget.trailing;
 
   /// The actions uncovered when the row is shifted to the left.
-  List<SwipeAction> get _rightActions =>
+  List<UnaSwipeAction> get _rightActions =>
       _ltr ? widget.trailing : widget.leading;
 
-  List<SwipeAction> _actionsFor(double shift) =>
+  List<UnaSwipeAction> _actionsFor(double shift) =>
       shift > 0 ? _leftActions : _rightActions;
 
   double get _actionExtent {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scale = MediaQuery.textScalerOf(context).scale(1);
     return widget.actionExtent ??
         76 * theme.spacing.step / 4 * math.max(1, math.min(scale, 1.5));
@@ -258,7 +259,7 @@ class _SwipeActionsState extends State<SwipeActions>
   }
 
   @override
-  void didUpdateWidget(SwipeActions oldWidget) {
+  void didUpdateWidget(UnaSwipeActions oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!widget.enabled && oldWidget.enabled) _close(animate: false);
     // A list without keys hands the State of a removed row to the row that
@@ -497,7 +498,7 @@ class _SwipeActionsState extends State<SwipeActions>
 
   // --- Running an action ----------------------------------------------------
 
-  Future<void> _run(SwipeAction action) async {
+  Future<void> _run(UnaSwipeAction action) async {
     if (_busy || _removing) return;
     _busy = true;
     var remove = false;
@@ -514,7 +515,7 @@ class _SwipeActionsState extends State<SwipeActions>
     }
   }
 
-  Future<void> _remove(SwipeAction action) async {
+  Future<void> _remove(UnaSwipeAction action) async {
     final motion = Motion.of(context);
     _stopWatchingScroll();
     _scope?._release(this);
@@ -548,7 +549,10 @@ class _SwipeActionsState extends State<SwipeActions>
 
   // --- Keyboard and menu ----------------------------------------------------
 
-  List<SwipeAction> get _allActions => [...widget.leading, ...widget.trailing];
+  List<UnaSwipeAction> get _allActions => [
+    ...widget.leading,
+    ...widget.trailing,
+  ];
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent || !_menuAvailable) {
@@ -575,7 +579,7 @@ class _SwipeActionsState extends State<SwipeActions>
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
     final actions = _allActions;
-    final swipeTheme = Theme.of(context).swipeActionsTheme;
+    final swipeTheme = UnaTheme.of(context).swipeActionsTheme;
     final shadowWidth = swipeTheme.edgeShadowWidth ?? 0;
     final shadowColor = swipeTheme.edgeShadowColor ?? const Color(0x00000000);
 
@@ -678,7 +682,7 @@ class _SwipeActionsState extends State<SwipeActions>
     // row keeps its state when actions come and go.
     final offered = widget.enabled && !_removing
         ? actions
-        : const <SwipeAction>[];
+        : const <UnaSwipeAction>[];
     row = Semantics(
       customSemanticsActions: offered.isEmpty
           ? null
@@ -696,7 +700,7 @@ class _SwipeActionsState extends State<SwipeActions>
       canRequestFocus: false,
       skipTraversal: true,
       onKeyEvent: _onKey,
-      child: ContextMenuRegion(
+      child: UnaContextMenuRegion(
         controller: _menu,
         // A mouse only: a finger swipes, and a long press is the row's.
         supportedDevices: const {PointerDeviceKind.mouse},
@@ -705,7 +709,7 @@ class _SwipeActionsState extends State<SwipeActions>
         hitTestBehavior: HitTestBehavior.translucent,
         items: [
           for (final action in offered)
-            MenuItem(
+            UnaMenuItem(
               leading: action.icon,
               destructive: action.destructive,
               onPressed: () => unawaited(_run(action)),
@@ -757,7 +761,7 @@ class _SwipeRecognizer extends ReleaseHorizontalDragGestureRecognizer {
   ) =>
       (pointerDeviceKind == PointerDeviceKind.mouse
           // A mouse waits for the pan slop: a click that wobbles by a
-          // pixel is still a click. A `SelectionArea` around the row waits
+          // pixel is still a click. A `UnaSelectionArea` around the row waits
           // as long, and the row, being deeper, is asked first.
           ? globalDistanceMoved.abs() >
                 computePanSlop(pointerDeviceKind, gestureSettings)
@@ -783,7 +787,7 @@ class _ActionStrip extends StatelessWidget {
     required this.onPressed,
   });
 
-  final List<SwipeAction> actions;
+  final List<UnaSwipeAction> actions;
   final bool onLeft;
   final double extent;
   final Color shadowColor;
@@ -792,7 +796,7 @@ class _ActionStrip extends StatelessWidget {
   final double spread;
   final int spreadIndex;
   final bool interactive;
-  final ValueChanged<SwipeAction> onPressed;
+  final ValueChanged<UnaSwipeAction> onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -902,7 +906,7 @@ class _ActionBlock extends StatelessWidget {
     required this.onPressed,
   });
 
-  final SwipeAction action;
+  final UnaSwipeAction action;
   final bool separated;
   final bool separatorOnLeft;
   final bool interactive;
@@ -910,7 +914,7 @@ class _ActionBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final background =
         action.backgroundColor ??
@@ -1089,15 +1093,15 @@ class _RenderCollapse extends RenderProxyBox {
       _factor >= 1 && super.hitTest(result, position: position);
 }
 
-/// Keeps one row of [SwipeActions] open at a time among its descendants:
+/// Keeps one row of [UnaSwipeActions] open at a time among its descendants:
 /// opening or dragging a row shuts the one that was open, and so does any
 /// scrolling inside the scope.
 ///
 /// ```dart
-/// SwipeActionsScope(
+/// UnaSwipeActionsScope(
 ///   child: ListView.builder(
 ///     itemCount: messages.length,
-///     itemBuilder: (context, index) => SwipeActions(
+///     itemBuilder: (context, index) => UnaSwipeActions(
 ///       trailing: _actionsFor(messages[index]),
 ///       child: MessageTile(messages[index]),
 ///     ),
@@ -1107,18 +1111,18 @@ class _RenderCollapse extends RenderProxyBox {
 ///
 /// Without a scope each row still closes when the vertical list it is in
 /// scrolls; rows only do not know about each other.
-class SwipeActionsScope extends StatefulWidget {
+class UnaSwipeActionsScope extends StatefulWidget {
   /// Creates a scope around [child].
-  const SwipeActionsScope({required this.child, super.key});
+  const UnaSwipeActionsScope({required this.child, super.key});
 
   /// The list, or whatever holds the rows.
   final Widget child;
 
   @override
-  State<SwipeActionsScope> createState() => _SwipeActionsScopeState();
+  State<UnaSwipeActionsScope> createState() => _SwipeActionsScopeState();
 }
 
-class _SwipeActionsScopeState extends State<SwipeActionsScope> {
+class _SwipeActionsScopeState extends State<UnaSwipeActionsScope> {
   _SwipeActionsState? _current;
 
   void _claim(_SwipeActionsState row) {

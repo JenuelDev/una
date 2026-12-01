@@ -13,13 +13,13 @@ class SliverAppBarOverlapsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final page = theme.colorScheme.background;
     return PhoneFrame(
-      child: Scaffold(
+      child: UnaScaffold(
         body: CustomScrollView(
           slivers: [
-            SliverAppBar(
+            UnaSliverAppBar(
               title: const Text('Lofoten'),
               overlapsContent: true,
               pinned: false,
@@ -37,7 +37,7 @@ class SliverAppBarOverlapsExample extends StatelessWidget {
                   ),
                 ),
               ),
-              leading: BackButton(onPressed: () {}),
+              leading: UnaBackButton(onPressed: () {}),
             ),
             SliverToBoxAdapter(
               child: Image.asset(
@@ -51,7 +51,7 @@ class SliverAppBarOverlapsExample extends StatelessWidget {
               sliver: SliverList.separated(
                 itemCount: 7,
                 separatorBuilder: (_, _) => const Gap.md(),
-                itemBuilder: (context, index) => Card(
+                itemBuilder: (context, index) => UnaCard(
                   title: Text('Day ${index + 1}'),
                   description: const Text('Reine to Hamnøy'),
                   child: Text(

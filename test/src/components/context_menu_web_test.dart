@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
-import 'package:una/una.dart' hide Scaffold;
+import 'package:una/una.dart';
 
 void main() {
   testWidgets(
@@ -17,7 +17,7 @@ void main() {
       // The invariant under test: the region must suppress the browser's
       // native menu per event (DOM preventDefault), never by toggling this
       // global. `SelectableRegion.build` changes its tree shape on the
-      // global, so flipping it remounts every `SelectionArea`'s selection
+      // global, so flipping it remounts every `UnaSelectionArea`'s selection
       // container mid-frame and trips `assert(_selectable == null)` —
       // registration happens in the new container's initState, removal only
       // in the old one's end-of-frame dispose.
@@ -42,9 +42,9 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: ContextMenuRegion(
+            body: UnaContextMenuRegion(
               items: [
-                MenuItem(child: Text('Copy')),
+                UnaMenuItem(child: Text('Copy')),
               ],
               child: SizedBox(
                 key: Key('region'),

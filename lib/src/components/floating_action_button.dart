@@ -11,8 +11,8 @@ import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
 
-/// What a [FloatingActionButton] is filled with.
-enum FloatingActionButtonVariant {
+/// What a [UnaFloatingActionButton] is filled with.
+enum UnaFloatingActionButtonVariant {
   /// The scheme's primary fill: the one thing to do on this screen.
   primary,
 
@@ -24,8 +24,8 @@ enum FloatingActionButtonVariant {
   glass,
 }
 
-/// How large a [FloatingActionButton] is.
-enum FloatingActionButtonSize {
+/// How large a [UnaFloatingActionButton] is.
+enum UnaFloatingActionButtonSize {
   /// A small button, for a secondary action beside a regular one.
   sm,
 
@@ -40,8 +40,8 @@ enum FloatingActionButtonSize {
 /// add, start.
 ///
 /// ```dart
-/// Scaffold(
-///   floatingActionButton: FloatingActionButton(
+/// UnaScaffold(
+///   floatingActionButton: UnaFloatingActionButton(
 ///     icon: const PhosphorIcon(PhosphorIconsRegular.plus),
 ///     label: const Text('New post'),
 ///     onPressed: _compose,
@@ -58,18 +58,18 @@ enum FloatingActionButtonSize {
 ///
 /// It takes its size from the theme's form factor (larger on a phone, where
 /// it is a touch target first), its fill from [variant], and the same
-/// shadow as the floating bottom bar. A `Scaffold` positions it, moves it
+/// shadow as the floating bottom bar. A `UnaScaffold` positions it, moves it
 /// out of the way of its bars and the keyboard, and pops it in and out.
 ///
-/// For a menu of actions, anchor a `DropdownMenu` above it.
-class FloatingActionButton extends StatelessWidget {
+/// For a menu of actions, anchor a `UnaDropdownMenu` above it.
+class UnaFloatingActionButton extends StatelessWidget {
   /// Creates a floating action button.
-  const FloatingActionButton({
+  const UnaFloatingActionButton({
     required this.icon,
     required this.onPressed,
     this.label,
-    this.variant = FloatingActionButtonVariant.primary,
-    this.size = FloatingActionButtonSize.regular,
+    this.variant = UnaFloatingActionButtonVariant.primary,
+    this.size = UnaFloatingActionButtonSize.regular,
     this.extended = true,
     this.semanticLabel,
     this.focusNode,
@@ -77,7 +77,7 @@ class FloatingActionButton extends StatelessWidget {
     super.key,
   }) : assert(
          label != null || semanticLabel != null,
-         'A FloatingActionButton with no label has nothing to be read as: '
+         'A UnaFloatingActionButton with no label has nothing to be read as: '
          'give it a semanticLabel.',
        );
 
@@ -91,10 +91,10 @@ class FloatingActionButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   /// What the button is filled with.
-  final FloatingActionButtonVariant variant;
+  final UnaFloatingActionButtonVariant variant;
 
   /// How large the button is.
-  final FloatingActionButtonSize size;
+  final UnaFloatingActionButtonSize size;
 
   /// Whether the [label] shows. False collapses the button to its icon.
   final bool extended;
@@ -110,38 +110,38 @@ class FloatingActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final fab = theme.floatingActionButtonTheme;
     final scheme = theme.colorScheme;
     final motion = Motion.of(context);
     final enabled = onPressed != null;
 
     final (height, iconSize) = switch (size) {
-      FloatingActionButtonSize.sm => (
+      UnaFloatingActionButtonSize.sm => (
         fab.sizeSm ?? 40.0,
         fab.iconSizeSm ?? 20.0,
       ),
-      FloatingActionButtonSize.regular => (
+      UnaFloatingActionButtonSize.regular => (
         fab.size ?? 48.0,
         fab.iconSize ?? 24.0,
       ),
-      FloatingActionButtonSize.lg => (
+      UnaFloatingActionButtonSize.lg => (
         fab.sizeLg ?? 64.0,
         fab.iconSizeLg ?? 28.0,
       ),
     };
     final radius = fab.borderRadius ?? theme.radii.full;
-    final glass = variant == FloatingActionButtonVariant.glass;
+    final glass = variant == UnaFloatingActionButtonVariant.glass;
     final (Color? fill, Color foreground) = switch (variant) {
-      FloatingActionButtonVariant.primary => (
+      UnaFloatingActionButtonVariant.primary => (
         fab.backgroundColor ?? scheme.primary,
         fab.foregroundColor ?? scheme.primaryForeground,
       ),
-      FloatingActionButtonVariant.secondary => (
+      UnaFloatingActionButtonVariant.secondary => (
         fab.secondaryBackgroundColor ?? scheme.secondary,
         fab.secondaryForegroundColor ?? scheme.secondaryForeground,
       ),
-      FloatingActionButtonVariant.glass => (
+      UnaFloatingActionButtonVariant.glass => (
         null,
         fab.glassForegroundColor ?? scheme.foreground,
       ),
@@ -274,8 +274,8 @@ class FloatingActionButton extends StatelessWidget {
             shadow: shadows.isEmpty
                 ? null
                 : ShadowDecoration.box(borderRadius: radius, shadows: shadows),
-            child: Glass(
-              level: GlassLevel.strong,
+            child: UnaGlass(
+              level: UnaGlassLevel.strong,
               frosted: false,
               borderRadius: radius,
               child: box,

@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart' hide TextField, Theme, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
@@ -15,7 +15,7 @@ import 'package:una/src/theme/theme.dart';
 
 void main() {
   // Helper method to create a test widget wrapped in UnaApp and Scaffold
-  Widget createTestWidget(Widget child, {ThemeData? theme}) {
+  Widget createTestWidget(Widget child, {UnaThemeData? theme}) {
     return UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
       theme: theme,
@@ -23,26 +23,26 @@ void main() {
     );
   }
 
-  group('OtpField', () {
-    testWidgets('OtpField matches goldens', (tester) async {
+  group('UnaOtpField', () {
+    testWidgets('UnaOtpField matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const OtpField(
+          const UnaOtpField(
             maxLength: 6,
             children: [
-              OtpFieldGroup(
+              UnaOtpFieldGroup(
                 children: [
-                  OtpFieldSlot(),
-                  OtpFieldSlot(),
-                  OtpFieldSlot(),
+                  UnaOtpFieldSlot(),
+                  UnaOtpFieldSlot(),
+                  UnaOtpFieldSlot(),
                 ],
               ),
               Icon(PhosphorIconsRegular.dotOutline),
-              OtpFieldGroup(
+              UnaOtpFieldGroup(
                 children: [
-                  OtpFieldSlot(),
-                  OtpFieldSlot(),
-                  OtpFieldSlot(),
+                  UnaOtpFieldSlot(),
+                  UnaOtpFieldSlot(),
+                  UnaOtpFieldSlot(),
                 ],
               ),
             ],
@@ -51,32 +51,32 @@ void main() {
       );
 
       await expectLater(
-        find.byType(OtpField),
+        find.byType(UnaOtpField),
         matchesGoldenFile('goldens/input_otp.png'),
       );
     });
   });
 
   group('slot rendering', () {
-    const strip = OtpField(
+    const strip = UnaOtpField(
       maxLength: 6,
       initialValue: 'ABC',
       children: [
-        OtpFieldGroup(
+        UnaOtpFieldGroup(
           children: [
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
           ],
         ),
         // A fixed-width separator keeps every slot at an integer offset so
         // the pixel samples below never land on an anti-aliased edge.
         SizedBox(width: 16),
-        OtpFieldGroup(
+        UnaOtpFieldGroup(
           children: [
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
           ],
         ),
       ],
@@ -88,7 +88,7 @@ void main() {
       await tester.pumpWidget(createTestWidget(strip));
       await tester.pump();
 
-      final slotRect = tester.getRect(find.byType(OtpFieldSlot).first);
+      final slotRect = tester.getRect(find.byType(UnaOtpFieldSlot).first);
       final editable = tester.allRenderObjects
           .whereType<RenderEditable>()
           .first;
@@ -126,7 +126,7 @@ void main() {
           // shadcn's nova on neutral; una fills its slots with a
           // translucent wash and outlines them with one, which blend to
           // within the tolerance in either order.
-          theme: ThemeData(
+          theme: UnaThemeData(
             style: StyleTokens.crisp,
             colorScheme: const GraphiteColorScheme.light(),
           ),
@@ -134,7 +134,7 @@ void main() {
       );
       // The first slot of the second group: its ring overlaps the next
       // slot, whose hairlines used to be painted across it.
-      await tester.tap(find.byType(OtpFieldSlot).at(3));
+      await tester.tap(find.byType(UnaOtpFieldSlot).at(3));
       await tester.pump();
 
       late final ui.Image image;
@@ -168,7 +168,7 @@ void main() {
         }
       }
 
-      final theme = Theme.of(tester.element(find.byType(OtpField)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaOtpField)));
       final ringWidth = theme.style.ringWidth;
       final ring = theme.colorScheme.ring.withValues(
         alpha: theme.style.ringOpacity,
@@ -176,7 +176,7 @@ void main() {
       const white = Color(0xFFFFFFFF);
       final hairline = Color.alphaBlend(theme.colorScheme.input, white);
 
-      final slotRect = tester.getRect(find.byType(OtpFieldSlot).at(3));
+      final slotRect = tester.getRect(find.byType(UnaOtpFieldSlot).at(3));
 
       // Mid-height of the ring's overhang into the next slot: the ring over
       // the white background.
@@ -214,12 +214,12 @@ void main() {
         await tester.pumpWidget(
           UnaApp(
             builder: (context, child) => UnaMaterial(child: child!),
-            theme: ThemeData(disableSecondaryBorder: true),
+            theme: UnaThemeData(disableSecondaryBorder: true),
             home: const Scaffold(body: strip),
           ),
         );
         await tester.pump();
-        await tester.tap(find.byType(OtpFieldSlot).at(3));
+        await tester.tap(find.byType(UnaOtpFieldSlot).at(3));
         await tester.pump();
 
         // This variant focuses with an inner 2px border instead of an
@@ -227,10 +227,10 @@ void main() {
         // decoration reaches the input with the secondary border still
         // enabled (the theme-wide flag is what disables it), and no custom
         // paint in the strip draws outside the focused slot.
-        final input = tester.widget<TextField>(
+        final input = tester.widget<UnaTextField>(
           find.descendant(
-            of: find.byType(OtpFieldSlot).at(3),
-            matching: find.byType(TextField),
+            of: find.byType(UnaOtpFieldSlot).at(3),
+            matching: find.byType(UnaTextField),
           ),
         );
         expect(input.decoration?.disableSecondaryBorder, isNot(true));
@@ -246,18 +246,18 @@ void main() {
         MediaQuery(
           data: MediaQueryData(textScaler: TextScaler.linear(scale)),
           child: createTestWidget(
-            const OtpField(
+            const UnaOtpField(
               maxLength: 2,
               children: [
-                OtpFieldGroup(
-                  children: [OtpFieldSlot(), OtpFieldSlot()],
+                UnaOtpFieldGroup(
+                  children: [UnaOtpFieldSlot(), UnaOtpFieldSlot()],
                 ),
               ],
             ),
           ),
         ),
       );
-      return tester.getSize(find.byType(OtpFieldSlot).first);
+      return tester.getSize(find.byType(UnaOtpFieldSlot).first);
     }
 
     final normal = await slotSize(1);

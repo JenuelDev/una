@@ -20,27 +20,29 @@ class _AppBarBottomExampleState extends State<AppBarBottomExample> {
   Widget build(BuildContext context) {
     return PhoneFrame(
       height: 420,
-      child: Scaffold(
-        appBar: AppBar(
+      child: UnaScaffold(
+        appBar: UnaAppBar(
           title: const Text('Library'),
           actions: [
-            IconButton(
+            UnaIconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
               semanticLabel: 'Search',
               onPressed: () {},
             ),
           ],
-          bottom: TabBar(
+          bottom: UnaTabBar(
             // The bar draws the hairline under both rows.
             showBorder: false,
-            tabs: [for (final tab in _tabs) Tab(value: tab, child: Text(tab))],
+            tabs: [
+              for (final tab in _tabs) UnaTab(value: tab, child: Text(tab)),
+            ],
             value: _tab,
             onChanged: (tab) => setState(() => _tab = tab),
           ),
         ),
         body: ListView(
           children: [
-            for (var i = 1; i <= 12; i++) ListTile(title: Text('$_tab $i')),
+            for (var i = 1; i <= 12; i++) UnaListTile(title: Text('$_tab $i')),
           ],
         ),
       ),

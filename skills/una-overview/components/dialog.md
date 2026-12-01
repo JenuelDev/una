@@ -1,6 +1,6 @@
 # Dialog
 
-A modal window over the page, which is inert beneath it. `showDialog` pushes it and completes with the value it was popped with.
+A modal window over the page, which is inert beneath it. `showUnaDialog` pushes it and completes with the value it was popped with.
 
 ## With a form
 
@@ -20,13 +20,13 @@ class DialogFormExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Button.outline(
+    final theme = UnaTheme.of(context);
+    return UnaButton.outline(
       child: const Text('Edit Profile'),
       onPressed: () {
-        showDialog<void>(
+        showUnaDialog<void>(
           context: context,
-          builder: (context) => Dialog(
+          builder: (context) => UnaDialog(
             title: const Text('Edit Profile'),
             description: const Text(
               "Make changes to your profile here. Click save when you're "
@@ -35,16 +35,18 @@ class DialogFormExample extends StatelessWidget {
             // A dialog has no close button of its own, so its actions are
             // the way out — next to Escape and a tap outside.
             actions: [
-              Button.outline(
+              UnaButton.outline(
                 onPressed: () => Navigator.of(context).pop(),
                 child: const Text('Cancel'),
               ),
-              Button(
+              UnaButton(
                 onPressed: () => Navigator.of(context).pop(),
                 child: const Text('Save changes'),
               ),
             ],
-            style: DialogTheme(crossAxisAlignment: CrossAxisAlignment.stretch),
+            style: UnaDialogTheme(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+            ),
             child: SizedBox(
               width: 375,
               child: UnaColumn(
@@ -64,7 +66,7 @@ class DialogFormExample extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 3,
-                          child: TextField(initialValue: field.value),
+                          child: UnaTextField(initialValue: field.value),
                         ),
                       ],
                     ),
@@ -81,7 +83,7 @@ class DialogFormExample extends StatelessWidget {
 
 ## Alert dialog
 
-`Dialog.alert` asks a question that needs an answer, with an action for each.
+`UnaDialog.alert` asks a question that needs an answer, with an action for each.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -92,23 +94,23 @@ class DialogAlertExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
+    return UnaButton.outline(
       child: const Text('Delete account'),
       onPressed: () {
-        showDialog<bool>(
+        showUnaDialog<bool>(
           context: context,
-          builder: (context) => Dialog.alert(
+          builder: (context) => UnaDialog.alert(
             title: const Text('Are you absolutely sure?'),
             description: const Text(
               'This action cannot be undone. This will permanently delete '
               'your account and remove your data from our servers.',
             ),
             actions: [
-              Button.outline(
+              UnaButton.outline(
                 child: const Text('Cancel'),
                 onPressed: () => Navigator.of(context).pop(false),
               ),
-              Button(
+              UnaButton(
                 child: const Text('Continue'),
                 onPressed: () => Navigator.of(context).pop(true),
               ),

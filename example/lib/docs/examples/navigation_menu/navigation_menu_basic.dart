@@ -21,13 +21,13 @@ class _NavigationMenuBasicExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        NavigationMenu(
+        UnaNavigationMenu(
           items: [
-            NavigationMenuItem(
+            UnaNavigationMenuItem(
               label: const Text('Products'),
               // The panel's content: links in a column, as wide as it says.
               builder: (context) => SizedBox(
@@ -35,7 +35,7 @@ class _NavigationMenuBasicExampleState
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    NavigationMenuLink(
+                    UnaNavigationMenuLink(
                       leading: const PhosphorIcon(
                         PhosphorIconsRegular.chartLine,
                       ),
@@ -46,7 +46,7 @@ class _NavigationMenuBasicExampleState
                       selected: page == 'Analytics',
                       onPressed: () => go('Analytics'),
                     ),
-                    NavigationMenuLink(
+                    UnaNavigationMenuLink(
                       leading: const PhosphorIcon(
                         PhosphorIconsRegular.lightning,
                       ),
@@ -57,7 +57,7 @@ class _NavigationMenuBasicExampleState
                       selected: page == 'Automation',
                       onPressed: () => go('Automation'),
                     ),
-                    NavigationMenuLink(
+                    UnaNavigationMenuLink(
                       leading: const PhosphorIcon(
                         PhosphorIconsRegular.shieldCheck,
                       ),
@@ -72,7 +72,7 @@ class _NavigationMenuBasicExampleState
                 ),
               ),
             ),
-            NavigationMenuItem(
+            UnaNavigationMenuItem(
               label: const Text('Resources'),
               builder: (context) => SizedBox(
                 width: 220,
@@ -80,7 +80,7 @@ class _NavigationMenuBasicExampleState
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     for (final name in ['Documentation', 'Changelog', 'Blog'])
-                      NavigationMenuLink(
+                      UnaNavigationMenuLink(
                         title: Text(name),
                         selected: page == name,
                         onPressed: () => go(name),
@@ -90,12 +90,12 @@ class _NavigationMenuBasicExampleState
               ),
             ),
             // An entry without a panel is a link.
-            NavigationMenuItem(
+            UnaNavigationMenuItem(
               label: const Text('Pricing'),
               selected: page == 'Pricing',
               onPressed: () => go('Pricing'),
             ),
-            NavigationMenuItem(
+            UnaNavigationMenuItem(
               label: const Text('Customers'),
               selected: page == 'Customers',
               onPressed: () => go('Customers'),

@@ -1,12 +1,12 @@
 ---
 name: una-overview
-description: How to build Flutter apps with una, a Material-free design system (a fork of shad, the Flutter port of shadcn/ui) whose widgets follow one ThemeData (four styles, seven colour schemes), a desktop and a phone form factor, and Liquid Glass on Apple platforms. Use when writing, reviewing or debugging Flutter code that imports package:una, or that uses UnaApp, Scaffold, AppBar, NavigationScaffold, Button, Card, TextField, Select, Popover, Sheet, Toaster, ListTile, Board, ChatList, PhosphorIcon or other una widgets; when theming a una app or making its screens look finished; or when looking up a una component's API and examples.
+description: How to build Flutter apps with una, a Material-free design system (a fork of shad, the Flutter port of shadcn/ui) whose widgets follow one UnaThemeData (four styles, seven colour schemes), a desktop and a phone form factor, and Liquid Glass on Apple platforms. Use when writing, reviewing or debugging Flutter code that imports package:una, or that uses UnaApp, UnaScaffold, UnaAppBar, UnaNavigationScaffold, UnaButton, UnaCard, UnaTextField, UnaSelect, UnaPopover, UnaSheet, UnaToaster, UnaListTile, UnaBoard, UnaChatList, PhosphorIcon or other una widgets; when theming a una app or making its screens look finished; or when looking up a una component's API and examples.
 ---
 
 # una: a design system for Flutter
 
 `una` is a complete design system as plain Flutter widgets, themed by
-one `ThemeData`. It began as a fork of `shad` (the Flutter port of
+one `UnaThemeData`. It began as a fork of `shad` (the Flutter port of
 shadcn/ui), so many components and three of its four styles come from
 shadcn, but it has its own default look, app-structure widgets (scaffolds,
 bars, navigation, sheets, pickers, lists) and a theme that knows whether
@@ -20,7 +20,7 @@ source: <https://github.com/serverpod/una>.
   motion), and `crisp`, `pebble` and `sharp`, made from shadcn's styles
   ([styles.md](guides/styles.md)). **Seven colour schemes** in light and
   dark: `ColorSchemes.slate` (the default), `ocean`, `graphite`, `forest`,
-  `iris`, `ember`, `rose`, and chart palettes (`ChartPalette.green` by
+  `iris`, `ember`, `rose`, and chart palettes (`UnaChartPalette.green` by
   default; `multicolor`, `slate` and one per hue)
   ([theming.md](guides/theming.md)).
 - **Liquid Glass on iOS and macOS**, by itself: bars, sheets, menus and
@@ -47,9 +47,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UnaApp(
-      theme: ThemeData(), // StyleTokens.fluid on SlateColorScheme
-      darkTheme: ThemeData(brightness: Brightness.dark),
-      themeMode: ThemeMode.system,
+      theme: UnaThemeData(), // StyleTokens.fluid on SlateColorScheme
+      darkTheme: UnaThemeData(brightness: Brightness.dark),
+      themeMode: UnaThemeMode.system,
       home: const CounterPage(),
     );
   }
@@ -67,21 +67,23 @@ class _CounterPageState extends State<CounterPage> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Scaffold(
-      appBar: const AppBar(title: Text('Counter')),
-      body: PageContainer(
+    final theme = UnaTheme.of(context);
+    return UnaScaffold(
+      appBar: const UnaAppBar(title: Text('Counter')),
+      body: UnaPageContainer(
         child: UnaColumn(
           gap: GapSize.lg,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('You have pressed the button', style: theme.textTheme.muted),
             Text('$_count', style: theme.textTheme.h1),
-            Button(
+            UnaButton(
               leading: const PhosphorIcon(PhosphorIconsRegular.plus),
               onPressed: () {
                 setState(() => _count++);
-                Toaster.of(context).show(Toast(title: Text('Now $_count')));
+                UnaToaster.of(context).show(
+                  UnaToast(title: Text('Now $_count')),
+                );
               },
               child: const Text('Add one'),
             ),
@@ -95,9 +97,9 @@ class _CounterPageState extends State<CounterPage> {
 
 `UnaApp` installs the theme, localizations, the navigator
 (`UnaPageRoute` transitions), the toaster and the overlay layer. A
-screen is a `Scaffold` with an `AppBar`; its content is a `PageContainer`
-(page margins, maximum width) laid out with the gap scale. An app with
-several sections uses `NavigationScaffold`
+screen is a `UnaScaffold` with a `UnaAppBar`; its content is a
+`UnaPageContainer` (page margins, maximum width) laid out with the gap
+scale. An app with several sections uses `UnaNavigationScaffold`
 ([app-structure.md](guides/app-structure.md)).
 
 **To make it look like the example and demo apps, read
@@ -109,21 +111,33 @@ check the result against [mistakes.md](guides/mistakes.md).**
 
 **Names**
 
-- No prefix: `Button`, `Card`, `Theme`, `ThemeData`, `Scaffold`, `AppBar`,
-  `ListTile`, `Chip`, `Switch`, `Dialog`, `Tooltip`. A name that would
-  clash with Flutter's widgets layer has a `Una` prefix: `UnaApp`,
-  `UnaRow`, `UnaColumn`, `UnaPadding`, `UnaForm`,
-  `UnaFormField`, `UnaTable`, `UnaRadioGroup`,
-  `UnaBorder`, `UnaBorderSide`, `UnaDecoration`, `UnaGestureDetector`,
-  `UnaPageRoute`, `UnaLocalizations` (and `UnaMaterial`, in
-  `package:una/material.dart`).
-- Flutter's vocabulary where it exists: `TextField`/`TextFormField` (not
-  Input), `Divider` (not Separator), `ProgressBar`, `SelectOption`,
-  `OtpField`. Components with no Flutter counterpart keep shadcn's name:
-  `Select`, `Sheet`, `Popover`, `Textarea`, `Command`.
-- None of these exist: `Shad*`, `ShadApp`, `LucideIcons`, `Sonner`,
-  `Button.raw` (no component has a `.raw`; `Gap.raw` is an off-scale
-  gap), `ButtonSize.icon`, `TooltipController`,
+- Every component and everything named after it has a `Una` prefix: the
+  widget, its parts, theme, controller, variants and data classes
+  (`UnaButton`, `UnaButtonVariant`, `UnaButtonTheme`, `UnaCard`,
+  `UnaPopoverController`, `UnaSheetDetent`, `UnaSelectOption`, `UnaTab`),
+  the theme types (`UnaTheme`, `UnaThemeData`, `UnaThemeMode`,
+  `UnaColorScheme`, `UnaTextTheme`) and the show functions
+  (`showUnaDialog`, `showUnaSheet`, `showUnaPopover`, `showUnaMenu`,
+  `showUnaActionSheet`). Utilities, tokens and primitives have none:
+  `Gap`, `GapSize`, `Pressable`, `FocusRing`, `Motion`, `Haptics`,
+  `StyleTokens`, `Radii`, `Spacing`, `FormFactor`, `FormFactorBuilder`,
+  `Portal`, `Backdrop`, `ShadowDecoration`, `LiquidGlass`,
+  `LiquidGlassTheme`, `PhosphorIcon`, the named colour schemes
+  (`SlateColorScheme`, `ColorSchemes`). So una's names do not clash with
+  Flutter's widgets layer or with Material's widgets (`UnaCard` and
+  Material's `Card` live side by side without a `hide`); only
+  `InputDecorator` and three value types (`TimeOfDay`, `DateTimeRange`,
+  `DayPeriod`) share a name with Material's.
+- After the prefix, Flutter's vocabulary where it exists:
+  `UnaTextField`/`UnaTextFormField` (not Input), `UnaDivider` (not
+  Separator), `UnaProgressBar`, `UnaOtpField`. Components with no Flutter
+  counterpart keep shadcn's name: `UnaSelect`, `UnaSheet`, `UnaPopover`,
+  `UnaTextarea`, `UnaCommand`.
+- None of these exist: una's names without the prefix (`Button`, `Card`,
+  `ThemeData`, `Theme.of`, `showSheet`; Flutter's own `showDialog` is not
+  una's `showUnaDialog`), `Shad*`, `ShadApp`, `LucideIcons`, `Sonner`,
+  `UnaButton.raw` (no component has a `.raw`; `Gap.raw` is an off-scale
+  gap), `UnaButtonSize.icon`, `TooltipController`,
   `HoverStrategies`, `EntranceEffect`, `flutter_animate` effects; the
   styles `StyleTokens.una`/`nova`/`maia`/`lyra` (now `fluid`/`crisp`/
   `pebble`/`sharp`) and `vega`/`mira`/`luma`/`sera`/`rhea`; the schemes
@@ -139,7 +153,7 @@ check the result against [mistakes.md](guides/mistakes.md).**
   text editing). See [forms.md](guides/forms.md).
 - Open state is `open`, `initiallyOpen`, `onOpenChanged`; controllers have
   `isOpen`, `open()`, `close()`, `toggle()`, `setOpen(bool)`. One
-  `PopoverController` drives popovers, menus, tooltips and selects.
+  `UnaPopoverController` drives popovers, menus, tooltips and selects.
 - `onPressed` on buttons and button-like controls; `onTap` on rows, cards
   and text fields; `onSelected` for picking from a list; `onChanged` for a
   value.
@@ -152,16 +166,17 @@ check the result against [mistakes.md](guides/mistakes.md).**
   (only `UnaRow`/`UnaColumn`, mirroring `Flex`): wrap in a
   `Directionality` and write `start`/`end`.
 - The unnamed constructor takes `variant:`; named constructors are
-  shortcuts (`Button.outline`, `Badge.secondary`, `Dialog.alert`).
-- A button's look is one `style:` object (`ButtonTheme`, `ToggleTheme`
-  for `Toggle`), merged over its variant's theme, not colour or size
-  parameters ([building-blocks.md](guides/building-blocks.md)). `Card`,
-  `Dialog` and `Sheet` likewise: `Card(style: CardTheme(padding: ...))`.
-- **Buttons in an `AppBar` or `SliverAppBar` name no variant**:
-  `IconButton(icon: ..., semanticLabel: ..., onPressed: ...)`. The bar
+  shortcuts (`UnaButton.outline`, `UnaBadge.secondary`, `UnaDialog.alert`).
+- A button's look is one `style:` object (`UnaButtonTheme`, `UnaToggleTheme`
+  for `UnaToggle`), merged over its variant's theme, not colour or size
+  parameters ([building-blocks.md](guides/building-blocks.md)). `UnaCard`,
+  `UnaDialog` and `UnaSheet` likewise:
+  `UnaCard(style: UnaCardTheme(padding: ...))`.
+- **Buttons in a `UnaAppBar` or `UnaSliverAppBar` name no variant**:
+  `UnaIconButton(icon: ..., semanticLabel: ..., onPressed: ...)`. The bar
   picks ghost on its surface, an outline disc over a photo and plain icons
   on Liquid Glass. Elsewhere (cards, toolbars, content) name it:
-  `IconButton.ghost`, `Button.outline`.
+  `UnaIconButton.ghost`, `UnaButton.outline`.
 
 **Look and size come from the theme**
 
@@ -175,16 +190,16 @@ check the result against [mistakes.md](guides/mistakes.md).**
   `.symmetric`, `.only` and `.directional`
   ([layout.md](guides/layout.md)).
 - Never read the window width to pick a size. Branch on
-  `Theme.of(context).formFactor` (or `FormFactorBuilder`) only where the
+  `UnaTheme.of(context).formFactor` (or `FormFactorBuilder`) only where the
   layout *rearranges*; a `LayoutBuilder` decides how many desktop columns
   fit. Never branch on the platform (`Platform.isIOS`, `kIsWeb`).
-- Pages go in a `PageContainer` (margins, maximum width, the bars'
+- Pages go in a `UnaPageContainer` (margins, maximum width, the bars'
   insets); a screen never pads itself by a bar's height. Read a gap as a
   number with `theme.layoutTheme.gap(GapSize.md)`.
 - Icons: `PhosphorIcon(PhosphorIconsRegular.x)`, with no `size` inside a
   component (the component hands the size down); `PhosphorIconsFill.x` for
   the selected state. An icon-only control needs a `semanticLabel`.
-- Panels are `Card`, `ListSection`, `Surface` or `Glass`
+- Panels are `UnaCard`, `UnaListSection`, `UnaSurface` or `UnaGlass`
   ([surfaces.md](guides/surfaces.md)), never a `Container` with a colour
   and a shadow. Outer shadows go through `ShadowDecoration.box`, not
   `BoxDecoration.boxShadow`.
@@ -206,8 +221,8 @@ check the result against [mistakes.md](guides/mistakes.md).**
 
 **Performance** ([performance.md](guides/performance.md))
 
-- Few backdrop filters: `Glass(frosted: false)` inside scrolling content.
-  A feed is a lazy list. Build themes once; no `ThemeData(...)` or
+- Few backdrop filters: `UnaGlass(frosted: false)` inside scrolling content.
+  A feed is a lazy list. Build themes once; no `UnaThemeData(...)` or
   `copyWith` in a hot `build`. Never `GoogleFonts.getFont` or
   `GoogleFonts.asMap`.
 
@@ -218,19 +233,19 @@ check the result against [mistakes.md](guides/mistakes.md).**
 | [installation.md](guides/installation.md) | Adding the package, `UnaApp`, localizations, a first screen. |
 | [recipes.md](guides/recipes.md) | Finished screens in the demo apps' idiom: what a finished screen does, app root, shell, page header, content card, summary strip, settings, two arrangements, empty/loading/error states, a pushed detail page. |
 | [mistakes.md](guides/mistakes.md) | Wrong-and-right pairs for what compiles but looks or behaves off: imports and names, spacing and size, colour and type, bars, glass and motion, behaviour. |
-| [app-structure.md](guides/app-structure.md) | `Scaffold` slots and insets, `AppBar`, buttons in bars, `SliverAppBar` (large, cover pictures), `NavigationScaffold`, `SidebarScaffold`, `ListDetailLayout`, routes and back gestures, tabs and segments, insets for floating things. |
+| [app-structure.md](guides/app-structure.md) | `UnaScaffold` slots and insets, `UnaAppBar`, buttons in bars, `UnaSliverAppBar` (large, cover pictures), `UnaNavigationScaffold`, `UnaSidebarScaffold`, `UnaListDetailLayout`, routes and back gestures, tabs and segments, insets for floating things. |
 | [form-factors.md](guides/form-factors.md) | Desktop and phone metrics, how the form factor is chosen, `FormFactorBuilder`, `withFormFactor`, breakpoints. |
-| [layout.md](guides/layout.md) | The gap scale, `UnaRow`/`UnaColumn`, `Gap`, the layout theme, `PageContainer` and page margins, edge-to-edge strips, columns that fit, inside a card (sections, form actions), spacing steps, `UnaPadding`. |
-| [theming.md](guides/theming.md) | Which colour token to use, the seven colour schemes, `applyAccent`, `ColorScheme.fromSeed`, `copyWith`, component themes, radius, menus, focus rings, Material interop. |
+| [layout.md](guides/layout.md) | The gap scale, `UnaRow`/`UnaColumn`, `Gap`, the layout theme, `UnaPageContainer` and page margins, edge-to-edge strips, columns that fit, inside a card (sections, form actions), spacing steps, `UnaPadding`. |
+| [theming.md](guides/theming.md) | Which colour token to use, the seven colour schemes, `applyAccent`, `UnaColorScheme.fromSeed`, `copyWith`, component themes, radius, menus, focus rings, Material interop. |
 | [styles.md](guides/styles.md) | The four styles, picking one at runtime, custom styles, translucency tokens, spacing, motion and icons. |
 | [typography.md](guides/typography.md) | Text roles, weights, fonts, Google Fonts, your own text styles, text case. |
 | [icons.md](guides/icons.md) | Phosphor classes, `PhosphorIcon` and optical weight, selected states, duotone, sizing, direction, other icon sets. |
-| [surfaces.md](guides/surfaces.md) | Choosing a panel; `Card`, `Surface`, `Glass`, `Backdrop`, `ShadowDecoration`, building your own. |
+| [surfaces.md](guides/surfaces.md) | Choosing a panel; `UnaCard`, `UnaSurface`, `UnaGlass`, `Backdrop`, `ShadowDecoration`, building your own. |
 | [liquid-glass.md](guides/liquid-glass.md) | Liquid Glass on iOS and macOS: what app code does (nothing), `LiquidGlassTheme`, per-component overrides, what switches, sizes, the web's solid bar. |
 | [overlays.md](guides/overlays.md) | Popovers, anchors, menus, tooltips, dialogs, sheets and detents, action sheets, toasts, command palette, `Portal`. |
-| [lists.md](guides/lists.md) | `ListTile`, sections, lazy lists, reordering, swipe actions, pull to refresh, tables. |
+| [lists.md](guides/lists.md) | `UnaListTile`, sections, lazy lists, reordering, swipe actions, pull to refresh, tables. |
 | [forms.md](guides/forms.md) | Controlled values, pickers, `UnaForm` and every `*FormField`, text input details. |
-| [board-and-chat.md](guides/board-and-chat.md) | `Board`, `ChatList`, `ChatBubble`, `StreamingText`. |
+| [board-and-chat.md](guides/board-and-chat.md) | `UnaBoard`, `UnaChatList`, `UnaChatBubble`, `UnaStreamingText`. |
 | [motion.md](guides/motion.md) | The `Motion` tokens, what already moves, springs and the motion primitives, rules. |
 | [building-blocks.md](guides/building-blocks.md) | Restyling buttons, `Pressable`, `FocusRing`, `AnimatedFill`, focus helpers, haptics. |
 | [accessibility.md](guides/accessibility.md) | Semantics, keyboard, text scale, right to left, reduced motion, localized strings. |
@@ -245,17 +260,17 @@ a description, then every example's real source. Regenerate with
 **Screens and navigation**
 
 - [Scaffold](components/scaffold.md): the frame of a screen; also
-  `NavigationScaffold` and `DestinationStack`.
+  `UnaNavigationScaffold` and `DestinationStack`.
 - [App Bar](components/app-bar.md), [Sliver App
   Bar](components/sliver-app-bar.md):
   the bar over a page; the one that scrolls and collapses.
 - [Navigation Bar](components/navigation-bar.md) (top and bottom; a
-  rail down the side is `NavigationScaffold`'s `NavigationLayout.rail`),
+  rail down the side is `UnaNavigationScaffold`'s `UnaNavigationLayout.rail`),
   [Navigation Menu](components/navigation-menu.md) (site-style links),
   [Sidebar](components/sidebar.md).
 - [Toolbar](components/toolbar.md): actions along the bottom.
   [Floating Action Button](components/floating-action-button.md).
-  [Back Button](components/back-button.md) (and `CloseButton`).
+  [Back Button](components/back-button.md) (and `UnaCloseButton`).
 - [Page Route](components/page-route.md): `UnaPageRoute`, back
   gestures. [List Detail Layout](components/list-detail-layout.md).
   [Page Container](components/page-container.md): page margins.
@@ -272,7 +287,7 @@ a description, then every example's real source. Regenerate with
 - [Button](components/button.md), [Icon Button](components/icon-button.md),
   [Button Group](components/button-group.md).
 - [Toggle](components/toggle.md), [Toggle Group](components/toggle-group.md),
-  [Chip](components/chip.md) (filters, choices, tags; `ChipGroup`).
+  [Chip](components/chip.md) (filters, choices, tags; `UnaChipGroup`).
 - [Pressable](components/pressable.md): a control of your own.
   [Kbd](components/kbd.md): a key cap.
 
@@ -343,7 +358,7 @@ a description, then every example's real source. Regenerate with
 - [Avatar](components/avatar.md), [Avatar Group](components/avatar-group.md),
   [Badge](components/badge.md) (a static label),
   [Indicator Badge](components/indicator-badge.md) (a count on a corner),
-  [Icon Tile](components/icon-tile.md) (and `StatTile`),
+  [Icon Tile](components/icon-tile.md) (and `UnaStatTile`),
   [Reveal Image](components/reveal-image.md) (a picture that develops in
   as it loads).
 - [Alert](components/alert.md), [Empty](components/empty.md) (empty,
@@ -357,17 +372,17 @@ a description, then every example's real source. Regenerate with
 
 **Data**
 
-- [Charts](components/charts.md): `LineChart`, `BarChart`, `DonutChart`,
-  `Sparkline` and `ChartLegend`, in the scheme's `chart1`…`chart5`
-  (`ThemeData(chartPalette:)`).
+- [Charts](components/charts.md): `UnaLineChart`, `UnaBarChart`,
+  `UnaDonutChart`, `UnaSparkline` and `UnaChartLegend`, in the scheme's
+  `chart1`…`chart5` (`UnaThemeData(chartPalette:)`).
 
 ## Testing una widgets
 
-- Wrap a widget under test in a `UnaApp` (or a `Theme` with a
-  `ThemeData`). A narrow test window gives the phone form factor; pass
+- Wrap a widget under test in a `UnaApp` (or a `UnaTheme` with a
+  `UnaThemeData`). A narrow test window gives the phone form factor; pass
   `formFactor:` to pin one.
-- `pumpAndSettle` never returns while a `Spinner` or `Skeleton` is on
-  screen, or while `StreamingText` is still streaming: pump fixed frames.
+- `pumpAndSettle` never returns while a `UnaSpinner` or `UnaSkeleton` is on
+  screen, or while `UnaStreamingText` is still streaming: pump fixed frames.
   After a state change, pump the fade (200 ms) or the spring (400 ms)
   before reading a colour or position.
 - An overlay's entrance starts a frame or two after it opens and takes
@@ -383,10 +398,10 @@ a description, then every example's real source. Regenerate with
   `lucide_icons_flutter`.
 - From
   [two_dimensional_scrollables](https://pub.dev/packages/two_dimensional_scrollables):
-  the span and cell types `UnaTable` builds on (`TableSpan`,
-  `TableViewCell`, `TableVicinity`, ...).
+  the span and cell types `UnaTable` builds on (`TableSpan`, `TableViewCell`,
+  `TableVicinity`, ...).
 - From [intl](https://pub.dev/packages/intl): `DateFormat` and
   `NumberFormat`, used by the calendar, date pickers and pagination.
 
 Text fonts are not bundled: text uses the platform font until a
-`TextTheme` names one ([typography.md](guides/typography.md)).
+`UnaTextTheme` names one ([typography.md](guides/typography.md)).

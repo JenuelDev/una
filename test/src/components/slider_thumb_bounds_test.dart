@@ -12,7 +12,7 @@ import '../../una_harness.dart';
 /// and can be taken hold of anywhere.
 void main() {
   double thumbRadius(WidgetTester tester, Finder control) =>
-      Theme.of(tester.element(control)).sliderTheme.thumbRadius ?? 10;
+      UnaTheme.of(tester.element(control)).sliderTheme.thumbRadius ?? 10;
 
   Finder thumbs() => find.byWidgetPredicate(
     (widget) =>
@@ -47,14 +47,14 @@ void main() {
         tester,
         host(
           StatefulBuilder(
-            builder: (context, setState) => Slider(
+            builder: (context, setState) => UnaSlider(
               value: value,
               onChanged: (v) => setState(() => value = v),
             ),
           ),
         ),
       );
-      final slider = find.byType(Slider);
+      final slider = find.byType(UnaSlider);
       final rect = tester.getRect(slider);
       final thumb = tester.getRect(thumbs());
       expect(thumb.left, greaterThanOrEqualTo(rect.left - .01));
@@ -84,14 +84,14 @@ void main() {
       tester,
       host(
         StatefulBuilder(
-          builder: (context, setState) => RangeSlider(
+          builder: (context, setState) => UnaRangeSlider(
             values: values,
             onChanged: (v) => setState(() => values = v),
           ),
         ),
       ),
     );
-    final slider = find.byType(RangeSlider);
+    final slider = find.byType(UnaRangeSlider);
     final rect = tester.getRect(slider);
     final travel = rect.width - 2 * thumbRadius(tester, slider);
     final low = tester.getRect(thumbs().first);
@@ -120,14 +120,14 @@ void main() {
       tester,
       host(
         StatefulBuilder(
-          builder: (context, setState) => Slider(
+          builder: (context, setState) => UnaSlider(
             value: value,
             onChanged: (v) => setState(() => value = v),
           ),
         ),
       ),
     );
-    final slider = find.byType(Slider);
+    final slider = find.byType(UnaSlider);
     final rect = tester.getRect(slider);
     final r = thumbRadius(tester, slider);
     final travel = rect.width - 2 * r;
@@ -144,7 +144,7 @@ void main() {
       tester,
       host(
         StatefulBuilder(
-          builder: (context, setState) => ColorPicker(
+          builder: (context, setState) => UnaColorPicker(
             value: color,
             onChanged: (v) => setState(() => color = v),
           ),
@@ -154,7 +154,7 @@ void main() {
     final area = tester.getRect(
       find.bySemanticsLabel('Saturation and brightness'),
     );
-    final r = thumbRadius(tester, find.byType(ColorPicker));
+    final r = thumbRadius(tester, find.byType(UnaColorPicker));
     // White is the top-left corner: no saturation, full brightness.
     final thumb = tester.getRect(thumbs().first);
     expect(thumb.topLeft, offsetMoreOrLessEquals(area.topLeft));

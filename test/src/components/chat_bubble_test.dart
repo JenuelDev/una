@@ -8,7 +8,7 @@ import '../../una_harness.dart';
 void main() {
   /// The bubble's own box.
   Finder bubbleBox([Finder? bubble]) => find.descendant(
-    of: bubble ?? find.byType(ChatBubble),
+    of: bubble ?? find.byType(UnaChatBubble),
     matching: find.byType(Container),
   );
 
@@ -25,10 +25,10 @@ void main() {
     );
   }
 
-  group('ChatBubbleTheme', () {
+  group('UnaChatBubbleTheme', () {
     test('is fed by the style and the scheme', () {
-      final light = ThemeData();
-      final dark = ThemeData(brightness: Brightness.dark);
+      final light = UnaThemeData();
+      final dark = UnaThemeData(brightness: Brightness.dark);
       final bubble = light.chatBubbleTheme;
 
       expect(bubble.radius, 18);
@@ -58,13 +58,13 @@ void main() {
 
     test('the two sides of a conversation never share a fill', () {
       for (final brightness in Brightness.values) {
-        final bubble = ThemeData(brightness: brightness).chatBubbleTheme;
+        final bubble = UnaThemeData(brightness: brightness).chatBubbleTheme;
         expect(bubble.incomingColor, isNot(bubble.outgoingColor));
       }
     });
   });
 
-  group('ChatBubble layout', () {
+  group('UnaChatBubble layout', () {
     testWidgets('renders in both form factors and text directions', (
       tester,
     ) async {
@@ -73,13 +73,13 @@ void main() {
         (layout) => ListView(
           padding: const EdgeInsets.all(16),
           children: const [
-            ChatBubble(child: Text('Hi')),
-            ChatBubble(
-              direction: ChatBubbleDirection.outgoing,
+            UnaChatBubble(child: Text('Hi')),
+            UnaChatBubble(
+              direction: UnaChatBubbleDirection.outgoing,
               child: Text('Hello there, how is the deck coming along today?'),
             ),
-            ChatBubble(showTail: false, child: Text('One')),
-            ChatBubble(child: TypingIndicator()),
+            UnaChatBubble(showTail: false, child: Text('One')),
+            UnaChatBubble(child: UnaTypingIndicator()),
           ],
         ),
       );
@@ -92,10 +92,10 @@ void main() {
         await pumpUna(
           tester,
           conversation(const [
-            ChatBubble(key: Key('in'), child: Text('Hi')),
-            ChatBubble(
+            UnaChatBubble(key: Key('in'), child: Text('Hi')),
+            UnaChatBubble(
               key: Key('out'),
-              direction: ChatBubbleDirection.outgoing,
+              direction: UnaChatBubbleDirection.outgoing,
               child: Text('Yo'),
             ),
           ]),
@@ -124,7 +124,7 @@ void main() {
     testWidgets('a short message hugs its text', (tester) async {
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(child: Text('Hi'))]),
+        conversation(const [UnaChatBubble(child: Text('Hi'))]),
       );
       final text = tester.getSize(find.text('Hi'));
       final box = tester.getSize(bubbleBox());
@@ -138,11 +138,11 @@ void main() {
     testWidgets("a long message wraps at the theme's share of the width", (
       tester,
     ) async {
-      for (final direction in ChatBubbleDirection.values) {
+      for (final direction in UnaChatBubbleDirection.values) {
         await pumpUna(
           tester,
           conversation([
-            ChatBubble(
+            UnaChatBubble(
               direction: direction,
               child: const Text(
                 'A long message that has to wrap on to several lines because '
@@ -164,15 +164,15 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(
+          UnaChatBubble(
             child: Text(
               'A long message that has to wrap on to several lines because '
               'it is far wider than the bubble is allowed to grow',
             ),
           ),
         ]),
-        theme: ThemeData(
-          chatBubbleTheme: const ChatBubbleTheme(maxWidthFactor: .5),
+        theme: UnaThemeData(
+          chatBubbleTheme: const UnaChatBubbleTheme(maxWidthFactor: .5),
         ),
       );
       expect(tester.getSize(bubbleBox()).width, lessThanOrEqualTo(200));
@@ -187,7 +187,7 @@ void main() {
       // Narrower than the theme's 78% of 400…
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(maxWidth: 180, child: message)]),
+        conversation(const [UnaChatBubble(maxWidth: 180, child: message)]),
       );
       expect(tester.takeException(), isNull);
       final narrow = tester.getSize(bubbleBox());
@@ -197,7 +197,7 @@ void main() {
       // …and wider than it.
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(maxWidth: 380, child: message)]),
+        conversation(const [UnaChatBubble(maxWidth: 380, child: message)]),
       );
       final wide = tester.getSize(bubbleBox());
       expect(wide.width, greaterThan(312));
@@ -207,9 +207,9 @@ void main() {
       // It wins over a theme override too.
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(maxWidth: 380, child: message)]),
-        theme: ThemeData(
-          chatBubbleTheme: const ChatBubbleTheme(maxWidthFactor: .3),
+        conversation(const [UnaChatBubble(maxWidth: 380, child: message)]),
+        theme: UnaThemeData(
+          chatBubbleTheme: const UnaChatBubbleTheme(maxWidthFactor: .3),
         ),
       );
       expect(tester.getSize(bubbleBox()).width, greaterThan(312));
@@ -219,7 +219,7 @@ void main() {
       // A short message still hugs its text…
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(maxWidth: 300, child: Text('Hi'))]),
+        conversation(const [UnaChatBubble(maxWidth: 300, child: Text('Hi'))]),
       );
       expect(
         tester.getSize(bubbleBox()).width,
@@ -231,7 +231,7 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(
+          UnaChatBubble(
             maxWidth: 1000,
             child: Text(
               'A long message that has to wrap on to several lines because '
@@ -247,14 +247,14 @@ void main() {
 
     testWidgets('lays out with unbounded width: the bubble is as wide as its '
         'message', (tester) async {
-      for (final direction in ChatBubbleDirection.values) {
+      for (final direction in UnaChatBubbleDirection.values) {
         await pumpUna(
           tester,
           Align(
             alignment: Alignment.topLeft,
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              child: ChatBubble(
+              child: UnaChatBubble(
                 direction: direction,
                 child: const SizedBox(width: 500, height: 30),
               ),
@@ -264,7 +264,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: direction.name);
         // No share of an infinite width to take: the content sets it.
         expect(tester.getSize(bubbleBox()), const Size(528, 50));
-        expect(tester.getSize(find.byType(ChatBubble)), const Size(528, 50));
+        expect(tester.getSize(find.byType(UnaChatBubble)), const Size(528, 50));
       }
     });
 
@@ -277,7 +277,7 @@ void main() {
           alignment: Alignment.topLeft,
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: ChatBubble(
+            child: UnaChatBubble(
               maxWidth: 200,
               child: Text(
                 'A long message that has to wrap on to several lines because '
@@ -294,7 +294,7 @@ void main() {
     });
 
     testWidgets('hugs its message in a parent of fixed height', (tester) async {
-      for (final direction in ChatBubbleDirection.values) {
+      for (final direction in UnaChatBubbleDirection.values) {
         await pumpUna(
           tester,
           Align(
@@ -302,7 +302,10 @@ void main() {
             child: SizedBox(
               width: 400,
               height: 300,
-              child: ChatBubble(direction: direction, child: const Text('Hi')),
+              child: UnaChatBubble(
+                direction: direction,
+                child: const Text('Hi'),
+              ),
             ),
           ),
         );
@@ -312,10 +315,10 @@ void main() {
         expect(box.height, text.height + 20, reason: direction.name);
         expect(box.width, text.width + 28, reason: direction.name);
         // It keeps its side.
-        final parent = tester.getRect(find.byType(ChatBubble));
+        final parent = tester.getRect(find.byType(UnaChatBubble));
         expect(
-          direction == ChatBubbleDirection.outgoing ? box.right : box.left,
-          direction == ChatBubbleDirection.outgoing
+          direction == UnaChatBubbleDirection.outgoing ? box.right : box.left,
+          direction == UnaChatBubbleDirection.outgoing
               ? parent.right
               : parent.left,
         );
@@ -336,7 +339,7 @@ void main() {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(width: 40),
-                Expanded(child: ChatBubble(child: Text('Hi'))),
+                Expanded(child: UnaChatBubble(child: Text('Hi'))),
               ],
             ),
           ),
@@ -353,14 +356,14 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(child: Text('Hi')),
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(child: Text('Hi')),
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: Text('Hello'),
           ),
         ]),
       );
-      for (final bubble in find.byType(ChatBubble).evaluate()) {
+      for (final bubble in find.byType(UnaChatBubble).evaluate()) {
         final box = find.descendant(
           of: find.byWidget(bubble.widget),
           matching: find.byType(Container),
@@ -375,7 +378,7 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(
+          UnaChatBubble(
             padding: EdgeInsets.all(2),
             child: SizedBox(width: 50, height: 30),
           ),
@@ -388,8 +391,8 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: SizedBox(width: 120, height: 80),
           ),
         ]),
@@ -398,7 +401,7 @@ void main() {
     });
   });
 
-  group('ChatBubble shape', () {
+  group('UnaChatBubble shape', () {
     BorderRadius radiusOf(WidgetTester tester, TextDirection direction) =>
         decorationOf(tester).borderRadius!.resolve(direction);
 
@@ -407,7 +410,7 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(child: Text('Hi'))]),
+        conversation(const [UnaChatBubble(child: Text('Hi'))]),
       );
       final radius = radiusOf(tester, TextDirection.ltr);
       expect(radius.topLeft, const Radius.circular(18));
@@ -422,8 +425,8 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: Text('Hi'),
           ),
         ]),
@@ -441,10 +444,10 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(key: Key('in'), child: Text('Hi')),
-          ChatBubble(
+          UnaChatBubble(key: Key('in'), child: Text('Hi')),
+          UnaChatBubble(
             key: Key('out'),
-            direction: ChatBubbleDirection.outgoing,
+            direction: UnaChatBubbleDirection.outgoing,
             child: Text('Yo'),
           ),
         ]),
@@ -466,11 +469,11 @@ void main() {
     });
 
     testWidgets('showTail: false rounds every corner', (tester) async {
-      for (final direction in ChatBubbleDirection.values) {
+      for (final direction in UnaChatBubbleDirection.values) {
         await pumpUna(
           tester,
           conversation([
-            ChatBubble(
+            UnaChatBubble(
               direction: direction,
               showTail: false,
               child: const Text('Hi'),
@@ -487,9 +490,9 @@ void main() {
     testWidgets('radius and tail follow the theme', (tester) async {
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(child: Text('Hi'))]),
-        theme: ThemeData(
-          chatBubbleTheme: const ChatBubbleTheme(radius: 12, tailRadius: 2),
+        conversation(const [UnaChatBubble(child: Text('Hi'))]),
+        theme: UnaThemeData(
+          chatBubbleTheme: const UnaChatBubbleTheme(radius: 12, tailRadius: 2),
         ),
       );
       final radius = radiusOf(tester, TextDirection.ltr);
@@ -498,21 +501,21 @@ void main() {
     });
   });
 
-  group('ChatBubble colours', () {
+  group('UnaChatBubble colours', () {
     testWidgets('each direction takes its fill and text colour from the '
         'theme', (tester) async {
       for (final brightness in Brightness.values) {
         await pumpUna(
           tester,
           conversation(const [
-            ChatBubble(key: Key('in'), child: Text('In')),
-            ChatBubble(
+            UnaChatBubble(key: Key('in'), child: Text('In')),
+            UnaChatBubble(
               key: Key('out'),
-              direction: ChatBubbleDirection.outgoing,
+              direction: UnaChatBubbleDirection.outgoing,
               child: Text('Out'),
             ),
           ]),
-          theme: ThemeData(brightness: brightness),
+          theme: UnaThemeData(brightness: brightness),
         );
         final theme = themeOf(tester, find.byKey(const Key('in')));
         final bubble = theme.chatBubbleTheme;
@@ -539,11 +542,11 @@ void main() {
     });
 
     testWidgets('the direction changes the resolved colours', (tester) async {
-      Future<(Color?, Color?)> resolve(ChatBubbleDirection direction) async {
+      Future<(Color?, Color?)> resolve(UnaChatBubbleDirection direction) async {
         await pumpUna(
           tester,
           conversation([
-            ChatBubble(direction: direction, child: const Text('Hi')),
+            UnaChatBubble(direction: direction, child: const Text('Hi')),
           ]),
         );
         return (
@@ -552,8 +555,8 @@ void main() {
         );
       }
 
-      final incoming = await resolve(ChatBubbleDirection.incoming);
-      final outgoing = await resolve(ChatBubbleDirection.outgoing);
+      final incoming = await resolve(UnaChatBubbleDirection.incoming);
+      final outgoing = await resolve(UnaChatBubbleDirection.outgoing);
       expect(outgoing.$1, isNot(incoming.$1));
       expect(outgoing.$2, isNot(incoming.$2));
     });
@@ -561,7 +564,7 @@ void main() {
     testWidgets('the message is set in the bubble text style', (tester) async {
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(child: Text('Hi'))]),
+        conversation(const [UnaChatBubble(child: Text('Hi'))]),
       );
       final style = DefaultTextStyle.of(tester.element(find.text('Hi'))).style;
       expect(style.fontSize, 15);
@@ -572,13 +575,13 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: Icon(PhosphorIconsRegular.check),
           ),
         ]),
       );
-      final theme = themeOf(tester, find.byType(ChatBubble));
+      final theme = themeOf(tester, find.byType(UnaChatBubble));
       expect(
         IconTheme.of(tester.element(find.byType(Icon))).color,
         theme.colorScheme.tintForeground,
@@ -594,7 +597,7 @@ void main() {
       await pumpUna(
         tester,
         conversation([
-          ChatBubble(
+          UnaChatBubble(
             color: fill,
             foregroundColor: text,
             border: border,
@@ -615,7 +618,7 @@ void main() {
     });
   });
 
-  group('ChatBubble size', () {
+  group('UnaChatBubble size', () {
     late StateSetter rebuild;
     var text = 'Short';
     var typing = false;
@@ -627,17 +630,17 @@ void main() {
       animate = true;
     });
 
-    Widget host(ChatBubbleDirection direction) => Align(
+    Widget host(UnaChatBubbleDirection direction) => Align(
       alignment: Alignment.topCenter,
       child: SizedBox(
         width: 300,
         child: StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return ChatBubble(
+            return UnaChatBubble(
               direction: direction,
               animateSize: animate,
-              child: typing ? const TypingIndicator() : Text(text),
+              child: typing ? const UnaTypingIndicator() : Text(text),
             );
           },
         ),
@@ -647,7 +650,7 @@ void main() {
     Rect box(WidgetTester tester) => tester.getRect(
       find
           .descendant(
-            of: find.byType(ChatBubble),
+            of: find.byType(UnaChatBubble),
             matching: find.byType(DecoratedBox),
           )
           .first,
@@ -660,7 +663,7 @@ void main() {
     testWidgets('follows its content on a spring, tail corner in place', (
       tester,
     ) async {
-      for (final direction in ChatBubbleDirection.values) {
+      for (final direction in UnaChatBubbleDirection.values) {
         text = 'Short';
         await pumpUna(tester, host(direction));
         final before = box(tester);
@@ -678,7 +681,7 @@ void main() {
           expect(rect.height, greaterThanOrEqualTo(last.height - 1e-6));
           // The bubble stays against its side, and under its top edge.
           expect(rect.top, before.top);
-          if (direction == ChatBubbleDirection.outgoing) {
+          if (direction == UnaChatBubbleDirection.outgoing) {
             expect(rect.right, closeTo(before.right, 1e-6));
           } else {
             expect(rect.left, before.left);
@@ -697,7 +700,7 @@ void main() {
       tester,
     ) async {
       typing = true;
-      await pumpUna(tester, host(ChatBubbleDirection.incoming));
+      await pumpUna(tester, host(UnaChatBubbleDirection.incoming));
       final dots = box(tester);
       rebuild(() {
         typing = false;
@@ -722,7 +725,7 @@ void main() {
       tester,
     ) async {
       animate = false;
-      await pumpUna(tester, host(ChatBubbleDirection.incoming));
+      await pumpUna(tester, host(UnaChatBubbleDirection.incoming));
       final before = box(tester);
       rebuild(() => text = long);
       await tester.pump();
@@ -734,7 +737,7 @@ void main() {
         tester,
         MediaQuery(
           data: const MediaQueryData(disableAnimations: true),
-          child: host(ChatBubbleDirection.incoming),
+          child: host(UnaChatBubbleDirection.incoming),
         ),
       );
       rebuild(() => text = long);
@@ -754,7 +757,7 @@ void main() {
               rebuild = setState;
               return SizedBox(
                 width: width,
-                child: const ChatBubble(child: Text(long)),
+                child: const UnaChatBubble(child: Text(long)),
               );
             },
           ),
@@ -768,24 +771,24 @@ void main() {
     });
 
     test('sizeSpring is left to the motion unless a theme sets it', () {
-      expect(ThemeData().chatBubbleTheme.sizeSpring, isNull);
+      expect(UnaThemeData().chatBubbleTheme.sizeSpring, isNull);
       const spring = MotionSpring(duration: Duration(milliseconds: 500));
       expect(
-        ThemeData(
-          chatBubbleTheme: const ChatBubbleTheme(sizeSpring: spring),
+        UnaThemeData(
+          chatBubbleTheme: const UnaChatBubbleTheme(sizeSpring: spring),
         ).chatBubbleTheme.sizeSpring,
         spring,
       );
     });
   });
 
-  group('TypingIndicator', () {
+  group('UnaTypingIndicator', () {
     // The dots are painted, not built: a frame of them rebuilds nothing.
     // Their colours, as painted now.
     List<Color> dots(WidgetTester tester) {
       final paint = tester.renderObject(
         find.descendant(
-          of: find.byType(TypingIndicator),
+          of: find.byType(UnaTypingIndicator),
           matching: find.byType(CustomPaint),
         ),
       );
@@ -799,8 +802,8 @@ void main() {
     }
 
     testWidgets('is three round dots in the muted foreground', (tester) async {
-      await pumpUna(tester, const Center(child: TypingIndicator()));
-      final theme = themeOf(tester, find.byType(TypingIndicator));
+      await pumpUna(tester, const Center(child: UnaTypingIndicator()));
+      final theme = themeOf(tester, find.byType(UnaTypingIndicator));
 
       expect(dots(tester), hasLength(3));
       for (final dot in dots(tester)) {
@@ -811,7 +814,7 @@ void main() {
         );
       }
       // Three 6px dots with 3.6px between them.
-      final size = tester.getSize(find.byType(TypingIndicator));
+      final size = tester.getSize(find.byType(UnaTypingIndicator));
       expect(size.height, 6);
       expect(size.width, closeTo(6 * 3 + 3.6 * 2, 1e-6));
     });
@@ -820,9 +823,9 @@ void main() {
       const colour = Color(0xff336699);
       await pumpUna(
         tester,
-        const Center(child: TypingIndicator(dotSize: 10, color: colour)),
+        const Center(child: UnaTypingIndicator(dotSize: 10, color: colour)),
       );
-      final size = tester.getSize(find.byType(TypingIndicator));
+      final size = tester.getSize(find.byType(UnaTypingIndicator));
       expect(size.height, 10);
       expect(size.width, closeTo(10 * 3 + 6 * 2, 1e-6));
       expect(dots(tester), hasLength(3));
@@ -834,7 +837,7 @@ void main() {
     testWidgets('the dots pulse one after another, never fully fading', (
       tester,
     ) async {
-      await pumpUna(tester, const Center(child: TypingIndicator()));
+      await pumpUna(tester, const Center(child: UnaTypingIndicator()));
 
       // Fixed frames across one 1.2s cycle: `pumpAndSettle` would never
       // return.
@@ -845,7 +848,7 @@ void main() {
       }
       final muted = themeOf(
         tester,
-        find.byType(TypingIndicator),
+        find.byType(UnaTypingIndicator),
       ).colorScheme.mutedForeground.a;
 
       for (var dot = 0; dot < 3; dot++) {
@@ -868,7 +871,7 @@ void main() {
         isTrue,
       );
       // The size never changes, so nothing around it reflows.
-      expect(tester.getSize(find.byType(TypingIndicator)).height, 6);
+      expect(tester.getSize(find.byType(UnaTypingIndicator)).height, 6);
     });
 
     testWidgets('a frame of it builds nothing and paints only the dots', (
@@ -880,7 +883,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: ChatBubble(child: TypingIndicator()),
+          child: UnaChatBubble(child: UnaTypingIndicator()),
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
@@ -905,7 +908,7 @@ void main() {
     });
 
     testWidgets('keeps a frame scheduled while it animates', (tester) async {
-      await pumpUna(tester, const Center(child: TypingIndicator()));
+      await pumpUna(tester, const Center(child: UnaTypingIndicator()));
       await tester.pump(const Duration(milliseconds: 100));
       expect(tester.binding.hasScheduledFrame, isTrue);
     });
@@ -915,7 +918,7 @@ void main() {
         tester,
         const MediaQuery(
           data: MediaQueryData(disableAnimations: true),
-          child: Center(child: TypingIndicator()),
+          child: Center(child: UnaTypingIndicator()),
         ),
       );
       final before = [for (final dot in dots(tester)) dot.a];
@@ -930,7 +933,7 @@ void main() {
     testWidgets('starts again when animations are re-enabled', (tester) async {
       Widget build({required bool disabled}) => MediaQuery(
         data: MediaQueryData(disableAnimations: disabled),
-        child: const Center(child: TypingIndicator()),
+        child: const Center(child: UnaTypingIndicator()),
       );
       await pumpUna(tester, build(disabled: true));
       await pumpUna(tester, build(disabled: false));
@@ -941,7 +944,7 @@ void main() {
 
     testWidgets('is announced as typing', (tester) async {
       final handle = tester.ensureSemantics();
-      await pumpUna(tester, const Center(child: TypingIndicator()));
+      await pumpUna(tester, const Center(child: UnaTypingIndicator()));
       expect(find.bySemanticsLabel('Typing'), findsOneWidget);
       handle.dispose();
     });
@@ -950,12 +953,14 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpUna(
         tester,
-        const Center(child: TypingIndicator(semanticLabel: 'Omar is typing')),
+        const Center(
+          child: UnaTypingIndicator(semanticLabel: 'Omar is typing'),
+        ),
       );
       expect(find.bySemanticsLabel('Omar is typing'), findsOneWidget);
       expect(find.bySemanticsLabel('Typing'), findsNothing);
       // Without one, the localised "Typing" is read.
-      expect(const TypingIndicator().semanticLabel, isNull);
+      expect(const UnaTypingIndicator().semanticLabel, isNull);
       // The label is still there half a cycle later: it is not rebuilt
       // away by the animation.
       await tester.pump(const Duration(milliseconds: 600));
@@ -968,7 +973,9 @@ void main() {
       await pumpUna(
         tester,
         conversation(const [
-          ChatBubble(child: TypingIndicator(semanticLabel: 'Omar is typing')),
+          UnaChatBubble(
+            child: UnaTypingIndicator(semanticLabel: 'Omar is typing'),
+          ),
         ]),
       );
       expect(find.bySemanticsLabel('Omar is typing'), findsOneWidget);
@@ -976,20 +983,20 @@ void main() {
     });
 
     testWidgets('stops ticking when it leaves the tree', (tester) async {
-      await pumpUna(tester, const Center(child: TypingIndicator()));
+      await pumpUna(tester, const Center(child: UnaTypingIndicator()));
       await tester.pump(const Duration(milliseconds: 100));
 
       await pumpUna(tester, const SizedBox.shrink());
       // A leaked ticker would fail the test on teardown; this makes the
       // intent explicit.
-      expect(find.byType(TypingIndicator), findsNothing);
+      expect(find.byType(UnaTypingIndicator), findsNothing);
       expect(tester.binding.hasScheduledFrame, isFalse);
     });
 
     testWidgets('sits in an incoming bubble', (tester) async {
       await pumpUna(
         tester,
-        conversation(const [ChatBubble(child: TypingIndicator())]),
+        conversation(const [UnaChatBubble(child: UnaTypingIndicator())]),
       );
       expect(tester.takeException(), isNull);
       // `.first`: the dots are containers too.

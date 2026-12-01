@@ -27,9 +27,9 @@ import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// What a [Toast] is about. It decides the icon the toast leads with; the
+/// What a [UnaToast] is about. It decides the icon the toast leads with; the
 /// surface is the same for all of them.
-enum ToastVariant {
+enum UnaToastVariant {
   /// A plain message, with no icon.
   neutral,
 
@@ -46,26 +46,26 @@ enum ToastVariant {
 
   /// Something is in progress: a spinner. A loading toast stays until it is
   /// dismissed or, more usually, replaced with its result through
-  /// `ToasterState.update`.
+  /// `UnaToasterState.update`.
   loading,
 }
 
 /// A short message that floats over the app and leaves by itself: "Saved",
 /// "Invitation sent", "Could not connect".
 ///
-/// Show one through the app's [Toaster]:
+/// Show one through the app's [UnaToaster]:
 ///
 /// ```dart
-/// Toaster.of(context).show(
-///   const Toast(
-///     variant: ToastVariant.success,
+/// UnaToaster.of(context).show(
+///   const UnaToast(
+///     variant: UnaToastVariant.success,
 ///     title: Text('Changes saved'),
 ///   ),
 /// );
 /// ```
 ///
 /// A toast is a floating surface like a popover — glass in a style whose
-/// popovers are — and takes its look from `ThemeData.toastTheme`. On a
+/// popovers are — and takes its look from `UnaThemeData.toastTheme`. On a
 /// desktop it sits in the bottom end corner, on a phone it spans the bottom
 /// of the page; either way it is swiped away (with a finger, a mouse or a
 /// trackpad) and has no close button.
@@ -73,24 +73,24 @@ enum ToastVariant {
 /// The widget is also usable on its own, as a picture of a toast in a
 /// settings page or a design review; it is then as wide as its parent lets
 /// it be, up to the toaster theme's width.
-class Toast extends StatelessWidget {
+class UnaToast extends StatelessWidget {
   /// Creates a toast.
-  const Toast({
+  const UnaToast({
     super.key,
     this.id,
     this.title,
     this.description,
     this.leading,
     this.action,
-    this.variant = ToastVariant.neutral,
+    this.variant = UnaToastVariant.neutral,
     this.duration,
     this.dismissible = true,
     this.onDismissed,
   });
 
-  /// What identifies the toast in its [Toaster]. Showing a toast with the
+  /// What identifies the toast in its [UnaToaster]. Showing a toast with the
   /// id of one already on screen replaces that one in place. Null gives it
-  /// a new identity, which `ToasterState.show` returns.
+  /// a new identity, which `UnaToasterState.show` returns.
   final Object? id;
 
   /// The message, usually a `Text`.
@@ -102,17 +102,17 @@ class Toast extends StatelessWidget {
   /// What the toast leads with, in place of its [variant]'s icon.
   final Widget? leading;
 
-  /// A control at the end of the toast, usually a small outline `Button`:
+  /// A control at the end of the toast, usually a small outline `UnaButton`:
   /// "Undo", "Retry". Pressing it does not dismiss the toast by itself.
   final Widget? action;
 
-  /// What the toast is about; see [ToastVariant].
-  final ToastVariant variant;
+  /// What the toast is about; see [UnaToastVariant].
+  final UnaToastVariant variant;
 
   /// How long the toast stays before it leaves by itself.
   ///
   /// Null uses the theme's (five seconds), except for
-  /// [ToastVariant.loading], which stays. `Duration.zero` keeps the toast
+  /// [UnaToastVariant.loading], which stays. `Duration.zero` keeps the toast
   /// until it is dismissed.
   ///
   /// While a screen reader is in use (`MediaQuery.accessibleNavigationOf`)
@@ -126,21 +126,21 @@ class Toast extends StatelessWidget {
   final bool dismissible;
 
   /// Called once when the toast starts to leave, whatever made it: its
-  /// time ran out, the user dismissed it, or `ToasterState.dismiss` was
+  /// time ran out, the user dismissed it, or `UnaToasterState.dismiss` was
   /// called. Not called when the toast is replaced by another with its
   /// [id].
   final VoidCallback? onDismissed;
 
   /// How long this toast stays on screen under [theme]; zero is for ever.
-  Duration _durationUnder(ThemeData theme) =>
+  Duration _durationUnder(UnaThemeData theme) =>
       duration ??
-      (variant == ToastVariant.loading
+      (variant == UnaToastVariant.loading
           ? Duration.zero
           : theme.toastTheme.duration ?? const Duration(seconds: 5));
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final toastTheme = theme.toastTheme;
     final scheme = theme.colorScheme;
     final slot = _ToastSlotScope.maybeOf(context);
@@ -163,19 +163,20 @@ class Toast extends StatelessWidget {
         );
 
     final accent = switch (variant) {
-      ToastVariant.neutral => titleStyle.color,
-      ToastVariant.success => toastTheme.successColor ?? scheme.success,
-      ToastVariant.warning => toastTheme.warningColor ?? scheme.warning,
-      ToastVariant.destructive =>
+      UnaToastVariant.neutral => titleStyle.color,
+      UnaToastVariant.success => toastTheme.successColor ?? scheme.success,
+      UnaToastVariant.warning => toastTheme.warningColor ?? scheme.warning,
+      UnaToastVariant.destructive =>
         toastTheme.destructiveColor ?? scheme.destructive,
-      ToastVariant.loading => toastTheme.loadingColor ?? scheme.mutedForeground,
+      UnaToastVariant.loading =>
+        toastTheme.loadingColor ?? scheme.mutedForeground,
     };
     // A status toast washes its surface and its outline in its colour.
     final status = switch (variant) {
-      ToastVariant.success => scheme.success,
-      ToastVariant.warning => scheme.warning,
-      ToastVariant.destructive => scheme.destructive,
-      ToastVariant.neutral || ToastVariant.loading => null,
+      UnaToastVariant.success => scheme.success,
+      UnaToastVariant.warning => scheme.warning,
+      UnaToastVariant.destructive => scheme.destructive,
+      UnaToastVariant.neutral || UnaToastVariant.loading => null,
     };
     final tintOpacity = toastTheme.statusTintOpacity ?? 0;
     final tint = status == null || tintOpacity == 0
@@ -187,15 +188,17 @@ class Toast extends StatelessWidget {
     final effectiveLeading =
         leading ??
         switch (variant) {
-          ToastVariant.neutral => null,
-          ToastVariant.success => const PhosphorIcon(
+          UnaToastVariant.neutral => null,
+          UnaToastVariant.success => const PhosphorIcon(
             PhosphorIconsFill.checkCircle,
           ),
-          ToastVariant.warning => const PhosphorIcon(PhosphorIconsFill.warning),
-          ToastVariant.destructive => const PhosphorIcon(
+          UnaToastVariant.warning => const PhosphorIcon(
+            PhosphorIconsFill.warning,
+          ),
+          UnaToastVariant.destructive => const PhosphorIcon(
             PhosphorIconsFill.xCircle,
           ),
-          ToastVariant.loading => Spinner(size: iconSize, color: accent),
+          UnaToastVariant.loading => UnaSpinner(size: iconSize, color: accent),
         };
 
     // The icon is centred on the first line of text, the title's when
@@ -353,22 +356,22 @@ const _overhang = 8.0;
 const _swipeDistance = 48.0;
 const _swipeVelocity = 500.0;
 
-/// Shows [Toast]s over [child]: the host `UnaApp` installs above the
+/// Shows [UnaToast]s over [child]: the host `UnaApp` installs above the
 /// navigator, so a toast outlives the page that showed it.
 ///
 /// ```dart
-/// final toaster = Toaster.of(context);
+/// final toaster = UnaToaster.of(context);
 /// final id = toaster.show(
-///   const Toast(
-///     variant: ToastVariant.loading,
+///   const UnaToast(
+///     variant: UnaToastVariant.loading,
 ///     title: Text('Uploading…'),
 ///   ),
 /// );
 /// await upload();
 /// toaster.update(
 ///   id,
-///   const Toast(
-///     variant: ToastVariant.success,
+///   const UnaToast(
+///     variant: UnaToastVariant.success,
 ///     title: Text('Upload complete'),
 ///   ),
 /// );
@@ -389,10 +392,10 @@ const _swipeVelocity = 500.0;
 /// the toast that has the focus and gives the focus back to the page.
 ///
 /// An app built on `UnaApp` already has one. Under another app widget,
-/// use `UnaAppBuilder`, or put a [Toaster] around the navigator.
-class Toaster extends StatefulWidget {
+/// use `UnaAppBuilder`, or put a [UnaToaster] around the navigator.
+class UnaToaster extends StatefulWidget {
   /// Creates a host for toasts over [child].
-  const Toaster({
+  const UnaToaster({
     super.key,
     required this.child,
     this.alignment,
@@ -423,24 +426,24 @@ class Toaster extends StatefulWidget {
   final ShortcutActivator? shortcut;
 
   @override
-  State<Toaster> createState() => ToasterState();
+  State<UnaToaster> createState() => UnaToasterState();
 
-  /// The state of the nearest [Toaster] above [context].
+  /// The state of the nearest [UnaToaster] above [context].
   ///
   /// Throws a [FlutterError] when there is none.
-  static ToasterState of(BuildContext context) {
+  static UnaToasterState of(BuildContext context) {
     final state = maybeOf(context);
     if (state == null) {
       throw FlutterError.fromParts([
-        ErrorSummary('No Toaster found above this context.'),
+        ErrorSummary('No UnaToaster found above this context.'),
         ErrorDescription(
-          'Toaster.of() was called with a context that has no Toaster above '
-          'it.',
+          'UnaToaster.of() was called with a context that has no UnaToaster '
+          'above it.',
         ),
         ErrorHint(
           'UnaApp provides one. Under another app widget, pass a '
           'UnaAppBuilder as its builder or wrap the navigator in a '
-          'Toaster. A context from above the app (the one that builds '
+          'UnaToaster. A context from above the app (the one that builds '
           'UnaApp itself) does not see it either.',
         ),
         context.describeElement('The context used was'),
@@ -449,27 +452,27 @@ class Toaster extends StatefulWidget {
     return state;
   }
 
-  /// The state of the nearest [Toaster] above [context], or null.
+  /// The state of the nearest [UnaToaster] above [context], or null.
   ///
   /// It does not make [context] depend on the toaster, so it is safe in an
   /// `initState` and in a callback.
-  static ToasterState? maybeOf(BuildContext context) =>
+  static UnaToasterState? maybeOf(BuildContext context) =>
       context.getInheritedWidgetOfExactType<_ToasterScope>()?.state;
 }
 
 class _ToasterScope extends InheritedWidget {
   const _ToasterScope({required this.state, required super.child});
 
-  final ToasterState state;
+  final UnaToasterState state;
 
   @override
   bool updateShouldNotify(_ToasterScope oldWidget) => state != oldWidget.state;
 }
 
-/// The state of a [Toaster]: shows, replaces and dismisses toasts.
+/// The state of a [UnaToaster]: shows, replaces and dismisses toasts.
 ///
-/// Get it with `Toaster.of(context)`.
-class ToasterState extends State<Toaster> with TickerProviderStateMixin {
+/// Get it with `UnaToaster.of(context)`.
+class UnaToasterState extends State<UnaToaster> with TickerProviderStateMixin {
   /// Oldest first, toasts on their way out included.
   final _entries = <_ToastEntry>[];
 
@@ -509,15 +512,15 @@ class ToasterState extends State<Toaster> with TickerProviderStateMixin {
 
   bool _hovered = false;
   late Motion _motion;
-  late ThemeData _theme;
+  late UnaThemeData _theme;
 
-  /// Whether a screen reader is in use; see [Toast.duration].
+  /// Whether a screen reader is in use; see [UnaToast.duration].
   bool _accessibleNavigation = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _theme = Theme.of(context);
+    _theme = UnaTheme.of(context);
     _motion = Motion.of(context);
     final media = MediaQuery.maybeOf(context);
     final accessibleNavigation = media?.accessibleNavigation ?? false;
@@ -544,7 +547,7 @@ class ToasterState extends State<Toaster> with TickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(Toaster oldWidget) {
+  void didUpdateWidget(UnaToaster oldWidget) {
     super.didUpdateWidget(oldWidget);
     _syncShortcut();
   }
@@ -571,7 +574,7 @@ class ToasterState extends State<Toaster> with TickerProviderStateMixin {
 
   /// The toasts on screen or waiting behind the stack, newest last. Toasts
   /// that are leaving are not among them.
-  List<Toast> get toasts => [
+  List<UnaToast> get toasts => [
     for (final entry in [..._entries, ..._pending])
       if (!entry.leaving) entry.toast,
   ];
@@ -580,7 +583,7 @@ class ToasterState extends State<Toaster> with TickerProviderStateMixin {
   /// on top of the safe area and the keyboard, for something in the way
   /// that the toaster cannot know of.
   ///
-  /// What a `Scaffold` under the toaster puts at the bottom of the screen —
+  /// What a `UnaScaffold` under the toaster puts at the bottom of the screen —
   /// a bottom bar, a footer, a floating action button — is kept clear of
   /// without this: the scaffold reports it (see `OverlayInsets`) and the
   /// stack sits above whichever is larger.
@@ -659,7 +662,7 @@ class ToasterState extends State<Toaster> with TickerProviderStateMixin {
   /// Moves the focus to the toast in front — to its first control, its
   /// action, if it has one, otherwise to the toast itself, where Escape
   /// dismisses it — and returns whether there was a toast to take it. What
-  /// [Toaster.shortcut] does.
+  /// [UnaToaster.shortcut] does.
   bool focusToasts() {
     for (final entry in _entries.reversed) {
       if (!entry.present) continue;
@@ -701,11 +704,11 @@ class ToasterState extends State<Toaster> with TickerProviderStateMixin {
   }
 
   /// Shows [toast] in front of the stack and returns what identifies it:
-  /// its [Toast.id], or a new object when it has none.
+  /// its [UnaToast.id], or a new object when it has none.
   ///
   /// A toast with the id of one already showing replaces that one where it
   /// is, and its time starts again.
-  Object show(Toast toast) {
+  Object show(UnaToast toast) {
     final id = toast.id ?? UniqueKey();
     final existing = _find(id);
     if (existing != null) {
@@ -747,14 +750,14 @@ class ToasterState extends State<Toaster> with TickerProviderStateMixin {
   /// starts again.
   ///
   /// Returns false, and shows nothing, when no such toast is showing.
-  bool update(Object id, Toast toast) {
+  bool update(Object id, UnaToast toast) {
     final entry = _find(id);
     if (entry == null) return false;
     _replace(entry, toast);
     return true;
   }
 
-  void _replace(_ToastEntry entry, Toast toast) {
+  void _replace(_ToastEntry entry, UnaToast toast) {
     _mutate(() {
       entry
         ..toast = toast
@@ -1076,7 +1079,7 @@ double _shadowReach(List<BoxShadow> shadows) {
   return reach;
 }
 
-/// One toast in a [Toaster], with everything that moves it.
+/// One toast in a [UnaToaster], with everything that moves it.
 class _ToastEntry {
   _ToastEntry({
     required this.id,
@@ -1099,7 +1102,7 @@ class _ToastEntry {
   }
 
   final Object id;
-  Toast toast;
+  UnaToast toast;
 
   /// The way in: 0 off towards the edge, 1 at rest.
   final SpringController enter;
@@ -1191,7 +1194,7 @@ class _ToastEntry {
   }
 }
 
-/// What a [Toast] in a [Toaster] is told by its place in the stack.
+/// What a [UnaToast] in a [UnaToaster] is told by its place in the stack.
 class _ToastSlotScope extends InheritedWidget {
   const _ToastSlotScope({required this.contentOpacity, required super.child});
 
@@ -1217,15 +1220,15 @@ class _ToastSlot extends StatelessWidget {
   });
 
   final _ToastEntry entry;
-  final Toast toast;
+  final UnaToast toast;
   final bool leaving;
-  final ToasterState state;
+  final UnaToasterState state;
 
   @override
   Widget build(BuildContext context) {
     // On the web an alert role is the assertive live region; elsewhere the
     // live region flag is what is announced, and a node may not carry both.
-    final alert = kIsWeb && toast.variant == ToastVariant.destructive;
+    final alert = kIsWeb && toast.variant == UnaToastVariant.destructive;
     void dismiss() => state._dismiss(entry);
 
     return _ToastSlotData(
@@ -1291,8 +1294,8 @@ class _ToastSlot extends StatelessWidget {
                         visible:
                             entry.focused && entry.focusNode.hasPrimaryFocus,
                         borderRadius:
-                            Theme.of(context).toastTheme.borderRadius ??
-                            Theme.of(context).radii.lg,
+                            UnaTheme.of(context).toastTheme.borderRadius ??
+                            UnaTheme.of(context).radii.lg,
                         child: toast,
                       ),
                     ),
@@ -1418,7 +1421,7 @@ class _Placement {
   final Rect bounds;
 }
 
-/// The render object of a `Toaster`'s stack of toasts.
+/// The render object of a `UnaToaster`'s stack of toasts.
 ///
 /// Public for tests, which ask it what it left of each toast.
 @visibleForTesting

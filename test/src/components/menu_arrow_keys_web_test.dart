@@ -15,8 +15,8 @@ void main() {
   testWidgets('the arrow keys walk a menu and a select in the browser', (
     tester,
   ) async {
-    final menu = PopoverController();
-    final select = PopoverController();
+    final menu = UnaPopoverController();
+    final select = UnaPopoverController();
     addTearDown(menu.dispose);
     addTearDown(select.dispose);
     await tester.pumpWidget(
@@ -24,21 +24,21 @@ void main() {
         home: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            DropdownMenu(
+            UnaDropdownMenu(
               controller: menu,
               items: [
-                MenuItem(onPressed: () {}, child: const Text('One')),
-                MenuItem(onPressed: () {}, child: const Text('Two')),
+                UnaMenuItem(onPressed: () {}, child: const Text('One')),
+                UnaMenuItem(onPressed: () {}, child: const Text('Two')),
               ],
               builder: (context, controller, _) => const Text('Anchor'),
             ),
-            Select<String>(
+            UnaSelect<String>(
               onChanged: (_) {},
               controller: select,
               initialValue: 'a',
               options: const [
-                SelectOption(value: 'a', child: Text('Apple')),
-                SelectOption(value: 'b', child: Text('Banana')),
+                UnaSelectOption(value: 'a', child: Text('Apple')),
+                UnaSelectOption(value: 'b', child: Text('Banana')),
               ],
               selectedOptionBuilder: (context, value) => Text('is $value'),
             ),
@@ -76,7 +76,7 @@ void main() {
     expect(focused('Banana'), isTrue);
   });
 
-  // A menu shown with `showMenu` is in a route of its own, and its checkable
+  // A menu shown with `showUnaMenu` is in a route of its own, and its checkable
   // rows, labels and dividers are rows like any other to the arrows.
   testWidgets('the arrow keys walk a menu shown at a point in the browser', (
     tester,
@@ -94,23 +94,23 @@ void main() {
     );
     bool focused(String label) =>
         Focus.of(tester.element(find.text(label))).hasFocus;
-    showMenu<void>(
+    showUnaMenu<void>(
       context: page,
       position: const Offset(40, 40),
       items: [
-        const MenuLabel(child: Text('View')),
-        MenuCheckboxItem(
+        const UnaMenuLabel(child: Text('View')),
+        UnaMenuCheckboxItem(
           value: true,
           onChanged: (_) {},
           child: const Text('Grid'),
         ),
-        const MenuDivider(),
-        MenuRadioGroup<int>(
+        const UnaMenuDivider(),
+        UnaMenuRadioGroup<int>(
           value: 1,
           onChanged: (_) {},
           children: const [
-            MenuRadioItem(value: 1, child: Text('Small')),
-            MenuRadioItem(value: 2, child: Text('Large')),
+            UnaMenuRadioItem(value: 1, child: Text('Small')),
+            UnaMenuRadioItem(value: 2, child: Text('Large')),
           ],
         ),
       ],

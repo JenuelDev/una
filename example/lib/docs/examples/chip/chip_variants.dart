@@ -8,7 +8,7 @@ class ChipVariantsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     Widget row(String name, List<Widget> chips) {
       return UnaColumn(
@@ -30,29 +30,32 @@ class ChipVariantsExample extends StatelessWidget {
         gap: GapSize.lg,
         children: [
           row('Outline', const [
-            Chip(label: Text('Copenhagen')),
-            Chip(
+            UnaChip(label: Text('Copenhagen')),
+            UnaChip(
               label: Text('Hybrid'),
               leading: PhosphorIcon(PhosphorIconsRegular.buildings),
             ),
           ]),
           // Soft: read-only tags, such as a person's skills.
           row('Soft', const [
-            Chip(label: Text('Design systems'), variant: ChipVariant.soft),
-            Chip(label: Text('Prototyping'), variant: ChipVariant.soft),
-            Chip(label: Text('Research'), variant: ChipVariant.soft),
+            UnaChip(
+              label: Text('Design systems'),
+              variant: UnaChipVariant.soft,
+            ),
+            UnaChip(label: Text('Prototyping'), variant: UnaChipVariant.soft),
+            UnaChip(label: Text('Research'), variant: UnaChipVariant.soft),
           ]),
           // Dashed: something absent or suggested.
           row('Dashed', [
-            Chip(
+            UnaChip(
               label: const Text('Add a skill'),
               leading: const PhosphorIcon(PhosphorIconsRegular.plus),
-              variant: ChipVariant.dashed,
+              variant: UnaChipVariant.dashed,
               onPressed: () {},
             ),
-            const Chip(
+            const UnaChip(
               label: Text('Accessibility'),
-              variant: ChipVariant.dashed,
+              variant: UnaChipVariant.dashed,
             ),
           ]),
         ],

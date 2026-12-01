@@ -30,21 +30,21 @@ class _ScaffoldBottomSheetExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
-      child: Scaffold(
-        appBar: const AppBar(title: Text('Evening')),
+      child: UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Evening')),
         bottomSheet: Padding(
           padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.sm)),
-          child: Glass(
-            level: GlassLevel.strong,
+          child: UnaGlass(
+            level: UnaGlassLevel.strong,
             borderRadius: theme.radii.xl,
             shadows: theme.style.floatingShadow,
             padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.sm)),
             child: Row(
               spacing: theme.layoutTheme.gap(GapSize.md),
               children: [
-                const IconTile(
+                const UnaIconTile(
                   icon: PhosphorIcon(PhosphorIconsRegular.musicNotes),
                 ),
                 Expanded(
@@ -57,7 +57,7 @@ class _ScaffoldBottomSheetExampleState
                     ],
                   ),
                 ),
-                IconButton.ghost(
+                UnaIconButton.ghost(
                   icon: PhosphorIcon(
                     _paused ? PhosphorIconsFill.play : PhosphorIconsFill.pause,
                   ),
@@ -71,7 +71,7 @@ class _ScaffoldBottomSheetExampleState
         body: ListView(
           children: [
             for (final (index, track) in _tracks.indexed)
-              ListTile(
+              UnaListTile(
                 title: Text(track),
                 subtitle: const Text('Nora Vale'),
                 selected: index == _playing,

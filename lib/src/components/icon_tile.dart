@@ -8,14 +8,14 @@ import 'package:una/src/theme/theme.dart';
 /// type, a setting.
 ///
 /// ```dart
-/// const IconTile(icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple))
+/// const UnaIconTile(icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple))
 /// ```
 ///
 /// The tile takes the theme's accent fill and tint colour, which is what
 /// makes it read as part of the brand rather than as a control.
-class IconTile extends StatelessWidget {
+class UnaIconTile extends StatelessWidget {
   /// Creates an icon tile.
-  const IconTile({
+  const UnaIconTile({
     required this.icon,
     this.size,
     this.iconSize,
@@ -45,7 +45,7 @@ class IconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tile = theme.iconTileTheme;
     final dimension = size ?? tile.size ?? 40;
     return Container(
@@ -72,7 +72,7 @@ class IconTile extends StatelessWidget {
 /// A headline number with a label and an icon, on a card.
 ///
 /// ```dart
-/// StatTile(
+/// UnaStatTile(
 ///   icon: const PhosphorIcon(PhosphorIconsRegular.bookmarkSimple),
 ///   value: const Text('6'),
 ///   label: const Text('Saved jobs'),
@@ -81,9 +81,9 @@ class IconTile extends StatelessWidget {
 /// ```
 ///
 /// Put several in a `UnaRow` wrapped in `Expanded`s for a summary strip.
-class StatTile extends StatelessWidget {
+class UnaStatTile extends StatelessWidget {
   /// Creates a stat tile.
-  const StatTile({
+  const UnaStatTile({
     required this.value,
     required this.label,
     this.icon,
@@ -93,7 +93,7 @@ class StatTile extends StatelessWidget {
     super.key,
   });
 
-  /// The icon shown in an [IconTile] before the number.
+  /// The icon shown in a [UnaIconTile] before the number.
   final Widget? icon;
 
   /// The number, usually a [Text].
@@ -113,10 +113,10 @@ class StatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final layout = theme.layoutTheme;
-    final card = Card(
-      style: CardTheme(
+    final card = UnaCard(
+      style: UnaCardTheme(
         borderRadius: theme.cornerRadius(theme.radii.xl),
         padding:
             padding ??
@@ -130,7 +130,7 @@ class StatTile extends StatelessWidget {
       child: Row(
         spacing: layout.gapMd ?? 12,
         children: [
-          if (icon != null) IconTile(icon: icon!),
+          if (icon != null) UnaIconTile(icon: icon!),
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,

@@ -9,10 +9,14 @@ part of 'text_field.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TextFieldTheme {
+mixin _$UnaTextFieldTheme {
   bool get canMerge => true;
 
-  static TextFieldTheme? lerp(TextFieldTheme? a, TextFieldTheme? b, double t) {
+  static UnaTextFieldTheme? lerp(
+    UnaTextFieldTheme? a,
+    UnaTextFieldTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$TextFieldTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TextFieldTheme(
+    return UnaTextFieldTheme(
       decoration: UnaDecoration.lerp(a.decoration, b.decoration, t),
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       style: TextStyle.lerp(a.style, b.style, t),
@@ -67,7 +71,7 @@ mixin _$TextFieldTheme {
     );
   }
 
-  TextFieldTheme copyWith({
+  UnaTextFieldTheme copyWith({
     UnaDecoration? decoration,
     EdgeInsetsGeometry? padding,
     TextStyle? style,
@@ -89,9 +93,9 @@ mixin _$TextFieldTheme {
     bool? useBrowserContextMenu,
     bool? useSystemContextMenu,
   }) {
-    final _this = (this as TextFieldTheme);
+    final _this = (this as UnaTextFieldTheme);
 
-    return TextFieldTheme(
+    return UnaTextFieldTheme(
       decoration: decoration ?? _this.decoration,
       padding: padding ?? _this.padding,
       style: style ?? _this.style,
@@ -117,8 +121,8 @@ mixin _$TextFieldTheme {
     );
   }
 
-  TextFieldTheme merge(TextFieldTheme? other) {
-    final _this = (this as TextFieldTheme);
+  UnaTextFieldTheme merge(UnaTextFieldTheme? other) {
+    final _this = (this as UnaTextFieldTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -164,8 +168,8 @@ mixin _$TextFieldTheme {
       return false;
     }
 
-    final _this = (this as TextFieldTheme);
-    final _other = (other as TextFieldTheme);
+    final _this = (this as UnaTextFieldTheme);
+    final _other = (other as UnaTextFieldTheme);
 
     return _other.decoration == _this.decoration &&
         _other.padding == _this.padding &&
@@ -191,7 +195,7 @@ mixin _$TextFieldTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TextFieldTheme);
+    final _this = (this as UnaTextFieldTheme);
 
     return Object.hashAll([
       runtimeType,

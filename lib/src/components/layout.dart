@@ -10,7 +10,7 @@ import 'package:una/src/theme/theme.dart';
 /// so on — a multiple of one variable rather than a pixel count. [Gap] is
 /// the same idea: it sizes itself along whichever axis the enclosing flex runs,
 /// so the same widget works in a row and a column, and the whole layout
-/// rescales with `ThemeData.spacing`.
+/// rescales with `UnaThemeData.spacing`.
 ///
 /// ```dart
 /// Column(
@@ -79,7 +79,7 @@ class Gap extends LeafRenderObjectWidget {
 
   double _resolve(BuildContext context, double value) {
     if (_raw) return value;
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final named = size;
     return named == null ? theme.spacing(value) : theme.layoutTheme.gap(named);
   }
@@ -240,7 +240,7 @@ class UnaPadding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final spacing = Theme.of(context).spacing;
+    final spacing = UnaTheme.of(context).spacing;
     final padding = _start != null
         ? spacing.directional(
             start: _start,
@@ -360,7 +360,7 @@ abstract class _SpacedFlex extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final flex = _direction == Axis.horizontal ? Row.new : Column.new;
     return flex(
       spacing: gap == null

@@ -22,7 +22,7 @@ final stylesDoc = ComponentDoc(
         children: [
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   style: StyleTokens.pebble,
 )''',
           ),
@@ -79,7 +79,7 @@ StyleTokens.fromName('sharp'); // one, by name''',
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   style: StyleTokens.crisp.copyWith(
     buttonRadius: RadiusToken.full,
     buttonHeight: 40,
@@ -130,14 +130,14 @@ StyleTokens opaque(StyleTokens style) => style.copyWith(
   barOpacityDark: 1,
 );
 
-ThemeData(
+UnaThemeData(
   style: opaque(StyleTokens.fluid).copyWith(
     mobile: opaque(StyleTokens.fluidMobile),
   ),
 )''',
           ),
           DocParagraph(
-            'Bars, popovers, menus, tooltips, toasts and `Glass` filter '
+            'Bars, popovers, menus, tooltips, toasts and `UnaGlass` filter '
             'their backdrop. Cards do not, in any shipped style, because a '
             'card lies on the flat page, where a blur shows nothing and '
             'still costs a backdrop filter for every card on every frame. '
@@ -146,7 +146,7 @@ ThemeData(
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   style: StyleTokens.fluid.copyWith(cardBlur: true),
 )''',
           ),
@@ -162,7 +162,7 @@ ThemeData(
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   spacing: const Spacing(step: 5),
 )''',
           ),

@@ -6,21 +6,22 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// [SidebarScaffold]'s keyboard shortcut, the form factor it lays out for
+/// [UnaSidebarScaffold]'s keyboard shortcut, the form factor it lays out for
 /// and the name of its trigger.
 void main() {
-  late SidebarController controller;
+  late UnaSidebarController controller;
 
-  setUp(() => controller = SidebarController());
+  setUp(() => controller = UnaSidebarController());
   tearDown(() => controller.dispose());
 
-  Widget scaffold({Widget child = const SizedBox.expand()}) => SidebarScaffold(
-    controller: controller,
-    sidebar: const Sidebar(
-      children: [Text('Home')],
-    ),
-    body: child,
-  );
+  Widget scaffold({Widget child = const SizedBox.expand()}) =>
+      UnaSidebarScaffold(
+        controller: controller,
+        sidebar: const UnaSidebar(
+          children: [Text('Home')],
+        ),
+        body: child,
+      );
 
   Future<void> pumpApp(
     WidgetTester tester,
@@ -89,9 +90,9 @@ void main() {
       final navigator = GlobalKey<NavigatorState>();
       await pumpApp(tester, scaffold(), navigatorKey: navigator);
       unawaited(
-        showDialog<void>(
+        showUnaDialog<void>(
           context: navigator.currentContext!,
-          builder: (context) => const Dialog(child: Text('Hello')),
+          builder: (context) => const UnaDialog(child: Text('Hello')),
         ),
       );
       await tester.pumpAndSettle();
@@ -168,9 +169,9 @@ void main() {
 
   testWidgets("the trigger is named in the app's language", (tester) async {
     final handle = tester.ensureSemantics();
-    await pumpApp(tester, scaffold(child: const SidebarTrigger()));
+    await pumpApp(tester, scaffold(child: const UnaSidebarTrigger()));
     final strings = UnaLocalizations.of(
-      tester.element(find.byType(SidebarTrigger)),
+      tester.element(find.byType(UnaSidebarTrigger)),
     );
     expect(
       find.bySemanticsLabel(strings.navigation.toggleSidebar),

@@ -12,10 +12,10 @@ class SkeletonListExample extends StatelessWidget {
       child: const Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SkeletonListTile(),
-          SkeletonListTile(trailing: Skeleton.button(width: 64)),
-          SkeletonListTile(subtitleLines: 2),
-          SkeletonListTile(leading: Skeleton(width: 40, height: 40)),
+          UnaSkeletonListTile(),
+          UnaSkeletonListTile(trailing: UnaSkeleton.button(width: 64)),
+          UnaSkeletonListTile(subtitleLines: 2),
+          UnaSkeletonListTile(leading: UnaSkeleton(width: 40, height: 40)),
         ],
       ),
     );

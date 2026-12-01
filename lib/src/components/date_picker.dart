@@ -15,8 +15,8 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/extensions/date_time.dart';
 import 'package:una/src/utils/intl_locale.dart';
 
-/// How a [DatePicker] lets a date be chosen.
-enum DatePickerMode {
+/// How a [UnaDatePicker] lets a date be chosen.
+enum UnaDatePickerMode {
   /// A month calendar.
   calendar,
 
@@ -25,7 +25,7 @@ enum DatePickerMode {
   wheel,
 }
 
-/// How `DatePicker` writes [date] by default: `October 1st, 2024`.
+/// How `UnaDatePicker` writes [date] by default: `October 1st, 2024`.
 String formatPickedDate(BuildContext context, DateTime date) {
   final language = intlDateLocaleOf(context);
   final month = intl.DateFormat('MMMM', language).format(date);
@@ -33,7 +33,7 @@ String formatPickedDate(BuildContext context, DateTime date) {
   return '$month ${date.getOrdinalDay()}, $year';
 }
 
-/// How `DateRangePicker` writes [range] by default: `Oct 1, 2024 - Oct 8,
+/// How `UnaDateRangePicker` writes [range] by default: `Oct 1, 2024 - Oct 8,
 /// 2024`, or the first day alone while the range has no end.
 String formatPickedDateRange(BuildContext context, DateTimeRange range) {
   final start = range.start;
@@ -50,7 +50,7 @@ String formatPickedDateRange(BuildContext context, DateTimeRange range) {
 /// phone.
 ///
 /// ```dart
-/// DatePicker(
+/// UnaDatePicker(
 ///   value: _due,
 ///   onChanged: (date) => setState(() => _due = date),
 ///   min: DateTime.now(),
@@ -65,17 +65,17 @@ String formatPickedDateRange(BuildContext context, DateTimeRange range) {
 /// The trigger is a field by default, set by [placeholder], [formatDate],
 /// [leading] and [trailing]; [variant] and [size] make it a button, and
 /// [triggerBuilder] replaces it. How the calendar looks is the theme's
-/// `CalendarTheme`; [calendarTheme] overrides it for this picker.
-/// `DateRangePicker` picks a first and a last day.
-class DatePicker extends StatefulWidget {
+/// `UnaCalendarTheme`; [calendarTheme] overrides it for this picker.
+/// `UnaDateRangePicker` picks a first and a last day.
+class UnaDatePicker extends StatefulWidget {
   /// Creates a date picker.
-  const DatePicker({
+  const UnaDatePicker({
     required this.value,
     required this.onChanged,
     this.min,
     this.max,
     this.presentation = PickerPresentation.auto,
-    this.mode = DatePickerMode.calendar,
+    this.mode = UnaDatePickerMode.calendar,
     this.closeOnSelection,
     this.allowDeselection,
     this.placeholder,
@@ -120,7 +120,7 @@ class DatePicker extends StatefulWidget {
   final PickerPresentation presentation;
 
   /// Whether the date is chosen on a calendar or on wheels.
-  final DatePickerMode mode;
+  final UnaDatePickerMode mode;
 
   /// Whether choosing a day on the calendar closes the picker. Defaults to
   /// the theme's, which is true.
@@ -150,10 +150,10 @@ class DatePicker extends StatefulWidget {
   /// The button the trigger is. Null (the default, and the theme's) makes
   /// it a field, like a text field or a select, to sit among the fields of
   /// a form; a variant makes it that button.
-  final ButtonVariant? variant;
+  final UnaButtonVariant? variant;
 
   /// The size of the button, when [variant] makes it one.
-  final ButtonSize? size;
+  final UnaButtonSize? size;
 
   /// The width of the trigger. Defaults to the theme's.
   final double? width;
@@ -171,7 +171,7 @@ class DatePicker extends StatefulWidget {
   final bool autofocus;
 
   /// Opens and closes the picker from outside.
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
   /// Builds the control that opens the picker, in place of the button.
   final PickerTriggerBuilder<DateTime?>? triggerBuilder;
@@ -194,21 +194,21 @@ class DatePicker extends StatefulWidget {
   final bool? showWeekNumbers;
 
   /// How the calendar's caption names the month.
-  final CalendarCaptionLayout? captionLayout;
+  final UnaCalendarCaptionLayout? captionLayout;
 
-  /// Values that replace the theme's `CalendarTheme` for this picker.
-  final CalendarTheme? calendarTheme;
+  /// Values that replace the theme's `UnaCalendarTheme` for this picker.
+  final UnaCalendarTheme? calendarTheme;
 
   @override
-  State<DatePicker> createState() => _DatePickerState();
+  State<UnaDatePicker> createState() => _DatePickerState();
 }
 
-class _DatePickerState extends State<DatePicker> {
+class _DatePickerState extends State<UnaDatePicker> {
   bool get _enabled => widget.enabled && widget.onChanged != null;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final picker = theme.datePickerTheme;
     final l = UnaLocalizations.of(context);
     final value = widget.value;
@@ -218,14 +218,14 @@ class _DatePickerState extends State<DatePicker> {
     final allowDeselection =
         widget.allowDeselection ?? picker.allowDeselection ?? true;
 
-    Calendar calendar({
+    UnaCalendar calendar({
       required DateTime? value,
       required ValueChanged<DateTime?> onChanged,
       required int numberOfMonths,
-      CalendarTheme? override,
+      UnaCalendarTheme? override,
       bool autofocus = false,
     }) {
-      return Calendar(
+      return UnaCalendar(
         value: value,
         onChanged: onChanged,
         allowDeselection: allowDeselection,
@@ -242,7 +242,7 @@ class _DatePickerState extends State<DatePicker> {
         // Always six weeks, so the popover is the same height from month
         // to month: a month of five rows left it short, with a gap
         // between it and a trigger it opened above.
-        calendarTheme: CalendarTheme(
+        calendarTheme: UnaCalendarTheme(
           decoration: UnaDecoration.none,
           fixedWeeks: _sixWeeks(context, widget.calendarTheme),
         ).merge(widget.calendarTheme).merge(override),
@@ -287,7 +287,7 @@ class _DatePickerState extends State<DatePicker> {
         );
       },
       popoverBuilder: (context, close) => switch (widget.mode) {
-        DatePickerMode.calendar => calendar(
+        UnaDatePickerMode.calendar => calendar(
           value: value,
           numberOfMonths: widget.numberOfMonths,
           // The selected day takes the focus, else today, as the hours of
@@ -299,7 +299,7 @@ class _DatePickerState extends State<DatePicker> {
           },
         ),
         // In a popover the wheels are taken as they turn, like the calendar.
-        DatePickerMode.wheel => DateWheelPicker(
+        UnaDatePickerMode.wheel => UnaDateWheelPicker(
           value: value ?? _initialDay(widget.min, widget.max),
           min: widget.min,
           max: widget.max,
@@ -315,7 +315,8 @@ class _DatePickerState extends State<DatePicker> {
         max: widget.max,
         // On a calendar a tap is the choice; wheels have no such moment,
         // so they always wait for Done.
-        commitOnTap: closeOnSelection && widget.mode == DatePickerMode.calendar,
+        commitOnTap:
+            closeOnSelection && widget.mode == UnaDatePickerMode.calendar,
         allowClear: allowDeselection && value != null,
         calendarBuilder: (draft, onChanged, override) => calendar(
           value: draft,
@@ -346,7 +347,7 @@ DateTime _initialDay(DateTime? min, DateTime? max) {
 typedef _SheetCalendarBuilder<T> = Widget Function(
   T draft,
   ValueChanged<T> onChanged,
-  CalendarTheme override,
+  UnaCalendarTheme override,
 );
 
 /// A calendar laid out as wide as the room it is given, with square cells.
@@ -358,11 +359,11 @@ class _WideCalendar extends StatelessWidget {
   const _WideCalendar({required this.showWeekNumbers, required this.builder});
 
   final bool showWeekNumbers;
-  final Widget Function(CalendarTheme override) builder;
+  final Widget Function(UnaCalendarTheme override) builder;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // The calendar scales its cells with the text; the override is the size
     // before that.
     final textScale = math.max(1, MediaQuery.textScalerOf(context).scale(1));
@@ -374,7 +375,7 @@ class _WideCalendar extends StatelessWidget {
             : theme.calendarTheme.dayButtonSize;
         return Center(
           child: builder(
-            CalendarTheme(
+            UnaCalendarTheme(
               dayButtonSize: cell,
               // The row gap of a grid of large cells would spread the
               // weeks too far apart.
@@ -387,7 +388,7 @@ class _WideCalendar extends StatelessWidget {
   }
 }
 
-/// The sheet of a [DatePicker].
+/// The sheet of a [UnaDatePicker].
 class _DateSheet extends StatefulWidget {
   const _DateSheet({
     required this.initial,
@@ -406,7 +407,7 @@ class _DateSheet extends StatefulWidget {
   final DateTime? initial;
   final Widget title;
   final bool showWeekNumbers;
-  final DatePickerMode mode;
+  final UnaDatePickerMode mode;
   final DateTime? min;
   final DateTime? max;
   final bool commitOnTap;
@@ -424,11 +425,11 @@ class _DateSheetState extends State<_DateSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final picker = theme.datePickerTheme;
     final Widget content;
     switch (widget.mode) {
-      case DatePickerMode.calendar:
+      case UnaDatePickerMode.calendar:
         content = _WideCalendar(
           showWeekNumbers: widget.showWeekNumbers,
           builder: (override) => widget.calendarBuilder(_draft, (day) {
@@ -439,9 +440,9 @@ class _DateSheetState extends State<_DateSheet> {
             }
           }, override),
         );
-      case DatePickerMode.wheel:
+      case UnaDatePickerMode.wheel:
         content = Center(
-          child: DateWheelPicker(
+          child: UnaDateWheelPicker(
             value: _draft ?? _initialDay(widget.min, widget.max),
             min: widget.min,
             max: widget.max,
@@ -460,7 +461,7 @@ class _DateSheetState extends State<_DateSheet> {
           ? null
           : () => widget.onDone(
               _draft ??
-                  (widget.mode == DatePickerMode.wheel
+                  (widget.mode == UnaDatePickerMode.wheel
                       ? _initialDay(widget.min, widget.max)
                       : null),
             ),
@@ -475,7 +476,7 @@ class _DateSheetState extends State<_DateSheet> {
 /// in a popover on a desktop, in a bottom sheet on a phone.
 ///
 /// ```dart
-/// DateRangePicker(
+/// UnaDateRangePicker(
 ///   value: _stay,
 ///   onChanged: (range) => setState(() => _stay = range),
 /// )
@@ -485,10 +486,11 @@ class _DateSheetState extends State<_DateSheet> {
 /// already chosen, the first tap starts a new one. In a popover each tap is
 /// reported, and the picker stays open until the range has both its days,
 /// closing then when [closeOnSelection] is true; in a sheet the range is a
-/// draft that Done reports. See [DatePicker] for the trigger and the calendar.
-class DateRangePicker extends StatefulWidget {
+/// draft that Done reports. See [UnaDatePicker] for the trigger and the
+/// calendar.
+class UnaDateRangePicker extends StatefulWidget {
   /// Creates a date range picker.
-  const DateRangePicker({
+  const UnaDateRangePicker({
     required this.value,
     required this.onChanged,
     this.min,
@@ -574,10 +576,10 @@ class DateRangePicker extends StatefulWidget {
   /// The button the trigger is. Null (the default, and the theme's) makes
   /// it a field, like a text field or a select, to sit among the fields of
   /// a form; a variant makes it that button.
-  final ButtonVariant? variant;
+  final UnaButtonVariant? variant;
 
   /// The size of the button, when [variant] makes it one.
-  final ButtonSize? size;
+  final UnaButtonSize? size;
 
   /// The width of the trigger. Defaults to the theme's.
   final double? width;
@@ -595,7 +597,7 @@ class DateRangePicker extends StatefulWidget {
   final bool autofocus;
 
   /// Opens and closes the picker from outside.
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
   /// Builds the control that opens the picker, in place of the button.
   final PickerTriggerBuilder<DateTimeRange?>? triggerBuilder;
@@ -617,21 +619,21 @@ class DateRangePicker extends StatefulWidget {
   final bool? showWeekNumbers;
 
   /// How the calendar's caption names the month.
-  final CalendarCaptionLayout? captionLayout;
+  final UnaCalendarCaptionLayout? captionLayout;
 
-  /// Values that replace the theme's `CalendarTheme` for this picker.
-  final CalendarTheme? calendarTheme;
+  /// Values that replace the theme's `UnaCalendarTheme` for this picker.
+  final UnaCalendarTheme? calendarTheme;
 
   @override
-  State<DateRangePicker> createState() => _DateRangePickerState();
+  State<UnaDateRangePicker> createState() => _DateRangePickerState();
 }
 
-class _DateRangePickerState extends State<DateRangePicker> {
+class _DateRangePickerState extends State<UnaDateRangePicker> {
   bool get _enabled => widget.enabled && widget.onChanged != null;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final picker = theme.datePickerTheme;
     final l = UnaLocalizations.of(context);
     final value = widget.value;
@@ -643,14 +645,14 @@ class _DateRangePickerState extends State<DateRangePicker> {
     final allowDeselection =
         widget.allowDeselection ?? picker.allowDeselection ?? true;
 
-    Calendar calendar({
+    UnaCalendar calendar({
       required DateTimeRange? range,
       required ValueChanged<DateTimeRange?> onChanged,
       required int numberOfMonths,
-      CalendarTheme? override,
+      UnaCalendarTheme? override,
       bool autofocus = false,
     }) {
-      return Calendar.range(
+      return UnaCalendar.range(
         range: range,
         onRangeChanged: onChanged,
         allowDeselection: allowDeselection,
@@ -665,7 +667,7 @@ class _DateRangePickerState extends State<DateRangePicker> {
         weekStartsOn: widget.weekStartsOn,
         showWeekNumbers: widget.showWeekNumbers,
         captionLayout: widget.captionLayout,
-        calendarTheme: CalendarTheme(
+        calendarTheme: UnaCalendarTheme(
           decoration: UnaDecoration.none,
           fixedWeeks: _sixWeeks(context, widget.calendarTheme),
         ).merge(widget.calendarTheme).merge(override),
@@ -740,7 +742,7 @@ class _DateRangePickerState extends State<DateRangePicker> {
   }
 }
 
-/// The sheet of a [DateRangePicker]: the calendar turns a draft, since a
+/// The sheet of a [UnaDateRangePicker]: the calendar turns a draft, since a
 /// range is not chosen until its second day is.
 class _DateRangeSheet extends StatefulWidget {
   const _DateRangeSheet({
@@ -770,7 +772,7 @@ class _DateRangeSheetState extends State<_DateRangeSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final picker = Theme.of(context).datePickerTheme;
+    final picker = UnaTheme.of(context).datePickerTheme;
     return PickerSheet(
       title: widget.title,
       maxWidth: picker.sheetMaxWidth,
@@ -791,7 +793,7 @@ class _DateRangeSheetState extends State<_DateRangeSheet> {
 
 /// Whether a picker's calendar shows six weeks whatever the month: it does
 /// unless the days outside the month are hidden, which six weeks need.
-bool _sixWeeks(BuildContext context, CalendarTheme? own) =>
+bool _sixWeeks(BuildContext context, UnaCalendarTheme? own) =>
     own?.showOutsideDays ??
-    Theme.of(context).calendarTheme.showOutsideDays ??
+    UnaTheme.of(context).calendarTheme.showOutsideDays ??
     true;

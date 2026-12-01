@@ -5,16 +5,16 @@ import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 
 part 'floating_action_button.g.theme.dart';
 
-/// The theme of `FloatingActionButton`: every value the widget does not set
+/// The theme of `UnaFloatingActionButton`: every value the widget does not set
 /// itself.
 ///
 /// The sizes follow the form factor: a floating action button is a touch
 /// target first, so it is larger on a phone.
 @themeGen
 @immutable
-class FloatingActionButtonTheme with _$FloatingActionButtonTheme {
+class UnaFloatingActionButtonTheme with _$UnaFloatingActionButtonTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const FloatingActionButtonTheme({
+  const UnaFloatingActionButtonTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.size,
@@ -42,7 +42,7 @@ class FloatingActionButtonTheme with _$FloatingActionButtonTheme {
   bool get canMerge => _canMerge;
 
   /// Whether the floating action button draws with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
   /// The height of a regular button, and its width without a label.
@@ -97,19 +97,19 @@ class FloatingActionButtonTheme with _$FloatingActionButtonTheme {
   final TextStyle? labelStyle;
 
   /// Linearly interpolates between two themes.
-  static FloatingActionButtonTheme? lerp(
-    FloatingActionButtonTheme? a,
-    FloatingActionButtonTheme? b,
+  static UnaFloatingActionButtonTheme? lerp(
+    UnaFloatingActionButtonTheme? a,
+    UnaFloatingActionButtonTheme? b,
     double t,
-  ) => _$FloatingActionButtonTheme.lerp(a, b, t);
+  ) => _$UnaFloatingActionButtonTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the list by value, then let the
   // generated `==` compare everything else against a copy that shares it.
   @override
   bool operator ==(Object other) =>
-      other is FloatingActionButtonTheme &&
+      other is UnaFloatingActionButtonTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 

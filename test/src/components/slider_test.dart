@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide RangeSlider, Slider, Theme;
+import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,18 +22,18 @@ void main() {
   // The thumb's centre stays a radius in from each end (Radix's
   // `getThumbInBoundsOffset`), so a value is a fraction of that span.
   double radius(WidgetTester tester, Finder slider) =>
-      Theme.of(tester.element(slider)).sliderTheme.thumbRadius!;
+      UnaTheme.of(tester.element(slider)).sliderTheme.thumbRadius!;
   double travel(WidgetTester tester, Finder slider) =>
       tester.getSize(slider).width - 2 * radius(tester, slider);
 
   group('Slider', () {
     testWidgets('Slider matches goldens', (tester) async {
       await tester.pumpWidget(
-        createTestWidget(const Slider(initialValue: 33, max: 100)),
+        createTestWidget(const UnaSlider(initialValue: 33, max: 100)),
       );
 
       await expectLater(
-        find.byType(Slider),
+        find.byType(UnaSlider),
         matchesGoldenFile('goldens/slider.png'),
       );
     });
@@ -48,17 +48,17 @@ void main() {
         createTestWidget(
           const Column(
             mainAxisSize: MainAxisSize.min,
-            children: [Slider(initialValue: 33, max: 100)],
+            children: [UnaSlider(initialValue: 33, max: 100)],
           ),
         ),
       );
 
-      final theme = Theme.of(
-        tester.element(find.byType(Slider)),
+      final theme = UnaTheme.of(
+        tester.element(find.byType(UnaSlider)),
       );
       final thumbDiameter = theme.sliderTheme.thumbRadius! * 2;
 
-      expect(tester.getSize(find.byType(Slider)).height, thumbDiameter);
+      expect(tester.getSize(find.byType(UnaSlider)).height, thumbDiameter);
       expect(thumbDiameter, greaterThan(theme.sliderTheme.trackHeight!));
     });
 
@@ -68,7 +68,7 @@ void main() {
       await tester.pumpWidget(
         createTestWidget(
           // Half-way, so the thumb sits under the slider's centre point.
-          const Center(child: Slider(initialValue: 50, max: 100)),
+          const Center(child: UnaSlider(initialValue: 50, max: 100)),
         ),
       );
 
@@ -86,12 +86,12 @@ void main() {
       final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await gesture.addPointer();
       addTearDown(gesture.removePointer);
-      await gesture.moveTo(tester.getCenter(find.byType(Slider)));
+      await gesture.moveTo(tester.getCenter(find.byType(UnaSlider)));
       await tester.pump();
       // The ring grows on a spring; let it arrive.
       await tester.pump(const Duration(milliseconds: 400));
 
-      final theme = Theme.of(tester.element(find.byType(Slider)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaSlider)));
       final ring = theme.decoration.secondaryFocusedBorder!.top!;
       final shadow = shadowsOf(thumbDecoration())!.single;
 
@@ -108,7 +108,7 @@ void main() {
       // survive the whole gesture, not just the hover.
       await tester.pumpWidget(
         createTestWidget(
-          const Center(child: Slider(initialValue: 50, max: 100)),
+          const Center(child: UnaSlider(initialValue: 50, max: 100)),
         ),
       );
 
@@ -119,7 +119,7 @@ void main() {
             (d) => boxDecorationOf(d)?.shape == BoxShape.circle,
           )!;
 
-      final centre = tester.getCenter(find.byType(Slider));
+      final centre = tester.getCenter(find.byType(UnaSlider));
       final gesture = await tester.startGesture(centre);
       await tester.pump();
       // The ring grows on a spring; let it arrive.
@@ -144,7 +144,7 @@ void main() {
           const Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Slider(
+              UnaSlider(
                 initialValue: 33,
                 max: 100,
                 trackHeight: 40,
@@ -155,11 +155,11 @@ void main() {
         ),
       );
 
-      expect(tester.getSize(find.byType(Slider)).height, 40);
+      expect(tester.getSize(find.byType(UnaSlider)).height, 40);
     });
   });
 
-  group('RangeSlider', () {
+  group('UnaRangeSlider', () {
     /// The thumbs, in the order they are painted (lowest value first).
     Finder thumbs() => find.byWidgetPredicate(
       (widget) =>
@@ -184,7 +184,7 @@ void main() {
           const Center(
             child: SizedBox(
               width: 400,
-              child: RangeSlider(initialValues: [25, 75], max: 100),
+              child: UnaRangeSlider(initialValues: [25, 75], max: 100),
             ),
           ),
         ),
@@ -192,8 +192,8 @@ void main() {
 
       expect(thumbs(), findsNWidgets(2));
 
-      final theme = Theme.of(tester.element(find.byType(RangeSlider)));
-      final slider = tester.getRect(find.byType(RangeSlider));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaRangeSlider)));
+      final slider = tester.getRect(find.byType(UnaRangeSlider));
       final track = activeTrack(tester, theme.colorScheme.primary);
 
       // The fill starts at the low thumb rather than at the track's start,
@@ -210,14 +210,14 @@ void main() {
           const Center(
             child: SizedBox(
               width: 400,
-              child: RangeSlider(initialValues: [25], max: 100),
+              child: UnaRangeSlider(initialValues: [25], max: 100),
             ),
           ),
         ),
       );
 
-      final theme = Theme.of(tester.element(find.byType(RangeSlider)));
-      final slider = tester.getRect(find.byType(RangeSlider));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaRangeSlider)));
+      final slider = tester.getRect(find.byType(UnaRangeSlider));
       final track = activeTrack(tester, theme.colorScheme.primary);
 
       expect(track.left, moreOrLessEquals(slider.left, epsilon: 1));
@@ -231,7 +231,7 @@ void main() {
           Center(
             child: SizedBox(
               width: 400,
-              child: RangeSlider(
+              child: UnaRangeSlider(
                 initialValues: const [25, 75],
                 max: 100,
                 onChanged: (values) => changed = values,
@@ -246,7 +246,7 @@ void main() {
       await tester.pump();
 
       expect(changed!.first, 25);
-      final span = travel(tester, find.byType(RangeSlider));
+      final span = travel(tester, find.byType(UnaRangeSlider));
       expect(
         changed!.last,
         moreOrLessEquals(75 - 100 / span * 100, epsilon: .5),
@@ -262,7 +262,7 @@ void main() {
           Center(
             child: SizedBox(
               width: 400,
-              child: RangeSlider(
+              child: UnaRangeSlider(
                 initialValues: const [25, 75],
                 max: 100,
                 onChanged: (values) => changed = values,
@@ -287,7 +287,7 @@ void main() {
           Center(
             child: SizedBox(
               width: 400,
-              child: RangeSlider(
+              child: UnaRangeSlider(
                 initialValues: const [25, 75],
                 max: 100,
                 onChanged: (values) => changed = values,
@@ -297,13 +297,13 @@ void main() {
         ),
       );
 
-      final slider = tester.getRect(find.byType(RangeSlider));
+      final slider = tester.getRect(find.byType(UnaRangeSlider));
       // A tenth in: closer to the low thumb.
       await tester.tapAt(Offset(slider.left + 40, slider.center.dy));
       await tester.pump();
 
-      final r = radius(tester, find.byType(RangeSlider));
-      final span = travel(tester, find.byType(RangeSlider));
+      final r = radius(tester, find.byType(UnaRangeSlider));
+      final span = travel(tester, find.byType(UnaRangeSlider));
       expect(
         changed!.first,
         moreOrLessEquals((40 - r) / span * 100, epsilon: .5),
@@ -318,7 +318,7 @@ void main() {
           Center(
             child: SizedBox(
               width: 400,
-              child: RangeSlider(
+              child: UnaRangeSlider(
                 initialValues: const [25, 75],
                 max: 100,
                 divisions: 100,
@@ -359,7 +359,7 @@ void main() {
             Center(
               child: SizedBox(
                 width: 400,
-                child: RangeSlider(
+                child: UnaRangeSlider(
                   initialValues: const [100, 100],
                   max: 100,
                   onChanged: (values) => changed = values,
@@ -382,7 +382,7 @@ void main() {
         await tester.pump();
 
         expect(changed, isNotNull);
-        final span = travel(tester, find.byType(RangeSlider));
+        final span = travel(tester, find.byType(UnaRangeSlider));
         // Held by a point off its centre, the thumb keeps that offset.
         expect(
           changed!.first,
@@ -398,7 +398,7 @@ void main() {
           const Center(
             child: SizedBox(
               width: 400,
-              child: RangeSlider(initialValues: [25, 75], max: 100),
+              child: UnaRangeSlider(initialValues: [25, 75], max: 100),
             ),
           ),
         ),
@@ -432,7 +432,7 @@ void main() {
           Center(
             child: SizedBox(
               width: 400,
-              child: RangeSlider(
+              child: UnaRangeSlider(
                 initialValues: const [25, 75],
                 max: 100,
                 divisions: 20,
@@ -493,15 +493,15 @@ void main() {
       double? changed;
       await tester.pumpWidget(
         rtl(
-          Slider(
+          UnaSlider(
             initialValue: 25,
             max: 100,
             onChanged: (value) => changed = value,
           ),
         ),
       );
-      final theme = Theme.of(tester.element(find.byType(Slider)));
-      final slider = tester.getRect(find.byType(Slider));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaSlider)));
+      final slider = tester.getRect(find.byType(UnaSlider));
       final track = tester.getRect(
         find.byWidgetPredicate(
           (widget) =>
@@ -519,8 +519,8 @@ void main() {
               boxDecorationOf(widget.decoration)?.shape == BoxShape.circle,
         ),
       );
-      final r = radius(tester, find.byType(Slider));
-      final span = travel(tester, find.byType(Slider));
+      final r = radius(tester, find.byType(UnaSlider));
+      final span = travel(tester, find.byType(UnaSlider));
       expect(
         thumb.dx,
         moreOrLessEquals(slider.right - r - span / 4, epsilon: 1),
@@ -536,7 +536,7 @@ void main() {
       final changes = <double>[];
       await tester.pumpWidget(
         rtl(
-          Slider(
+          UnaSlider(
             initialValue: 50,
             max: 100,
             divisions: 100,
@@ -553,7 +553,7 @@ void main() {
         const Offset(-100, 0),
       );
       await tester.pump();
-      final span = travel(tester, find.byType(Slider));
+      final span = travel(tester, find.byType(UnaSlider));
       expect(
         changes.last,
         moreOrLessEquals(50 + 100 / span * 100, epsilon: 1),
@@ -574,10 +574,10 @@ void main() {
 
     testWidgets('a range spans its thumbs from the right', (tester) async {
       await tester.pumpWidget(
-        rtl(const RangeSlider(initialValues: [25, 50], max: 100)),
+        rtl(const UnaRangeSlider(initialValues: [25, 50], max: 100)),
       );
-      final theme = Theme.of(tester.element(find.byType(RangeSlider)));
-      final slider = tester.getRect(find.byType(RangeSlider));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaRangeSlider)));
+      final slider = tester.getRect(find.byType(UnaRangeSlider));
       final track = tester.getRect(
         find.byWidgetPredicate(
           (widget) =>

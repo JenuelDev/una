@@ -30,8 +30,8 @@ final carouselDoc = ComponentDoc(
       description:
           '`viewportFraction` below 1 lets the neighbours show, the '
           'theme\'s gap apart unless `spacing` says otherwise. A '
-          '`CarouselController` moves the carousel from outside and '
-          'notifies on each change of page, so the `PageIndicator` under it '
+          '`UnaCarouselController` moves the carousel from outside and '
+          'notifies on each change of page, so the `UnaPageIndicator` under it '
           'follows along and takes taps.',
       minPreviewHeight: 240,
       builder: (_) => const CarouselCardsExample(),

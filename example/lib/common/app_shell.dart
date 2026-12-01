@@ -126,7 +126,7 @@ class _AppShellState extends State<AppShell> {
 
         ThemeCustomizerPanel panel({
           required bool docked,
-          required ThemeData theme,
+          required UnaThemeData theme,
         }) => ThemeCustomizerPanel(
           config: config,
           onChanged: (next) => configSignal.value = next,
@@ -143,7 +143,7 @@ class _AppShellState extends State<AppShell> {
           builder: (context, constraints) {
             final width = constraints.maxWidth;
             final docked = AppShell.docksEditor(width);
-            final theme = Theme.of(context);
+            final theme = UnaTheme.of(context);
 
             final height = constraints.maxHeight;
             final breakpoint = theme.breakpoints.md.value;
@@ -199,7 +199,7 @@ class _AppShellState extends State<AppShell> {
             // bar over the page and tells the page how far down the bar
             // reaches, as a page's own scaffold does. The page's own
             // scaffolds resize for the keyboard; this one does not.
-            return Scaffold(
+            return UnaScaffold(
               resizeToAvoidBottomInset: false,
               appBar: barInShell
                   ? _TopBar(
@@ -354,12 +354,12 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
+    return UnaAppBar(
       // Across the window, not held to the page's measure: the logo and
       // the settings stay at the window's edges.
       maxWidth: double.infinity,
       leading: const UnaLogo(),
-      middle: NavigationBar(
+      middle: UnaNavigationBar(
         destinations: _destinations,
         selectedIndex: section.index,
         onDestinationSelected: (index) => onSelected(AppSection.values[index]),
@@ -371,17 +371,17 @@ class _TopBar extends StatelessWidget {
 
 /// The app's destinations, in [AppSection] order.
 const _destinations = [
-  NavigationDestination(
+  UnaNavigationDestination(
     icon: PhosphorIcon(PhosphorIconsRegular.balloon),
     selectedIcon: PhosphorIcon(PhosphorIconsFill.balloon),
     label: 'Showcase',
   ),
-  NavigationDestination(
+  UnaNavigationDestination(
     icon: PhosphorIcon(PhosphorIconsRegular.bookOpen),
     selectedIcon: PhosphorIcon(PhosphorIconsFill.bookOpen),
     label: 'Introduction',
   ),
-  NavigationDestination(
+  UnaNavigationDestination(
     icon: PhosphorIcon(PhosphorIconsRegular.squaresFour),
     selectedIcon: PhosphorIcon(PhosphorIconsFill.squaresFour),
     label: 'Components',
@@ -464,7 +464,7 @@ class _PageFrame extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: radius,
         border: framed
-            ? Border.all(color: Theme.of(context).colorScheme.borderStrong)
+            ? Border.all(color: UnaTheme.of(context).colorScheme.borderStrong)
             : null,
       ),
       child: ClipRRect(
@@ -509,7 +509,7 @@ class _PageNavigatorState extends State<_PageNavigator> {
       onGenerateRoute: (settings) => UnaPageRoute<void>(
         settings: settings,
         builder: (context) => ColoredBox(
-          color: Theme.of(context).colorScheme.background,
+          color: UnaTheme.of(context).colorScheme.background,
           child: const ComponentsSection(),
         ),
       ),
@@ -571,9 +571,11 @@ class ComponentsSection extends StatelessWidget {
       builder: (context, _) {
         final section = appSectionProvider.of(context);
         final current = section.value;
-        return NavigationScaffold(
+        return UnaNavigationScaffold(
           // With the bar in the shell, the page has no bars of its own.
-          layout: inShell ? NavigationLayout.bottomBar : NavigationLayout.auto,
+          layout: inShell
+              ? UnaNavigationLayout.bottomBar
+              : UnaNavigationLayout.auto,
           showMobileAppBar: !inShell,
           showBottomBar: !inShell,
           selectedIndex: current.index,
@@ -633,8 +635,8 @@ class _ThemeEditorButton extends StatelessWidget {
         );
         // The pressed-in secondary variant is what marks the panel as open.
         return open.value
-            ? IconButton.secondary(icon: icon, onPressed: toggle)
-            : IconButton.ghost(icon: icon, onPressed: toggle);
+            ? UnaIconButton.secondary(icon: icon, onPressed: toggle)
+            : UnaIconButton.ghost(icon: icon, onPressed: toggle);
       },
     );
   }
@@ -648,8 +650,8 @@ class _ThemeModeButton extends StatelessWidget {
     return SignalBuilder(
       builder: (context, _) {
         final mode = themeModeProvider.of(context).value;
-        final isLight = mode == ThemeMode.light;
-        return IconButton.ghost(
+        final isLight = mode == UnaThemeMode.light;
+        return UnaIconButton.ghost(
           icon: PhosphorIcon(
             isLight ? PhosphorIconsRegular.sun : PhosphorIconsRegular.moon,
             semanticLabel: isLight
@@ -672,7 +674,7 @@ class _DirectionButton extends StatelessWidget {
       builder: (context, _) {
         final direction = directionalityProvider.of(context).value;
         final isLtr = direction == TextDirection.ltr;
-        return IconButton.ghost(
+        return UnaIconButton.ghost(
           icon: PhosphorIcon(
             isLtr
                 ? PhosphorIconsRegular.textAlignLeft

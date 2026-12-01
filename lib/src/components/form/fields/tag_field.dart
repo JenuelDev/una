@@ -4,11 +4,11 @@ import 'package:una/src/components/tag_field.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// A [TagField] that takes part in a `UnaForm`, with a label, a
+/// A [UnaTagField] that takes part in a `UnaForm`, with a label, a
 /// description and validation. Its value is the list of tags.
 ///
 /// ```dart
-/// TagFormField<String>(
+/// UnaTagFormField<String>(
 ///   id: 'skills',
 ///   label: const Text('Skills'),
 ///   labelBuilder: (context, skill) => Text(skill),
@@ -16,9 +16,9 @@ import 'package:una/src/theme/theme.dart';
 ///   validator: (skills) => skills.isEmpty ? 'Add at least one' : null,
 /// )
 /// ```
-class TagFormField<T extends Object> extends UnaFormField<List<T>> {
+class UnaTagFormField<T extends Object> extends UnaFormField<List<T>> {
   /// Creates a tag form field.
-  TagFormField({
+  UnaTagFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -84,12 +84,12 @@ class TagFormField<T extends Object> extends UnaFormField<List<T>> {
              ? null
              : (tags) => onChanged(tags ?? const []),
          decorationBuilder: (context) =>
-             (Theme.of(context).textFieldTheme.decoration ??
+             (UnaTheme.of(context).textFieldTheme.decoration ??
                      const UnaDecoration())
                  .merge(decoration),
          builder: (field) {
            final state = field as _TagFormFieldState<T>;
-           return TagField<T>(
+           return UnaTagField<T>(
              values: state.value ?? <T>[],
              onChanged: state.enabled ? state.didChange : null,
              labelBuilder: labelBuilder,
@@ -110,10 +110,10 @@ class TagFormField<T extends Object> extends UnaFormField<List<T>> {
        );
 
   @override
-  UnaFormFieldState<TagFormField<T>, List<T>> createState() =>
+  UnaFormFieldState<UnaTagFormField<T>, List<T>> createState() =>
       _TagFormFieldState<T>();
 }
 
-/// The state of a [TagFormField].
+/// The state of a [UnaTagFormField].
 class _TagFormFieldState<T extends Object>
-    extends UnaFormFieldState<TagFormField<T>, List<T>> {}
+    extends UnaFormFieldState<UnaTagFormField<T>, List<T>> {}

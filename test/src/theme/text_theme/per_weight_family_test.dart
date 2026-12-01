@@ -47,7 +47,7 @@ void main() {
   // drawn from the old weight's file: a 700 heading in the 800 face, 400 text
   // in the 500 face. These lock that for every route a weight can change by.
   group('a per-weight font keeps family and weight together', () {
-    final textTheme = TextTheme.fromGoogleFont(perWeightFont);
+    final textTheme = UnaTextTheme.fromGoogleFont(perWeightFont);
 
     void expectConsistent(TextStyle style, {String? reason}) {
       expect(
@@ -61,7 +61,7 @@ void main() {
       for (final formFactor in FormFactor.values) {
         test('${style.name} on ${formFactor.name}: the published text theme '
             'and every component text style', () {
-          final theme = ThemeData(
+          final theme = UnaThemeData(
             style: style,
             formFactor: formFactor,
             textTheme: textTheme,
@@ -104,14 +104,14 @@ void main() {
     }
 
     test("the una heading is the 700 face, not the text theme's 800", () {
-      final theme = ThemeData(textTheme: textTheme);
+      final theme = UnaThemeData(textTheme: textTheme);
       expect(theme.textTheme.h1.fontWeight, FontWeight.w700);
       expect(theme.textTheme.h1.fontFamily, 'Fake_700');
     });
 
     test('a copy of a theme style follows its new weight, however many '
         'copies came before', () {
-      final theme = ThemeData(textTheme: textTheme);
+      final theme = UnaThemeData(textTheme: textTheme);
       final small = theme.textTheme.small;
       expect(small.fontFamily, 'Fake_500');
 
@@ -130,7 +130,7 @@ void main() {
     });
 
     test('a change of style keeps the weight and switches the face', () {
-      final theme = ThemeData(textTheme: textTheme);
+      final theme = UnaThemeData(textTheme: textTheme);
       final italic = theme.textTheme.p.copyWith(fontStyle: FontStyle.italic);
       expect(italic.fontFamily, 'Fake_400i');
       expect(
@@ -140,27 +140,27 @@ void main() {
     });
 
     test('an explicit family opts a copy out of the builder', () {
-      final theme = ThemeData(textTheme: textTheme);
+      final theme = UnaThemeData(textTheme: textTheme);
       final mono = theme.textTheme.p.copyWith(fontFamily: 'Mono');
       expect(mono.fontFamily, 'Mono');
       expect(mono.copyWith(fontWeight: FontWeight.w700).fontFamily, 'Mono');
     });
 
     test('a text role applied to a theme style resolves the face', () {
-      final theme = ThemeData(textTheme: textTheme);
+      final theme = UnaThemeData(textTheme: textTheme);
       const role = TextRole(fontSize: 11, fontWeight: FontWeight.w700);
       expectConsistent(role.apply(theme.textTheme.muted));
     });
 
     test('two themes built the same way are still equal', () {
       expect(
-        ThemeData(textTheme: textTheme),
-        ThemeData(textTheme: TextTheme.fromGoogleFont(perWeightFont)),
+        UnaThemeData(textTheme: textTheme),
+        UnaThemeData(textTheme: UnaTextTheme.fromGoogleFont(perWeightFont)),
       );
     });
 
     test('a theme with a plain family is untouched', () {
-      final theme = ThemeData(textTheme: TextTheme(family: 'Inter'));
+      final theme = UnaThemeData(textTheme: UnaTextTheme(family: 'Inter'));
       expect(theme.textTheme.h1.fontFamily, 'Inter');
       expect(
         theme.textTheme.small.copyWith(fontWeight: FontWeight.w700).fontFamily,

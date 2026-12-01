@@ -14,9 +14,9 @@ import 'package:una/src/utils/intl_locale.dart';
 
 const _transparent = Color(0x00000000);
 
-/// Reserves the same inset as [ButtonVariant.outline] without showing a
+/// Reserves the same inset as [UnaButtonVariant.outline] without showing a
 /// border, so page numbers do not shift when the selection moves.
-UnaDecoration _inactivePageButtonDecoration(ThemeData theme) {
+UnaDecoration _inactivePageButtonDecoration(UnaThemeData theme) {
   final outlineBorder = theme.outlineButtonTheme.decoration?.border;
   if (outlineBorder == null) {
     return UnaDecoration(
@@ -39,7 +39,7 @@ UnaDecoration _inactivePageButtonDecoration(ThemeData theme) {
   );
 }
 
-/// {@template Pagination}
+/// {@template UnaPagination}
 /// A page navigator.
 ///
 /// Mirrors shadcn/ui's `Pagination`: previous/next buttons around a windowed
@@ -47,7 +47,7 @@ UnaDecoration _inactivePageButtonDecoration(ThemeData theme) {
 /// skipped.
 ///
 /// ```dart
-/// Pagination(
+/// UnaPagination(
 ///   page: page,
 ///   pageCount: 20,
 ///   onPageChanged: (p) => setState(() => page = p),
@@ -56,9 +56,9 @@ UnaDecoration _inactivePageButtonDecoration(ThemeData theme) {
 ///
 /// [page] is 1-based, matching how page numbers are shown to users.
 /// {@endtemplate}
-class Pagination extends StatelessWidget {
-  /// {@macro Pagination}
-  const Pagination({
+class UnaPagination extends StatelessWidget {
+  /// {@macro UnaPagination}
+  const UnaPagination({
     super.key,
     required this.page,
     required this.pageCount,
@@ -85,17 +85,17 @@ class Pagination extends StatelessWidget {
   /// Called with the new page when the user navigates.
   final ValueChanged<int>? onPageChanged;
 
-  /// {@template Pagination.siblingCount}
+  /// {@template UnaPagination.siblingCount}
   /// How many pages to show either side of the current one, defaults to 1.
   /// {@endtemplate}
   final int? siblingCount;
 
-  /// {@template Pagination.boundaryCount}
+  /// {@template UnaPagination.boundaryCount}
   /// How many pages to always show at each end, defaults to 1.
   /// {@endtemplate}
   final int? boundaryCount;
 
-  /// {@template Pagination.showEdges}
+  /// {@template UnaPagination.showEdges}
   /// Whether to show the previous/next buttons, defaults to `true`.
   /// {@endtemplate}
   final bool? showEdges;
@@ -103,7 +103,7 @@ class Pagination extends StatelessWidget {
   /// The gap between items.
   final double? gap;
 
-  /// {@template Pagination.mainAxisAlignment}
+  /// {@template UnaPagination.mainAxisAlignment}
   /// How the row of items is aligned.
   /// {@endtemplate}
   final MainAxisAlignment? mainAxisAlignment;
@@ -180,7 +180,7 @@ class Pagination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final paginationTheme = theme.paginationTheme;
     final localizations = UnaLocalizations.of(context);
     final numberFormat = NumberFormat.decimalPattern(
@@ -220,7 +220,7 @@ class Pagination extends StatelessWidget {
 
     if (effectiveShowEdges) {
       items.add(
-        Button.ghost(
+        UnaButton.ghost(
           enabled: canGoPrevious,
           onPressed: canGoPrevious ? () => onPageChanged!(page - 1) : null,
           leading: const PhosphorIcon(PhosphorIconsRegular.caretLeft, size: 16),
@@ -253,10 +253,12 @@ class Pagination extends StatelessWidget {
         MergeSemantics(
           child: Semantics(
             selected: isCurrent,
-            child: Button(
-              variant: isCurrent ? ButtonVariant.outline : ButtonVariant.ghost,
+            child: UnaButton(
+              variant: isCurrent
+                  ? UnaButtonVariant.outline
+                  : UnaButtonVariant.ghost,
               // A square, like an icon button, around the number.
-              style: ButtonTheme(
+              style: UnaButtonTheme(
                 width: theme.buttonSizesTheme.icon?.width,
                 height: theme.buttonSizesTheme.icon?.height,
                 padding: theme.buttonSizesTheme.icon?.padding,
@@ -287,7 +289,7 @@ class Pagination extends StatelessWidget {
     if (effectiveShowEdges) {
       addGap();
       items.add(
-        Button.ghost(
+        UnaButton.ghost(
           enabled: canGoNext,
           onPressed: canGoNext ? () => onPageChanged!(page + 1) : null,
           trailing: const PhosphorIcon(
@@ -314,9 +316,9 @@ class Pagination extends StatelessWidget {
 ///
 /// Useful in a toolbar or beneath a data table, where a full run of page
 /// numbers does not fit.
-class PaginationCompact extends StatelessWidget {
+class UnaPaginationCompact extends StatelessWidget {
   /// Creates a compact pagination for [page] of [pageCount].
-  const PaginationCompact({
+  const UnaPaginationCompact({
     super.key,
     required this.page,
     required this.pageCount,
@@ -350,7 +352,7 @@ class PaginationCompact extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final localizations = UnaLocalizations.of(context);
     final numberFormat = NumberFormat.decimalPattern(
       intlNumberLocaleOf(context),
@@ -363,7 +365,7 @@ class PaginationCompact extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton.ghost(
+        UnaIconButton.ghost(
           icon: const PhosphorIcon(PhosphorIconsRegular.caretLeft),
           semanticLabel: localizations.pagination.previous,
           enabled: canGoPrevious,
@@ -378,7 +380,7 @@ class PaginationCompact extends StatelessWidget {
               style: theme.textTheme.muted,
             ),
         SizedBox(width: effectiveGap),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           icon: const PhosphorIcon(PhosphorIconsRegular.caretRight),
           semanticLabel: localizations.pagination.next,
           enabled: canGoNext,

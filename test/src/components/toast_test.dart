@@ -7,14 +7,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// The one toast system: a `Toaster` that stacks `Toast`s.
+/// The one toast system: a `UnaToaster` that stacks `UnaToast`s.
 void main() {
   late BuildContext host;
 
   Future<void> pumpApp(
     WidgetTester tester, {
     Size size = const Size(1000, 700),
-    ThemeData? theme,
+    UnaThemeData? theme,
     TextDirection textDirection = TextDirection.ltr,
     double textScale = 1,
     EdgeInsets viewInsets = EdgeInsets.zero,
@@ -26,8 +26,8 @@ void main() {
     // sits is set through the theme.
     final effectiveTheme = alignment == null
         ? theme
-        : (theme ?? ThemeData()).copyWith(
-            toasterTheme: ToasterTheme(alignment: alignment),
+        : (theme ?? UnaThemeData()).copyWith(
+            toasterTheme: UnaToasterTheme(alignment: alignment),
           );
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = size;
@@ -66,7 +66,7 @@ void main() {
   }
 
   Rect rectOf(WidgetTester tester, String title) => tester.getRect(
-    find.ancestor(of: find.text(title), matching: find.byType(Toast)),
+    find.ancestor(of: find.text(title), matching: find.byType(UnaToast)),
   );
 
   const stays = Duration.zero;
@@ -74,9 +74,9 @@ void main() {
   group('showing', () {
     testWidgets('show returns what identifies the toast', (tester) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
-      final own = toaster.show(const Toast(title: Text('One')));
-      final given = toaster.show(const Toast(id: 'two', title: Text('Two')));
+      final toaster = UnaToaster.of(host);
+      final own = toaster.show(const UnaToast(title: Text('One')));
+      final given = toaster.show(const UnaToast(id: 'two', title: Text('Two')));
       expect(own, isNotNull);
       expect(given, 'two');
       await settle(tester);
@@ -84,7 +84,7 @@ void main() {
       unawaited(toaster.dismissAll());
       await settle(tester);
       expect(toaster.toasts, isEmpty);
-      expect(find.byType(Toast), findsNothing);
+      expect(find.byType(UnaToast), findsNothing);
     });
 
     testWidgets('shown during a build, a toast is found by its id at once', (
@@ -95,12 +95,12 @@ void main() {
       Widget shows(String name, {bool thenUpdate = false}) => _ShowsInBuild(
         onBuild: (toaster) {
           shown[name] = toaster.show(
-            const Toast(id: 'offline', title: Text('Offline')),
+            const UnaToast(id: 'offline', title: Text('Offline')),
           );
           if (thenUpdate) {
             updated[name] = toaster.update(
               'offline',
-              const Toast(id: 'offline', title: Text('Back online')),
+              const UnaToast(id: 'offline', title: Text('Back online')),
             );
           }
         },
@@ -127,7 +127,7 @@ void main() {
         tester,
         home: _ShowsInBuild(
           onBuild: (toaster) {
-            final id = toaster.show(const Toast(title: Text('Gone')));
+            final id = toaster.show(const UnaToast(title: Text('Gone')));
             unawaited(toaster.dismiss(id).then((_) => done = true));
           },
         ),
@@ -141,14 +141,14 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
-      toaster.show(const Toast(id: 'x', title: Text('Before')));
+      final toaster = UnaToaster.of(host);
+      toaster.show(const UnaToast(id: 'x', title: Text('Before')));
       await settle(tester);
       final where = rectOf(tester, 'Before');
-      toaster.show(const Toast(id: 'x', title: Text('After')));
+      toaster.show(const UnaToast(id: 'x', title: Text('After')));
       await tester.pump();
       expect(find.text('Before'), findsNothing);
-      expect(find.byType(Toast), findsOneWidget);
+      expect(find.byType(UnaToast), findsOneWidget);
       expect(rectOf(tester, 'After'), where);
       await tester.pump(const Duration(seconds: 6));
       await settle(tester);
@@ -157,14 +157,17 @@ void main() {
     testWidgets('update turns a loading toast into its result, and says '
         'no for a toast that is not there', (tester) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
+      final toaster = UnaToaster.of(host);
       final id = toaster.show(
-        const Toast(variant: ToastVariant.loading, title: Text('Uploading')),
+        const UnaToast(
+          variant: UnaToastVariant.loading,
+          title: Text('Uploading'),
+        ),
       );
       for (var i = 0; i < 30; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
-      expect(find.byType(Spinner), findsOneWidget);
+      expect(find.byType(UnaSpinner), findsOneWidget);
       // A loading toast stays.
       await tester.pump(const Duration(seconds: 30));
       expect(find.text('Uploading'), findsOneWidget);
@@ -172,12 +175,15 @@ void main() {
       expect(
         toaster.update(
           id,
-          const Toast(variant: ToastVariant.success, title: Text('Uploaded')),
+          const UnaToast(
+            variant: UnaToastVariant.success,
+            title: Text('Uploaded'),
+          ),
         ),
         isTrue,
       );
       await tester.pump();
-      expect(find.byType(Spinner), findsNothing);
+      expect(find.byType(UnaSpinner), findsNothing);
       expect(find.text('Uploaded'), findsOneWidget);
       expect(find.byIcon(PhosphorIconsFill.checkCircle), findsOneWidget);
       // And now it has a result's time to live.
@@ -185,7 +191,7 @@ void main() {
       await settle(tester);
       expect(find.text('Uploaded'), findsNothing);
 
-      expect(toaster.update(id, const Toast(title: Text('Late'))), isFalse);
+      expect(toaster.update(id, const UnaToast(title: Text('Late'))), isFalse);
       await tester.pump();
       expect(find.text('Late'), findsNothing);
     });
@@ -193,27 +199,27 @@ void main() {
     testWidgets('each variant leads with its icon, in its colour; a leading '
         'widget replaces it', (tester) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
-      final theme = Theme.of(host);
+      final toaster = UnaToaster.of(host);
+      final theme = UnaTheme.of(host);
       for (final (variant, icon, colour) in [
         (
-          ToastVariant.success,
+          UnaToastVariant.success,
           PhosphorIconsFill.checkCircle,
           theme.toastTheme.successColor,
         ),
         (
-          ToastVariant.warning,
+          UnaToastVariant.warning,
           PhosphorIconsFill.warning,
           theme.toastTheme.warningColor,
         ),
         (
-          ToastVariant.destructive,
+          UnaToastVariant.destructive,
           PhosphorIconsFill.xCircle,
           theme.toastTheme.destructiveColor,
         ),
       ]) {
         final id = toaster.show(
-          Toast(variant: variant, title: const Text('T'), duration: stays),
+          UnaToast(variant: variant, title: const Text('T'), duration: stays),
         );
         await settle(tester);
         final found = find.byIcon(icon);
@@ -227,8 +233,8 @@ void main() {
         await settle(tester);
       }
       toaster.show(
-        const Toast(
-          variant: ToastVariant.success,
+        const UnaToast(
+          variant: UnaToastVariant.success,
           leading: PhosphorIcon(PhosphorIconsRegular.heart),
           title: Text('T'),
           duration: stays,
@@ -240,11 +246,11 @@ void main() {
       // A plain toast has none.
       unawaited(toaster.dismissAll());
       await settle(tester);
-      toaster.show(const Toast(title: Text('Plain'), duration: stays));
+      toaster.show(const UnaToast(title: Text('Plain'), duration: stays));
       await settle(tester);
       expect(
         find.descendant(
-          of: find.byType(Toast),
+          of: find.byType(UnaToast),
           matching: find.bySubtype<Icon>(),
         ),
         findsNothing,
@@ -254,10 +260,10 @@ void main() {
     testWidgets('Duration.zero keeps a toast; onDismissed is called once, '
         'however it leaves', (tester) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
+      final toaster = UnaToaster.of(host);
       var dismissed = 0;
       final id = toaster.show(
-        Toast(
+        UnaToast(
           title: const Text('Sticky'),
           duration: stays,
           onDismissed: () => dismissed++,
@@ -272,7 +278,7 @@ void main() {
       expect(dismissed, 1);
 
       toaster.show(
-        Toast(
+        UnaToast(
           title: const Text('Timed'),
           duration: const Duration(seconds: 1),
           onDismissed: () => dismissed++,
@@ -290,9 +296,9 @@ void main() {
         tester,
         home: Builder(
           builder: (context) {
-            Toaster.of(
+            UnaToaster.of(
               context,
-            ).show(const Toast(id: 'hello', title: Text('Welcome')));
+            ).show(const UnaToast(id: 'hello', title: Text('Welcome')));
             return const SizedBox.expand();
           },
         ),
@@ -304,7 +310,7 @@ void main() {
       await settle(tester);
     });
 
-    testWidgets('Toaster.of explains itself when there is no toaster', (
+    testWidgets('UnaToaster.of explains itself when there is no toaster', (
       tester,
     ) async {
       late BuildContext bare;
@@ -316,9 +322,9 @@ void main() {
           },
         ),
       );
-      expect(Toaster.maybeOf(bare), isNull);
+      expect(UnaToaster.maybeOf(bare), isNull);
       expect(
-        () => Toaster.of(bare),
+        () => UnaToaster.of(bare),
         throwsA(
           isA<FlutterError>().having(
             (error) => error.message,
@@ -335,9 +341,10 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      final theme = Theme.of(host);
+      final theme = UnaTheme.of(host);
       expect(theme.formFactor, FormFactor.desktop);
-      Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+      UnaToaster.of(host)
+          .show(const UnaToast(title: Text('Hi'), duration: stays));
       await settle(tester);
       final rect = rectOf(tester, 'Hi');
       final padding = theme.toasterTheme.padding!
@@ -350,8 +357,9 @@ void main() {
 
     testWidgets('right to left it is the other corner', (tester) async {
       await pumpApp(tester, textDirection: TextDirection.rtl);
-      final theme = Theme.of(host);
-      Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+      final theme = UnaTheme.of(host);
+      UnaToaster.of(host)
+          .show(const UnaToast(title: Text('Hi'), duration: stays));
       await settle(tester);
       final padding = theme.toasterTheme.padding!
           .resolve(TextDirection.rtl)
@@ -366,9 +374,10 @@ void main() {
         size: const Size(390, 800),
         viewInsets: const EdgeInsets.only(bottom: 300),
       );
-      final theme = Theme.of(host);
+      final theme = UnaTheme.of(host);
       expect(theme.formFactor, FormFactor.mobile);
-      Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+      UnaToaster.of(host)
+          .show(const UnaToast(title: Text('Hi'), duration: stays));
       await settle(tester);
       final rect = rectOf(tester, 'Hi');
       final padding = theme.toasterTheme.padding!.resolve(TextDirection.ltr);
@@ -380,8 +389,8 @@ void main() {
     testWidgets('insets keep it clear of what a screen has put in the way, '
         'and it moves there without a jump', (tester) async {
       await pumpApp(tester, size: const Size(390, 800));
-      final toaster = Toaster.of(host);
-      toaster.show(const Toast(title: Text('Hi'), duration: stays));
+      final toaster = UnaToaster.of(host);
+      toaster.show(const UnaToast(title: Text('Hi'), duration: stays));
       await settle(tester);
       final before = rectOf(tester, 'Hi').bottom;
 
@@ -413,10 +422,10 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester, alignment: Alignment.topCenter);
-      final toaster = Toaster.of(host);
-      toaster.show(const Toast(title: Text('One'), duration: stays));
+      final toaster = UnaToaster.of(host);
+      toaster.show(const UnaToast(title: Text('One'), duration: stays));
       await settle(tester);
-      toaster.show(const Toast(title: Text('Two'), duration: stays));
+      toaster.show(const UnaToast(title: Text('Two'), duration: stays));
       await settle(tester);
       final one = rectOf(tester, 'One');
       final two = rectOf(tester, 'Two');
@@ -432,14 +441,14 @@ void main() {
       for (final scale in [1.0, 2.0]) {
         await tester.pumpWidget(const SizedBox.shrink());
         await pumpApp(tester, size: const Size(390, 800), textScale: scale);
-        Toaster.of(host).show(
-          Toast(
-            variant: ToastVariant.success,
+        UnaToaster.of(host).show(
+          UnaToast(
+            variant: UnaToastVariant.success,
             title: const Text('Saved'),
             description: const Text('Your changes are safe'),
             duration: stays,
-            action: Button.outline(
-              size: ButtonSize.sm,
+            action: UnaButton.outline(
+              size: UnaButtonSize.sm,
               onPressed: () {},
               child: const Text('Undo'),
             ),
@@ -452,11 +461,11 @@ void main() {
   });
 
   group('the stack', () {
-    Future<ToasterState> three(WidgetTester tester) async {
+    Future<UnaToasterState> three(WidgetTester tester) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
+      final toaster = UnaToaster.of(host);
       for (final title in ['One', 'Two', 'Three']) {
-        toaster.show(Toast(title: Text(title), duration: stays));
+        toaster.show(UnaToast(title: Text(title), duration: stays));
         await settle(tester);
       }
       return toaster;
@@ -465,7 +474,7 @@ void main() {
     testWidgets('the newest is in front; the others show an edge above it, '
         'each a little smaller', (tester) async {
       await three(tester);
-      final theme = Theme.of(host);
+      final theme = UnaTheme.of(host);
       final one = rectOf(tester, 'One');
       final two = rectOf(tester, 'Two');
       final three_ = rectOf(tester, 'Three');
@@ -480,7 +489,7 @@ void main() {
     testWidgets('pointing at it opens it, and it closes when the pointer '
         'leaves', (tester) async {
       await three(tester);
-      final theme = Theme.of(host);
+      final theme = UnaTheme.of(host);
       final closed = rectOf(tester, 'One');
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: Offset.zero);
@@ -529,7 +538,7 @@ void main() {
         'taps, and comes back when there is room', (tester) async {
       final toaster = await three(tester);
       final four = toaster.show(
-        const Toast(title: Text('Four'), duration: stays),
+        const UnaToast(title: Text('Four'), duration: stays),
       );
       await settle(tester);
       final stack = tester.renderObject(
@@ -556,14 +565,14 @@ void main() {
 
     testWidgets('a waiting toast does not use its time up', (tester) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
+      final toaster = UnaToaster.of(host);
       toaster.show(
-        const Toast(title: Text('Old'), duration: Duration(seconds: 3)),
+        const UnaToast(title: Text('Old'), duration: Duration(seconds: 3)),
       );
       await tester.pump(const Duration(milliseconds: 100));
       final newer = [
         for (final title in ['A', 'B', 'C'])
-          toaster.show(Toast(title: Text(title), duration: stays)),
+          toaster.show(UnaToast(title: Text(title), duration: stays)),
       ];
       await settle(tester);
       await tester.pump(const Duration(seconds: 10));
@@ -582,8 +591,8 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      Toaster.of(host).show(
-        const Toast(title: Text('Hi'), duration: Duration(seconds: 2)),
+      UnaToaster.of(host).show(
+        const UnaToast(title: Text('Hi'), duration: Duration(seconds: 2)),
       );
       await settle(tester);
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
@@ -604,14 +613,14 @@ void main() {
         'and in the theme', (tester) async {
       await pumpApp(
         tester,
-        theme: ThemeData(
-          toasterTheme: const ToasterTheme(maxVisible: 1, width: 300),
+        theme: UnaThemeData(
+          toasterTheme: const UnaToasterTheme(maxVisible: 1, width: 300),
         ),
       );
-      final toaster = Toaster.of(host);
-      toaster.show(const Toast(title: Text('One'), duration: stays));
+      final toaster = UnaToaster.of(host);
+      toaster.show(const UnaToast(title: Text('One'), duration: stays));
       await settle(tester);
-      toaster.show(const Toast(title: Text('Two'), duration: stays));
+      toaster.show(const UnaToast(title: Text('Two'), duration: stays));
       await settle(tester);
       expect(rectOf(tester, 'Two').width, 300);
       final stack = tester.renderObject(
@@ -631,7 +640,8 @@ void main() {
     testWidgets('a toast rises into place and settles, without turning back '
         'past where it rests', (tester) async {
       await pumpApp(tester);
-      Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+      UnaToaster.of(host)
+          .show(const UnaToast(title: Text('Hi'), duration: stays));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
       final first = rectOf(tester, 'Hi');
@@ -656,8 +666,10 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
-      final id = toaster.show(const Toast(title: Text('Hi'), duration: stays));
+      final toaster = UnaToaster.of(host);
+      final id = toaster.show(
+        const UnaToast(title: Text('Hi'), duration: stays),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pump(const Duration(milliseconds: 60));
@@ -671,8 +683,10 @@ void main() {
 
     testWidgets('with reduced motion it fades where it rests', (tester) async {
       await pumpApp(tester, reduceMotion: true);
-      final toaster = Toaster.of(host);
-      final id = toaster.show(const Toast(title: Text('Hi'), duration: stays));
+      final toaster = UnaToaster.of(host);
+      final id = toaster.show(
+        const UnaToast(title: Text('Hi'), duration: stays),
+      );
       await tester.pump();
       final first = rectOf(tester, 'Hi');
       await settle(tester);
@@ -712,7 +726,8 @@ void main() {
       );
       final state = tester.state(find.byType(_Counter));
       final before = builds;
-      Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+      UnaToaster.of(host)
+          .show(const UnaToast(title: Text('Hi'), duration: stays));
       await settle(tester);
       expect(tester.state(find.byType(_Counter)), same(state));
       expect(builds, before);
@@ -720,15 +735,15 @@ void main() {
   });
 
   group('swiping', () {
-    Future<ToasterState> one(
+    Future<UnaToasterState> one(
       WidgetTester tester, {
       bool dismissible = true,
       AlignmentGeometry? alignment,
     }) async {
       await pumpApp(tester, size: const Size(390, 800), alignment: alignment);
-      final toaster = Toaster.of(host);
+      final toaster = UnaToaster.of(host);
       toaster.show(
-        Toast(
+        UnaToast(
           title: const Text('Hi'),
           duration: stays,
           dismissible: dismissible,
@@ -837,12 +852,12 @@ void main() {
         'still while a finger is on the toast', (tester) async {
       await pumpApp(tester, size: const Size(390, 800));
       var undone = 0;
-      Toaster.of(host).show(
-        Toast(
+      UnaToaster.of(host).show(
+        UnaToast(
           title: const Text('Hi'),
           duration: const Duration(seconds: 2),
-          action: Button.outline(
-            size: ButtonSize.sm,
+          action: UnaButton.outline(
+            size: UnaButtonSize.sm,
             onPressed: () => undone++,
             child: const Text('Undo'),
           ),
@@ -871,7 +886,8 @@ void main() {
     testWidgets('a toast has no close button; a mouse swipes it away as a '
         'finger does', (tester) async {
       await pumpApp(tester);
-      Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+      UnaToaster.of(host)
+          .show(const UnaToast(title: Text('Hi'), duration: stays));
       await settle(tester);
       expect(
         find.byWidgetPredicate(
@@ -896,8 +912,8 @@ void main() {
     testWidgets('F6 focuses a toast with no control itself, with a ring, '
         'and Escape dismisses it', (tester) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
-      toaster.show(const Toast(title: Text('Hi'), duration: stays));
+      final toaster = UnaToaster.of(host);
+      toaster.show(const UnaToast(title: Text('Hi'), duration: stays));
       await settle(tester);
       expect(toaster.focusToasts(), isTrue);
       await settle(tester);
@@ -905,7 +921,7 @@ void main() {
         tester
             .widgetList<FocusRing>(
               find.ancestor(
-                of: find.byType(Toast),
+                of: find.byType(UnaToast),
                 matching: find.byType(FocusRing),
               ),
             )
@@ -943,16 +959,16 @@ void main() {
       // With no toast the key is nobody's.
       expect(await tester.sendKeyEvent(LogicalKeyboardKey.f6), isFalse);
 
-      final toaster = Toaster.of(host);
-      toaster.show(const Toast(title: Text('Older'), duration: stays));
+      final toaster = UnaToaster.of(host);
+      toaster.show(const UnaToast(title: Text('Older'), duration: stays));
       await settle(tester);
       var undone = 0;
       toaster.show(
-        Toast(
+        UnaToast(
           title: const Text('Hi'),
           duration: const Duration(seconds: 2),
-          action: Button.outline(
-            size: ButtonSize.sm,
+          action: UnaButton.outline(
+            size: UnaButtonSize.sm,
             onPressed: () => undone++,
             child: const Text('Undo'),
           ),
@@ -977,7 +993,7 @@ void main() {
             .isNotEmpty;
       }
 
-      expect(focusIn(find.widgetWithText(Button, 'Undo')), isTrue);
+      expect(focusIn(find.widgetWithText(UnaButton, 'Undo')), isTrue);
       // The stack is open and the clock has stopped.
       expect(rectOf(tester, 'Older').top, lessThan(closed - 20));
       await tester.pump(const Duration(seconds: 10));
@@ -1029,8 +1045,10 @@ void main() {
         ),
       );
       await tester.pump();
-      final toaster = Toaster.of(host);
-      final id = toaster.show(const Toast(title: Text('Hi'), duration: stays));
+      final toaster = UnaToaster.of(host);
+      final id = toaster.show(
+        const UnaToast(title: Text('Hi'), duration: stays),
+      );
       await settle(tester);
       expect(toaster.focusToasts(), isTrue);
       await settle(tester);
@@ -1043,18 +1061,25 @@ void main() {
     testWidgets('Escape leaves a toast that is not dismissible alone, and '
         'a toast with no control takes no focus', (tester) async {
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
+      final toaster = UnaToaster.of(host);
       toaster.show(
-        const Toast(title: Text('Plain'), duration: stays, dismissible: false),
+        const UnaToast(
+          title: Text('Plain'),
+          duration: stays,
+          dismissible: false,
+        ),
       );
       await settle(tester);
       expect(toaster.focusToasts(), isFalse);
       toaster.show(
-        Toast(
+        UnaToast(
           title: const Text('Hi'),
           duration: stays,
           dismissible: false,
-          action: Button.outline(onPressed: () {}, child: const Text('Retry')),
+          action: UnaButton.outline(
+            onPressed: () {},
+            child: const Text('Retry'),
+          ),
         ),
       );
       await settle(tester);
@@ -1072,9 +1097,9 @@ void main() {
     ) async {
       final handle = tester.ensureSemantics();
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
+      final toaster = UnaToaster.of(host);
       toaster.show(
-        const Toast(
+        const UnaToast(
           title: Text('Saved'),
           description: Text('All good'),
           duration: stays,
@@ -1109,9 +1134,9 @@ void main() {
     testWidgets('a toast waiting behind the stack is not read', (tester) async {
       final handle = tester.ensureSemantics();
       await pumpApp(tester);
-      final toaster = Toaster.of(host);
+      final toaster = UnaToaster.of(host);
       for (final title in ['One', 'Two', 'Three', 'Four']) {
-        toaster.show(Toast(title: Text(title), duration: stays));
+        toaster.show(UnaToast(title: Text(title), duration: stays));
         await settle(tester);
       }
       expect(find.bySemanticsLabel('One'), findsNothing);
@@ -1127,12 +1152,12 @@ void main() {
       await tester.pumpWidget(
         UnaApp(
           home: Center(
-            child: Toast(
-              variant: ToastVariant.warning,
+            child: UnaToast(
+              variant: UnaToastVariant.warning,
               title: const Text('Title'),
               description: const Text('Description'),
-              action: Button.outline(
-                size: ButtonSize.sm,
+              action: UnaButton.outline(
+                size: UnaButtonSize.sm,
                 onPressed: () {},
                 child: const Text('Undo'),
               ),
@@ -1141,13 +1166,13 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-      final theme = Theme.of(tester.element(find.byType(Toast)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaToast)));
       expect(
-        tester.getSize(find.byType(Toast)).width,
+        tester.getSize(find.byType(UnaToast)).width,
         theme.toasterTheme.width,
       );
       await expectLater(
-        find.byType(Toast),
+        find.byType(UnaToast),
         matchesGoldenFile('goldens/toast.png'),
       );
     });
@@ -1177,7 +1202,7 @@ class _CounterState extends State<_Counter> {
 class _ShowsInBuild extends StatefulWidget {
   const _ShowsInBuild({required this.onBuild});
 
-  final void Function(ToasterState toaster) onBuild;
+  final void Function(UnaToasterState toaster) onBuild;
 
   @override
   State<_ShowsInBuild> createState() => _ShowsInBuildState();
@@ -1187,7 +1212,7 @@ class _ShowsInBuildState extends State<_ShowsInBuild> {
   @override
   void initState() {
     super.initState();
-    widget.onBuild(Toaster.of(context));
+    widget.onBuild(UnaToaster.of(context));
   }
 
   @override

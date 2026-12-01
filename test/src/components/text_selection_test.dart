@@ -9,7 +9,7 @@ const _text = 'The quick brown fox jumps';
 
 Widget _app(
   Widget child, {
-  ThemeData? theme,
+  UnaThemeData? theme,
   TextDirection textDirection = TextDirection.ltr,
   double textScale = 1,
   bool disableAnimations = false,
@@ -112,7 +112,7 @@ void main() {
         debugDefaultTargetPlatformOverride = platform;
         final controller = TextEditingController(text: _text);
         addTearDown(controller.dispose);
-        await tester.pumpWidget(_app(TextField(controller: controller)));
+        await tester.pumpWidget(_app(UnaTextField(controller: controller)));
 
         await _longPress(tester, _charAt(tester, 5));
 
@@ -123,7 +123,7 @@ void main() {
         );
         // A start and an end handle, in the theme's tint.
         expect(_handles(), findsNWidgets(2));
-        final theme = Theme.of(tester.element(find.byType(TextField)));
+        final theme = UnaTheme.of(tester.element(find.byType(UnaTextField)));
         for (final paint in tester.widgetList<CustomPaint>(_handles())) {
           expect(
             (paint.painter! as dynamic).color,
@@ -133,8 +133,8 @@ void main() {
         expect(theme.textSelectionTheme.handleColor, theme.colorScheme.tint);
 
         // The toolbar, not the desktop's vertical menu.
-        expect(find.byType(TextSelectionToolbar), findsOneWidget);
-        expect(find.byType(ContextMenu), findsNothing);
+        expect(find.byType(UnaTextSelectionToolbar), findsOneWidget);
+        expect(find.byType(UnaContextMenu), findsNothing);
         expect(find.text('Copy'), findsOneWidget);
         expect(find.text('Cut'), findsOneWidget);
 
@@ -145,8 +145,8 @@ void main() {
         final field = tester.getRect(find.byType(EditableText));
         final toolbar = tester.getRect(
           find.descendant(
-            of: find.byType(TextSelectionToolbar),
-            matching: find.byType(Surface),
+            of: find.byType(UnaTextSelectionToolbar),
+            matching: find.byType(UnaSurface),
           ),
         );
         expect(toolbar.bottom, lessThanOrEqualTo(field.top));
@@ -189,7 +189,7 @@ void main() {
         addTearDown(controller.dispose);
         addTearDown(focusNode.dispose);
         await tester.pumpWidget(
-          _app(TextField(controller: controller, focusNode: focusNode)),
+          _app(UnaTextField(controller: controller, focusNode: focusNode)),
         );
         await _longPress(tester, _charAt(tester, 5));
         expect(focusNode.hasFocus, isTrue);
@@ -199,7 +199,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(copied, 'quick');
-        expect(find.byType(TextSelectionToolbar), findsNothing);
+        expect(find.byType(UnaTextSelectionToolbar), findsNothing);
         expect(focusNode.hasFocus, isTrue);
 
         debugDefaultTargetPlatformOverride = null;
@@ -211,9 +211,9 @@ void main() {
         debugDefaultTargetPlatformOverride = platform;
         final controller = TextEditingController(text: _text);
         addTearDown(controller.dispose);
-        await tester.pumpWidget(_app(TextField(controller: controller)));
+        await tester.pumpWidget(_app(UnaTextField(controller: controller)));
         await _longPress(tester, _charAt(tester, 5));
-        expect(find.byType(TextMagnifier), findsNothing);
+        expect(find.byType(UnaTextMagnifier), findsNothing);
 
         // The end handle: the later of the two on the line.
         final rects = [
@@ -230,10 +230,10 @@ void main() {
         await gesture.moveBy(const Offset(20, 0));
         await tester.pump();
 
-        expect(find.byType(TextMagnifier), findsOneWidget);
+        expect(find.byType(UnaTextMagnifier), findsOneWidget);
         expect(find.byType(RawMagnifier), findsOneWidget);
         final lens = tester.getRect(find.byType(RawMagnifier));
-        final theme = Theme.of(tester.element(find.byType(TextField)));
+        final theme = UnaTheme.of(tester.element(find.byType(UnaTextField)));
         expect(lens.size, theme.textSelectionTheme.magnifierSize);
         // Above the line being edited, and on screen.
         final field = tester.getRect(find.byType(EditableText));
@@ -245,7 +245,7 @@ void main() {
         await gesture.up();
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
-        expect(find.byType(TextMagnifier), findsNothing);
+        expect(find.byType(UnaTextMagnifier), findsNothing);
 
         debugDefaultTargetPlatformOverride = null;
       });
@@ -256,7 +256,7 @@ void main() {
         debugDefaultTargetPlatformOverride = platform;
         final controller = TextEditingController(text: _text);
         addTearDown(controller.dispose);
-        await tester.pumpWidget(_app(TextField(controller: controller)));
+        await tester.pumpWidget(_app(UnaTextField(controller: controller)));
         await tester.tapAt(_charAt(tester, 5));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
@@ -270,10 +270,10 @@ void main() {
         debugDefaultTargetPlatformOverride = platform;
         final controller = TextEditingController(text: _text);
         addTearDown(controller.dispose);
-        await tester.pumpWidget(_app(Textarea(controller: controller)));
+        await tester.pumpWidget(_app(UnaTextarea(controller: controller)));
         await _longPress(tester, _charAt(tester, 5));
         expect(_handles(), findsNWidgets(2));
-        expect(find.byType(TextSelectionToolbar), findsOneWidget);
+        expect(find.byType(UnaTextSelectionToolbar), findsOneWidget);
 
         debugDefaultTargetPlatformOverride = null;
       });
@@ -286,7 +286,7 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     final controller = TextEditingController(text: _text);
     addTearDown(controller.dispose);
-    await tester.pumpWidget(_app(TextField(controller: controller)));
+    await tester.pumpWidget(_app(UnaTextField(controller: controller)));
 
     final editable = tester.widget<EditableText>(find.byType(EditableText));
     expect(editable.selectionControls, isNull);
@@ -299,8 +299,8 @@ void main() {
     for (var i = 0; i < 12; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.byType(TextSelectionToolbar), findsNothing);
-    expect(find.byType(ContextMenu), findsWidgets);
+    expect(find.byType(UnaTextSelectionToolbar), findsNothing);
+    expect(find.byType(UnaContextMenu), findsWidgets);
     expect(_handles(), findsNothing);
 
     debugDefaultTargetPlatformOverride = null;
@@ -312,7 +312,7 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await tester.pumpWidget(
       _app(
-        TextField(
+        UnaTextField(
           initialValue: _text,
           selectionControls: unaTextSelectionControls,
           magnifierConfiguration: TextMagnifierConfiguration.disabled,
@@ -335,12 +335,12 @@ void main() {
       int actions = 3,
       VoidCallback? onFirst,
     }) {
-      return TextSelectionToolbar(
+      return UnaTextSelectionToolbar(
         anchorAbove: above,
         anchorBelow: below ?? above + const Offset(0, 24),
         children: [
           for (var i = 0; i < actions; i++)
-            TextSelectionToolbarButton(
+            UnaTextSelectionToolbarButton(
               onPressed: i == 0 ? onFirst ?? () {} : () {},
               child: Text('Action $i'),
             ),
@@ -361,7 +361,7 @@ void main() {
         UnaApp(home: toolbar(above: const Offset(400, 20))),
       );
       await settle(tester);
-      final rect = tester.getRect(find.byType(Surface));
+      final rect = tester.getRect(find.byType(UnaSurface));
       expect(rect.top, greaterThan(20 + 24));
       expect(rect.center.dx, moreOrLessEquals(400, epsilon: 1));
     });
@@ -371,7 +371,7 @@ void main() {
         UnaApp(home: toolbar(above: const Offset(4, 300))),
       );
       await settle(tester);
-      final rect = tester.getRect(find.byType(Surface));
+      final rect = tester.getRect(find.byType(UnaSurface));
       expect(rect.left, greaterThanOrEqualTo(8));
       expect(rect.bottom, lessThanOrEqualTo(300));
     });
@@ -390,7 +390,7 @@ void main() {
       Finder shown(String text) => find.text(text).hitTestable();
       expect(shown('Action 0'), findsOneWidget);
       expect(shown('Action 7'), findsNothing);
-      final surface = tester.getRect(find.byType(Surface));
+      final surface = tester.getRect(find.byType(UnaSurface));
       expect(surface.width, lessThanOrEqualTo(360 - 16));
 
       // Walk to the last page.
@@ -470,7 +470,7 @@ void main() {
         ),
       );
       await settle(tester);
-      final surface = tester.getRect(find.byType(Surface));
+      final surface = tester.getRect(find.byType(UnaSurface));
       final label = tester.getRect(find.text('Action 0'));
       expect(surface.top, lessThanOrEqualTo(label.top));
       expect(surface.bottom, greaterThanOrEqualTo(label.bottom));
@@ -514,7 +514,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(motion: Motion.none),
+          theme: UnaThemeData(motion: Motion.none),
           home: toolbar(above: const Offset(400, 300)),
         ),
       );
@@ -528,7 +528,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         UnaApp(
-          home: TextSelectionToolbar.buttonItems(
+          home: UnaTextSelectionToolbar.buttonItems(
             anchors: const TextSelectionToolbarAnchors(
               primaryAnchor: Offset(400, 300),
             ),
@@ -547,15 +547,15 @@ void main() {
       await settle(tester);
       expect(find.text('Look Up'), findsOneWidget);
       expect(find.text('Translate'), findsOneWidget);
-      expect(find.byType(TextSelectionToolbarButton), findsNWidgets(4));
+      expect(find.byType(UnaTextSelectionToolbarButton), findsNWidgets(4));
     });
 
     testWidgets('the theme restyles it', (tester) async {
       const dividerColor = Color(0xFFFF0000);
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(
-            textSelectionTheme: const TextSelectionTheme(
+          theme: UnaThemeData(
+            textSelectionTheme: const UnaTextSelectionTheme(
               toolbarHeight: 56,
               toolbarDividerColor: dividerColor,
               handleColor: Color(0xFF00FF00),
@@ -565,8 +565,8 @@ void main() {
         ),
       );
       await settle(tester);
-      expect(tester.getSize(find.byType(Surface)).height, 56);
-      final theme = Theme.of(tester.element(find.byType(Surface)));
+      expect(tester.getSize(find.byType(UnaSurface)).height, 56);
+      final theme = UnaTheme.of(tester.element(find.byType(UnaSurface)));
       expect(theme.textSelectionTheme.handleColor, const Color(0xFF00FF00));
       // Untouched fields keep the variant's values.
       expect(theme.textSelectionTheme.magnifierScale, 1.25);
@@ -575,24 +575,24 @@ void main() {
 
   group('theme', () {
     test('is a value: built twice it is equal, shadows by value', () {
-      final a = ThemeData();
-      final b = ThemeData();
+      final a = UnaThemeData();
+      final b = UnaThemeData();
       expect(a.textSelectionTheme, b.textSelectionTheme);
       expect(a.textSelectionTheme.hashCode, b.textSelectionTheme.hashCode);
       expect(a, b);
 
       // Two lists, equal by value and not identical.
       List<BoxShadow> shadows() => [const BoxShadow(blurRadius: 4)];
-      final one = TextSelectionTheme(magnifierShadows: shadows());
-      final two = TextSelectionTheme(magnifierShadows: shadows());
+      final one = UnaTextSelectionTheme(magnifierShadows: shadows());
+      final two = UnaTextSelectionTheme(magnifierShadows: shadows());
       expect(one, two);
       expect(one.hashCode, two.hashCode);
-      expect(one, isNot(const TextSelectionTheme(magnifierShadows: [])));
+      expect(one, isNot(const UnaTextSelectionTheme(magnifierShadows: [])));
     });
 
     test('copyWith re-derives it and keeps an override', () {
-      final theme = ThemeData(
-        textSelectionTheme: const TextSelectionTheme(handleSize: 16),
+      final theme = UnaThemeData(
+        textSelectionTheme: const UnaTextSelectionTheme(handleSize: 16),
       );
       expect(theme.textSelectionTheme.handleSize, 16);
       final dark = theme.copyWith(
@@ -615,7 +615,7 @@ void main() {
         StyleTokens.sharp,
       ]) {
         for (final formFactor in FormFactor.values) {
-          final theme = ThemeData(
+          final theme = UnaThemeData(
             style: style,
           ).withFormFactor(formFactor);
           expect(
@@ -628,22 +628,22 @@ void main() {
     });
 
     test('lerps', () {
-      final a = ThemeData().textSelectionTheme;
+      final a = UnaThemeData().textSelectionTheme;
       final b = a.copyWith(handleSize: 20, toolbarHeight: 60);
-      final mid = TextSelectionTheme.lerp(a, b, .5)!;
+      final mid = UnaTextSelectionTheme.lerp(a, b, .5)!;
       expect(mid.handleSize, 16);
       expect(mid.toolbarHeight, (a.toolbarHeight! + 60) / 2);
     });
   });
 
-  group('SelectionArea', () {
+  group('UnaSelectionArea', () {
     testWidgets('touch: a long press selects a word, with handles and the '
         'toolbar; Copy reports the selection', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       SelectedContent? selected;
       await tester.pumpWidget(
         _app(
-          SelectionArea(
+          UnaSelectionArea(
             onSelectionChanged: (content) => selected = content,
             child: const Text(_text),
           ),
@@ -653,7 +653,7 @@ void main() {
       await _longPress(tester, text.centerLeft + const Offset(40, 0));
 
       expect(selected?.plainText, isNotEmpty);
-      expect(find.byType(TextSelectionToolbar), findsOneWidget);
+      expect(find.byType(UnaTextSelectionToolbar), findsOneWidget);
       expect(find.text('Copy'), findsOneWidget);
       expect(_handles(), findsNWidgets(2));
 
@@ -665,7 +665,7 @@ void main() {
     ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
       await tester.pumpWidget(
-        _app(const SelectionArea(child: Text(_text))),
+        _app(const UnaSelectionArea(child: Text(_text))),
       );
       final text = tester.getRect(find.text(_text));
       // Select a word with a double click, then right-click it.
@@ -683,8 +683,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 50));
       }
       expect(_handles(), findsNothing);
-      expect(find.byType(TextSelectionToolbar), findsNothing);
-      expect(find.byType(ContextMenu), findsWidgets);
+      expect(find.byType(UnaTextSelectionToolbar), findsNothing);
+      expect(find.byType(UnaContextMenu), findsWidgets);
       expect(find.text('Copy'), findsOneWidget);
 
       debugDefaultTargetPlatformOverride = null;
@@ -729,7 +729,7 @@ void main() {
         for (var i = 0; i < 12; i++) {
           await tester.pump(const Duration(milliseconds: 50));
         }
-        expect(find.byType(ContextMenu), findsWidgets);
+        expect(find.byType(UnaContextMenu), findsWidgets);
         return [
           for (final label in labels)
             if (find.text(label).evaluate().isNotEmpty) label,
@@ -737,7 +737,7 @@ void main() {
       }
 
       final field = await shown(
-        (context) => TextFieldState.defaultContextMenuBuilder(
+        (context) => UnaTextFieldState.defaultContextMenuBuilder(
           context,
           _FakeEditableTextState(items),
         ),
@@ -748,7 +748,7 @@ void main() {
       expect(pressed, [ContextMenuButtonType.share]);
 
       final area = await shown(
-        (context) => SelectionArea.defaultContextMenuBuilder(
+        (context) => UnaSelectionArea.defaultContextMenuBuilder(
           context,
           _FakeSelectableRegionState(items),
         ),
@@ -760,11 +760,11 @@ void main() {
     });
 
     testWidgets('the state exposes the region', (tester) async {
-      final key = GlobalKey<SelectionAreaState>();
+      final key = GlobalKey<UnaSelectionAreaState>();
       SelectedContent? selected;
       await tester.pumpWidget(
         _app(
-          SelectionArea(
+          UnaSelectionArea(
             key: key,
             onSelectionChanged: (content) => selected = content,
             child: const Text(_text),

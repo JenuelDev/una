@@ -16,7 +16,7 @@ void main() {
       final changes = <bool>[];
       await tester.pumpWidget(
         wrap(
-          Button(
+          UnaButton(
             onPressed: () {},
             onHover: changes.add,
             child: const Text('Click me'),
@@ -28,12 +28,12 @@ void main() {
       await gesture.addPointer(location: Offset.zero);
       addTearDown(gesture.removePointer);
 
-      await gesture.moveTo(tester.getCenter(find.byType(Button)));
+      await gesture.moveTo(tester.getCenter(find.byType(UnaButton)));
       await tester.pumpAndSettle();
       expect(changes, [true]);
 
       // Click without moving the pointer.
-      await gesture.down(tester.getCenter(find.byType(Button)));
+      await gesture.down(tester.getCenter(find.byType(UnaButton)));
       await tester.pump();
       await gesture.up();
       await tester.pumpAndSettle();
@@ -57,8 +57,8 @@ void main() {
       final changes = <bool>[];
       await tester.pumpWidget(
         wrap(
-          Button(
-            style: const ButtonTheme(
+          UnaButton(
+            style: const UnaButtonTheme(
               backgroundColor: rest,
               hoverBackgroundColor: hover,
             ),
@@ -71,7 +71,7 @@ void main() {
       Color? fill() => tester
           .widgetList<DecoratedBox>(
             find.descendant(
-              of: find.byType(Button),
+              of: find.byType(UnaButton),
               matching: find.byType(DecoratedBox),
             ),
           )
@@ -80,7 +80,7 @@ void main() {
           .first;
       expect(fill(), rest);
 
-      final gesture = await tester.press(find.byType(Button));
+      final gesture = await tester.press(find.byType(UnaButton));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(fill(), hover);
@@ -108,11 +108,11 @@ void main() {
     ) async {
       // shadcn/ui applies `active:translate-y-px`.
       await tester.pumpWidget(
-        wrap(Button(onPressed: () {}, child: const Text('Press'))),
+        wrap(UnaButton(onPressed: () {}, child: const Text('Press'))),
       );
       final shift = shiftOf(tester);
 
-      final gesture = await tester.press(find.byType(Button));
+      final gesture = await tester.press(find.byType(UnaButton));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(shift().dx, 0);
@@ -128,9 +128,9 @@ void main() {
     ) async {
       await tester.pumpWidget(
         wrap(
-          Button(
+          UnaButton(
             onPressed: () {},
-            style: const ButtonTheme(
+            style: const UnaButtonTheme(
               pressedOffset: Offset(3, 2),
               pressScale: 1,
             ),
@@ -139,7 +139,7 @@ void main() {
         ),
       );
       final shift = shiftOf(tester);
-      final gesture = await tester.press(find.byType(Button));
+      final gesture = await tester.press(find.byType(UnaButton));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(shift().dx, moreOrLessEquals(3));
@@ -151,15 +151,15 @@ void main() {
     testWidgets('pressedOffset can be switched off', (tester) async {
       await tester.pumpWidget(
         wrap(
-          Button(
+          UnaButton(
             onPressed: () {},
-            style: const ButtonTheme(pressedOffset: Offset.zero),
+            style: const UnaButtonTheme(pressedOffset: Offset.zero),
             child: const Text('Press'),
           ),
         ),
       );
       final shift = shiftOf(tester);
-      final gesture = await tester.press(find.byType(Button));
+      final gesture = await tester.press(find.byType(UnaButton));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(shift(), Offset.zero);
@@ -173,15 +173,15 @@ void main() {
       // fraction of the height, and so infinite.
       await tester.pumpWidget(
         wrap(
-          Button(
-            style: const ButtonTheme(height: 0),
+          UnaButton(
+            style: const UnaButtonTheme(height: 0),
             onPressed: () {},
             child: const Text('Press'),
           ),
         ),
       );
       final shift = shiftOf(tester);
-      final gesture = await tester.press(find.byType(Button));
+      final gesture = await tester.press(find.byType(UnaButton));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(tester.takeException(), isNull);
@@ -193,7 +193,7 @@ void main() {
     testWidgets('a disabled button does not shift', (tester) async {
       await tester.pumpWidget(
         wrap(
-          Button(
+          UnaButton(
             enabled: false,
             onPressed: () {},
             child: const Text('Press'),
@@ -201,7 +201,7 @@ void main() {
         ),
       );
       final shift = shiftOf(tester);
-      final gesture = await tester.press(find.byType(Button));
+      final gesture = await tester.press(find.byType(UnaButton));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(shift(), Offset.zero);
@@ -212,10 +212,10 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        wrap(Button(onLongPress: () {}, child: const Text('Press'))),
+        wrap(UnaButton(onLongPress: () {}, child: const Text('Press'))),
       );
       final shift = shiftOf(tester);
-      final gesture = await tester.press(find.byType(Button));
+      final gesture = await tester.press(find.byType(UnaButton));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(shift(), Offset.zero);

@@ -7,10 +7,10 @@ final chatBubbleDoc = ComponentDoc(
   slug: 'chat_bubble',
   title: 'Chat Bubble',
   description:
-      'One message in a conversation. A `ChatBubble` aligns itself to its '
+      'One message in a conversation. A `UnaChatBubble` aligns itself to its '
       'side, wraps at a fraction of the available width (or `maxWidth`) '
       'and squares off the corner nearest the sender into a tail. '
-      '`TypingIndicator` is the three pulsing dots that go in one.',
+      '`UnaTypingIndicator` is the three pulsing dots that go in one.',
   examples: [
     ComponentExample(
       id: 'chat_bubble_conversation',

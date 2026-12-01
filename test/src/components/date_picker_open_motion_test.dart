@@ -6,7 +6,7 @@ import 'package:una/una.dart';
 import '../../una_harness.dart';
 
 /// One glyph a cell: the test font is an em wide per glyph.
-const _smallDays = CalendarTheme(
+const _smallDays = UnaCalendarTheme(
   dayButtonTextStyle: TextStyle(fontSize: 8),
   selectedDayButtonTextStyle: TextStyle(fontSize: 8),
   dayButtonOutsideMonthTextStyle: TextStyle(fontSize: 8),
@@ -42,8 +42,8 @@ class _Page extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const AppBar(title: Text('Page')),
+    return UnaScaffold(
+      appBar: const UnaAppBar(title: Text('Page')),
       body: Navigator(
         onGenerateRoute: (settings) => UnaPageRoute<void>(
           settings: settings,
@@ -72,13 +72,13 @@ class _Page extends StatelessWidget {
 /// The day cells of the calendar on screen.
 Finder _days() => find.descendant(
   of: find.byWidgetPredicate((w) => '${w.runtimeType}' == '_DayGrid'),
-  matching: find.byType(Button),
+  matching: find.byType(UnaButton),
 );
 
 /// Where everything in the calendar is: its box, its caption, its weekday
 /// names and every day, in global coordinates.
 List<Rect> _layoutOf(WidgetTester tester) {
-  final calendar = find.byType(Calendar);
+  final calendar = find.byType(UnaCalendar);
   Iterable<Rect> rectsOf(Finder finder) => finder
       .evaluate()
       .map((e) => e.renderObject! as RenderBox)
@@ -86,14 +86,14 @@ List<Rect> _layoutOf(WidgetTester tester) {
   return [
     ...rectsOf(calendar),
     ...rectsOf(find.descendant(of: calendar, matching: find.byType(Text))),
-    ...rectsOf(find.descendant(of: calendar, matching: find.byType(Button))),
+    ...rectsOf(find.descendant(of: calendar, matching: find.byType(UnaButton))),
   ];
 }
 
 /// Whether the popover is on screen: the portal lays it out once unseen, to
 /// measure it, before it shows it.
 bool _shown(WidgetTester tester) {
-  final calendar = find.byType(Calendar);
+  final calendar = find.byType(UnaCalendar);
   if (calendar.evaluate().isEmpty) return false;
   final visibility = find.ancestor(
     of: calendar,
@@ -150,7 +150,7 @@ void main() {
             _Page(
               controller: controller,
               child: StatefulBuilder(
-                builder: (context, setState) => DatePicker(
+                builder: (context, setState) => UnaDatePicker(
                   value: value,
                   // Without a value the picker opens on the first day it
                   // allows: the month under test.
@@ -188,7 +188,7 @@ void main() {
 
           // The weeks follow the weekday names directly: no row of the
           // page's padding between them, none under the last week.
-          final theme = Theme.of(tester.element(find.byType(Calendar)));
+          final theme = UnaTheme.of(tester.element(find.byType(UnaCalendar)));
           final calendarTheme = theme.calendarTheme;
           final weekdayBottom = tester.getRect(find.text('Mo')).bottom;
           final days = _days();
@@ -206,7 +206,7 @@ void main() {
           );
           expect(
             lastDay.bottom,
-            moreOrLessEquals(tester.getRect(find.byType(Calendar)).bottom),
+            moreOrLessEquals(tester.getRect(find.byType(UnaCalendar)).bottom),
           );
 
           // The page kept its offset: the calendar wrote none over it.
@@ -230,7 +230,7 @@ void main() {
         child: ValueListenableBuilder(
           valueListenable: show,
           builder: (context, show, _) => show
-              ? Calendar(initialMonth: month, calendarTheme: _smallDays)
+              ? UnaCalendar(initialMonth: month, calendarTheme: _smallDays)
               : const SizedBox(height: 300),
         ),
       ),
@@ -246,7 +246,7 @@ void main() {
       _expectSameLayout(_layoutOf(tester), before, 'frame $i');
     }
 
-    final theme = Theme.of(tester.element(find.byType(Calendar)));
+    final theme = UnaTheme.of(tester.element(find.byType(UnaCalendar)));
     final weekdayBottom = tester.getRect(find.text('Mo')).bottom;
     final days = _days();
     expect(

@@ -31,7 +31,7 @@ void main() {
   Iterable<ColorFiltered> filters(WidgetTester tester) =>
       tester.widgetList<ColorFiltered>(find.byType(ColorFiltered));
 
-  for (final reveal in ImageReveal.values) {
+  for (final reveal in UnaImageReveal.values) {
     testWidgets('a $reveal reveal plays once the image arrives', (
       tester,
     ) async {
@@ -39,7 +39,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: RevealImage(
+          child: UnaRevealImage(
             image: image,
             reveal: reveal,
             width: 100,
@@ -50,7 +50,7 @@ void main() {
       );
       // The placeholder, and no picture yet.
       expect(find.byType(RawImage), findsNothing);
-      expect(tester.getSize(find.byType(RevealImage)), const Size(100, 100));
+      expect(tester.getSize(find.byType(UnaRevealImage)), const Size(100, 100));
 
       image.completer.complete(ImageInfo(image: picture.clone()));
       await tester.pump();
@@ -74,7 +74,7 @@ void main() {
       tester,
       Builder(
         builder: (context) => Center(
-          child: Button(
+          child: UnaButton(
             onPressed: () {},
             child: const Text('x'),
           ),
@@ -82,11 +82,16 @@ void main() {
       ),
     );
     await tester.runAsync(() async {
-      await RevealImage.precache(tester.element(find.byType(Button)), image);
+      await UnaRevealImage.precache(
+        tester.element(find.byType(UnaButton)),
+        image,
+      );
     });
     await tester.pumpWidget(
       UnaApp(
-        home: Center(child: RevealImage(image: image, width: 10, height: 10)),
+        home: Center(
+          child: UnaRevealImage(image: image, width: 10, height: 10),
+        ),
       ),
     );
     expect(find.byType(RawImage), findsOneWidget);
@@ -105,7 +110,7 @@ void main() {
           rebuild = setState;
           // A new, equal provider on every build, as an app makes one.
           return Center(
-            child: RevealImage(
+            child: UnaRevealImage(
               image: MemoryImage(bytes),
               width: 10,
               height: 10,
@@ -135,8 +140,8 @@ void main() {
     final image = _LateImage();
     await pumpUna(
       tester,
-      Center(child: RevealImage(image: image, width: 10, height: 10)),
-      theme: ThemeData(motion: Motion.none),
+      Center(child: UnaRevealImage(image: image, width: 10, height: 10)),
+      theme: UnaThemeData(motion: Motion.none),
     );
     image.completer.complete(ImageInfo(image: picture.clone()));
     await tester.pump();

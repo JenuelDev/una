@@ -4,9 +4,9 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'time_field.g.theme.dart';
 
-/// The theme of `TimeField`: every value the widget does not set itself.
+/// The theme of `UnaTimeField`: every value the widget does not set itself.
 ///
-/// `DateField` takes its look from this theme as well, on purpose: the two
+/// `UnaDateField` takes its look from this theme as well, on purpose: the two
 /// are siblings and sit side by side in a form, so their fields share one
 /// text style, placeholder style, label style, decoration, padding, width,
 /// gap and spacing, and `jumpToNextFieldWhenFilled`. The values about the
@@ -15,9 +15,9 @@ part 'time_field.g.theme.dart';
 /// [periodMinWidth], [periodDecoration]) are the time field's alone.
 @themeGen
 @immutable
-class TimeFieldTheme with _$TimeFieldTheme {
+class UnaTimeFieldTheme with _$UnaTimeFieldTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const TimeFieldTheme({
+  const UnaTimeFieldTheme({
     bool canMerge = true,
     this.axis,
     this.spacing,
@@ -97,9 +97,9 @@ class TimeFieldTheme with _$TimeFieldTheme {
   final UnaDecoration? periodDecoration;
 
   /// Linearly interpolates between two themes.
-  static TimeFieldTheme? lerp(
-    TimeFieldTheme? a,
-    TimeFieldTheme? b,
+  static UnaTimeFieldTheme? lerp(
+    UnaTimeFieldTheme? a,
+    UnaTimeFieldTheme? b,
     double t,
-  ) => _$TimeFieldTheme.lerp(a, b, t);
+  ) => _$UnaTimeFieldTheme.lerp(a, b, t);
 }

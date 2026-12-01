@@ -11,13 +11,13 @@ import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/focus_visibility.dart';
 
 /// Builder function for creating [UnaTableCell] widgets.
-typedef TableCellBuilder = UnaTableCell Function(
+typedef UnaTableCellBuilder = UnaTableCell Function(
   BuildContext context,
   TableVicinity vicinity,
 );
 
 /// Enum representing different variants of [UnaTableCell].
-enum TableCellVariant {
+enum UnaTableCellVariant {
   /// Variant for header cells.
   header,
 
@@ -38,7 +38,7 @@ class UnaTableCell extends TableViewCell {
   /// {@macro UnaTableCell}
   const UnaTableCell({
     super.key,
-    this.variant = TableCellVariant.cell,
+    this.variant = UnaTableCellVariant.cell,
     required super.child,
     this.alignment,
     this.height,
@@ -56,7 +56,7 @@ class UnaTableCell extends TableViewCell {
     this.height,
     this.padding,
     this.style,
-  }) : variant = TableCellVariant.header;
+  }) : variant = UnaTableCellVariant.header;
 
   /// Creates a [UnaTableCell] with the footer variant.
   ///
@@ -68,12 +68,12 @@ class UnaTableCell extends TableViewCell {
     this.height,
     this.padding,
     this.style,
-  }) : variant = TableCellVariant.footer;
+  }) : variant = UnaTableCellVariant.footer;
 
   /// {@template UnaTableCell.variant}
   /// The variant of the table cell, determining its styling.
   /// {@endtemplate}
-  final TableCellVariant variant;
+  final UnaTableCellVariant variant;
 
   /// {@template UnaTableCell.alignment}
   /// Alignment of the cell's content.
@@ -100,7 +100,7 @@ class UnaTableCell extends TableViewCell {
 
   /// What the cell shows, without the [TableViewCell] that places it.
   Widget _content(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveAlignment =
         alignment ??
@@ -117,15 +117,15 @@ class UnaTableCell extends TableViewCell {
     final textStyle =
         style ??
         switch (variant) {
-          TableCellVariant.cell =>
+          UnaTableCellVariant.cell =>
             (theme.tableTheme.cellStyle ?? theme.textTheme.muted).fallback(
               color: theme.colorScheme.foreground,
             ),
-          TableCellVariant.header =>
+          UnaTableCellVariant.header =>
             (theme.tableTheme.cellHeaderStyle ??
                     theme.textTheme.muted.copyWith(fontWeight: FontWeight.w500))
                 .fallback(color: theme.colorScheme.foreground),
-          TableCellVariant.footer =>
+          UnaTableCellVariant.footer =>
             (theme.tableTheme.cellFooterStyle ??
                     theme.textTheme.muted.copyWith(fontWeight: FontWeight.w500))
                 .fallback(color: theme.colorScheme.foreground),
@@ -135,7 +135,7 @@ class UnaTableCell extends TableViewCell {
     // under it are. Not `SemanticsRole.columnHeader`: that one asserts a
     // table and a row above it, which the table view does not build.
     return Semantics(
-      header: variant == TableCellVariant.header ? true : null,
+      header: variant == UnaTableCellVariant.header ? true : null,
       child: Container(
         width: double.infinity,
         height: effectiveHeight,
@@ -322,7 +322,7 @@ class UnaTable extends StatefulWidget {
   /// cells that are actually visible.
   const UnaTable({
     super.key,
-    required TableCellBuilder this.builder,
+    required UnaTableCellBuilder this.builder,
     required this.columnCount,
     required this.rowCount,
     UnaTableCell Function(BuildContext context, int column)? header,
@@ -449,7 +449,7 @@ class UnaTable extends StatefulWidget {
   /// {@template UnaTable.builder}
   /// Builder function for creating table cells on demand.
   /// {@endtemplate}
-  final TableCellBuilder? builder;
+  final UnaTableCellBuilder? builder;
 
   /// {@template UnaTable.columnCount}
   /// Number of columns in the table.
@@ -788,8 +788,8 @@ class _TableState extends State<UnaTable> {
   /// foreground used to come out as a 50% wash of it here, which is how a
   /// hovered row ended up nearly as dark as the text on it.
   static Color? _rowColor(
-    TableTheme tableTheme,
-    ColorScheme colorScheme, {
+    UnaTableTheme tableTheme,
+    UnaColorScheme colorScheme, {
     required bool hovered,
     required bool selected,
     required bool isFooter,
@@ -807,7 +807,7 @@ class _TableState extends State<UnaTable> {
 
   /// The ring around a row whose Tab stop has the focus: the theme's ring,
   /// along the row's top and bottom edges.
-  static TableSpanDecoration _focusRing(ThemeData theme) {
+  static TableSpanDecoration _focusRing(UnaThemeData theme) {
     final side = BorderSide(
       color: theme.colorScheme.ring.withValues(alpha: theme.style.ringOpacity),
       width: theme.style.ringWidth,
@@ -818,7 +818,7 @@ class _TableState extends State<UnaTable> {
   }
 
   TableSpan _buildRowSpan(int index, int effectiveRowCount) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final colorScheme = theme.colorScheme;
     final tableTheme = theme.tableTheme;
     final gestureSettings = MediaQuery.maybeGestureSettingsOf(context);
@@ -911,7 +911,7 @@ class _TableState extends State<UnaTable> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final customRowBuilder = widget.rowBuilder ?? theme.tableTheme.rowBuilder;
 

@@ -25,13 +25,13 @@ class _BuildingBlocksOverlayInsetsExampleState
       child: OverlayInsetsScope(
         child: Stack(
           children: [
-            Scaffold(
-              appBar: const AppBar(title: Text('Cart')),
+            UnaScaffold(
+              appBar: const UnaAppBar(title: Text('Cart')),
               footer: _footer
-                  ? Button(onPressed: () {}, child: const Text('Check out'))
+                  ? UnaButton(onPressed: () {}, child: const Text('Check out'))
                   : null,
               body: Center(
-                child: Switch(
+                child: UnaSwitch(
                   value: _footer,
                   onChanged: (value) => setState(() => _footer = value),
                   label: const Text('Show the footer'),
@@ -51,7 +51,7 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // Rebuilds when a bar appears, grows or goes away.
     final insets = OverlayInsets.watch(context);
 
@@ -65,7 +65,7 @@ class _Pill extends StatelessWidget {
         child: child!,
       ),
       child: Center(
-        child: Glass(
+        child: UnaGlass(
           borderRadius: theme.radii.full,
           padding: EdgeInsets.symmetric(
             horizontal: theme.layoutTheme.gap(GapSize.md),

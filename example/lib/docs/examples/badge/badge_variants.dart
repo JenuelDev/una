@@ -10,10 +10,10 @@ class BadgeVariantsExample extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        Badge(child: Text('Primary')),
-        Badge.secondary(child: Text('Secondary')),
-        Badge.destructive(child: Text('Destructive')),
-        Badge.outline(child: Text('Outline')),
+        UnaBadge(child: Text('Primary')),
+        UnaBadge.secondary(child: Text('Secondary')),
+        UnaBadge.destructive(child: Text('Destructive')),
+        UnaBadge.outline(child: Text('Outline')),
       ],
     );
   }

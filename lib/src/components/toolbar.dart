@@ -12,39 +12,39 @@ import 'package:una/src/utils/arrow_key_focus.dart';
 /// what is showing — reply, archive, delete; bold, italic, link.
 ///
 /// ```dart
-/// Scaffold(
+/// UnaScaffold(
 ///   body: message,
-///   bottomNavigationBar: Toolbar(
+///   bottomNavigationBar: UnaToolbar(
 ///     children: [
-///       IconButton.ghost(
+///       UnaIconButton.ghost(
 ///         icon: const PhosphorIcon(PhosphorIconsRegular.archive),
 ///         semanticLabel: 'Archive',
 ///         onPressed: archive,
 ///       ),
-///       IconButton.ghost(
+///       UnaIconButton.ghost(
 ///         icon: const PhosphorIcon(PhosphorIconsRegular.trash),
 ///         semanticLabel: 'Delete',
 ///         onPressed: delete,
 ///       ),
 ///     ],
-///     trailing: Button(onPressed: reply, child: const Text('Reply')),
+///     trailing: UnaButton(onPressed: reply, child: const Text('Reply')),
 ///   ),
 /// )
 /// ```
 ///
-/// It has the surface of a `BottomNavigationBar` and follows the same
+/// It has the surface of a `UnaBottomNavigationBar` and follows the same
 /// theme: in a style whose bottom bar floats it is a glass pill as wide as
 /// its content, otherwise it spans the bottom edge under a hairline. It
-/// keeps clear of the bottom safe area. A `Scaffold` takes it as its
+/// keeps clear of the bottom safe area. A `UnaScaffold` takes it as its
 /// `bottomNavigationBar`, where the page scrolls beneath it.
 ///
-/// [children] are usually `IconButton.ghost`s; [leading] and [trailing]
+/// [children] are usually `UnaIconButton.ghost`s; [leading] and [trailing]
 /// hold the things that stand apart at either end — a count, the one
 /// labelled button. Plain icons and text take the bar's colour and size.
 /// The arrow keys move the focus along the bar.
-class Toolbar extends StatelessWidget {
+class UnaToolbar extends StatelessWidget {
   /// Creates a toolbar.
-  const Toolbar({
+  const UnaToolbar({
     required this.children,
     this.leading,
     this.trailing,
@@ -64,7 +64,7 @@ class Toolbar extends StatelessWidget {
   final Widget? trailing;
 
   /// Whether the bar floats as a pill. Defaults to the theme's, as a
-  /// `BottomNavigationBar` does.
+  /// `UnaBottomNavigationBar` does.
   final bool? floating;
 
   /// How [children] share the width of a bar that spans the screen. A
@@ -76,11 +76,11 @@ class Toolbar extends StatelessWidget {
   /// of a docked one.
   final EdgeInsetsGeometry? padding;
 
-  /// The height a [Toolbar] takes in [context], including its margin and
-  /// the bottom safe area. A `Scaffold` uses it to inset its body before
+  /// The height a [UnaToolbar] takes in [context], including its margin and
+  /// the bottom safe area. A `UnaScaffold` uses it to inset its body before
   /// the bar has been measured.
   static double heightOf(BuildContext context) {
-    final bar = Theme.of(context).bottomNavigationBarTheme;
+    final bar = UnaTheme.of(context).bottomNavigationBarTheme;
     return (bar.itemHeight ?? 48) +
         BottomBarSurface.extentAround(
           context,
@@ -90,7 +90,7 @@ class Toolbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bar = theme.bottomNavigationBarTheme;
     final isFloating = floating ?? BottomBarSurface.floatsIn(context);
     final gap = bar.gap ?? 4;
@@ -137,7 +137,9 @@ class Toolbar extends StatelessWidget {
           : BorderRadius.circular(math.max(0, surface - inset));
       row = BarButtonScope(
         variant: BarButtonScope.maybeOf(context)?.variant,
-        style: ButtonTheme(decoration: theme.buttonDecoration(radius: radius)),
+        style: UnaButtonTheme(
+          decoration: theme.buttonDecoration(radius: radius),
+        ),
         child: row,
       );
     }

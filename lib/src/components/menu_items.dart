@@ -2,8 +2,8 @@ part of 'context_menu.dart';
 
 /// Marks the row below it as checkable, with its state.
 ///
-/// [MenuCheckboxItem] and [MenuRadioItem] put one directly around the
-/// [MenuItem] they build, which draws the indicator from it.
+/// [UnaMenuCheckboxItem] and [UnaMenuRadioItem] put one directly around the
+/// [UnaMenuItem] they build, which draws the indicator from it.
 class _MenuCheckable extends InheritedWidget {
   const _MenuCheckable({
     required this.checked,
@@ -23,11 +23,11 @@ class _MenuCheckable extends InheritedWidget {
 }
 
 /// The side of the indicator column's box: the theme's
-/// `ContextMenuTheme.indicatorSize`, grown with the text.
+/// `UnaContextMenuTheme.indicatorSize`, grown with the text.
 ///
 /// The mark says what state the row is in, so unlike an ornamental icon it
 /// keeps its size beside the label when the user enlarges the text.
-double _menuIndicatorSize(BuildContext context, ThemeData theme) =>
+double _menuIndicatorSize(BuildContext context, UnaThemeData theme) =>
     MediaQuery.textScalerOf(
       context,
     ).scale(theme.contextMenuTheme.indicatorSize ?? 16);
@@ -119,7 +119,7 @@ class _MenuIndicator extends StatelessWidget {
   }
 }
 
-/// {@template MenuCheckboxItem}
+/// {@template UnaMenuCheckboxItem}
 /// A menu row that is checked or not, shadcn's `DropdownMenuCheckboxItem`.
 ///
 /// It is controlled: [onChanged] reports the new value and the parent
@@ -132,24 +132,24 @@ class _MenuIndicator extends StatelessWidget {
 /// every row, so the labels line up.
 ///
 /// ```dart
-/// DropdownMenu(
+/// UnaDropdownMenu(
 ///   items: [
-///     MenuCheckboxItem(
+///     UnaMenuCheckboxItem(
 ///       value: showGrid,
 ///       onChanged: (value) => setState(() => showGrid = value),
 ///       child: const Text('Show grid'),
 ///     ),
 ///   ],
-///   builder: (context, controller, _) => Button.outline(
+///   builder: (context, controller, _) => UnaButton.outline(
 ///     onPressed: controller.toggle,
 ///     child: const Text('View'),
 ///   ),
 /// )
 /// ```
 /// {@endtemplate}
-class MenuCheckboxItem extends StatelessWidget {
-  /// {@macro MenuCheckboxItem}
-  const MenuCheckboxItem({
+class UnaMenuCheckboxItem extends StatelessWidget {
+  /// {@macro UnaMenuCheckboxItem}
+  const UnaMenuCheckboxItem({
     super.key,
     required this.value,
     required this.onChanged,
@@ -171,16 +171,16 @@ class MenuCheckboxItem extends StatelessWidget {
   /// The label.
   final Widget child;
 
-  /// {@macro MenuItem.leading}
+  /// {@macro UnaMenuItem.leading}
   ///
   /// It follows the check mark.
   final Widget? leading;
 
-  /// {@macro MenuItem.trailing}
+  /// {@macro UnaMenuItem.trailing}
   final Widget? trailing;
 
-  /// {@macro MenuItem.shortcut}
-  final MenuShortcut? shortcut;
+  /// {@macro UnaMenuItem.shortcut}
+  final UnaMenuShortcut? shortcut;
 
   /// Whether a click or Enter closes the menu after toggling. Defaults to
   /// true; Space toggles and leaves the menu open either way.
@@ -195,7 +195,7 @@ class MenuCheckboxItem extends StatelessWidget {
     return _MenuCheckable(
       checked: value,
       radio: false,
-      child: MenuItem(
+      child: UnaMenuItem(
         enabled: enabled && onChanged != null,
         leading: leading,
         trailing: trailing,
@@ -208,27 +208,27 @@ class MenuCheckboxItem extends StatelessWidget {
   }
 }
 
-/// {@template MenuRadioGroup}
-/// A group of [MenuRadioItem]s of which one is selected, shadcn's
+/// {@template UnaMenuRadioGroup}
+/// A group of [UnaMenuRadioItem]s of which one is selected, shadcn's
 /// `DropdownMenuRadioGroup`.
 ///
 /// It is controlled: [onChanged] reports the value of the row that was
 /// chosen and the parent rebuilds the menu with it as [value].
 ///
 /// ```dart
-/// MenuRadioGroup<Density>(
+/// UnaMenuRadioGroup<Density>(
 ///   value: density,
 ///   onChanged: (value) => setState(() => density = value),
 ///   children: const [
-///     MenuRadioItem(value: Density.compact, child: Text('Compact')),
-///     MenuRadioItem(value: Density.regular, child: Text('Regular')),
+///     UnaMenuRadioItem(value: Density.compact, child: Text('Compact')),
+///     UnaMenuRadioItem(value: Density.regular, child: Text('Regular')),
 ///   ],
 /// )
 /// ```
 /// {@endtemplate}
-class MenuRadioGroup<T> extends StatelessWidget {
-  /// {@macro MenuRadioGroup}
-  const MenuRadioGroup({
+class UnaMenuRadioGroup<T> extends StatelessWidget {
+  /// {@macro UnaMenuRadioGroup}
+  const UnaMenuRadioGroup({
     super.key,
     required this.value,
     required this.onChanged,
@@ -242,8 +242,8 @@ class MenuRadioGroup<T> extends StatelessWidget {
   /// every row of the group.
   final ValueChanged<T>? onChanged;
 
-  /// The rows, typically [MenuRadioItem]s. Other menu widgets — a
-  /// [MenuLabel], a [MenuDivider] — may sit between them.
+  /// The rows, typically [UnaMenuRadioItem]s. Other menu widgets — a
+  /// [UnaMenuLabel], a [UnaMenuDivider] — may sit between them.
   final List<Widget> children;
 
   @override
@@ -288,16 +288,16 @@ class _MenuRadioScope<T> extends InheritedWidget {
       value != oldWidget.value || onChanged != oldWidget.onChanged;
 }
 
-/// {@template MenuRadioItem}
-/// One choice of a [MenuRadioGroup], shadcn's `DropdownMenuRadioItem`.
+/// {@template UnaMenuRadioItem}
+/// One choice of a [UnaMenuRadioGroup], shadcn's `DropdownMenuRadioItem`.
 ///
 /// The row whose [value] is the group's shows a dot. A click or Enter
 /// chooses the row and closes the menu unless [closeOnTap] is false; Space
 /// chooses it and leaves the menu open.
 /// {@endtemplate}
-class MenuRadioItem<T> extends StatelessWidget {
-  /// {@macro MenuRadioItem}
-  const MenuRadioItem({
+class UnaMenuRadioItem<T> extends StatelessWidget {
+  /// {@macro UnaMenuRadioItem}
+  const UnaMenuRadioItem({
     super.key,
     required this.value,
     required this.child,
@@ -314,16 +314,16 @@ class MenuRadioItem<T> extends StatelessWidget {
   /// The label.
   final Widget child;
 
-  /// {@macro MenuItem.leading}
+  /// {@macro UnaMenuItem.leading}
   ///
   /// It follows the dot.
   final Widget? leading;
 
-  /// {@macro MenuItem.trailing}
+  /// {@macro UnaMenuItem.trailing}
   final Widget? trailing;
 
-  /// {@macro MenuItem.shortcut}
-  final MenuShortcut? shortcut;
+  /// {@macro UnaMenuItem.shortcut}
+  final UnaMenuShortcut? shortcut;
 
   /// Whether a click or Enter closes the menu after choosing. Defaults to
   /// true.
@@ -338,14 +338,14 @@ class MenuRadioItem<T> extends StatelessWidget {
         .dependOnInheritedWidgetOfExactType<_MenuRadioScope<T>>();
     assert(
       group != null,
-      'A MenuRadioItem<$T> needs a MenuRadioGroup<$T> above it. Give both '
-      'the same type argument when it cannot be inferred.',
+      'A UnaMenuRadioItem<$T> needs a UnaMenuRadioGroup<$T> above it. '
+      'Give both the same type argument when it cannot be inferred.',
     );
     final onChanged = group?.onChanged;
     return _MenuCheckable(
       checked: group != null && group.value == value,
       radio: true,
-      child: MenuItem(
+      child: UnaMenuItem(
         enabled: enabled && onChanged != null,
         leading: leading,
         trailing: trailing,
@@ -358,32 +358,32 @@ class MenuRadioItem<T> extends StatelessWidget {
   }
 }
 
-/// {@template MenuLabel}
+/// {@template UnaMenuLabel}
 /// The heading of a group of menu rows, shadcn's `DropdownMenuLabel`.
 ///
 /// It is set in the menu's label style, lines up with the labels of the
 /// rows under it, cannot be focused and is announced as a header.
 ///
 /// ```dart
-/// const MenuLabel(child: Text('Appearance'))
+/// const UnaMenuLabel(child: Text('Appearance'))
 /// ```
 /// {@endtemplate}
-class MenuLabel extends StatelessWidget {
-  /// {@macro MenuLabel}
-  const MenuLabel({super.key, required this.child, this.padding});
+class UnaMenuLabel extends StatelessWidget {
+  /// {@macro UnaMenuLabel}
+  const UnaMenuLabel({super.key, required this.child, this.padding});
 
   /// The heading, typically a [Text].
   final Widget child;
 
   /// The space around the heading, inside the menu's own padding.
   ///
-  /// Defaults to the theme's `ContextMenuTheme.labelPadding`, and then to
+  /// Defaults to the theme's `UnaContextMenuTheme.labelPadding`, and then to
   /// the horizontal padding of a row.
   final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final menuTheme = theme.contextMenuTheme;
     final level = context.dependOnInheritedWidgetOfExactType<_MenuLevel>();
 
@@ -421,30 +421,30 @@ class MenuLabel extends StatelessWidget {
   }
 }
 
-/// {@template MenuDivider}
+/// {@template UnaMenuDivider}
 /// The hairline between two groups of menu rows, shadcn's
 /// `DropdownMenuSeparator`.
 ///
 /// It runs the full width of the menu, in the menu's own colours — a plain
-/// `Divider` takes the page's, which is the wrong one on an inverted menu.
+/// `UnaDivider` takes the page's, which is the wrong one on an inverted menu.
 /// {@endtemplate}
-class MenuDivider extends StatelessWidget {
-  /// {@macro MenuDivider}
-  const MenuDivider({super.key, this.margin, this.color});
+class UnaMenuDivider extends StatelessWidget {
+  /// {@macro UnaMenuDivider}
+  const UnaMenuDivider({super.key, this.margin, this.color});
 
   /// The space around the line. Defaults to the theme's
-  /// `ContextMenuTheme.dividerMargin`, and then to 4 above and below.
+  /// `UnaContextMenuTheme.dividerMargin`, and then to 4 above and below.
   final EdgeInsetsGeometry? margin;
 
   /// The colour of the line. Defaults to the theme's
-  /// `ContextMenuTheme.dividerColor`, and then to the scheme's border.
+  /// `UnaContextMenuTheme.dividerColor`, and then to the scheme's border.
   final Color? color;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final menuTheme = theme.contextMenuTheme;
-    return Divider(
+    return UnaDivider(
       margin:
           margin ??
           menuTheme.dividerMargin ??
@@ -454,21 +454,21 @@ class MenuDivider extends StatelessWidget {
   }
 }
 
-/// {@template MenuShortcut}
+/// {@template UnaMenuShortcut}
 /// The keyboard shortcut shown at the end of a menu row, shadcn's
 /// `DropdownMenuShortcut`.
 ///
 /// Built from a [SingleActivator] it is written the way the platform
-/// writes it: `⇧⌘P` on Apple's, `Ctrl+Shift+P` elsewhere. [MenuShortcut.text]
-/// shows a string as it is.
+/// writes it: `⇧⌘P` on Apple's, `Ctrl+Shift+P` elsewhere.
+/// [UnaMenuShortcut.text] shows a string as it is.
 ///
 /// It only displays the keys. Binding them — with `Shortcuts`,
 /// `CallbackShortcuts` or the platform's menu bar — is the app's job, and
 /// the same [SingleActivator] can be handed to both.
 ///
 /// ```dart
-/// MenuItem(
-///   shortcut: const MenuShortcut(
+/// UnaMenuItem(
+///   shortcut: const UnaMenuShortcut(
 ///     SingleActivator(LogicalKeyboardKey.keyS, meta: true),
 ///   ),
 ///   onPressed: save,
@@ -476,14 +476,15 @@ class MenuDivider extends StatelessWidget {
 /// )
 /// ```
 /// {@endtemplate}
-class MenuShortcut extends StatelessWidget {
+class UnaMenuShortcut extends StatelessWidget {
   /// Shows [activator] in the platform's notation.
-  const MenuShortcut(SingleActivator this.activator, {super.key}) : text = null;
+  const UnaMenuShortcut(SingleActivator this.activator, {super.key})
+    : text = null;
 
   /// Shows [text] as it is.
-  const MenuShortcut.text(String this.text, {super.key}) : activator = null;
+  const UnaMenuShortcut.text(String this.text, {super.key}) : activator = null;
 
-  /// The keys to show, or null for [MenuShortcut.text].
+  /// The keys to show, or null for [UnaMenuShortcut.text].
   final SingleActivator? activator;
 
   /// The text to show, or null when built from an [activator].

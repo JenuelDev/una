@@ -4,10 +4,10 @@ import 'package:flutter/widgets.dart';
 /// The colours charts draw their series in: five for a light page and five
 /// for a dark one.
 ///
-/// `ThemeData(chartPalette:)` writes a palette into the colour scheme's
-/// `chart1`…`chart5`, which `LineChart`, `BarChart`, `DonutChart`,
-/// `Sparkline` and `ChartLegend` read (a `ChartTheme.palette` still wins for
-/// the charts under it). The built-in colour schemes chart in [green].
+/// `UnaThemeData(chartPalette:)` writes a palette into the colour scheme's
+/// `chart1`…`chart5`, which `UnaLineChart`, `UnaBarChart`, `UnaDonutChart`,
+/// `UnaSparkline` and `UnaChartLegend` read (a `UnaChartTheme.palette` still
+/// wins for the charts under it). The built-in colour schemes chart in [green].
 ///
 /// The presets follow shadcn/ui's chart themes: five shades of one of
 /// Tailwind's colours, plus [multicolor], shadcn's categorical set. The
@@ -19,8 +19,8 @@ import 'package:flutter/widgets.dart';
 /// Make your own with any colours:
 ///
 /// ```dart
-/// ThemeData(
-///   chartPalette: const ChartPalette(
+/// UnaThemeData(
+///   chartPalette: const UnaChartPalette(
 ///     light: [Color(0xff0f766e), Color(0xfff59e0b), Color(0xff6366f1)],
 ///     dark: [Color(0xff2dd4bf), Color(0xfffbbf24), Color(0xff818cf8)],
 ///   ),
@@ -31,13 +31,13 @@ import 'package:flutter/widgets.dart';
 /// five, repeating from the start when there are fewer, and a chart with
 /// more series than colours starts again from the first.
 @immutable
-class ChartPalette {
+class UnaChartPalette {
   /// A palette with [light] colours for a light page and [dark] ones for a
   /// dark page. Neither may be empty.
-  const ChartPalette({required this.light, required this.dark});
+  const UnaChartPalette({required this.light, required this.dark});
 
   /// A palette with the same [colors] on a light and a dark page.
-  const ChartPalette.same(List<Color> colors)
+  const UnaChartPalette.same(List<Color> colors)
     : this(light: colors, dark: colors);
 
   /// The colours on a light page, first series first.
@@ -59,7 +59,7 @@ class ChartPalette {
   /// shadcn/ui's categorical chart colours: an orange, a teal, a deep blue,
   /// a yellow and an amber on a light page; a blue, an emerald, an amber, a
   /// purple and a rose on a dark one.
-  static const multicolor = ChartPalette(
+  static const multicolor = UnaChartPalette(
     light: [
       Color(0xfff54900),
       Color(0xff009689),
@@ -77,7 +77,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's slate.
-  static const slate = ChartPalette(
+  static const slate = UnaChartPalette(
     light: [
       Color(0xff45556c),
       Color(0xff90a1b9),
@@ -95,7 +95,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's red.
-  static const red = ChartPalette(
+  static const red = UnaChartPalette(
     light: [
       Color(0xffe7000b),
       Color(0xffff6467),
@@ -113,7 +113,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's orange.
-  static const orange = ChartPalette(
+  static const orange = UnaChartPalette(
     light: [
       Color(0xfff54900),
       Color(0xffff8904),
@@ -131,7 +131,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's amber.
-  static const amber = ChartPalette(
+  static const amber = UnaChartPalette(
     light: [
       Color(0xffe17100),
       Color(0xffffb900),
@@ -149,7 +149,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's lime.
-  static const lime = ChartPalette(
+  static const lime = UnaChartPalette(
     light: [
       Color(0xff5ea500),
       Color(0xff9ae600),
@@ -167,7 +167,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's green, a quarter less saturated. una's default.
-  static const green = ChartPalette(
+  static const green = UnaChartPalette(
     light: [
       Color(0xff45a056),
       Color(0xff61d787),
@@ -185,7 +185,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's emerald.
-  static const emerald = ChartPalette(
+  static const emerald = UnaChartPalette(
     light: [
       Color(0xff009966),
       Color(0xff00d492),
@@ -203,7 +203,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's teal.
-  static const teal = ChartPalette(
+  static const teal = UnaChartPalette(
     light: [
       Color(0xff009689),
       Color(0xff00d5be),
@@ -221,7 +221,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's cyan.
-  static const cyan = ChartPalette(
+  static const cyan = UnaChartPalette(
     light: [
       Color(0xff0092b8),
       Color(0xff00d3f2),
@@ -239,7 +239,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's sky.
-  static const sky = ChartPalette(
+  static const sky = UnaChartPalette(
     light: [
       Color(0xff0084d1),
       Color(0xff00bcff),
@@ -257,7 +257,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's blue.
-  static const blue = ChartPalette(
+  static const blue = UnaChartPalette(
     light: [
       Color(0xff155dfc),
       Color(0xff51a2ff),
@@ -275,7 +275,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's indigo.
-  static const indigo = ChartPalette(
+  static const indigo = UnaChartPalette(
     light: [
       Color(0xff4f39f6),
       Color(0xff7c86ff),
@@ -293,7 +293,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's violet.
-  static const violet = ChartPalette(
+  static const violet = UnaChartPalette(
     light: [
       Color(0xff7f22fe),
       Color(0xffa684ff),
@@ -311,7 +311,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's purple.
-  static const purple = ChartPalette(
+  static const purple = UnaChartPalette(
     light: [
       Color(0xff9810fa),
       Color(0xffc27aff),
@@ -329,7 +329,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's fuchsia.
-  static const fuchsia = ChartPalette(
+  static const fuchsia = UnaChartPalette(
     light: [
       Color(0xffc800de),
       Color(0xffed6aff),
@@ -347,7 +347,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's pink.
-  static const pink = ChartPalette(
+  static const pink = UnaChartPalette(
     light: [
       Color(0xffe60076),
       Color(0xfffb64b6),
@@ -365,7 +365,7 @@ class ChartPalette {
   );
 
   /// Shades of Tailwind's rose.
-  static const rose = ChartPalette(
+  static const rose = UnaChartPalette(
     light: [
       Color(0xffec003f),
       Color(0xffff637e),
@@ -384,7 +384,7 @@ class ChartPalette {
 
   /// Every preset, in the order a picker shows them: [multicolor], [slate],
   /// then the colours around the wheel from [red] to [rose].
-  static const presets = <ChartPalette>[
+  static const presets = <UnaChartPalette>[
     multicolor,
     slate,
     red,
@@ -408,7 +408,7 @@ class ChartPalette {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ChartPalette &&
+      other is UnaChartPalette &&
           listEquals(other.light, light) &&
           listEquals(other.dark, dark);
 

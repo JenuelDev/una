@@ -22,11 +22,11 @@ class _SearchViewBasicExampleState extends State<SearchViewBasicExample> {
   Future<void> search() async {
     // A palette on a desktop, a page of its own on a phone. The future
     // completes with what the builder closed the view with.
-    final person = await showSearch<String>(
+    final person = await showUnaSearch<String>(
       context: context,
       placeholder: const Text('Search people'),
       builder: (context, query, close) {
-        final theme = Theme.of(context);
+        final theme = UnaTheme.of(context);
         final matches = [
           for (final person in people)
             if (person.$1.toLowerCase().contains(query.toLowerCase())) person,
@@ -46,7 +46,7 @@ class _SearchViewBasicExampleState extends State<SearchViewBasicExample> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (name, field) in matches)
-              ListTile(
+              UnaListTile(
                 leading: const PhosphorIcon(PhosphorIconsRegular.user),
                 title: Text(name),
                 subtitle: Text(field),
@@ -61,12 +61,12 @@ class _SearchViewBasicExampleState extends State<SearchViewBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Button.outline(
+        UnaButton.outline(
           leading: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
           onPressed: search,
           child: const Text('Search people'),

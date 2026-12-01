@@ -57,7 +57,7 @@ class LiquidGlassTabAction {
 /// free space between them, and without one the capsule is centred. Only
 /// when the tabs do not fit do they share what there is.
 ///
-/// Built by `BottomNavigationBar` when Liquid Glass is active; not public.
+/// Built by `UnaBottomNavigationBar` when Liquid Glass is active; not public.
 class LiquidGlassTabBar extends StatelessWidget {
   /// Creates a Liquid Glass tab bar.
   const LiquidGlassTabBar({
@@ -122,7 +122,7 @@ class LiquidGlassTabBar extends StatelessWidget {
     iconSize: iconSize,
     barHeight: barHeight,
     showLabels: showLabels,
-    labelStyle: labelStyle ?? Theme.of(context).textTheme.caption,
+    labelStyle: labelStyle ?? UnaTheme.of(context).textTheme.caption,
   );
 
   /// The width of one tab of a bar [barHeight] tall with icons of
@@ -159,7 +159,7 @@ class LiquidGlassTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final label = labelStyle ?? theme.textTheme.caption;
     final action = this.action;
     final onSelected = this.onSelected;

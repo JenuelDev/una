@@ -79,7 +79,7 @@ void main() {
       // default theme is the theme an app gets by passing nothing at all.
       for (final brightness in Brightness.values) {
         final theme = config.copyWith(brightness: brightness).build();
-        final packageDefault = ThemeData(
+        final packageDefault = UnaThemeData(
           brightness: brightness,
           textTheme: config.textTheme,
         );
@@ -99,7 +99,7 @@ void main() {
     test('the radius follows the style until a preset is picked', () {
       expect(
         const ThemeEditorConfig(style: StylePreset.sharp).build().radius,
-        ThemeData(style: StyleTokens.sharp).radius,
+        UnaThemeData(style: StyleTokens.sharp).radius,
       );
       const medium = ThemeEditorConfig(radius: RadiusPreset.medium);
       expect(medium.usesStyleRadius, isFalse);
@@ -205,21 +205,21 @@ void main() {
         config.copyWith(style: StylePreset.pebble).toDartSnippet(),
         contains('  style: StyleTokens.pebble,\n'),
       );
-      expect(snippet, startsWith('ThemeData('));
+      expect(snippet, startsWith('UnaThemeData('));
     });
 
     test('a chart palette is exported by name, under hand-picked colours', () {
       const config = ThemeEditorConfig(charts: ChartPreset.blue);
       expect(
         config.toDartSnippet(),
-        contains('  chartPalette: ChartPalette.blue,\n'),
+        contains('  chartPalette: UnaChartPalette.blue,\n'),
       );
-      expect(config.colorScheme.charts, ChartPalette.blue.light);
+      expect(config.colorScheme.charts, UnaChartPalette.blue.light);
       expect(
         config.copyWith(brightness: Brightness.dark).colorScheme.charts,
-        ChartPalette.blue.dark,
+        UnaChartPalette.blue.dark,
       );
-      expect(config.build().colorScheme.charts, ChartPalette.blue.light);
+      expect(config.build().colorScheme.charts, UnaChartPalette.blue.light);
       // The default is the package's own: nothing to export.
       expect(
         const ThemeEditorConfig().toDartSnippet(),
@@ -234,7 +234,7 @@ void main() {
         const Color(0xFFFF00FF),
       );
       expect(edited.colorScheme.chart1, const Color(0xFFFF00FF));
-      expect(edited.colorScheme.chart2, ChartPalette.blue.light[1]);
+      expect(edited.colorScheme.chart2, UnaChartPalette.blue.light[1]);
       final snippet = edited.toDartSnippet();
       expect(snippet, isNot(contains('chartPalette')));
       expect(snippet, contains('chart1: const Color(0xFFFF00FF)'));
@@ -247,7 +247,7 @@ void main() {
         final name =
             '${colors.name[0].toUpperCase()}${colors.name.substring(1)}';
         if (colors == ColorSchemes.slate) {
-          // The package default: `ThemeData` picks it by itself.
+          // The package default: `UnaThemeData` picks it by itself.
           expect(snippet, isNot(contains('colorScheme:')));
         } else {
           expect(snippet, contains('const ${name}ColorScheme.light()'));
@@ -268,8 +268,8 @@ void main() {
   });
 
   /// The theme the docs browser is built with — what the editor is driving.
-  ThemeData pageTheme(WidgetTester tester) =>
-      Theme.of(tester.element(find.byType(ComponentsSection)));
+  UnaThemeData pageTheme(WidgetTester tester) =>
+      UnaTheme.of(tester.element(find.byType(ComponentsSection)));
 
   /// Lets a `RenderFlex` overflow pass for the rest of the current test,
   /// and nothing else.
@@ -376,19 +376,21 @@ void main() {
     test('a seed makes the scheme, light and dark, and is exported', () {
       const seed = Color(0xFF0EA5E9);
       final config = const ThemeEditorConfig().copyWith(seed: () => seed);
-      expect(config.colorScheme, ColorScheme.fromSeed(seed));
+      expect(config.colorScheme, UnaColorScheme.fromSeed(seed));
       expect(
         config.copyWith(brightness: Brightness.dark).colorScheme,
-        ColorScheme.fromSeed(seed, brightness: Brightness.dark),
+        UnaColorScheme.fromSeed(seed, brightness: Brightness.dark),
       );
       expect(
         config.toDartSnippet(),
-        contains('colorScheme: ColorScheme.fromSeed(const Color(0xFF0EA5E9)),'),
+        contains(
+          'colorScheme: UnaColorScheme.fromSeed(const Color(0xFF0EA5E9)),',
+        ),
       );
       expect(
         config.copyWith(brightness: Brightness.dark).toDartSnippet(),
         contains(
-          'ColorScheme.fromSeed(const Color(0xFF0EA5E9), '
+          'UnaColorScheme.fromSeed(const Color(0xFF0EA5E9), '
           'brightness: Brightness.dark)',
         ),
       );
@@ -568,7 +570,7 @@ void main() {
       await pump(tester);
       expect(pageTheme(tester).brightness, Brightness.light);
 
-      themeModeProvider.of(appContext(tester)).value = ThemeMode.dark;
+      themeModeProvider.of(appContext(tester)).value = UnaThemeMode.dark;
       await settle(tester);
 
       expect(pageTheme(tester).brightness, Brightness.dark);
@@ -604,7 +606,7 @@ void main() {
       config.value = ColorPalette.iris.applyTo(config.value);
       await settle(tester);
 
-      final docsTheme = Theme.of(
+      final docsTheme = UnaTheme.of(
         tester.element(find.byType(ComponentsScreen)),
       );
       expect(
@@ -638,7 +640,7 @@ void main() {
         final config = themeConfigProvider.of(appContext(tester));
         final mode = themeModeProvider.of(appContext(tester));
         for (final preset in ThemePreset.values) {
-          for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+          for (final themeMode in [UnaThemeMode.light, UnaThemeMode.dark]) {
             config.value = preset.config;
             mode.value = themeMode;
             await settle(tester);
@@ -648,7 +650,9 @@ void main() {
             expect(theme.style.name, preset.config.style.name, reason: where);
             expect(
               theme.brightness,
-              themeMode == ThemeMode.light ? Brightness.light : Brightness.dark,
+              themeMode == UnaThemeMode.light
+                  ? Brightness.light
+                  : Brightness.dark,
               reason: where,
             );
             expect(
@@ -658,7 +662,7 @@ void main() {
             );
           }
         }
-        mode.value = ThemeMode.light;
+        mode.value = UnaThemeMode.light;
         config.value = const ThemeEditorConfig();
         await settle(tester);
       }
@@ -701,7 +705,7 @@ void main() {
           // theme: the cards on the page are over a backdrop.
           expect(
             find.descendant(
-              of: find.byType(Card),
+              of: find.byType(UnaCard),
               matching: find.byType(BackdropFilter),
             ),
             findsWidgets,
@@ -729,19 +733,20 @@ void main() {
       await settle(tester);
     }
 
-    ThemeData appTheme(WidgetTester tester) => Theme.of(appContext(tester));
+    UnaThemeData appTheme(WidgetTester tester) =>
+        UnaTheme.of(appContext(tester));
 
     testWidgets('Auto follows the width', (tester) async {
       await pumpApp(tester);
       expect(configOf(tester).value.formFactor, EditorFormFactor.auto);
       expect(appTheme(tester).formFactor, FormFactor.desktop);
-      expect(find.byType(Sidebar), findsOneWidget);
+      expect(find.byType(UnaSidebar), findsOneWidget);
       expect(tester.getSize(find.byType(ComponentsSection)), desktopSize);
 
       await pumpApp(tester, size: mobileSize);
       expect(appTheme(tester).formFactor, FormFactor.mobile);
       // The sidebar is a sheet on a phone, closed.
-      expect(find.byType(Sidebar), findsNothing);
+      expect(find.byType(UnaSidebar), findsNothing);
       expect(tester.getSize(find.byType(ComponentsSection)), mobileSize);
     });
 
@@ -754,7 +759,7 @@ void main() {
       expect(pageTheme(tester).formFactor, FormFactor.mobile);
       expect(pageTheme(tester).style, StyleTokens.fluidMobile);
       // The phone's chrome: the sidebar is a sheet, closed.
-      expect(find.byType(Sidebar), findsNothing);
+      expect(find.byType(UnaSidebar), findsNothing);
       // Laid out at a phone's size, centred in the window.
       final shell = tester.getRect(find.byType(ComponentsSection));
       expect(shell.width, AppShell.phoneFrame.width);
@@ -781,7 +786,7 @@ void main() {
       // Back to Auto: the desktop layout, at the page's full size.
       await setFormFactor(tester, EditorFormFactor.auto);
       expect(appTheme(tester).formFactor, FormFactor.desktop);
-      expect(find.byType(Sidebar), findsOneWidget);
+      expect(find.byType(UnaSidebar), findsOneWidget);
       expect(
         tester.getSize(find.byType(ComponentsSection)),
         Size(desktopSize.width - AppShell.dockedPanelWidth, desktopSize.height),
@@ -816,13 +821,13 @@ void main() {
     testWidgets('Desktop shows the desktop layout on a narrow window, scaled '
         'to fit rather than overflowing', (tester) async {
       await pumpApp(tester, size: mobileSize);
-      expect(find.byType(Sidebar), findsNothing);
+      expect(find.byType(UnaSidebar), findsNothing);
       await setFormFactor(tester, EditorFormFactor.desktop);
 
       expect(appTheme(tester).formFactor, FormFactor.desktop);
       expect(pageTheme(tester).style, StyleTokens.fluid);
       // The desktop's sidebar, beside the page.
-      expect(find.byType(Sidebar), findsOneWidget);
+      expect(find.byType(UnaSidebar), findsOneWidget);
       // Laid out at the narrowest width a desktop layout is designed for…
       final breakpoint = appTheme(tester).breakpoints.md.value;
       final shell = find.byType(ComponentsSection);
@@ -858,7 +863,7 @@ void main() {
       await openThemeEditor(tester);
 
       expect(appTheme(tester).formFactor, FormFactor.desktop);
-      expect(find.byType(Sidebar), findsOneWidget);
+      expect(find.byType(UnaSidebar), findsOneWidget);
       final shell = find.byType(ComponentsSection);
       expect(
         tester.getSize(shell).width,
@@ -896,7 +901,7 @@ void main() {
 
       expect(configOf(tester).value.formFactor, EditorFormFactor.mobile);
       expect(appTheme(tester).formFactor, FormFactor.mobile);
-      expect(find.byType(Sidebar), findsNothing);
+      expect(find.byType(UnaSidebar), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -1127,7 +1132,7 @@ void main() {
         );
       }
       // The builder and theme are cached: a fresh closure per access would
-      // make ThemeData unequal to itself.
+      // make UnaThemeData unequal to itself.
       final inter = EditorFont.byTitle('Inter');
       expect(identical(inter.builder, inter.builder), isTrue);
       expect(identical(inter.textTheme(), inter.textTheme()), isTrue);

@@ -11,27 +11,27 @@ class ButtonVariantsExample extends StatelessWidget {
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Button(
+        UnaButton(
           onPressed: () {},
           child: const Text('Primary'),
         ),
-        Button.secondary(
+        UnaButton.secondary(
           onPressed: () {},
           child: const Text('Secondary'),
         ),
-        Button.destructive(
+        UnaButton.destructive(
           onPressed: () {},
           child: const Text('Destructive'),
         ),
-        Button.outline(
+        UnaButton.outline(
           onPressed: () {},
           child: const Text('Outline'),
         ),
-        Button.ghost(
+        UnaButton.ghost(
           onPressed: () {},
           child: const Text('Ghost'),
         ),
-        Button.link(
+        UnaButton.link(
           onPressed: () {},
           child: const Text('Link'),
         ),

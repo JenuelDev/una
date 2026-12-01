@@ -6,7 +6,7 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-/// `ButtonVariant.glass`: a button on the theme's glass, Liquid Glass where
+/// `UnaButtonVariant.glass`: a button on the theme's glass, Liquid Glass where
 /// the app draws it and frosted elsewhere, for a button over a picture.
 void main() {
   Future<void> onIOS(Future<void> Function() body) async {
@@ -21,7 +21,7 @@ void main() {
   }
 
   Finder glassOf(Finder button) =>
-      find.descendant(of: button, matching: find.byType(Glass));
+      find.descendant(of: button, matching: find.byType(UnaGlass));
   Finder liquidOf(Finder button) =>
       find.descendant(of: button, matching: find.byType(LiquidGlassSurface));
 
@@ -31,18 +31,18 @@ void main() {
     await pumpUna(
       tester,
       Center(
-        child: Button.glass(onPressed: () {}, child: const Text('Save')),
+        child: UnaButton.glass(onPressed: () {}, child: const Text('Save')),
       ),
     );
-    final button = find.byType(Button);
+    final button = find.byType(UnaButton);
     expect(glassOf(button), findsOneWidget);
     expect(liquidOf(button), findsNothing);
-    final glass = tester.widget<Glass>(glassOf(button));
+    final glass = tester.widget<UnaGlass>(glassOf(button));
     // Glass to see through, not a panel's tint: a third of the glass
     // colour over the blurred picture.
     expect(glass.color!.a, lessThan(.4));
-    expect(glass.blur, Theme.of(tester.element(button)).glassTheme.blur);
-    expect(glass.borderRadius, Theme.of(tester.element(button)).radii.full);
+    expect(glass.blur, UnaTheme.of(tester.element(button)).glassTheme.blur);
+    expect(glass.borderRadius, UnaTheme.of(tester.element(button)).radii.full);
     // Behind the button, as large as it is.
     expect(tester.getRect(glassOf(button)), tester.getRect(button));
   });
@@ -59,18 +59,18 @@ void main() {
         await pumpUna(
           tester,
           Center(
-            child: IconButton.glass(
+            child: UnaIconButton.glass(
               icon: const SizedBox.square(key: Key('icon'), dimension: 16),
               semanticLabel: 'Like',
               onPressed: () {},
-              style: const ButtonTheme(width: 64, height: 64),
+              style: const UnaButtonTheme(width: 64, height: 64),
             ),
           ),
         );
-        expect(tester.getSize(find.byType(IconButton)), const Size(64, 64));
+        expect(tester.getSize(find.byType(UnaIconButton)), const Size(64, 64));
         expect(
           tester.getCenter(find.byKey(const Key('icon'))),
-          tester.getCenter(find.byType(IconButton)),
+          tester.getCenter(find.byType(UnaIconButton)),
           reason: ios ? 'Liquid Glass' : 'frosted',
         );
       } finally {
@@ -89,7 +89,7 @@ void main() {
         await pumpUna(
           tester,
           Center(
-            child: IconButton.glass(
+            child: UnaIconButton.glass(
               icon: const SizedBox.square(dimension: 16),
               semanticLabel: 'Like',
               onPressed: () {},
@@ -97,7 +97,7 @@ void main() {
           ),
         );
         final surface = tester.widget<LiquidGlassSurface>(
-          liquidOf(find.byType(IconButton)),
+          liquidOf(find.byType(UnaIconButton)),
         );
         expect(surface.tint, isNull);
         expect(surface.blur, isNull);
@@ -112,17 +112,17 @@ void main() {
   testWidgets('is Liquid Glass on iOS, and frosted again when the theme '
       'says never', (tester) async {
     await onIOS(() async {
-      final button = IconButton.glass(
+      final button = UnaIconButton.glass(
         icon: const SizedBox.square(dimension: 16),
         semanticLabel: 'Close',
         onPressed: () {},
       );
       await pumpUna(tester, Center(child: button));
-      expect(liquidOf(find.byType(IconButton)), findsOneWidget);
-      expect(glassOf(find.byType(IconButton)), findsNothing);
+      expect(liquidOf(find.byType(UnaIconButton)), findsOneWidget);
+      expect(glassOf(find.byType(UnaIconButton)), findsNothing);
       expect(
         tester
-            .widget<LiquidGlassSurface>(liquidOf(find.byType(IconButton)))
+            .widget<LiquidGlassSurface>(liquidOf(find.byType(UnaIconButton)))
             .capsule,
         isTrue,
       );
@@ -130,12 +130,12 @@ void main() {
       await pumpUna(
         tester,
         Center(child: button),
-        theme: ThemeData(
+        theme: UnaThemeData(
           liquidGlass: const LiquidGlassTheme(mode: LiquidGlassMode.never),
         ),
       );
-      expect(liquidOf(find.byType(IconButton)), findsNothing);
-      expect(glassOf(find.byType(IconButton)), findsOneWidget);
+      expect(liquidOf(find.byType(UnaIconButton)), findsNothing);
+      expect(glassOf(find.byType(UnaIconButton)), findsOneWidget);
     });
   });
 
@@ -144,20 +144,20 @@ void main() {
     await pumpUna(
       tester,
       Center(
-        child: IconButton.glass(
+        child: UnaIconButton.glass(
           icon: const SizedBox.square(dimension: 16),
           semanticLabel: 'Close',
           onPressed: () {},
         ),
       ),
-      theme: ThemeData(style: StyleTokens.sharp),
+      theme: UnaThemeData(style: StyleTokens.sharp),
     );
-    final button = find.byType(IconButton);
+    final button = find.byType(UnaIconButton);
     final size = tester.getSize(button);
     expect(size.width, size.height);
     expect(
-      tester.widget<Glass>(glassOf(button)).borderRadius,
-      Theme.of(tester.element(button)).radii.full,
+      tester.widget<UnaGlass>(glassOf(button)).borderRadius,
+      UnaTheme.of(tester.element(button)).radii.full,
     );
   });
 
@@ -165,16 +165,16 @@ void main() {
       'opacity around a backdrop filter takes its blur away', (tester) async {
     await pumpUna(
       tester,
-      const Center(child: Button.glass(child: Text('Save'))),
+      const Center(child: UnaButton.glass(child: Text('Save'))),
     );
-    final glass = glassOf(find.byType(Button));
+    final glass = glassOf(find.byType(UnaButton));
     final dimmedAbove = find.ancestor(
       of: glass,
       matching: find.byWidgetPredicate((w) => w is Opacity && w.opacity < 1),
     );
     expect(dimmedAbove, findsNothing);
     final dimmedContent = find.descendant(
-      of: find.byType(Button),
+      of: find.byType(UnaButton),
       matching: find.byWidgetPredicate((w) => w is Opacity && w.opacity < 1),
     );
     expect(dimmedContent, findsWidgets);
@@ -186,24 +186,27 @@ void main() {
     await pumpUna(
       tester,
       Center(
-        child: Button.glass(
+        child: UnaButton.glass(
           onPressed: () {},
-          style: const ButtonTheme(foregroundColor: ink),
+          style: const UnaButtonTheme(foregroundColor: ink),
           child: const Text('Pass'),
         ),
       ),
     );
-    final theme = Theme.of(tester.element(find.byType(Button)));
+    final theme = UnaTheme.of(tester.element(find.byType(UnaButton)));
     expect(
-      Button.themeOf(
-        tester.element(find.byType(Button)),
-        ButtonVariant.glass,
+      UnaButton.themeOf(
+        tester.element(find.byType(UnaButton)),
+        UnaButtonVariant.glass,
       ),
       theme.glassButtonTheme,
     );
     expect(theme.glassButtonTheme.backgroundColor, isNull);
     final text = tester.widget<RichText>(
-      find.descendant(of: find.byType(Button), matching: find.byType(RichText)),
+      find.descendant(
+        of: find.byType(UnaButton),
+        matching: find.byType(RichText),
+      ),
     );
     expect(text.text.style!.color, ink);
   });
@@ -217,9 +220,9 @@ void main() {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final variant in ButtonVariant.values)
-              if (variant != ButtonVariant.glass)
-                Button(
+            for (final variant in UnaButtonVariant.values)
+              if (variant != UnaButtonVariant.glass)
+                UnaButton(
                   variant: variant,
                   onPressed: () {},
                   child: Text(variant.name),
@@ -228,9 +231,9 @@ void main() {
         ),
       ),
     );
-    expect(find.byType(Glass), findsNothing);
+    expect(find.byType(UnaGlass), findsNothing);
     expect(
-      find.descendant(of: find.byType(Button), matching: find.byType(Stack)),
+      find.descendant(of: find.byType(UnaButton), matching: find.byType(Stack)),
       findsNothing,
     );
   });

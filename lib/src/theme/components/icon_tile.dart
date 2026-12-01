@@ -3,12 +3,12 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'icon_tile.g.theme.dart';
 
-/// The theme of `IconTile`: every value the widget does not set itself.
+/// The theme of `UnaIconTile`: every value the widget does not set itself.
 @themeGen
 @immutable
-class IconTileTheme with _$IconTileTheme {
+class UnaIconTileTheme with _$UnaIconTileTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const IconTileTheme({
+  const UnaIconTileTheme({
     bool canMerge = true,
     this.size,
     this.iconSize,
@@ -39,6 +39,9 @@ class IconTileTheme with _$IconTileTheme {
   final Color? foregroundColor;
 
   /// Linearly interpolates between two themes.
-  static IconTileTheme? lerp(IconTileTheme? a, IconTileTheme? b, double t) =>
-      _$IconTileTheme.lerp(a, b, t);
+  static UnaIconTileTheme? lerp(
+    UnaIconTileTheme? a,
+    UnaIconTileTheme? b,
+    double t,
+  ) => _$UnaIconTileTheme.lerp(a, b, t);
 }

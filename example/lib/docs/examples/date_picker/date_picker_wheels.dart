@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// The wheels on their own, in the page: `DateWheelPicker`, here choosing a
+/// The wheels on their own, in the page: `UnaDateWheelPicker`, here choosing a
 /// day and a time in the next month.
 class DatePickerWheelsExample extends StatefulWidget {
   const DatePickerWheelsExample({super.key});
@@ -22,9 +22,9 @@ class _DatePickerWheelsExampleState extends State<DatePickerWheelsExample> {
 
   @override
   Widget build(BuildContext context) {
-    return DateWheelPicker(
+    return UnaDateWheelPicker(
       value: pickup,
-      mode: DateWheelMode.dateAndTime,
+      mode: UnaDateWheelMode.dateAndTime,
       minuteInterval: 15,
       min: earliest,
       max: earliest.add(const Duration(days: 30)),

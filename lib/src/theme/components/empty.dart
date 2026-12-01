@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'empty.g.theme.dart';
 
-/// {@template EmptyTheme}
-/// Theme for the `Empty` widget.
+/// {@template UnaEmptyTheme}
+/// Theme for the `UnaEmpty` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class EmptyTheme with _$EmptyTheme {
-  /// {@macro EmptyTheme}
-  const EmptyTheme({
+class UnaEmptyTheme with _$UnaEmptyTheme {
+  /// {@macro UnaEmptyTheme}
+  const UnaEmptyTheme({
     bool canMerge = true,
     this.padding,
     this.gap,
@@ -28,34 +28,34 @@ class EmptyTheme with _$EmptyTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Empty.padding}
+  /// {@macro UnaEmpty.padding}
   final EdgeInsetsGeometry? padding;
 
   /// The vertical gap between the icon, title, description and actions.
   final double? gap;
 
-  /// {@macro Empty.iconSize}
+  /// {@macro UnaEmpty.iconSize}
   final double? iconSize;
 
   /// The color applied to the icon.
   final Color? iconColor;
 
-  /// {@macro Empty.titleStyle}
+  /// {@macro UnaEmpty.titleStyle}
   final TextStyle? titleStyle;
 
-  /// {@macro Empty.descriptionStyle}
+  /// {@macro UnaEmpty.descriptionStyle}
   final TextStyle? descriptionStyle;
 
-  /// {@macro Empty.crossAxisAlignment}
+  /// {@macro UnaEmpty.crossAxisAlignment}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@macro Empty.mainAxisAlignment}
+  /// {@macro UnaEmpty.mainAxisAlignment}
   final MainAxisAlignment? mainAxisAlignment;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static EmptyTheme? lerp(
-    EmptyTheme? a,
-    EmptyTheme? b,
+  static UnaEmptyTheme? lerp(
+    UnaEmptyTheme? a,
+    UnaEmptyTheme? b,
     double t,
-  ) => _$EmptyTheme.lerp(a, b, t);
+  ) => _$UnaEmptyTheme.lerp(a, b, t);
 }

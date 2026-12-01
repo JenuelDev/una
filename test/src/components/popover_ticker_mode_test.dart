@@ -48,16 +48,16 @@ void main() {
           setState = set;
           return sections(
             index: index,
-            first: DropdownMenu(
+            first: UnaDropdownMenu(
               items: [
-                MenuItem(
+                UnaMenuItem(
                   // The item switches section and the menu then closes
                   // itself — in that order, as `onPressed` runs first.
                   onPressed: () => setState(() => index = 1),
                   child: const Text('Browse components'),
                 ),
               ],
-              builder: (context, controller, _) => Button(
+              builder: (context, controller, _) => UnaButton(
                 onPressed: controller.toggle,
                 child: const Text('Account'),
               ),
@@ -85,11 +85,11 @@ void main() {
 
   testWidgets('an open popover is hidden while its section is away, and '
       'comes back with it', (tester) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     Widget app(int index) => sections(
       index: index,
-      first: Popover(
+      first: UnaPopover(
         controller: controller,
         builder: (context) => const Text('Popover content'),
         child: const Text('Anchor'),
@@ -129,11 +129,11 @@ void main() {
 
   testWidgets('a tooltip does not stay over the section that replaced its '
       'trigger', (tester) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     Widget app(int index) => sections(
       index: index,
-      first: Tooltip(
+      first: UnaTooltip(
         controller: controller,
         builder: (context) => const Text('Tooltip text'),
         child: const SizedBox(key: Key('trigger'), width: 80, height: 40),

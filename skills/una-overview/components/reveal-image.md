@@ -1,10 +1,10 @@
 # Reveal Image
 
-A `RevealImage` shows a placeholder while its picture loads and then reveals it. By default it develops as Material describes. It fades in quickly, starts over-exposed and without colour, and settles into its exposure and then its full colour. `reveal: ImageReveal.fade` makes it a plain fade. `RevealImage.network` and `.asset` take a URL or an asset name.
+A `UnaRevealImage` shows a placeholder while its picture loads and then reveals it. By default it develops as Material describes. It fades in quickly, starts over-exposed and without colour, and settles into its exposure and then its full colour. `reveal: UnaImageReveal.fade` makes it a plain fade. `UnaRevealImage.network` and `.asset` take a URL or an asset name.
 
 ## A network image
 
-An image already in the cache appears at once, so an app that knows what comes next calls `RevealImage.precache` (or `precacheNetwork`) for it, and it is simply there when shown. Under reduced motion the reveal is a short fade.
+An image already in the cache appears at once, so an app that knows what comes next calls `UnaRevealImage.precache` (or `precacheNetwork`) for it, and it is simply there when shown. Under reduced motion the reveal is a short fade.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -25,7 +25,7 @@ class _RevealImageNetworkExampleState extends State<RevealImageNetworkExample> {
     'https://images.unsplash.com/photo-1441974231531-c6227db76b6e',
   ];
 
-  ImageReveal _reveal = ImageReveal.exposure;
+  UnaImageReveal _reveal = UnaImageReveal.exposure;
 
   /// Asked of the server at a new width each time, so the picture is not
   /// in the cache and the reveal plays again.
@@ -44,8 +44,8 @@ class _RevealImageNetworkExampleState extends State<RevealImageNetworkExample> {
           AspectRatio(
             aspectRatio: 3 / 2,
             child: ClipRRect(
-              borderRadius: Theme.of(context).radii.xl,
-              child: RevealImage.network(
+              borderRadius: UnaTheme.of(context).radii.xl,
+              child: UnaRevealImage.network(
                 _url(_load % _photos.length),
                 key: ValueKey(_load),
                 reveal: _reveal,
@@ -58,19 +58,19 @@ class _RevealImageNetworkExampleState extends State<RevealImageNetworkExample> {
             gap: GapSize.sm,
             children: [
               Expanded(
-                child: SegmentedControl<ImageReveal>(
+                child: UnaSegmentedControl<UnaImageReveal>(
                   value: _reveal,
                   onChanged: (v) => setState(() => _reveal = v),
                   segments: const [
-                    Segment(
-                      value: ImageReveal.exposure,
+                    UnaSegment(
+                      value: UnaImageReveal.exposure,
                       label: Text('Exposure'),
                     ),
-                    Segment(value: ImageReveal.fade, label: Text('Fade')),
+                    UnaSegment(value: UnaImageReveal.fade, label: Text('Fade')),
                   ],
                 ),
               ),
-              Button.outline(
+              UnaButton.outline(
                 onPressed: () => setState(() => _load++),
                 leading: const PhosphorIcon(
                   PhosphorIconsRegular.arrowClockwise,

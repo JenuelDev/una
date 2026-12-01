@@ -36,7 +36,7 @@ void main() {
   /// an optional [wrap]per.
   Future<BuildContext> contextUnder(
     WidgetTester tester, {
-    ThemeData? theme,
+    UnaThemeData? theme,
     Widget Function(Widget child)? wrap,
   }) async {
     late BuildContext context;
@@ -89,13 +89,15 @@ void main() {
       expect(calls, all);
     });
 
-    testWidgets('ThemeData(haptics: false) silences the app', (tester) async {
+    testWidgets('UnaThemeData(haptics: false) silences the app', (
+      tester,
+    ) async {
       Haptics.debugEnabledInTests = true;
       final context = await contextUnder(
         tester,
-        theme: ThemeData(haptics: false),
+        theme: UnaThemeData(haptics: false),
       );
-      expect(Theme.of(context).haptics, isFalse);
+      expect(UnaTheme.of(context).haptics, isFalse);
       expect(Haptics.enabledOf(context), isFalse);
       everyCall(context);
       expect(calls, isEmpty);
@@ -106,8 +108,8 @@ void main() {
       late BuildContext outside;
       late BuildContext off;
       late BuildContext on;
-      final quiet = ThemeData(haptics: false);
-      final loud = ThemeData();
+      final quiet = UnaThemeData(haptics: false);
+      final loud = UnaThemeData();
       await pumpUna(
         tester,
         Column(
@@ -118,7 +120,7 @@ void main() {
                 return const SizedBox();
               },
             ),
-            Theme(
+            UnaTheme(
               data: quiet,
               child: Column(
                 children: [
@@ -128,7 +130,7 @@ void main() {
                       return const SizedBox();
                     },
                   ),
-                  Theme(
+                  UnaTheme(
                     data: loud,
                     child: Builder(
                       builder: (context) {
@@ -158,14 +160,15 @@ void main() {
     ) async {
       Haptics.debugEnabledInTests = true;
       _Probe.builds = 0;
-      Widget app(ThemeData theme) => UnaApp(theme: theme, home: const _Probe());
-      await tester.pumpWidget(app(ThemeData()));
+      Widget app(UnaThemeData theme) =>
+          UnaApp(theme: theme, home: const _Probe());
+      await tester.pumpWidget(app(UnaThemeData()));
       await tester.pump(const Duration(milliseconds: 400));
       final context = tester.element(find.byType(_Probe));
       Haptics.selection(context);
       expect(calls, ['selectionClick']);
       final before = _Probe.builds;
-      await tester.pumpWidget(app(ThemeData(haptics: false)));
+      await tester.pumpWidget(app(UnaThemeData(haptics: false)));
       await tester.pump(const Duration(milliseconds: 400));
       expect(_Probe.builds, before);
       expect(Haptics.enabledOf(context), isFalse);
@@ -180,19 +183,19 @@ void main() {
       expect(calls, isEmpty);
     });
 
-    test('ThemeData carries the setting through copyWith, lerp and ==', () {
-      final on = ThemeData();
-      final off = ThemeData(haptics: false);
+    test('UnaThemeData carries the setting through copyWith, lerp and ==', () {
+      final on = UnaThemeData();
+      final off = UnaThemeData(haptics: false);
       expect(on.haptics, isTrue);
       expect(off.haptics, isFalse);
       expect(on == off, isFalse);
-      expect(off, ThemeData(haptics: false));
+      expect(off, UnaThemeData(haptics: false));
       expect(on.copyWith(haptics: false).haptics, isFalse);
       // A copy that changes something else keeps it.
       expect(off.copyWith(disabledOpacity: .3).haptics, isFalse);
       expect(off.copyWith(radius: BorderRadius.zero).haptics, isFalse);
-      expect(ThemeData.lerp(on, off, .25)!.haptics, isTrue);
-      expect(ThemeData.lerp(on, off, .75)!.haptics, isFalse);
+      expect(UnaThemeData.lerp(on, off, .25)!.haptics, isTrue);
+      expect(UnaThemeData.lerp(on, off, .75)!.haptics, isFalse);
     });
   });
 
@@ -205,34 +208,34 @@ void main() {
       var value = false;
       Widget host() => StatefulBuilder(
         builder: (context, setState) => Center(
-          child: Switch(
+          child: UnaSwitch(
             value: value,
             onChanged: (v) => setState(() => value = v),
           ),
         ),
       );
       await pumpUna(tester, host());
-      await tester.tap(find.byType(Switch));
+      await tester.tap(find.byType(UnaSwitch));
       await settle(tester);
       expect(value, isTrue);
       expect(calls, ['lightImpact']);
 
       calls.clear();
-      await pumpUna(tester, host(), theme: ThemeData(haptics: false));
-      await tester.tap(find.byType(Switch));
+      await pumpUna(tester, host(), theme: UnaThemeData(haptics: false));
+      await tester.tap(find.byType(UnaSwitch));
       await settle(tester);
       expect(value, isFalse);
       expect(calls, isEmpty);
     });
 
-    testWidgets('ContextMenuRegion: a medium impact as a long press opens '
+    testWidgets('UnaContextMenuRegion: a medium impact as a long press opens '
         'the menu', (tester) async {
       await pumpUna(
         tester,
         const Center(
-          child: ContextMenuRegion(
+          child: UnaContextMenuRegion(
             longPressEnabled: true,
-            items: [MenuItem(child: Text('Copy'))],
+            items: [UnaMenuItem(child: Text('Copy'))],
             child: SizedBox(width: 200, height: 100, child: Text('Hold me')),
           ),
         ),
@@ -249,14 +252,14 @@ void main() {
         tester,
         StatefulBuilder(
           builder: (context, setState) => Center(
-            child: Checkbox(
+            child: UnaCheckbox(
               value: value,
               onChanged: (v) => setState(() => value = v),
             ),
           ),
         ),
       );
-      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(UnaCheckbox));
       await settle(tester);
       expect(value, isTrue);
       expect(calls, ['selectionClick']);
@@ -269,13 +272,13 @@ void main() {
           tester,
           Column(
             children: [
-              Switch(value: false, onChanged: (_) {}),
-              Checkbox(value: false, onChanged: (_) {}),
+              UnaSwitch(value: false, onChanged: (_) {}),
+              UnaCheckbox(value: false, onChanged: (_) {}),
             ],
           ),
         );
-        await tester.tap(find.byType(Switch));
-        await tester.tap(find.byType(Checkbox));
+        await tester.tap(find.byType(UnaSwitch));
+        await tester.tap(find.byType(UnaCheckbox));
         await settle(tester);
         expect(calls, isEmpty);
       },
@@ -292,7 +295,7 @@ void main() {
           builder: (context, setState) => Center(
             child: SizedBox(
               width: 400,
-              child: Slider(
+              child: UnaSlider(
                 value: value,
                 max: 100,
                 onChanged: (v) => setState(() => value = v),
@@ -301,7 +304,7 @@ void main() {
           ),
         ),
       );
-      final rect = tester.getRect(find.byType(Slider));
+      final rect = tester.getRect(find.byType(UnaSlider));
       final finger = await tester.startGesture(rect.center);
       // A continuous slider is silent on the way.
       await finger.moveBy(const Offset(60, 0));
@@ -333,7 +336,7 @@ void main() {
           builder: (context, setState) => Center(
             child: SizedBox(
               width: 400,
-              child: Slider(
+              child: UnaSlider(
                 value: value,
                 max: 100,
                 divisions: 10,
@@ -343,7 +346,7 @@ void main() {
           ),
         ),
       );
-      final rect = tester.getRect(find.byType(Slider));
+      final rect = tester.getRect(find.byType(UnaSlider));
       final mouse = await tester.startGesture(
         rect.center,
         kind: PointerDeviceKind.mouse,
@@ -358,38 +361,41 @@ void main() {
       expect(calls, isEmpty);
     });
 
-    testWidgets('SegmentedControl: a tick per segment a finger slides onto', (
-      tester,
-    ) async {
-      var value = 'a';
-      await pumpUna(
+    testWidgets(
+      'UnaSegmentedControl: a tick per segment a finger slides onto',
+      (
         tester,
-        StatefulBuilder(
-          builder: (context, setState) => Center(
-            child: SegmentedControl<String>(
-              value: value,
-              onChanged: (v) => setState(() => value = v),
-              segments: const [
-                Segment(value: 'a', label: Text('One')),
-                Segment(value: 'b', label: Text('Two')),
-                Segment(value: 'c', label: Text('Three')),
-              ],
+      ) async {
+        var value = 'a';
+        await pumpUna(
+          tester,
+          StatefulBuilder(
+            builder: (context, setState) => Center(
+              child: UnaSegmentedControl<String>(
+                value: value,
+                onChanged: (v) => setState(() => value = v),
+                segments: const [
+                  UnaSegment(value: 'a', label: Text('One')),
+                  UnaSegment(value: 'b', label: Text('Two')),
+                  UnaSegment(value: 'c', label: Text('Three')),
+                ],
+              ),
             ),
           ),
-        ),
-      );
-      final from = tester.getCenter(find.text('One'));
-      final to = tester.getCenter(find.text('Three'));
-      final finger = await tester.startGesture(from);
-      for (var i = 1; i <= 10; i++) {
-        await finger.moveTo(Offset.lerp(from, to, i / 10)!);
-        await tester.pump();
-      }
-      await finger.up();
-      await settle(tester);
-      expect(value, 'c');
-      expect(calls, ['selectionClick', 'selectionClick']);
-    });
+        );
+        final from = tester.getCenter(find.text('One'));
+        final to = tester.getCenter(find.text('Three'));
+        final finger = await tester.startGesture(from);
+        for (var i = 1; i <= 10; i++) {
+          await finger.moveTo(Offset.lerp(from, to, i / 10)!);
+          await tester.pump();
+        }
+        await finger.up();
+        await settle(tester);
+        expect(value, 'c');
+        expect(calls, ['selectionClick', 'selectionClick']);
+      },
+    );
   });
 }
 

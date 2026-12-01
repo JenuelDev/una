@@ -1,20 +1,20 @@
 import 'package:flutter/widgets.dart';
 
-/// Builds what an `AppBar` or a `SliverAppBar` stands on, instead of the
-/// bar's own surface (`AppBar.surfaceBuilder`).
+/// Builds what a `UnaAppBar` or a `UnaSliverAppBar` stands on, instead of the
+/// bar's own surface (`UnaAppBar.surfaceBuilder`).
 ///
 /// It is built again as [state] changes. Null is nothing: a bar the page
 /// shows through as it is.
-typedef AppBarSurfaceBuilder = Widget? Function(
+typedef UnaAppBarSurfaceBuilder = Widget? Function(
   BuildContext context,
-  AppBarSurfaceState state,
+  UnaAppBarSurfaceState state,
 );
 
-/// What an [AppBarSurfaceBuilder] is told about its bar.
+/// What a [UnaAppBarSurfaceBuilder] is told about its bar.
 @immutable
-class AppBarSurfaceState {
+class UnaAppBarSurfaceState {
   /// Creates the state of a bar.
-  const AppBarSurfaceState({
+  const UnaAppBarSurfaceState({
     required this.size,
     this.topInset = 0,
     this.scrollOffset = 0,
@@ -28,8 +28,8 @@ class AppBarSurfaceState {
   static const scrolledUnderExtent = 32.0;
 
   /// The box the builder's widget fills: the bar as it is when collapsed
-  /// — its status bar, its toolbar and the row under it — and, under an
-  /// `AppBar`, a scaffold's banner below that.
+  /// — its status bar, its toolbar and the row under it — and, under a
+  /// `UnaAppBar`, a scaffold's banner below that.
   final Size size;
 
   /// How much of the top of [size] is the status bar (or the margin a bar
@@ -40,19 +40,19 @@ class AppBarSurfaceState {
   /// How far the page has scrolled under the bar, in logical pixels: 0
   /// while the page is at its top, never negative.
   ///
-  /// An `AppBar` hears it from the nearest `Scaffold`; outside one it stays
-  /// 0. A `SliverAppBar` reads the scroll view it is in.
+  /// A `UnaAppBar` hears it from the nearest `UnaScaffold`; outside one it
+  /// stays 0. A `UnaSliverAppBar` reads the scroll view it is in.
   final double scrollOffset;
 
   /// How far the page is pulled down past its top, in logical pixels.
-  /// A `SliverAppBar` reports it; an `AppBar`'s is 0.
+  /// A `UnaSliverAppBar` reports it; a `UnaAppBar`'s is 0.
   final double overscroll;
 
-  /// How far a `SliverAppBar.large` has collapsed, from 0 (expanded) to 1.
+  /// How far a `UnaSliverAppBar.large` has collapsed, from 0 (expanded) to 1.
   /// Always 1 for a bar with no large title.
   final double collapse;
 
-  /// How much of a `SliverAppBar.large`'s small title shows in the
+  /// How much of a `UnaSliverAppBar.large`'s small title shows in the
   /// toolbar, from 0 to 1: it comes in on a timer once the large one has
   /// gone under, which is when the bar's own surface would. Always 1 for
   /// a bar with no large title.
@@ -66,7 +66,7 @@ class AppBarSurfaceState {
 
   @override
   bool operator ==(Object other) =>
-      other is AppBarSurfaceState &&
+      other is UnaAppBarSurfaceState &&
       other.size == size &&
       other.topInset == topInset &&
       other.scrollOffset == scrollOffset &&
@@ -86,7 +86,7 @@ class AppBarSurfaceState {
 
   @override
   String toString() =>
-      'AppBarSurfaceState(size: $size, topInset: $topInset, '
+      'UnaAppBarSurfaceState(size: $size, topInset: $topInset, '
       'scrollOffset: $scrollOffset, overscroll: $overscroll, '
       'collapse: $collapse, inlineTitle: $inlineTitle)';
 }

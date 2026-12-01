@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'default_keyboard_toolbar.g.theme.dart';
 
-/// {@template DefaultKeyboardToolbarTheme}
-/// Theme for the `DefaultKeyboardToolbar` widget.
+/// {@template UnaDefaultKeyboardToolbarTheme}
+/// Theme for the `UnaDefaultKeyboardToolbar` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class DefaultKeyboardToolbarTheme with _$DefaultKeyboardToolbarTheme {
-  /// {@macro DefaultKeyboardToolbarTheme}
-  const DefaultKeyboardToolbarTheme({
+class UnaDefaultKeyboardToolbarTheme with _$UnaDefaultKeyboardToolbarTheme {
+  /// {@macro UnaDefaultKeyboardToolbarTheme}
+  const UnaDefaultKeyboardToolbarTheme({
     bool canMerge = true,
     this.backgroundColor,
     this.doneText,
@@ -26,28 +26,28 @@ class DefaultKeyboardToolbarTheme with _$DefaultKeyboardToolbarTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro DefaultKeyboardToolbar.backgroundColor}
+  /// {@macro UnaDefaultKeyboardToolbar.backgroundColor}
   final Color? backgroundColor;
 
-  /// {@macro DefaultKeyboardToolbar.doneText}
+  /// {@macro UnaDefaultKeyboardToolbar.doneText}
   final String? doneText;
 
-  /// {@macro DefaultKeyboardToolbar.showPreviousButton}
+  /// {@macro UnaDefaultKeyboardToolbar.showPreviousButton}
   final bool? showPreviousButton;
 
-  /// {@macro DefaultKeyboardToolbar.showNextButton}
+  /// {@macro UnaDefaultKeyboardToolbar.showNextButton}
   final bool? showNextButton;
 
-  /// {@macro DefaultKeyboardToolbar.showDoneButton}
+  /// {@macro UnaDefaultKeyboardToolbar.showDoneButton}
   final bool? showDoneButton;
 
-  /// {@macro KeyboardToolbar.hideThreshold}
+  /// {@macro UnaKeyboardToolbar.hideThreshold}
   final double? hideThreshold;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static DefaultKeyboardToolbarTheme? lerp(
-    DefaultKeyboardToolbarTheme? a,
-    DefaultKeyboardToolbarTheme? b,
+  static UnaDefaultKeyboardToolbarTheme? lerp(
+    UnaDefaultKeyboardToolbarTheme? a,
+    UnaDefaultKeyboardToolbarTheme? b,
     double t,
-  ) => _$DefaultKeyboardToolbarTheme.lerp(a, b, t);
+  ) => _$UnaDefaultKeyboardToolbarTheme.lerp(a, b, t);
 }

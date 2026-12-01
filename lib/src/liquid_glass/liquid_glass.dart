@@ -31,7 +31,7 @@ import 'package:una/src/utils/snapshot_scroll_edge.dart';
 /// On iOS and macOS — natively and in a browser — una draws its
 /// navigation chrome, floating surfaces and lens controls with the
 /// `liquid_glass_widgets` package, and its own frosted glass everywhere
-/// else. `ThemeData(liquidGlass: LiquidGlassTheme(...))` changes where and
+/// else. `UnaThemeData(liquidGlass: LiquidGlassTheme(...))` changes where and
 /// how; see [LiquidGlassTheme].
 ///
 /// Call [initialize] before `runApp` so the shaders are in memory before
@@ -125,7 +125,7 @@ abstract final class LiquidGlass {
 
   /// Whether the renderer has shader image filters (Impeller), which the
   /// package's graduated blur needs. The web and Skia have none: there a
-  /// bar that would be Liquid Glass is drawn solid instead (see `AppBar`).
+  /// bar that would be Liquid Glass is drawn solid instead (see `UnaAppBar`).
   static bool get hasShaderFilters =>
       debugHasShaderFilters ?? ui.ImageFilter.isShaderFilterSupported;
 
@@ -137,9 +137,9 @@ abstract final class LiquidGlass {
   /// Whether a component under [context] draws with Liquid Glass.
   ///
   /// [mode] is the component theme's own setting, which wins over
-  /// `ThemeData.liquidGlass.mode` when it is not null.
+  /// `UnaThemeData.liquidGlass.mode` when it is not null.
   static bool isActive(BuildContext context, [LiquidGlassMode? mode]) {
-    final theme = Theme.of(context).liquidGlass;
+    final theme = UnaTheme.of(context).liquidGlass;
     return resolve(
       mode: mode ?? theme.mode,
       platform: defaultTargetPlatform,
@@ -175,10 +175,10 @@ final _glassThemes = Expando<lg.GlassThemeData>('liquid glass theme');
 final _cupertinoThemes = Expando<CupertinoThemeData>('liquid glass cupertino');
 
 /// The package's [lg.GlassThemeData] for [theme], derived once per theme.
-lg.GlassThemeData glassThemeDataOf(ThemeData theme) =>
+lg.GlassThemeData glassThemeDataOf(UnaThemeData theme) =>
     _glassThemes[theme] ??= _deriveGlassTheme(theme);
 
-lg.GlassThemeData _deriveGlassTheme(ThemeData theme) {
+lg.GlassThemeData _deriveGlassTheme(UnaThemeData theme) {
   final config = theme.liquidGlass;
   final base = switch (config.style) {
     lg.GlassStyle.classic => const lg.GlassThemeData.classic(),
@@ -273,7 +273,7 @@ lg.GlassThemeSettings _merge(lg.GlassThemeSettings a, lg.GlassThemeSettings b) {
   );
 }
 
-CupertinoThemeData _cupertinoThemeOf(ThemeData theme) =>
+CupertinoThemeData _cupertinoThemeOf(UnaThemeData theme) =>
     _cupertinoThemes[theme] ??= CupertinoThemeData(
       brightness: theme.brightness,
       primaryColor: theme.colorScheme.primary,
@@ -303,7 +303,7 @@ class LiquidGlassBridge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return CupertinoTheme(
       data: _cupertinoThemeOf(theme),
       child: lg.GlassTheme(data: glassThemeDataOf(theme), child: child),
@@ -323,7 +323,7 @@ class LiquidGlassAppScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final config = Theme.of(context).liquidGlass;
+    final config = UnaTheme.of(context).liquidGlass;
     lg.LiquidGlassWidgets.respectSystemAccessibility =
         config.respectSystemAccessibility;
     if (!config.adaptiveQuality) return child;
@@ -356,7 +356,7 @@ class LiquidGlassSurface extends StatefulWidget {
 
   /// The glass's own colour, over the page, in place of the theme's.
   ///
-  /// `Glass` passes the tint of its level, so the same surface carries the
+  /// `UnaGlass` passes the tint of its level, so the same surface carries the
   /// same weight of colour on Liquid Glass as it does frosted.
   final Color? tint;
 
@@ -441,7 +441,7 @@ class _LiquidGlassSurfaceState extends State<LiquidGlassSurface> {
   @override
   Widget build(BuildContext context) {
     final fade = _claimed?.opacity;
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     Widget child = BackdropFade.none(child: widget.child);
     // Without shader filters the package draws its lighter glass, whose
     // rim all but vanishes over a light page: an overlay keeps una's
@@ -519,7 +519,7 @@ class _LiquidGlassSurfaceState extends State<LiquidGlassSurface> {
 
 /// The hairline an overlay of Liquid Glass keeps without shader filters:
 /// the surfaces' own `ring-foreground/10`, a little stronger in the dark.
-Color overlayEdgeColor(ThemeData theme) {
+Color overlayEdgeColor(UnaThemeData theme) {
   final ink = theme.colorScheme.foreground;
   return ink.withValues(
     alpha: ink.a * (theme.brightness == Brightness.dark ? .16 : .1),
@@ -539,7 +539,7 @@ Color overlayEdgeColor(ThemeData theme) {
 /// light page a darker meniscus framed a menu's rows as a white block.
 lg.LiquidGlassSettings legibleOverlaySettings(
   lg.LiquidGlassSettings settings,
-  ThemeData theme,
+  UnaThemeData theme,
 ) {
   final dark = theme.brightness == Brightness.dark;
   return settings.copyWith(
@@ -567,7 +567,7 @@ class LiquidGlassBarGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return LiquidGlassSurface(
       capsule: true,
       interactive: true,
@@ -579,7 +579,7 @@ class LiquidGlassBarGroup extends StatelessWidget {
       child: BarButtonScope(
         variant: BarButtonScope.maybeOf(context)?.variant,
         foregroundColor: BarButtonScope.maybeOf(context)?.foregroundColor,
-        style: ButtonTheme(
+        style: UnaButtonTheme(
           decoration: theme.buttonDecoration(radius: theme.radii.full),
         ),
         child: Row(
@@ -596,7 +596,7 @@ class LiquidGlassBarGroup extends StatelessWidget {
 /// its buttons, on their capsules: the content scrolled under it blurred,
 /// as iOS 26 softens a scroll edge, and nothing else — no wash of the page
 /// colour over it, which was white over a picture. (A bar with a title
-/// stands on a frosted panel instead; see `AppBar`.)
+/// stands on a frosted panel instead; see `UnaAppBar`.)
 ///
 /// It is soft: strongest at the screen's edge and graded over the whole of
 /// the box it is given — the bar: its status bar, its toolbar and any row
@@ -612,9 +612,9 @@ class LiquidGlassBarGroup extends StatelessWidget {
 /// does not survive on every renderer. The blur is the package's graduated
 /// blur (`ScrollEdgeBlur`), which needs shader filters (Impeller). Without
 /// them — every browser — a bar that would be Liquid Glass is drawn solid
-/// by default (see `AppBar`); with `LiquidGlassTheme.webScrollEdge` the
+/// by default (see `UnaAppBar`); with `LiquidGlassTheme.webScrollEdge` the
 /// edge is Skia's blur over a snapshot of the page under it, taken from the
-/// `Scaffold`'s body.
+/// `UnaScaffold`'s body.
 class LiquidGlassScrollEdge extends StatelessWidget {
   /// Creates the scroll edge of a bar, faded in by [visibility].
   const LiquidGlassScrollEdge({
@@ -695,7 +695,7 @@ class LiquidGlassScrollEdge extends StatelessWidget {
 }
 
 /// An `AnimatedBuilder` for an animation that may change while the tree is
-/// being laid out — a `SliverAppBar` moves its surface at layout — where a
+/// being laid out — a `UnaSliverAppBar` moves its surface at layout — where a
 /// rebuild cannot be asked for: that change is built after the frame, one
 /// frame late, which a fading blur does not show.
 class _LayoutSafeBuilder extends StatefulWidget {

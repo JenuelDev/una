@@ -9,10 +9,10 @@ part of 'dialog.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$DialogTheme {
+mixin _$UnaDialogTheme {
   bool get canMerge => true;
 
-  static DialogTheme? lerp(DialogTheme? a, DialogTheme? b, double t) {
+  static UnaDialogTheme? lerp(UnaDialogTheme? a, UnaDialogTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$DialogTheme {
       return t == 0.0 ? a : null;
     }
 
-    return DialogTheme(
+    return UnaDialogTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       showCloseButton: t < 0.5 ? a.showCloseButton : b.showCloseButton,
       closeIcon: t < 0.5 ? a.closeIcon : b.closeIcon,
@@ -81,7 +81,7 @@ mixin _$DialogTheme {
     );
   }
 
-  DialogTheme copyWith({
+  UnaDialogTheme copyWith({
     LiquidGlassMode? liquidGlass,
     bool? showCloseButton,
     Widget? closeIcon,
@@ -115,9 +115,9 @@ mixin _$DialogTheme {
     Color? barrierColor,
     double? barrierBlurSigma,
   }) {
-    final _this = (this as DialogTheme);
+    final _this = (this as UnaDialogTheme);
 
-    return DialogTheme(
+    return UnaDialogTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       showCloseButton: showCloseButton ?? _this.showCloseButton,
       closeIcon: closeIcon ?? _this.closeIcon,
@@ -155,8 +155,8 @@ mixin _$DialogTheme {
     );
   }
 
-  DialogTheme merge(DialogTheme? other) {
-    final _this = (this as DialogTheme);
+  UnaDialogTheme merge(UnaDialogTheme? other) {
+    final _this = (this as UnaDialogTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -214,8 +214,8 @@ mixin _$DialogTheme {
       return false;
     }
 
-    final _this = (this as DialogTheme);
-    final _other = (other as DialogTheme);
+    final _this = (this as UnaDialogTheme);
+    final _other = (other as UnaDialogTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.showCloseButton == _this.showCloseButton &&
@@ -253,7 +253,7 @@ mixin _$DialogTheme {
 
   @override
   int get hashCode {
-    final _this = (this as DialogTheme);
+    final _this = (this as UnaDialogTheme);
 
     return Object.hashAll([
       runtimeType,

@@ -5,7 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-/// The one clock every animated `Skeleton` paints from.
+/// The one clock every animated `UnaSkeleton` paints from.
 ///
 /// A ticker runs while at least one skeleton listens and stops when the last
 /// one goes, so skeletons anywhere on screen are at the same point of their

@@ -5,20 +5,20 @@ import 'package:una/src/theme/motion.dart';
 
 part 'toggle.g.theme.dart';
 
-/// {@template ToggleTheme}
-/// How a `Toggle` looks: its colours off, on and hovered, its decoration
+/// {@template UnaToggleTheme}
+/// How a `UnaToggle` looks: its colours off, on and hovered, its decoration
 /// and its metrics.
 ///
-/// `ThemeData` holds one per variant (`toggleTheme`, `outlineToggleTheme`),
-/// and `Toggle.style` takes one to restyle a single toggle: it is merged
+/// `UnaThemeData` holds one per variant (`toggleTheme`, `outlineToggleTheme`),
+/// and `UnaToggle.style` takes one to restyle a single toggle: it is merged
 /// over the variant's theme, so only the fields that are set change
 /// anything.
 /// {@endtemplate}
 @themeGen
 @immutable
-class ToggleTheme with _$ToggleTheme {
-  /// {@macro ToggleTheme}
-  const ToggleTheme({
+class UnaToggleTheme with _$UnaToggleTheme {
+  /// {@macro UnaToggleTheme}
+  const UnaToggleTheme({
     bool canMerge = true,
     this.backgroundColor,
     this.hoverBackgroundColor,
@@ -99,19 +99,19 @@ class ToggleTheme with _$ToggleTheme {
   final Duration? transitionDuration;
 
   /// The spring the selection travels with between the items of a
-  /// single-selection `ToggleGroup`. Defaults to the theme's `Motion.snappy`;
-  /// `MotionSpring.instant` moves it at once.
+  /// single-selection `UnaToggleGroup`. Defaults to the theme's
+  /// `Motion.snappy`; `MotionSpring.instant` moves it at once.
   final MotionSpring? indicatorSpring;
 
-  /// How far the travelling selection of a `ToggleGroup` stretches; see
+  /// How far the travelling selection of a `UnaToggleGroup` stretches; see
   /// `MovingIndicator.stretch`. Defaults to the theme's
   /// `Motion.indicatorStretch`.
   final double? indicatorStretch;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ToggleTheme? lerp(
-    ToggleTheme? a,
-    ToggleTheme? b,
+  static UnaToggleTheme? lerp(
+    UnaToggleTheme? a,
+    UnaToggleTheme? b,
     double t,
-  ) => _$ToggleTheme.lerp(a, b, t);
+  ) => _$UnaToggleTheme.lerp(a, b, t);
 }

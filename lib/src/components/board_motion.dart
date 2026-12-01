@@ -232,7 +232,7 @@ class _Proxy<T extends Object> extends ChangeNotifier {
 
   final Object id;
   T item;
-  BoardItemDetails<T> details;
+  UnaBoardItemDetails<T> details;
   final Size size;
 
   /// The top left corner, in global coordinates.
@@ -386,7 +386,7 @@ class _ProxyView<T extends Object> extends StatelessWidget {
             ),
             child: RepaintBoundary(
               child: IgnorePointer(
-                child: Theme(
+                child: UnaTheme(
                   data: style.itemTheme,
                   child: Builder(
                     builder: (context) => board.widget.itemBuilder(
@@ -924,6 +924,6 @@ class _BoardStyle {
   final bool reduced;
 
   /// The theme items, and their lifted copies, are built in.
-  final ThemeData itemTheme;
+  final UnaThemeData itemTheme;
   final TextDirection textDirection;
 }

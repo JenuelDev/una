@@ -26,12 +26,12 @@ class _ColorPickerButtonExampleState extends State<ColorPickerButtonExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaRow(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        ColorPickerButton(
+        UnaColorPickerButton(
           semanticLabel: 'Label colour',
           value: label,
           swatches: _palette,

@@ -7,7 +7,7 @@ import 'package:una/src/utils/shadow.dart';
 
 /// The outline of a floating surface: its box and, when [direction] is not
 /// null, the arrow pointing from it at whatever it is anchored to. A
-/// `Tooltip`'s bubble and an arrowed `Popover` are both one of these.
+/// `UnaTooltip`'s bubble and an arrowed `UnaPopover` are both one of these.
 ///
 /// The arrow is shadcn/ui's `TooltipArrow`: a `size-2.5` square rotated 45°,
 /// its tip rounded by `rounded-[2px]`, its centre 2px inside the edge it

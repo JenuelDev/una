@@ -9,12 +9,12 @@ part of 'list_section.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ListSectionTheme {
+mixin _$UnaListSectionTheme {
   bool get canMerge => true;
 
-  static ListSectionTheme? lerp(
-    ListSectionTheme? a,
-    ListSectionTheme? b,
+  static UnaListSectionTheme? lerp(
+    UnaListSectionTheme? a,
+    UnaListSectionTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$ListSectionTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ListSectionTheme(
+    return UnaListSectionTheme(
       margin: EdgeInsetsGeometry.lerp(a.margin, b.margin, t),
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       borderRadius: BorderRadius.lerp(a.borderRadius, b.borderRadius, t),
@@ -53,7 +53,7 @@ mixin _$ListSectionTheme {
     );
   }
 
-  ListSectionTheme copyWith({
+  UnaListSectionTheme copyWith({
     EdgeInsetsGeometry? margin,
     Color? backgroundColor,
     BorderRadius? borderRadius,
@@ -67,9 +67,9 @@ mixin _$ListSectionTheme {
     double? dividerThickness,
     Color? pressedColor,
   }) {
-    final _this = (this as ListSectionTheme);
+    final _this = (this as UnaListSectionTheme);
 
-    return ListSectionTheme(
+    return UnaListSectionTheme(
       margin: margin ?? _this.margin,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       borderRadius: borderRadius ?? _this.borderRadius,
@@ -85,8 +85,8 @@ mixin _$ListSectionTheme {
     );
   }
 
-  ListSectionTheme merge(ListSectionTheme? other) {
-    final _this = (this as ListSectionTheme);
+  UnaListSectionTheme merge(UnaListSectionTheme? other) {
+    final _this = (this as UnaListSectionTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -124,8 +124,8 @@ mixin _$ListSectionTheme {
       return false;
     }
 
-    final _this = (this as ListSectionTheme);
-    final _other = (other as ListSectionTheme);
+    final _this = (this as UnaListSectionTheme);
+    final _other = (other as UnaListSectionTheme);
 
     return _other.margin == _this.margin &&
         _other.backgroundColor == _this.backgroundColor &&
@@ -143,7 +143,7 @@ mixin _$ListSectionTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ListSectionTheme);
+    final _this = (this as UnaListSectionTheme);
 
     return Object.hash(
       runtimeType,

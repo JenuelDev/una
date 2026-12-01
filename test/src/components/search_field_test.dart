@@ -6,7 +6,7 @@ import 'package:una/una.dart';
 
 Widget _app(
   Widget child, {
-  ThemeData? theme,
+  UnaThemeData? theme,
   TextDirection direction = TextDirection.ltr,
   bool disableAnimations = false,
   VoidCallback? onEscape,
@@ -46,7 +46,7 @@ void main() {
 
   testWidgets('shows a magnifier and the localized prompt, with the '
       "keyboard's search action", (tester) async {
-    await tester.pumpWidget(_app(const SearchField()));
+    await tester.pumpWidget(_app(const UnaSearchField()));
     expect(find.text('Search'), findsOneWidget);
     expect(find.byIcon(PhosphorIconsRegular.magnifyingGlass), findsOneWidget);
     final editable = tester.widget<EditableText>(find.byType(EditableText));
@@ -55,7 +55,7 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(
-      _app(const SearchField(placeholder: Text('Search people'))),
+      _app(const UnaSearchField(placeholder: Text('Search people'))),
     );
     expect(find.text('Search people'), findsOneWidget);
   });
@@ -69,14 +69,14 @@ void main() {
       StyleTokens.sharp,
     ]) {
       for (final formFactor in FormFactor.values) {
-        final theme = ThemeData(style: style).withFormFactor(formFactor);
+        final theme = UnaThemeData(style: style).withFormFactor(formFactor);
         await tester.pumpWidget(
           _app(
             const Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextField(key: Key('plain')),
-                SearchField(initialValue: 'query', showCancel: true),
+                UnaTextField(key: Key('plain')),
+                UnaSearchField(initialValue: 'query', showCancel: true),
               ],
             ),
             theme: theme,
@@ -84,7 +84,7 @@ void main() {
         );
         await _settle(tester);
         expect(
-          tester.getSize(find.byType(TextField).last).height,
+          tester.getSize(find.byType(UnaTextField).last).height,
           tester.getSize(find.byKey(const Key('plain'))).height,
           reason: '$formFactor',
         );
@@ -100,7 +100,7 @@ void main() {
     var cleared = 0;
     await tester.pumpWidget(
       _app(
-        SearchField(
+        UnaSearchField(
           onChanged: changes.add,
           onSubmitted: submitted.add,
           onCleared: () => cleared++,
@@ -108,7 +108,7 @@ void main() {
       ),
     );
     expect(_clear, findsNothing);
-    await tester.enterText(find.byType(SearchField), 'teal');
+    await tester.enterText(find.byType(UnaSearchField), 'teal');
     await _settle(tester);
     await tester.testTextInput.receiveAction(TextInputAction.search);
     expect(changes, ['teal']);
@@ -130,7 +130,7 @@ void main() {
     addTearDown(focusNode.dispose);
     await tester.pumpWidget(
       _app(
-        SearchField(
+        UnaSearchField(
           focusNode: focusNode,
           onChanged: changes.add,
           onCleared: () => cleared++,
@@ -138,7 +138,7 @@ void main() {
         onEscape: () => escaped++,
       ),
     );
-    await tester.enterText(find.byType(SearchField), 'teal');
+    await tester.enterText(find.byType(UnaSearchField), 'teal');
     await tester.pump();
 
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
@@ -158,11 +158,11 @@ void main() {
     var escaped = 0;
     await tester.pumpWidget(
       _app(
-        const SearchField(clearOnEscape: false),
+        const UnaSearchField(clearOnEscape: false),
         onEscape: () => escaped++,
       ),
     );
-    await tester.enterText(find.byType(SearchField), 'teal');
+    await tester.enterText(find.byType(UnaSearchField), 'teal');
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pump();
@@ -173,15 +173,15 @@ void main() {
   testWidgets('loading swaps the magnifier for a spinner of the same size', (
     tester,
   ) async {
-    await tester.pumpWidget(_app(const SearchField()));
+    await tester.pumpWidget(_app(const UnaSearchField()));
     final icon = tester.getRect(
       find.byIcon(PhosphorIconsRegular.magnifyingGlass),
     );
     final text = tester.getRect(find.byType(EditableText));
-    await tester.pumpWidget(_app(const SearchField(loading: true)));
+    await tester.pumpWidget(_app(const UnaSearchField(loading: true)));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byIcon(PhosphorIconsRegular.magnifyingGlass), findsNothing);
-    expect(tester.getRect(find.byType(Spinner)).size, icon.size);
+    expect(tester.getRect(find.byType(UnaSpinner)).size, icon.size);
     // Nothing moved.
     expect(tester.getRect(find.byType(EditableText)), text);
   });
@@ -192,31 +192,31 @@ void main() {
     testWidgets('slides in with the focus, monotonically, and settles', (
       tester,
     ) async {
-      await tester.pumpWidget(_app(const SearchField(showCancel: true)));
-      final wide = tester.getSize(find.byType(TextField)).width;
+      await tester.pumpWidget(_app(const UnaSearchField(showCancel: true)));
+      final wide = tester.getSize(find.byType(UnaTextField)).width;
       expect(wide, 320);
       expect(cancel.hitTestable(), findsNothing);
 
-      await tester.tap(find.byType(TextField));
+      await tester.tap(find.byType(UnaTextField));
       await tester.pump();
       final widths = <double>[];
       for (var i = 0; i < 40; i++) {
         await tester.pump(const Duration(milliseconds: 16));
-        widths.add(tester.getSize(find.byType(TextField)).width);
+        widths.add(tester.getSize(find.byType(UnaTextField)).width);
       }
       // The field only ever narrows on the way in.
       for (var i = 1; i < widths.length; i++) {
         expect(widths[i], lessThanOrEqualTo(widths[i - 1] + .01));
       }
       await tester.pumpAndSettle();
-      final narrow = tester.getSize(find.byType(TextField)).width;
+      final narrow = tester.getSize(find.byType(UnaTextField)).width;
       expect(narrow, lessThan(wide - 20));
       expect(cancel.hitTestable(), findsOneWidget);
       // Beside the field, not over it, with the layout's medium gap
       // between them.
       expect(
         tester.getRect(cancel).left -
-            tester.getRect(find.byType(TextField)).right,
+            tester.getRect(find.byType(UnaTextField)).right,
         moreOrLessEquals(12, epsilon: .5),
       );
     });
@@ -230,7 +230,7 @@ void main() {
       addTearDown(focusNode.dispose);
       await tester.pumpWidget(
         _app(
-          SearchField(
+          UnaSearchField(
             showCancel: true,
             focusNode: focusNode,
             onChanged: changes.add,
@@ -238,7 +238,7 @@ void main() {
           ),
         ),
       );
-      await tester.enterText(find.byType(SearchField), 'teal');
+      await tester.enterText(find.byType(UnaSearchField), 'teal');
       await tester.pumpAndSettle();
       await tester.tap(cancel);
       await tester.pumpAndSettle();
@@ -246,7 +246,7 @@ void main() {
       expect(cancelled, 1);
       expect(focusNode.hasFocus, isFalse);
       expect(cancel.hitTestable(), findsNothing);
-      expect(tester.getSize(find.byType(TextField)).width, 320);
+      expect(tester.getSize(find.byType(UnaTextField)).width, 320);
     });
 
     testWidgets('interrupted on the way in it turns round without a jump', (
@@ -255,42 +255,42 @@ void main() {
       final focusNode = FocusNode();
       addTearDown(focusNode.dispose);
       await tester.pumpWidget(
-        _app(SearchField(showCancel: true, focusNode: focusNode)),
+        _app(UnaSearchField(showCancel: true, focusNode: focusNode)),
       );
       focusNode.requestFocus();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
-      final mid = tester.getSize(find.byType(TextField)).width;
+      final mid = tester.getSize(find.byType(UnaTextField)).width;
       expect(mid, lessThan(320));
       focusNode.unfocus();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
-      final next = tester.getSize(find.byType(TextField)).width;
+      final next = tester.getSize(find.byType(UnaTextField)).width;
       // One frame later it is still about where it was.
       expect((next - mid).abs(), lessThan(20));
       await tester.pumpAndSettle();
-      expect(tester.getSize(find.byType(TextField)).width, 320);
+      expect(tester.getSize(find.byType(UnaTextField)).width, 320);
     });
 
     testWidgets('appears at once with reduced motion and with none', (
       tester,
     ) async {
       for (final (theme, reduced) in [
-        (ThemeData(motion: Motion.none), false),
+        (UnaThemeData(motion: Motion.none), false),
         (null, true),
       ]) {
         await tester.pumpWidget(
           _app(
-            const SearchField(showCancel: true),
+            const UnaSearchField(showCancel: true),
             theme: theme,
             disableAnimations: reduced,
           ),
         );
-        await tester.tap(find.byType(TextField));
+        await tester.tap(find.byType(UnaTextField));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 16));
         expect(cancel.hitTestable(), findsOneWidget);
-        expect(tester.getSize(find.byType(TextField)).width, lessThan(300));
+        expect(tester.getSize(find.byType(UnaTextField)).width, lessThan(300));
         await tester.pumpWidget(const SizedBox.shrink());
       }
     });
@@ -298,14 +298,14 @@ void main() {
     testWidgets('is at the end in a right-to-left locale too', (tester) async {
       await tester.pumpWidget(
         _app(
-          const SearchField(showCancel: true, autofocus: true),
+          const UnaSearchField(showCancel: true, autofocus: true),
           direction: TextDirection.rtl,
         ),
       );
       await tester.pumpAndSettle();
       expect(
         tester.getRect(cancel).right,
-        lessThan(tester.getRect(find.byType(TextField)).left),
+        lessThan(tester.getRect(find.byType(UnaTextField)).left),
       );
     });
 
@@ -319,7 +319,7 @@ void main() {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SearchField(showCancel: true, focusNode: fieldNode),
+              UnaSearchField(showCancel: true, focusNode: fieldNode),
               Focus(
                 focusNode: after,
                 autofocus: true,
@@ -344,10 +344,10 @@ void main() {
     tester,
   ) async {
     var taps = 0;
-    await tester.pumpWidget(_app(SearchField(onTap: () => taps++)));
-    await tester.tap(find.byType(SearchField));
+    await tester.pumpWidget(_app(UnaSearchField(onTap: () => taps++)));
+    await tester.tap(find.byType(UnaSearchField));
     await tester.pump();
-    await tester.tap(find.byType(SearchField));
+    await tester.tap(find.byType(UnaSearchField));
     await tester.pump();
     expect(taps, 2);
   });
@@ -356,11 +356,11 @@ void main() {
       'leaves the text', (tester) async {
     final controller = TextEditingController(text: 'one');
     addTearDown(controller.dispose);
-    await tester.pumpWidget(_app(SearchField(controller: controller)));
+    await tester.pumpWidget(_app(UnaSearchField(controller: controller)));
     expect(find.text('one'), findsOneWidget);
-    await tester.pumpWidget(_app(const SearchField()));
+    await tester.pumpWidget(_app(const UnaSearchField()));
     expect(find.text('one'), findsOneWidget);
-    await tester.enterText(find.byType(SearchField), 'two');
+    await tester.enterText(find.byType(UnaSearchField), 'two');
     await tester.pump();
     expect(controller.text, 'one');
     expect(tester.takeException(), isNull);
@@ -373,7 +373,7 @@ void main() {
     ) async {
       var matched = false;
       bool handler(KeyEvent event) {
-        if (SearchField.isSearchShortcut(event)) matched = true;
+        if (UnaSearchField.isSearchShortcut(event)) matched = true;
         return false;
       }
 
@@ -397,14 +397,14 @@ void main() {
       const alt = LogicalKeyboardKey.altLeft;
 
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
-      expect(SearchField.shortcutLabel, '⌘K');
+      expect(UnaSearchField.shortcutLabel, '⌘K');
       expect(await chord(tester, [meta]), isTrue);
       expect(await chord(tester, [control]), isFalse);
       expect(await chord(tester, [meta, control]), isFalse);
       expect(await chord(tester, []), isFalse);
 
       debugDefaultTargetPlatformOverride = TargetPlatform.windows;
-      expect(SearchField.shortcutLabel, 'Ctrl K');
+      expect(UnaSearchField.shortcutLabel, 'Ctrl K');
       expect(await chord(tester, [control]), isTrue);
       expect(await chord(tester, [meta]), isFalse);
       // AltGr on Windows.

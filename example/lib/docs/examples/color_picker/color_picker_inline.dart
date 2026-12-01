@@ -19,7 +19,7 @@ class _ColorPickerInlineExampleState extends State<ColorPickerInlineExample> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 260,
-      child: ColorPicker(
+      child: UnaColorPicker(
         value: color,
         showAlpha: true,
         swatches: const [

@@ -51,7 +51,7 @@ UnaApp(
           ),
           DocParagraph(
             'Move the threshold by changing the breakpoint it reads, as in '
-            '`ThemeData(breakpoints: Breakpoints(md: 600))`.',
+            '`UnaThemeData(breakpoints: Breakpoints(md: 600))`.',
           ),
         ],
       ),
@@ -61,13 +61,13 @@ UnaApp(
           DocParagraph(
             'Most code never needs to. Sizes follow the form factor on '
             'their own, through component themes, the gap scale and '
-            '`PageContainer`. Read it only where a screen is arranged '
+            '`UnaPageContainer`. Read it only where a screen is arranged '
             'differently on a phone.',
           ),
           CodeBlock(
             code: '''
 // A one-off branch.
-final isPhone = Theme.of(context).formFactor == FormFactor.mobile;
+final isPhone = UnaTheme.of(context).formFactor == FormFactor.mobile;
 
 // Two layouts.
 FormFactorBuilder(
@@ -88,7 +88,7 @@ FormFactorBuilder(
         title: 'Laying out a subtree for the other one',
         children: [
           DocParagraph(
-            '`ThemeData.withFormFactor` returns the same theme laid out '
+            '`UnaThemeData.withFormFactor` returns the same theme laid out '
             'for another form factor, with every component theme rebuilt '
             'from the style\'s other set of metrics. The result is cached, '
             'so calling it in `build` is cheap. The example above uses it '
@@ -96,8 +96,8 @@ FormFactorBuilder(
           ),
           CodeBlock(
             code: '''
-Theme(
-  data: Theme.of(context).withFormFactor(FormFactor.mobile),
+UnaTheme(
+  data: UnaTheme.of(context).withFormFactor(FormFactor.mobile),
   child: const PhonePreview(),
 )''',
           ),
@@ -139,7 +139,7 @@ StyleTokens.crisp.forFormFactor(FormFactor.mobile); // derived from crisp''',
             code: '''
 final mine = StyleTokens.crisp.copyWith(buttonHeight: 34);
 
-ThemeData(
+UnaThemeData(
   style: mine.copyWith(
     // Start from the derived set and adjust it.
     mobile: mine

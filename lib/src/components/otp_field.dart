@@ -31,26 +31,26 @@ const kInvisibleCharCode = '​';
 /// from [initialValue]:
 ///
 /// ```dart
-/// OtpField(
+/// UnaOtpField(
 ///   maxLength: 6,
 ///   value: _code,
 ///   onChanged: (code) => setState(() => _code = code),
 ///   children: const [
-///     OtpFieldGroup(
-///       children: [OtpFieldSlot(), OtpFieldSlot(), OtpFieldSlot()],
+///     UnaOtpFieldGroup(
+///       children: [UnaOtpFieldSlot(), UnaOtpFieldSlot(), UnaOtpFieldSlot()],
 ///     ),
-///     OtpFieldGroup(
-///       children: [OtpFieldSlot(), OtpFieldSlot(), OtpFieldSlot()],
+///     UnaOtpFieldGroup(
+///       children: [UnaOtpFieldSlot(), UnaOtpFieldSlot(), UnaOtpFieldSlot()],
 ///     ),
 ///   ],
 /// )
 /// ```
 ///
 /// Setting the value to `''` from outside clears every slot.
-class OtpField extends StatefulWidget {
+class UnaOtpField extends StatefulWidget {
   /// Creates a one-time password field of [maxLength] slots, laid out by
   /// [children].
-  const OtpField({
+  const UnaOtpField({
     super.key,
     required this.maxLength,
     required this.children,
@@ -68,16 +68,16 @@ class OtpField extends StatefulWidget {
     this.semanticLabel,
   }) : assert(
          value == null || initialValue == null,
-         'Give an OtpField a value (controlled) or an initialValue '
+         'Give a UnaOtpField a value (controlled) or an initialValue '
          '(uncontrolled), not both.',
        );
 
-  /// {@template OtpField.maxLength}
+  /// {@template UnaOtpField.maxLength}
   /// The number of characters in the code, and of slots among [children].
   /// {@endtemplate}
   final int maxLength;
 
-  /// {@template OtpField.value}
+  /// {@template UnaOtpField.value}
   /// The code to show, which makes the field controlled: an edit is
   /// reported through [onChanged] and shown once it is handed back here.
   /// Shorter than [maxLength], the remaining slots are empty; a space is an
@@ -85,13 +85,13 @@ class OtpField extends StatefulWidget {
   /// {@endtemplate}
   final String? value;
 
-  /// {@template OtpField.initialValue}
+  /// {@template UnaOtpField.initialValue}
   /// The code an uncontrolled field starts with. To skip a slot, pass a
   /// space in its place. May not be combined with [value].
   /// {@endtemplate}
   final String? initialValue;
 
-  /// {@template OtpField.onChanged}
+  /// {@template UnaOtpField.onChanged}
   /// Called when the user changes the code, with all [maxLength]
   /// characters: a space stands for an empty slot. A pasted or autofilled
   /// code is reported once, not slot by slot, and a value set from outside
@@ -99,47 +99,47 @@ class OtpField extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<String>? onChanged;
 
-  /// {@template OtpField.onCompleted}
+  /// {@template UnaOtpField.onCompleted}
   /// Called with the code when the user fills the last empty slot.
   /// {@endtemplate}
   final ValueChanged<String>? onCompleted;
 
-  /// {@template OtpField.enabled}
+  /// {@template UnaOtpField.enabled}
   /// Whether the input is enabled, defaults to true
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template OtpField.gap}
+  /// {@template UnaOtpField.gap}
   /// The gap between each slot, defaults to 8
   /// {@endtemplate}
   final double? gap;
 
-  /// {@template OtpField.children}
-  /// The layout of the field: [OtpFieldGroup]s of [OtpFieldSlot]s, with any
-  /// separators between them. Always laid out left to right, as a code is
+  /// {@template UnaOtpField.children}
+  /// The layout of the field: [UnaOtpFieldGroup]s of [UnaOtpFieldSlot]s, with
+  /// any separators between them. Always laid out left to right, as a code is
   /// read, whatever the text direction.
   /// {@endtemplate}
   final List<Widget> children;
 
-  /// {@template OtpField.jumpToNextWhenFilled}
+  /// {@template UnaOtpField.jumpToNextWhenFilled}
   /// Whether to jump to the next slot when the current slot is filled,
   /// defaults to true
   /// {@endtemplate}
   final bool jumpToNextWhenFilled;
 
-  /// {@template OtpField.inputFormatters}
+  /// {@template UnaOtpField.inputFormatters}
   /// The input formatters for the input of each slot, unless overridden in the
   /// slot
   /// {@endtemplate}
   final List<TextInputFormatter>? inputFormatters;
 
-  /// {@template OtpField.keyboardType}
+  /// {@template UnaOtpField.keyboardType}
   /// The keyboard type for the input of each slot, unless overridden in the
   /// slot
   /// {@endtemplate}
   final TextInputType? keyboardType;
 
-  /// {@template OtpField.autofillHints}
+  /// {@template UnaOtpField.autofillHints}
   /// What the platform may fill the slots with. Defaults to
   /// [AutofillHints.oneTimeCode], which is what offers the code from a text
   /// message above the keyboard; the whole code lands in the focused slot
@@ -148,14 +148,14 @@ class OtpField extends StatefulWidget {
   /// {@endtemplate}
   final Iterable<String> autofillHints;
 
-  /// {@template OtpField.obscureText}
+  /// {@template UnaOtpField.obscureText}
   /// Whether a filled slot shows a dot in place of its character, as a PIN
   /// is entered. The character is still what [onChanged] reports. Defaults
   /// to false.
   /// {@endtemplate}
   final bool obscureText;
 
-  /// {@template OtpField.semanticLabel}
+  /// {@template UnaOtpField.semanticLabel}
   /// The field's name for assistive technology, in place of the label of
   /// the `InputDecorator` around it. Each slot is read as this name and its
   /// place: "Verification code, digit 2 of 6".
@@ -166,14 +166,14 @@ class OtpField extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<OtpField> createState() => _OtpFieldState();
+  State<UnaOtpField> createState() => _OtpFieldState();
 }
 
-/// The state of an [OtpField].
+/// The state of a [UnaOtpField].
 ///
 /// Its slots and groups register with it to share the value and to move
 /// focus between slots.
-class _OtpFieldState extends State<OtpField> {
+class _OtpFieldState extends State<UnaOtpField> {
   /// The focus node and controller of each registered slot, in order.
   final registeredOTPs =
       <({FocusNode focusNode, TextEditingController controller})>[];
@@ -206,7 +206,7 @@ class _OtpFieldState extends State<OtpField> {
   /// The character in each slot; an empty slot holds an empty string.
   late final values = List<String>.filled(widget.maxLength, '');
 
-  /// The code the slots show, padded with spaces to [OtpField.maxLength]:
+  /// The code the slots show, padded with spaces to [UnaOtpField.maxLength]:
   /// what was last reported, or last taken from outside.
   late String _shown;
 
@@ -216,7 +216,7 @@ class _OtpFieldState extends State<OtpField> {
 
   bool _syncScheduled = false;
 
-  /// The number of registered [OtpFieldGroup]s.
+  /// The number of registered [UnaOtpFieldGroup]s.
   int groups = 0;
 
   bool get _controlled => widget.value != null;
@@ -268,7 +268,7 @@ class _OtpFieldState extends State<OtpField> {
   ///
   /// Registration is otherwise append-only, so a strip whose slots remount —
   /// re-keyed, reordered, rebuilt behind an [AnimatedSwitcher] — grows past
-  /// [OtpField.maxLength] and then writes out of range in [listenToSlot].
+  /// [UnaOtpField.maxLength] and then writes out of range in [listenToSlot].
   void unregisterSlot(TextEditingController controller) {
     final listener = _slotListeners.remove(controller);
     if (listener != null) controller.removeListener(listener);
@@ -278,7 +278,7 @@ class _OtpFieldState extends State<OtpField> {
   }
 
   @override
-  void didUpdateWidget(covariant OtpField oldWidget) {
+  void didUpdateWidget(covariant UnaOtpField oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Whatever the parent now says is shown: the value it accepted, the one
     // it kept after refusing an edit, or one it set by itself.
@@ -391,7 +391,7 @@ class _OtpFieldState extends State<OtpField> {
 
   /// Focuses the slot at [index], and empties it when [clear] is true.
   ///
-  /// Does nothing when [OtpField.jumpToNextWhenFilled] is false.
+  /// Does nothing when [UnaOtpField.jumpToNextWhenFilled] is false.
   void jumpToSlot(int index, {bool clear = false}) {
     if (!widget.jumpToNextWhenFilled) return;
     if (index >= 0 && index < registeredOTPs.length) {
@@ -462,23 +462,23 @@ class _OtpFieldState extends State<OtpField> {
   }
 }
 
-/// A run of [OtpFieldSlot]s in a [OtpField], drawn as one joined
+/// A run of [UnaOtpFieldSlot]s in a [UnaOtpField], drawn as one joined
 /// strip. shadcn's `InputOTPGroup`.
-class OtpFieldGroup extends StatefulWidget {
+class UnaOtpFieldGroup extends StatefulWidget {
   /// Creates a group of [children].
-  const OtpFieldGroup({
+  const UnaOtpFieldGroup({
     super.key,
     required this.children,
   });
 
-  /// The slots in the group, usually [OtpFieldSlot]s.
+  /// The slots in the group, usually [UnaOtpFieldSlot]s.
   final List<Widget> children;
 
   @override
-  State<OtpFieldGroup> createState() => _OtpFieldGroupState();
+  State<UnaOtpFieldGroup> createState() => _OtpFieldGroupState();
 }
 
-class _OtpFieldGroupState extends State<OtpFieldGroup> {
+class _OtpFieldGroupState extends State<UnaOtpFieldGroup> {
   late final otpProvider = context.read<_OtpFieldState>();
 
   @override
@@ -503,10 +503,10 @@ class _OtpFieldGroupState extends State<OtpFieldGroup> {
   }
 }
 
-/// A box for one character of a [OtpField]. shadcn's `InputOTPSlot`.
-class OtpFieldSlot extends StatefulWidget {
-  /// Creates a slot. It must be inside a [OtpField].
-  const OtpFieldSlot({
+/// A box for one character of a [UnaOtpField]. shadcn's `InputOTPSlot`.
+class UnaOtpFieldSlot extends StatefulWidget {
+  /// Creates a slot. It must be inside a [UnaOtpField].
+  const UnaOtpFieldSlot({
     super.key,
     this.focusNode,
     this.controller,
@@ -526,27 +526,27 @@ class OtpFieldSlot extends StatefulWidget {
     this.keyboardToolbarBuilder,
   });
 
-  /// {@template OtpFieldSlot.focusNode}
+  /// {@template UnaOtpFieldSlot.focusNode}
   /// The focus node for the input of the slot
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template OtpFieldSlot.controller}
+  /// {@template UnaOtpFieldSlot.controller}
   /// The controller for the input of the slot
   /// {@endtemplate}
   final UnaTextEditingController? controller;
 
-  /// {@template OtpFieldSlot.inputFormatters}
+  /// {@template UnaOtpFieldSlot.inputFormatters}
   /// The input formatters for the input of the slot
   /// {@endtemplate}
   final List<TextInputFormatter>? inputFormatters;
 
-  /// {@template OtpFieldSlot.keyboardType}
+  /// {@template UnaOtpFieldSlot.keyboardType}
   /// The keyboard type for the input of the slot
   /// {@endtemplate}
   final TextInputType? keyboardType;
 
-  /// {@template OtpFieldSlot.style}
+  /// {@template UnaOtpFieldSlot.style}
   /// The style for the input of the slot, defaults to
   /// ```dart
   /// textTheme.muted.copyWith(
@@ -559,66 +559,66 @@ class OtpFieldSlot extends StatefulWidget {
   /// {@endtemplate}
   final TextStyle? style;
 
-  /// {@template OtpFieldSlot.width}
+  /// {@template UnaOtpFieldSlot.width}
   /// The width of the slot, defaults to 40
   /// {@endtemplate}
   final double? width;
 
-  /// {@template OtpFieldSlot.height}
+  /// {@template UnaOtpFieldSlot.height}
   /// The height of the slot, defaults to 40
   /// {@endtemplate}
   final double? height;
 
-  /// {@template OtpFieldSlot.padding}
+  /// {@template UnaOtpFieldSlot.padding}
   /// The padding of the slot, defaults to [EdgeInsets.zero].
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template OtpFieldSlot.decoration}
+  /// {@template UnaOtpFieldSlot.decoration}
   /// The decoration of the slot
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template OtpFieldSlot.firstBorderRadius}
+  /// {@template UnaOtpFieldSlot.firstBorderRadius}
   /// The radius applied to the first slot of each group
   /// {@endtemplate}
   final BorderRadius? firstBorderRadius;
 
-  /// {@template OtpFieldSlot.lastBorderRadius}
+  /// {@template UnaOtpFieldSlot.lastBorderRadius}
   /// The radius applied to the last slot of each group
   /// {@endtemplate}
   final BorderRadius? lastBorderRadius;
 
-  /// {@template OtpFieldSlot.singleBorderRadius}
+  /// {@template UnaOtpFieldSlot.singleBorderRadius}
   /// The radius applied to the single slot of each group.
   /// Used only if the group has only one slot
   /// {@endtemplate}
   final BorderRadius? singleBorderRadius;
 
-  /// {@template OtpFieldSlot.middleBorderRadius}
+  /// {@template UnaOtpFieldSlot.middleBorderRadius}
   /// The radius applied to the middle slots of each group.
   /// If there are 4 slots in a group, the middle slots are the 2nd and 3rd
   /// {@endtemplate}
   final BorderRadius? middleBorderRadius;
 
-  /// {@template OtpFieldSlot.initialValue}
+  /// {@template UnaOtpFieldSlot.initialValue}
   /// The initial value of the slot.
   /// {@endtemplate}
   final String? initialValue;
 
-  /// {@template OtpFieldSlot.textInputAction}
+  /// {@template UnaOtpFieldSlot.textInputAction}
   /// The text input action for the slot, defaults to null
   /// {@endtemplate}
   final TextInputAction? textInputAction;
 
-  /// {@macro KeyboardToolbar.toolbarBuilder}
+  /// {@macro UnaKeyboardToolbar.toolbarBuilder}
   final WidgetBuilder? keyboardToolbarBuilder;
 
   @override
-  State<OtpFieldSlot> createState() => _OtpFieldSlotState();
+  State<UnaOtpFieldSlot> createState() => _OtpFieldSlotState();
 }
 
-class _OtpFieldSlotState extends State<OtpFieldSlot> {
+class _OtpFieldSlotState extends State<UnaOtpFieldSlot> {
   late final otpProvider = context.read<_OtpFieldState>();
 
   /// Grows each rounded corner of [radius] by [delta], leaving square
@@ -699,7 +699,7 @@ class _OtpFieldSlotState extends State<OtpFieldSlot> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     // Watching the OTP provider for changes
     final otpProvider = context.watch<_OtpFieldState>();
@@ -766,7 +766,7 @@ class _OtpFieldSlotState extends State<OtpFieldSlot> {
     final effectiveKeyboardType =
         widget.keyboardType ?? otpProvider.widget.keyboardType;
 
-    // Zero by default, *not* TextField's field padding: 12px on each side of
+    // Zero by default, *not* UnaTextField's field padding: 12px on each side of
     // a 36px slot leaves less than a glyph's width for the text, which
     // clipped it and dragged it off-centre.
     final effectivePadding =
@@ -828,7 +828,7 @@ class _OtpFieldSlotState extends State<OtpFieldSlot> {
     );
 
     // Resolve the ring the decorator would paint for the focused slot —
-    // the same merge chain TextField and Decorator apply.
+    // the same merge chain UnaTextField and Decorator apply.
     final textDirection = Directionality.of(context);
     final resolvedDecoration = theme.decoration.merge(
       (theme.textFieldTheme.decoration ?? const UnaDecoration()).merge(
@@ -898,7 +898,7 @@ class _OtpFieldSlotState extends State<OtpFieldSlot> {
     final fieldStyle = obscure
         ? defaultStyle.copyWith(color: const Color(0x00000000))
         : defaultStyle;
-    Widget slot = TextField(
+    Widget slot = UnaTextField(
       focusNode: focusNode,
       controller: controller,
       decoration: inputDecoration,

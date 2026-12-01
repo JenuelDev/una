@@ -13,15 +13,15 @@ class SliverAppBarBackgroundExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
-      child: Scaffold(
+      child: UnaScaffold(
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            SliverAppBar.large(
+            UnaSliverAppBar.large(
               title: const Text('Lofoten'),
               subtitle: const Text(
                 'Seven days above the Arctic Circle',
@@ -48,9 +48,9 @@ class SliverAppBarBackgroundExample extends StatelessWidget {
                   ),
                 ],
               ),
-              leading: BackButton(onPressed: () {}),
+              leading: UnaBackButton(onPressed: () {}),
               actions: [
-                IconButton.ghost(
+                UnaIconButton.ghost(
                   icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork),
                   semanticLabel: 'Share',
                   onPressed: () {},
@@ -62,7 +62,7 @@ class SliverAppBarBackgroundExample extends StatelessWidget {
               sliver: SliverList.separated(
                 itemCount: 7,
                 separatorBuilder: (_, _) => const Gap.md(),
-                itemBuilder: (context, index) => Card(
+                itemBuilder: (context, index) => UnaCard(
                   title: Text('Day ${index + 1}'),
                   description: const Text('Reine to Hamnøy'),
                   child: Text(

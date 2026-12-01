@@ -11,8 +11,8 @@ final wheelPickerDoc = ComponentDoc(
       'A wheel of rows, one of which rests under a lens, the way a phone '
       'chooses from a short, ordered list. It scrolls with momentum and '
       'settles on a row, ticks under a finger, moves a row per notch of a '
-      'mouse wheel and follows the arrow keys. `TimePicker` and '
-      '`DatePicker` open wheels in a sheet on a phone.',
+      'mouse wheel and follows the arrow keys. `UnaTimePicker` and '
+      '`UnaDatePicker` open wheels in a sheet on a phone.',
   examples: [
     ComponentExample(
       id: 'wheel_picker_basic',
@@ -28,7 +28,7 @@ final wheelPickerDoc = ComponentDoc(
       id: 'wheel_picker_group',
       title: 'A group under one lens',
       description:
-          '`WheelPickerGroup` draws the lens once across its children and '
+          '`UnaWheelPickerGroup` draws the lens once across its children and '
           'gives its wheels one row height. A child that is not a wheel, '
           'such as a unit, is centred on the lens. `looping` makes a '
           'wheel go round.',
@@ -39,7 +39,7 @@ final wheelPickerDoc = ComponentDoc(
       id: 'wheel_picker_builder',
       title: 'A long list',
       description:
-          '`WheelPicker.builder` makes rows on demand; `indexOf` is the '
+          '`UnaWheelPicker.builder` makes rows on demand; `indexOf` is the '
           'inverse of `itemBuilder`. A value set from outside is rolled '
           'to.',
       minPreviewHeight: 320,

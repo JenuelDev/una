@@ -4,7 +4,7 @@ A page listing the licences of the packages the app is built from, read from Flu
 
 ## Default
 
-`showLicensePage` pushes the page on the nearest navigator (`useRootNavigator` for the root one). The app's name, version, icon and legalese show above the list, each only when given; the name falls back to the app's title. `LicensePage` is the page itself, for a destination of your own.
+`showUnaLicensePage` pushes the page on the nearest navigator (`useRootNavigator` for the root one). The app's name, version, icon and legalese show above the list, each only when given; the name falls back to the app's title. `UnaLicensePage` is the page itself, for a destination of your own.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -15,11 +15,11 @@ class LicensePageBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
+    return UnaButton.outline(
       leading: const PhosphorIcon(PhosphorIconsRegular.scroll),
       // Pushes a page that lists every package the app is built from,
       // read from Flutter's LicenseRegistry.
-      onPressed: () => showLicensePage(
+      onPressed: () => showUnaLicensePage(
         context: context,
         applicationName: 'Una Social',
         applicationVersion: '2.4.0',

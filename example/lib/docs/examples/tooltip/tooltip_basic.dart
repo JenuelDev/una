@@ -6,9 +6,9 @@ class TooltipBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Text('Add to library'),
-      child: Button.outline(
+      child: UnaButton.outline(
         onPressed: () {},
         child: const Text('Show Tooltip'),
       ),

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart' hide TextField, TextFormField;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
-import 'package:una/una.dart' hide Scaffold;
+import 'package:una/una.dart';
 
 void main() {
   Widget createTestWidget(Widget child) {
@@ -25,15 +25,15 @@ void main() {
             key: formKey,
             child: Column(
               children: [
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.name',
                   initialValue: 'John',
                 ),
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.email',
                   initialValue: 'john@example.com',
                 ),
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.age',
                   initialValue: '30',
                 ),
@@ -73,8 +73,8 @@ void main() {
             },
             child: Column(
               children: [
-                TextFormField(id: 'user.name'),
-                TextFormField(id: 'user.email'),
+                UnaTextFormField(id: 'user.name'),
+                UnaTextFormField(id: 'user.email'),
               ],
             ),
           ),
@@ -102,15 +102,15 @@ void main() {
             key: formKey,
             child: Column(
               children: [
-                TextFormField(
+                UnaTextFormField(
                   id: 'username',
                   initialValue: 'john_doe',
                 ),
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.email',
                   initialValue: 'john@example.com',
                 ),
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.profile.bio',
                   initialValue: 'Developer',
                 ),
@@ -145,11 +145,11 @@ void main() {
             fieldIdSeparator: '/',
             child: Column(
               children: [
-                TextFormField(
+                UnaTextFormField(
                   id: 'user/name',
                   initialValue: 'John',
                 ),
-                TextFormField(
+                UnaTextFormField(
                   id: 'user/email',
                   initialValue: 'john@example.com',
                 ),
@@ -183,11 +183,11 @@ void main() {
             fieldIdSeparator: null,
             child: Column(
               children: [
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.name',
                   initialValue: 'John',
                 ),
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.email',
                   initialValue: 'john@example.com',
                 ),
@@ -226,7 +226,7 @@ void main() {
             },
             child: Column(
               children: [
-                TextFormField(id: 'user.name'),
+                UnaTextFormField(id: 'user.name'),
               ],
             ),
           ),
@@ -255,7 +255,7 @@ void main() {
             key: formKey,
             child: Column(
               children: [
-                TextFormField(
+                UnaTextFormField(
                   id: 'company.department.team.member.name',
                   initialValue: 'Alice',
                 ),
@@ -291,7 +291,7 @@ void main() {
             key: formKey,
             child: Column(
               children: [
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.name',
                   initialValue: 'John',
                 ),
@@ -325,16 +325,16 @@ void main() {
             key: formKey,
             child: Column(
               children: [
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.name',
                   initialValue: 'John',
                 ),
-                CheckboxFormField(
+                UnaCheckboxFormField(
                   id: 'user.active',
                   initialValue: true,
                   label: const Text('Active'),
                 ),
-                SwitchFormField(
+                UnaSwitchFormField(
                   id: 'user.verified',
                   initialValue: false,
                   label: const Text('Verified'),
@@ -375,14 +375,14 @@ void main() {
                   formKey.currentState!.value,
                 );
               },
-              child: TextFormField(id: 'username'),
+              child: UnaTextFormField(id: 'username'),
             ),
           ),
         );
 
         await tester.pumpAndSettle();
 
-        await tester.enterText(find.byType(TextField), 'hello');
+        await tester.enterText(find.byType(UnaTextField), 'hello');
         await tester.pumpAndSettle();
 
         expect(seenValue['username'], 'hello');
@@ -401,7 +401,7 @@ void main() {
         createTestWidget(
           UnaForm(
             key: formKey,
-            child: TextFormField(
+            child: UnaTextFormField(
               id: 'username',
               initialValue: 'ada',
               onChanged: changes.add,
@@ -410,7 +410,7 @@ void main() {
           ),
         ),
       );
-      await tester.enterText(find.byType(TextField), 'grace');
+      await tester.enterText(find.byType(UnaTextField), 'grace');
       await tester.pump();
       expect(changes, ['grace']);
 
@@ -435,7 +435,7 @@ void main() {
         createTestWidget(
           UnaForm(
             key: formKey,
-            child: TextareaFormField(
+            child: UnaTextareaFormField(
               id: 'bio',
               initialValue: 'ada',
               onChanged: changes.add,
@@ -476,7 +476,7 @@ void main() {
             },
             child: Column(
               children: [
-                TextFormField(
+                UnaTextFormField(
                   id: 'user.age',
                   toValueTransformer: (value) => value,
                 ),

@@ -22,7 +22,7 @@ void main() {
       builder: (context, setState) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Button(
+          UnaButton(
             onPressed: () => setState(() => open = true),
             child: const Text('Open'),
           ),
@@ -89,12 +89,12 @@ void main() {
     await pumpUna(
       tester,
       Builder(
-        builder: (context) => Button(
-          onPressed: () => showActionSheet<int>(
+        builder: (context) => UnaButton(
+          onPressed: () => showUnaActionSheet<int>(
             context: context,
             actions: const [
-              ActionSheetAction(value: 1, label: Text('Save as draft')),
-              ActionSheetAction(value: 2, label: Text('Discard')),
+              UnaActionSheetAction(value: 1, label: Text('Save as draft')),
+              UnaActionSheetAction(value: 2, label: Text('Discard')),
             ],
           ),
           child: const Text('Close the editor'),

@@ -44,23 +44,23 @@ Widget? _swatchOf(PickerOption<Object?> option) => option.swatches != null
 /// The style of a setting row's small heading, e.g. "Style" or "Base Color".
 ///
 /// shadcn's customizer sets these `text-xs text-muted-foreground`. The colour
-/// has to be stated: `TextTheme.muted` carries the muted *metrics* but no
+/// has to be stated: `UnaTextTheme.muted` carries the muted *metrics* but no
 /// colour, so on its own it renders in the ambient foreground.
-TextStyle _labelStyle(ThemeData theme) => theme.textTheme.muted.copyWith(
+TextStyle _labelStyle(UnaThemeData theme) => theme.textTheme.muted.copyWith(
   fontSize: 11,
   height: 16 / 11,
   color: theme.colorScheme.mutedForeground,
 );
 
 /// The style of a row's current value.
-TextStyle _valueStyle(ThemeData theme) =>
+TextStyle _valueStyle(UnaThemeData theme) =>
     theme.textTheme.small.copyWith(fontSize: 14, height: 20 / 14);
 
 /// Whether the panel is laid out for touch — it is when it covers a phone.
-bool _touch(ThemeData theme) => theme.formFactor == FormFactor.mobile;
+bool _touch(UnaThemeData theme) => theme.formFactor == FormFactor.mobile;
 
 /// The height of one option in a picker's list.
-double _itemExtent(ThemeData theme) => _touch(theme) ? 44 : 34;
+double _itemExtent(UnaThemeData theme) => _touch(theme) ? 44 : 34;
 
 /// The box every setting row is drawn in: a small muted label above the
 /// current value, with an indicator at the trailing edge.
@@ -84,7 +84,7 @@ class _SettingBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Opacity(
       opacity: enabled ? 1 : .5,
       child: UnaGestureDetector(
@@ -148,7 +148,7 @@ class _RowIcon extends StatelessWidget {
     return PhosphorIcon(
       icon,
       size: 15,
-      color: Theme.of(context).colorScheme.mutedForeground,
+      color: UnaTheme.of(context).colorScheme.mutedForeground,
     );
   }
 }
@@ -188,7 +188,7 @@ class ThemePicker<T> extends StatefulWidget {
 }
 
 class _ThemePickerState<T> extends State<ThemePicker<T>> {
-  final controller = PopoverController();
+  final controller = UnaPopoverController();
 
   @override
   void dispose() {
@@ -198,14 +198,14 @@ class _ThemePickerState<T> extends State<ThemePicker<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final selectedIndex = math.max(
       0,
       widget.options.indexWhere((o) => o.value == widget.value),
     );
     final selected = widget.options[selectedIndex];
 
-    return Popover(
+    return UnaPopover(
       controller: controller,
       padding: const EdgeInsets.all(4),
       anchor: const AnchorAuto(offset: Offset(0, 4)),
@@ -234,7 +234,7 @@ class _ThemePickerState<T> extends State<ThemePicker<T>> {
         // The row's indicator sits at the trailing edge, centred on the
         // two-line stack.
         trailing: widget.busy
-            ? Spinner(size: 15, color: theme.colorScheme.mutedForeground)
+            ? UnaSpinner(size: 15, color: theme.colorScheme.mutedForeground)
             : _swatchOf(selected) ??
                   (widget.icon != null ? _RowIcon(widget.icon!) : null),
       ),
@@ -276,7 +276,7 @@ class _PickerListState<T> extends State<_PickerList<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final extent = _itemExtent(Theme.of(context));
+    final extent = _itemExtent(UnaTheme.of(context));
     final contentHeight = extent * widget.options.length;
     final height = math.min(_PickerList._maxHeight, contentHeight);
     // Centre the selected option, as far as the list can scroll.
@@ -342,7 +342,7 @@ class _PickerItemState extends State<_PickerItem> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaGestureDetector(
       mouseCursor: SystemMouseCursors.click,
       behavior: HitTestBehavior.opaque,
@@ -397,7 +397,7 @@ class _PaletteSwatch extends StatelessWidget {
       height: 14,
       foregroundDecoration: BoxDecoration(
         borderRadius: BorderRadius.circular(7),
-        border: Border.all(color: Theme.of(context).colorScheme.border),
+        border: Border.all(color: UnaTheme.of(context).colorScheme.border),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(7),
@@ -427,7 +427,7 @@ class _Swatch extends StatelessWidget {
         color: color,
         shape: BoxShape.circle,
         border: Border.all(
-          color: Theme.of(context).colorScheme.border,
+          color: UnaTheme.of(context).colorScheme.border,
         ),
       ),
     );
@@ -485,7 +485,7 @@ class ThemeSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final shown = format?.call(value) ?? value.toStringAsFixed(2);
 
     return Opacity(
@@ -544,7 +544,7 @@ class ThemeSlider extends StatelessWidget {
             // The package's own slider, in the panel's theme, with the
             // value in a bubble above the thumb while it is dragged.
             child: Center(
-              child: Slider(
+              child: UnaSlider(
                 value: value.clamp(min, max),
                 min: min,
                 max: max,
@@ -552,7 +552,7 @@ class ThemeSlider extends StatelessWidget {
                 showDivisionMarks: false,
                 enabled: enabled,
                 semanticLabel: label,
-                valueIndicator: SliderValueIndicator.whileDragging,
+                valueIndicator: UnaSliderValueIndicator.whileDragging,
                 valueLabel: (v) => format?.call(v) ?? v.toStringAsFixed(2),
                 onChanged: (raw) {
                   final next = _snapped(raw);
@@ -568,7 +568,7 @@ class ThemeSlider extends StatelessWidget {
 }
 
 /// A setting of two or three choices, all in view: the small label above a
-/// `SegmentedControl` that fills the panel's width.
+/// `UnaSegmentedControl` that fills the panel's width.
 ///
 /// A choice this short reads better laid out than behind a popover: the
 /// row says what the other options are without being opened, and one tap
@@ -593,7 +593,7 @@ class ThemeSegments<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // One quiet line: the label, and a small control at the end. A
     // full-width segmented control under every label outweighed the rows
     // around it.
@@ -611,7 +611,7 @@ class ThemeSegments<T> extends StatelessWidget {
           Semantics(
             label: label,
             container: true,
-            child: SegmentedControl<T>(
+            child: UnaSegmentedControl<T>(
               size: ControlSize.sm,
               enabled: enabled,
               value: value,
@@ -620,7 +620,7 @@ class ThemeSegments<T> extends StatelessWidget {
               },
               segments: [
                 for (final option in options)
-                  Segment(value: option.value, label: Text(option.label)),
+                  UnaSegment(value: option.value, label: Text(option.label)),
               ],
             ),
           ),
@@ -664,7 +664,7 @@ class ThemeSwitch extends StatelessWidget {
       // on top of each other would toggle twice.
       trailing: IgnorePointer(
         child: ExcludeSemantics(
-          child: Switch(value: value, enabled: enabled, onChanged: (_) {}),
+          child: UnaSwitch(value: value, enabled: enabled, onChanged: (_) {}),
         ),
       ),
     );
@@ -720,7 +720,7 @@ class PickerGroup {
 }
 
 class _ThemeGroupPickerState extends State<ThemeGroupPicker> {
-  final controller = PopoverController();
+  final controller = UnaPopoverController();
 
   @override
   void dispose() {
@@ -730,9 +730,9 @@ class _ThemeGroupPickerState extends State<ThemeGroupPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
-    return Popover(
+    return UnaPopover(
       controller: controller,
       padding: const EdgeInsets.all(4),
       anchor: const AnchorAuto(offset: Offset(0, 4)),
@@ -749,7 +749,7 @@ class _ThemeGroupPickerState extends State<ThemeGroupPicker> {
             children: [
               for (var g = 0; g < widget.groups.length; g++) ...[
                 if (g > 0)
-                  const Divider(
+                  const UnaDivider(
                     margin: EdgeInsets.symmetric(vertical: 4),
                   ),
                 Padding(
@@ -791,8 +791,8 @@ class _ThemeGroupPickerState extends State<ThemeGroupPicker> {
   }
 }
 
-/// A colour chosen with the package's `ColorPicker`, in a setting row: the
-/// hex as its value, a Clear button once one is chosen, and the swatch
+/// A colour chosen with the package's `UnaColorPicker`, in a setting row:
+/// the hex as its value, a Clear button once one is chosen, and the swatch
 /// that opens the picker (a popover on a desktop, a sheet on a phone).
 class ThemeColorPicker extends StatelessWidget {
   const ThemeColorPicker({
@@ -859,12 +859,12 @@ class ThemeColorPicker extends StatelessWidget {
         spacing: 4,
         children: [
           if (clearable && (onClear != null || value != null))
-            Button.ghost(
-              size: ButtonSize.sm,
+            UnaButton.ghost(
+              size: UnaButtonSize.sm,
               onPressed: onClear ?? () => onChanged(null),
               child: Text(clearLabel),
             ),
-          ColorPickerButton(
+          UnaColorPickerButton(
             semanticLabel: label,
             size: 24,
             value: value ?? current,

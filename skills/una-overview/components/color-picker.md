@@ -1,10 +1,10 @@
 # Color Picker
 
-A colour chosen by eye, by number or from a list, as iOS and macOS offer it. A segmented control switches between a spectrum (saturation and brightness over a hue track), a grid of twelve hues in nine shades, and red, green and blue sliders. Then come an opacity track, a hex field and swatches. `modes` picks which of the three are offered (all by default), and a null `onChanged` disables the picker. `ColorPickerButton` puts it behind a swatch, in a popover or, on a phone, a bottom sheet.
+A colour chosen by eye, by number or from a list, as iOS and macOS offer it. A segmented control switches between a spectrum (saturation and brightness over a hue track), a grid of twelve hues in nine shades, and red, green and blue sliders. Then come an opacity track, a hex field and swatches. `modes` picks which of the three are offered (all by default), and a null `onChanged` disables the picker. `UnaColorPickerButton` puts it behind a swatch, in a popover or, on a phone, a bottom sheet.
 
 ## Behind a swatch
 
-`ColorPickerButton` is controlled like the picker. `presentation` forces the popover or the sheet.
+`UnaColorPickerButton` is controlled like the picker. `presentation` forces the popover or the sheet.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -35,12 +35,12 @@ class _ColorPickerButtonExampleState extends State<ColorPickerButtonExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaRow(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        ColorPickerButton(
+        UnaColorPickerButton(
           semanticLabel: 'Label colour',
           value: label,
           swatches: _palette,
@@ -82,7 +82,7 @@ class _ColorPickerInlineExampleState extends State<ColorPickerInlineExample> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 260,
-      child: ColorPicker(
+      child: UnaColorPicker(
         value: color,
         showAlpha: true,
         swatches: const [

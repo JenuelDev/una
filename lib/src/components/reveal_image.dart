@@ -4,8 +4,8 @@ import 'package:una/src/icons/phosphor_icons_regular.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// How a [RevealImage] appears once it has loaded.
-enum ImageReveal {
+/// How a [UnaRevealImage] appears once it has loaded.
+enum UnaImageReveal {
   /// Material's image-loading pattern: the picture fades in quickly,
   /// starts over-exposed and colourless, and settles into its own
   /// exposure and then its full colour — as a photograph develops.
@@ -19,7 +19,7 @@ enum ImageReveal {
 /// itself, by default with Material's exposure effect.
 ///
 /// ```dart
-/// RevealImage.network(
+/// UnaRevealImage.network(
 ///   'https://example.com/photo.jpg',
 ///   fit: BoxFit.cover,
 ///   semanticLabel: 'A lake at dawn',
@@ -37,12 +37,12 @@ enum ImageReveal {
 /// While loading, [placeholder] shows, by default a box in the theme's
 /// muted colour; if loading fails, [errorBuilder] does, by default the
 /// same box with a broken-image icon.
-class RevealImage extends StatelessWidget {
+class UnaRevealImage extends StatelessWidget {
   /// Shows [image].
-  const RevealImage({
+  const UnaRevealImage({
     required this.image,
     super.key,
-    this.reveal = ImageReveal.exposure,
+    this.reveal = UnaImageReveal.exposure,
     this.width,
     this.height,
     this.fit,
@@ -55,12 +55,12 @@ class RevealImage extends StatelessWidget {
   });
 
   /// Shows the image at [url].
-  RevealImage.network(
+  UnaRevealImage.network(
     String url, {
     super.key,
     double scale = 1,
     Map<String, String>? headers,
-    this.reveal = ImageReveal.exposure,
+    this.reveal = UnaImageReveal.exposure,
     this.width,
     this.height,
     this.fit,
@@ -73,12 +73,12 @@ class RevealImage extends StatelessWidget {
   }) : image = NetworkImage(url, scale: scale, headers: headers);
 
   /// Shows the asset [name].
-  RevealImage.asset(
+  UnaRevealImage.asset(
     String name, {
     super.key,
     AssetBundle? bundle,
     String? package,
-    this.reveal = ImageReveal.exposure,
+    this.reveal = UnaImageReveal.exposure,
     this.width,
     this.height,
     this.fit,
@@ -94,7 +94,7 @@ class RevealImage extends StatelessWidget {
   final ImageProvider image;
 
   /// How the image appears once loaded.
-  final ImageReveal reveal;
+  final UnaImageReveal reveal;
 
   /// The image's width, as [Image.width].
   final double? width;
@@ -126,7 +126,7 @@ class RevealImage extends StatelessWidget {
   /// The quality the image is scaled with, as [Image.filterQuality].
   final FilterQuality filterQuality;
 
-  /// Starts loading [image] into the cache, so a [RevealImage] of it
+  /// Starts loading [image] into the cache, so a [UnaRevealImage] of it
   /// appears at once when it is built. The future completes when it has
   /// loaded (or failed; a failure is not reported).
   static Future<void> precache(BuildContext context, ImageProvider image) =>
@@ -138,7 +138,7 @@ class RevealImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final background = Theme.of(context).colorScheme.muted;
+    final background = UnaTheme.of(context).colorScheme.muted;
     final empty = placeholder ?? ColoredBox(color: background);
     return Image(
       image: image,
@@ -173,7 +173,7 @@ class RevealImage extends StatelessWidget {
               child: Center(
                 child: PhosphorIcon(
                   PhosphorIconsRegular.imageBroken,
-                  color: Theme.of(context).colorScheme.mutedForeground,
+                  color: UnaTheme.of(context).colorScheme.mutedForeground,
                 ),
               ),
             ),
@@ -195,7 +195,7 @@ class _Reveal extends StatefulWidget {
   });
 
   final bool loaded;
-  final ImageReveal reveal;
+  final UnaImageReveal reveal;
   final Widget placeholder;
   final double? width;
   final double? height;
@@ -227,7 +227,7 @@ class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin {
     _started = true;
     final motion = Motion.of(context);
     // Under reduced motion the picture still fades; it does not develop.
-    _exposure = widget.reveal == ImageReveal.exposure && !motion.reduced;
+    _exposure = widget.reveal == UnaImageReveal.exposure && !motion.reduced;
     _controller.duration = _exposure ? motion.slow * 4 : motion.slow;
     if (_controller.duration == Duration.zero) {
       _controller.value = 1;

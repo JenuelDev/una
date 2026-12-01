@@ -33,12 +33,12 @@ List<_Message> _thread(int count, {double? height}) => [
     _Message(i, 'message $i', mine: i.isOdd, height: height),
 ];
 
-/// A [ChatList] over a list the test replaces.
+/// A [UnaChatList] over a list the test replaces.
 class _Host extends StatefulWidget {
   const _Host({
     required this.messages,
     this.controller,
-    this.alignment = ChatListAlignment.bottom,
+    this.alignment = UnaChatListAlignment.bottom,
     this.padding = EdgeInsets.zero,
     this.sameGroup = false,
     this.separators = false,
@@ -48,13 +48,13 @@ class _Host extends StatefulWidget {
   });
 
   final List<_Message> messages;
-  final ChatListController? controller;
-  final ChatListAlignment alignment;
+  final UnaChatListController? controller;
+  final UnaChatListAlignment alignment;
   final EdgeInsets padding;
   final bool sameGroup;
   final bool separators;
   final VoidCallback? onStartReached;
-  final void Function(ChatListItem<_Message> item)? onBuild;
+  final void Function(UnaChatListItem<_Message> item)? onBuild;
 
   @override
   State<_Host> createState() => _HostState();
@@ -75,7 +75,7 @@ class _HostState extends State<_Host> {
       child: SizedBox(
         width: 320,
         height: 400,
-        child: ChatList<_Message>(
+        child: UnaChatList<_Message>(
           messages: messages,
           idOf: (message) => message.id,
           controller: widget.controller,
@@ -87,8 +87,8 @@ class _HostState extends State<_Host> {
           footer: footer,
           onStartReached: widget.onStartReached,
           directionOf: (message) => message.mine
-              ? ChatBubbleDirection.outgoing
-              : ChatBubbleDirection.incoming,
+              ? UnaChatBubbleDirection.outgoing
+              : UnaChatBubbleDirection.incoming,
           sameGroup: widget.sameGroup ? (a, b) => a.mine == b.mine : null,
           separatorBuilder: widget.separators
               ? (context, previous, message) => message.id % 4 == 0
@@ -108,10 +108,10 @@ class _HostState extends State<_Host> {
                 child: Text(message.text),
               );
             }
-            return ChatBubble(
+            return UnaChatBubble(
               direction: message.mine
-                  ? ChatBubbleDirection.outgoing
-                  : ChatBubbleDirection.incoming,
+                  ? UnaChatBubbleDirection.outgoing
+                  : UnaChatBubbleDirection.incoming,
               showTail: item.isLastInGroup,
               child: Text(message.text),
             );
@@ -169,9 +169,9 @@ Future<void> _pumpFrames(WidgetTester tester, int frames) async {
 }
 
 void main() {
-  group('ChatListTheme', () {
+  group('UnaChatListTheme', () {
     test('is fed by the variant and compares by value', () {
-      final theme = ThemeData().chatListTheme;
+      final theme = UnaThemeData().chatListTheme;
       expect(theme.spacing, 12);
       expect(theme.groupSpacing, 4);
       expect(theme.followDistance, 48);
@@ -179,10 +179,10 @@ void main() {
       // The motion knobs are left to be resolved from `Motion.of`.
       expect(theme.enterSpring, isNull);
       expect(theme.stagger, isNull);
-      expect(ThemeData().chatListTheme, theme);
+      expect(UnaThemeData().chatListTheme, theme);
       expect(
-        ThemeData(
-          chatListTheme: const ChatListTheme(followDistance: 120),
+        UnaThemeData(
+          chatListTheme: const UnaChatListTheme(followDistance: 120),
         ).chatListTheme.followDistance,
         120,
       );
@@ -237,7 +237,7 @@ void main() {
         tester,
         _Host(
           messages: _thread(2, height: 50),
-          alignment: ChatListAlignment.top,
+          alignment: UnaChatListAlignment.top,
           padding: const EdgeInsets.fromLTRB(0, 20, 0, 30),
         ),
       );
@@ -284,7 +284,7 @@ void main() {
     testWidgets('sets runs tighter and tells the builder where they end', (
       tester,
     ) async {
-      final items = <int, ChatListItem<_Message>>{};
+      final items = <int, UnaChatListItem<_Message>>{};
       // Two of theirs, two of mine, one of theirs.
       const messages = [
         _Message(0, 'a', height: 30),
@@ -413,7 +413,7 @@ void main() {
       // Mine are at the end: the left, here.
       final mine = tester.getRect(
         find.descendant(
-          of: find.widgetWithText(ChatBubble, 'message 11'),
+          of: find.widgetWithText(UnaChatBubble, 'message 11'),
           matching: find.byType(DecoratedBox),
         ),
       );
@@ -574,7 +574,7 @@ void main() {
     testWidgets('within reach of the end a new message brings it back', (
       tester,
     ) async {
-      final controller = ChatListController();
+      final controller = UnaChatListController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
@@ -605,13 +605,16 @@ void main() {
 
     testWidgets('scrolled back, a new message leaves the view exactly where '
         'it is', (tester) async {
-      final controller = ChatListController();
+      final controller = UnaChatListController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
         _Host(messages: _thread(30, height: 50), controller: controller),
       );
-      await tester.drag(find.byType(ChatList<_Message>), const Offset(0, 300));
+      await tester.drag(
+        find.byType(UnaChatList<_Message>),
+        const Offset(0, 300),
+      );
       await tester.pumpAndSettle();
       expect(controller.atEnd.value, isFalse);
       final reading = find.textContaining('message 2').evaluate().first;
@@ -652,17 +655,20 @@ void main() {
     testWidgets('the jump button counts what arrived and leads back', (
       tester,
     ) async {
-      final controller = ChatListController();
+      final controller = UnaChatListController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
         _Host(messages: _thread(30, height: 50), controller: controller),
       );
-      final button = find.byType(IconButton);
+      final button = find.byType(UnaIconButton);
       // There, but not showing.
       expect(tester.widget<Entrance>(find.byType(Entrance)).visible, isFalse);
 
-      await tester.drag(find.byType(ChatList<_Message>), const Offset(0, 300));
+      await tester.drag(
+        find.byType(UnaChatList<_Message>),
+        const Offset(0, 300),
+      );
       await tester.pumpAndSettle();
       expect(tester.widget<Entrance>(find.byType(Entrance)).visible, isTrue);
 
@@ -677,7 +683,7 @@ void main() {
       expect(controller.unseenCount.value, 2);
       expect(
         find.descendant(
-          of: find.byType(IndicatorBadge),
+          of: find.byType(UnaIndicatorBadge),
           matching: find.text('2'),
         ),
         findsOneWidget,
@@ -698,7 +704,7 @@ void main() {
         tester,
         SizedBox(
           height: 300,
-          child: ChatList<int>(
+          child: UnaChatList<int>(
             messages: const [1, 2, 3],
             idOf: (i) => i,
             showJumpToLatest: false,
@@ -706,13 +712,13 @@ void main() {
           ),
         ),
       );
-      expect(find.byType(IconButton), findsNothing);
+      expect(find.byType(UnaIconButton), findsNothing);
 
       await pumpUna(
         tester,
         SizedBox(
           height: 300,
-          child: ChatList<int>(
+          child: UnaChatList<int>(
             messages: const [1, 2, 3],
             idOf: (i) => i,
             jumpToLatestBuilder: (context, unseen, onPressed) =>
@@ -727,7 +733,7 @@ void main() {
     testWidgets('scrollToEnd is short however far away it starts', (
       tester,
     ) async {
-      final controller = ChatListController();
+      final controller = UnaChatListController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
@@ -900,7 +906,7 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, _Host(messages: _thread(8)));
-      final neighbour = find.widgetWithText(ChatBubble, 'message 6');
+      final neighbour = find.widgetWithText(UnaChatBubble, 'message 6');
       final before = tester.getRect(neighbour);
       _host(tester).update(
         () => _host(tester).messages = [
@@ -940,7 +946,10 @@ void main() {
           ],
         ),
       );
-      await tester.drag(find.byType(ChatList<_Message>), const Offset(0, 120));
+      await tester.drag(
+        find.byType(UnaChatList<_Message>),
+        const Offset(0, 120),
+      );
       await tester.pumpAndSettle();
       final held = _rect(tester, 27);
       final top = _rect(tester, 29).top;
@@ -998,7 +1007,7 @@ void main() {
       await pumpUna(
         tester,
         _Host(messages: _thread(12, height: 50)),
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
       );
       _host(tester).update(
         () => _host(tester).messages = [
@@ -1024,7 +1033,7 @@ void main() {
     testWidgets('grows with its tail pinned to the end of the list', (
       tester,
     ) async {
-      final reply = StreamingTextController();
+      final reply = UnaStreamingTextController();
       addTearDown(reply.dispose);
       await pumpUna(
         tester,
@@ -1033,17 +1042,17 @@ void main() {
           child: SizedBox(
             width: 320,
             height: 400,
-            child: ChatList<int>(
+            child: UnaChatList<int>(
               messages: const [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
               idOf: (i) => i,
               padding: EdgeInsets.zero,
               itemBuilder: (context, item) => item.message < 9
-                  ? ChatBubble(child: Text('message ${item.message}'))
-                  : ChatBubble(
+                  ? UnaChatBubble(child: Text('message ${item.message}'))
+                  : UnaChatBubble(
                       key: const ValueKey('reply'),
-                      child: StreamingText.controller(
+                      child: UnaStreamingText.controller(
                         reply,
-                        placeholder: const TypingIndicator(),
+                        placeholder: const UnaTypingIndicator(),
                       ),
                     ),
             ),
@@ -1056,8 +1065,8 @@ void main() {
             matching: find.byType(DecoratedBox),
           )
           .first;
-      final above = find.widgetWithText(ChatBubble, 'message 8');
-      expect(find.byType(TypingIndicator), findsOneWidget);
+      final above = find.widgetWithText(UnaChatBubble, 'message 8');
+      expect(find.byType(UnaTypingIndicator), findsOneWidget);
       final typing = tester.getRect(bubble);
       expect(typing.bottom, 400);
 
@@ -1100,7 +1109,7 @@ void main() {
       reply.complete();
       await tester.pumpAndSettle();
       expect(tester.getRect(bubble).bottom, 400);
-      expect(find.byType(TypingIndicator), findsNothing);
+      expect(find.byType(UnaTypingIndicator), findsNothing);
     });
   });
 }

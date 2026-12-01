@@ -15,13 +15,13 @@ class _TimeFieldBasicExampleState extends State<TimeFieldBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final time = this.time;
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        TimeField(
+        UnaTimeField(
           value: time,
           use24HourFormat: true,
           onChanged: (value) => setState(() => this.time = value),

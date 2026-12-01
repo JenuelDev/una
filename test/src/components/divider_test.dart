@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' hide Divider, DividerTheme, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
@@ -7,20 +7,20 @@ void main() {
   group('Divider', () {
     group('.horizontal', () {
       testWidgets('correctly reads theme data', (tester) async {
-        const dividerTheme = DividerTheme(
+        const dividerTheme = UnaDividerTheme(
           thickness: 12,
           horizontalMargin: EdgeInsets.symmetric(vertical: 100), // really wide
           color: Color(0xFFF44336), // red
         );
 
         final widget = UnaApp(
-          theme: ThemeData(
+          theme: UnaThemeData(
             colorScheme: const IrisColorScheme.dark(),
             brightness: Brightness.light,
             dividerTheme: dividerTheme,
           ),
           home: const Column(
-            children: [SizedBox(width: 40), Divider()],
+            children: [SizedBox(width: 40), UnaDivider()],
           ),
         );
 
@@ -59,7 +59,7 @@ void main() {
           home: Column(
             children: [
               SizedBox(width: 40),
-              Divider(
+              UnaDivider(
                 thickness: 12,
                 margin: EdgeInsets.symmetric(vertical: 100),
                 color: Color(0xFFF44336),
@@ -103,7 +103,7 @@ void main() {
           home: Column(
             children: [
               SizedBox(width: 40),
-              Divider(),
+              UnaDivider(),
             ],
           ),
         );
@@ -112,7 +112,7 @@ void main() {
         await tester.pumpAndSettle();
 
         await expectLater(
-          find.byType(Divider),
+          find.byType(UnaDivider),
           matchesGoldenFile('goldens/horizontal_separator.png'),
         );
       });
@@ -120,20 +120,20 @@ void main() {
 
     group('.vertical', () {
       testWidgets('correctly reads theme data', (tester) async {
-        const dividerTheme = DividerTheme(
+        const dividerTheme = UnaDividerTheme(
           thickness: 12,
           verticalMargin: EdgeInsets.symmetric(horizontal: 100), // really tall
           color: Color(0xFFF44336), // red
         );
 
         final widget = UnaApp(
-          theme: ThemeData(
+          theme: UnaThemeData(
             colorScheme: const IrisColorScheme.dark(),
             brightness: Brightness.light,
             dividerTheme: dividerTheme,
           ),
           home: const Row(
-            children: [SizedBox(height: 40), Divider.vertical()],
+            children: [SizedBox(height: 40), UnaDivider.vertical()],
           ),
         );
 
@@ -174,7 +174,7 @@ void main() {
           home: Row(
             children: [
               SizedBox(height: 40),
-              Divider.vertical(
+              UnaDivider.vertical(
                 thickness: 12,
                 margin: EdgeInsets.symmetric(horizontal: 100),
                 color: Color(0xFFF44336),
@@ -220,7 +220,7 @@ void main() {
           home: Row(
             children: [
               SizedBox(height: 40),
-              Divider.vertical(),
+              UnaDivider.vertical(),
             ],
           ),
         );
@@ -229,7 +229,7 @@ void main() {
         await tester.pumpAndSettle();
 
         await expectLater(
-          find.byType(Divider),
+          find.byType(UnaDivider),
           matchesGoldenFile('goldens/vertical_separator.png'),
         );
       });

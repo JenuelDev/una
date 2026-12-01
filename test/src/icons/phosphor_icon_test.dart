@@ -34,7 +34,7 @@ void main() {
     test('every style thickens below 24, at half strength', () {
       for (final style in StyleTokens.all) {
         for (final formFactor in FormFactor.values) {
-          final icons = ThemeData(
+          final icons = UnaThemeData(
             style: style,
           ).withFormFactor(formFactor).phosphorIconTheme;
           final reason = '${style.name} ${formFactor.name}';
@@ -45,7 +45,7 @@ void main() {
     });
 
     test('the default line loses half of what the font loses', () {
-      final icons = ThemeData().phosphorIconTheme;
+      final icons = UnaThemeData().phosphorIconTheme;
       // size: (what is added, the line as drawn). The font alone gives
       // size / 16: 0.75 at 12, 1 at 16.
       const expected = [
@@ -120,7 +120,7 @@ void main() {
         iconOpticalStrength: .8,
       );
       for (final formFactor in FormFactor.values) {
-        final icons = ThemeData(
+        final icons = UnaThemeData(
           style: style,
         ).withFormFactor(formFactor).phosphorIconTheme;
         expect(icons.referenceSize, 20, reason: formFactor.name);
@@ -130,7 +130,7 @@ void main() {
     });
 
     test('the reference is a size on the screen, not spacing units', () {
-      final icons = ThemeData(
+      final icons = UnaThemeData(
         spacing: const Spacing(step: 5),
       ).phosphorIconTheme;
       expect(icons.referenceSize, 24);
@@ -139,7 +139,7 @@ void main() {
 
     test("an explicit theme is merged over the style's and survives a "
         'copyWith', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         phosphorIconTheme: const PhosphorIconTheme(strength: .8),
       );
       expect(theme.phosphorIconTheme.strength, .8);
@@ -153,7 +153,7 @@ void main() {
       expect(replaced.phosphorIconTheme.strength, 0);
       expect(
         replaced,
-        ThemeData(phosphorIconTheme: const PhosphorIconTheme(strength: 0)),
+        UnaThemeData(phosphorIconTheme: const PhosphorIconTheme(strength: 0)),
       );
     });
 
@@ -164,11 +164,14 @@ void main() {
         // ignore: prefer_const_constructors
         PhosphorIconTheme(referenceSize: 24, strength: .5),
       );
-      expect(ThemeData().phosphorIconTheme, ThemeData().phosphorIconTheme);
       expect(
-        ThemeData().phosphorIconTheme,
+        UnaThemeData().phosphorIconTheme,
+        UnaThemeData().phosphorIconTheme,
+      );
+      expect(
+        UnaThemeData().phosphorIconTheme,
         isNot(
-          ThemeData(
+          UnaThemeData(
             style: StyleTokens.fluid.copyWith(iconOpticalStrength: .8),
           ).phosphorIconTheme,
         ),
@@ -291,13 +294,13 @@ void main() {
         await pumpUna(
           tester,
           Center(
-            child: Button(
+            child: UnaButton(
               leading: const PhosphorIcon(PhosphorIconsRegular.plus),
               onPressed: () {},
               child: const Text('New'),
             ),
           ),
-          theme: ThemeData(style: style),
+          theme: UnaThemeData(style: style),
         );
         expect(outlineOf(tester), outline, reason: style.name);
       }
@@ -449,7 +452,7 @@ void main() {
       await pumpUna(
         tester,
         icon,
-        theme: ThemeData(
+        theme: UnaThemeData(
           phosphorIconTheme: const PhosphorIconTheme(strength: 1),
         ),
       );
@@ -458,7 +461,7 @@ void main() {
       await pumpUna(
         tester,
         icon,
-        theme: ThemeData(
+        theme: UnaThemeData(
           style: StyleTokens.fluid.copyWith(iconOpticalSize: 16),
         ),
       );
@@ -467,7 +470,7 @@ void main() {
       await pumpUna(
         tester,
         icon,
-        theme: ThemeData(
+        theme: UnaThemeData(
           style: StyleTokens.fluid.copyWith(iconOpticalStrength: 0),
         ),
       );
@@ -477,8 +480,8 @@ void main() {
       await pumpUna(
         tester,
         Builder(
-          builder: (context) => Theme(
-            data: Theme.of(context).copyWith(
+          builder: (context) => UnaTheme(
+            data: UnaTheme.of(context).copyWith(
               phosphorIconTheme: const PhosphorIconTheme(strength: 0),
             ),
             child: icon,
@@ -717,7 +720,7 @@ void main() {
       await pumpUna(
         tester,
         at(20),
-        theme: ThemeData(
+        theme: UnaThemeData(
           phosphorIconTheme: const PhosphorIconTheme(strength: 1),
         ),
       );

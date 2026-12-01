@@ -9,15 +9,15 @@ import 'package:una/una.dart';
 Future<void> _pump(WidgetTester tester) async {
   await tester.pumpWidget(
     UnaApp(
-      theme: ThemeData(),
-      home: const Scaffold(body: Center(child: MotionTokensExample())),
+      theme: UnaThemeData(),
+      home: const UnaScaffold(body: Center(child: MotionTokensExample())),
     ),
   );
   await tester.pump(const Duration(milliseconds: 100));
 }
 
-ThemeData _scoped(WidgetTester tester) =>
-    Theme.of(tester.element(find.byType(Tabs<String>)));
+UnaThemeData _scoped(WidgetTester tester) =>
+    UnaTheme.of(tester.element(find.byType(UnaTabs<String>)));
 
 void main() {
   testWidgets('tapping the vocabulary that is already selected keeps it '
@@ -25,7 +25,7 @@ void main() {
     await _pump(tester);
     expect(_scoped(tester).motion, Motion.lively);
 
-    // A single-selection ToggleGroup lets its selected item be switched
+    // A single-selection UnaToggleGroup lets its selected item be switched
     // off unless told otherwise, and would then report null.
     await tester.tap(find.text('Lively'));
     for (var i = 0; i < 10; i++) {
@@ -34,7 +34,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(
       tester
-          .widget<ToggleGroup<String>>(find.byType(ToggleGroup<String>))
+          .widget<UnaToggleGroup<String>>(find.byType(UnaToggleGroup<String>))
           .value,
       'Lively',
     );
@@ -53,7 +53,7 @@ void main() {
     expect(_scoped(tester).motion, Motion.none);
     // The theme outside the scope is untouched.
     expect(
-      Theme.of(tester.element(find.byType(MotionTokensExample))).motion,
+      UnaTheme.of(tester.element(find.byType(MotionTokensExample))).motion,
       isNot(Motion.none),
     );
   });
@@ -63,7 +63,7 @@ void main() {
     await _pump(tester);
     final before = _scoped(tester);
     // Something that has nothing to do with motion rebuilds the example.
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byType(UnaSwitch));
     await tester.pump();
     await tester.tap(find.text('Activity'));
     await tester.pump();
@@ -76,8 +76,8 @@ void main() {
     expect(_scoped(tester).brightness, Brightness.light);
     await tester.pumpWidget(
       UnaApp(
-        theme: ThemeData(brightness: Brightness.dark),
-        home: const Scaffold(body: Center(child: MotionTokensExample())),
+        theme: UnaThemeData(brightness: Brightness.dark),
+        home: const UnaScaffold(body: Center(child: MotionTokensExample())),
       ),
     );
     await tester.pump(const Duration(seconds: 1));

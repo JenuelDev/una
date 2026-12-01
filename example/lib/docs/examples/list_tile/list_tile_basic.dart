@@ -28,18 +28,18 @@ class ListTileBasicExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Card(
-        style: CardTheme(padding: const EdgeInsets.all(8)),
+      child: UnaCard(
+        style: UnaCardTheme(padding: const EdgeInsets.all(8)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final (photo, name, role) in _people)
-              ListTile(
-                leading: Avatar(photo, fallback: Text(name[0])),
+              UnaListTile(
+                leading: UnaAvatar(photo, fallback: Text(name[0])),
                 title: Text(name),
                 subtitle: Text(role),
-                trailing: Button.outline(
-                  size: ButtonSize.sm,
+                trailing: UnaButton.outline(
+                  size: UnaButtonSize.sm,
                   onPressed: () {},
                   child: const Text('Follow'),
                 ),

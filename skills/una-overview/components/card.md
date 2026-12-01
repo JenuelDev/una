@@ -20,18 +20,18 @@ class CardProjectExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      style: CardTheme(width: 350),
+    return UnaCard(
+      style: UnaCardTheme(width: 350),
       title: const Text('Create project'),
       description: const Text('Deploy your new project in one click.'),
       footer: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Button.outline(
+          UnaButton.outline(
             onPressed: () {},
             child: const Text('Cancel'),
           ),
-          Button(
+          UnaButton(
             onPressed: () {},
             child: const Text('Deploy'),
           ),
@@ -44,15 +44,15 @@ class CardProjectExample extends StatelessWidget {
         children: [
           const InputDecorator(
             label: Text('Name'),
-            child: TextField(placeholder: Text('Name of your project')),
+            child: UnaTextField(placeholder: Text('Name of your project')),
           ),
           InputDecorator(
             label: const Text('Framework'),
-            child: Select<String>(
+            child: UnaSelect<String>(
               placeholder: const Text('Select'),
               options: [
                 for (final entry in _frameworks.entries)
-                  SelectOption(value: entry.key, child: Text(entry.value)),
+                  UnaSelectOption(value: entry.key, child: Text(entry.value)),
               ],
               selectedOptionBuilder: (context, value) =>
                   Text(_frameworks[value]!),

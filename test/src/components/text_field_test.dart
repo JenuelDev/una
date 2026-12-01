@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide TextField;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -13,16 +13,16 @@ void main() {
     );
   }
 
-  group('TextField', () {
-    testWidgets('TextField matches goldens', (tester) async {
+  group('UnaTextField', () {
+    testWidgets('UnaTextField matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const TextField(placeholder: Text('Email')),
+          const UnaTextField(placeholder: Text('Email')),
         ),
       );
 
       await expectLater(
-        find.byType(TextField),
+        find.byType(UnaTextField),
         matchesGoldenFile('goldens/input.png'),
       );
     });

@@ -1144,8 +1144,8 @@ void main() {
       var created = 0;
       // Pumped by hand, not through the harness: it settles, and this looks
       // at the middle of the fade.
-      final theme = ThemeData();
-      Widget fill(Color? border) => Theme(
+      final theme = UnaThemeData();
+      Widget fill(Color? border) => UnaTheme(
         data: theme,
         child: Directionality(
           textDirection: TextDirection.ltr,
@@ -1203,8 +1203,8 @@ void main() {
       Curve? curve,
     }) => MediaQuery(
       data: MediaQueryData(disableAnimations: reduceMotion),
-      child: Theme(
-        data: ThemeData(motion: motion),
+      child: UnaTheme(
+        data: UnaThemeData(motion: motion),
         child: Directionality(
           textDirection: TextDirection.ltr,
           child: Center(
@@ -1335,13 +1335,13 @@ void main() {
               child: UnaColumn(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ListTile(title: const Text('Row'), onTap: () {}),
-                  Chip(label: const Text('Chip'), onSelected: (_) {}),
+                  UnaListTile(title: const Text('Row'), onTap: () {}),
+                  UnaChip(label: const Text('Chip'), onSelected: (_) {}),
                 ],
               ),
             ),
           ),
-          theme: ThemeData(motion: Motion.none),
+          theme: UnaThemeData(motion: Motion.none),
         );
         final gesture = await tester.createGesture(
           kind: PointerDeviceKind.mouse,
@@ -1350,7 +1350,10 @@ void main() {
         addTearDown(gesture.removePointer);
         await tester.pump();
 
-        for (final control in [find.byType(ListTile), find.byType(Chip)]) {
+        for (final control in [
+          find.byType(UnaListTile),
+          find.byType(UnaChip),
+        ]) {
           final resting = painted(tester, control);
           await gesture.moveTo(tester.getCenter(control));
           // One frame: the hover is seen and the fill is there, whole.

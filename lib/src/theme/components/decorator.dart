@@ -128,7 +128,7 @@ class UnaDecoration with _$UnaDecoration {
   final bool? hasError;
 
   /// Whether to skip the secondary borders. Defaults to
-  /// `ThemeData.disableSecondaryBorder`.
+  /// `UnaThemeData.disableSecondaryBorder`.
   final bool? disableSecondaryBorder;
 
   /// Whether to fallback to the [border] if no [focusedBorder] or [errorBorder]
@@ -154,7 +154,7 @@ class UnaDecoration with _$UnaDecoration {
   }
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override

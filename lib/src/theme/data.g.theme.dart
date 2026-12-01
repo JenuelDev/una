@@ -9,10 +9,10 @@ part of 'data.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ThemeData {
+mixin _$UnaThemeData {
   bool get canMerge => true;
 
-  static ThemeData? lerp(ThemeData? a, ThemeData? b, double t) {
+  static UnaThemeData? lerp(UnaThemeData? a, UnaThemeData? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,243 +25,271 @@ mixin _$ThemeData {
       return t == 0.0 ? a : null;
     }
 
-    return ThemeData(
+    return UnaThemeData(
       variant: t < 0.5 ? a.variant : b.variant,
-      commandTheme: CommandTheme.lerp(a.commandTheme, b.commandTheme, t)!,
-      sidebarTheme: SidebarTheme.lerp(a.sidebarTheme, b.sidebarTheme, t)!,
-      skeletonTheme: SkeletonTheme.lerp(a.skeletonTheme, b.skeletonTheme, t)!,
-      kbdTheme: KbdTheme.lerp(a.kbdTheme, b.kbdTheme, t)!,
-      glassTheme: GlassTheme.lerp(a.glassTheme, b.glassTheme, t)!,
-      appBarTheme: AppBarTheme.lerp(a.appBarTheme, b.appBarTheme, t)!,
-      floatingActionButtonTheme: FloatingActionButtonTheme.lerp(
+      commandTheme: UnaCommandTheme.lerp(a.commandTheme, b.commandTheme, t)!,
+      sidebarTheme: UnaSidebarTheme.lerp(a.sidebarTheme, b.sidebarTheme, t)!,
+      skeletonTheme: UnaSkeletonTheme.lerp(
+        a.skeletonTheme,
+        b.skeletonTheme,
+        t,
+      )!,
+      kbdTheme: UnaKbdTheme.lerp(a.kbdTheme, b.kbdTheme, t)!,
+      glassTheme: UnaGlassTheme.lerp(a.glassTheme, b.glassTheme, t)!,
+      appBarTheme: UnaAppBarTheme.lerp(a.appBarTheme, b.appBarTheme, t)!,
+      floatingActionButtonTheme: UnaFloatingActionButtonTheme.lerp(
         a.floatingActionButtonTheme,
         b.floatingActionButtonTheme,
         t,
       )!,
-      navigationBarTheme: NavigationBarTheme.lerp(
+      navigationBarTheme: UnaNavigationBarTheme.lerp(
         a.navigationBarTheme,
         b.navigationBarTheme,
         t,
       )!,
-      navigationMenuTheme: NavigationMenuTheme.lerp(
+      navigationMenuTheme: UnaNavigationMenuTheme.lerp(
         a.navigationMenuTheme,
         b.navigationMenuTheme,
         t,
       )!,
-      navigationRailTheme: NavigationRailTheme.lerp(
+      navigationRailTheme: UnaNavigationRailTheme.lerp(
         a.navigationRailTheme,
         b.navigationRailTheme,
         t,
       )!,
-      bottomNavigationBarTheme: BottomNavigationBarTheme.lerp(
+      bottomNavigationBarTheme: UnaBottomNavigationBarTheme.lerp(
         a.bottomNavigationBarTheme,
         b.bottomNavigationBarTheme,
         t,
       )!,
-      chipTheme: ChipTheme.lerp(a.chipTheme, b.chipTheme, t)!,
-      listSectionTheme: ListSectionTheme.lerp(
+      chipTheme: UnaChipTheme.lerp(a.chipTheme, b.chipTheme, t)!,
+      listSectionTheme: UnaListSectionTheme.lerp(
         a.listSectionTheme,
         b.listSectionTheme,
         t,
       )!,
-      listTileTheme: ListTileTheme.lerp(a.listTileTheme, b.listTileTheme, t)!,
-      chatBubbleTheme: ChatBubbleTheme.lerp(
+      listTileTheme: UnaListTileTheme.lerp(
+        a.listTileTheme,
+        b.listTileTheme,
+        t,
+      )!,
+      chatBubbleTheme: UnaChatBubbleTheme.lerp(
         a.chatBubbleTheme,
         b.chatBubbleTheme,
         t,
       )!,
-      chatListTheme: ChatListTheme.lerp(a.chatListTheme, b.chatListTheme, t)!,
-      streamingTextTheme: StreamingTextTheme.lerp(
+      chatListTheme: UnaChatListTheme.lerp(
+        a.chatListTheme,
+        b.chatListTheme,
+        t,
+      )!,
+      streamingTextTheme: UnaStreamingTextTheme.lerp(
         a.streamingTextTheme,
         b.streamingTextTheme,
         t,
       )!,
-      swipeActionsTheme: SwipeActionsTheme.lerp(
+      swipeActionsTheme: UnaSwipeActionsTheme.lerp(
         a.swipeActionsTheme,
         b.swipeActionsTheme,
         t,
       )!,
-      indicatorBadgeTheme: IndicatorBadgeTheme.lerp(
+      indicatorBadgeTheme: UnaIndicatorBadgeTheme.lerp(
         a.indicatorBadgeTheme,
         b.indicatorBadgeTheme,
         t,
       )!,
-      iconTileTheme: IconTileTheme.lerp(a.iconTileTheme, b.iconTileTheme, t)!,
+      iconTileTheme: UnaIconTileTheme.lerp(
+        a.iconTileTheme,
+        b.iconTileTheme,
+        t,
+      )!,
       phosphorIconTheme: PhosphorIconTheme.lerp(
         a.phosphorIconTheme,
         b.phosphorIconTheme,
         t,
       )!,
-      timelineTheme: TimelineTheme.lerp(a.timelineTheme, b.timelineTheme, t)!,
-      chartTheme: ChartTheme.lerp(a.chartTheme, b.chartTheme, t)!,
-      boardTheme: BoardTheme.lerp(a.boardTheme, b.boardTheme, t)!,
+      timelineTheme: UnaTimelineTheme.lerp(
+        a.timelineTheme,
+        b.timelineTheme,
+        t,
+      )!,
+      chartTheme: UnaChartTheme.lerp(a.chartTheme, b.chartTheme, t)!,
+      boardTheme: UnaBoardTheme.lerp(a.boardTheme, b.boardTheme, t)!,
       layoutTheme: LayoutTheme.lerp(a.layoutTheme, b.layoutTheme, t)!,
-      scrollAreaTheme: ScrollAreaTheme.lerp(
+      scrollAreaTheme: UnaScrollAreaTheme.lerp(
         a.scrollAreaTheme,
         b.scrollAreaTheme,
         t,
       )!,
-      spinnerTheme: SpinnerTheme.lerp(a.spinnerTheme, b.spinnerTheme, t)!,
-      toggleTheme: ToggleTheme.lerp(a.toggleTheme, b.toggleTheme, t)!,
-      outlineToggleTheme: ToggleTheme.lerp(
+      spinnerTheme: UnaSpinnerTheme.lerp(a.spinnerTheme, b.spinnerTheme, t)!,
+      toggleTheme: UnaToggleTheme.lerp(a.toggleTheme, b.toggleTheme, t)!,
+      outlineToggleTheme: UnaToggleTheme.lerp(
         a.outlineToggleTheme,
         b.outlineToggleTheme,
         t,
       )!,
-      emptyTheme: EmptyTheme.lerp(a.emptyTheme, b.emptyTheme, t)!,
-      paginationTheme: PaginationTheme.lerp(
+      emptyTheme: UnaEmptyTheme.lerp(a.emptyTheme, b.emptyTheme, t)!,
+      paginationTheme: UnaPaginationTheme.lerp(
         a.paginationTheme,
         b.paginationTheme,
         t,
       )!,
-      collapsibleTheme: CollapsibleTheme.lerp(
+      collapsibleTheme: UnaCollapsibleTheme.lerp(
         a.collapsibleTheme,
         b.collapsibleTheme,
         t,
       )!,
-      colorScheme: ColorScheme.lerp(a.colorScheme, b.colorScheme, t),
+      colorScheme: UnaColorScheme.lerp(a.colorScheme, b.colorScheme, t),
       brightness: t < 0.5 ? a.brightness : b.brightness,
-      primaryButtonTheme: ButtonTheme.lerp(
+      primaryButtonTheme: UnaButtonTheme.lerp(
         a.primaryButtonTheme,
         b.primaryButtonTheme,
         t,
       )!,
-      secondaryButtonTheme: ButtonTheme.lerp(
+      secondaryButtonTheme: UnaButtonTheme.lerp(
         a.secondaryButtonTheme,
         b.secondaryButtonTheme,
         t,
       )!,
-      destructiveButtonTheme: ButtonTheme.lerp(
+      destructiveButtonTheme: UnaButtonTheme.lerp(
         a.destructiveButtonTheme,
         b.destructiveButtonTheme,
         t,
       )!,
-      outlineButtonTheme: ButtonTheme.lerp(
+      outlineButtonTheme: UnaButtonTheme.lerp(
         a.outlineButtonTheme,
         b.outlineButtonTheme,
         t,
       )!,
-      ghostButtonTheme: ButtonTheme.lerp(
+      ghostButtonTheme: UnaButtonTheme.lerp(
         a.ghostButtonTheme,
         b.ghostButtonTheme,
         t,
       )!,
-      linkButtonTheme: ButtonTheme.lerp(
+      linkButtonTheme: UnaButtonTheme.lerp(
         a.linkButtonTheme,
         b.linkButtonTheme,
         t,
       )!,
-      glassButtonTheme: ButtonTheme.lerp(
+      glassButtonTheme: UnaButtonTheme.lerp(
         a.glassButtonTheme,
         b.glassButtonTheme,
         t,
       )!,
-      primaryBadgeTheme: BadgeTheme.lerp(
+      primaryBadgeTheme: UnaBadgeTheme.lerp(
         a.primaryBadgeTheme,
         b.primaryBadgeTheme,
         t,
       )!,
-      secondaryBadgeTheme: BadgeTheme.lerp(
+      secondaryBadgeTheme: UnaBadgeTheme.lerp(
         a.secondaryBadgeTheme,
         b.secondaryBadgeTheme,
         t,
       )!,
-      destructiveBadgeTheme: BadgeTheme.lerp(
+      destructiveBadgeTheme: UnaBadgeTheme.lerp(
         a.destructiveBadgeTheme,
         b.destructiveBadgeTheme,
         t,
       )!,
-      outlineBadgeTheme: BadgeTheme.lerp(
+      outlineBadgeTheme: UnaBadgeTheme.lerp(
         a.outlineBadgeTheme,
         b.outlineBadgeTheme,
         t,
       )!,
-      breadcrumbTheme: BreadcrumbTheme.lerp(
+      breadcrumbTheme: UnaBreadcrumbTheme.lerp(
         a.breadcrumbTheme,
         b.breadcrumbTheme,
         t,
       )!,
       radius: BorderRadius.lerp(a.radius, b.radius, t)!,
-      avatarTheme: AvatarTheme.lerp(a.avatarTheme, b.avatarTheme, t)!,
-      buttonSizesTheme: ButtonSizesTheme.lerp(
+      avatarTheme: UnaAvatarTheme.lerp(a.avatarTheme, b.avatarTheme, t)!,
+      buttonSizesTheme: UnaButtonSizesTheme.lerp(
         a.buttonSizesTheme,
         b.buttonSizesTheme,
         t,
       )!,
-      tooltipTheme: TooltipTheme.lerp(a.tooltipTheme, b.tooltipTheme, t)!,
-      popoverTheme: PopoverTheme.lerp(a.popoverTheme, b.popoverTheme, t)!,
+      tooltipTheme: UnaTooltipTheme.lerp(a.tooltipTheme, b.tooltipTheme, t)!,
+      popoverTheme: UnaPopoverTheme.lerp(a.popoverTheme, b.popoverTheme, t)!,
       decoration: UnaDecoration.lerp(a.decoration, b.decoration, t)!,
-      textTheme: TextTheme.lerp(a.textTheme, b.textTheme, t)!,
+      textTheme: UnaTextTheme.lerp(a.textTheme, b.textTheme, t)!,
       disabledOpacity: lerpDouble$(a.disabledOpacity, b.disabledOpacity, t)!,
       haptics: t < 0.5 ? a.haptics : b.haptics,
       liquidGlass: LiquidGlassTheme.lerp(a.liquidGlass, b.liquidGlass, t)!,
-      selectTheme: SelectTheme.lerp(a.selectTheme, b.selectTheme, t)!,
-      selectOptionTheme: SelectOptionTheme.lerp(
+      selectTheme: UnaSelectTheme.lerp(a.selectTheme, b.selectTheme, t)!,
+      selectOptionTheme: UnaSelectOptionTheme.lerp(
         a.selectOptionTheme,
         b.selectOptionTheme,
         t,
       )!,
-      cardTheme: CardTheme.lerp(a.cardTheme, b.cardTheme, t)!,
-      carouselTheme: CarouselTheme.lerp(a.carouselTheme, b.carouselTheme, t)!,
-      switchTheme: SwitchTheme.lerp(a.switchTheme, b.switchTheme, t)!,
-      checkboxTheme: CheckboxTheme.lerp(a.checkboxTheme, b.checkboxTheme, t)!,
-      textFieldTheme: TextFieldTheme.lerp(
+      cardTheme: UnaCardTheme.lerp(a.cardTheme, b.cardTheme, t)!,
+      carouselTheme: UnaCarouselTheme.lerp(
+        a.carouselTheme,
+        b.carouselTheme,
+        t,
+      )!,
+      switchTheme: UnaSwitchTheme.lerp(a.switchTheme, b.switchTheme, t)!,
+      checkboxTheme: UnaCheckboxTheme.lerp(
+        a.checkboxTheme,
+        b.checkboxTheme,
+        t,
+      )!,
+      textFieldTheme: UnaTextFieldTheme.lerp(
         a.textFieldTheme,
         b.textFieldTheme,
         t,
       )!,
-      textSelectionTheme: TextSelectionTheme.lerp(
+      textSelectionTheme: UnaTextSelectionTheme.lerp(
         a.textSelectionTheme,
         b.textSelectionTheme,
         t,
       )!,
-      radioTheme: RadioTheme.lerp(a.radioTheme, b.radioTheme, t)!,
-      toastTheme: ToastTheme.lerp(a.toastTheme, b.toastTheme, t)!,
+      radioTheme: UnaRadioTheme.lerp(a.radioTheme, b.radioTheme, t)!,
+      toastTheme: UnaToastTheme.lerp(a.toastTheme, b.toastTheme, t)!,
       breakpoints: Breakpoints.lerp(a.breakpoints, b.breakpoints, t)!,
-      primaryAlertTheme: AlertTheme.lerp(
+      primaryAlertTheme: UnaAlertTheme.lerp(
         a.primaryAlertTheme,
         b.primaryAlertTheme,
         t,
       )!,
-      destructiveAlertTheme: AlertTheme.lerp(
+      destructiveAlertTheme: UnaAlertTheme.lerp(
         a.destructiveAlertTheme,
         b.destructiveAlertTheme,
         t,
       )!,
-      primaryDialogTheme: DialogTheme.lerp(
+      primaryDialogTheme: UnaDialogTheme.lerp(
         a.primaryDialogTheme,
         b.primaryDialogTheme,
         t,
       )!,
-      alertDialogTheme: DialogTheme.lerp(
+      alertDialogTheme: UnaDialogTheme.lerp(
         a.alertDialogTheme,
         b.alertDialogTheme,
         t,
       )!,
-      sliderTheme: SliderTheme.lerp(a.sliderTheme, b.sliderTheme, t)!,
-      sheetTheme: SheetTheme.lerp(a.sheetTheme, b.sheetTheme, t)!,
-      actionSheetTheme: ActionSheetTheme.lerp(
+      sliderTheme: UnaSliderTheme.lerp(a.sliderTheme, b.sliderTheme, t)!,
+      sheetTheme: UnaSheetTheme.lerp(a.sheetTheme, b.sheetTheme, t)!,
+      actionSheetTheme: UnaActionSheetTheme.lerp(
         a.actionSheetTheme,
         b.actionSheetTheme,
         t,
       )!,
-      progressBarTheme: ProgressBarTheme.lerp(
+      progressBarTheme: UnaProgressBarTheme.lerp(
         a.progressBarTheme,
         b.progressBarTheme,
         t,
       )!,
-      refreshIndicatorTheme: RefreshIndicatorTheme.lerp(
+      refreshIndicatorTheme: UnaRefreshIndicatorTheme.lerp(
         a.refreshIndicatorTheme,
         b.refreshIndicatorTheme,
         t,
       )!,
-      accordionTheme: AccordionTheme.lerp(
+      accordionTheme: UnaAccordionTheme.lerp(
         a.accordionTheme,
         b.accordionTheme,
         t,
       )!,
-      tableTheme: TableTheme.lerp(a.tableTheme, b.tableTheme, t)!,
-      resizableTheme: ResizableTheme.lerp(
+      tableTheme: UnaTableTheme.lerp(a.tableTheme, b.tableTheme, t)!,
+      resizableTheme: UnaResizableTheme.lerp(
         a.resizableTheme,
         b.resizableTheme,
         t,
@@ -269,40 +297,52 @@ mixin _$ThemeData {
       disableSecondaryBorder: t < 0.5
           ? a.disableSecondaryBorder
           : b.disableSecondaryBorder,
-      tabsTheme: TabsTheme.lerp(a.tabsTheme, b.tabsTheme, t)!,
-      contextMenuTheme: ContextMenuTheme.lerp(
+      tabsTheme: UnaTabsTheme.lerp(a.tabsTheme, b.tabsTheme, t)!,
+      contextMenuTheme: UnaContextMenuTheme.lerp(
         a.contextMenuTheme,
         b.contextMenuTheme,
         t,
       )!,
-      calendarTheme: CalendarTheme.lerp(a.calendarTheme, b.calendarTheme, t)!,
-      datePickerTheme: DatePickerTheme.lerp(
+      calendarTheme: UnaCalendarTheme.lerp(
+        a.calendarTheme,
+        b.calendarTheme,
+        t,
+      )!,
+      datePickerTheme: UnaDatePickerTheme.lerp(
         a.datePickerTheme,
         b.datePickerTheme,
         t,
       )!,
-      timePickerTheme: TimePickerTheme.lerp(
+      timePickerTheme: UnaTimePickerTheme.lerp(
         a.timePickerTheme,
         b.timePickerTheme,
         t,
       )!,
-      timeFieldTheme: TimeFieldTheme.lerp(
+      timeFieldTheme: UnaTimeFieldTheme.lerp(
         a.timeFieldTheme,
         b.timeFieldTheme,
         t,
       )!,
-      wheelPickerTheme: WheelPickerTheme.lerp(
+      wheelPickerTheme: UnaWheelPickerTheme.lerp(
         a.wheelPickerTheme,
         b.wheelPickerTheme,
         t,
       )!,
-      otpFieldTheme: OtpFieldTheme.lerp(a.otpFieldTheme, b.otpFieldTheme, t)!,
-      menubarTheme: MenubarTheme.lerp(a.menubarTheme, b.menubarTheme, t)!,
-      dividerTheme: DividerTheme.lerp(a.dividerTheme, b.dividerTheme, t)!,
-      stepperTheme: StepperTheme.lerp(a.stepperTheme, b.stepperTheme, t)!,
-      toasterTheme: ToasterTheme.lerp(a.toasterTheme, b.toasterTheme, t)!,
-      textareaTheme: TextareaTheme.lerp(a.textareaTheme, b.textareaTheme, t)!,
-      defaultKeyboardToolbarTheme: DefaultKeyboardToolbarTheme.lerp(
+      otpFieldTheme: UnaOtpFieldTheme.lerp(
+        a.otpFieldTheme,
+        b.otpFieldTheme,
+        t,
+      )!,
+      menubarTheme: UnaMenubarTheme.lerp(a.menubarTheme, b.menubarTheme, t)!,
+      dividerTheme: UnaDividerTheme.lerp(a.dividerTheme, b.dividerTheme, t)!,
+      stepperTheme: UnaStepperTheme.lerp(a.stepperTheme, b.stepperTheme, t)!,
+      toasterTheme: UnaToasterTheme.lerp(a.toasterTheme, b.toasterTheme, t)!,
+      textareaTheme: UnaTextareaTheme.lerp(
+        a.textareaTheme,
+        b.textareaTheme,
+        t,
+      )!,
+      defaultKeyboardToolbarTheme: UnaDefaultKeyboardToolbarTheme.lerp(
         a.defaultKeyboardToolbarTheme,
         b.defaultKeyboardToolbarTheme,
         t,
@@ -310,106 +350,106 @@ mixin _$ThemeData {
     );
   }
 
-  ThemeData copyWith({
-    ThemeVariant? variant,
-    CommandTheme? commandTheme,
-    SidebarTheme? sidebarTheme,
-    SkeletonTheme? skeletonTheme,
-    KbdTheme? kbdTheme,
-    GlassTheme? glassTheme,
-    AppBarTheme? appBarTheme,
-    FloatingActionButtonTheme? floatingActionButtonTheme,
-    NavigationBarTheme? navigationBarTheme,
-    NavigationMenuTheme? navigationMenuTheme,
-    NavigationRailTheme? navigationRailTheme,
-    BottomNavigationBarTheme? bottomNavigationBarTheme,
-    ChipTheme? chipTheme,
-    ListSectionTheme? listSectionTheme,
-    ListTileTheme? listTileTheme,
-    ChatBubbleTheme? chatBubbleTheme,
-    ChatListTheme? chatListTheme,
-    StreamingTextTheme? streamingTextTheme,
-    SwipeActionsTheme? swipeActionsTheme,
-    IndicatorBadgeTheme? indicatorBadgeTheme,
-    IconTileTheme? iconTileTheme,
+  UnaThemeData copyWith({
+    UnaThemeVariant? variant,
+    UnaCommandTheme? commandTheme,
+    UnaSidebarTheme? sidebarTheme,
+    UnaSkeletonTheme? skeletonTheme,
+    UnaKbdTheme? kbdTheme,
+    UnaGlassTheme? glassTheme,
+    UnaAppBarTheme? appBarTheme,
+    UnaFloatingActionButtonTheme? floatingActionButtonTheme,
+    UnaNavigationBarTheme? navigationBarTheme,
+    UnaNavigationMenuTheme? navigationMenuTheme,
+    UnaNavigationRailTheme? navigationRailTheme,
+    UnaBottomNavigationBarTheme? bottomNavigationBarTheme,
+    UnaChipTheme? chipTheme,
+    UnaListSectionTheme? listSectionTheme,
+    UnaListTileTheme? listTileTheme,
+    UnaChatBubbleTheme? chatBubbleTheme,
+    UnaChatListTheme? chatListTheme,
+    UnaStreamingTextTheme? streamingTextTheme,
+    UnaSwipeActionsTheme? swipeActionsTheme,
+    UnaIndicatorBadgeTheme? indicatorBadgeTheme,
+    UnaIconTileTheme? iconTileTheme,
     PhosphorIconTheme? phosphorIconTheme,
-    TimelineTheme? timelineTheme,
-    ChartTheme? chartTheme,
-    BoardTheme? boardTheme,
+    UnaTimelineTheme? timelineTheme,
+    UnaChartTheme? chartTheme,
+    UnaBoardTheme? boardTheme,
     LayoutTheme? layoutTheme,
-    ScrollAreaTheme? scrollAreaTheme,
-    SpinnerTheme? spinnerTheme,
-    ToggleTheme? toggleTheme,
-    ToggleTheme? outlineToggleTheme,
-    EmptyTheme? emptyTheme,
-    PaginationTheme? paginationTheme,
-    CollapsibleTheme? collapsibleTheme,
-    ColorScheme? colorScheme,
+    UnaScrollAreaTheme? scrollAreaTheme,
+    UnaSpinnerTheme? spinnerTheme,
+    UnaToggleTheme? toggleTheme,
+    UnaToggleTheme? outlineToggleTheme,
+    UnaEmptyTheme? emptyTheme,
+    UnaPaginationTheme? paginationTheme,
+    UnaCollapsibleTheme? collapsibleTheme,
+    UnaColorScheme? colorScheme,
     Brightness? brightness,
-    ButtonTheme? primaryButtonTheme,
-    ButtonTheme? secondaryButtonTheme,
-    ButtonTheme? destructiveButtonTheme,
-    ButtonTheme? outlineButtonTheme,
-    ButtonTheme? ghostButtonTheme,
-    ButtonTheme? linkButtonTheme,
-    ButtonTheme? glassButtonTheme,
-    BadgeTheme? primaryBadgeTheme,
-    BadgeTheme? secondaryBadgeTheme,
-    BadgeTheme? destructiveBadgeTheme,
-    BadgeTheme? outlineBadgeTheme,
-    BreadcrumbTheme? breadcrumbTheme,
+    UnaButtonTheme? primaryButtonTheme,
+    UnaButtonTheme? secondaryButtonTheme,
+    UnaButtonTheme? destructiveButtonTheme,
+    UnaButtonTheme? outlineButtonTheme,
+    UnaButtonTheme? ghostButtonTheme,
+    UnaButtonTheme? linkButtonTheme,
+    UnaButtonTheme? glassButtonTheme,
+    UnaBadgeTheme? primaryBadgeTheme,
+    UnaBadgeTheme? secondaryBadgeTheme,
+    UnaBadgeTheme? destructiveBadgeTheme,
+    UnaBadgeTheme? outlineBadgeTheme,
+    UnaBreadcrumbTheme? breadcrumbTheme,
     BorderRadius? radius,
-    AvatarTheme? avatarTheme,
-    ButtonSizesTheme? buttonSizesTheme,
-    TooltipTheme? tooltipTheme,
-    PopoverTheme? popoverTheme,
+    UnaAvatarTheme? avatarTheme,
+    UnaButtonSizesTheme? buttonSizesTheme,
+    UnaTooltipTheme? tooltipTheme,
+    UnaPopoverTheme? popoverTheme,
     UnaDecoration? decoration,
-    TextTheme? textTheme,
+    UnaTextTheme? textTheme,
     double? disabledOpacity,
     bool? haptics,
     LiquidGlassTheme? liquidGlass,
-    SelectTheme? selectTheme,
-    SelectOptionTheme? selectOptionTheme,
-    CardTheme? cardTheme,
-    CarouselTheme? carouselTheme,
-    SwitchTheme? switchTheme,
-    CheckboxTheme? checkboxTheme,
-    TextFieldTheme? textFieldTheme,
-    TextSelectionTheme? textSelectionTheme,
-    RadioTheme? radioTheme,
-    ToastTheme? toastTheme,
+    UnaSelectTheme? selectTheme,
+    UnaSelectOptionTheme? selectOptionTheme,
+    UnaCardTheme? cardTheme,
+    UnaCarouselTheme? carouselTheme,
+    UnaSwitchTheme? switchTheme,
+    UnaCheckboxTheme? checkboxTheme,
+    UnaTextFieldTheme? textFieldTheme,
+    UnaTextSelectionTheme? textSelectionTheme,
+    UnaRadioTheme? radioTheme,
+    UnaToastTheme? toastTheme,
     Breakpoints? breakpoints,
-    AlertTheme? primaryAlertTheme,
-    AlertTheme? destructiveAlertTheme,
-    DialogTheme? primaryDialogTheme,
-    DialogTheme? alertDialogTheme,
-    SliderTheme? sliderTheme,
-    SheetTheme? sheetTheme,
-    ActionSheetTheme? actionSheetTheme,
-    ProgressBarTheme? progressBarTheme,
-    RefreshIndicatorTheme? refreshIndicatorTheme,
-    AccordionTheme? accordionTheme,
-    TableTheme? tableTheme,
-    ResizableTheme? resizableTheme,
+    UnaAlertTheme? primaryAlertTheme,
+    UnaAlertTheme? destructiveAlertTheme,
+    UnaDialogTheme? primaryDialogTheme,
+    UnaDialogTheme? alertDialogTheme,
+    UnaSliderTheme? sliderTheme,
+    UnaSheetTheme? sheetTheme,
+    UnaActionSheetTheme? actionSheetTheme,
+    UnaProgressBarTheme? progressBarTheme,
+    UnaRefreshIndicatorTheme? refreshIndicatorTheme,
+    UnaAccordionTheme? accordionTheme,
+    UnaTableTheme? tableTheme,
+    UnaResizableTheme? resizableTheme,
     bool? disableSecondaryBorder,
-    TabsTheme? tabsTheme,
-    ContextMenuTheme? contextMenuTheme,
-    CalendarTheme? calendarTheme,
-    DatePickerTheme? datePickerTheme,
-    TimePickerTheme? timePickerTheme,
-    TimeFieldTheme? timeFieldTheme,
-    WheelPickerTheme? wheelPickerTheme,
-    OtpFieldTheme? otpFieldTheme,
-    MenubarTheme? menubarTheme,
-    DividerTheme? dividerTheme,
-    StepperTheme? stepperTheme,
-    ToasterTheme? toasterTheme,
-    TextareaTheme? textareaTheme,
-    DefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme,
+    UnaTabsTheme? tabsTheme,
+    UnaContextMenuTheme? contextMenuTheme,
+    UnaCalendarTheme? calendarTheme,
+    UnaDatePickerTheme? datePickerTheme,
+    UnaTimePickerTheme? timePickerTheme,
+    UnaTimeFieldTheme? timeFieldTheme,
+    UnaWheelPickerTheme? wheelPickerTheme,
+    UnaOtpFieldTheme? otpFieldTheme,
+    UnaMenubarTheme? menubarTheme,
+    UnaDividerTheme? dividerTheme,
+    UnaStepperTheme? stepperTheme,
+    UnaToasterTheme? toasterTheme,
+    UnaTextareaTheme? textareaTheme,
+    UnaDefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme,
   }) {
-    final _this = (this as ThemeData);
+    final _this = (this as UnaThemeData);
 
-    return ThemeData(
+    return UnaThemeData(
       variant: variant ?? _this.variant,
       commandTheme: commandTheme ?? _this.commandTheme,
       sidebarTheme: sidebarTheme ?? _this.sidebarTheme,
@@ -516,8 +556,8 @@ mixin _$ThemeData {
     );
   }
 
-  ThemeData merge(ThemeData? other) {
-    final _this = (this as ThemeData);
+  UnaThemeData merge(UnaThemeData? other) {
+    final _this = (this as UnaThemeData);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -674,8 +714,8 @@ mixin _$ThemeData {
       return false;
     }
 
-    final _this = (this as ThemeData);
-    final _other = (other as ThemeData);
+    final _this = (this as UnaThemeData);
+    final _other = (other as UnaThemeData);
 
     return _other.variant == _this.variant &&
         _other.commandTheme == _this.commandTheme &&
@@ -776,7 +816,7 @@ mixin _$ThemeData {
 
   @override
   int get hashCode {
-    final _this = (this as ThemeData);
+    final _this = (this as UnaThemeData);
 
     return Object.hashAll([
       runtimeType,

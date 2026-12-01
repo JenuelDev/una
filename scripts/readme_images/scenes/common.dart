@@ -35,9 +35,9 @@ class PersonAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, foreground) = _avatarColors[index % 6];
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final side = size ?? theme.avatarTheme.size?.width ?? 40;
-    return Avatar(
+    return UnaAvatar(
       '',
       size: Size.square(side),
       backgroundColor: background,

@@ -8,7 +8,7 @@ class TextareaBasicExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: Textarea(
+      child: UnaTextarea(
         placeholder: const Text('Type your message here...'),
         onChanged: (value) {},
       ),

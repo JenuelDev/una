@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart' hide Dialog, ThemeData, showDialog;
+import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
@@ -18,7 +18,7 @@ void main() {
     );
   }
 
-  group('showDialog', () {
+  group('showUnaDialog', () {
     Future<void> open(
       WidgetTester tester, {
       bool barrierDismissible = true,
@@ -28,10 +28,10 @@ void main() {
           Builder(
             builder: (context) => Center(
               child: GestureDetector(
-                onTap: () => showDialog<void>(
+                onTap: () => showUnaDialog<void>(
                   context: context,
                   barrierDismissible: barrierDismissible,
-                  builder: (context) => const Dialog(
+                  builder: (context) => const UnaDialog(
                     title: Text('Title'),
                     child: Text('Body'),
                   ),
@@ -48,14 +48,14 @@ void main() {
 
     testWidgets('tapping the barrier dismisses it', (tester) async {
       await open(tester);
-      expect(find.byType(Dialog), findsOneWidget);
+      expect(find.byType(UnaDialog), findsOneWidget);
 
       // The corner is outside the centered dialog. The default barrier blur
       // layer sits above the ModalBarrier and must not swallow this tap.
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Dialog), findsNothing);
+      expect(find.byType(UnaDialog), findsNothing);
     });
 
     testWidgets('barrierDismissible: false keeps it open', (tester) async {
@@ -64,11 +64,11 @@ void main() {
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Dialog), findsOneWidget);
+      expect(find.byType(UnaDialog), findsOneWidget);
     });
   });
 
-  group('showDialog transition', () {
+  group('showUnaDialog transition', () {
     testWidgets('the motion is set up once per direction, not on every '
         'tick, and the dialog keeps its state from entrance to exit', (
       tester,
@@ -82,9 +82,9 @@ void main() {
           Builder(
             builder: (context) => Center(
               child: GestureDetector(
-                onTap: () => showDialog<void>(
+                onTap: () => showUnaDialog<void>(
                   context: context,
-                  builder: (context) => Dialog(
+                  builder: (context) => UnaDialog(
                     title: const Text('Title'),
                     child: _Counted(onCreate: () => created++),
                   ),
@@ -145,7 +145,7 @@ void main() {
     testWidgets('closed part-way in, it turns to its exit', (tester) async {
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(
+          theme: UnaThemeData(
             motion: Motion.lively.copyWith(
               snappy: const MotionSpring(
                 duration: Duration(milliseconds: 300),
@@ -158,9 +158,9 @@ void main() {
             body: Builder(
               builder: (context) => Center(
                 child: GestureDetector(
-                  onTap: () => showDialog<void>(
+                  onTap: () => showUnaDialog<void>(
                     context: context,
-                    builder: (context) => const Dialog(title: Text('Title')),
+                    builder: (context) => const UnaDialog(title: Text('Title')),
                   ),
                   child: const Text('open'),
                 ),
@@ -196,9 +196,9 @@ void main() {
         UnaApp(navigatorKey: navigator, home: const SizedBox.expand()),
       );
       unawaited(
-        showDialog<void>(
+        showUnaDialog<void>(
           context: navigator.currentContext!,
-          builder: (_) => const Dialog(
+          builder: (_) => const UnaDialog(
             child: SizedBox(width: 100, height: 100, key: _content),
           ),
         ),
@@ -240,7 +240,7 @@ void main() {
     testWidgets('Dialog matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Dialog(
+          const UnaDialog(
             title: Text('Title'),
             description: Text('Description'),
             child: Text('Child'),
@@ -249,7 +249,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Dialog),
+        find.byType(UnaDialog),
         matchesGoldenFile('goldens/dialog.png'),
       );
     });

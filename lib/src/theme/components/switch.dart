@@ -5,14 +5,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'switch.g.theme.dart';
 
-/// {@template SwitchTheme}
-/// Theme for the `Switch` widget.
+/// {@template UnaSwitchTheme}
+/// Theme for the `UnaSwitch` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class SwitchTheme with _$SwitchTheme {
-  /// {@macro SwitchTheme}
-  const SwitchTheme({
+class UnaSwitchTheme with _$UnaSwitchTheme {
+  /// {@macro UnaSwitchTheme}
+  const UnaSwitchTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.thumbColor,
@@ -33,25 +33,25 @@ class SwitchTheme with _$SwitchTheme {
   bool get canMerge => _canMerge;
 
   /// Whether the switch draws with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
-  /// {@macro Switch.thumbColor}
+  /// {@macro UnaSwitch.thumbColor}
   final Color? thumbColor;
 
-  /// {@macro Switch.uncheckedTrackColor}
+  /// {@macro UnaSwitch.uncheckedTrackColor}
   final Color? uncheckedTrackColor;
 
-  /// {@macro Switch.checkedTrackColor}
+  /// {@macro UnaSwitch.checkedTrackColor}
   final Color? checkedTrackColor;
 
-  /// {@macro Switch.width}
+  /// {@macro UnaSwitch.width}
   final double? width;
 
-  /// {@macro Switch.height}
+  /// {@macro UnaSwitch.height}
   final double? height;
 
-  /// {@macro Switch.margin}
+  /// {@macro UnaSwitch.margin}
   final double? margin;
 
   /// How far the thumb stretches as it crosses the track, as a fraction of
@@ -59,16 +59,16 @@ class SwitchTheme with _$SwitchTheme {
   /// to 0 with reduced motion.
   final double? thumbStretch;
 
-  /// {@macro Switch.decoration}
+  /// {@macro UnaSwitch.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Switch.padding}
+  /// {@macro UnaSwitch.padding}
   final EdgeInsetsGeometry? padding;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SwitchTheme? lerp(
-    SwitchTheme? a,
-    SwitchTheme? b,
+  static UnaSwitchTheme? lerp(
+    UnaSwitchTheme? a,
+    UnaSwitchTheme? b,
     double t,
-  ) => _$SwitchTheme.lerp(a, b, t);
+  ) => _$UnaSwitchTheme.lerp(a, b, t);
 }

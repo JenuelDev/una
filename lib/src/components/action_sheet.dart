@@ -12,10 +12,10 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/arrow_key_focus.dart';
 
-/// One of the choices of an [ActionSheet].
+/// One of the choices of a [UnaActionSheet].
 ///
 /// ```dart
-/// ActionSheetAction(
+/// UnaActionSheetAction(
 ///   label: const Text('Delete draft'),
 ///   icon: const PhosphorIcon(PhosphorIconsRegular.trash),
 ///   value: DraftAction.delete,
@@ -23,9 +23,9 @@ import 'package:una/src/utils/arrow_key_focus.dart';
 /// )
 /// ```
 @immutable
-class ActionSheetAction<T> {
+class UnaActionSheetAction<T> {
   /// Creates a choice labelled [label].
-  const ActionSheetAction({
+  const UnaActionSheetAction({
     required this.label,
     this.icon,
     this.value,
@@ -43,7 +43,7 @@ class ActionSheetAction<T> {
   /// without icons centres them.
   final Widget? icon;
 
-  /// What [showActionSheet] completes with when this action is chosen.
+  /// What [showUnaActionSheet] completes with when this action is chosen.
   final T? value;
 
   /// Called when the action is chosen, after the sheet has closed.
@@ -74,13 +74,13 @@ class ActionSheetAction<T> {
 /// the sheet has closed.
 ///
 /// ```dart
-/// final action = await showActionSheet<PostAction>(
+/// final action = await showUnaActionSheet<PostAction>(
 ///   context: context,
 ///   title: const Text('Post by Maya'),
 ///   actions: const [
-///     ActionSheetAction(value: PostAction.save, label: Text('Save')),
-///     ActionSheetAction(value: PostAction.share, label: Text('Share…')),
-///     ActionSheetAction(
+///     UnaActionSheetAction(value: PostAction.save, label: Text('Save')),
+///     UnaActionSheetAction(value: PostAction.share, label: Text('Share…')),
+///     UnaActionSheetAction(
 ///       value: PostAction.report,
 ///       label: Text('Report'),
 ///       destructive: true,
@@ -91,9 +91,9 @@ class ActionSheetAction<T> {
 ///
 /// [showCancel] adds the Cancel row to the sheet and the dialog (a menu is
 /// cancelled by a click outside it); [cancelLabel] replaces its text.
-Future<T?> showActionSheet<T>({
+Future<T?> showUnaActionSheet<T>({
   required BuildContext context,
-  required List<ActionSheetAction<T>> actions,
+  required List<UnaActionSheetAction<T>> actions,
   Widget? title,
   Widget? message,
   bool showCancel = true,
@@ -101,24 +101,24 @@ Future<T?> showActionSheet<T>({
   Rect? anchorRect,
   bool useRootNavigator = false,
 }) {
-  final theme = Theme.of(context, listen: false);
+  final theme = UnaTheme.of(context, listen: false);
 
   // Close first, then act: an action that opens something of its own does
   // it over the page, not over a sheet that is on its way out.
-  void choose(BuildContext context, ActionSheetAction<T> action) {
+  void choose(BuildContext context, UnaActionSheetAction<T> action) {
     Navigator.of(context).pop(action.value);
     action.onPressed?.call();
   }
 
   if (theme.formFactor == FormFactor.mobile) {
-    return showSheet<T>(
+    return showUnaSheet<T>(
       context: context,
-      side: SheetSide.bottom,
+      side: UnaSheetSide.bottom,
       useRootNavigator: useRootNavigator,
-      builder: (context) => Sheet(
-        style: const SheetTheme(padding: EdgeInsets.zero),
+      builder: (context) => UnaSheet(
+        style: const UnaSheetTheme(padding: EdgeInsets.zero),
         showCloseButton: false,
-        child: ActionSheet<T>(
+        child: UnaActionSheet<T>(
           title: title,
           message: message,
           actions: actions,
@@ -134,13 +134,13 @@ Future<T?> showActionSheet<T>({
   if (anchorRect != null) {
     // As above, the action runs once the menu has closed: a row's own
     // `onPressed` runs before its menu closes.
-    ActionSheetAction<T>? chosen;
+    UnaActionSheetAction<T>? chosen;
     // The default action stands out as it does in a sheet.
     final emphasized =
         (theme.contextMenuTheme.textStyle ?? theme.textTheme.small).copyWith(
           fontWeight: FontWeight.w600,
         );
-    return showMenu<T>(
+    return showUnaMenu<T>(
       context: context,
       anchorRect: anchorRect,
       useRootNavigator: useRootNavigator,
@@ -148,7 +148,7 @@ Future<T?> showActionSheet<T>({
         if (title != null || message != null)
           // A menu's heading: the title, and the message under it in the
           // same quiet style.
-          MenuLabel(
+          UnaMenuLabel(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,13 +156,13 @@ Future<T?> showActionSheet<T>({
             ),
           ),
         for (final action in actions)
-          MenuItem(
+          UnaMenuItem(
             value: action.value,
             leading: action.icon,
             destructive: action.destructive,
             enabled: action.enabled,
             style: action.isDefault
-                ? ContextMenuTheme(textStyle: emphasized)
+                ? UnaContextMenuTheme(textStyle: emphasized)
                 : null,
             onPressed: () => chosen = action,
             child: action.label,
@@ -174,20 +174,20 @@ Future<T?> showActionSheet<T>({
     });
   }
 
-  return showDialog<T>(
+  return showUnaDialog<T>(
     context: context,
     useRootNavigator: useRootNavigator,
     builder: (context) {
-      final sheetTheme = Theme.of(context).actionSheetTheme;
-      return Dialog(
-        style: DialogTheme(
+      final sheetTheme = UnaTheme.of(context).actionSheetTheme;
+      return UnaDialog(
+        style: UnaDialogTheme(
           padding: EdgeInsets.zero,
           constraints:
               sheetTheme.dialogConstraints ??
               const BoxConstraints(maxWidth: 320),
           crossAxisAlignment: CrossAxisAlignment.stretch,
         ),
-        child: ActionSheet<T>(
+        child: UnaActionSheet<T>(
           title: title,
           message: message,
           actions: actions,
@@ -204,17 +204,17 @@ Future<T?> showActionSheet<T>({
 /// The content of an action sheet: an optional [title] and [message], the
 /// [actions] as rows, and a Cancel row.
 ///
-/// [showActionSheet] shows one in a sheet or a dialog. Use the widget
-/// directly to put the same list somewhere else — an inline `Sheet`, a
+/// [showUnaActionSheet] shows one in a sheet or a dialog. Use the widget
+/// directly to put the same list somewhere else — an inline `UnaSheet`, a
 /// popover, a route of your own — and decide in [onSelected] and
 /// [onCancel] what a choice does there:
 ///
 /// ```dart
-/// ActionSheet<SortOrder>(
+/// UnaActionSheet<SortOrder>(
 ///   title: const Text('Sort by'),
 ///   actions: const [
-///     ActionSheetAction(value: SortOrder.recent, label: Text('Recent')),
-///     ActionSheetAction(value: SortOrder.name, label: Text('Name')),
+///     UnaActionSheetAction(value: SortOrder.recent, label: Text('Recent')),
+///     UnaActionSheetAction(value: SortOrder.name, label: Text('Name')),
 ///   ],
 ///   showCancel: false,
 ///   onSelected: (action) => setState(() => order = action.value!),
@@ -224,9 +224,9 @@ Future<T?> showActionSheet<T>({
 /// The rows are walked with the arrow keys and chosen with Enter or Space;
 /// the first one that is neither destructive nor disabled has the focus
 /// when the sheet appears.
-class ActionSheet<T> extends StatelessWidget {
+class UnaActionSheet<T> extends StatelessWidget {
   /// Creates the content of an action sheet.
-  const ActionSheet({
+  const UnaActionSheet({
     super.key,
     required this.actions,
     this.title,
@@ -239,7 +239,7 @@ class ActionSheet<T> extends StatelessWidget {
   });
 
   /// The choices, in the order they are listed.
-  final List<ActionSheetAction<T>> actions;
+  final List<UnaActionSheetAction<T>> actions;
 
   /// What the choices are about. It names the route for a screen reader.
   final Widget? title;
@@ -256,7 +256,7 @@ class ActionSheet<T> extends StatelessWidget {
 
   /// Called with the action that was chosen. Its own `onPressed` is not
   /// called by the widget: do it here, before or after closing.
-  final ValueChanged<ActionSheetAction<T>>? onSelected;
+  final ValueChanged<UnaActionSheetAction<T>>? onSelected;
 
   /// Called when Cancel is chosen.
   final VoidCallback? onCancel;
@@ -267,7 +267,7 @@ class ActionSheet<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sheetTheme = theme.actionSheetTheme;
     final direction = Directionality.of(context);
     final padding = (sheetTheme.padding ?? const EdgeInsets.all(8)).resolve(
@@ -390,7 +390,7 @@ class _Hairline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sheetTheme = Theme.of(context).actionSheetTheme;
+    final sheetTheme = UnaTheme.of(context).actionSheetTheme;
     final padding =
         (sheetTheme.rowPadding ?? const EdgeInsets.symmetric(horizontal: 12))
             .resolve(Directionality.of(context));
@@ -430,7 +430,7 @@ class _ActionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sheetTheme = theme.actionSheetTheme;
     final radius = sheetTheme.rowBorderRadius ?? theme.radius;
     final labelStyle =

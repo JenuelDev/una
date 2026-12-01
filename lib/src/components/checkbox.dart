@@ -17,7 +17,7 @@ import 'package:una/src/utils/pop_in.dart';
 /// beside it.
 ///
 /// ```dart
-/// Checkbox(
+/// UnaCheckbox(
 ///   value: _accepted,
 ///   onChanged: (value) => setState(() => _accepted = value),
 ///   label: const Text('Accept the terms'),
@@ -27,9 +27,9 @@ import 'package:una/src/utils/pop_in.dart';
 /// With [tristate] the [value] may also be null, which draws a dash: the
 /// mixed state of a box that stands for several others, some of them
 /// checked. A tap on a mixed box checks it.
-class Checkbox extends StatefulWidget {
+class UnaCheckbox extends StatefulWidget {
   /// Creates a checkbox widget with the specified state and options.
-  const Checkbox({
+  const UnaCheckbox({
     super.key,
     required this.value,
     this.tristate = false,
@@ -55,24 +55,24 @@ class Checkbox extends StatefulWidget {
          'Only a tristate checkbox may have a null value.',
        );
 
-  /// {@template Checkbox.value}
+  /// {@template UnaCheckbox.value}
   /// Whether the checkbox is checked (true) or unchecked (false). With
   /// [tristate] it may be null: mixed, drawn as a dash.
   /// {@endtemplate}
   final bool? value;
 
-  /// {@template Checkbox.tristate}
+  /// {@template UnaCheckbox.tristate}
   /// Whether [value] may be null, the mixed state.
   /// {@endtemplate}
   final bool tristate;
 
-  /// {@template Checkbox.enabled}
+  /// {@template UnaCheckbox.enabled}
   /// Whether the checkbox is interactive.
   /// Defaults to true; if false, the checkbox is disabled and visually dimmed.
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template Checkbox.onChanged}
+  /// {@template UnaCheckbox.onChanged}
   /// Called with the new state when the checkbox is tapped: true for an
   /// unchecked or a mixed box, false for a checked one. Null disables the
   /// checkbox, as [enabled] false does: it is dimmed, takes no input and is
@@ -80,7 +80,7 @@ class Checkbox extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<bool>? onChanged;
 
-  /// {@template Checkbox.focusNode}
+  /// {@template UnaCheckbox.focusNode}
   /// The focus node for keyboard navigation and focus handling.
   /// If null, an internal focus node is created.
   /// {@endtemplate}
@@ -97,72 +97,72 @@ class Checkbox extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<bool>? onFocusChange;
 
-  /// {@template Checkbox.decoration}
+  /// {@template UnaCheckbox.decoration}
   /// The decoration applied to the checkbox box.
   /// Merged with the theme’s default decoration if provided.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Checkbox.size}
+  /// {@template UnaCheckbox.size}
   /// The size (width and height) of the checkbox box.
   /// Defaults to 16 if not specified.
   /// {@endtemplate}
   final double? size;
 
-  /// {@template Checkbox.icon}
+  /// {@template UnaCheckbox.icon}
   /// The icon displayed when the checkbox is checked.
   /// Defaults to a checkmark icon if not specified.
   /// {@endtemplate}
   final Widget? icon;
 
-  /// {@template Checkbox.color}
+  /// {@template UnaCheckbox.color}
   /// The color of the checkbox when checked.
   /// Defaults to the theme’s primary color if not specified.
   /// {@endtemplate}
   final Color? color;
 
-  /// {@template Checkbox.uncheckedColor}
+  /// {@template UnaCheckbox.uncheckedColor}
   /// The color of the checkbox when unchecked.
   /// Defaults to the theme’s input color if not specified.
   /// {@endtemplate}
   final Color? uncheckedColor;
 
-  /// {@template Checkbox.label}
+  /// {@template UnaCheckbox.label}
   /// An optional label displayed next to the checkbox.
   /// Typically a [Text] widget, on the side [controlAffinity] leaves free.
   /// {@endtemplate}
   final Widget? label;
 
-  /// {@template Checkbox.mixedIcon}
+  /// {@template UnaCheckbox.mixedIcon}
   /// The icon displayed in the mixed state. Defaults to a dash.
   /// {@endtemplate}
   final Widget? mixedIcon;
 
-  /// {@template Checkbox.description}
+  /// {@template UnaCheckbox.description}
   /// An optional line under the label, in the muted colour. It is shown
   /// with or without a label.
   /// {@endtemplate}
   final Widget? description;
 
-  /// {@template Checkbox.padding}
+  /// {@template UnaCheckbox.padding}
   /// The padding between the checkbox and its label and description.
   /// Defaults to `EdgeInsetsDirectional.only(start: 8)` if not specified.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Checkbox.checkboxPadding}
+  /// {@template UnaCheckbox.checkboxPadding}
   /// The padding around the checkbox field only.
   ///
   /// Defaults to `EdgeInsets.only(top: 1)` if not specified.
   /// {@endtemplate}
   final EdgeInsetsGeometry? checkboxPadding;
 
-  /// {@template Checkbox.controlAffinity}
+  /// {@template UnaCheckbox.controlAffinity}
   /// Whether the box comes before the label or after it.
   /// {@endtemplate}
   final ControlAffinity controlAffinity;
 
-  /// {@template Checkbox.crossAxisAlignment}
+  /// {@template UnaCheckbox.crossAxisAlignment}
   /// The cross-axis alignment of the checkbox and its label and description.
   /// Defaults to [CrossAxisAlignment.start] if both label and description are
   /// present, otherwise [CrossAxisAlignment.center].
@@ -170,10 +170,10 @@ class Checkbox extends StatefulWidget {
   final CrossAxisAlignment? crossAxisAlignment;
 
   @override
-  State<Checkbox> createState() => _CheckboxState();
+  State<UnaCheckbox> createState() => _CheckboxState();
 }
 
-class _CheckboxState extends State<Checkbox> {
+class _CheckboxState extends State<UnaCheckbox> {
   FocusNode? _focusNode;
 
   FocusNode get focusNode => widget.focusNode ?? _focusNode!;
@@ -190,8 +190,8 @@ class _CheckboxState extends State<Checkbox> {
     super.dispose();
   }
 
-  /// Whether the box takes input: [Checkbox.enabled], and an
-  /// [Checkbox.onChanged] to report to.
+  /// Whether the box takes input: [UnaCheckbox.enabled], and a
+  /// [UnaCheckbox.onChanged] to report to.
   bool get _interactive => widget.enabled && widget.onChanged != null;
 
   void onTap() {
@@ -208,7 +208,7 @@ class _CheckboxState extends State<Checkbox> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveColor =
         widget.color ?? theme.checkboxTheme.color ?? theme.colorScheme.primary;

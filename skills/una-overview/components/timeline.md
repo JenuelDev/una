@@ -4,7 +4,7 @@ A vertical sequence of entries joined by a line, such as work experience, an act
 
 ## Default
 
-Each `TimelineEntry` pairs a `marker` in the gutter with a `child` beside it. The line stops at the last entry.
+Each `UnaTimelineEntry` pairs a `marker` in the gutter with a `child` beside it. The line stops at the last entry.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -38,13 +38,13 @@ class TimelineExperienceExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: Timeline(
+      child: UnaTimeline(
         entries: [
           for (final (logo, role, company, years) in _roles)
-            TimelineEntry(
+            UnaTimelineEntry(
               marker: ClipRRect(
                 borderRadius: theme.radii.lg,
                 child: Image.asset(logo, width: 42, height: 42),
@@ -89,18 +89,18 @@ class TimelineActivityExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
-      child: Timeline(
+      child: UnaTimeline(
         gap: 12,
         spacing: 16,
         lineColor: scheme.border,
         entries: [
           for (final (index, (icon, title, time)) in _steps.indexed)
-            TimelineEntry(
-              marker: IconTile(
+            UnaTimelineEntry(
+              marker: UnaIconTile(
                 size: 28,
                 iconSize: 16,
                 borderRadius: theme.radii.full,

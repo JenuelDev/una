@@ -1,8 +1,8 @@
-// The form fields of the controls that came without one: Autocomplete,
-// ChipGroup, Rating, TagField, ColorPickerButton and RangeSlider. For each:
-// its value reaches the form, a change is reported, validation shows its
-// error and moves the focus into the field, a reset restores the initial
-// value, and a disabled field cannot be changed.
+// The form fields of the controls that came without one: UnaAutocomplete,
+// UnaChipGroup, UnaRating, UnaTagField, UnaColorPickerButton and
+// UnaRangeSlider. For each: its value reaches the form, a change is reported,
+// validation shows its error and moves the focus into the field, a reset
+// restores the initial value, and a disabled field cannot be changed.
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,7 +31,7 @@ void main() {
                 children: [
                   field,
                   // Somewhere for the focus to be before a validation.
-                  Button(onPressed: () {}, child: const Text('Save')),
+                  UnaButton(onPressed: () {}, child: const Text('Save')),
                 ],
               ),
             ),
@@ -70,10 +70,10 @@ void main() {
     expect(tester.takeException(), isNull);
   }
 
-  group('AutocompleteFormField', () {
+  group('UnaAutocompleteFormField', () {
     const cities = ['Lisbon', 'Lima', 'Lyon', 'Oslo'];
 
-    Widget field({bool enabled = true}) => AutocompleteFormField<String>(
+    Widget field({bool enabled = true}) => UnaAutocompleteFormField<String>(
       id: 'city',
       label: const Text('City'),
       description: const Text('Where you are based'),
@@ -119,7 +119,7 @@ void main() {
       await tester.pump();
       await expectInvalidAndFocused(
         tester,
-        find.byType(AutocompleteFormField<String>),
+        find.byType(UnaAutocompleteFormField<String>),
         'Pick a city',
       );
       form.currentState!.reset();
@@ -135,29 +135,35 @@ void main() {
       await pumpField(tester, field(enabled: false));
       expect(
         tester
-            .widget<Autocomplete<String>>(find.byType(Autocomplete<String>))
+            .widget<UnaAutocomplete<String>>(
+              find.byType(UnaAutocomplete<String>),
+            )
             .enabled,
         isFalse,
       );
-      expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
+      expect(
+        tester.widget<UnaTextField>(find.byType(UnaTextField)).enabled,
+        isFalse,
+      );
     });
   });
 
-  group('ChipGroupMultipleFormField', () {
+  group('UnaChipGroupMultipleFormField', () {
     const items = [
-      ChipGroupItem(value: 'design', label: Text('Design')),
-      ChipGroupItem(value: 'data', label: Text('Data')),
-      ChipGroupItem(value: 'mobile', label: Text('Mobile')),
+      UnaChipGroupItem(value: 'design', label: Text('Design')),
+      UnaChipGroupItem(value: 'data', label: Text('Data')),
+      UnaChipGroupItem(value: 'mobile', label: Text('Mobile')),
     ];
-    Widget field({bool enabled = true}) => ChipGroupMultipleFormField<String>(
-      id: 'interests',
-      label: const Text('Interests'),
-      enabled: enabled,
-      initialValue: const {'data'},
-      items: items,
-      onChanged: changes.add,
-      validator: (chosen) => chosen.length < 2 ? 'Pick two' : null,
-    );
+    Widget field({bool enabled = true}) =>
+        UnaChipGroupMultipleFormField<String>(
+          id: 'interests',
+          label: const Text('Interests'),
+          enabled: enabled,
+          initialValue: const {'data'},
+          items: items,
+          onChanged: changes.add,
+          validator: (chosen) => chosen.length < 2 ? 'Pick two' : null,
+        );
 
     testWidgets('its value is the set of chosen chips', (tester) async {
       await pumpField(tester, field());
@@ -169,11 +175,11 @@ void main() {
       expect(form.currentState!.validate(), isTrue);
     });
 
-    testWidgets('ChipGroupFormField holds one value, which a tap '
+    testWidgets('UnaChipGroupFormField holds one value, which a tap '
         'replaces', (tester) async {
       await pumpField(
         tester,
-        ChipGroupFormField<String>(
+        UnaChipGroupFormField<String>(
           id: 'interests',
           label: const Text('Interests'),
           initialValue: 'data',
@@ -195,7 +201,7 @@ void main() {
       await pumpField(tester, field());
       await expectInvalidAndFocused(
         tester,
-        find.byType(ChipGroupMultipleFormField<String>),
+        find.byType(UnaChipGroupMultipleFormField<String>),
         'Pick two',
       );
       await tester.tap(find.text('Design'));
@@ -214,8 +220,8 @@ void main() {
     });
   });
 
-  group('RatingFormField', () {
-    Widget field({bool enabled = true}) => RatingFormField(
+  group('UnaRatingFormField', () {
+    Widget field({bool enabled = true}) => UnaRatingFormField(
       id: 'stars',
       label: const Text('Your stay'),
       enabled: enabled,
@@ -227,7 +233,7 @@ void main() {
         'the form', (tester) async {
       await pumpField(tester, field());
       expect(valueOf('stars'), 0.0);
-      final stars = tester.getRect(find.byType(Rating));
+      final stars = tester.getRect(find.byType(UnaRating));
       // The fourth of five stars.
       await tester.tapAt(
         Offset(stars.left + stars.width * .7, stars.center.dy),
@@ -244,7 +250,7 @@ void main() {
       await pumpField(tester, field());
       await expectInvalidAndFocused(
         tester,
-        find.byType(RatingFormField),
+        find.byType(UnaRatingFormField),
         'Give it a rating',
       );
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
@@ -258,14 +264,14 @@ void main() {
 
     testWidgets('disabled, it is read-only', (tester) async {
       await pumpField(tester, field(enabled: false));
-      await tester.tapAt(tester.getCenter(find.byType(Rating)));
+      await tester.tapAt(tester.getCenter(find.byType(UnaRating)));
       await tester.pumpAndSettle();
       expect(valueOf('stars'), 0.0);
     });
   });
 
-  group('TagFormField', () {
-    Widget field({bool enabled = true}) => TagFormField<String>(
+  group('UnaTagFormField', () {
+    Widget field({bool enabled = true}) => UnaTagFormField<String>(
       id: 'skills',
       label: const Text('Skills'),
       enabled: enabled,
@@ -293,7 +299,7 @@ void main() {
       await pumpField(tester, field());
       await expectInvalidAndFocused(
         tester,
-        find.byType(TagFormField<String>),
+        find.byType(UnaTagFormField<String>),
         'Add another',
       );
       await tester.enterText(find.byType(EditableText), 'go');
@@ -306,11 +312,11 @@ void main() {
     });
   });
 
-  group('ColorPickerFormField', () {
+  group('UnaColorPickerFormField', () {
     const teal = Color(0xFF0F766E);
     const red = Color(0xFFDC2626);
 
-    Widget field({bool enabled = true}) => ColorPickerFormField(
+    Widget field({bool enabled = true}) => UnaColorPickerFormField(
       id: 'accent',
       label: const Text('Accent'),
       enabled: enabled,
@@ -324,14 +330,14 @@ void main() {
         'value', (tester) async {
       await pumpField(tester, field());
       expect(valueOf('accent'), teal);
-      await tester.tap(find.byType(ColorPickerButton));
+      await tester.tap(find.byType(UnaColorPickerButton));
       for (var i = 0; i < 14; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(ColorPicker), findsOneWidget);
+      expect(find.byType(UnaColorPicker), findsOneWidget);
       // The second of the offered colours.
       final swatches = find.descendant(
-        of: find.byType(ColorPicker),
+        of: find.byType(UnaColorPicker),
         matching: find.byWidgetPredicate(
           (widget) => '${widget.runtimeType}' == '_Swatch',
         ),
@@ -348,21 +354,21 @@ void main() {
       await pumpField(tester, field());
       await expectInvalidAndFocused(
         tester,
-        find.byType(ColorPickerFormField),
+        find.byType(UnaColorPickerFormField),
         'Pick another',
       );
     });
 
     testWidgets('disabled, the picker does not open', (tester) async {
       await pumpField(tester, field(enabled: false));
-      await tester.tap(find.byType(ColorPickerButton), warnIfMissed: false);
+      await tester.tap(find.byType(UnaColorPickerButton), warnIfMissed: false);
       await tester.pumpAndSettle();
-      expect(find.byType(ColorPicker), findsNothing);
+      expect(find.byType(UnaColorPicker), findsNothing);
     });
   });
 
-  group('RangeSliderFormField', () {
-    Widget field({bool enabled = true}) => RangeSliderFormField(
+  group('UnaRangeSliderFormField', () {
+    Widget field({bool enabled = true}) => UnaRangeSliderFormField(
       id: 'price',
       label: const Text('Price'),
       enabled: enabled,
@@ -376,7 +382,7 @@ void main() {
         'per thumb', (tester) async {
       await pumpField(tester, field());
       expect(valueOf('price'), [40.0, 50.0]);
-      final track = tester.getRect(find.byType(RangeSlider));
+      final track = tester.getRect(find.byType(UnaRangeSlider));
       await tester.dragFrom(
         Offset(track.left + track.width * .5, track.center.dy),
         Offset(track.width * .4, 0),
@@ -394,7 +400,7 @@ void main() {
       await pumpField(tester, field());
       await expectInvalidAndFocused(
         tester,
-        find.byType(RangeSliderFormField),
+        find.byType(UnaRangeSliderFormField),
         'Too narrow',
       );
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
@@ -410,7 +416,7 @@ void main() {
       addTearDown(node.dispose);
       await pumpField(
         tester,
-        RangeSliderFormField(
+        UnaRangeSliderFormField(
           id: 'price',
           focusNode: node,
           max: 100,
@@ -428,7 +434,7 @@ void main() {
 
     testWidgets('disabled, a drag changes nothing', (tester) async {
       await pumpField(tester, field(enabled: false));
-      final track = tester.getRect(find.byType(RangeSlider));
+      final track = tester.getRect(find.byType(UnaRangeSlider));
       await tester.dragFrom(
         Offset(track.left + track.width * .5, track.center.dy),
         Offset(track.width * .3, 0),

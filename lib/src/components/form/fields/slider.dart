@@ -2,13 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/form/field.dart';
 import 'package:una/src/components/slider.dart';
 
-/// A [Slider] that takes part in a `UnaForm`, with a label, a
+/// A [UnaSlider] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
 ///
 /// A failed validation moves the focus to the slider's thumb.
-class SliderFormField extends UnaFormField<double> {
+class UnaSliderFormField extends UnaFormField<double> {
   /// Creates a slider form field.
-  SliderFormField({
+  UnaSliderFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -46,7 +46,7 @@ class SliderFormField extends UnaFormField<double> {
     bool showDivisionMarks = true,
 
     /// When the value shows in a bubble above the thumb.
-    SliderValueIndicator valueIndicator = SliderValueIndicator.never,
+    UnaSliderValueIndicator valueIndicator = UnaSliderValueIndicator.never,
 
     /// Turns the value into the text of the bubble.
     String Function(double value)? valueLabel,
@@ -70,7 +70,7 @@ class SliderFormField extends UnaFormField<double> {
                },
          builder: (state) {
            state as _SliderFormFieldState;
-           return Slider(
+           return UnaSlider(
              value: state.value ?? min ?? 0,
              onChanged: state.didChange,
              enabled: state.enabled,
@@ -89,10 +89,10 @@ class SliderFormField extends UnaFormField<double> {
        );
 
   @override
-  UnaFormFieldState<SliderFormField, double> createState() =>
+  UnaFormFieldState<UnaSliderFormField, double> createState() =>
       _SliderFormFieldState();
 }
 
-/// The state of a [SliderFormField].
+/// The state of a [UnaSliderFormField].
 class _SliderFormFieldState
-    extends UnaFormFieldState<SliderFormField, double> {}
+    extends UnaFormFieldState<UnaSliderFormField, double> {}

@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'scroll_area.g.theme.dart';
 
-/// {@template ScrollAreaTheme}
-/// Theme for `ScrollArea` and `Scrollbar`.
+/// {@template UnaScrollAreaTheme}
+/// Theme for `UnaScrollArea` and `UnaScrollbar`.
 /// {@endtemplate}
 @themeGen
 @immutable
-class ScrollAreaTheme with _$ScrollAreaTheme {
-  /// {@macro ScrollAreaTheme}
-  const ScrollAreaTheme({
+class UnaScrollAreaTheme with _$UnaScrollAreaTheme {
+  /// {@macro UnaScrollAreaTheme}
+  const UnaScrollAreaTheme({
     bool canMerge = true,
     this.thickness,
     this.crossAxisMargin,
@@ -28,34 +28,34 @@ class ScrollAreaTheme with _$ScrollAreaTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Scrollbar.thickness}
+  /// {@macro UnaScrollbar.thickness}
   final double? thickness;
 
-  /// {@macro Scrollbar.crossAxisMargin}
+  /// {@macro UnaScrollbar.crossAxisMargin}
   final double? crossAxisMargin;
 
-  /// {@macro Scrollbar.mainAxisMargin}
+  /// {@macro UnaScrollbar.mainAxisMargin}
   final double? mainAxisMargin;
 
-  /// {@macro Scrollbar.radius}
+  /// {@macro UnaScrollbar.radius}
   final Radius? radius;
 
-  /// {@macro Scrollbar.thumbColor}
+  /// {@macro UnaScrollbar.thumbColor}
   final Color? thumbColor;
 
-  /// {@macro Scrollbar.thumbVisibility}
+  /// {@macro UnaScrollbar.thumbVisibility}
   final bool? thumbVisibility;
 
-  /// {@macro Scrollbar.fadeDuration}
+  /// {@macro UnaScrollbar.fadeDuration}
   final Duration? fadeDuration;
 
-  /// {@macro Scrollbar.timeToFade}
+  /// {@macro UnaScrollbar.timeToFade}
   final Duration? timeToFade;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ScrollAreaTheme? lerp(
-    ScrollAreaTheme? a,
-    ScrollAreaTheme? b,
+  static UnaScrollAreaTheme? lerp(
+    UnaScrollAreaTheme? a,
+    UnaScrollAreaTheme? b,
     double t,
-  ) => _$ScrollAreaTheme.lerp(a, b, t);
+  ) => _$UnaScrollAreaTheme.lerp(a, b, t);
 }

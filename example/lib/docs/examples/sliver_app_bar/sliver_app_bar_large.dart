@@ -11,18 +11,18 @@ class SliverAppBarLargeExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PhoneFrame(
-      child: Scaffold(
+      child: UnaScaffold(
         // No `appBar`: the bar is the first sliver of the page.
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            SliverAppBar.large(
+            UnaSliverAppBar.large(
               title: const Text('Library'),
               subtitle: const Text('128 albums'),
               actions: [
-                IconButton.ghost(
+                UnaIconButton.ghost(
                   icon: const PhosphorIcon(PhosphorIconsRegular.plus),
                   semanticLabel: 'Add',
                   onPressed: () {},
@@ -31,8 +31,8 @@ class SliverAppBarLargeExample extends StatelessWidget {
             ),
             SliverList.builder(
               itemCount: 30,
-              itemBuilder: (context, index) => ListTile(
-                leading: const IconTile(
+              itemBuilder: (context, index) => UnaListTile(
+                leading: const UnaIconTile(
                   icon: PhosphorIcon(PhosphorIconsRegular.vinylRecord),
                 ),
                 title: Text('Album ${index + 1}'),

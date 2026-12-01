@@ -9,10 +9,14 @@ part of 'list_tile.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ListTileTheme {
+mixin _$UnaListTileTheme {
   bool get canMerge => true;
 
-  static ListTileTheme? lerp(ListTileTheme? a, ListTileTheme? b, double t) {
+  static UnaListTileTheme? lerp(
+    UnaListTileTheme? a,
+    UnaListTileTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$ListTileTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ListTileTheme(
+    return UnaListTileTheme(
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       gap: lerpDouble$(a.gap, b.gap, t),
       titleGap: lerpDouble$(a.titleGap, b.titleGap, t),
@@ -42,7 +46,7 @@ mixin _$ListTileTheme {
     );
   }
 
-  ListTileTheme copyWith({
+  UnaListTileTheme copyWith({
     EdgeInsetsGeometry? padding,
     double? gap,
     double? titleGap,
@@ -57,9 +61,9 @@ mixin _$ListTileTheme {
     double? chevronSize,
     Color? destructiveColor,
   }) {
-    final _this = (this as ListTileTheme);
+    final _this = (this as UnaListTileTheme);
 
-    return ListTileTheme(
+    return UnaListTileTheme(
       padding: padding ?? _this.padding,
       gap: gap ?? _this.gap,
       titleGap: titleGap ?? _this.titleGap,
@@ -76,8 +80,8 @@ mixin _$ListTileTheme {
     );
   }
 
-  ListTileTheme merge(ListTileTheme? other) {
-    final _this = (this as ListTileTheme);
+  UnaListTileTheme merge(UnaListTileTheme? other) {
+    final _this = (this as UnaListTileTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -116,8 +120,8 @@ mixin _$ListTileTheme {
       return false;
     }
 
-    final _this = (this as ListTileTheme);
-    final _other = (other as ListTileTheme);
+    final _this = (this as UnaListTileTheme);
+    final _other = (other as UnaListTileTheme);
 
     return _other.padding == _this.padding &&
         _other.gap == _this.gap &&
@@ -136,7 +140,7 @@ mixin _$ListTileTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ListTileTheme);
+    final _this = (this as UnaListTileTheme);
 
     return Object.hash(
       runtimeType,

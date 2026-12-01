@@ -50,7 +50,7 @@ class MotionColorTween extends Tween<Color?> {
 /// at once.
 ///
 /// So does a change of theme: a colour that is different because the theme
-/// is (see [ThemeChange]) is taken at once. The fade is for a change of
+/// is (see [UnaThemeChange]) is taken at once. The fade is for a change of
 /// state; an app that changes theme transitions as a whole, and a fill
 /// chasing it would rebuild its subtree on every frame of that for nothing.
 class AnimatedColorBuilder extends StatefulWidget {
@@ -84,7 +84,7 @@ class AnimatedColorBuilder extends StatefulWidget {
 }
 
 class _AnimatedColorBuilderState extends State<AnimatedColorBuilder> {
-  final _theme = ThemeChange();
+  final _theme = UnaThemeChange();
 
   @override
   Widget build(BuildContext context) {
@@ -112,8 +112,8 @@ class _AnimatedColorBuilderState extends State<AnimatedColorBuilder> {
 /// `didUpdateWidget`). It answers true when the theme above is not the one
 /// it saw the time before — the moment to take new colours at once instead
 /// of fading to them.
-class ThemeChange {
-  ThemeData? _seen;
+class UnaThemeChange {
+  UnaThemeData? _seen;
   bool _asked = false;
 
   /// Whether the theme above [context] has changed since this was last
@@ -121,13 +121,13 @@ class ThemeChange {
   /// theme: a widget whose colours come from it is rebuilt by whoever
   /// passes them.
   bool changedFor(BuildContext context) {
-    final theme = Theme.maybeOf(context, listen: false);
+    final theme = UnaTheme.maybeOf(context, listen: false);
     final seen = _seen;
     final first = !_asked;
     _asked = true;
     _seen = theme;
     if (first || identical(theme, seen)) return false;
-    // Two equal themes are one theme: an app that builds its `ThemeData`
+    // Two equal themes are one theme: an app that builds its `UnaThemeData`
     // inline has a new instance on every rebuild.
     return theme != seen;
   }

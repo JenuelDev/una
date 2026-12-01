@@ -11,7 +11,7 @@ class DateFieldCompactExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final today = DateTime.now();
-    return DateField(
+    return UnaDateField(
       showLabels: false,
       showCalendarButton: false,
       min: today,

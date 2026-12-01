@@ -5,7 +5,7 @@ import 'package:una/una.dart';
 /// An icon is a widget, in a component and in its theme. A theme's icon is
 /// drawn at the size and in the colour the built-in one is.
 void main() {
-  Widget app(Widget child, {ThemeData? theme}) => UnaApp(
+  Widget app(Widget child, {UnaThemeData? theme}) => UnaApp(
     theme: theme,
     darkTheme: theme,
     home: Center(child: child),
@@ -15,9 +15,9 @@ void main() {
       IconTheme.of(tester.element(finder));
 
   group('Accordion', () {
-    Widget accordion({Widget? icon}) => Accordion<int>(
+    Widget accordion({Widget? icon}) => UnaAccordion<int>(
       children: [
-        AccordionItem(
+        UnaAccordionItem(
           value: 1,
           title: const Text('Title'),
           icon: icon,
@@ -29,7 +29,7 @@ void main() {
     testWidgets('the built-in caret is 16 large in the foreground colour', (
       tester,
     ) async {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       await tester.pumpWidget(app(accordion(), theme: theme));
       final caret = find.byIcon(PhosphorIconsRegular.caretDown);
       expect(caret, findsOneWidget);
@@ -41,7 +41,7 @@ void main() {
     testWidgets("the theme's icon stands in for it, drawn the same way", (
       tester,
     ) async {
-      final base = ThemeData();
+      final base = UnaThemeData();
       final theme = base.copyWith(
         accordionTheme: base.accordionTheme.copyWith(
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
@@ -67,8 +67,8 @@ void main() {
     testWidgets('the navigation carets are drawn at the theme size', (
       tester,
     ) async {
-      final theme = ThemeData();
-      await tester.pumpWidget(app(const Calendar(), theme: theme));
+      final theme = UnaThemeData();
+      await tester.pumpWidget(app(const UnaCalendar(), theme: theme));
       for (final icon in [
         PhosphorIconsRegular.caretLeft,
         PhosphorIconsRegular.caretRight,
@@ -83,7 +83,7 @@ void main() {
     });
 
     testWidgets("the theme's icons stand in for them", (tester) async {
-      final base = ThemeData();
+      final base = UnaThemeData();
       final theme = base.copyWith(
         calendarTheme: base.calendarTheme.copyWith(
           backNavigationButtonIcon: const PhosphorIcon(
@@ -94,7 +94,7 @@ void main() {
           ),
         ),
       );
-      await tester.pumpWidget(app(const Calendar(), theme: theme));
+      await tester.pumpWidget(app(const UnaCalendar(), theme: theme));
       expect(find.byIcon(PhosphorIconsRegular.caretLeft), findsNothing);
       expect(find.byIcon(PhosphorIconsRegular.caretRight), findsNothing);
       final back = find.byIcon(PhosphorIconsRegular.arrowLeft);
@@ -107,17 +107,17 @@ void main() {
   });
 
   test('a theme with a constant icon compares equal to its twin', () {
-    AccordionTheme theme() => const AccordionTheme(
+    UnaAccordionTheme theme() => const UnaAccordionTheme(
       icon: PhosphorIcon(PhosphorIconsRegular.plus),
     );
     expect(theme(), theme());
     expect(
-      ThemeData().accordionTheme.icon,
-      same(ThemeData().accordionTheme.icon),
+      UnaThemeData().accordionTheme.icon,
+      same(UnaThemeData().accordionTheme.icon),
     );
     expect(
-      ThemeData().calendarTheme.backNavigationButtonIcon,
-      same(ThemeData().calendarTheme.backNavigationButtonIcon),
+      UnaThemeData().calendarTheme.backNavigationButtonIcon,
+      same(UnaThemeData().calendarTheme.backNavigationButtonIcon),
     );
   });
 }

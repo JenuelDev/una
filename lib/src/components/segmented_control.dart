@@ -5,14 +5,14 @@ import 'package:una/src/liquid_glass/controls.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// One choice of a [SegmentedControl].
+/// One choice of a [UnaSegmentedControl].
 ///
 /// It has a [label], an [icon] or both. An icon on its own needs a
 /// [semanticLabel], and is helped by a [tooltip].
 @immutable
-class Segment<T> {
+class UnaSegment<T> {
   /// Creates a segment that stands for [value].
-  const Segment({
+  const UnaSegment({
     required this.value,
     this.label,
     this.icon,
@@ -48,13 +48,13 @@ class Segment<T> {
 /// light or dark.
 ///
 /// ```dart
-/// SegmentedControl<ThemeMode>(
+/// UnaSegmentedControl<UnaThemeMode>(
 ///   value: mode,
 ///   onChanged: (value) => setState(() => mode = value),
 ///   segments: const [
-///     Segment(value: ThemeMode.light, label: Text('Light')),
-///     Segment(value: ThemeMode.dark, label: Text('Dark')),
-///     Segment(value: ThemeMode.system, label: Text('System')),
+///     UnaSegment(value: UnaThemeMode.light, label: Text('Light')),
+///     UnaSegment(value: UnaThemeMode.dark, label: Text('Dark')),
+///     UnaSegment(value: UnaThemeMode.system, label: Text('System')),
 ///   ],
 /// )
 /// ```
@@ -73,13 +73,13 @@ class Segment<T> {
 /// a group of radio buttons — name the group with a `Semantics` label
 /// around it, or the `label` of a form field.
 ///
-/// It has the look of a `TabBar` with `TabBarVariant.segmented`, and they
-/// are styled by the same `TabsTheme`. The difference is what they mean: a
+/// It has the look of a `UnaTabBar` with `UnaTabBarVariant.segmented`, and they
+/// are styled by the same `UnaTabsTheme`. The difference is what they mean: a
 /// tab bar shows one of several views, this picks a value. Where none or
-/// several can be on — bold, italic, underline — use a `ToggleGroup`.
-class SegmentedControl<T> extends StatelessWidget {
+/// several can be on — bold, italic, underline — use a `UnaToggleGroup`.
+class UnaSegmentedControl<T> extends StatelessWidget {
   /// Creates a segmented control.
-  const SegmentedControl({
+  const UnaSegmentedControl({
     required this.segments,
     required this.value,
     required this.onChanged,
@@ -90,7 +90,7 @@ class SegmentedControl<T> extends StatelessWidget {
   });
 
   /// The choices, in order.
-  final List<Segment<T>> segments;
+  final List<UnaSegment<T>> segments;
 
   /// The chosen value. With a value no segment has, none is chosen and the
   /// thumb fades out.
@@ -115,11 +115,11 @@ class SegmentedControl<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final onChanged = enabled ? this.onChanged : null;
     final selected = segments.indexWhere((segment) => segment.value == value);
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // The glass control needs a selection and segments it can name: a label
     // is a `Text`, or the segment has a semantic label. Anything else stays
     // una's own.
-    String? labelOf(Segment<T> segment) => switch (segment.label) {
+    String? labelOf(UnaSegment<T> segment) => switch (segment.label) {
       null => null,
       final Text text when text.data != null => text.data,
       _ => segment.semanticLabel ?? '',
@@ -164,7 +164,7 @@ class SegmentedControl<T> extends StatelessWidget {
       onSelected: onChanged == null
           ? null
           : (index) => onChanged(segments[index].value),
-      variant: TabBarVariant.segmented,
+      variant: UnaTabBarVariant.segmented,
       expand: expands,
       radioGroup: true,
       slide: true,

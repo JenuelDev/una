@@ -1,6 +1,6 @@
 # Navigation Bar
 
-The destinations of an app. `NavigationBar` is the row of icons over labels for the top of a wide screen; `BottomNavigationBar` is the bar at the bottom of a phone, icons only unless it is asked for labels. Both take the same `NavigationDestination`s, and `NavigationScaffold` switches between them — or puts them in a rail down the start edge, for a tablet. For a sidebar of sections, use `Sidebar`.
+The destinations of an app. `UnaNavigationBar` is the row of icons over labels for the top of a wide screen; `UnaBottomNavigationBar` is the bar at the bottom of a phone, icons only unless it is asked for labels. Both take the same `UnaNavigationDestination`s, and `UnaNavigationScaffold` switches between them — or puts them in a rail down the start edge, for a tablet. For a sidebar of sections, use `UnaSidebar`.
 
 ## Top bar
 
@@ -30,29 +30,29 @@ class _NavigationBarTopExampleState extends State<NavigationBarTopExample> {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(vertical: 2),
-      child: NavigationBar(
+      child: UnaNavigationBar(
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => index = i),
         destinations: const [
-          NavigationDestination(
+          UnaNavigationDestination(
             icon: PhosphorIcon(PhosphorIconsRegular.house),
             selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
             label: 'Home',
           ),
-          NavigationDestination(
+          UnaNavigationDestination(
             icon: PhosphorIcon(PhosphorIconsRegular.usersThree),
             selectedIcon: PhosphorIcon(PhosphorIconsFill.usersThree),
             label: 'Network',
             // A dot: something is new, without saying how much.
             showBadge: true,
           ),
-          NavigationDestination(
+          UnaNavigationDestination(
             icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
             selectedIcon: PhosphorIcon(PhosphorIconsFill.chatCircleDots),
             label: 'Messages',
             badgeCount: 3,
           ),
-          NavigationDestination(
+          UnaNavigationDestination(
             icon: PhosphorIcon(PhosphorIconsRegular.bell),
             selectedIcon: PhosphorIcon(PhosphorIconsFill.bell),
             label: 'Notifications',
@@ -67,7 +67,7 @@ class _NavigationBarTopExampleState extends State<NavigationBarTopExample> {
 
 ## Floating bottom bar with an action
 
-In the default style the bottom bar floats. It is a glass pill as wide as its destinations. A `NavigationAction`, for the one thing the app is for, sits between the two halves or, with `actionPlacement: NavigationActionPlacement.detached`, on a disc of its own at the end. That is the split bar of iOS 26, which a bar on Liquid Glass always is. Labels are read to assistive technology rather than shown.
+In the default style the bottom bar floats. It is a glass pill as wide as its destinations. A `UnaNavigationAction`, for the one thing the app is for, sits between the two halves or, with `actionPlacement: UnaNavigationActionPlacement.detached`, on a disc of its own at the end. That is the split bar of iOS 26, which a bar on Liquid Glass always is. Labels are read to assistive technology rather than shown.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -88,25 +88,25 @@ class _NavigationBarBottomExampleState
     extends State<NavigationBarBottomExample> {
   int index = 0;
   int posts = 0;
-  var placement = NavigationActionPlacement.between;
+  var placement = UnaNavigationActionPlacement.between;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 16,
       children: [
-        SegmentedControl<NavigationActionPlacement>(
+        UnaSegmentedControl<UnaNavigationActionPlacement>(
           value: placement,
           onChanged: (value) => setState(() => placement = value),
           segments: const [
-            Segment(
-              value: NavigationActionPlacement.between,
+            UnaSegment(
+              value: UnaNavigationActionPlacement.between,
               label: Text('Between'),
             ),
-            Segment(
-              value: NavigationActionPlacement.detached,
+            UnaSegment(
+              value: UnaNavigationActionPlacement.detached,
               label: Text('Detached'),
             ),
           ],
@@ -115,34 +115,34 @@ class _NavigationBarBottomExampleState
           posts == 0 ? 'Tap + to post' : 'Posts created: $posts',
           style: theme.textTheme.muted,
         ),
-        BottomNavigationBar(
+        UnaBottomNavigationBar(
           floating: true,
           actionPlacement: placement,
           selectedIndex: index,
           onDestinationSelected: (i) => setState(() => index = i),
-          action: NavigationAction(
+          action: UnaNavigationAction(
             icon: const PhosphorIcon(PhosphorIconsBold.plus),
             label: 'Create post',
             onPressed: () => setState(() => posts++),
           ),
           destinations: const [
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.house),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
               label: 'Home',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.usersThree),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.usersThree),
               label: 'Network',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.chatCircleDots),
               label: 'Messages',
               badgeCount: 3,
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.briefcase),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.briefcase),
               label: 'Jobs',
@@ -176,23 +176,23 @@ class NavigationBarDockedExample extends StatefulWidget {
 class _NavigationBarDockedExampleState
     extends State<NavigationBarDockedExample> {
   static const _destinations = [
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.house),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
       label: 'Home',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
       selectedIcon: PhosphorIcon(PhosphorIconsBold.magnifyingGlass),
       label: 'Search',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.bell),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.bell),
       label: 'Notifications',
       showBadge: true,
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.user),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.user),
       label: 'Profile',
@@ -203,7 +203,7 @@ class _NavigationBarDockedExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       width: 360,
       clipBehavior: Clip.antiAlias,
@@ -228,7 +228,7 @@ class _NavigationBarDockedExampleState
               ),
             ),
           ),
-          BottomNavigationBar(
+          UnaBottomNavigationBar(
             floating: false,
             selectedIndex: index,
             onDestinationSelected: (i) => setState(() => index = i),
@@ -262,23 +262,23 @@ class NavigationBarLabelsExample extends StatefulWidget {
 class _NavigationBarLabelsExampleState
     extends State<NavigationBarLabelsExample> {
   static const _destinations = [
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.house),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
       label: 'Home',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
       selectedIcon: PhosphorIcon(PhosphorIconsBold.magnifyingGlass),
       label: 'Search',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.chatCircleDots),
       label: 'Messages',
       badgeCount: 3,
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.user),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.user),
       label: 'Profile',
@@ -289,7 +289,7 @@ class _NavigationBarLabelsExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 390),
       child: Column(
@@ -302,7 +302,7 @@ class _NavigationBarLabelsExampleState
             MediaQuery.removePadding(
               context: context,
               removeBottom: true,
-              child: BottomNavigationBar(
+              child: UnaBottomNavigationBar(
                 showLabels: true,
                 floating: floating,
                 selectedIndex: index,

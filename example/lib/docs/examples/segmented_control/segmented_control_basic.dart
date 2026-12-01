@@ -19,7 +19,7 @@ class _SegmentedControlBasicExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: theme.layoutTheme.gap(GapSize.lg),
@@ -29,13 +29,16 @@ class _SegmentedControlBasicExampleState
         Semantics(
           label: 'Density',
           container: true,
-          child: SegmentedControl<Density>(
+          child: UnaSegmentedControl<Density>(
             value: density,
             onChanged: (value) => setState(() => density = value),
             segments: const [
-              Segment(value: Density.compact, label: Text('Compact')),
-              Segment(value: Density.comfortable, label: Text('Comfortable')),
-              Segment(value: Density.spacious, label: Text('Spacious')),
+              UnaSegment(value: Density.compact, label: Text('Compact')),
+              UnaSegment(
+                value: Density.comfortable,
+                label: Text('Comfortable'),
+              ),
+              UnaSegment(value: Density.spacious, label: Text('Spacious')),
             ],
           ),
         ),

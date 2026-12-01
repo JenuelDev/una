@@ -11,7 +11,7 @@ together when the style changes. Colour is a separate choice
 ## Choosing a style
 
 ```dart
-final theme = ThemeData(style: StyleTokens.pebble);
+final theme = UnaThemeData(style: StyleTokens.pebble);
 ```
 
 | Style | Character |
@@ -25,7 +25,7 @@ final theme = ThemeData(style: StyleTokens.pebble);
 measured from its CSS, with calm motion. `StyleTokens.una`, `nova`,
 `maia`, `lyra`, `vega`, `mira`, `luma`, `sera` and `rhea` do not exist.
 
-Styles and colour schemes combine freely: `ThemeData(style:
+Styles and colour schemes combine freely: `UnaThemeData(style:
 StyleTokens.sharp, colorScheme: const GraphiteColorScheme.light())`.
 
 ## Picking at runtime
@@ -40,7 +40,7 @@ final sharp = StyleTokens.fromName('sharp'); // throws ArgumentError if unknown
 A style is data. Derive your own from the preset closest to what you want:
 
 ```dart
-final theme = ThemeData(
+final theme = UnaThemeData(
   style: StyleTokens.crisp.copyWith(
     buttonRadius: RadiusToken.full,
     buttonHeight: 40,
@@ -76,7 +76,7 @@ final opaque = StyleTokens.fluid.copyWith(
   tooltipOpacity: 1,
   tooltipOpacityDark: 1,
 );
-final theme = ThemeData(style: opaque);
+final theme = UnaThemeData(style: opaque);
 ```
 
 `cardBlur` is false in every preset: cards are translucent over the flat
@@ -90,7 +90,7 @@ Metrics a style writes in spacing units follow the theme's `Spacing` step,
 move:
 
 ```dart
-final roomy = ThemeData(spacing: const Spacing(step: 5));
+final roomy = UnaThemeData(spacing: const Spacing(step: 5));
 ```
 
 ## Motion and icons

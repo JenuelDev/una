@@ -9,7 +9,7 @@ final autocompleteDoc = ComponentDoc(
   description:
       'A text field that suggests completions under itself as the user '
       'types. The text stays free; where the value has to be one of a '
-      'list, use `Select.withSearch`. The focus never leaves the field. '
+      'list, use `UnaSelect.withSearch`. The focus never leaves the field. '
       'Arrow keys move a highlight, Enter takes it and Escape closes the '
       'list.',
   examples: [

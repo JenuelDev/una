@@ -4,19 +4,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
 void main() {
-  List<CommandGroup> groups({
+  List<UnaCommandGroup> groups({
     void Function(String)? onSelected,
     bool cherryEnabled = true,
   }) => [
-    CommandGroup(
+    UnaCommandGroup(
       heading: 'Fruit',
       items: [
-        CommandItem(
+        UnaCommandItem(
           label: 'Apple',
           value: 'apple',
           onSelected: () => onSelected?.call('Apple'),
         ),
-        CommandItem(
+        UnaCommandItem(
           label: 'Banana',
           value: 'banana',
           keywords: const ['yellow'],
@@ -24,10 +24,10 @@ void main() {
         ),
       ],
     ),
-    CommandGroup(
+    UnaCommandGroup(
       heading: 'Berries',
       items: [
-        CommandItem(
+        UnaCommandItem(
           label: 'Cherry',
           value: 'cherry',
           enabled: cherryEnabled,
@@ -47,37 +47,37 @@ void main() {
   Finder resultText(String label) =>
       find.byWidgetPredicate((w) => w is Text && w.data == label);
 
-  group('Command.defaultFilter', () {
+  group('UnaCommand.defaultFilter', () {
     final items = groups().expand((g) => g.items).toList();
 
     test('returns everything for an empty query', () {
-      expect(Command.defaultFilter(items, ''), hasLength(3));
-      expect(Command.defaultFilter(items, '   '), hasLength(3));
+      expect(UnaCommand.defaultFilter(items, ''), hasLength(3));
+      expect(UnaCommand.defaultFilter(items, '   '), hasLength(3));
     });
 
     test('matches case-insensitively on the label', () {
-      final result = Command.defaultFilter(items, 'aPp');
+      final result = UnaCommand.defaultFilter(items, 'aPp');
       expect(result.map((i) => i.label), ['Apple']);
     });
 
     test('matches on keywords too', () {
-      final result = Command.defaultFilter(items, 'yellow');
+      final result = UnaCommand.defaultFilter(items, 'yellow');
       expect(result.map((i) => i.label), ['Banana']);
     });
 
     test('preserves the declared order', () {
-      final result = Command.defaultFilter(items, 'a');
+      final result = UnaCommand.defaultFilter(items, 'a');
       expect(result.map((i) => i.label), ['Apple', 'Banana']);
     });
 
     test('returns nothing when there is no match', () {
-      expect(Command.defaultFilter(items, 'zzz'), isEmpty);
+      expect(UnaCommand.defaultFilter(items, 'zzz'), isEmpty);
     });
   });
 
   group('Command', () {
     testWidgets('renders every group and item', (tester) async {
-      await tester.pumpWidget(wrap(Command(groups: groups())));
+      await tester.pumpWidget(wrap(UnaCommand(groups: groups())));
       await tester.pump();
 
       expect(find.text('Fruit'), findsOneWidget);
@@ -89,10 +89,10 @@ void main() {
     testWidgets('typing filters items and hides emptied groups', (
       tester,
     ) async {
-      await tester.pumpWidget(wrap(Command(groups: groups())));
+      await tester.pumpWidget(wrap(UnaCommand(groups: groups())));
       await tester.pump();
 
-      await tester.enterText(find.byType(TextField), 'cher');
+      await tester.enterText(find.byType(UnaTextField), 'cher');
       await tester.pumpAndSettle();
 
       expect(find.text('Cherry'), findsOneWidget);
@@ -103,10 +103,10 @@ void main() {
     });
 
     testWidgets('shows the empty state when nothing matches', (tester) async {
-      await tester.pumpWidget(wrap(Command(groups: groups())));
+      await tester.pumpWidget(wrap(UnaCommand(groups: groups())));
       await tester.pump();
 
-      await tester.enterText(find.byType(TextField), 'zzzz');
+      await tester.enterText(find.byType(UnaTextField), 'zzzz');
       await tester.pumpAndSettle();
 
       expect(find.text('No results found.'), findsOneWidget);
@@ -115,7 +115,7 @@ void main() {
     testWidgets('a custom emptyBuilder replaces the default', (tester) async {
       await tester.pumpWidget(
         wrap(
-          Command(
+          UnaCommand(
             groups: groups(),
             emptyBuilder: (context, query) => Text('nothing for "$query"'),
           ),
@@ -123,7 +123,7 @@ void main() {
       );
       await tester.pump();
 
-      await tester.enterText(find.byType(TextField), 'zzzz');
+      await tester.enterText(find.byType(UnaTextField), 'zzzz');
       await tester.pumpAndSettle();
       expect(find.text('nothing for "zzzz"'), findsOneWidget);
     });
@@ -131,7 +131,7 @@ void main() {
     testWidgets('a custom filter is used', (tester) async {
       await tester.pumpWidget(
         wrap(
-          Command(
+          UnaCommand(
             groups: groups(),
             // Exact match only.
             filter: (items, query) => query.isEmpty
@@ -142,11 +142,11 @@ void main() {
       );
       await tester.pump();
 
-      await tester.enterText(find.byType(TextField), 'App');
+      await tester.enterText(find.byType(UnaTextField), 'App');
       await tester.pumpAndSettle();
       expect(find.text('No results found.'), findsOneWidget);
 
-      await tester.enterText(find.byType(TextField), 'Apple');
+      await tester.enterText(find.byType(UnaTextField), 'Apple');
       await tester.pumpAndSettle();
       expect(resultText('Apple'), findsOneWidget);
     });
@@ -154,7 +154,7 @@ void main() {
     testWidgets('tapping an item selects it', (tester) async {
       final chosen = <String>[];
       await tester.pumpWidget(
-        wrap(Command(groups: groups(onSelected: chosen.add))),
+        wrap(UnaCommand(groups: groups(onSelected: chosen.add))),
       );
       await tester.pump();
 
@@ -167,7 +167,7 @@ void main() {
       final chosen = <String>[];
       await tester.pumpWidget(
         wrap(
-          Command(
+          UnaCommand(
             groups: groups(onSelected: chosen.add, cherryEnabled: false),
           ),
         ),
@@ -184,7 +184,7 @@ void main() {
     ) async {
       final chosen = <String>[];
       await tester.pumpWidget(
-        wrap(Command(groups: groups(onSelected: chosen.add))),
+        wrap(UnaCommand(groups: groups(onSelected: chosen.add))),
       );
       await tester.pumpAndSettle();
 
@@ -202,7 +202,7 @@ void main() {
     testWidgets('End jumps to the last item', (tester) async {
       final chosen = <String>[];
       await tester.pumpWidget(
-        wrap(Command(groups: groups(onSelected: chosen.add))),
+        wrap(UnaCommand(groups: groups(onSelected: chosen.add))),
       );
       await tester.pumpAndSettle();
 
@@ -218,7 +218,7 @@ void main() {
       var escaped = false;
       await tester.pumpWidget(
         wrap(
-          Command(groups: groups(), onEscape: () => escaped = true),
+          UnaCommand(groups: groups(), onEscape: () => escaped = true),
         ),
       );
       await tester.pumpAndSettle();
@@ -229,10 +229,10 @@ void main() {
     });
 
     testWidgets('onSelected reports the chosen item', (tester) async {
-      CommandItem? selected;
+      UnaCommandItem? selected;
       await tester.pumpWidget(
         wrap(
-          Command(
+          UnaCommand(
             groups: groups(),
             onSelected: (item) => selected = item,
           ),
@@ -250,7 +250,7 @@ void main() {
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
-        wrap(Command(groups: groups(), controller: controller)),
+        wrap(UnaCommand(groups: groups(), controller: controller)),
       );
       await tester.pump();
 
@@ -261,16 +261,16 @@ void main() {
     });
   });
 
-  group('showCommandDialog', () {
-    Future<void> open(WidgetTester tester, {ThemeData? theme}) async {
+  group('showUnaCommandDialog', () {
+    Future<void> open(WidgetTester tester, {UnaThemeData? theme}) async {
       await tester.pumpWidget(
         UnaApp(
           theme: theme,
           home: Builder(
             builder: (context) => Center(
-              child: Button(
+              child: UnaButton(
                 child: const Text('Open'),
-                onPressed: () => showCommandDialog<String>(
+                onPressed: () => showUnaCommandDialog<String>(
                   context: context,
                   groups: groups(),
                 ),
@@ -289,13 +289,13 @@ void main() {
       await open(tester);
 
       final screen = tester.getSize(find.byType(UnaApp));
-      final openRect = tester.getRect(find.byType(Command));
+      final openRect = tester.getRect(find.byType(UnaCommand));
       // `.cn-command-dialog top-1/3 translate-y-0`.
       expect(openRect.top, screen.height / 3);
 
       await tester.enterText(find.byType(EditableText), 'banana');
       await tester.pumpAndSettle();
-      final filteredRect = tester.getRect(find.byType(Command));
+      final filteredRect = tester.getRect(find.byType(UnaCommand));
 
       // Fewer results: the palette shrinks from the bottom only.
       expect(filteredRect.top, openRect.top);
@@ -307,7 +307,7 @@ void main() {
     ) async {
       await open(tester);
 
-      final rect = tester.getRect(find.byType(Command));
+      final rect = tester.getRect(find.byType(UnaCommand));
       // Well under the old fixed 300 — the three items plus the search box.
       expect(rect.height, lessThan(250));
 
@@ -323,19 +323,19 @@ void main() {
       // an opaque `--input`; una fills the search box with `muted`.
       await open(
         tester,
-        theme: ThemeData(
+        theme: UnaThemeData(
           style: StyleTokens.crisp,
           colorScheme: const GraphiteColorScheme.light(),
         ),
       );
 
-      final theme = Theme.of(
-        tester.element(find.byType(Command)),
+      final theme = UnaTheme.of(
+        tester.element(find.byType(UnaCommand)),
       );
-      final input = tester.widget<TextField>(
+      final input = tester.widget<UnaTextField>(
         find.descendant(
-          of: find.byType(Command),
-          matching: find.byType(TextField),
+          of: find.byType(UnaCommand),
+          matching: find.byType(UnaTextField),
         ),
       );
       // `bg-input/30` inside an `--input` outline, no focus ring: 30% of
@@ -348,8 +348,8 @@ void main() {
         wash.withValues(alpha: wash.a * theme.style.commandSearchBorderOpacity),
       );
       // Inset from the dialog edge (`p-1` + `p-1 pb-0`), not edge-to-edge.
-      final inputRect = tester.getRect(find.byType(TextField));
-      final commandRect = tester.getRect(find.byType(Command));
+      final inputRect = tester.getRect(find.byType(UnaTextField));
+      final commandRect = tester.getRect(find.byType(UnaCommand));
       expect(inputRect.left - commandRect.left, greaterThan(0));
       // `h-8!`.
       expect(inputRect.height, theme.style.commandSearchHeight);
@@ -357,7 +357,7 @@ void main() {
 
     testWidgets('the dialog casts no shadow', (tester) async {
       await open(tester);
-      final dialog = tester.widget<Dialog>(find.byType(Dialog));
+      final dialog = tester.widget<UnaDialog>(find.byType(UnaDialog));
       expect(dialog.style?.shadows, Shadows.none);
     });
 
@@ -372,7 +372,7 @@ void main() {
       final text = tester.widget<Text>(find.text('No results found.'));
       expect(text.style?.fontSize, 14);
       expect(text.textAlign, TextAlign.center);
-      expect(find.byType(Empty), findsNothing);
+      expect(find.byType(UnaEmpty), findsNothing);
     });
   });
 }

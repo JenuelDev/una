@@ -39,7 +39,7 @@ void main() {
         alignment: Alignment.topCenter,
         child: SizedBox(
           width: 300,
-          child: Autocomplete<String>(
+          child: UnaAutocomplete<String>(
             semanticLabel: 'Fruit',
             optionsBuilder: filter,
           ),
@@ -71,7 +71,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('TagField says the highlighted suggestion and is expanded '
+  testWidgets('UnaTagField says the highlighted suggestion and is expanded '
       'while its list shows', (tester) async {
     final handle = tester.ensureSemantics();
     var values = <String>[];
@@ -82,7 +82,7 @@ void main() {
         child: SizedBox(
           width: 300,
           child: StatefulBuilder(
-            builder: (context, setState) => TagField<String>(
+            builder: (context, setState) => UnaTagField<String>(
               values: values,
               semanticLabel: 'Fruit',
               labelBuilder: (context, tag) => Text(tag),
@@ -107,7 +107,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('a TagField with no suggestions has no expanded state', (
+  testWidgets('a UnaTagField with no suggestions has no expanded state', (
     tester,
   ) async {
     final handle = tester.ensureSemantics();
@@ -116,7 +116,7 @@ void main() {
       Center(
         child: SizedBox(
           width: 300,
-          child: TagField<String>(
+          child: UnaTagField<String>(
             values: const [],
             labelBuilder: (context, tag) => Text(tag),
             onChanged: (_) {},

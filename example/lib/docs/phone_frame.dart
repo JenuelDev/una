@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// A phone-sized screen for a docs example to put a `Scaffold` in.
+/// A phone-sized screen for a docs example to put a `UnaScaffold` in.
 ///
 /// It stands in for the window: the theme inside is laid out for a phone,
 /// the real window's safe area and keyboard are kept out, and it has a
@@ -16,7 +16,7 @@ class PhoneFrame extends StatelessWidget {
     super.key,
   });
 
-  /// The screen: usually a `Scaffold`.
+  /// The screen: usually a `UnaScaffold`.
   final Widget child;
 
   final double width;
@@ -27,9 +27,9 @@ class PhoneFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final radius = theme.radii.xl2;
-    return Theme(
+    return UnaTheme(
       data: theme.withFormFactor(FormFactor.mobile),
       child: Container(
         width: width,
@@ -117,7 +117,7 @@ class _StandInKeyboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     return ColoredBox(
       color: Color.alphaBlend(scheme.muted, scheme.card),

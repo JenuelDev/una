@@ -15,13 +15,13 @@ class SurfaceBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Wrap(
       spacing: 24,
       runSpacing: 24,
       alignment: WrapAlignment.center,
       children: [
-        Surface(
+        UnaSurface(
           child: SizedBox(
             width: 200,
             child: Text(
@@ -31,8 +31,8 @@ class SurfaceBasicExample extends StatelessWidget {
             ),
           ),
         ),
-        Surface(
-          kind: SurfaceKind.menu,
+        UnaSurface(
+          kind: UnaSurfaceKind.menu,
           child: SizedBox(
             width: 160,
             child: Column(
@@ -58,22 +58,22 @@ class SurfaceBasicExample extends StatelessWidget {
 
 ## Anchored to a rectangle
 
-`showPopover(anchorRect:)` takes a global `Rect`, such as a text selection, a table cell or a point on a canvas. With `showArrow`, an arrow points at it.
+`showUnaPopover(anchorRect:)` takes a global `Rect`, such as a text selection, a table cell or a point on a canvas. With `showArrow`, an arrow points at it.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// showPopover anchors a popover to a rectangle rather than a widget:
+/// showUnaPopover anchors a popover to a rectangle rather than a widget:
 /// here, wherever the canvas was clicked, with an arrow pointing at it.
 class SurfaceAnchoredExample extends StatelessWidget {
   const SurfaceAnchoredExample({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return GestureDetector(
-      onTapUp: (details) => showPopover<void>(
+      onTapUp: (details) => showUnaPopover<void>(
         context: context,
         anchorRect: Rect.fromCenter(
           center: details.globalPosition,

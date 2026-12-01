@@ -7,22 +7,22 @@ import 'package:una/una.dart';
 void main() {
   Future<void> pumpMenus(
     WidgetTester tester,
-    PopoverController a,
-    PopoverController b,
+    UnaPopoverController a,
+    UnaPopoverController b,
   ) async {
     await tester.pumpWidget(
       UnaApp(
         home: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            ContextMenu(
+            UnaContextMenu(
               controller: a,
-              items: const [MenuItem(child: Text('a item'))],
+              items: const [UnaMenuItem(child: Text('a item'))],
               child: const SizedBox(width: 80, height: 40, child: Text('A')),
             ),
-            ContextMenu(
+            UnaContextMenu(
               controller: b,
-              items: const [MenuItem(child: Text('b item'))],
+              items: const [UnaMenuItem(child: Text('b item'))],
               child: const SizedBox(width: 80, height: 40, child: Text('B')),
             ),
           ],
@@ -34,8 +34,8 @@ void main() {
   testWidgets("a tap on another menu's trigger closes the open menu", (
     tester,
   ) async {
-    final a = PopoverController();
-    final b = PopoverController();
+    final a = UnaPopoverController();
+    final b = UnaPopoverController();
     addTearDown(a.dispose);
     addTearDown(b.dispose);
     await pumpMenus(tester, a, b);

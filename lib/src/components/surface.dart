@@ -11,37 +11,37 @@ import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/shadow.dart';
 
-/// Which component's surface a [Surface] paints.
-enum SurfaceKind {
-  /// A popover's: `PopoverTheme`'s decoration, shadows, padding and
+/// Which component's surface a [UnaSurface] paints.
+enum UnaSurfaceKind {
+  /// A popover's: `UnaPopoverTheme`'s decoration, shadows, padding and
   /// filter, in the popover colours.
   popover,
 
-  /// A menu's: the popover surface with `ContextMenuTheme`'s decoration,
-  /// shadows, padding and filter over it, as `ContextMenu` and
-  /// `Select` draw it.
+  /// A menu's: the popover surface with `UnaContextMenuTheme`'s decoration,
+  /// shadows, padding and filter over it, as `UnaContextMenu` and
+  /// `UnaSelect` draw it.
   menu,
 }
 
-/// {@template Surface}
+/// {@template UnaSurface}
 /// The surface of a popover or menu, around any [child].
 ///
 /// Use it for floating UI that una does not provide as a component — a
 /// cell editor, a find bar, a palette of swatches — so it gets the same outline
 /// (shadcn's `ring-foreground/10`, not `--border`), radius, padding,
-/// colours and shadow as a `Popover`. The shadow is painted the way CSS
+/// colours and shadow as a `UnaPopover`. The shadow is painted the way CSS
 /// paints `box-shadow`, outside the element only; a hand-built
 /// `BoxDecoration(boxShadow:)` washes a translucent fill grey and loses the
 /// shadow next to the element.
 ///
-/// To show one anchored to a rectangle, see `showPopover`.
+/// To show one anchored to a rectangle, see `showUnaPopover`.
 /// {@endtemplate}
-class Surface extends StatelessWidget {
-  /// {@macro Surface}
-  const Surface({
+class UnaSurface extends StatelessWidget {
+  /// {@macro UnaSurface}
+  const UnaSurface({
     super.key,
     required this.child,
-    this.kind = SurfaceKind.popover,
+    this.kind = UnaSurfaceKind.popover,
     this.padding,
     this.decoration,
     this.shadows,
@@ -53,8 +53,8 @@ class Surface extends StatelessWidget {
   /// The content.
   final Widget child;
 
-  /// Whose surface to paint. Defaults to [SurfaceKind.popover].
-  final SurfaceKind kind;
+  /// Whose surface to paint. Defaults to [UnaSurfaceKind.popover].
+  final UnaSurfaceKind kind;
 
   /// Overrides the surface's padding.
   final EdgeInsetsGeometry? padding;
@@ -73,14 +73,14 @@ class Surface extends StatelessWidget {
 
   /// An arrow pointing at what the surface is anchored to; see
   /// [SurfacePainter.arrow].
-  final SurfaceArrow? arrow;
+  final UnaSurfaceArrow? arrow;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final popoverTheme = theme.popoverTheme;
     final menuTheme = theme.contextMenuTheme;
-    final isMenu = kind == SurfaceKind.menu;
+    final isMenu = kind == UnaSurfaceKind.menu;
 
     var effectiveDecoration = (popoverTheme.decoration ?? const UnaDecoration())
         .merge(isMenu ? menuTheme.decoration : null)
@@ -113,18 +113,18 @@ class Surface extends StatelessWidget {
 }
 
 /// The arrow of a [SurfacePainter]: a small tip on the edge of the surface
-/// that faces what the surface is anchored to, as on a `Tooltip`.
+/// that faces what the surface is anchored to, as on a `UnaTooltip`.
 ///
-/// It is for a surface shown by a [Portal] — `Popover(showArrow: true)`
+/// It is for a surface shown by a [Portal] — `UnaPopover(showArrow: true)`
 /// passes one — because the portal is what knows where the surface ended
 /// up: on which side of its anchor, and how far it was pushed along the
 /// edge of the screen. The arrow reads both, from the [PortalPlacement]
-/// above it, and keeps pointing at the anchor. `showPopover` publishes the
+/// above it, and keeps pointing at the anchor. `showUnaPopover` publishes the
 /// same for the rectangle it is given.
 @immutable
-class SurfaceArrow {
+class UnaSurfaceArrow {
   /// Creates the arrow of a surface that its portal placed by [anchor].
-  const SurfaceArrow({
+  const UnaSurfaceArrow({
     required this.anchor,
     this.size = 10,
     this.radius = 2,
@@ -157,7 +157,7 @@ class SurfaceArrow {
 
   @override
   bool operator ==(Object other) =>
-      other is SurfaceArrow &&
+      other is UnaSurfaceArrow &&
       other.anchor == anchor &&
       other.size == size &&
       other.radius == radius &&
@@ -198,7 +198,7 @@ UnaDecoration glassFreeDecoration(UnaDecoration decoration) {
 /// Paints a resolved popover-style surface: [decoration], [padding], the
 /// popover foreground for text and icons, and an optional backdrop [filter].
 ///
-/// [Surface] resolves the theme and paints through this; `Popover`
+/// [UnaSurface] resolves the theme and paints through this; `UnaPopover`
 /// paints its own surface through it too, so the two cannot drift apart.
 class SurfacePainter extends StatelessWidget {
   /// Creates a painter for an already resolved surface.
@@ -236,14 +236,14 @@ class SurfacePainter extends StatelessWidget {
   /// translucent fill is not doubled where they meet; outlined by one line
   /// that runs round the tip; clipped as one, so glass blurs one continuous
   /// area; and casting one shadow, which stays out of both.
-  final SurfaceArrow? arrow;
+  final UnaSurfaceArrow? arrow;
 
   /// The content of the surface.
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final foreground = theme.colorScheme.popoverForeground;
 
     final content = Padding(
@@ -314,7 +314,7 @@ class SurfacePainter extends StatelessWidget {
   /// the clip and the shadow.
   Widget _buildArrowed(
     BuildContext context,
-    SurfaceArrow arrow,
+    UnaSurfaceArrow arrow,
     Widget content,
   ) {
     final textDirection = Directionality.of(context);

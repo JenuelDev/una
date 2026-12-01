@@ -12,7 +12,7 @@ part 'phosphor_icon.g.theme.dart';
 /// it is short of the reference's.
 ///
 /// ```dart
-/// ThemeData(
+/// UnaThemeData(
 ///   // Hold the line at a 20-pixel icon's all the way down.
 ///   phosphorIconTheme: const PhosphorIconTheme(
 ///     referenceSize: 20,

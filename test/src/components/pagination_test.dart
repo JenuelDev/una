@@ -15,7 +15,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       wrap(
-        const Pagination(
+        const UnaPagination(
           page: 2,
           pageCount: 5,
           showEdges: false,
@@ -45,24 +45,24 @@ void main() {
     expect(tester.getTopLeft(find.text('Next')), nextBefore);
   });
 
-  group('Pagination.buildPageWindow', () {
+  group('UnaPagination.buildPageWindow', () {
     test('returns every page when they all fit', () {
       expect(
-        Pagination.buildPageWindow(page: 1, pageCount: 5),
+        UnaPagination.buildPageWindow(page: 1, pageCount: 5),
         [1, 2, 3, 4, 5],
       );
     });
 
     test('inserts an ellipsis for a skipped run', () {
       expect(
-        Pagination.buildPageWindow(page: 1, pageCount: 20),
+        UnaPagination.buildPageWindow(page: 1, pageCount: 20),
         [1, 2, null, 20],
       );
     });
 
     test('windows around the current page', () {
       expect(
-        Pagination.buildPageWindow(page: 10, pageCount: 20),
+        UnaPagination.buildPageWindow(page: 10, pageCount: 20),
         [1, null, 9, 10, 11, null, 20],
       );
     });
@@ -71,17 +71,17 @@ void main() {
       // A gap of exactly one page would make the ellipsis longer than the
       // number it replaces.
       expect(
-        Pagination.buildPageWindow(page: 4, pageCount: 7),
+        UnaPagination.buildPageWindow(page: 4, pageCount: 7),
         [1, 2, 3, 4, 5, 6, 7],
       );
     });
 
     test('handles the degenerate cases', () {
-      expect(Pagination.buildPageWindow(page: 1, pageCount: 0), isEmpty);
-      expect(Pagination.buildPageWindow(page: 1, pageCount: 1), [1]);
+      expect(UnaPagination.buildPageWindow(page: 1, pageCount: 0), isEmpty);
+      expect(UnaPagination.buildPageWindow(page: 1, pageCount: 1), [1]);
       // An out-of-range page is clamped rather than throwing.
       expect(
-        Pagination.buildPageWindow(page: 99, pageCount: 3),
+        UnaPagination.buildPageWindow(page: 99, pageCount: 3),
         [1, 2, 3],
       );
     });
@@ -94,7 +94,7 @@ void main() {
       final visited = <int>[];
       await tester.pumpWidget(
         wrap(
-          Pagination(
+          UnaPagination(
             page: 5,
             pageCount: 20,
             onPageChanged: visited.add,
@@ -115,7 +115,7 @@ void main() {
       final visited = <int>[];
       await tester.pumpWidget(
         wrap(
-          Pagination(page: 1, pageCount: 5, onPageChanged: visited.add),
+          UnaPagination(page: 1, pageCount: 5, onPageChanged: visited.add),
         ),
       );
 
@@ -128,7 +128,7 @@ void main() {
       final visited = <int>[];
       await tester.pumpWidget(
         wrap(
-          Pagination(page: 1, pageCount: 5, onPageChanged: visited.add),
+          UnaPagination(page: 1, pageCount: 5, onPageChanged: visited.add),
         ),
       );
 
@@ -153,7 +153,7 @@ class _PaginationHarnessState extends State<_PaginationHarness> {
 
   @override
   Widget build(BuildContext context) {
-    return Pagination(
+    return UnaPagination(
       page: page,
       pageCount: 5,
       onPageChanged: (value) => setState(() => page = value),

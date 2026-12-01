@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
 void main() {
-  group('ColorScheme.merge', () {
+  group('UnaColorScheme.merge', () {
     test('merge with null returns this', () {
       const scheme = GraphiteColorScheme.light();
       final result = scheme.merge(null);
@@ -66,7 +66,7 @@ void main() {
       final base = const GraphiteColorScheme.light().copyWith(
         custom: const {'brand': Color(0xFF000000)},
       );
-      const other = ColorScheme(
+      const other = UnaColorScheme(
         canMerge: false,
         background: Color(0xFF111111),
         foreground: Color(0xFF222222),
@@ -98,14 +98,14 @@ void main() {
     });
   });
 
-  group('ThemeData.merge', () {
+  group('UnaThemeData.merge', () {
     test('merges colorScheme custom maps', () {
-      final base = ThemeData(
+      final base = UnaThemeData(
         colorScheme: const GraphiteColorScheme.light().copyWith(
           custom: const {'brand': Color(0xFF000000)},
         ),
       );
-      final other = ThemeData(
+      final other = UnaThemeData(
         colorScheme: const GraphiteColorScheme.light().copyWith(
           custom: const {'accent': Color(0xFFFFFFFF)},
         ),
@@ -123,13 +123,13 @@ void main() {
     });
 
     test('non-mergeable colorScheme replaces rather than merges', () {
-      final base = ThemeData(
+      final base = UnaThemeData(
         colorScheme: const GraphiteColorScheme.light().copyWith(
           custom: const {'brand': Color(0xFF000000)},
         ),
       );
-      final other = ThemeData(
-        colorScheme: const ColorScheme(
+      final other = UnaThemeData(
+        colorScheme: const UnaColorScheme(
           canMerge: false,
           background: Color(0xFF111111),
           foreground: Color(0xFF222222),

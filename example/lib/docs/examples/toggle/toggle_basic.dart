@@ -18,13 +18,13 @@ class _ToggleBasicExampleState extends State<ToggleBasicExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 8,
       children: [
-        Toggle(
+        UnaToggle(
           value: bold,
           semanticLabel: 'Bold',
           onChanged: (value) => setState(() => bold = value),
           child: const PhosphorIcon(PhosphorIconsRegular.textB),
         ),
-        Toggle(
+        UnaToggle(
           value: underline,
           leading: const PhosphorIcon(PhosphorIconsRegular.textUnderline),
           onChanged: (value) => setState(() => underline = value),

@@ -1,6 +1,6 @@
 # Autocomplete
 
-A text field that suggests completions under itself as the user types. The text stays free; where the value has to be one of a list, use `Select.withSearch`. The focus never leaves the field. Arrow keys move a highlight, Enter takes it and Escape closes the list.
+A text field that suggests completions under itself as the user types. The text stays free; where the value has to be one of a list, use `UnaSelect.withSearch`. The focus never leaves the field. Arrow keys move a highlight, Enter takes it and Escape closes the list.
 
 ## Default
 
@@ -34,7 +34,7 @@ class _AutocompleteBasicExampleState extends State<AutocompleteBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
@@ -42,7 +42,7 @@ class _AutocompleteBasicExampleState extends State<AutocompleteBasicExample> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             placeholder: const Text('City'),
             clearable: true,
             // Asked on every change. Arrow keys walk the list, Enter takes
@@ -99,12 +99,12 @@ class AutocompleteAsyncExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     const padding = EdgeInsets.all(8);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: Autocomplete<String>(
+      child: UnaAutocomplete<String>(
         placeholder: const Text('Search packages'),
         leading: PhosphorIcon(
           PhosphorIconsRegular.package,
@@ -118,7 +118,7 @@ class AutocompleteAsyncExample extends StatelessWidget {
         loadingBuilder: (context) => Padding(
           padding: padding,
           child: const Row(
-            children: [Spinner(size: 14), Gap.sm(), Text('Searching…')],
+            children: [UnaSpinner(size: 14), Gap.sm(), Text('Searching…')],
           ),
         ),
         emptyBuilder: (context) => Padding(
@@ -153,11 +153,11 @@ class AutocompleteCustomExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: Autocomplete<Person>(
+      child: UnaAutocomplete<Person>(
         placeholder: const Text('Invite someone'),
         // Asks as soon as the field has the focus, before anything is
         // typed, and highlights the first row so Enter takes it.

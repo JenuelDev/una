@@ -103,11 +103,11 @@ void main() {
 
     testWidgets('$name: the first and the second entrance of a popover take '
         'the same time', (tester) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(
+          theme: UnaThemeData(
             style: StyleTokens.crisp,
             // Reduced, the entrance is a fade over `fast` on `standard`:
             // one second, linear, and done by six tenths of the way.
@@ -119,7 +119,7 @@ void main() {
                 .reduce(),
           ),
           home: Center(
-            child: Popover(
+            child: UnaPopover(
               controller: controller,
               anchor: anchor,
               builder: (context) => const Text('Content'),

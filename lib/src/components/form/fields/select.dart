@@ -8,17 +8,17 @@ import 'package:una/src/raw_components/portal.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// A single-choice [Select] that takes part in a `UnaForm`, with a
+/// A single-choice [UnaSelect] that takes part in a `UnaForm`, with a
 /// label, a description and validation.
 ///
-/// For a field that holds several values, use [SelectMultipleFormField].
-class SelectFormField<T> extends UnaFormField<T> {
-  /// Creates a select form field, like [Select.new].
+/// For a field that holds several values, use [UnaSelectMultipleFormField].
+class UnaSelectFormField<T> extends UnaFormField<T> {
+  /// Creates a select form field, like [UnaSelect.new].
   ///
-  /// [variant] is [SelectVariant.primary], the default, or
-  /// [SelectVariant.search]; [SelectFormField.withSearch] is the shortcut for
-  /// the second.
-  SelectFormField({
+  /// [variant] is [UnaSelectVariant.primary], the default, or
+  /// [UnaSelectVariant.search]; [UnaSelectFormField.withSearch] is the shortcut
+  /// for the second.
+  UnaSelectFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -37,119 +37,121 @@ class SelectFormField<T> extends UnaFormField<T> {
     super.validator,
     super.forceErrorText,
 
-    /// {@macro Select.variant}
-    SelectVariant variant = SelectVariant.primary,
+    /// {@macro UnaSelect.variant}
+    UnaSelectVariant variant = UnaSelectVariant.primary,
 
-    /// {@macro Select.selectedOptionBuilder}
-    SelectedOptionBuilder<T>? selectedOptionBuilder,
+    /// {@macro UnaSelect.selectedOptionBuilder}
+    UnaSelectedOptionBuilder<T>? selectedOptionBuilder,
 
-    /// {@macro Select.options}
+    /// {@macro UnaSelect.options}
     Iterable<Widget>? options,
 
-    /// The builder for the options of the [Select].
+    /// The builder for the options of the [UnaSelect].
     Widget? Function(BuildContext, int)? optionsBuilder,
 
-    /// {@macro Select.onSearchChanged}
+    /// {@macro UnaSelect.onSearchChanged}
     ValueChanged<String>? onSearchChanged,
 
-    /// {@macro Select.placeholder}
+    /// {@macro UnaSelect.placeholder}
     Widget? placeholder,
 
-    /// {@macro Select.closeOnTapOutside}
+    /// {@macro UnaSelect.closeOnTapOutside}
     bool closeOnTapOutside = true,
 
-    /// {@macro Select.minWidth}
+    /// {@macro UnaSelect.minWidth}
     double? minWidth,
 
-    /// {@macro Select.maxWidth}
+    /// {@macro UnaSelect.maxWidth}
     double? maxWidth,
 
-    /// {@macro Select.maxHeight}
+    /// {@macro UnaSelect.maxHeight}
     double? maxHeight,
 
-    /// {@macro Select.decoration}
+    /// {@macro UnaSelect.decoration}
     UnaDecoration? decoration,
 
-    /// {@macro Select.trailing}
+    /// {@macro UnaSelect.trailing}
     Widget? trailing,
 
-    /// {@macro Select.padding}
+    /// {@macro UnaSelect.padding}
     EdgeInsetsGeometry? padding,
 
-    /// {@macro Select.optionsPadding}
+    /// {@macro UnaSelect.optionsPadding}
     EdgeInsetsGeometry? optionsPadding,
 
-    /// {@macro Select.scrollController}
+    /// {@macro UnaSelect.scrollController}
     ScrollController? scrollController,
 
-    /// {@macro Select.anchor}
+    /// {@macro UnaSelect.anchor}
     AnchorBase? anchor,
 
-    /// {@macro Popover.filter}
+    /// {@macro UnaPopover.filter}
     ImageFilter? filter,
 
-    /// {@macro Select.searchDivider}
+    /// {@macro UnaSelect.searchDivider}
     Widget? searchDivider,
 
-    /// {@macro Select.searchInputLeading}
+    /// {@macro UnaSelect.searchInputLeading}
     Widget? searchInputLeading,
 
-    /// {@macro Select.searchPlaceholder}
+    /// {@macro UnaSelect.searchPlaceholder}
     Widget? searchPlaceholder,
 
-    /// {@macro Select.searchPadding}
+    /// {@macro UnaSelect.searchPadding}
     EdgeInsetsGeometry? searchPadding,
 
-    /// {@macro Select.search}
+    /// {@macro UnaSelect.search}
     Widget? search,
 
-    /// {@macro Select.clearSearchOnClose}
+    /// {@macro UnaSelect.clearSearchOnClose}
     bool? clearSearchOnClose,
 
-    /// {@macro Select.controller}
-    PopoverController? controller,
+    /// {@macro UnaSelect.controller}
+    UnaPopoverController? controller,
 
-    /// {@macro Select.header}
+    /// {@macro UnaSelect.header}
     Widget? header,
 
-    /// {@macro Select.footer}
+    /// {@macro UnaSelect.footer}
     Widget? footer,
 
-    /// {@macro Select.allowDeselection}
+    /// {@macro UnaSelect.allowDeselection}
     bool allowDeselection = false,
 
-    /// {@macro Select.closeOnSelect}
+    /// {@macro UnaSelect.closeOnSelect}
     bool closeOnSelect = true,
 
-    /// {@macro Select.itemCount}
+    /// {@macro UnaSelect.itemCount}
     int? itemCount,
 
-    /// {@macro Select.shrinkWrap}
+    /// {@macro UnaSelect.shrinkWrap}
     bool? shrinkWrap,
 
-    /// {@macro Select.ensureSelectedVisible}
+    /// {@macro UnaSelect.ensureSelectedVisible}
     bool? ensureSelectedVisible,
 
-    /// {@macro Select.searchFocusNode}
+    /// {@macro UnaSelect.searchFocusNode}
     FocusNode? searchFocusNode,
 
-    /// {@macro Select.onSearchSubmitted}
+    /// {@macro UnaSelect.onSearchSubmitted}
     ValueChanged<String>? onSearchSubmitted,
 
-    /// {@macro Select.onTap}
+    /// {@macro UnaSelect.onTap}
     VoidCallback? onTap,
   }) : assert(
-         variant == SelectVariant.primary || variant == SelectVariant.search,
-         '''The variant is not supported. Use primary or search or use SelectMultipleFormField instead.''',
+         variant == UnaSelectVariant.primary ||
+             variant == UnaSelectVariant.search,
+         '''The variant is not supported. Use primary or search or use UnaSelectMultipleFormField instead.''',
        ),
        super(
          decorationBuilder: (context) =>
-             (Theme.of(context).selectTheme.decoration ?? const UnaDecoration())
+             (UnaTheme.of(context).selectTheme.decoration ??
+                     const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _SelectFormFieldState<T>;
 
-           return Select<T>(
+           return UnaSelect<T>(
              variant: variant,
              options: options,
              optionsBuilder: optionsBuilder,
@@ -193,8 +195,8 @@ class SelectFormField<T> extends UnaFormField<T> {
        );
 
   /// Creates a select form field with a search input, like
-  /// [Select.withSearch].
-  SelectFormField.withSearch({
+  /// [UnaSelect.withSearch].
+  UnaSelectFormField.withSearch({
     super.id,
     super.key,
     super.onSaved,
@@ -212,10 +214,10 @@ class SelectFormField<T> extends UnaFormField<T> {
     super.initialValue,
     super.focusNode,
     super.validator,
-    SelectedOptionBuilder<T>? selectedOptionBuilder,
+    UnaSelectedOptionBuilder<T>? selectedOptionBuilder,
     Iterable<Widget>? options,
 
-    /// The builder for the options of the [Select].
+    /// The builder for the options of the [UnaSelect].
     Widget? Function(BuildContext, int)? optionsBuilder,
     ValueChanged<String>? onSearchChanged,
     Widget? placeholder,
@@ -230,7 +232,7 @@ class SelectFormField<T> extends UnaFormField<T> {
     ScrollController? scrollController,
     AnchorBase? anchor,
 
-    /// {@macro Popover.filter}
+    /// {@macro UnaPopover.filter}
     ImageFilter? filter,
     Widget? searchDivider,
     Widget? searchInputLeading,
@@ -238,41 +240,42 @@ class SelectFormField<T> extends UnaFormField<T> {
     EdgeInsetsGeometry? searchPadding,
     Widget? search,
     bool? clearSearchOnClose,
-    PopoverController? controller,
+    UnaPopoverController? controller,
 
-    /// {@macro Select.header}
+    /// {@macro UnaSelect.header}
     Widget? header,
 
-    /// {@macro Select.footer}
+    /// {@macro UnaSelect.footer}
     Widget? footer,
     bool allowDeselection = false,
     bool closeOnSelect = true,
 
-    /// {@macro Select.itemCount}
+    /// {@macro UnaSelect.itemCount}
     int? itemCount,
 
-    /// {@macro Select.shrinkWrap}
+    /// {@macro UnaSelect.shrinkWrap}
     bool? shrinkWrap,
 
-    /// {@macro Select.ensureSelectedVisible}
+    /// {@macro UnaSelect.ensureSelectedVisible}
     bool? ensureSelectedVisible,
 
-    /// {@macro Select.searchFocusNode}
+    /// {@macro UnaSelect.searchFocusNode}
     FocusNode? searchFocusNode,
 
-    /// {@macro Select.onSearchSubmitted}
+    /// {@macro UnaSelect.onSearchSubmitted}
     ValueChanged<String>? onSearchSubmitted,
 
-    /// {@macro Select.onTap}
+    /// {@macro UnaSelect.onTap}
     VoidCallback? onTap,
   }) : super(
          decorationBuilder: (context) =>
-             (Theme.of(context).selectTheme.decoration ?? const UnaDecoration())
+             (UnaTheme.of(context).selectTheme.decoration ??
+                     const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _SelectFormFieldState<T>;
 
-           return Select<T>.withSearch(
+           return UnaSelect<T>.withSearch(
              options: options,
              allowDeselection: allowDeselection,
              optionsBuilder: optionsBuilder,
@@ -315,24 +318,24 @@ class SelectFormField<T> extends UnaFormField<T> {
        );
 
   @override
-  UnaFormFieldState<SelectFormField<T>, T> createState() =>
+  UnaFormFieldState<UnaSelectFormField<T>, T> createState() =>
       _SelectFormFieldState<T>();
 }
 
-/// The state of a [SelectFormField].
+/// The state of a [UnaSelectFormField].
 class _SelectFormFieldState<T>
-    extends UnaFormFieldState<SelectFormField<T>, T> {}
+    extends UnaFormFieldState<UnaSelectFormField<T>, T> {}
 
-/// A multiple-choice [Select] that takes part in a `UnaForm`, with a
+/// A multiple-choice [UnaSelect] that takes part in a `UnaForm`, with a
 /// label, a description and validation. Its value is the set of selected
 /// options.
-class SelectMultipleFormField<T> extends UnaFormField<Set<T>> {
-  /// Creates a multiple select form field, like [Select.multiple].
+class UnaSelectMultipleFormField<T> extends UnaFormField<Set<T>> {
+  /// Creates a multiple select form field, like [UnaSelect.multiple].
   ///
-  /// [variant] is [SelectVariant.multiple], the default, or
-  /// [SelectVariant.multipleWithSearch];
-  /// [SelectMultipleFormField.withSearch] is the shortcut for the second.
-  SelectMultipleFormField({
+  /// [variant] is [UnaSelectVariant.multiple], the default, or
+  /// [UnaSelectVariant.multipleWithSearch];
+  /// [UnaSelectMultipleFormField.withSearch] is the shortcut for the second.
+  UnaSelectMultipleFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -351,114 +354,115 @@ class SelectMultipleFormField<T> extends UnaFormField<Set<T>> {
     super.validator,
     super.forceErrorText,
 
-    /// {@macro Select.variant}
-    SelectVariant variant = SelectVariant.multiple,
+    /// {@macro UnaSelect.variant}
+    UnaSelectVariant variant = UnaSelectVariant.multiple,
 
-    /// {@macro Select.selectedOptionsBuilder}
-    SelectedOptionBuilder<List<T>>? selectedOptionsBuilder,
+    /// {@macro UnaSelect.selectedOptionsBuilder}
+    UnaSelectedOptionBuilder<List<T>>? selectedOptionsBuilder,
 
-    /// {@macro Select.options}
+    /// {@macro UnaSelect.options}
     Iterable<Widget>? options,
 
-    /// The builder for the options of the [Select].
+    /// The builder for the options of the [UnaSelect].
     Widget? Function(BuildContext, int)? optionsBuilder,
 
-    /// {@macro Select.onSearchChanged}
+    /// {@macro UnaSelect.onSearchChanged}
     ValueChanged<String>? onSearchChanged,
 
-    /// {@macro Select.placeholder}
+    /// {@macro UnaSelect.placeholder}
     Widget? placeholder,
 
-    /// {@macro Select.closeOnTapOutside}
+    /// {@macro UnaSelect.closeOnTapOutside}
     bool closeOnTapOutside = true,
 
-    /// {@macro Select.minWidth}
+    /// {@macro UnaSelect.minWidth}
     double? minWidth,
 
-    /// {@macro Select.maxWidth}
+    /// {@macro UnaSelect.maxWidth}
     double? maxWidth,
 
-    /// {@macro Select.maxHeight}
+    /// {@macro UnaSelect.maxHeight}
     double? maxHeight,
 
-    /// {@macro Select.decoration}
+    /// {@macro UnaSelect.decoration}
     UnaDecoration? decoration,
 
-    /// {@macro Select.trailing}
+    /// {@macro UnaSelect.trailing}
     Widget? trailing,
 
-    /// {@macro Select.padding}
+    /// {@macro UnaSelect.padding}
     EdgeInsetsGeometry? padding,
 
-    /// {@macro Select.optionsPadding}
+    /// {@macro UnaSelect.optionsPadding}
     EdgeInsetsGeometry? optionsPadding,
 
-    /// {@macro Select.scrollController}
+    /// {@macro UnaSelect.scrollController}
     ScrollController? scrollController,
 
-    /// {@macro Select.anchor}
+    /// {@macro UnaSelect.anchor}
     AnchorBase? anchor,
 
-    /// {@macro Popover.filter}
+    /// {@macro UnaPopover.filter}
     ImageFilter? filter,
 
-    /// {@macro Select.searchDivider}
+    /// {@macro UnaSelect.searchDivider}
     Widget? searchDivider,
 
-    /// {@macro Select.searchInputLeading}
+    /// {@macro UnaSelect.searchInputLeading}
     Widget? searchInputLeading,
 
-    /// {@macro Select.searchPlaceholder}
+    /// {@macro UnaSelect.searchPlaceholder}
     Widget? searchPlaceholder,
 
-    /// {@macro Select.searchPadding}
+    /// {@macro UnaSelect.searchPadding}
     EdgeInsetsGeometry? searchPadding,
 
-    /// {@macro Select.search}
+    /// {@macro UnaSelect.search}
     Widget? search,
 
-    /// {@macro Select.clearSearchOnClose}
+    /// {@macro UnaSelect.clearSearchOnClose}
     bool? clearSearchOnClose,
 
-    /// {@macro Select.controller}
-    PopoverController? controller,
+    /// {@macro UnaSelect.controller}
+    UnaPopoverController? controller,
 
-    /// {@macro Select.header}
+    /// {@macro UnaSelect.header}
     Widget? header,
 
-    /// {@macro Select.footer}
+    /// {@macro UnaSelect.footer}
     Widget? footer,
 
-    /// {@macro Select.allowDeselection}
+    /// {@macro UnaSelect.allowDeselection}
     bool allowDeselection = true,
 
-    /// {@macro Select.closeOnSelect}
+    /// {@macro UnaSelect.closeOnSelect}
     bool closeOnSelect = true,
 
-    /// {@macro Select.ensureSelectedVisible}
+    /// {@macro UnaSelect.ensureSelectedVisible}
     bool? ensureSelectedVisible,
 
-    /// {@macro Select.searchFocusNode}
+    /// {@macro UnaSelect.searchFocusNode}
     FocusNode? searchFocusNode,
 
-    /// {@macro Select.onSearchSubmitted}
+    /// {@macro UnaSelect.onSearchSubmitted}
     ValueChanged<String>? onSearchSubmitted,
 
-    /// {@macro Select.onTap}
+    /// {@macro UnaSelect.onTap}
     VoidCallback? onTap,
   }) : assert(
-         variant == SelectVariant.multiple ||
-             variant == SelectVariant.multipleWithSearch,
-         '''The variant is not supported. Use multiple or multipleWithSearch or use SelectFormField instead.''',
+         variant == UnaSelectVariant.multiple ||
+             variant == UnaSelectVariant.multipleWithSearch,
+         '''The variant is not supported. Use multiple or multipleWithSearch or use UnaSelectFormField instead.''',
        ),
        super(
          decorationBuilder: (context) =>
-             (Theme.of(context).selectTheme.decoration ?? const UnaDecoration())
+             (UnaTheme.of(context).selectTheme.decoration ??
+                     const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _SelectMultipleFormFieldState<T>;
 
-           return Select<T>.multiple(
+           return UnaSelect<T>.multiple(
              variant: variant,
              options: options,
              optionsBuilder: optionsBuilder,
@@ -500,8 +504,8 @@ class SelectMultipleFormField<T> extends UnaFormField<Set<T>> {
        );
 
   /// Creates a multiple select form field with a search input, like
-  /// [Select.multipleWithSearch].
-  SelectMultipleFormField.withSearch({
+  /// [UnaSelect.multipleWithSearch].
+  UnaSelectMultipleFormField.withSearch({
     super.id,
     super.key,
     super.onSaved,
@@ -519,10 +523,10 @@ class SelectMultipleFormField<T> extends UnaFormField<Set<T>> {
     super.focusNode,
     super.validator,
     super.forceErrorText,
-    SelectedOptionBuilder<List<T>>? selectedOptionsBuilder,
+    UnaSelectedOptionBuilder<List<T>>? selectedOptionsBuilder,
     Iterable<Widget>? options,
 
-    /// The builder for the options of the [Select].
+    /// The builder for the options of the [UnaSelect].
     Widget? Function(BuildContext, int)? optionsBuilder,
     ValueChanged<String>? onSearchChanged,
     Widget? placeholder,
@@ -537,7 +541,7 @@ class SelectMultipleFormField<T> extends UnaFormField<Set<T>> {
     ScrollController? scrollController,
     AnchorBase? anchor,
 
-    /// {@macro Popover.filter}
+    /// {@macro UnaPopover.filter}
     ImageFilter? filter,
     Widget? searchDivider,
     Widget? searchInputLeading,
@@ -545,37 +549,38 @@ class SelectMultipleFormField<T> extends UnaFormField<Set<T>> {
     EdgeInsetsGeometry? searchPadding,
     Widget? search,
     bool? clearSearchOnClose,
-    PopoverController? controller,
+    UnaPopoverController? controller,
 
-    /// {@macro Select.header}
+    /// {@macro UnaSelect.header}
     Widget? header,
 
-    /// {@macro Select.footer}
+    /// {@macro UnaSelect.footer}
     Widget? footer,
     bool closeOnSelect = true,
 
-    /// {@macro Select.allowDeselection}
+    /// {@macro UnaSelect.allowDeselection}
     bool allowDeselection = true,
 
-    /// {@macro Select.ensureSelectedVisible}
+    /// {@macro UnaSelect.ensureSelectedVisible}
     bool? ensureSelectedVisible,
 
-    /// {@macro Select.searchFocusNode}
+    /// {@macro UnaSelect.searchFocusNode}
     FocusNode? searchFocusNode,
 
-    /// {@macro Select.onSearchSubmitted}
+    /// {@macro UnaSelect.onSearchSubmitted}
     ValueChanged<String>? onSearchSubmitted,
 
-    /// {@macro Select.onTap}
+    /// {@macro UnaSelect.onTap}
     VoidCallback? onTap,
   }) : super(
          decorationBuilder: (context) =>
-             (Theme.of(context).selectTheme.decoration ?? const UnaDecoration())
+             (UnaTheme.of(context).selectTheme.decoration ??
+                     const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _SelectMultipleFormFieldState<T>;
 
-           return Select<T>.multipleWithSearch(
+           return UnaSelect<T>.multipleWithSearch(
              options: options,
              optionsBuilder: optionsBuilder,
              selectedOptionsBuilder: selectedOptionsBuilder,
@@ -616,10 +621,10 @@ class SelectMultipleFormField<T> extends UnaFormField<Set<T>> {
        );
 
   @override
-  UnaFormFieldState<SelectMultipleFormField<T>, Set<T>> createState() =>
+  UnaFormFieldState<UnaSelectMultipleFormField<T>, Set<T>> createState() =>
       _SelectMultipleFormFieldState<T>();
 }
 
-/// The state of a [SelectMultipleFormField].
+/// The state of a [UnaSelectMultipleFormField].
 class _SelectMultipleFormFieldState<T>
-    extends UnaFormFieldState<SelectMultipleFormField<T>, Set<T>> {}
+    extends UnaFormFieldState<UnaSelectMultipleFormField<T>, Set<T>> {}

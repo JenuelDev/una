@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// The same bar with `TabBarVariant.segmented`: a filled strip and a raised
+/// The same bar with `UnaTabBarVariant.segmented`: a filled strip and a raised
 /// pill. A tab takes a `leading` and a `trailing` widget, and can be
 /// disabled.
 class TabBarSegmentedExample extends StatefulWidget {
@@ -16,28 +16,28 @@ class _TabBarSegmentedExampleState extends State<TabBarSegmentedExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: theme.layoutTheme.gap(GapSize.lg),
       children: [
-        TabBar<String>(
-          variant: TabBarVariant.segmented,
+        UnaTabBar<String>(
+          variant: UnaTabBarVariant.segmented,
           value: folder,
           onChanged: (value) => setState(() => folder = value),
           tabs: const [
-            Tab(
+            UnaTab(
               value: 'inbox',
               leading: PhosphorIcon(PhosphorIconsRegular.tray),
-              trailing: IndicatorBadge(count: 4),
+              trailing: UnaIndicatorBadge(count: 4),
               child: Text('Inbox'),
             ),
-            Tab(
+            UnaTab(
               value: 'drafts',
               leading: PhosphorIcon(PhosphorIconsRegular.notePencil),
               child: Text('Drafts'),
             ),
-            Tab(
+            UnaTab(
               value: 'archive',
               leading: PhosphorIcon(PhosphorIconsRegular.archive),
               enabled: false,

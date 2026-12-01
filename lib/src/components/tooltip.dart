@@ -19,7 +19,7 @@ import 'package:una/src/utils/mouse_area.dart';
 import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/shadow.dart';
 
-/// {@template Tooltip}
+/// {@template UnaTooltip}
 /// A widget that displays a tooltip on hover or focus, styled to match the
 /// Shadcn UI design system.
 ///
@@ -36,9 +36,9 @@ import 'package:una/src/utils/shadow.dart';
 /// tokens (`Motion.of`), and only fades in when it takes over from the
 /// tooltip of a neighbouring trigger.
 /// {@endtemplate}
-class Tooltip extends StatefulWidget {
-  /// {@macro Tooltip}
-  const Tooltip({
+class UnaTooltip extends StatefulWidget {
+  /// {@macro UnaTooltip}
+  const UnaTooltip({
     super.key,
     required this.child,
     required this.builder,
@@ -56,21 +56,21 @@ class Tooltip extends StatefulWidget {
     this.filter,
   });
 
-  /// {@template Tooltip.builder}
+  /// {@template UnaTooltip.builder}
   /// The builder function that creates the tooltip content widget.
   ///
   /// Called with the [BuildContext] to build the tooltip's content.
   /// {@endtemplate}
   final WidgetBuilder builder;
 
-  /// {@template Tooltip.child}
+  /// {@template UnaTooltip.child}
   /// The child widget that triggers the tooltip when hovered or focused.
   ///
   /// This is the widget that the tooltip is attached to.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@template Tooltip.focusNode}
+  /// {@template UnaTooltip.focusNode}
   /// A focus node whose focus shows the tooltip, however it got it.
   ///
   /// Not needed for the child: the keyboard focus reaching the child or
@@ -80,7 +80,7 @@ class Tooltip extends StatefulWidget {
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template Tooltip.semanticMessage}
+  /// {@template UnaTooltip.semanticMessage}
   /// What the tooltip says, for a screen reader: the child is announced
   /// with it as its tooltip.
   ///
@@ -91,7 +91,7 @@ class Tooltip extends StatefulWidget {
   /// {@endtemplate}
   final String? semanticMessage;
 
-  /// {@template Tooltip.waitDuration}
+  /// {@template UnaTooltip.waitDuration}
   /// The length of time that a pointer must hover over a tooltip's widget
   /// before the tooltip will be shown.
   ///
@@ -101,7 +101,7 @@ class Tooltip extends StatefulWidget {
   /// {@endtemplate}
   final Duration? waitDuration;
 
-  /// {@template Tooltip.showDuration}
+  /// {@template UnaTooltip.showDuration}
   /// The length of time that the tooltip will be shown after a mouse pointer
   /// exits the widget.
   ///
@@ -109,21 +109,21 @@ class Tooltip extends StatefulWidget {
   /// {@endtemplate}
   final Duration? showDuration;
 
-  /// {@template Tooltip.padding}
+  /// {@template UnaTooltip.padding}
   /// The padding of the tooltip content.
   ///
   /// Defaults to `EdgeInsets.symmetric(horizontal: 12, vertical: 6)`.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Tooltip.decoration}
+  /// {@template UnaTooltip.decoration}
   /// The decoration of the tooltip.
   ///
   /// Defines the visual appearance of the tooltip's container.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Tooltip.anchor}
+  /// {@template UnaTooltip.anchor}
   /// The anchor position of the tooltip relative to its child.
   ///
   /// Defaults to
@@ -137,28 +137,28 @@ class Tooltip extends StatefulWidget {
   /// {@endtemplate}
   final AnchorBase? anchor;
 
-  /// {@template Tooltip.controller}
-  /// The controller that manages the visibility of the [Tooltip].
+  /// {@template UnaTooltip.controller}
+  /// The controller that manages the visibility of the [UnaTooltip].
   ///
   /// Allows programmatic control over showing and hiding the tooltip. If null,
-  /// a default [PopoverController] is created internally.
+  /// a default [UnaPopoverController] is created internally.
   /// {@endtemplate}
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
-  /// {@template Tooltip.longPressDuration}
+  /// {@template UnaTooltip.longPressDuration}
   /// How long a finger or a pen has to rest on the child before the tooltip
   /// shows, the platform's long-press time by default. It is read when the
   /// tooltip is first built.
   /// {@endtemplate}
   final Duration? longPressDuration;
 
-  /// {@template Tooltip.showArrow}
+  /// {@template UnaTooltip.showArrow}
   /// Whether the tooltip draws the arrow pointing at its trigger, defaults
   /// to true.
   /// {@endtemplate}
   final bool? showArrow;
 
-  /// {@template Tooltip.arrowDirection}
+  /// {@template UnaTooltip.arrowDirection}
   /// The direction the arrow points, i.e. which edge of the tooltip it
   /// rides: [AxisDirection.down] puts it on the bottom edge.
   ///
@@ -168,7 +168,7 @@ class Tooltip extends StatefulWidget {
   /// {@endtemplate}
   final AxisDirection? arrowDirection;
 
-  /// {@template Tooltip.filter}
+  /// {@template UnaTooltip.filter}
   /// A filter applied to what is behind the tooltip, such as the blur of a
   /// glass bubble. The bubble and its arrow are filtered as one shape.
   /// Defaults to the theme's, which is null in a style with solid tooltips.
@@ -176,12 +176,13 @@ class Tooltip extends StatefulWidget {
   final ImageFilter? filter;
 
   @override
-  State<Tooltip> createState() => _TooltipState();
+  State<UnaTooltip> createState() => _TooltipState();
 }
 
-class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
+class _TooltipState extends State<UnaTooltip>
+    with SingleTickerProviderStateMixin {
   late final AnimationController animationController;
-  PopoverController? _controller;
+  UnaPopoverController? _controller;
 
   /// Whether the pointer is over the child or the bubble.
   bool hovered = false;
@@ -208,7 +209,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
     onDismiss: _dismiss,
   );
 
-  PopoverController get controller => widget.controller ?? _controller!;
+  UnaPopoverController get controller => widget.controller ?? _controller!;
 
   @override
   void initState() {
@@ -220,7 +221,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
       duration: const Duration(milliseconds: 300),
       reverseDuration: Duration.zero,
     );
-    if (widget.controller == null) _controller = PopoverController();
+    if (widget.controller == null) _controller = UnaPopoverController();
     widget.focusNode?.addListener(onFocusChange);
     controller.addListener(_onOpenChanged);
     // A controller that arrives open.
@@ -273,7 +274,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
   }
 
   /// Whether the trigger is in a part of the tree that is shown; see the
-  /// same field on `Popover`. A tooltip whose trigger was hidden — in an
+  /// same field on `UnaPopover`. A tooltip whose trigger was hidden — in an
   /// `IndexedStack` child that is not showing, an `Offstage` — would
   /// otherwise stay on screen over whatever replaced it.
   late final _stage = AnchorStage(
@@ -294,7 +295,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(Tooltip oldWidget) {
+  void didUpdateWidget(UnaTooltip oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.focusNode != oldWidget.focusNode) {
       oldWidget.focusNode?.removeListener(onFocusChange);
@@ -303,7 +304,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
     if (widget.controller != oldWidget.controller) {
       (oldWidget.controller ?? _controller)?.removeListener(_onOpenChanged);
       if (widget.controller == null) {
-        _controller ??= PopoverController();
+        _controller ??= UnaPopoverController();
       }
       controller.addListener(_onOpenChanged);
       _onOpenChanged();
@@ -407,7 +408,7 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final motion = Motion.of(context);
     final effectivePadding = widget.padding ?? theme.tooltipTheme.padding;
@@ -522,9 +523,9 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
                             height: 16 / 12,
                             color: theme.colorScheme.background,
                           ),
-                      child: Theme(
+                      child: UnaTheme(
                         data: contentTheme,
-                        // Through a Builder, so a custom [Tooltip.builder]
+                        // Through a Builder, so a custom [UnaTooltip.builder]
                         // sees the inverted text style and theme through
                         // its own context.
                         child: Builder(builder: widget.builder),
@@ -660,16 +661,16 @@ class _TooltipState extends State<Tooltip> with SingleTickerProviderStateMixin {
   }
 }
 
-final _contentThemes = Expando<ThemeData>();
+final _contentThemes = Expando<UnaThemeData>();
 
 /// [theme] as a tooltip's content sees it, with key caps inverted along
 /// with the surface.
 ///
-/// `ThemeData.copyWith` runs the theme factory again, so the result is kept
+/// `UnaThemeData.copyWith` runs the theme factory again, so the result is kept
 /// per theme: it is the same for every tooltip, and deriving it in the
 /// portal's builder paid for every component theme on each build of each
 /// open tooltip.
-ThemeData _contentThemeOf(ThemeData theme) {
+UnaThemeData _contentThemeOf(UnaThemeData theme) {
   return _contentThemes[theme] ??= theme.copyWith(
     kbdTheme: theme.kbdTheme.copyWith(
       backgroundColor: theme.colorScheme.background.withValues(

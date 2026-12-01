@@ -16,7 +16,7 @@ class PopoverBasicExample extends StatefulWidget {
 }
 
 class _PopoverBasicExampleState extends State<PopoverBasicExample> {
-  final controller = PopoverController();
+  final controller = UnaPopoverController();
 
   @override
   void dispose() {
@@ -26,8 +26,8 @@ class _PopoverBasicExampleState extends State<PopoverBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Popover(
+    final textTheme = UnaTheme.of(context).textTheme;
+    return UnaPopover(
       controller: controller,
       builder: (_) => SizedBox(
         width: 288,
@@ -44,14 +44,14 @@ class _PopoverBasicExampleState extends State<PopoverBasicExample> {
                   Expanded(child: Text(field.name)),
                   Expanded(
                     flex: 2,
-                    child: TextField(initialValue: field.initialValue),
+                    child: UnaTextField(initialValue: field.initialValue),
                   ),
                 ],
               ),
           ],
         ),
       ),
-      child: Button.outline(
+      child: UnaButton.outline(
         onPressed: controller.toggle,
         child: const Text('Open popover'),
       ),

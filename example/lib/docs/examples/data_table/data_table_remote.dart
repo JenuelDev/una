@@ -31,11 +31,11 @@ class _FakeServer {
 
   Timer? _timer;
 
-  Future<DataTablePage<Shipment>> fetch(DataTablePageRequest request) {
+  Future<UnaDataTablePage<Shipment>> fetch(UnaDataTablePageRequest request) {
     // A timer the example can cancel, not a `Future.delayed` that would
     // outlive it.
     _timer?.cancel();
-    final answer = Completer<DataTablePage<Shipment>>();
+    final answer = Completer<UnaDataTablePage<Shipment>>();
     _timer = Timer(const Duration(milliseconds: 700), () {
       var rows = _all.toList();
       final search = (request.query as String?)?.toLowerCase() ?? '';
@@ -53,7 +53,7 @@ class _FakeServer {
           rows.sort((a, b) => sign * a.weight.compareTo(b.weight));
       }
       answer.complete(
-        DataTablePage(
+        UnaDataTablePage(
           rows: rows.skip(request.offset).take(request.pageSize).toList(),
           // The total comes back with every page: it is what gives the
           // pager its last page.
@@ -79,7 +79,7 @@ class DataTableRemoteExample extends StatefulWidget {
 class _DataTableRemoteExampleState extends State<DataTableRemoteExample> {
   final _server = _FakeServer();
 
-  late final _controller = DataTableController<Shipment>.remote(
+  late final _controller = UnaDataTableController<Shipment>.remote(
     pageSize: 6,
     onPageRequested: _server.fetch,
   );
@@ -93,7 +93,7 @@ class _DataTableRemoteExampleState extends State<DataTableRemoteExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final rowHeight = theme.tableTheme.cellHeight ?? 48;
 
     return ConstrainedBox(
@@ -103,37 +103,37 @@ class _DataTableRemoteExampleState extends State<DataTableRemoteExample> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         gap: GapSize.md,
         children: [
-          SearchField(
+          UnaSearchField(
             placeholder: const Text('Search by city'),
             // Handed to the source with every request; back to page one.
             onChanged: (text) => _controller.query = text,
             onCleared: () => _controller.query = '',
           ),
-          Card(
-            style: CardTheme(
+          UnaCard(
+            style: UnaCardTheme(
               padding: EdgeInsets.zero,
               clipBehavior: Clip.antiAlias,
             ),
-            child: DataTable<Shipment>(
+            child: UnaDataTable<Shipment>(
               controller: _controller,
               // The header and six rows: the same while a page loads.
               height: rowHeight * 7,
               showPagination: false,
               columns: [
-                DataTableColumn(
+                UnaDataTableColumn(
                   id: 'id',
                   header: 'Shipment',
                   extent: const FixedTableSpanExtent(120),
                   cellBuilder: (context, shipment) => Text('#${shipment.id}'),
                 ),
-                DataTableColumn(
+                UnaDataTableColumn(
                   id: 'city',
                   header: 'Destination',
                   // No comparator: the source does the sorting.
                   sortable: true,
                   cellBuilder: (context, shipment) => Text(shipment.city),
                 ),
-                DataTableColumn(
+                UnaDataTableColumn(
                   id: 'weight',
                   header: 'Weight',
                   sortable: true,
@@ -159,7 +159,7 @@ class _DataTableRemoteExampleState extends State<DataTableRemoteExample> {
                     style: theme.textTheme.muted,
                   ),
                 ),
-                PaginationCompact(
+                UnaPaginationCompact(
                   page: _controller.page,
                   pageCount: _controller.pageCount,
                   onPageChanged: (page) => _controller.page = page,

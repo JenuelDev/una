@@ -8,10 +8,10 @@ class TooltipDisabledExample extends StatelessWidget {
   Widget build(BuildContext context) {
     // A disabled button absorbs pointer events, so a wrapper reports the
     // hover on its behalf.
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Text('This feature is currently unavailable'),
       child: UnaGestureDetector(
-        child: Button.outline(
+        child: UnaButton.outline(
           enabled: false,
           onPressed: () {},
           child: const Text('Disabled'),

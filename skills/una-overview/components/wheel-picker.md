@@ -1,6 +1,6 @@
 # Wheel Picker
 
-A wheel of rows, one of which rests under a lens, the way a phone chooses from a short, ordered list. It scrolls with momentum and settles on a row, ticks under a finger, moves a row per notch of a mouse wheel and follows the arrow keys. `TimePicker` and `DatePicker` open wheels in a sheet on a phone.
+A wheel of rows, one of which rests under a lens, the way a phone chooses from a short, ordered list. It scrolls with momentum and settles on a row, ticks under a finger, moves a row per notch of a mouse wheel and follows the arrow keys. `UnaTimePicker` and `UnaDatePicker` open wheels in a sheet on a phone.
 
 ## One wheel
 
@@ -36,17 +36,17 @@ class _WheelPickerBasicExampleState extends State<WheelPickerBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        WheelPicker<int>(
+        UnaWheelPicker<int>(
           semanticLabel: 'Remind me in',
           value: minutes,
           onChanged: (value) => setState(() => minutes = value),
           items: [
             for (final MapEntry(key: m, value: label) in _choices.entries)
-              WheelPickerItem(value: m, label: label),
+              UnaWheelPickerItem(value: m, label: label),
           ],
         ),
         const Gap.md(),
@@ -59,7 +59,7 @@ class _WheelPickerBasicExampleState extends State<WheelPickerBasicExample> {
 
 ## A group under one lens
 
-`WheelPickerGroup` draws the lens once across its children and gives its wheels one row height. A child that is not a wheel, such as a unit, is centred on the lens. `looping` makes a wheel go round.
+`UnaWheelPickerGroup` draws the lens once across its children and gives its wheels one row height. A child that is not a wheel, such as a unit, is centred on the lens. `looping` makes a wheel go round.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -78,8 +78,8 @@ class WheelPickerGroupExample extends StatefulWidget {
 class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
   Duration length = const Duration(minutes: 12, seconds: 30);
 
-  static List<WheelPickerItem<int>> _numbers(int count) => [
-    for (var i = 0; i < count; i++) WheelPickerItem(value: i, label: '$i'),
+  static List<UnaWheelPickerItem<int>> _numbers(int count) => [
+    for (var i = 0; i < count; i++) UnaWheelPickerItem(value: i, label: '$i'),
   ];
 
   void _set({int? hours, int? minutes, int? seconds}) {
@@ -94,10 +94,10 @@ class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
 
   @override
   Widget build(BuildContext context) {
-    final muted = Theme.of(context).textTheme.muted;
-    return WheelPickerGroup(
+    final muted = UnaTheme.of(context).textTheme.muted;
+    return UnaWheelPickerGroup(
       children: [
-        WheelPicker<int>(
+        UnaWheelPicker<int>(
           semanticLabel: 'Hours',
           alignment: AlignmentDirectional.centerEnd,
           value: length.inHours,
@@ -105,7 +105,7 @@ class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
           items: _numbers(24),
         ),
         Text('h', style: muted),
-        WheelPicker<int>(
+        UnaWheelPicker<int>(
           semanticLabel: 'Minutes',
           alignment: AlignmentDirectional.centerEnd,
           looping: true,
@@ -114,7 +114,7 @@ class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
           items: _numbers(60),
         ),
         Text('min', style: muted),
-        WheelPicker<int>(
+        UnaWheelPicker<int>(
           semanticLabel: 'Seconds',
           alignment: AlignmentDirectional.centerEnd,
           looping: true,
@@ -131,7 +131,7 @@ class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
 
 ## A long list
 
-`WheelPicker.builder` makes rows on demand; `indexOf` is the inverse of `itemBuilder`. A value set from outside is rolled to.
+`UnaWheelPicker.builder` makes rows on demand; `indexOf` is the inverse of `itemBuilder`. A value set from outside is rolled to.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -158,10 +158,10 @@ class _WheelPickerBuilderExampleState extends State<WheelPickerBuilderExample> {
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.lg,
       children: [
-        WheelPicker<int>.builder(
+        UnaWheelPicker<int>.builder(
           semanticLabel: 'Year',
           itemCount: 301,
-          itemBuilder: (index) => WheelPickerItem(
+          itemBuilder: (index) => UnaWheelPickerItem(
             value: _first + index,
             label: '${_first + index}',
           ),
@@ -169,7 +169,7 @@ class _WheelPickerBuilderExampleState extends State<WheelPickerBuilderExample> {
           value: year,
           onChanged: (value) => setState(() => year = value),
         ),
-        Button.outline(
+        UnaButton.outline(
           onPressed: () => setState(() => year = DateTime.now().year),
           child: const Text('This year'),
         ),
@@ -213,13 +213,13 @@ class _WheelPickerDisabledExampleState
 
   @override
   Widget build(BuildContext context) {
-    return WheelPicker<String>(
+    return UnaWheelPicker<String>(
       semanticLabel: 'Time slot',
       value: slot,
       onChanged: (value) => setState(() => slot = value),
       items: [
         for (final MapEntry(key: time, value: free) in _slots.entries)
-          WheelPickerItem(value: time, label: time, enabled: free),
+          UnaWheelPickerItem(value: time, label: time, enabled: free),
       ],
     );
   }

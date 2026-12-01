@@ -191,7 +191,7 @@ class ChartNumbers {
 
 /// The colour of the [index]th entry of a chart.
 @internal
-Color chartColor(ThemeData theme, ChartEntry entry, int index) {
+Color chartColor(UnaThemeData theme, UnaChartEntry entry, int index) {
   final color = entry.color;
   if (color != null) return color;
   final palette = theme.chartTheme.palette ?? theme.colorScheme.charts;
@@ -201,13 +201,13 @@ Color chartColor(ThemeData theme, ChartEntry entry, int index) {
 /// The line through [points], left to right in the order given, joined as
 /// [interpolation] says.
 ///
-/// [LineInterpolation.monotone] is d3's `curveMonotoneX` (Steffen's
+/// [UnaLineInterpolation.monotone] is d3's `curveMonotoneX` (Steffen's
 /// method): each piece stays between the values at its ends, so the curve
 /// never invents a peak or a dip the data does not have.
 @internal
 Path chartLinePath(
   List<Offset> points,
-  LineInterpolation interpolation, {
+  UnaLineInterpolation interpolation, {
   Path? into,
 }) {
   final path = into ?? Path();
@@ -215,11 +215,11 @@ Path chartLinePath(
   path.moveTo(points.first.dx, points.first.dy);
   if (points.length == 1) return path;
   switch (interpolation) {
-    case LineInterpolation.linear:
+    case UnaLineInterpolation.linear:
       for (final p in points.skip(1)) {
         path.lineTo(p.dx, p.dy);
       }
-    case LineInterpolation.step:
+    case UnaLineInterpolation.step:
       for (var i = 1; i < points.length; i++) {
         final a = points[i - 1];
         final b = points[i];
@@ -229,7 +229,7 @@ Path chartLinePath(
           ..lineTo(mid, b.dy)
           ..lineTo(b.dx, b.dy);
       }
-    case LineInterpolation.monotone:
+    case UnaLineInterpolation.monotone:
       final n = points.length;
       if (n == 2) {
         path.lineTo(points[1].dx, points[1].dy);
@@ -300,14 +300,14 @@ class ChartTooltip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final chart = theme.chartTheme;
     final swatch = chart.legendSwatchSize ?? 10;
     final caption = theme.textTheme.caption;
     final swatchRadius = BorderRadius.circular(
       math.min(swatch / 4, chart.barRadius ?? 2.5),
     );
-    return Surface(
+    return UnaSurface(
       padding: chart.tooltipPadding,
       decoration: chart.tooltipDecoration,
       child: ConstrainedBox(
@@ -364,7 +364,7 @@ class ChartTooltip extends StatelessWidget {
 /// Places a chart's tooltip beside [anchor] and lets it glide from point
 /// to point on the theme's snappy spring.
 ///
-/// The tooltip goes on the trailing side of the anchor, [ChartTheme.
+/// The tooltip goes on the trailing side of the anchor, [UnaChartTheme.
 /// tooltipOffset] away, and on the leading side when it does not fit; it
 /// is centred on the anchor's height and kept inside the chart. The glide
 /// is laid out, not built: a frame of it moves the tooltip and nothing
@@ -446,7 +446,7 @@ class _ChartTooltipLayerState extends State<ChartTooltipLayer>
           delegate: _TooltipLayout(
             x: _x.animation,
             y: _y.animation,
-            offset: Theme.of(context).chartTheme.tooltipOffset ?? 12,
+            offset: UnaTheme.of(context).chartTheme.tooltipOffset ?? 12,
             clearance: widget.clearance,
             textDirection: Directionality.of(context),
             relayout: _moved,

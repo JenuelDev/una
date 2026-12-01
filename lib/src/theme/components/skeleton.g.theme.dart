@@ -9,10 +9,14 @@ part of 'skeleton.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SkeletonTheme {
+mixin _$UnaSkeletonTheme {
   bool get canMerge => true;
 
-  static SkeletonTheme? lerp(SkeletonTheme? a, SkeletonTheme? b, double t) {
+  static UnaSkeletonTheme? lerp(
+    UnaSkeletonTheme? a,
+    UnaSkeletonTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$SkeletonTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SkeletonTheme(
+    return UnaSkeletonTheme(
       color: Color.lerp(a.color, b.color, t),
       highlightColor: Color.lerp(a.highlightColor, b.highlightColor, t),
       borderRadius: BorderRadiusGeometry.lerp(
@@ -40,7 +44,7 @@ mixin _$SkeletonTheme {
     );
   }
 
-  SkeletonTheme copyWith({
+  UnaSkeletonTheme copyWith({
     Color? color,
     Color? highlightColor,
     BorderRadiusGeometry? borderRadius,
@@ -49,9 +53,9 @@ mixin _$SkeletonTheme {
     bool? animate,
     bool? shimmer,
   }) {
-    final _this = (this as SkeletonTheme);
+    final _this = (this as UnaSkeletonTheme);
 
-    return SkeletonTheme(
+    return UnaSkeletonTheme(
       color: color ?? _this.color,
       highlightColor: highlightColor ?? _this.highlightColor,
       borderRadius: borderRadius ?? _this.borderRadius,
@@ -62,8 +66,8 @@ mixin _$SkeletonTheme {
     );
   }
 
-  SkeletonTheme merge(SkeletonTheme? other) {
-    final _this = (this as SkeletonTheme);
+  UnaSkeletonTheme merge(UnaSkeletonTheme? other) {
+    final _this = (this as UnaSkeletonTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -94,8 +98,8 @@ mixin _$SkeletonTheme {
       return false;
     }
 
-    final _this = (this as SkeletonTheme);
-    final _other = (other as SkeletonTheme);
+    final _this = (this as UnaSkeletonTheme);
+    final _other = (other as UnaSkeletonTheme);
 
     return _other.color == _this.color &&
         _other.highlightColor == _this.highlightColor &&
@@ -108,7 +112,7 @@ mixin _$SkeletonTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SkeletonTheme);
+    final _this = (this as UnaSkeletonTheme);
 
     return Object.hash(
       runtimeType,

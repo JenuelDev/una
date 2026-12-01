@@ -10,7 +10,7 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-/// `HoverCard`: a popover nobody has to open. The pointer resting on the
+/// `UnaHoverCard`: a popover nobody has to open. The pointer resting on the
 /// trigger opens it, as do the keyboard's focus and a long press; it stays
 /// while the pointer is on trigger or card and goes when both were left.
 void main() {
@@ -26,7 +26,7 @@ void main() {
     bool enabled = true,
     bool? showArrow,
     ValueChanged<bool>? onOpenChanged,
-  }) => HoverCard(
+  }) => UnaHoverCard(
     openDelay: open,
     closeDelay: close,
     enabled: enabled,
@@ -176,7 +176,7 @@ void main() {
         tester,
         Center(
           child: hoverCard(
-            child: Button(onPressed: () {}, child: const Text('Name')),
+            child: UnaButton(onPressed: () {}, child: const Text('Name')),
           ),
         ),
       );
@@ -242,7 +242,7 @@ void main() {
 
   group('with the keyboard', () {
     Widget focusable(String label) =>
-        Button(onPressed: () {}, child: Text(label));
+        UnaButton(onPressed: () {}, child: Text(label));
 
     testWidgets('focus on the trigger opens it, moving on closes it', (
       tester,
@@ -272,7 +272,7 @@ void main() {
       final focus = FocusManager.instance.primaryFocus!;
       expect(
         find.descendant(
-          of: find.byType(Button).first,
+          of: find.byType(UnaButton).first,
           matching: find.byElementPredicate(
             (element) => element == focus.context,
           ),
@@ -324,7 +324,7 @@ void main() {
       expect(
         find.ancestor(
           of: find.byElementPredicate((e) => e == focus.context),
-          matching: find.widgetWithText(Button, 'Follow'),
+          matching: find.widgetWithText(UnaButton, 'Follow'),
         ),
         findsOneWidget,
       );
@@ -380,7 +380,7 @@ void main() {
               DismissShortcut(
                 isActive: () => true,
                 onDismiss: () => outer++,
-                child: Button(
+                child: UnaButton(
                   autofocus: true,
                   onPressed: () {},
                   child: const Text('Elsewhere'),
@@ -492,9 +492,9 @@ void main() {
       );
       await holdOpen(tester);
       unawaited(
-        showDialog<void>(
+        showUnaDialog<void>(
           context: tester.element(find.text('Name')),
-          builder: (_) => const Dialog(child: Text('Dialog')),
+          builder: (_) => const UnaDialog(child: Text('Dialog')),
         ),
       );
       await tester.pumpAndSettle();
@@ -510,7 +510,10 @@ void main() {
         tester,
         Center(
           child: hoverCard(
-            child: Button(onPressed: () => pressed++, child: const Text('Go')),
+            child: UnaButton(
+              onPressed: () => pressed++,
+              child: const Text('Go'),
+            ),
           ),
         ),
         formFactor: FormFactor.mobile,
@@ -655,7 +658,7 @@ void main() {
       await pointer.moveTo(tester.getCenter(find.text('Name')));
       await tester.pump(openDelay);
       await play(tester);
-      final theme = Theme.of(tester.element(find.byType(HoverCard)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaHoverCard)));
       final padding = theme.popoverTheme.padding!.resolve(TextDirection.ltr);
       final surface = tester.getRect(find.byType(BackdropSurface));
       // The line round the surface is inside its box.
@@ -698,7 +701,7 @@ void main() {
               ),
               child: Align(
                 alignment: AlignmentDirectional.topEnd,
-                child: HoverCard(
+                child: UnaHoverCard(
                   openDelay: Duration.zero,
                   builder: (context) => const SizedBox(
                     width: 220,
@@ -730,7 +733,7 @@ void main() {
 
     for (final (name, theme, reduced) in [
       ('reduced motion', null, true),
-      ('Motion.none', ThemeData(motion: Motion.none), false),
+      ('Motion.none', UnaThemeData(motion: Motion.none), false),
     ]) {
       testWidgets('with $name it opens, closes and settles', (tester) async {
         await pumpUna(

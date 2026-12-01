@@ -18,7 +18,7 @@ import 'package:una/src/utils/entrance.dart';
 import 'package:una/src/utils/spring.dart';
 
 /// Which edge a conversation shorter than its viewport rests against.
-enum ChatListAlignment {
+enum UnaChatListAlignment {
   /// Under the top edge, like a page: a new message appears below the
   /// last, and nothing moves until the viewport is full.
   top,
@@ -28,11 +28,11 @@ enum ChatListAlignment {
   bottom,
 }
 
-/// One message of a [ChatList], as its `itemBuilder` sees it.
+/// One message of a [UnaChatList], as its `itemBuilder` sees it.
 @immutable
-class ChatListItem<T> {
+class UnaChatListItem<T> {
   /// Creates the description of one message.
-  const ChatListItem({
+  const UnaChatListItem({
     required this.message,
     required this.index,
     this.previous,
@@ -45,7 +45,7 @@ class ChatListItem<T> {
   /// The message to build.
   final T message;
 
-  /// Its position in `ChatList.messages`. For a message that [isLeaving],
+  /// Its position in `UnaChatList.messages`. For a message that [isLeaving],
   /// the position it had.
   final int index;
 
@@ -55,35 +55,35 @@ class ChatListItem<T> {
   /// The message after it — the newer one — or null for the last.
   final T? next;
 
-  /// Whether this message starts a run, by `ChatList.sameGroup`. Always
+  /// Whether this message starts a run, by `UnaChatList.sameGroup`. Always
   /// true without one.
   final bool isFirstInGroup;
 
   /// Whether this message ends a run: the one that shows the bubble's tail
-  /// and the sender's avatar. Always true without a `ChatList.sameGroup`.
+  /// and the sender's avatar. Always true without a `UnaChatList.sameGroup`.
   final bool isLastInGroup;
 
-  /// Whether the message has been removed from `ChatList.messages` and is
+  /// Whether the message has been removed from `UnaChatList.messages` and is
   /// only still built while it animates out.
   final bool isLeaving;
 }
 
-/// Follows and steers a [ChatList] from outside it: whether the newest
+/// Follows and steers a [UnaChatList] from outside it: whether the newest
 /// message is in view, how many arrived while it was not, and a way back.
 ///
 /// ```dart
-/// final chat = ChatListController();
+/// final chat = UnaChatListController();
 ///
 /// ValueListenableBuilder(
 ///   valueListenable: chat.unseenCount,
 ///   builder: (context, count, _) => count == 0
 ///       ? const SizedBox.shrink()
-///       : Button(onPressed: chat.scrollToEnd, child: Text('$count new')),
+///       : UnaButton(onPressed: chat.scrollToEnd, child: Text('$count new')),
 /// )
 /// ```
 ///
 /// Dispose it when it is no longer needed.
-class ChatListController {
+class UnaChatListController {
   final _atEnd = ValueNotifier<bool>(true);
   final _unseenCount = ValueNotifier<int>(0);
   _ChatListState<Object?>? _state;
@@ -115,11 +115,11 @@ class ChatListController {
   }
 }
 
-/// Builds the "jump to latest" control of a [ChatList].
+/// Builds the "jump to latest" control of a [UnaChatList].
 ///
 /// [unseenCount] is the number of messages that arrived while the reader
 /// was scrolled away; [onPressed] scrolls to the newest.
-typedef ChatListJumpBuilder = Widget Function(
+typedef UnaChatListJumpBuilder = Widget Function(
   BuildContext context,
   int unseenCount,
   VoidCallback onPressed,
@@ -130,20 +130,20 @@ typedef ChatListJumpBuilder = Widget Function(
 ///
 /// The list is controlled — the parent owns [messages], oldest first — and
 /// generic over the message type; [idOf] gives each a stable identity and
-/// [itemBuilder] turns one into a widget, usually a `ChatBubble`.
+/// [itemBuilder] turns one into a widget, usually a `UnaChatBubble`.
 ///
 /// ```dart
-/// ChatList<Message>(
+/// UnaChatList<Message>(
 ///   messages: thread,
 ///   idOf: (message) => message.id,
 ///   directionOf: (message) => message.mine
-///       ? ChatBubbleDirection.outgoing
-///       : ChatBubbleDirection.incoming,
+///       ? UnaChatBubbleDirection.outgoing
+///       : UnaChatBubbleDirection.incoming,
 ///   sameGroup: (a, b) => a.sender == b.sender,
-///   itemBuilder: (context, item) => ChatBubble(
+///   itemBuilder: (context, item) => UnaChatBubble(
 ///     direction: item.message.mine
-///         ? ChatBubbleDirection.outgoing
-///         : ChatBubbleDirection.incoming,
+///         ? UnaChatBubbleDirection.outgoing
+///         : UnaChatBubbleDirection.incoming,
 ///     showTail: item.isLastInGroup,
 ///     child: Text(item.message.text),
 ///   ),
@@ -159,10 +159,10 @@ typedef ChatListJumpBuilder = Widget Function(
 ///   other a moment apart. Older messages added at the *start* (a page of
 ///   history) appear in place without moving what is in view.
 /// * **A message removed** closes up the same way and is built, with
-///   `ChatListItem.isLeaving` set, until it is gone.
+///   `UnaChatListItem.isLeaving` set, until it is gone.
 /// * **A message that changes height** — streaming text reaching a new
 ///   line, an edit — moves its neighbours as its own box moves. A
-///   `ChatBubble` follows its content on a spring; wrap anything else that
+///   `UnaChatBubble` follows its content on a spring; wrap anything else that
 ///   appears (a row of reactions) in a `SpringSize`.
 ///
 /// And where it scrolls to:
@@ -172,7 +172,7 @@ typedef ChatListJumpBuilder = Widget Function(
 ///   pushes the rest up and the end stays in view, frame by frame.
 /// * Once they have scrolled back it **holds still** instead: whatever is
 ///   added, removed or resized below keeps what they are reading exactly
-///   where it is. [ChatListController.unseenCount] counts what arrived, and
+///   where it is. [UnaChatListController.unseenCount] counts what arrived, and
 ///   a small button offers the way back (see [showJumpToLatest]).
 ///
 /// Give the room a floating composer and the keyboard take as bottom
@@ -188,11 +188,11 @@ typedef ChatListJumpBuilder = Widget Function(
 ///
 /// See also:
 ///
-///  * `StreamingText`, for a message that arrives a piece at a time.
-///  * `TypingIndicator`, which goes in a bubble while someone is typing.
-class ChatList<T> extends StatefulWidget {
+///  * `UnaStreamingText`, for a message that arrives a piece at a time.
+///  * `UnaTypingIndicator`, which goes in a bubble while someone is typing.
+class UnaChatList<T> extends StatefulWidget {
   /// Creates a list of [messages].
-  const ChatList({
+  const UnaChatList({
     required this.messages,
     required this.idOf,
     required this.itemBuilder,
@@ -206,7 +206,7 @@ class ChatList<T> extends StatefulWidget {
     this.padding,
     this.spacing,
     this.groupSpacing,
-    this.alignment = ChatListAlignment.bottom,
+    this.alignment = UnaChatListAlignment.bottom,
     this.physics,
     this.keyboardDismissBehavior,
     this.onStartReached,
@@ -226,16 +226,17 @@ class ChatList<T> extends StatefulWidget {
   final Object Function(T message) idOf;
 
   /// Builds a message. Called lazily, for the messages near the viewport.
-  final Widget Function(BuildContext context, ChatListItem<T> item) itemBuilder;
+  final Widget Function(BuildContext context, UnaChatListItem<T> item)
+  itemBuilder;
 
   /// Which side a message is on, which decides how it arrives: from the
   /// corner its tail is in. Null — the callback, or its result — is a
   /// message with no side, a notice in the middle, which fades in place.
-  final ChatBubbleDirection? Function(T message)? directionOf;
+  final UnaChatBubbleDirection? Function(T message)? directionOf;
 
   /// Whether two consecutive messages belong to one run: the same sender,
   /// close together. A run is set tighter (the theme's `groupSpacing`), and
-  /// `ChatListItem.isLastInGroup` tells the builder which of its messages
+  /// `UnaChatListItem.isLastInGroup` tells the builder which of its messages
   /// carries the tail and the avatar.
   final bool Function(T previous, T next)? sameGroup;
 
@@ -254,7 +255,7 @@ class ChatList<T> extends StatefulWidget {
   final Widget? footer;
 
   /// Reports whether the end is in view and scrolls back to it.
-  final ChatListController? controller;
+  final UnaChatListController? controller;
 
   /// The scroll controller. The list is reversed, as a chat is: offset
   /// zero is the newest message.
@@ -272,7 +273,7 @@ class ChatList<T> extends StatefulWidget {
   final double? groupSpacing;
 
   /// Which edge a conversation shorter than the viewport rests against.
-  final ChatListAlignment alignment;
+  final UnaChatListAlignment alignment;
 
   /// The scroll physics. Defaults to the ambient scroll behaviour's.
   final ScrollPhysics? physics;
@@ -290,7 +291,7 @@ class ChatList<T> extends StatefulWidget {
   final bool showJumpToLatest;
 
   /// Builds that button, in place of the default round one with a count.
-  final ChatListJumpBuilder? jumpToLatestBuilder;
+  final UnaChatListJumpBuilder? jumpToLatestBuilder;
 
   /// What assistive technology calls the default button. Defaults to the
   /// localised "Jump to latest".
@@ -306,7 +307,7 @@ class ChatList<T> extends StatefulWidget {
   final String? Function(T message)? announcementOf;
 
   @override
-  State<ChatList<T>> createState() => _ChatListState<T>();
+  State<UnaChatList<T>> createState() => _ChatListState<T>();
 }
 
 class _Entry<T> {
@@ -317,7 +318,7 @@ class _Entry<T> {
   bool leaving = false;
 
   /// What the builder was last given, for when the message is leaving.
-  ChatListItem<T>? item;
+  UnaChatListItem<T>? item;
 }
 
 /// The slots that are not messages.
@@ -347,7 +348,7 @@ class _ChatScope {
   late void Function(Object id) onDisposed;
 }
 
-class _ChatListState<T> extends State<ChatList<T>> {
+class _ChatListState<T> extends State<UnaChatList<T>> {
   final _scope = _ChatScope();
   final _entries = <_Entry<T>>[];
   final _present = <Object, int>{};
@@ -355,7 +356,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
   final _showJump = ValueNotifier<bool>(false);
 
   ScrollController? _ownScroll;
-  ChatListController? _ownController;
+  UnaChatListController? _ownController;
 
   bool _following = true;
   bool _userScrolling = false;
@@ -377,8 +378,8 @@ class _ChatListState<T> extends State<ChatList<T>> {
   ScrollController get _scroll =>
       widget.scrollController ?? (_ownScroll ??= ScrollController());
 
-  ChatListController get _controller =>
-      widget.controller ?? (_ownController ??= ChatListController());
+  UnaChatListController get _controller =>
+      widget.controller ?? (_ownController ??= UnaChatListController());
 
   @override
   void initState() {
@@ -395,7 +396,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
   }
 
   @override
-  void didUpdateWidget(ChatList<T> oldWidget) {
+  void didUpdateWidget(UnaChatList<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
       (oldWidget.controller ?? _ownController)?._state = null;
@@ -452,7 +453,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
     };
     assert(
       incoming.length == messages.length,
-      'ChatList: two messages have the same id.',
+      'UnaChatList: two messages have the same id.',
     );
     final known = <Object, _Entry<T>>{
       for (final entry in _entries) entry.id: entry,
@@ -513,7 +514,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
     final arrived =
         added.length <= _maxAnimated && (hadMessages || added.length == 1);
     if (arrived) {
-      final theme = Theme.of(context).chatListTheme;
+      final theme = UnaTheme.of(context).chatListTheme;
       final steps = theme.maxStaggerSteps ?? 3;
       for (final (order, id) in added.indexed) {
         _scope.entering[id] = math.min(order, steps);
@@ -660,7 +661,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
   }
 
   void _track(ScrollMetrics metrics) {
-    final theme = Theme.of(context).chatListTheme;
+    final theme = UnaTheme.of(context).chatListTheme;
     final following =
         metrics.pixels - _scope.pushed <= (theme.followDistance ?? 48);
     _scope
@@ -735,11 +736,11 @@ class _ChatListState<T> extends State<ChatList<T>> {
         .whenComplete(() => _settling = false);
   }
 
-  ChatListItem<T> _describe(int entryIndex) {
+  UnaChatListItem<T> _describe(int entryIndex) {
     final entry = _entries[entryIndex];
     if (entry.leaving && entry.item != null) {
       final last = entry.item!;
-      return ChatListItem<T>(
+      return UnaChatListItem<T>(
         message: last.message,
         index: last.index,
         previous: last.previous,
@@ -764,7 +765,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
       }
     }
     final sameGroup = widget.sameGroup;
-    return entry.item = ChatListItem<T>(
+    return entry.item = UnaChatListItem<T>(
       message: entry.message,
       index: _present[entry.id] ?? 0,
       previous: previous?.message,
@@ -782,7 +783,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
   }
 
   Widget _buildEntry(BuildContext context, int entryIndex) {
-    final theme = Theme.of(context).chatListTheme;
+    final theme = UnaTheme.of(context).chatListTheme;
     final entry = _entries[entryIndex];
     final item = _describe(entryIndex);
     final first = item.previous == null;
@@ -834,14 +835,14 @@ class _ChatListState<T> extends State<ChatList<T>> {
     final footer = _footer;
     if (footer != null) {
       if (i == 0) {
-        final theme = Theme.of(context).chatListTheme;
+        final theme = UnaTheme.of(context).chatListTheme;
         return _ChatListTransition(
           key: const ValueKey<Object>(_Slot.footer),
           id: _Slot.footer,
           scope: _scope,
           leaving: _footerLeaving,
           newest: true,
-          direction: ChatBubbleDirection.incoming,
+          direction: UnaChatBubbleDirection.incoming,
           child: Padding(
             padding: EdgeInsets.only(
               top: _entries.isEmpty && widget.header == null
@@ -880,7 +881,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context).chatListTheme;
+    final theme = UnaTheme.of(context).chatListTheme;
     final direction = Directionality.of(context);
     final padding =
         (widget.padding ?? theme.padding ?? const EdgeInsets.all(12)).resolve(
@@ -897,7 +898,7 @@ class _ChatListState<T> extends State<ChatList<T>> {
           padding: padding,
           sliver: _ChatSliverList(
             scope: _scope,
-            alignToTop: widget.alignment == ChatListAlignment.top,
+            alignToTop: widget.alignment == UnaChatListAlignment.top,
             surroundingExtent: padding.vertical,
             delegate: SliverChildBuilderDelegate(
               _buildChild,
@@ -942,10 +943,10 @@ class _ChatListState<T> extends State<ChatList<T>> {
                 valueListenable: controller.unseenCount,
                 builder: (context, unseen, _) =>
                     widget.jumpToLatestBuilder?.call(context, unseen, jump) ??
-                    IndicatorBadge(
+                    UnaIndicatorBadge(
                       count: unseen,
                       visible: unseen > 0,
-                      child: IconButton.outline(
+                      child: UnaIconButton.outline(
                         icon: const PhosphorIcon(
                           PhosphorIconsRegular.arrowDown,
                         ),
@@ -953,12 +954,14 @@ class _ChatListState<T> extends State<ChatList<T>> {
                             widget.jumpToLatestLabel ??
                             UnaLocalizations.of(context).chat.jumpToLatest,
                         // Opaque and lifted: the messages scroll under it.
-                        style: ButtonTheme(
-                          backgroundColor: Theme.of(context).colorScheme.card,
-                          hoverBackgroundColor: Theme.of(
+                        style: UnaButtonTheme(
+                          backgroundColor: UnaTheme.of(context)
+                              .colorScheme
+                              .card,
+                          hoverBackgroundColor: UnaTheme.of(
                             context,
                           ).colorScheme.card,
-                          shadows: Theme.of(context).cardTheme.shadows,
+                          shadows: UnaTheme.of(context).cardTheme.shadows,
                         ),
                         onPressed: jump,
                       ),
@@ -992,7 +995,7 @@ class _ChatListTransition extends StatefulWidget {
   /// Whether nothing is below it. Anything else is clipped to its opening
   /// height so that it is never drawn over the message under it.
   final bool newest;
-  final ChatBubbleDirection? direction;
+  final UnaChatBubbleDirection? direction;
   final Widget child;
 
   @override
@@ -1029,7 +1032,7 @@ class _ChatListTransitionState extends State<_ChatListTransition>
     final order = _order;
     if (order == null) return;
     final motion = Motion.of(context);
-    final theme = Theme.of(context).chatListTheme;
+    final theme = UnaTheme.of(context).chatListTheme;
     final stagger = theme.stagger ?? motion.fast ~/ 3;
     final wait = stagger * order;
     if (wait <= Duration.zero) {
@@ -1051,7 +1054,7 @@ class _ChatListTransitionState extends State<_ChatListTransition>
   void _run() {
     if (!mounted) return;
     final motion = Motion.of(context);
-    final theme = Theme.of(context).chatListTheme;
+    final theme = UnaTheme.of(context).chatListTheme;
     _fadeOnly = motion.reduced;
     final enter = motion.reduced
         ? MotionSpring(duration: motion.fast)
@@ -1082,7 +1085,7 @@ class _ChatListTransitionState extends State<_ChatListTransition>
   @override
   Widget build(BuildContext context) {
     final motion = Motion.of(context);
-    final theme = Theme.of(context).chatListTheme;
+    final theme = UnaTheme.of(context).chatListTheme;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final direction = widget.direction;
     final still = motion.reduced || _fadeOnly;
@@ -1090,12 +1093,12 @@ class _ChatListTransitionState extends State<_ChatListTransition>
         ? 1.0
         : theme.enterScale ?? 1 - (1 - motion.overlayScale) * 2;
     // Only a received message comes in from the side; a sent one rises.
-    final travel = still || direction != ChatBubbleDirection.incoming
+    final travel = still || direction != UnaChatBubbleDirection.incoming
         ? 0.0
         : (theme.enterTravel ?? motion.overlayTravel * 2) * (rtl ? 1 : -1);
     final origin = switch (direction) {
-      ChatBubbleDirection.outgoing => AlignmentDirectional.bottomEnd,
-      ChatBubbleDirection.incoming => AlignmentDirectional.bottomStart,
+      UnaChatBubbleDirection.outgoing => AlignmentDirectional.bottomEnd,
+      UnaChatBubbleDirection.incoming => AlignmentDirectional.bottomStart,
       null => AlignmentDirectional.bottomCenter,
     }.resolve(Directionality.of(context));
 

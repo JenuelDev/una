@@ -24,7 +24,7 @@ class _BuildingBlocksDisabledExampleState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         gap: GapSize.md,
         children: [
-          Switch(
+          UnaSwitch(
             value: _locked,
             onChanged: (value) => setState(() => _locked = value),
             label: const Text('Lock billing details'),
@@ -38,9 +38,9 @@ class _BuildingBlocksDisabledExampleState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               gap: GapSize.sm,
               children: [
-                const TextField(placeholder: Text('Company name')),
-                const TextField(placeholder: Text('VAT number')),
-                Button(onPressed: () {}, child: const Text('Save')),
+                const UnaTextField(placeholder: Text('Company name')),
+                const UnaTextField(placeholder: Text('VAT number')),
+                UnaButton(onPressed: () {}, child: const Text('Save')),
               ],
             ),
           ),

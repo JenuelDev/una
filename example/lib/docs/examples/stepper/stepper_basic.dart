@@ -29,32 +29,32 @@ class _StepperBasicExampleState extends State<StepperBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Stepper(
+    return UnaStepper(
       currentStep: _step,
       // The stepper is controlled: it reports, the parent decides.
       onStepTapped: (step) => setState(() => _step = step),
       onContinue: () => setState(() => _step = _step == _last ? 0 : _step + 1),
       onCancel: _step == 0 ? null : () => setState(() => _step--),
       steps: [
-        Step(
+        UnaStep(
           title: const Text('Account'),
           subtitle: const Text('Who is ordering'),
-          content: TextField(
+          content: UnaTextField(
             controller: _name,
             placeholder: const Text('Full name'),
           ),
         ),
-        Step(
+        UnaStep(
           title: const Text('Address'),
           subtitle: const Text('Where it goes'),
-          content: TextField(
+          content: UnaTextField(
             controller: _street,
             placeholder: const Text('Street and number'),
           ),
         ),
-        Step(
+        UnaStep(
           title: const Text('Payment'),
-          content: TextField(
+          content: UnaTextField(
             controller: _card,
             placeholder: const Text('Card number'),
           ),

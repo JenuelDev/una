@@ -6,7 +6,7 @@ void main() {
   const base = IrisColorScheme.light();
   const accent = Color(0xff3b82f6);
 
-  group('ColorScheme.applyAccent', () {
+  group('UnaColorScheme.applyAccent', () {
     test('re-tints primary, ring and selection', () {
       final result = base.applyAccent(accent);
 

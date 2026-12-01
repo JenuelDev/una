@@ -13,17 +13,17 @@ void main() {
       tester
               .widget<Container>(
                 find.descendant(
-                  of: find.byType(IconTile),
+                  of: find.byType(UnaIconTile),
                   matching: find.byType(Container),
                 ),
               )
               .decoration!
           as BoxDecoration;
 
-  group('IconTileTheme', () {
+  group('UnaIconTileTheme', () {
     test('is a 40px accent square with a 22px tinted icon', () {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
+        final theme = UnaThemeData(brightness: brightness);
         final tile = theme.iconTileTheme;
         expect(tile.size, 40);
         expect(tile.iconSize, 22);
@@ -34,23 +34,26 @@ void main() {
     });
 
     test('scales with the spacing unit', () {
-      final theme = ThemeData(spacing: const Spacing(step: 5));
+      final theme = UnaThemeData(spacing: const Spacing(step: 5));
       expect(theme.iconTileTheme.size, 50);
       expect(theme.iconTileTheme.iconSize, 27.5);
     });
   });
 
-  group('IconTile', () {
+  group('UnaIconTile', () {
     testWidgets('renders in both form factors and text directions', (
       tester,
     ) async {
       await expectBuildsInEveryLayout(
         tester,
         (layout) => const Center(
-          child: IconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
+          child: UnaIconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
         ),
         check: (layout) async {
-          expect(tester.getSize(find.byType(IconTile)), const Size.square(40));
+          expect(
+            tester.getSize(find.byType(UnaIconTile)),
+            const Size.square(40),
+          );
         },
       );
     });
@@ -59,17 +62,17 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: IconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
+          child: UnaIconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
         ),
       );
-      final theme = themeOf(tester, find.byType(IconTile));
-      expect(tester.getSize(find.byType(IconTile)), const Size.square(40));
+      final theme = themeOf(tester, find.byType(UnaIconTile));
+      expect(tester.getSize(find.byType(UnaIconTile)), const Size.square(40));
       expect(tester.getSize(find.byType(Icon)), const Size.square(22));
       expect(tileBox(tester).borderRadius, theme.radii.lg);
       // The icon is centred.
       expect(
         tester.getCenter(find.byType(Icon)),
-        tester.getCenter(find.byType(IconTile)),
+        tester.getCenter(find.byType(UnaIconTile)),
       );
     });
 
@@ -78,11 +81,11 @@ void main() {
         await pumpUna(
           tester,
           const Center(
-            child: IconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
+            child: UnaIconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
           ),
-          theme: ThemeData(brightness: brightness),
+          theme: UnaThemeData(brightness: brightness),
         );
-        final s = themeOf(tester, find.byType(IconTile)).colorScheme;
+        final s = themeOf(tester, find.byType(UnaIconTile)).colorScheme;
         expect(tileBox(tester).color, s.accent, reason: '$brightness');
         expect(IconTheme.of(tester.element(find.byType(Icon))).color, s.tint);
       }
@@ -97,7 +100,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: IconTile(
+          child: UnaIconTile(
             icon: Icon(PhosphorIconsRegular.bookmarkSimple),
             size: 56,
             iconSize: 30,
@@ -107,7 +110,7 @@ void main() {
           ),
         ),
       );
-      expect(tester.getSize(find.byType(IconTile)), const Size.square(56));
+      expect(tester.getSize(find.byType(UnaIconTile)), const Size.square(56));
       expect(tester.getSize(find.byType(Icon)), const Size.square(30));
       expect(tileBox(tester).color, fill);
       expect(tileBox(tester).borderRadius, radius);
@@ -121,7 +124,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: IconTile(
+          child: UnaIconTile(
             icon: Icon(
               PhosphorIconsRegular.bookmarkSimple,
               size: 12,
@@ -132,20 +135,20 @@ void main() {
       );
       expect(tester.getSize(find.byType(Icon)), const Size.square(12));
       expect(tester.widget<Icon>(find.byType(Icon)).color, own);
-      expect(tester.getSize(find.byType(IconTile)), const Size.square(40));
+      expect(tester.getSize(find.byType(UnaIconTile)), const Size.square(40));
     });
 
     testWidgets('follows a theme override', (tester) async {
       await pumpUna(
         tester,
         const Center(
-          child: IconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
+          child: UnaIconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
         ),
-        theme: ThemeData(
-          iconTileTheme: const IconTileTheme(size: 32, iconSize: 16),
+        theme: UnaThemeData(
+          iconTileTheme: const UnaIconTileTheme(size: 32, iconSize: 16),
         ),
       );
-      expect(tester.getSize(find.byType(IconTile)), const Size.square(32));
+      expect(tester.getSize(find.byType(UnaIconTile)), const Size.square(32));
       expect(tester.getSize(find.byType(Icon)), const Size.square(16));
     });
 
@@ -157,23 +160,23 @@ void main() {
             height: 80,
             child: Row(
               children: [
-                IconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
+                UnaIconTile(icon: Icon(PhosphorIconsRegular.bookmarkSimple)),
                 Expanded(child: Text('Saved')),
               ],
             ),
           ),
         ),
       );
-      expect(tester.getSize(find.byType(IconTile)), const Size.square(40));
+      expect(tester.getSize(find.byType(UnaIconTile)), const Size.square(40));
     });
   });
 
-  group('StatTile', () {
+  group('UnaStatTile', () {
     Widget strip({VoidCallback? onTap, Widget? trailing, bool icon = true}) {
       return Center(
         child: SizedBox(
           width: 300,
-          child: StatTile(
+          child: UnaStatTile(
             icon: icon ? const Icon(PhosphorIconsRegular.bookmarkSimple) : null,
             value: const Text('6'),
             label: const Text('Saved'),
@@ -197,7 +200,7 @@ void main() {
               spacing: 12,
               children: [
                 Expanded(
-                  child: StatTile(
+                  child: UnaStatTile(
                     icon: const Icon(PhosphorIconsRegular.bookmarkSimple),
                     value: const Text('6'),
                     label: const Text('Saved'),
@@ -205,7 +208,7 @@ void main() {
                   ),
                 ),
                 const Expanded(
-                  child: StatTile(value: Text('12'), label: Text('Views')),
+                  child: UnaStatTile(value: Text('12'), label: Text('Views')),
                 ),
               ],
             ),
@@ -218,13 +221,13 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, strip());
-      final theme = themeOf(tester, find.byType(StatTile));
+      final theme = themeOf(tester, find.byType(UnaStatTile));
 
-      expect(find.byType(Card), findsOneWidget);
-      expect(find.byType(IconTile), findsOneWidget);
-      expect(tester.getSize(find.byType(StatTile)).width, 300);
+      expect(find.byType(UnaCard), findsOneWidget);
+      expect(find.byType(UnaIconTile), findsOneWidget);
+      expect(tester.getSize(find.byType(UnaStatTile)).width, 300);
       expect(
-        tester.widget<Card>(find.byType(Card)).style?.borderRadius,
+        tester.widget<UnaCard>(find.byType(UnaCard)).style?.borderRadius,
         theme.radii.xl,
       );
       // The number is a headline, the label a muted line under it.
@@ -245,9 +248,9 @@ void main() {
     testWidgets('pads and spaces by the layout gap scale', (tester) async {
       for (final formFactor in FormFactor.values) {
         await pumpUna(tester, strip(), formFactor: formFactor);
-        final layout = themeOf(tester, find.byType(StatTile)).layoutTheme;
-        final card = tester.getRect(find.byType(StatTile));
-        final tile = tester.getRect(find.byType(IconTile));
+        final layout = themeOf(tester, find.byType(UnaStatTile)).layoutTheme;
+        final card = tester.getRect(find.byType(UnaStatTile));
+        final tile = tester.getRect(find.byType(UnaIconTile));
         final value = tester.getRect(find.text('6'));
 
         // `gapLg` at the sides (16 on a desktop, 12 on a phone), inside the
@@ -269,8 +272,8 @@ void main() {
         ),
         textDirection: TextDirection.rtl,
       );
-      final card = tester.getRect(find.byType(StatTile));
-      final tile = tester.getRect(find.byType(IconTile));
+      final card = tester.getRect(find.byType(UnaStatTile));
+      final tile = tester.getRect(find.byType(UnaIconTile));
       final trend = tester.getRect(find.byKey(const Key('trend')));
       expect(tile.right, lessThan(card.right));
       expect(tile.left, greaterThan(trend.right));
@@ -281,8 +284,8 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, strip(icon: false));
-      expect(find.byType(IconTile), findsNothing);
-      final card = tester.getRect(find.byType(StatTile));
+      expect(find.byType(UnaIconTile), findsNothing);
+      final card = tester.getRect(find.byType(UnaStatTile));
       expect(tester.getRect(find.text('6')).left, card.left + 16 + 1);
     });
 
@@ -293,7 +296,7 @@ void main() {
           trailing: const SizedBox(key: Key('trend'), width: 20, height: 20),
         ),
       );
-      final card = tester.getRect(find.byType(StatTile));
+      final card = tester.getRect(find.byType(UnaStatTile));
       final trend = tester.getRect(find.byKey(const Key('trend')));
       expect(trend.right, card.right - 16 - 1);
       expect(trend.center.dy, closeTo(card.center.dy, .5));
@@ -305,7 +308,7 @@ void main() {
         const Center(
           child: SizedBox(
             width: 160,
-            child: StatTile(
+            child: UnaStatTile(
               icon: Icon(PhosphorIconsRegular.bookmarkSimple),
               value: Text('1,234,567,890'),
               label: Text('A label that is much too long'),
@@ -332,7 +335,7 @@ void main() {
         const Center(
           child: SizedBox(
             width: 300,
-            child: StatTile(
+            child: UnaStatTile(
               padding: EdgeInsets.all(4),
               value: Text('6'),
               label: Text('Saved'),
@@ -340,7 +343,7 @@ void main() {
           ),
         ),
       );
-      final card = tester.getRect(find.byType(StatTile));
+      final card = tester.getRect(find.byType(UnaStatTile));
       expect(tester.getRect(find.text('6')).left, card.left + 4 + 1);
     });
 
@@ -363,9 +366,9 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, strip());
-      final inert = tester.getRect(find.byType(StatTile));
+      final inert = tester.getRect(find.byType(UnaStatTile));
       await pumpUna(tester, strip(onTap: () {}));
-      expect(tester.getRect(find.byType(StatTile)), inert);
+      expect(tester.getRect(find.byType(UnaStatTile)), inert);
     });
 
     testWidgets('keyboard focus rings the card at its own radius', (
@@ -373,7 +376,7 @@ void main() {
     ) async {
       useTraditionalHighlights();
       await pumpUna(tester, strip(onTap: () {}));
-      final theme = themeOf(tester, find.byType(StatTile));
+      final theme = themeOf(tester, find.byType(UnaStatTile));
       expect(tester.widget<FocusRing>(find.byType(FocusRing)).visible, isFalse);
 
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -404,10 +407,13 @@ void main() {
 
     testWidgets("the card keeps the theme's fill and shadow", (tester) async {
       await pumpUna(tester, strip());
-      final theme = themeOf(tester, find.byType(StatTile));
+      final theme = themeOf(tester, find.byType(UnaStatTile));
       final surface = tester.widget<Container>(
         find
-            .descendant(of: find.byType(Card), matching: find.byType(Container))
+            .descendant(
+              of: find.byType(UnaCard),
+              matching: find.byType(Container),
+            )
             .first,
       );
       expect(

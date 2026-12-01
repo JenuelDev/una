@@ -19,7 +19,7 @@ void main() {
   const base = ThemeEditorConfig();
 
   /// [config]'s theme in [brightness], laid out for [formFactor].
-  ThemeData themed(
+  UnaThemeData themed(
     ThemeEditorConfig config, {
     Brightness brightness = Brightness.light,
     FormFactor formFactor = FormFactor.desktop,
@@ -31,7 +31,7 @@ void main() {
   /// Runs [check] for both brightnesses and both form factors.
   void everywhere(
     ThemeEditorConfig config,
-    void Function(ThemeData theme, String where) check,
+    void Function(UnaThemeData theme, String where) check,
   ) {
     for (final brightness in Brightness.values) {
       for (final formFactor in FormFactor.values) {
@@ -312,7 +312,7 @@ void main() {
   });
 
   group('Page Margin', () {
-    EdgeInsets pagePadding(ThemeData theme) =>
+    EdgeInsets pagePadding(UnaThemeData theme) =>
         theme.layoutTheme.pagePadding!.resolve(TextDirection.ltr);
 
     test('scales each form factor\'s own margins', () {

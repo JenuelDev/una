@@ -1,10 +1,10 @@
 # Navigation Menu
 
-The links of a site or an app's top level, in a row. Some go somewhere; some open a panel of further links under the row. Put it in an `AppBar`'s `middle` or `actions`.
+The links of a site or an app's top level, in a row. Some go somewhere; some open a panel of further links under the row. Put it in a `UnaAppBar`'s `middle` or `actions`.
 
 ## Links and panels
 
-A `NavigationMenuItem` with a `builder` is a trigger. Its panel opens when the pointer rests on it, on a press, and with Enter, Space or the down arrow. There is one panel for the whole row, and moving to another trigger slides it under that trigger and resizes it for the new content. An item without a builder is a link. `selected` marks where the user is, and the mark moves to the open trigger while a panel is open. A `NavigationMenuLink` in a panel closes the menu when it is pressed.
+A `UnaNavigationMenuItem` with a `builder` is a trigger. Its panel opens when the pointer rests on it, on a press, and with Enter, Space or the down arrow. There is one panel for the whole row, and moving to another trigger slides it under that trigger and resizes it for the new content. An item without a builder is a link. `selected` marks where the user is, and the mark moves to the open trigger while a panel is open. A `UnaNavigationMenuLink` in a panel closes the menu when it is pressed.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -30,13 +30,13 @@ class _NavigationMenuBasicExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        NavigationMenu(
+        UnaNavigationMenu(
           items: [
-            NavigationMenuItem(
+            UnaNavigationMenuItem(
               label: const Text('Products'),
               // The panel's content: links in a column, as wide as it says.
               builder: (context) => SizedBox(
@@ -44,7 +44,7 @@ class _NavigationMenuBasicExampleState
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    NavigationMenuLink(
+                    UnaNavigationMenuLink(
                       leading: const PhosphorIcon(
                         PhosphorIconsRegular.chartLine,
                       ),
@@ -55,7 +55,7 @@ class _NavigationMenuBasicExampleState
                       selected: page == 'Analytics',
                       onPressed: () => go('Analytics'),
                     ),
-                    NavigationMenuLink(
+                    UnaNavigationMenuLink(
                       leading: const PhosphorIcon(
                         PhosphorIconsRegular.lightning,
                       ),
@@ -66,7 +66,7 @@ class _NavigationMenuBasicExampleState
                       selected: page == 'Automation',
                       onPressed: () => go('Automation'),
                     ),
-                    NavigationMenuLink(
+                    UnaNavigationMenuLink(
                       leading: const PhosphorIcon(
                         PhosphorIconsRegular.shieldCheck,
                       ),
@@ -81,7 +81,7 @@ class _NavigationMenuBasicExampleState
                 ),
               ),
             ),
-            NavigationMenuItem(
+            UnaNavigationMenuItem(
               label: const Text('Resources'),
               builder: (context) => SizedBox(
                 width: 220,
@@ -89,7 +89,7 @@ class _NavigationMenuBasicExampleState
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     for (final name in ['Documentation', 'Changelog', 'Blog'])
-                      NavigationMenuLink(
+                      UnaNavigationMenuLink(
                         title: Text(name),
                         selected: page == name,
                         onPressed: () => go(name),
@@ -99,12 +99,12 @@ class _NavigationMenuBasicExampleState
               ),
             ),
             // An entry without a panel is a link.
-            NavigationMenuItem(
+            UnaNavigationMenuItem(
               label: const Text('Pricing'),
               selected: page == 'Pricing',
               onPressed: () => go('Pricing'),
             ),
-            NavigationMenuItem(
+            UnaNavigationMenuItem(
               label: const Text('Customers'),
               selected: page == 'Customers',
               onPressed: () => go('Customers'),
@@ -148,20 +148,20 @@ class _NavigationMenuCollapsedExampleState
   @override
   Widget build(BuildContext context) {
     return PhoneFrame(
-      child: Scaffold(
-        appBar: AppBar(
+      child: UnaScaffold(
+        appBar: UnaAppBar(
           title: const Text('Demo'),
           actions: [
             // Inside the frame the theme is a phone's, so the menu
             // collapses by itself; `collapsed: true` does it anywhere.
-            NavigationMenu(
+            UnaNavigationMenu(
               items: [
-                NavigationMenuItem(
+                UnaNavigationMenuItem(
                   label: const Text('Products'),
                   builder: (context) => Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      NavigationMenuLink(
+                      UnaNavigationMenuLink(
                         leading: const PhosphorIcon(
                           PhosphorIconsRegular.chartLine,
                         ),
@@ -172,7 +172,7 @@ class _NavigationMenuCollapsedExampleState
                         selected: page == 'Analytics',
                         onPressed: () => go('Analytics'),
                       ),
-                      NavigationMenuLink(
+                      UnaNavigationMenuLink(
                         leading: const PhosphorIcon(
                           PhosphorIconsRegular.lightning,
                         ),
@@ -186,12 +186,12 @@ class _NavigationMenuCollapsedExampleState
                     ],
                   ),
                 ),
-                NavigationMenuItem(
+                UnaNavigationMenuItem(
                   label: const Text('Pricing'),
                   selected: page == 'Pricing',
                   onPressed: () => go('Pricing'),
                 ),
-                NavigationMenuItem(
+                UnaNavigationMenuItem(
                   label: const Text('Customers'),
                   selected: page == 'Customers',
                   onPressed: () => go('Customers'),
@@ -203,7 +203,7 @@ class _NavigationMenuCollapsedExampleState
         body: Center(
           child: Text(
             'You are on $page',
-            style: Theme.of(context).textTheme.muted,
+            style: UnaTheme.of(context).textTheme.muted,
           ),
         ),
       ),

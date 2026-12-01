@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'skeleton.g.theme.dart';
 
-/// {@template SkeletonTheme}
-/// Theme for the `Skeleton` widget.
+/// {@template UnaSkeletonTheme}
+/// Theme for the `UnaSkeleton` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class SkeletonTheme with _$SkeletonTheme {
-  /// {@macro SkeletonTheme}
-  const SkeletonTheme({
+class UnaSkeletonTheme with _$UnaSkeletonTheme {
+  /// {@macro UnaSkeletonTheme}
+  const UnaSkeletonTheme({
     bool canMerge = true,
     this.color,
     this.highlightColor,
@@ -27,13 +27,13 @@ class SkeletonTheme with _$SkeletonTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Skeleton.color}
+  /// {@macro UnaSkeleton.color}
   final Color? color;
 
-  /// {@macro Skeleton.highlightColor}
+  /// {@macro UnaSkeleton.highlightColor}
   final Color? highlightColor;
 
-  /// {@macro Skeleton.borderRadius}
+  /// {@macro UnaSkeleton.borderRadius}
   final BorderRadiusGeometry? borderRadius;
 
   /// The duration of one pulse, or of one pass of the shimmer with the
@@ -43,10 +43,10 @@ class SkeletonTheme with _$SkeletonTheme {
   /// The curve of the pulse, or of the shimmer's travel.
   final Curve? curve;
 
-  /// {@macro Skeleton.animate}
+  /// {@macro UnaSkeleton.animate}
   final bool? animate;
 
-  /// {@template Skeleton.shimmer}
+  /// {@template UnaSkeleton.shimmer}
   /// Whether the skeleton shimmers — a band of the highlight colour sweeping
   /// across it — instead of pulsing as a whole. Defaults to the theme's
   /// `Motion.shimmer`.
@@ -54,9 +54,9 @@ class SkeletonTheme with _$SkeletonTheme {
   final bool? shimmer;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SkeletonTheme? lerp(
-    SkeletonTheme? a,
-    SkeletonTheme? b,
+  static UnaSkeletonTheme? lerp(
+    UnaSkeletonTheme? a,
+    UnaSkeletonTheme? b,
     double t,
-  ) => _$SkeletonTheme.lerp(a, b, t);
+  ) => _$UnaSkeletonTheme.lerp(a, b, t);
 }

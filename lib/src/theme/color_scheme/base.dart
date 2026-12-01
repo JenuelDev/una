@@ -15,16 +15,16 @@ import 'package:una/src/theme/color_scheme/slate.dart';
 /// default, Ocean, Graphite, Forest, Iris, Ember and Rose), change any token
 /// with [copyWith], or recolour the accent from one colour with
 /// [applyAccent]. The built-in schemes, and those made with `fromSeed`, chart
-/// in `ChartPalette.green`; `ThemeData(chartPalette:)` picks another.
+/// in `UnaChartPalette.green`; `UnaThemeData(chartPalette:)` picks another.
 /// The `chart*` and `sidebar*` tokens and the ones after them are optional
 /// and fall back to the closest core token.
 @immutable
-class ColorScheme {
+class UnaColorScheme {
   /// Creates a colour scheme from explicit colours.
   ///
   /// Set [canMerge] to false so that merging this scheme into another one
   /// returns it unchanged.
-  const ColorScheme({
+  const UnaColorScheme({
     bool canMerge = true,
     required this.background,
     required this.foreground,
@@ -103,20 +103,22 @@ class ColorScheme {
   /// So a seed of any lightness gives a primary that carries white text and
   /// a tint that reads on the page, in light and dark. A grey seed gives a
   /// monochrome scheme, its primary its ink. Status colours are Ocean's,
-  /// and the chart colours are `ChartPalette.green`.
+  /// and the chart colours are `UnaChartPalette.green`.
   ///
   /// The primary is the seed's hue, not the seed itself; set it exactly
   /// with `copyWith(primary: seed)` where the seed must be the brand colour.
   ///
   /// ```dart
-  /// ThemeData(colorScheme: ColorScheme.fromSeed(const Color(0xFF0EA5E9)))
+  /// UnaThemeData(
+  ///   colorScheme: UnaColorScheme.fromSeed(const Color(0xFF0EA5E9)),
+  /// )
   /// ```
   ///
   /// [neutral] sets the greys — page, cards, borders, muted text: they take
   /// its hue and lean as far as it does, so a pure grey gives true greys, a
   /// slate cool ones and a stone warm ones, whatever the seed. Without one
   /// they lean a little towards the seed.
-  factory ColorScheme.fromSeed(
+  factory UnaColorScheme.fromSeed(
     Color seed, {
     Brightness brightness = Brightness.light,
     Color? neutral,
@@ -126,7 +128,7 @@ class ColorScheme {
   /// [ColorSchemes]).
   ///
   /// Throws an [ArgumentError] for an unknown name.
-  factory ColorScheme.fromName(
+  factory UnaColorScheme.fromName(
     String name, {
     Brightness brightness = Brightness.light,
   }) {
@@ -240,8 +242,8 @@ class ColorScheme {
 
   /// The first chart colour, `--chart-1`.
   ///
-  /// The built-in schemes set all five to `ChartPalette.green`, and
-  /// `ThemeData(chartPalette:)` sets them from a palette. A scheme that
+  /// The built-in schemes set all five to `UnaChartPalette.green`, and
+  /// `UnaThemeData(chartPalette:)` sets them from a palette. A scheme that
   /// sets none defaults to [primary], the remaining four stepping towards
   /// [mutedForeground], so it still yields a usable, ordered ramp.
   Color get chart1 => _chart1 ?? primary;
@@ -344,21 +346,25 @@ class ColorScheme {
   /// states is interpolated against the other scheme's fallback for it; one
   /// that neither states stays unset, so it keeps following the token it
   /// falls back to.
-  static ColorScheme lerp(
-    ColorScheme a,
-    ColorScheme b,
+  static UnaColorScheme lerp(
+    UnaColorScheme a,
+    UnaColorScheme b,
     double t,
   ) {
     // `Color.lerp(null, colour, t)` fades the colour in from transparent,
     // which is not what an unset token means: it means "the fallback". So a
     // token only one side states is lerped between the two *resolved*
     // colours.
-    Color? optional(Color? x, Color? y, Color Function(ColorScheme) resolved) {
+    Color? optional(
+      Color? x,
+      Color? y,
+      Color Function(UnaColorScheme) resolved,
+    ) {
       if (x == null && y == null) return null;
       return Color.lerp(x ?? resolved(a), y ?? resolved(b), t);
     }
 
-    return ColorScheme(
+    return UnaColorScheme(
       canMerge: t < 0.5 ? a.canMerge : b.canMerge,
       background: Color.lerp(a.background, b.background, t)!,
       foreground: Color.lerp(a.foreground, b.foreground, t)!,
@@ -477,9 +483,9 @@ class ColorScheme {
     );
   }
 
-  /// Creates a copy of this [ColorScheme] but with the given fields
+  /// Creates a copy of this [UnaColorScheme] but with the given fields
   /// replaced with the new values.
-  ColorScheme copyWith({
+  UnaColorScheme copyWith({
     bool? canMerge,
     Color? background,
     Color? foreground,
@@ -525,7 +531,7 @@ class ColorScheme {
     Color? bar,
     Map<String, Color>? custom,
   }) {
-    return ColorScheme(
+    return UnaColorScheme(
       canMerge: canMerge ?? this.canMerge,
       background: background ?? this.background,
       foreground: foreground ?? this.foreground,
@@ -600,12 +606,12 @@ class ColorScheme {
   ///   tint of your own with [copyWith].
   ///
   /// ```dart
-  /// ThemeData(
+  /// UnaThemeData(
   ///   colorScheme: const GraphiteColorScheme.light()
   ///       .applyAccent(const Color(0xff3b82f6)),
   /// )
   /// ```
-  ColorScheme applyAccent(
+  UnaColorScheme applyAccent(
     Color accent, {
     Color? accentForeground,
     bool tintSelection = true,
@@ -647,12 +653,12 @@ class ColorScheme {
     return (lighter + .05) / (darker + .05);
   }
 
-  /// Merges this [ColorScheme] with [other].
+  /// Merges this [UnaColorScheme] with [other].
   ///
   /// If [other] is null, returns this instance unchanged.
   /// The [custom] maps are combined, with [other]'s values taking precedence
   /// for duplicate keys.
-  ColorScheme merge(ColorScheme? other) {
+  UnaColorScheme merge(UnaColorScheme? other) {
     if (other == null) return this;
     if (!other.canMerge) return other;
     return copyWith(
@@ -711,7 +717,7 @@ class ColorScheme {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is ColorScheme &&
+    return other is UnaColorScheme &&
         other.background == background &&
         other.foreground == foreground &&
         other.card == card &&
@@ -843,12 +849,12 @@ enum ColorSchemes {
   final String label;
 
   /// The light palette.
-  final ColorScheme light;
+  final UnaColorScheme light;
 
   /// The dark palette.
-  final ColorScheme dark;
+  final UnaColorScheme dark;
 
   /// The palette for [brightness].
-  ColorScheme of(Brightness brightness) =>
+  UnaColorScheme of(Brightness brightness) =>
       brightness == Brightness.dark ? dark : light;
 }

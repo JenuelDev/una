@@ -19,7 +19,7 @@ class _ChipRemovableExampleState extends State<ChipRemovableExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
@@ -31,19 +31,19 @@ class _ChipRemovableExampleState extends State<ChipRemovableExample> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             for (final term in terms)
-              Chip(
+              UnaChip(
                 label: Text(term),
                 onPressed: () => setState(() => opened = term),
                 onDeleted: () => setState(() => terms.remove(term)),
                 deleteSemanticLabel: 'Remove $term',
               ),
             if (terms.length < _all.length)
-              Chip(
+              UnaChip(
                 label: const Text('Reset'),
                 leading: const PhosphorIcon(
                   PhosphorIconsRegular.arrowCounterClockwise,
                 ),
-                variant: ChipVariant.dashed,
+                variant: UnaChipVariant.dashed,
                 onPressed: () => setState(
                   () => terms
                     ..clear()

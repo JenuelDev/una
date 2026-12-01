@@ -9,12 +9,12 @@ part of 'button_sizes.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ButtonSizeTheme {
+mixin _$UnaButtonSizeTheme {
   bool get canMerge => true;
 
-  static ButtonSizeTheme? lerp(
-    ButtonSizeTheme? a,
-    ButtonSizeTheme? b,
+  static UnaButtonSizeTheme? lerp(
+    UnaButtonSizeTheme? a,
+    UnaButtonSizeTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$ButtonSizeTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ButtonSizeTheme(
+    return UnaButtonSizeTheme(
       height: lerpDouble$(a.height, b.height, t)!,
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t)!,
       width: lerpDouble$(a.width, b.width, t),
@@ -37,15 +37,15 @@ mixin _$ButtonSizeTheme {
     );
   }
 
-  ButtonSizeTheme copyWith({
+  UnaButtonSizeTheme copyWith({
     double? height,
     EdgeInsetsGeometry? padding,
     double? width,
     double? iconSize,
   }) {
-    final _this = (this as ButtonSizeTheme);
+    final _this = (this as UnaButtonSizeTheme);
 
-    return ButtonSizeTheme(
+    return UnaButtonSizeTheme(
       height: height ?? _this.height,
       padding: padding ?? _this.padding,
       width: width ?? _this.width,
@@ -53,8 +53,8 @@ mixin _$ButtonSizeTheme {
     );
   }
 
-  ButtonSizeTheme merge(ButtonSizeTheme? other) {
-    final _this = (this as ButtonSizeTheme);
+  UnaButtonSizeTheme merge(UnaButtonSizeTheme? other) {
+    final _this = (this as UnaButtonSizeTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -82,8 +82,8 @@ mixin _$ButtonSizeTheme {
       return false;
     }
 
-    final _this = (this as ButtonSizeTheme);
-    final _other = (other as ButtonSizeTheme);
+    final _this = (this as UnaButtonSizeTheme);
+    final _other = (other as UnaButtonSizeTheme);
 
     return _other.height == _this.height &&
         _other.padding == _this.padding &&
@@ -93,7 +93,7 @@ mixin _$ButtonSizeTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ButtonSizeTheme);
+    final _this = (this as UnaButtonSizeTheme);
 
     return Object.hash(
       runtimeType,
@@ -105,12 +105,12 @@ mixin _$ButtonSizeTheme {
   }
 }
 
-mixin _$ButtonSizesTheme {
+mixin _$UnaButtonSizesTheme {
   bool get canMerge => true;
 
-  static ButtonSizesTheme? lerp(
-    ButtonSizesTheme? a,
-    ButtonSizesTheme? b,
+  static UnaButtonSizesTheme? lerp(
+    UnaButtonSizesTheme? a,
+    UnaButtonSizesTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -125,27 +125,27 @@ mixin _$ButtonSizesTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ButtonSizesTheme(
-      regular: ButtonSizeTheme.lerp(a.regular, b.regular, t),
-      sm: ButtonSizeTheme.lerp(a.sm, b.sm, t),
-      lg: ButtonSizeTheme.lerp(a.lg, b.lg, t),
-      icon: ButtonSizeTheme.lerp(a.icon, b.icon, t),
-      iconSm: ButtonSizeTheme.lerp(a.iconSm, b.iconSm, t),
-      iconLg: ButtonSizeTheme.lerp(a.iconLg, b.iconLg, t),
+    return UnaButtonSizesTheme(
+      regular: UnaButtonSizeTheme.lerp(a.regular, b.regular, t),
+      sm: UnaButtonSizeTheme.lerp(a.sm, b.sm, t),
+      lg: UnaButtonSizeTheme.lerp(a.lg, b.lg, t),
+      icon: UnaButtonSizeTheme.lerp(a.icon, b.icon, t),
+      iconSm: UnaButtonSizeTheme.lerp(a.iconSm, b.iconSm, t),
+      iconLg: UnaButtonSizeTheme.lerp(a.iconLg, b.iconLg, t),
     );
   }
 
-  ButtonSizesTheme copyWith({
-    ButtonSizeTheme? regular,
-    ButtonSizeTheme? sm,
-    ButtonSizeTheme? lg,
-    ButtonSizeTheme? icon,
-    ButtonSizeTheme? iconSm,
-    ButtonSizeTheme? iconLg,
+  UnaButtonSizesTheme copyWith({
+    UnaButtonSizeTheme? regular,
+    UnaButtonSizeTheme? sm,
+    UnaButtonSizeTheme? lg,
+    UnaButtonSizeTheme? icon,
+    UnaButtonSizeTheme? iconSm,
+    UnaButtonSizeTheme? iconLg,
   }) {
-    final _this = (this as ButtonSizesTheme);
+    final _this = (this as UnaButtonSizesTheme);
 
-    return ButtonSizesTheme(
+    return UnaButtonSizesTheme(
       regular: regular ?? _this.regular,
       sm: sm ?? _this.sm,
       lg: lg ?? _this.lg,
@@ -155,8 +155,8 @@ mixin _$ButtonSizesTheme {
     );
   }
 
-  ButtonSizesTheme merge(ButtonSizesTheme? other) {
-    final _this = (this as ButtonSizesTheme);
+  UnaButtonSizesTheme merge(UnaButtonSizesTheme? other) {
+    final _this = (this as UnaButtonSizesTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -186,8 +186,8 @@ mixin _$ButtonSizesTheme {
       return false;
     }
 
-    final _this = (this as ButtonSizesTheme);
-    final _other = (other as ButtonSizesTheme);
+    final _this = (this as UnaButtonSizesTheme);
+    final _other = (other as UnaButtonSizesTheme);
 
     return _other.regular == _this.regular &&
         _other.sm == _this.sm &&
@@ -199,7 +199,7 @@ mixin _$ButtonSizesTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ButtonSizesTheme);
+    final _this = (this as UnaButtonSizesTheme);
 
     return Object.hash(
       runtimeType,

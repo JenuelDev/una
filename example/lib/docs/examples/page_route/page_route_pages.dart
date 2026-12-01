@@ -19,8 +19,8 @@ class _PageRoutePagesExampleState extends State<PageRoutePagesExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Theme(
+    final theme = UnaTheme.of(context);
+    return UnaTheme(
       data: theme.withFormFactor(FormFactor.mobile),
       child: Container(
         width: 340,
@@ -39,16 +39,16 @@ class _PageRoutePagesExampleState extends State<PageRoutePagesExample> {
             pages: [
               UnaPage<void>(
                 key: const ValueKey('people'),
-                child: Scaffold(
-                  appBar: const AppBar(title: Text('People')),
-                  body: PageContainer(
+                child: UnaScaffold(
+                  appBar: const UnaAppBar(title: Text('People')),
+                  body: UnaPageContainer(
                     scrollable: true,
                     child: UnaColumn(
                       gap: GapSize.sm,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         for (final person in _people)
-                          ListTile(
+                          UnaListTile(
                             title: Text(person),
                             trailing: const PhosphorIcon(
                               PhosphorIconsRegular.caretRight,
@@ -64,12 +64,12 @@ class _PageRoutePagesExampleState extends State<PageRoutePagesExample> {
                 UnaPage<void>(
                   key: ValueKey(person),
                   backGesture: true,
-                  child: Scaffold(
+                  child: UnaScaffold(
                     // The bar's back button pops the page, and
                     // `onDidRemovePage` below clears the state.
-                    appBar: AppBar(title: Text(person)),
-                    body: PageContainer(
-                      child: Card(
+                    appBar: UnaAppBar(title: Text(person)),
+                    body: UnaPageContainer(
+                      child: UnaCard(
                         title: Text(person),
                         description: const Text(
                           'Shown because the state says so. Going back '

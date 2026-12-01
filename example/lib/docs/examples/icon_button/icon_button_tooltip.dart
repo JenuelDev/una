@@ -12,17 +12,17 @@ class IconButtonTooltipExample extends StatelessWidget {
       gap: GapSize.xs,
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton.ghost(
+        UnaIconButton.ghost(
           tooltip: 'Reply',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.arrowBendUpLeft),
         ),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           tooltip: 'Archive',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.archive),
         ),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           tooltip: 'Move to trash',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.trash),

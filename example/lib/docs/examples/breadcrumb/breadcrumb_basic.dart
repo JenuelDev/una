@@ -6,13 +6,13 @@ class BreadcrumbBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Breadcrumb(
+    return UnaBreadcrumb(
       children: [
-        BreadcrumbLink(
+        UnaBreadcrumbLink(
           onPressed: () {},
           child: const Text('Home'),
         ),
-        BreadcrumbLink(
+        UnaBreadcrumbLink(
           onPressed: () {},
           child: const Text('Components'),
         ),

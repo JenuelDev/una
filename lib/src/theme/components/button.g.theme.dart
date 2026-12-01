@@ -9,10 +9,10 @@ part of 'button.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ButtonTheme {
+mixin _$UnaButtonTheme {
   bool get canMerge => true;
 
-  static ButtonTheme? lerp(ButtonTheme? a, ButtonTheme? b, double t) {
+  static UnaButtonTheme? lerp(UnaButtonTheme? a, UnaButtonTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,10 +25,10 @@ mixin _$ButtonTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ButtonTheme(
+    return UnaButtonTheme(
       mouseCursor: t < 0.5 ? a.mouseCursor : b.mouseCursor,
       size: t < 0.5 ? a.size : b.size,
-      sizesTheme: ButtonSizesTheme.lerp(a.sizesTheme, b.sizesTheme, t),
+      sizesTheme: UnaButtonSizesTheme.lerp(a.sizesTheme, b.sizesTheme, t),
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       hoverBackgroundColor: Color.lerp(
         a.hoverBackgroundColor,
@@ -82,10 +82,10 @@ mixin _$ButtonTheme {
     );
   }
 
-  ButtonTheme copyWith({
+  UnaButtonTheme copyWith({
     MouseCursor? mouseCursor,
-    ButtonSize? size,
-    ButtonSizesTheme? sizesTheme,
+    UnaButtonSize? size,
+    UnaButtonSizesTheme? sizesTheme,
     Color? backgroundColor,
     Color? hoverBackgroundColor,
     Color? foregroundColor,
@@ -111,9 +111,9 @@ mixin _$ButtonTheme {
     Duration? transitionDuration,
     TextStyle? textStyle,
   }) {
-    final _this = (this as ButtonTheme);
+    final _this = (this as UnaButtonTheme);
 
-    return ButtonTheme(
+    return UnaButtonTheme(
       mouseCursor: mouseCursor ?? _this.mouseCursor,
       size: size ?? _this.size,
       sizesTheme: sizesTheme ?? _this.sizesTheme,
@@ -147,8 +147,8 @@ mixin _$ButtonTheme {
     );
   }
 
-  ButtonTheme merge(ButtonTheme? other) {
-    final _this = (this as ButtonTheme);
+  UnaButtonTheme merge(UnaButtonTheme? other) {
+    final _this = (this as UnaButtonTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -199,8 +199,8 @@ mixin _$ButtonTheme {
       return false;
     }
 
-    final _this = (this as ButtonTheme);
-    final _other = (other as ButtonTheme);
+    final _this = (this as UnaButtonTheme);
+    final _other = (other as UnaButtonTheme);
 
     return _other.mouseCursor == _this.mouseCursor &&
         _other.size == _this.size &&
@@ -233,7 +233,7 @@ mixin _$ButtonTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ButtonTheme);
+    final _this = (this as UnaButtonTheme);
 
     return Object.hashAll([
       runtimeType,

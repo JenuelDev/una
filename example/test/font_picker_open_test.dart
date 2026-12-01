@@ -163,7 +163,7 @@ void main() {
     // and the configuration — so the app — has not changed yet.
     expect(list(), findsNothing);
     expect(find.text('Figtree'), findsOneWidget);
-    expect(find.byType(Spinner), findsOneWidget);
+    expect(find.byType(UnaSpinner), findsOneWidget);
     expect(config.fontTitle, 'Geist');
 
     // With no network the load gives up after its timeout, and the font is
@@ -171,7 +171,7 @@ void main() {
     await tester.pump(const Duration(seconds: 6));
     await settle(tester);
     expect(config.fontTitle, 'Figtree');
-    expect(find.byType(Spinner), findsNothing);
+    expect(find.byType(UnaSpinner), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

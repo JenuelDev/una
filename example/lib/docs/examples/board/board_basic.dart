@@ -31,12 +31,12 @@ class _BoardBasicExampleState extends State<BoardBasicExample> {
       // A board fills the height it is given; each column scrolls its own
       // cards.
       height: 420,
-      child: Board<String>(
+      child: UnaBoard<String>(
         columns: [
           for (final MapEntry(key: name, value: tasks) in columns.entries)
-            BoardColumn(id: name, label: name, items: tasks),
+            UnaBoardColumn(id: name, label: name, items: tasks),
         ],
-        itemBuilder: (context, task, details) => Card(child: Text(task)),
+        itemBuilder: (context, task, details) => UnaCard(child: Text(task)),
         onMove: (move) => setState(() {
           move.apply(columns[move.fromColumn]!, columns[move.toColumn]!);
         }),

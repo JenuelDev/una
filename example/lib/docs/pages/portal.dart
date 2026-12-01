@@ -11,7 +11,7 @@ final portalDoc = ComponentDoc(
       'everything else.',
   body: (context) => const DocParagraph(
     '`Portal` is a building block rather than an end-user component. '
-    'Reach for `Popover`, `Tooltip`, or the menu components first. '
+    'Reach for `UnaPopover`, `UnaTooltip`, or the menu components first. '
     'Use the portal directly only when you build a new floating surface.',
   ),
   examples: [

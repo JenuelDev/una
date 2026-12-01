@@ -6,7 +6,7 @@ class DividerBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 300,
       child: Column(
@@ -19,7 +19,7 @@ class DividerBasicExample extends StatelessWidget {
             'A design system for Flutter.',
             style: theme.textTheme.muted,
           ),
-          const Divider(
+          const UnaDivider(
             margin: EdgeInsets.symmetric(vertical: 16),
           ),
           const SizedBox(
@@ -27,11 +27,11 @@ class DividerBasicExample extends StatelessWidget {
             child: Row(
               children: [
                 Text('Blog'),
-                Divider.vertical(
+                UnaDivider.vertical(
                   margin: EdgeInsets.symmetric(horizontal: 16),
                 ),
                 Text('Docs'),
-                Divider.vertical(
+                UnaDivider.vertical(
                   margin: EdgeInsets.symmetric(horizontal: 16),
                 ),
                 Text('Source'),

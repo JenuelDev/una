@@ -4,11 +4,11 @@ import 'package:una/src/components/form/field.dart';
 import 'package:una/src/components/picker.dart';
 import 'package:una/src/theme/components/decorator.dart';
 
-/// A [DateField] that takes part in a `UnaForm`, with a label, a
+/// A [UnaDateField] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
 ///
 /// ```dart
-/// DateFormField(
+/// UnaDateFormField(
 ///   id: 'born',
 ///   label: const Text('Date of birth'),
 ///   max: DateTime.now(),
@@ -18,9 +18,9 @@ import 'package:una/src/theme/components/decorator.dart';
 ///
 /// The form's value is the date once the three fields spell one, and null
 /// before. A failed validation moves the focus to the first field.
-class DateFormField extends UnaFormField<DateTime> {
+class UnaDateFormField extends UnaFormField<DateTime> {
   /// Creates a date form field.
-  DateFormField({
+  UnaDateFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -69,7 +69,7 @@ class DateFormField extends UnaFormField<DateTime> {
     /// The decoration of each field, merged over the theme's.
     UnaDecoration? decoration,
 
-    /// {@macro KeyboardToolbar.toolbarBuilder}
+    /// {@macro UnaKeyboardToolbar.toolbarBuilder}
     WidgetBuilder? keyboardToolbarBuilder,
   }) : super(
          decorationBuilder: (context) => decoration,
@@ -79,7 +79,7 @@ class DateFormField extends UnaFormField<DateTime> {
              alignment: AlignmentDirectional.centerStart,
              widthFactor: 1,
              heightFactor: 1,
-             child: DateField(
+             child: UnaDateField(
                // A reset writes the initial value back into the fields,
                // even over a half-typed date the form holds as null.
                key: ValueKey(state._generation),
@@ -102,12 +102,13 @@ class DateFormField extends UnaFormField<DateTime> {
        );
 
   @override
-  UnaFormFieldState<DateFormField, DateTime> createState() =>
+  UnaFormFieldState<UnaDateFormField, DateTime> createState() =>
       _DateFormFieldState();
 }
 
-/// The state of a [DateFormField].
-class _DateFormFieldState extends UnaFormFieldState<DateFormField, DateTime> {
+/// The state of a [UnaDateFormField].
+class _DateFormFieldState
+    extends UnaFormFieldState<UnaDateFormField, DateTime> {
   int _generation = 0;
 
   @override

@@ -11,8 +11,8 @@ import 'package:una/src/utils/dashed_rrect_painter.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
 
-/// How a [Chip] is outlined.
-enum ChipVariant {
+/// How a [UnaChip] is outlined.
+enum UnaChipVariant {
   /// A translucent fill with a solid hairline. The default.
   outline,
 
@@ -26,7 +26,7 @@ enum ChipVariant {
 /// A compact pill for a filter, a choice or a tag.
 ///
 /// ```dart
-/// Chip(
+/// UnaChip(
 ///   label: const Text('Remote'),
 ///   leading: const PhosphorIcon(PhosphorIconsRegular.globe),
 ///   selected: remoteOnly,
@@ -45,9 +45,9 @@ enum ChipVariant {
 /// target and a button of its own, so the chip can still be tapped for
 /// something else. Backspace and Delete on the focused chip remove it too.
 /// With [showCheckmark] a selected chip grows a check before its label.
-class Chip extends StatelessWidget {
+class UnaChip extends StatelessWidget {
   /// Creates a chip.
-  const Chip({
+  const UnaChip({
     required this.label,
     this.leading,
     this.trailing,
@@ -59,7 +59,7 @@ class Chip extends StatelessWidget {
     this.deleteSemanticLabel,
     this.showCheckmark,
     this.enabled = true,
-    this.variant = ChipVariant.outline,
+    this.variant = UnaChipVariant.outline,
     this.height,
     this.padding,
     this.backgroundColor,
@@ -110,7 +110,7 @@ class Chip extends StatelessWidget {
   final bool enabled;
 
   /// How the chip is outlined.
-  final ChipVariant variant;
+  final UnaChipVariant variant;
 
   /// The chip's height. Defaults to the theme's.
   final double? height;
@@ -135,7 +135,7 @@ class Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final chip = theme.chipTheme;
     final scheme = theme.colorScheme;
     final radius = chip.borderRadius ?? theme.radii.full;
@@ -164,15 +164,15 @@ class Chip extends StatelessWidget {
         foreground =
             foregroundColor ?? chip.foregroundColor ?? scheme.foregroundSubtle;
         switch (variant) {
-          case ChipVariant.outline:
+          case UnaChipVariant.outline:
             fill = hovered
                 ? chip.hoverBackgroundColor ?? scheme.muted
                 : backgroundColor ?? chip.backgroundColor ?? scheme.card;
             outline = borderColor ?? chip.borderColor ?? scheme.border;
-          case ChipVariant.soft:
+          case UnaChipVariant.soft:
             fill = hovered ? scheme.secondary : backgroundColor ?? scheme.muted;
             outline = borderColor ?? scheme.border;
-          case ChipVariant.dashed:
+          case UnaChipVariant.dashed:
             fill = hovered
                 ? chip.hoverBackgroundColor ?? scheme.muted
                 : backgroundColor ?? const Color(0x00000000);
@@ -180,7 +180,7 @@ class Chip extends StatelessWidget {
         }
       }
       final borderWidth = chip.borderWidth ?? 1;
-      final dashed = variant == ChipVariant.dashed && !selected;
+      final dashed = variant == UnaChipVariant.dashed && !selected;
       final textStyle = (chip.textStyle ?? theme.textTheme.small).copyWith(
         color: foreground,
       );
@@ -419,7 +419,7 @@ class _ChipDelete extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final strings = UnaLocalizations.of(context).chip;
     final button = Pressable(
       onPressed: onDeleted,

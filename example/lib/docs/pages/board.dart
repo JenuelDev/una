@@ -18,9 +18,9 @@ final boardDoc = ComponentDoc(
       id: 'board_basic',
       title: 'Default',
       description:
-          'The board does not own the cards. It reports a `BoardMove` '
+          'The board does not own the cards. It reports a `UnaBoardMove` '
           'through `onMove` and the parent updates its lists, here with '
-          '`move.apply`. A `Card` inside a board takes the tighter padding '
+          '`move.apply`. A `UnaCard` inside a board takes the tighter padding '
           'and radius of the board. Give the board a height; the columns '
           'fill it.',
       minPreviewHeight: 480,
@@ -31,10 +31,10 @@ final boardDoc = ComponentDoc(
       id: 'board_limit',
       title: 'A limit, custom cards and a grip',
       description:
-          '`BoardColumn.limit` caps a column, so a card dragged over a '
+          '`UnaBoardColumn.limit` caps a column, so a card dragged over a '
           'full one is refused and springs back. `canAccept` on a column and '
           '`canMove` on the board refuse by any rule. With '
-          '`dragTrigger: BoardDragTrigger.handle` only a `BoardDragHandle` '
+          '`dragTrigger: UnaBoardDragTrigger.handle` only a `UnaBoardDragHandle` '
           'drags, at once for a finger too. '
           '`footer` pins a row under the cards and `itemId` tells cards '
           'apart when `==` will not do.',

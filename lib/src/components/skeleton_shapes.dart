@@ -26,7 +26,7 @@ import 'package:una/src/utils/debug_check.dart';
 /// The corners of a bar [height] tall: the theme's small radius, never more
 /// than round ends.
 BorderRadius _barRadius(BuildContext context, double height) {
-  final sm = Theme.of(context).radii.sm.topLeft.x;
+  final sm = UnaTheme.of(context).radii.sm.topLeft.x;
   return BorderRadius.circular(math.min(sm, height / 2));
 }
 
@@ -37,22 +37,22 @@ const _lineWidths = [1.0, .94, .98, .9, .96, .92];
 /// The width a placeholder takes when nothing bounds it.
 const _unboundedWidth = 240.0;
 
-/// {@template SkeletonText}
+/// {@template UnaSkeletonText}
 /// A placeholder for [lines] of text in [style]: a bar per line, each as
 /// tall as the text's capitals and spaced at its line height, so the block
 /// is as tall as the text it stands in for.
 ///
 /// ```dart
-/// SkeletonText(lines: 3, style: theme.textTheme.p)
+/// UnaSkeletonText(lines: 3, style: theme.textTheme.p)
 /// ```
 ///
 /// The lines vary a little in length and the last one is shorter
 /// ([lastLineWidthFactor]), as a paragraph's are. It fills the width it is
 /// given, or [width]; with neither it is 240 wide.
 /// {@endtemplate}
-class SkeletonText extends StatelessWidget {
-  /// {@macro SkeletonText}
-  const SkeletonText({
+class UnaSkeletonText extends StatelessWidget {
+  /// {@macro UnaSkeletonText}
+  const UnaSkeletonText({
     super.key,
     this.lines = 3,
     this.style,
@@ -101,7 +101,7 @@ class SkeletonText extends StatelessWidget {
                   height: metrics.line,
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: Skeleton(
+                    child: UnaSkeleton(
                       width:
                           full *
                           (i == lines - 1
@@ -120,20 +120,20 @@ class SkeletonText extends StatelessWidget {
   }
 }
 
-/// {@template SkeletonListTile}
-/// A placeholder for a `ListTile`: its padding and gap, a [leading]
+/// {@template UnaSkeletonListTile}
+/// A placeholder for a `UnaListTile`: its padding and gap, a [leading]
 /// avatar, a title line and [subtitleLines] lines of subtitle in the list
 /// tile theme's text styles, and an optional [trailing] placeholder.
 ///
 /// ```dart
-/// Column(children: [for (var i = 0; i < 4; i++) const SkeletonListTile()])
+/// Column(children: [for (var i = 0; i < 4; i++) const UnaSkeletonListTile()])
 /// ```
 /// {@endtemplate}
-class SkeletonListTile extends StatelessWidget {
-  /// {@macro SkeletonListTile}
-  const SkeletonListTile({
+class UnaSkeletonListTile extends StatelessWidget {
+  /// {@macro UnaSkeletonListTile}
+  const UnaSkeletonListTile({
     super.key,
-    this.leading = const Skeleton.avatar(),
+    this.leading = const UnaSkeleton.avatar(),
     this.trailing,
     this.subtitleLines = 1,
   }) : assert(subtitleLines >= 0, 'subtitleLines is not negative');
@@ -143,7 +143,7 @@ class SkeletonListTile extends StatelessWidget {
   final Widget? leading;
 
   /// What stands in for the tile's trailing widget, such as a
-  /// `Skeleton.button`; none by default.
+  /// `UnaSkeleton.button`; none by default.
   final Widget? trailing;
 
   /// How many lines of subtitle; 0 for none.
@@ -152,7 +152,7 @@ class SkeletonListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final tile = Theme.of(context).listTileTheme;
+    final tile = UnaTheme.of(context).listTileTheme;
     return Padding(
       padding:
           tile.padding ??
@@ -167,13 +167,13 @@ class SkeletonListTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: tile.titleGap ?? 0,
               children: [
-                SkeletonText(
+                UnaSkeletonText(
                   lines: 1,
                   style: tile.titleStyle,
                   lastLineWidthFactor: .5,
                 ),
                 if (subtitleLines > 0)
-                  SkeletonText(
+                  UnaSkeletonText(
                     lines: subtitleLines,
                     style: tile.subtitleStyle,
                     lastLineWidthFactor: subtitleLines > 1 ? .6 : .8,
@@ -188,19 +188,19 @@ class SkeletonListTile extends StatelessWidget {
   }
 }
 
-/// {@template SkeletonCard}
-/// A placeholder for a `Card`: a real card, with a media block across its
+/// {@template UnaSkeletonCard}
+/// A placeholder for a `UnaCard`: a real card, with a media block across its
 /// top ([mediaAspectRatio]), a title line, [lines] lines of description and
 /// [actions] button placeholders, in the card theme's padding, gap and
 /// text styles.
 ///
 /// ```dart
-/// const SkeletonCard(width: 320, actions: 2)
+/// const UnaSkeletonCard(width: 320, actions: 2)
 /// ```
 /// {@endtemplate}
-class SkeletonCard extends StatelessWidget {
-  /// {@macro SkeletonCard}
-  const SkeletonCard({
+class UnaSkeletonCard extends StatelessWidget {
+  /// {@macro UnaSkeletonCard}
+  const UnaSkeletonCard({
     super.key,
     this.width,
     this.mediaAspectRatio = 16 / 9,
@@ -223,7 +223,7 @@ class SkeletonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final cardTheme = theme.cardTheme;
     final padding = cardTheme.padding ?? const EdgeInsets.all(24);
     final gap = cardTheme.gap ?? 12;
@@ -233,8 +233,8 @@ class SkeletonCard extends StatelessWidget {
     final inner = math.max<double>(0, radius.topLeft.x - 1);
     final ratio = mediaAspectRatio;
 
-    Widget card = Card(
-      style: const CardTheme(padding: EdgeInsets.zero),
+    Widget card = UnaCard(
+      style: const UnaCardTheme(padding: EdgeInsets.zero),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -242,7 +242,7 @@ class SkeletonCard extends StatelessWidget {
           if (ratio != null)
             AspectRatio(
               aspectRatio: ratio,
-              child: Skeleton(
+              child: UnaSkeleton(
                 borderRadius: BorderRadius.vertical(
                   top: Radius.circular(inner),
                 ),
@@ -255,13 +255,16 @@ class SkeletonCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: gap,
               children: [
-                SkeletonText(
+                UnaSkeletonText(
                   lines: 1,
                   style: cardTheme.titleStyle,
                   lastLineWidthFactor: .55,
                 ),
                 if (lines > 0)
-                  SkeletonText(lines: lines, style: cardTheme.descriptionStyle),
+                  UnaSkeletonText(
+                    lines: lines,
+                    style: cardTheme.descriptionStyle,
+                  ),
                 if (actions > 0)
                   Padding(
                     padding: EdgeInsets.only(top: gap / 2),
@@ -270,8 +273,8 @@ class SkeletonCard extends StatelessWidget {
                       runSpacing: 8,
                       children: [
                         for (var i = 0; i < actions; i++)
-                          Skeleton.button(
-                            size: ButtonSize.sm,
+                          UnaSkeleton.button(
+                            size: UnaButtonSize.sm,
                             width: i == 0 ? 88 : 72,
                           ),
                       ],
@@ -288,32 +291,32 @@ class SkeletonCard extends StatelessWidget {
   }
 }
 
-/// {@template SkeletonChatBubble}
-/// A placeholder for a `ChatBubble`: a bubble of the chat bubble theme's
+/// {@template UnaSkeletonChatBubble}
+/// A placeholder for a `UnaChatBubble`: a bubble of the chat bubble theme's
 /// corners and padding, as tall as [lines] lines of its text, on the side
 /// its [direction] puts it, with the tail corner squared off.
 ///
 /// ```dart
 /// Column(children: [
-///   const SkeletonChatBubble(),
-///   const SkeletonChatBubble(
-///     direction: ChatBubbleDirection.outgoing,
+///   const UnaSkeletonChatBubble(),
+///   const UnaSkeletonChatBubble(
+///     direction: UnaChatBubbleDirection.outgoing,
 ///     lines: 1,
 ///   ),
 /// ])
 /// ```
 /// {@endtemplate}
-class SkeletonChatBubble extends StatelessWidget {
-  /// {@macro SkeletonChatBubble}
-  const SkeletonChatBubble({
+class UnaSkeletonChatBubble extends StatelessWidget {
+  /// {@macro UnaSkeletonChatBubble}
+  const UnaSkeletonChatBubble({
     super.key,
-    this.direction = ChatBubbleDirection.incoming,
+    this.direction = UnaChatBubbleDirection.incoming,
     this.lines = 2,
     this.widthFactor = .8,
   }) : assert(lines > 0, 'A bubble has at least one line');
 
   /// Which side the bubble is on, and so which corner is its tail.
-  final ChatBubbleDirection direction;
+  final UnaChatBubbleDirection direction;
 
   /// How many lines of text the bubble is as tall as.
   final int lines;
@@ -324,7 +327,7 @@ class SkeletonChatBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bubble = theme.chatBubbleTheme;
     final padding = (bubble.padding ?? const EdgeInsets.all(12)).resolve(
       Directionality.of(context),
@@ -335,7 +338,7 @@ class SkeletonChatBubble extends StatelessWidget {
     );
     final round = Radius.circular(bubble.radius ?? 18);
     final tail = Radius.circular(bubble.tailRadius ?? 6);
-    final outgoing = direction == ChatBubbleDirection.outgoing;
+    final outgoing = direction == UnaChatBubbleDirection.outgoing;
     return LayoutBuilder(
       builder: (context, constraints) {
         final available = constraints.hasBoundedWidth
@@ -345,7 +348,7 @@ class SkeletonChatBubble extends StatelessWidget {
           alignment: outgoing
               ? AlignmentDirectional.centerEnd
               : AlignmentDirectional.centerStart,
-          child: Skeleton(
+          child: UnaSkeleton(
             width: available * (bubble.maxWidthFactor ?? .78) * widthFactor,
             height: padding.vertical + metrics.line * lines,
             borderRadius: BorderRadiusDirectional.only(
@@ -361,21 +364,21 @@ class SkeletonChatBubble extends StatelessWidget {
   }
 }
 
-/// {@template SkeletonTableRow}
-/// A placeholder for a row of a `UnaTable` or `DataTable`: the table
+/// {@template UnaSkeletonTableRow}
+/// A placeholder for a row of a `UnaTable` or `UnaDataTable`: the table
 /// theme's row height and cell padding, a bar of its cell text per column,
 /// of lengths that differ from column to column, and a hairline below.
 ///
 /// ```dart
-/// Column(children: [for (var i = 0; i < 5; i++) SkeletonTableRow(row: i)])
+/// Column(children: [for (var i = 0; i < 5; i++) UnaSkeletonTableRow(row: i)])
 /// ```
 ///
 /// [flex] shares the width between the columns as `Expanded` does; [row]
 /// varies the bars' lengths from one row to the next.
 /// {@endtemplate}
-class SkeletonTableRow extends StatelessWidget {
-  /// {@macro SkeletonTableRow}
-  const SkeletonTableRow({
+class UnaSkeletonTableRow extends StatelessWidget {
+  /// {@macro UnaSkeletonTableRow}
+  const UnaSkeletonTableRow({
     super.key,
     this.columns = 4,
     this.flex,
@@ -407,7 +410,7 @@ class SkeletonTableRow extends StatelessWidget {
       flex == null || flex!.length == columns,
       'flex has one entry per column',
     );
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final table = theme.tableTheme;
     final metrics = _lineMetrics(
       context,
@@ -435,7 +438,7 @@ class SkeletonTableRow extends StatelessWidget {
                     alignment: AlignmentDirectional.centerStart,
                     child: Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: Skeleton(
+                      child: UnaSkeleton(
                         width: double.infinity,
                         height: metrics.bar,
                         borderRadius: radius,

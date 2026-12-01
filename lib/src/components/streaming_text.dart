@@ -9,13 +9,13 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// Holds text that arrives a piece at a time, for a [StreamingText].
+/// Holds text that arrives a piece at a time, for a [UnaStreamingText].
 ///
 /// Feed it by hand with [append] and [complete], or hand it a stream of
 /// chunks with [addStream]:
 ///
 /// ```dart
-/// final reply = StreamingTextController();
+/// final reply = UnaStreamingTextController();
 ///
 /// void ask(String prompt) {
 ///   reply.reset();
@@ -23,16 +23,16 @@ import 'package:una/src/theme/theme.dart';
 /// }
 ///
 /// // In build:
-/// StreamingText.controller(reply)
+/// UnaStreamingText.controller(reply)
 /// ```
 ///
 /// It keeps the whole text, so the widget showing it can be scrolled out of
 /// a lazy list and built again without losing anything. Dispose it when it
 /// is no longer needed.
-class StreamingTextController extends ChangeNotifier {
+class UnaStreamingTextController extends ChangeNotifier {
   /// Creates a controller holding [text]. With [done] set, no more text is
   /// expected.
-  StreamingTextController({String text = '', bool done = false})
+  UnaStreamingTextController({String text = '', bool done = false})
     : _text = text,
       _done = done;
 
@@ -167,13 +167,13 @@ class StreamingTextController extends ChangeNotifier {
 ///
 /// ```dart
 /// // A string the parent keeps replacing with a longer one.
-/// StreamingText(reply.text, streaming: !reply.finished)
+/// UnaStreamingText(reply.text, streaming: !reply.finished)
 ///
 /// // A stream of chunks, each a piece to add to the end.
-/// StreamingText.stream(model.generate(prompt))
+/// UnaStreamingText.stream(model.generate(prompt))
 ///
 /// // A controller, when the text has to outlive the widget.
-/// StreamingText.controller(controller)
+/// UnaStreamingText.controller(controller)
 /// ```
 ///
 /// What arrives is not shown at once. The text is revealed a character at a
@@ -191,7 +191,7 @@ class StreamingTextController extends ChangeNotifier {
 ///
 /// When the text is complete and fully revealed the widget becomes a plain
 /// `Text` with the same layout, so it can be selected under a
-/// `SelectionArea` and costs nothing more than one. Text that is complete
+/// `UnaSelectionArea` and costs nothing more than one. Text that is complete
 /// when the widget is first built is shown as it is, with no animation.
 ///
 /// Assistive technology always reads the whole text that has arrived, not
@@ -203,25 +203,25 @@ class StreamingTextController extends ChangeNotifier {
 ///
 /// {@template una.StreamingText.markdown}
 /// It lays out plain text in one style, or the spans of
-/// [StreamingText.rich]. For Markdown, split what has arrived into blocks:
+/// [UnaStreamingText.rich]. For Markdown, split what has arrived into blocks:
 /// render the blocks that are complete with your Markdown widget, and give
-/// the last, unfinished one to a [StreamingText] (or to
-/// [StreamingText.rich], with the inline styles resolved to spans). The
+/// the last, unfinished one to a [UnaStreamingText] (or to
+/// [UnaStreamingText.rich], with the inline styles resolved to spans). The
 /// reveal carries on across a rebuild as long as the new text starts with
 /// the old.
 /// {@endtemplate}
 ///
 /// See also:
 ///
-///  * `ChatBubble`, which follows the growing text on a spring.
-///  * `ChatList`, which keeps the newest message in view while it grows.
-class StreamingText extends StatefulWidget {
+///  * `UnaChatBubble`, which follows the growing text on a spring.
+///  * `UnaChatList`, which keeps the newest message in view while it grows.
+class UnaStreamingText extends StatefulWidget {
   /// Shows [data], a string that the parent replaces with a longer one as
   /// more arrives.
   ///
   /// Set [streaming] to false when the text is complete: the caret leaves
   /// once the rest has been revealed.
-  const StreamingText(
+  const UnaStreamingText(
     String this.data, {
     required this.streaming,
     this.style,
@@ -251,7 +251,7 @@ class StreamingText extends StatefulWidget {
   /// The reveal follows the span's plain text, so the styles may be
   /// arranged differently from one build to the next. Widget spans are not
   /// supported.
-  const StreamingText.rich(
+  const UnaStreamingText.rich(
     InlineSpan this.textSpan, {
     required this.streaming,
     this.style,
@@ -282,8 +282,8 @@ class StreamingText extends StatefulWidget {
   /// and is cancelled with it; a different stream starts the text over. A
   /// stream that ends with an error keeps the text that arrived and calls
   /// [onError]. In a lazy list, where the widget may be built again, keep
-  /// the text in a [StreamingTextController] instead.
-  const StreamingText.stream(
+  /// the text in a [UnaStreamingTextController] instead.
+  const UnaStreamingText.stream(
     Stream<String> this.stream, {
     this.initialData = '',
     this.onError,
@@ -308,8 +308,8 @@ class StreamingText extends StatefulWidget {
        streaming = true;
 
   /// Shows the text of [controller], following it as it changes.
-  const StreamingText.controller(
-    StreamingTextController this.controller, {
+  const UnaStreamingText.controller(
+    UnaStreamingTextController this.controller, {
     this.style,
     this.strutStyle,
     this.textAlign,
@@ -335,23 +335,23 @@ class StreamingText extends StatefulWidget {
   /// The text so far, for the default constructor.
   final String? data;
 
-  /// The spans so far, for [StreamingText.rich].
+  /// The spans so far, for [UnaStreamingText.rich].
   final InlineSpan? textSpan;
 
-  /// The chunks, for [StreamingText.stream].
+  /// The chunks, for [UnaStreamingText.stream].
   final Stream<String>? stream;
 
-  /// The controller, for [StreamingText.controller].
-  final StreamingTextController? controller;
+  /// The controller, for [UnaStreamingText.controller].
+  final UnaStreamingTextController? controller;
 
-  /// The text [StreamingText.stream] starts from.
+  /// The text [UnaStreamingText.stream] starts from.
   final String initialData;
 
-  /// Called when the stream of [StreamingText.stream] ends with an error.
+  /// Called when the stream of [UnaStreamingText.stream] ends with an error.
   final void Function(Object error, StackTrace stackTrace)? onError;
 
-  /// Whether more text is expected. Ignored by [StreamingText.stream] and
-  /// [StreamingText.controller], which know for themselves.
+  /// Whether more text is expected. Ignored by [UnaStreamingText.stream] and
+  /// [UnaStreamingText.controller], which know for themselves.
   final bool streaming;
 
   /// The text's style, merged with the ambient `DefaultTextStyle` as a
@@ -383,7 +383,7 @@ class StreamingText extends StatefulWidget {
   final String? semanticLabel;
 
   /// What is shown while nothing has arrived yet and more is expected: a
-  /// `TypingIndicator`, usually. It gives way to the first text with a
+  /// `UnaTypingIndicator`, usually. It gives way to the first text with a
   /// short fade.
   final Widget? placeholder;
 
@@ -403,7 +403,7 @@ class StreamingText extends StatefulWidget {
   final VoidCallback? onRevealed;
 
   @override
-  State<StreamingText> createState() => _StreamingTextState();
+  State<UnaStreamingText> createState() => _StreamingTextState();
 }
 
 /// A piece of text that is still fading in, counted in grapheme clusters.
@@ -417,7 +417,7 @@ class _Chunk {
   final double born;
 }
 
-class _StreamingTextState extends State<StreamingText>
+class _StreamingTextState extends State<UnaStreamingText>
     with SingleTickerProviderStateMixin {
   final _reveal = _Reveal();
   final _placeholderKey = GlobalKey();
@@ -430,8 +430,8 @@ class _StreamingTextState extends State<StreamingText>
   /// Seconds of animation so far; the ticker's own clock restarts.
   double _clock = 0;
 
-  StreamingTextController? _own;
-  StreamingTextController? _listening;
+  UnaStreamingTextController? _own;
+  UnaStreamingTextController? _listening;
 
   String _plain = '';
   bool _streaming = false;
@@ -505,7 +505,7 @@ class _StreamingTextState extends State<StreamingText>
   bool _showCaret = true;
   double _pulse = 1.2;
 
-  StreamingTextController? get _source => widget.controller ?? _own;
+  UnaStreamingTextController? get _source => widget.controller ?? _own;
 
   String get _currentText {
     final source = _source;
@@ -526,7 +526,7 @@ class _StreamingTextState extends State<StreamingText>
   void _attach() {
     final stream = widget.stream;
     if (stream != null) {
-      final own = _own = StreamingTextController(text: widget.initialData);
+      final own = _own = UnaStreamingTextController(text: widget.initialData);
       own.addStream(stream).whenComplete(() {
         final error = own.error;
         if (mounted && identical(_own, own) && error != null) {
@@ -553,7 +553,7 @@ class _StreamingTextState extends State<StreamingText>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final theme = Theme.of(context).streamingTextTheme;
+    final theme = UnaTheme.of(context).streamingTextTheme;
     final motion = _motion = Motion.of(context);
     _rate = theme.revealRate ?? 90;
     _catchUp = _seconds(
@@ -576,7 +576,7 @@ class _StreamingTextState extends State<StreamingText>
   }
 
   @override
-  void didUpdateWidget(StreamingText oldWidget) {
+  void didUpdateWidget(UnaStreamingText oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(widget.stream, oldWidget.stream) ||
         !identical(widget.controller, oldWidget.controller)) {
@@ -587,7 +587,7 @@ class _StreamingTextState extends State<StreamingText>
     }
     _showCaret =
         widget.showCaret ??
-        Theme.of(context).streamingTextTheme.showCaret ??
+        UnaTheme.of(context).streamingTextTheme.showCaret ??
         true;
     _sync();
   }
@@ -912,12 +912,12 @@ class _StreamingTextState extends State<StreamingText>
     final span = widget.textSpan;
     assert(
       span == null || !_hasPlaceholderSpan(span),
-      'StreamingText.rich does not support widget spans.',
+      'UnaStreamingText.rich does not support widget spans.',
     );
     final data = span == null ? _display : null;
 
     if (_finished) {
-      // The same layout, and selectable under a `SelectionArea`.
+      // The same layout, and selectable under a `UnaSelectionArea`.
       return span == null
           ? Text(
               data!,
@@ -953,7 +953,7 @@ class _StreamingTextState extends State<StreamingText>
     if (MediaQuery.boldTextOf(context)) {
       style = style.merge(const TextStyle(fontWeight: FontWeight.bold));
     }
-    final theme = Theme.of(context).streamingTextTheme;
+    final theme = UnaTheme.of(context).streamingTextTheme;
     final caretColor =
         widget.caretColor ??
         theme.caretColor ??

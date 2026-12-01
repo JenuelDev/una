@@ -10,12 +10,12 @@ class ProgressRingGaugeExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaRow(
       gap: GapSize.xl,
       mainAxisSize: MainAxisSize.min,
       children: [
-        ProgressRing(
+        UnaProgressRing(
           value: .72,
           size: 104,
           strokeWidth: 8,
@@ -34,7 +34,7 @@ class ProgressRingGaugeExample extends StatelessWidget {
             ],
           ),
         ),
-        ProgressRing(
+        UnaProgressRing(
           value: .9,
           size: 104,
           strokeWidth: 8,
@@ -44,7 +44,7 @@ class ProgressRingGaugeExample extends StatelessWidget {
           semanticValue: '45 of 50 GB',
           child: const Text('45 GB'),
         ),
-        const ProgressRing(value: null, size: 56, semanticLabel: 'Syncing'),
+        const UnaProgressRing(value: null, size: 56, semanticLabel: 'Syncing'),
       ],
     );
   }

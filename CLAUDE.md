@@ -10,27 +10,35 @@ lineage still explains most of the code — tokens are named after Tailwind
 classes, three of the four styles are shadcn's — but the package now has its
 own default look and its own rules.
 
-- **Naming.** No `Shad` prefix: `Button`, `Card`, `Theme`, `ThemeData`. A
-  name that would clash with Flutter's *widgets* layer (or Dart core) keeps a
-  `Una` prefix — `UnaApp`, `UnaRow`, `UnaColumn`, `UnaPadding`, `UnaForm`,
-  `UnaFormField`, `UnaTable`, `UnaBorder`, `UnaBorderSide`,
-  `UnaDecoration`, `UnaGestureDetector`, `UnaRadioGroup`, `UnaPageRoute`,
-  `UnaLocalizations`, `UnaMaterial`. A clash with *Material* only (`Card`,
-  `Switch`, `Dialog`, `Tooltip`, `Scaffold`, `AppBar`, `ListTile`, `Chip`)
-  is fine: the package is Material-free, and a file that imports both hides
-  one side. Before adding a public name, check it against
-  `package:flutter/widgets.dart`.
+- **Naming.** Every component carries the `Una` prefix, and so does
+  everything named after it: the widget and its parts (`UnaButton`,
+  `UnaAccordionItem`), its theme, controller, variants and data
+  (`UnaButtonTheme`, `UnaPopoverController`, `UnaButtonVariant`,
+  `UnaSheetDetent`), its form fields (`UnaSelectFormField`) and its show
+  function (`showUnaDialog`, `showUnaSheet`). The theme types have it too:
+  `UnaTheme`, `UnaThemeData`, `UnaThemeMode`, `UnaColorScheme`,
+  `UnaTextTheme`, `UnaThemeVariant`. Utilities, primitives and tokens do
+  not: `Gap`, `Pressable`, `Focusable`, `Decorator`, `Motion` and the motion
+  primitives, `Haptics`, `PhosphorIcon`, `StyleTokens`, `Radii`,
+  `LayoutTheme`, `FormFactorBuilder`, `Portal`, `Backdrop`, `LiquidGlass`,
+  the named colour schemes (`SlateColorScheme`) and `DefaultThemeVariant`.
+  Fields, files and internal types have no prefix
+  (`UnaThemeData.buttonTheme`, `button.dart`, `TabList`, `PickerHost`). A
+  new component follows the first rule, and `test/public_api.txt` is the
+  whole list. Before adding an unprefixed public name, check it against
+  `package:flutter/widgets.dart`. Four names still share Material's
+  (`InputDecorator`, `TimeOfDay`, `DateTimeRange`, `DayPeriod`); a file that
+  imports both libraries hides one side of those.
 - **Flutter's own types where one exists.** Interaction state is
   `WidgetState` and `WidgetStatesController`, not an enum of ours;
   `WidgetStatesController.update` mutates its set in place, so a listener
   that needs to know what changed keeps its own copy of the last value.
-- **Flutter vocabulary where it exists** (`TextField` not Input, `Divider`
-  not Separator, `MenuItem`, `Toaster`/`Toast` not Sonner, `Scaffold`,
-  `SliverAppBar`, `ExpansionTile`, `Stepper`, …, with Flutter's shapes);
-  components with no Flutter counterpart keep shadcn's name (`Select`,
-  `Sheet`, `Popover`, `Textarea`, `Command`). A name Flutter's widgets
-  layer already has is not used even with another shape (`ReorderableList`,
-  `Banner`, `MenuController`, `RadioGroup`, `Form`, `Table`, …).
+- **Flutter vocabulary after the prefix** (`UnaTextField` not Input,
+  `UnaDivider` not Separator, `UnaMenuItem`, `UnaToaster`/`UnaToast` not
+  Sonner, `UnaScaffold`, `UnaSliverAppBar`, `UnaExpansionTile`,
+  `UnaStepper`, …, with Flutter's shapes); components with no Flutter
+  counterpart keep shadcn's name (`UnaSelect`, `UnaSheet`, `UnaPopover`,
+  `UnaTextarea`, `UnaCommand`).
 - **One API vocabulary**, which new code follows:
   - A value control is **controlled**: `value` + `onChanged`. One that can
     sensibly hold its own state also takes `initialValue`, never both; a
@@ -39,29 +47,29 @@ own default look and its own rules.
     (open and close, scroll, text editing).
   - Choosing from a set: the unnamed constructor holds one value (`value`,
     `initialValue`, `onChanged`) and `.multiple` a set (`values`,
-    `initialValues`, `onValuesChanged`) — `Select`, `Calendar`,
-    `ToggleGroup`, `ChipGroup`, and their form fields are two classes
-    (`SelectFormField`/`SelectMultipleFormField`, and so on). A widget
-    with only a list value keeps `onChanged` (`RangeSlider.values`,
-    `TagField`). `allowDeselection` says whether the selection may become
-    empty, on pickers too (`DatePicker`, `TimePicker`, from their themes).
-    **A null callback disables the control** — `Button`, `IconButton`,
-    `Toggle`, `Chip`, `ToggleGroup`, `ChipGroup`, `UnaRadioGroup`,
-    `Select` (unless it has an `onTap`), `SegmentedControl`, the pickers.
+    `initialValues`, `onValuesChanged`) — `UnaSelect`, `UnaCalendar`,
+    `UnaToggleGroup`, `UnaChipGroup`, and their form fields are two classes
+    (`UnaSelectFormField`/`UnaSelectMultipleFormField`, and so on). A widget
+    with only a list value keeps `onChanged` (`UnaRangeSlider.values`,
+    `UnaTagField`). `allowDeselection` says whether the selection may become
+    empty, on pickers too (`UnaDatePicker`, `UnaTimePicker`, from their themes).
+    **A null callback disables the control** — `UnaButton`, `UnaIconButton`,
+    `UnaToggle`, `UnaChip`, `UnaToggleGroup`, `UnaChipGroup`, `UnaRadioGroup`,
+    `UnaSelect` (unless it has an `onTap`), `UnaSegmentedControl`, the pickers.
   - Open state is `open`, `initiallyOpen`, `onOpenChanged`; every
     controller has `isOpen`, `open()`, `close()`, `toggle()`,
     `setOpen(bool)`.
-  - `onPressed` on buttons and button-like controls (`Chip`, `MenuItem`,
-    `SwipeAction`); `onTap` on rows, tiles, cards and fields; `onSelected`
+  - `onPressed` on buttons and button-like controls (`UnaChip`, `UnaMenuItem`,
+    `UnaSwipeAction`); `onTap` on rows, tiles, cards and fields; `onSelected`
     for picking from a list; `onChanged` for values.
   - Slots: `leading`/`trailing`; `icon` only where the icon is the content;
     `title` + `subtitle` on tiles, `title` + `description` on surfaces,
     `label` + `description` on controls; `child` for the one content, and
-    `body` for a scaffold's page (`Scaffold`, `NavigationScaffold`,
-    `SidebarScaffold`).
+    `body` for a scaffold's page (`UnaScaffold`, `UnaNavigationScaffold`,
+    `UnaSidebarScaffold`).
   - `enabled`, never `disabled`; `semanticLabel`, `mouseCursor`, `onHover`;
     `borderRadius` for a `BorderRadius` (a name ending in `Radius` is a
-    number, a `Radius` or a `RadiusToken`; `ThemeData.radius` is the token
+    number, a `Radius` or a `RadiusToken`; `UnaThemeData.radius` is the token
     and keeps its name). Icons are `Widget`s, with no `*IconData` twin; an
     icon in a component theme is a **const** widget (theme equality),
     drawn through `IconTheme.merge`.
@@ -74,7 +82,7 @@ own default look and its own rules.
 - **No deprecation shims.** The fork is pre-1.0; a rename is a changelog
   entry under "Changed from shad", not a `@Deprecated` typedef.
 - **The default look** is `StyleTokens.fluid` on `SlateColorScheme`
-  (`ThemeData`'s fallbacks in `lib/src/theme/data.dart`). `fluid` was
+  (`UnaThemeData`'s fallbacks in `lib/src/theme/data.dart`). `fluid` was
   measured from the designs of the original Demo app. The other styles are
   `crisp`, `pebble` and `sharp`, made from shadcn's Nova, Maia and Lyra
   (the notes quote shadcn's names where they quote its CSS), with
@@ -98,9 +106,9 @@ window width in a component to pick a size; read the theme.
 
 Layout that *rearranges* on a phone uses `FormFactorBuilder`
 (`lib/src/components/form_factor_builder.dart`) or
-`Theme.of(context).formFactor`. Layout that only *resizes* uses the gap scale
-(`Gap.md()`, `UnaRow(gap: GapSize.lg)`), `PageContainer` and widget
-defaults, all of which read `ThemeData.layoutTheme`.
+`UnaTheme.of(context).formFactor`. Layout that only *resizes* uses the gap scale
+(`Gap.md()`, `UnaRow(gap: GapSize.lg)`), `UnaPageContainer` and widget
+defaults, all of which read `UnaThemeData.layoutTheme`.
 
 ### Glass
 
@@ -111,7 +119,7 @@ solid `card`/`bar` colours and the style holds `cardOpacity`, `barOpacity`,
 that builds the filter (blur composed with CSS's saturate matrix, cached),
 and returns its child untouched when there is nothing to filter. A backdrop
 filter has to be clipped, which would cut off the surface's shadow, so
-`Glass`, `Card`, the bars and `BackdropSurface` paint shadows from a
+`UnaGlass`, `UnaCard`, the bars and `BackdropSurface` paint shadows from a
 foreground `DecoratedBox` *outside* the `Backdrop`, painted **after** the
 surface: a shadow painted first is blurred back into the glass as a grey
 wash. `test/src/components/glass_shadow_test.dart` (and its web twin)
@@ -124,12 +132,12 @@ its shadow.
 popovers, menus, a select's list, the command palette and tooltips what
 `barOpacity` does for the bars: below 1 (in `fluid`; 1 in the shadcn
 styles) the surface is its colour at that opacity over the glass filter.
-`ThemeData.menuTranslucent` is three-state on top (null follows the style,
+`UnaThemeData.menuTranslucent` is three-state on top (null follows the style,
 true is shadcn's 70% finish, false keeps menus solid);
 `test/src/theme/glass_contrast_test.dart` walks every combination over a
 black and a white page.
 
-Toasts are popover surfaces too (`ToastTheme.filter`). `RenderToastStack`
+Toasts are popover surfaces too (`UnaToastTheme.filter`). `RenderToastStack`
 clips each toast to its slot in paint with room for the shadow; a plain
 `ClipRect` cuts the shadows off.
 
@@ -143,9 +151,9 @@ clips each toast to its slot in paint with room for the shadow; a plain
   `BackdropSurface` with a filter claims it and fades its tint, content and
   shadow *inside* the filter and the filter's own result
   (`Backdrop.faded`); with no glass below, the host fades the child.
-  `Popover`, `Tooltip`, the dialog route and the text-selection toolbar
-  enter through it; `Surface`/`SurfacePainter`, the tooltip, `Command`,
-  `Dialog` and `Sheet` paint through `BackdropSurface`. Only the
+  `UnaPopover`, `UnaTooltip`, the dialog route and the text-selection toolbar
+  enter through it; `UnaSurface`/`SurfacePainter`, the tooltip, `UnaCommand`,
+  `UnaDialog` and `UnaSheet` paint through `BackdropSurface`. Only the
   **outermost** surface under a host is offered the fade (a
   `BackdropSurface` wraps its content in `BackdropFade.none`), or glass
   inside a solid dialog claims the dialog's fade and the dialog pops in at
@@ -161,7 +169,7 @@ clips each toast to its slot in paint with room for the shadow; a plain
 On iOS and macOS (natively and in a browser, where Flutter reports the
 browser's platform) una draws its chrome, floating surfaces and lens
 controls with `liquid_glass_widgets` (1.21, MIT, a hard dependency).
-`ThemeData.liquidGlass` is a `LiquidGlassTheme` (`mode`: `auto`/`always`/
+`UnaThemeData.liquidGlass` is a `LiquidGlassTheme` (`mode`: `auto`/`always`/
 `never`, the package's `style`, `quality`, `adaptiveQuality`,
 `respectSystemAccessibility`, `light`/`dark` `GlassThemeSettings`,
 `tintFromColorScheme`); each component theme that switches has a nullable
@@ -173,30 +181,30 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   puts the SDK's `CupertinoTheme` (deprecated, hence the ignore: a
   `cupertino_ui` theme is a class the package would not see) and a
   `GlassTheme` derived from the una theme around every package widget,
-  cached per `ThemeData` in an `Expando`. Components use the una wrappers
+  cached per `UnaThemeData` in an `Expando`. Components use the una wrappers
   there (`LiquidGlassSurface`, `LiquidGlassBarGroup`,
   `LiquidGlassScrollEdge`, `LiquidGlassSwitch`/`SegmentedControl`/`TabBar`,
   `LiquidGlassSliderThumb`); config types reach them through
-  `liquid_glass_theme.dart`'s re-export. The package's `GlassTheme` clashes
-  with ours: import it `as lg`.
-- **Surfaces swap material; lens controls delegate.** Bars, `Glass`,
-  `Surface`/`SurfacePainter`, `Command` in a dialog, `Dialog`, `Sheet`,
+  `liquid_glass_theme.dart`'s re-export. The package is imported `as lg`
+  (its `GlassTheme` is not our `UnaGlassTheme`).
+- **Surfaces swap material; lens controls delegate.** Bars, `UnaGlass`,
+  `UnaSurface`/`SurfacePainter`, `UnaCommand` in a dialog, `UnaDialog`, `UnaSheet`,
   toasts, the rail and a glass FAB keep their layout and draw
   `LiquidGlassSurface` instead of tint + border + shadow + backdrop, the
   border kept as padding (`glassFreeDecoration`) so nothing moves.
-  `Switch`, `SegmentedControl` and the floating `BottomNavigationBar`
+  `UnaSwitch`, `UnaSegmentedControl` and the floating `UnaBottomNavigationBar`
   build the package's widget, with a frosted fallback for what it cannot
   express (a segmented control with no selection or a non-`Text` label, a
   docked bar, a popover with an arrow, a desktop top bar). Tooltips never
   switch.
 - **A glass button is a button on glass, not glass with a button in it.**
-  `ButtonVariant.glass` (`Button.glass`, `IconButton.glass`) is the answer
-  whenever an app wraps a ghost button in `Glass` or washes a photo
-  itself; `ThemeData.glassButtonTheme` holds what lies on the glass.
-  `Button` draws the glass (`_GlassUnder`) *behind* the decorator in a
+  `UnaButtonVariant.glass` (`UnaButton.glass`, `UnaIconButton.glass`) is the answer
+  whenever an app wraps a ghost button in `UnaGlass` or washes a photo
+  itself; `UnaThemeData.glassButtonTheme` holds what lies on the glass.
+  `UnaButton` draws the glass (`_GlassUnder`) *behind* the decorator in a
   `Stack`, for this variant only, so hover fill and shadow paint after
   the backdrop and the focus ring is not clipped: `LiquidGlassSurface(
-  interactive: true)` where Liquid Glass is active, else frosted `Glass` at
+  interactive: true)` where Liquid Glass is active, else frosted `UnaGlass` at
   a third of the glass colour (`_clearGlassOpacity`). A disabled one dims
   inside, since an `Opacity` around a backdrop filter loses the blur
   (`test/src/components/button_glass_test.dart`).
@@ -212,17 +220,17 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   horizontal drags the deeper wins (`slider_drag_arena_test.dart`). **The
   thumb is the finger's on contact** (`_ThumbDragRecognizer` accepts at
   pointer-down), or a finger held still loses the arena to a long press
-  around it (a `SelectionArea`); the track keeps the normal slop.
+  around it (a `UnaSelectionArea`); the track keeps the normal slop.
 - **A Liquid Glass surface claims the entrance fade too**, like a
   `BackdropSurface`, fading the glass by `LiquidGlassSettings.visibility`
   and its content in a `FadeTransition`: the shader does not survive an
   opacity layer either.
-- **Three kinds of top bar, two settings.** On `AppBar` and `SliverAppBar`
+- **Three kinds of top bar, two settings.** On `UnaAppBar` and `UnaSliverAppBar`
   alike a bar has a title, has only its buttons, or stands on a surface of
   the app's own (`surfaceBuilder`). What the first two stand on is resolved
   in one place, `appBarSurfaceSpec` (`app_bar_layout.dart`), from the
   material (`appBarMaterial`: `frosted`, which is una's own bar, `liquid`
-  or `solid`) and `translucent` (the bar's, over `AppBarTheme.translucent`;
+  or `solid`) and `translucent` (the bar's, over `UnaAppBarTheme.translucent`;
   with neither, glass is translucent and una's own bar is where its colour
   is, the style's `barOpacity`). It answers a panel, the soft edge or
   custom (`AppBarSurfaceKind`):
@@ -230,7 +238,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
     filter (at 80 % over a sigma of 20 where the style has none), with the
     hairline. Not translucent: the colour at full opacity, **not**
     `barOpacity`, with the hairline. Ghost buttons either way — except a
-    `SliverAppBar` with no title, below.
+    `UnaSliverAppBar` with no title, below.
   - Liquid Glass, translucent, **with a title**: a frosted panel with a
     straight lower edge and no hairline (sigma 20 under a tint of the bar
     colour at 22 %, 30 % in dark: the figures of the `AppBarFrost` that
@@ -242,7 +250,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   A leading *button* goes on a `LiquidGlassBarGroup` capsule, a logo or
   title stands bare; all actions share one capsule. Glass is only for a
   phone or a tablet: a desktop's top bar (macOS included) is una's own
-  unless `AppBarTheme.liquidGlass` is `always`. There is no
+  unless `UnaAppBarTheme.liquidGlass` is `always`. There is no
   `AppBarVariant` and no `scrim` any more: a transparent bar is
   `surfaceBuilder: (_, _) => null`.
 - **`surfaceBehavior` is a panel's.** A panel asks the bar, then the
@@ -250,15 +258,15 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   `whenScrolled` is how a titled bar is bare over a picture, on glass too.
   The soft edge of a glass bar with no title does not ask the theme: it
   comes in with the scroll, and only the bar's own
-  `AppBarSurfaceBehavior.always` keeps it at rest (the page knows it put a
+  `UnaAppBarSurfaceBehavior.always` keeps it at rest (the page knows it put a
   picture under its buttons, the bar cannot; a `bottom` or
   `overlapsContent: true` changes nothing). A `surfaceBuilder` decides
   for itself.
-- **Una's own `SliverAppBar` with no title is only its buttons at rest**
+- **Una's own `UnaSliverAppBar` with no title is only its buttons at rest**
   (frosted or `solid`; `appBarSurfaceBehavior(bareAtRest:)`): its panel,
   translucent or opaque, with its hairline, comes in on `_scrolledUnder`
   as the glass bar's edge does, the theme not asked, and only the bar's
-  own `AppBarSurfaceBehavior.always` keeps it at rest. Its buttons are
+  own `UnaAppBarSurfaceBehavior.always` keeps it at rest. Its buttons are
   outline discs (`appBarButtonVariant(overPage:)`, as over a large bar's
   `background`), at rest and once the panel is in: they do not change
   under the finger. **A bar's discs are solid**, there and over a large
@@ -268,11 +276,11 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   fill may be a wash (`fluid`'s is the card at 90 %) and the picture
   showed through. Only outline buttons take it
   (`app_bar_buttons_test.dart`). With `always` they are ghost, on the panel. A
-  `middle` counts as a title. An untitled `AppBar` keeps its panel: it
-  has no scroll to hear of outside a `Scaffold`, and its page starts
+  `middle` counts as a title. An untitled `UnaAppBar` keeps its panel: it
+  has no scroll to hear of outside a `UnaScaffold`, and its page starts
   below it.
 - **A large bar is bare until its title is in the toolbar, and its
-  surface is the small title's.** Every `SliverAppBar.large` shows only
+  surface is the small title's.** Every `UnaSliverAppBar.large` shows only
   its buttons over the page or the picture, and takes its panel on
   `_inlineTitle`, the 180 ms flip of the small title: one animation, in
   and out, not a scroll range of its own (a surface that came in with the
@@ -290,7 +298,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   filter saw only the page: the picture, a child of the bar, lay sharp on
   top of the tint.
 - **An app's surface is built during layout** (`AppBarCustomSurface`, an
-  `AbstractLayoutBuilder` whose layout info is the `AppBarSurfaceState`):
+  `AbstractLayoutBuilder` whose layout info is the `UnaAppBarSurfaceState`):
   a sliver bar learns where it is in its own `performLayout`, after its
   child is laid out, so `_RenderSliverBar` writes `_BarScroll` inside
   `invokeLayoutCallback` and the builder's box, a relayout boundary, is
@@ -298,7 +306,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   a frame late. Only a bar with a builder is told the raw scroll offset
   (`tracksOffset`); any other is still not told that the page moved once
   it has collapsed.
-- **An `AppBar` of Liquid Glass is built in a `LayoutBuilder`, whatever
+- **A `UnaAppBar` of Liquid Glass is built in a `LayoutBuilder`, whatever
   it stands on.** Its toolbar is a `Hero` (below), and a page opened
   *under* another (a deep link) is built but not laid out: swiped back to,
   its hero had no box and the flight's own assertion failed. Built in
@@ -352,7 +360,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   settles (`_InlineTitle`, painted, read by assistive technology all
   along; no rise under reduced motion). The shares scale with the title's
   own line, so another `largeTitleStyle` behaves the same.
-  `SliverAppBar.large(largeTitleStyle:)` is merged over the theme's for the
+  `UnaSliverAppBar.large(largeTitleStyle:)` is merged over the theme's for the
   large title only: the small one is the same widget and keeps the bar's
   colour, which is why a white title on a picture is not styled on the
   `Text`. The subtitle is shown once and is styled where it is.
@@ -361,9 +369,9 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   capsules, with or without a title, whatever `translucent` says — and
   `liquid` only when the glass
   is asked for outright (`LiquidGlassMode.always`, by the bar or, for a
-  bar with no mode of its own, by `ThemeData.liquidGlass.mode`: a bar that
+  bar with no mode of its own, by `UnaThemeData.liquidGlass.mode`: a bar that
   follows the app follows an app that says always) or the theme sets
-  `LiquidGlassTheme.webScrollEdge`. `AppBar.usesLiquidGlass(context)` is
+  `LiquidGlassTheme.webScrollEdge`. `UnaAppBar.usesLiquidGlass(context)` is
   the public form of `appBarMaterial(...) == liquid`, for a page that is
   laid out for both. (Only the soft edge of a bar with no title needs the
   snapshot; a titled glass bar's frost is an ordinary backdrop filter.
@@ -386,7 +394,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   Draw every image with `FilterQuality.low` (the default, nearest, shows
   three-point blocks). **Do not go back to a blur of our own in a
   fragment shader**: it read as blocks and stripes, and enough taps to
-  hide them cost hundreds of reads a pixel. A `SliverAppBar` inside the
+  hide them cost hundreds of reads a pixel. A `UnaSliverAppBar` inside the
   body wraps itself in a `ScrollEdgeExclusion` (empty while `_taking`), or
   its buttons are blurred into its edge. It is opt-in for its cost
   (CanvasKit reads each snapshot back from the GPU, ~2.5 ms a frame on a
@@ -402,7 +410,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   Glass bar keeps the style's height, with `gap(sm)` above it where there
   is no status bar (`appBarTopInset`) and `gap(sm)` under it
   (`appBarBottomInset`): its capsules are as tall as its toolbar and met
-  the straight lower edge of the frosted panel. `AppBar.heightOf` counts
+  the straight lower edge of the frosted panel. `UnaAppBar.heightOf` counts
   all of it; tests use `test/app_bar_metrics.dart`.
 - **A scaffold tells its app bar about its banner in the bar's
   constraints** (`ScaffoldBarConstraints`, internal), so a Liquid Glass
@@ -410,11 +418,11 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   (`surfaceBuilder`) reaches there too; an inherited value would be a
   frame late. A panel ends with the bar.
 - **A bar's surface follows the scroll** (`_ScrolledUnder`, and a plain
-  `SliverAppBar`'s `_onScroll`): up over the first 32 points, eased only
+  `UnaSliverAppBar`'s `_onScroll`): up over the first 32 points, eased only
   for a jump of more than a quarter. `_BarScroll.under` stops at 32, or a
   collapsed pinned bar is repainted on every scroll frame.
 - **A page's own bar finds an enclosing scaffold's drawer**
-  (`Scaffold.withDrawerOf`), so a page in a nested navigator inside a
+  (`UnaScaffold.withDrawerOf`), so a page in a nested navigator inside a
   shell gets the shell's menu button (recipe with `go_router` in the
   app-structure guide). **A page below a shell claims the start edge for
   its back swipe** (`BackEdgeClaims`, internal, asked at hit test): the
@@ -440,10 +448,10 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   way, by `ScrollPosition.animateTo`, so its titles are never left half
   dissolved.
 - **A bar picks its buttons' look; apps do not ask which material it is
-  on.** `Button.variant`/`IconButton.variant` are nullable, and the
+  on.** `UnaButton.variant`/`UnaIconButton.variant` are nullable, and the
   toolbar puts an internal `BarButtonScope` (`bar_button_scope.dart`)
   around its slots: ghost on a frosted or solid bar and on a glass
-  capsule, outline over a `SliverAppBar.background`. The capsule
+  capsule, outline over a `UnaSliverAppBar.background`. The capsule
   (`LiquidGlassBarGroup`) gives every button on it a full-radius
   `buttonDecoration` and **does not clip**, so a badge on the last button
   hangs over its end, as on iOS 26. `Portal` and the morph popover put
@@ -453,7 +461,7 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   (`BarButtonScope.styleOf(variant:)`), because a button's ink is its
   variant's, not the `IconTheme` around it. A bare ghost icon button at
   either end puts its glyph on the margin; the toolbar sees through
-  `RepaintBoundary`, `IndicatorBadge`, `Tooltip` and `KeyedSubtree` to
+  `RepaintBoundary`, `UnaIndicatorBadge`, `UnaTooltip` and `KeyedSubtree` to
   find it, not through a `builder` (`app_bar_buttons_test.dart`).
 - **A docked bottom bar on glass is the page's scroll edge**, as the top
   bar is (`LiquidGlassScrollEdge(fromBottom: true)` in
@@ -470,12 +478,12 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   filters an overlay (`LiquidGlassSurface(overlay: true)`, the morphing
   menu) takes `legibleOverlaySettings` (half the style's `glassBlur`, a .3
   whiten veil in light, …) and una's own hairline (`overlayEdgeColor`).
-- **A phone's menu morphs out of its trigger.** A root `ContextMenu` (so
-  `DropdownMenu`) at the phone or tablet form factor, opened at its own
+- **A phone's menu morphs out of its trigger.** A root `UnaContextMenu` (so
+  `UnaDropdownMenu`) at the phone or tablet form factor, opened at its own
   anchor and taking the focus, builds `LiquidGlassMorphPopover` (the
-  package's `GlassPopover`, driven by the una `PopoverController` both
+  package's `GlassPopover`, driven by the una `UnaPopoverController` both
   ways). A desktop menu, a submenu, a menu opened with `openAt` (it
-  rebuilds as a popover) and a `ContextMenuRegion`'s stay una popovers.
+  rebuilds as a popover) and a `UnaContextMenuRegion`'s stay una popovers.
 - **The package's progress logs** (printed in release builds too) are
   filtered out by a wrapper `initialize()` puts around `debugPrint` — not
   from `UnaApp`: a test binding fails any test that leaves `debugPrint`
@@ -512,12 +520,12 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
 
 One vocabulary, `Motion` (`lib/src/theme/motion.dart`), lives on the style
 (`StyleTokens.motion`: `lively` for `fluid`, `calm` for the shadcn styles,
-`none` to switch it off); `ThemeData(motion:)` overrides it. Components
+`none` to switch it off); `UnaThemeData(motion:)` overrides it. Components
 read `Motion.of(context)` — never `theme.motion` — which returns the
 reduced form under `MediaQuery.disableAnimationsOf`. **No component takes
 `effects`, `duration`, `curve` or a reverse duration**, no component theme
 holds an entrance, and there is no `flutter_animate`. The few motion knobs
-on themes (`ButtonTheme.pressScale`, `transitionDuration`, …) are nullable
+on themes (`UnaButtonTheme.pressScale`, `transitionDuration`, …) are nullable
 and resolved at build (`theme.xTheme.knob ?? motion.token`), **not baked
 by the variant**.
 
@@ -542,8 +550,8 @@ written in a `build` is fine; any other curve has to be a constant.
 - **A click is down and up within one frame**, so a builder never sees
   `pressed`: `PressScale` pulses on a tap count (`taps:`). `Pressable` owns
   it (`pressScale:`); wrapping `PressScale` inside a `Pressable` builder
-  scales twice. A `Button` used as a row or custom control passes
-  `style: const ButtonTheme(pressScale: 1)`.
+  scales twice. A `UnaButton` used as a row or custom control passes
+  `style: const UnaButtonTheme(pressScale: 1)`.
 - **A selection that travels cannot be the item's own fill.** Tabs, tab
   bars, toggle groups, navigation destinations and menubar triggers mark a
   `MovingIndicatorTarget`, and their list paints one `MovingIndicator`,
@@ -551,7 +559,7 @@ written in a `build` is fine; any other curve has to be a constant.
   `RepaintBoundary` between it and its targets.
 - **A menu's highlight does not travel** (a glide was tried and taken
   out): menu rows, select options and command items fill row by row, no
-  fade (`transitionDuration: Duration.zero` in the row `Button`'s style).
+  fade (`transitionDuration: Duration.zero` in the row `UnaButton`'s style).
   In `fluid` the fill is a wash of the menu's foreground
   (`StyleTokens.menuHighlightOpacity`/`Dark`) under text that keeps its
   colour — an opaque accent fill is a bright slab on glass; a style
@@ -570,7 +578,7 @@ written in a `build` is fine; any other curve has to be a constant.
 - A wrapper that appears only mid-animation re-parents its child and drops
   its state, so the primitives keep one tree shape (an identity `Transform`
   costs no layer; `PopIn` keeps its `Opacity` and `ClipRect` throughout). A
-  widget that pops *out* keeps drawing what it showed (`IndicatorBadge`
+  widget that pops *out* keeps drawing what it showed (`UnaIndicatorBadge`
   remembers its last count).
 - **A `CurvedAnimation` created in `build` leaks a listener**; use
   `controller.drive(CurveTween(...))`. **`buildTransitions` runs on every
@@ -578,7 +586,7 @@ written in a `build` is fine; any other curve has to be a constant.
   new `child`: there it leaks one per tick, and a stateful transition
   starts over sixty times a second. Keep what depends only on the route
   with the route (`UnaPageRoute._animations`,
-  `_AnchoredPopoverRoute._animations`, `DialogRoute._blurLayer`); the page
+  `_AnchoredPopoverRoute._animations`, `UnaDialogRoute._blurLayer`); the page
   moves in paint (`_PageShift`); a dialog's entrance is made once per
   direction, the content reaching it through `_RouteChild`/`_RouteChildSlot`
   (`test/src/page_route_motion_test.dart`).
@@ -636,27 +644,27 @@ Tailwind conversions used throughout:
 
 ## Theme architecture
 
-The flow is: `ThemeData` factory → a `ThemeVariant` → per-component
+The flow is: `UnaThemeData` factory → a `UnaThemeVariant` → per-component
 themes. Understanding this order prevents most theming bugs.
 
 - A **variant** is constructed from a colour scheme, a radius, a text theme, a
   `StyleTokens` and a `Spacing`, and **bakes all of them** into the
   component themes it returns. Change one of its inputs and the variant has to
-  be rebuilt — `ThemeVariant.rebuild(...)` exists for exactly that, and the
+  be rebuilt — `UnaThemeVariant.rebuild(...)` exists for exactly that, and the
   factory calls it when a caller passes both a variant and a different radius,
   scheme or text theme. Where the caller gives no explicit value, the variant's
   own wins, so the two can never disagree.
-- `ThemeData.textTheme` comes from `variant.textTheme()`, **not** from the
+- `UnaThemeData.textTheme` comes from `variant.textTheme()`, **not** from the
   merged input. That is what applies the style's text roles to `small`, `muted`,
   `caption`, `p`, `list` and `large`; reading the raw input makes a style
   change resize components but leave every font size alone.
-- `TextTheme.caption` is the fine print a size under `muted` (counts,
+- `UnaTextTheme.caption` is the fine print a size under `muted` (counts,
   timestamps; 12/16 in `fluid`): the `caption` role's metrics in the muted
   colour at the *regular* weight — the role's medium weight is for
   components that label with it (badges, navigation items), and metadata
-  set in it stops receding. `TextTheme.custom` requires it
+  set in it stops receding. `UnaTextTheme.custom` requires it
   (`caption_style_test.dart`).
-- `ThemeData` records the caller's raw factory arguments (`_inputs`,
+- `UnaThemeData` records the caller's raw factory arguments (`_inputs`,
   `@ignore`d by the generator) and its hand-written `copyWith` re-runs the
   factory from them, so `copyWith(radius:/colorScheme:/style:/...)` re-derives
   every component theme. The generated mixin's `copyWith` is shadowed; its
@@ -664,19 +672,19 @@ themes. Understanding this order prevents most theming bugs.
   factory parameter means adding it to `_ThemeInputs` and `copyWith`
   too** — `test/src/theme/theme_data_copy_with_test.dart` catches the common
   ones.
-- **Never call `ThemeData.copyWith` in a `build`.** It re-runs the factory
-  and hands `Theme` a new object, so its dependents compare some seventy
+- **Never call `UnaThemeData.copyWith` in a `build`.** It re-runs the factory
+  and hands `UnaTheme` a new object, so its dependents compare some seventy
   component themes to learn nothing changed. A widget that re-themes its
   subtree derives that theme once per ambient theme, in a top-level
-  `Expando<ThemeData>` (`expandedActionsThemeOf` in
+  `Expando<UnaThemeData>` (`expandedActionsThemeOf` in
   `lib/src/utils/expanded_actions_theme.dart`; `_contentThemeOf` in
   `tooltip.dart`; the board's `_itemThemeOf`); `UnaApp`'s fallback themes
   are static (`test/src/components/derived_theme_identity_test.dart`).
 - **A theme override reaches every descendant.** The widened-buttons theme
   around a narrow dialog's actions goes around each action except a
-  horizontal `Flex` (a `Button` in a `Row` has no width to give), and a
-  sheet's around each `Button` action only (`dialog_tiny_actions_test.dart`).
-- With no `brightness`, `ThemeData` takes it from the scheme's
+  horizontal `Flex` (a `UnaButton` in a `Row` has no width to give), and a
+  sheet's around each `UnaButton` action only (`dialog_tiny_actions_test.dart`).
+- With no `brightness`, `UnaThemeData` takes it from the scheme's
   background luminance.
 - There are **two variants** in one hierarchy:
   `DefaultThemeNoSecondaryBorderVariant` subclasses
@@ -684,7 +692,7 @@ themes. Understanding this order prevents most theming bugs.
   inner `focusedBorder` recolour plus `focusReserve` insets, instead of the
   outward ring). Fix things in the parent; only touch the subclass when the
   change is about focus geometry.
-- Menu appearance is a **theme-level** feature: `ThemeData` takes
+- Menu appearance is a **theme-level** feature: `UnaThemeData` takes
   `menuColorScheme` (shadcn's "Inverted" — pass the dark counterpart scheme;
   the reference toggles the `dark` class on menu surfaces, so in dark mode
   inverted is a no-op), `menuTranslucent` (`popover/70` + backdrop blur,
@@ -706,14 +714,14 @@ themes. Understanding this order prevents most theming bugs.
 The generator compares `List` fields by identity. Every theme class with a
 list field overrides `==`/`hashCode` to compare them by value and defer to the
 generated `==` for the rest (see the comment in any of them, e.g.
-`PopoverTheme`). A new list field needs adding to that override.
+`UnaPopoverTheme`). A new list field needs adding to that override.
 
-A `ThemeData` that is `!=` the previous one is a new theme to everything
-that reads it: under `UnaApp`'s `CrossFadeTheme` every dependent
-rebuilds and a cross-fade starts, and under an `AnimatedTheme` a 200 ms
+A `UnaThemeData` that is `!=` the previous one is a new theme to everything
+that reads it: under `UnaApp`'s `UnaCrossFadeTheme` every dependent
+rebuilds and a cross-fade starts, and under a `UnaAnimatedTheme` a 200 ms
 lerp across ~70 component themes starts. Anything that breaks value
 equality — a method tear-off in `==`, a non-const `Widget` in a theme field
-(a theme's icon, `ResizableTheme.handleIcon`), a `List` compared by
+(a theme's icon, `UnaResizableTheme.handleIcon`), a `List` compared by
 identity, a closure made per build (a font builder) — silently costs that
 on every rebuild. `test/src/theme/theme_data_equality_test.dart` locks the
 chain; add to it rather than trusting a local check.
@@ -721,7 +729,7 @@ chain; add to it rather than trusting a local check.
 ## The token system
 
 - `Radii` — the `none/sm/md/lg/xl/2xl/3xl/4xl/full` scale, derived from
-  `ThemeData.radius` (the **md** step) by the style's `RadiusScale`:
+  `UnaThemeData.radius` (the **md** step) by the style's `RadiusScale`:
   shadcn's multipliers by default (at 8: 6, 8, 10, 14, 16, 24, 32), its own
   in `fluid` (radius 10).
 - `StyleTokens` — a style as measured fields (shadcn's 67, plus the fork's
@@ -744,15 +752,15 @@ chain; add to it rather than trusting a local check.
   `Icon` with its own `size` still wins. Text buttons and icon buttons are
   sized *separately* (`buttonIconSize{,Sm,Lg}` vs
   `iconButtonIconSize{,Sm,Lg}`; `.cn-button-size-icon-sm` keeps 16 where
-  `.cn-button-size-sm` drops to 14), and `ButtonSizesTheme` carries
+  `.cn-button-size-sm` drops to 14), and `UnaButtonSizesTheme` carries
   `iconSm`/`iconLg` slots so an icon button never borrows a text button's
   metrics.
 
 ## Fonts
 
-una bundles **no text fonts**: `TextTheme`'s default `family` is null (the
+una bundles **no text fonts**: `UnaTextTheme`'s default `family` is null (the
 platform font). Nothing under `lib/` may name a `packages/una/` asset (CI
-greps for it). `OtpField` uses tabular figures, not a mono face — the
+greps for it). `UnaOtpField` uses tabular figures, not a mono face — the
 reference's slots are not `font-mono`. The example loads every text font
 through `google_fonts`.
 
@@ -846,13 +854,13 @@ weight, another font, at or above the reference — is a plain `Icon`.
   OKLCH lightness token by token with hues of its own, so none is louder
   than another. Do not hand-edit the generated files; tune the template or
   the specs and rerun. Other colours come from `applyAccent(Color)` and
-  `ColorScheme.fromSeed` (no per-accent schemes: shadcn's varied wildly in
+  `UnaColorScheme.fromSeed` (no per-accent schemes: shadcn's varied wildly in
   lightness); any token is a `copyWith`.
 - **Charts are green in every scheme**, not the accent: the template's
-  `chart*` tokens are `ChartPalette.green` with the `fixed` role, in the
-  generator and in `fromSeed`. `ThemeData(chartPalette:)` writes another
+  `chart*` tokens are `UnaChartPalette.green` with the `fixed` role, in the
+  generator and in `fromSeed`. `UnaThemeData(chartPalette:)` writes another
   palette into the scheme's five chart tokens after resolving the
-  brightness (so `copyWith` re-applies it); `ChartTheme.palette` still
+  brightness (so `copyWith` re-applies it); `UnaChartTheme.palette` still
   wins. The presets' shades alternate around the first (600, 400, 800, …)
   so neighbouring slices stay apart. In the editor, with a chart colour
   picked by hand the snippet states the colours instead of naming the
@@ -860,7 +868,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
 - The optional scheme tokens — `tint`, `foregroundSubtle`, `success`,
   `successMuted`, `warning`, `borderStrong`, `accentBorder`, `bar` — each
   fall back to an existing token, so a hand-written scheme keeps working.
-  `ColorScheme.lerp` lerps a token set on only one side against the other
+  `UnaColorScheme.lerp` lerps a token set on only one side against the other
   side's *fallback*, not against null, or it fades in from transparent.
 
 ## Flutter gotchas hit in this codebase
@@ -869,7 +877,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
   change with the weight.** `google_fonts` registers `Geist_regular`,
   `Geist_500`, …; a style that keeps `Geist_800` while its weight becomes
   700 is drawn from the 800 file, silently. Anything that copies or merges
-  a text style (`BuilderTextStyle.copyWith`, `TextTheme.merge`, the
+  a text style (`BuilderTextStyle.copyWith`, `UnaTextTheme.merge`, the
   `fallback()` extension) must keep it a `BuilderTextStyle`;
   `test/src/theme/text_theme/per_weight_family_test.dart` walks every style
   with a fake per-weight font. In app code: **never write
@@ -884,9 +892,9 @@ weight, another font, at or above the reference — is a plain `Icon`.
   theme is shadcn's *prose* scale (a 16-point `p`) and screens come out a
   size too big. A style naming none of the four keeps the prose scale
   (`FixtureStyles.vega` in the tests).
-- `AppBar` and `TabBar` add their hairline to their height (a 64-point bar
+- `UnaAppBar` and `UnaTabBar` add their hairline to their height (a 64-point bar
   is 65 tall). The toolbar height (`appBarToolbarHeight`) is a floor that
-  grows to one title line under scaled text; `AppBar.heightOf` reports it.
+  grows to one title line under scaled text; `UnaAppBar.heightOf` reports it.
 - **`Color.lerp` between colours of different alpha flashes.** It lerps
   the channels separately, so halfway from opaque white to a 4% wash it
   paints a half-opaque mid-grey, darker than either end (and so does an
@@ -911,7 +919,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
   a frame late — whether the anchor is painted at all, walking
   `paintsChild` up the render tree after each frame (an `Offstage`, a zero
   `Opacity` and a kept-alive page tell their descendants nothing).
-  `Popover` and `Tooltip` build nothing in the overlay while off stage and
+  `UnaPopover` and `UnaTooltip` build nothing in the overlay while off stage and
   finish a close at once; the board asks the first two itself. An anchor
   scrolled out of view is still on stage.
   `test/src/components/overlay_off_stage_test.dart` walks every way of
@@ -920,7 +928,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
   controller.reverse()` does not return if anything else takes the
   controller over, and what follows never happens. `await
   controller.reverse().orCancel` inside a `try`/`on TickerCanceled`, then
-  decide again (`Tooltip._leave`, `tooltip_lifecycle_test.dart`).
+  decide again (`UnaTooltip._leave`, `tooltip_lifecycle_test.dart`).
 - **CSS heights are border-box; `Container` adds its decoration's border as
   padding around the child** (`DecoratedBox` does not — the menubar strip
   relied on one and came out 2px short). A height constraint applied *inside*
@@ -938,9 +946,9 @@ weight, another font, at or above the reference — is a plain `Icon`.
   decoration and height on purpose.
 - **Alignment goes outside the decorator as well**: an `Align` inside a
   `Decorator` pulls the decoration to full width in a stretching parent.
-  `Tabs` puts its `Align` around the decoration (`heightFactor: 1`, and
+  `UnaTabs` puts its `Align` around the decoration (`heightFactor: 1`, and
   `widthFactor: 1` with no panels). A tab's text label is one line with an
-  ellipsis in a `Flexible`; a `Tab.child` that is itself a `Flexible` is
+  ellipsis in a `Flexible`; a `UnaTab.child` that is itself a `Flexible` is
   left alone (`test/src/components/tabs_list_test.dart`).
 - **`Border` requires colour-uniform sides to paint a radius**, and
   `BorderSide.none` carries opaque black, so `UnaBorderSide.toBorderSide()`
@@ -958,8 +966,8 @@ weight, another font, at or above the reference — is a plain `Icon`.
   the displacement as `PortalPlacement.shift`; the arrow subtracts it,
   clamped clear of the corners. Do not measure at *paint* time
   (`localToGlobal` from the arrow): the entrance's scale moves the
-  measurement. `showPopover`'s route also lays the popover out once unseen
-  and publishes a `PortalPlacement`, so its `SurfaceArrow` works the same.
+  measurement. `showUnaPopover`'s route also lays the popover out once unseen
+  and publishes a `PortalPlacement`, so its `UnaSurfaceArrow` works the same.
 - **The portal moves an overlay only when it does not fit**, and then keeps
   the theme's `gap(GapSize.sm)` clear of the screen edge
   (`PositionDelegate.clearOfEdges`, also for the unseen measuring layout):
@@ -968,8 +976,8 @@ weight, another font, at or above the reference — is a plain `Icon`.
   overlay's own `globalToLocal` (`buildGlobalPosition`), which holds in a
   nested navigator. `UnaGestureDetector` reports true global positions; do
   not "correct" them to overlay-local (shad #319 did, misplacing menus and
-  sliders in a docked navigator). Feed `openAt`, `showMenu` and
-  `showPopover(anchorRect:)` global coordinates
+  sliders in a docked navigator). Feed `openAt`, `showUnaMenu` and
+  `showUnaPopover(anchorRect:)` global coordinates
   (`portal_placement_test.dart`).
 - **CSS clips outer box-shadows to outside the border box, and Flutter cannot
   express that with a `BoxShadow`.** `BlurStyle.normal` paints the shadow
@@ -1005,9 +1013,9 @@ weight, another font, at or above the reference — is a plain `Icon`.
   through a clip there; paint code uses `clipRSuperellipse` + `drawRect`
   (the example's `UnaMarkPainter`).
 - **A held finger inside a board item is the board's** (`LongPressTaken`,
-  internal): a `ContextMenuRegion` inside opens on neither a touch tap nor
+  internal): a `UnaContextMenuRegion` inside opens on neither a touch tap nor
   a long press by default, so such an item gets a "…" button.
-- `Button` centres its label (`TextAlign.center` in its DefaultTextStyle);
+- `UnaButton` centres its label (`TextAlign.center` in its DefaultTextStyle);
   anything button-based that reads as a row (menu items) merges
   `TextAlign.start` back in below it.
 - `UnaBorder.merge` takes the other's `borderRadius` and `offset` only
@@ -1020,10 +1028,10 @@ weight, another font, at or above the reference — is a plain `Icon`.
 - A `Positioned` child does not contribute to a `Stack`'s size, so the
   slider reserves `max(track, thumb)` itself.
 - A widget with no intrinsic height stretches under tight constraints:
-  `Kbd` takes an explicit height in an `Align(heightFactor: 1)`.
+  `UnaKbd` takes an explicit height in an `Align(heightFactor: 1)`.
 - **A style height is a floor, not a size, once text is scaled**, or a box
-  loses its label (a tab at 1.3×). `Button` (so `Tab` and menu rows),
-  `Toggle`, `Chip` and `TabBar` constrain `minHeight: h, maxHeight:
+  loses its label (a tab at 1.3×). `UnaButton` (so `UnaTab` and menu rows),
+  `UnaToggle`, `UnaChip` and `UnaTabBar` constrain `minHeight: h, maxHeight:
   textScaledMaxHeight(context, h)` (`lib/src/utils/text_scaled_height.dart`):
   exactly `h` at a scale of 1 or less, growing above only when the content
   needs it — so nothing inside may expand to the height it is offered.
@@ -1042,7 +1050,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
   keeps the candidate that overflows least, then shifts (submenus flip
   this way). `GlobalAnchor.followerAnchor` picks the overlay point placed
   at the offset; context menus use `topStart`.
-- `Textarea` has its own theme (`TextareaTheme`); reading `TextFieldTheme`
+- `UnaTextarea` has its own theme (`UnaTextareaTheme`); reading `UnaTextFieldTheme`
   there makes every textarea-specific value dead.
 - **Never lay out a fixed grid or list with a scrollable** (`GridView`,
   `ListView`): a `BoxScrollView` with no padding pads itself with the
@@ -1092,12 +1100,12 @@ weight, another font, at or above the reference — is a plain `Icon`.
   press closes one layer (`test/src/components/escape_propagation_test.dart`).
 - **A focused text field consumes Escape**, so wrap the `DismissShortcut`
   directly around the widget that holds the focus. Where the focus is not
-  in your subtree (`showPopover(requestFocus: false)`), the route listens
+  in your subtree (`showUnaPopover(requestFocus: false)`), the route listens
   with `FocusManager.instance.addEarlyKeyEventHandler` and stands back
   while the focus is inside the popover.
-- **Focus and popovers.** `Popover.requestFocus` (also on `ContextMenu`,
-  `ContextMenuRegion`, `DropdownMenu`, `DatePicker`, `DateRangePicker`,
-  `TimePicker` and `showPopover`; not on `Select` or the menubar) says
+- **Focus and popovers.** `UnaPopover.requestFocus` (also on `UnaContextMenu`,
+  `UnaContextMenuRegion`, `UnaDropdownMenu`, `UnaDatePicker`, `UnaDateRangePicker`,
+  `UnaTimePicker` and `showUnaPopover`; not on `UnaSelect` or the menubar) says
   whether the popover takes the focus when it opens. True traps Tab in a
   `FocusScope`; false leaves the caret where it is and makes the popover's
   controls the Tab stops after its child. Either way child and overlay are
@@ -1127,7 +1135,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
   submenus (`_ContextMenuState.tapRegionGroupId`); one global group makes
   a tap on another menu's trigger count as inside. A popover opened from
   inside another joins its group by itself; the group plumbing is on
-  `Popover.internal` and `ContextMenu.internal`, not public.
+  `UnaPopover.internal` and `UnaContextMenu.internal`, not public.
 - **Escape in a submenu closes one layer**: the row remembers its
   dismissed submenu (`_submenuDismissed`) until pointer or focus leaves it,
   or the highlighted row reopens it at once (`submenu_escape_test.dart`).
@@ -1136,7 +1144,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
   not empty, so roles are applied inside a `_MenuLevel` only
   (`menu_semantics_test.dart`).
 - **Dialog routes follow the app theme live** unless opened from a locally
-  re-themed subtree; capturing `Theme.of(context)` at push time freezes open
+  re-themed subtree; capturing `UnaTheme.of(context)` at push time freezes open
   dialogs and sheets in the old theme across a light/dark switch.
 - **Private field promotion is per library.** Two classes in one file with a
   same-named private field, one of them non-final, disable promotion of both
@@ -1173,8 +1181,8 @@ weight, another font, at or above the reference — is a plain `Icon`.
   `FocusManager.highlightMode` without one. A test that mixes mouse and
   Tab, or checks a ring after a mouse tap (see `FocusVisibility` under
   "Pressing"), calls `useTraditionalHighlights()` first.
-- `pumpAndSettle` hangs on anything with `Skeleton` or `Spinner`, and on a
-  `StreamingText` still expecting text; pump fixed frames.
+- `pumpAndSettle` hangs on anything with `UnaSkeleton` or `UnaSpinner`, and on a
+  `UnaStreamingText` still expecting text; pump fixed frames.
 - **Popovers in tests.** The entrance starts a frame or two after `open()`
   (see "Motion") and takes about 290 ms; the content takes taps from its
   first visible frame but under a scale transform, so pump ~12 × 50 ms
@@ -1207,7 +1215,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
   from the narrow default test window unless `formFactor:` is passed. One
   `pump(Duration(seconds: 5))` advances one frame, not five seconds of
   frames. `find.text` also matches what is typed in a text field.
-- A widget test that opens a `Calendar` under a non-default locale first
+- A widget test that opens a `UnaCalendar` under a non-default locale first
   runs `await tester.runAsync(() => initializeDateFormatting('en_GB'))`;
   `DateFormat.localeExists` throws while no symbols are loaded.
 - **A render harness restores `FlutterError.onError` in a `finally`**, or
@@ -1217,7 +1225,7 @@ weight, another font, at or above the reference — is a plain `Icon`.
   alignment: .5)`, `openPage` in `example/test/app_shell_test.dart`): pages
   and the sidebar are long, and a page added above pushes others below the
   fold.
-- A modal sheet is the whole route, so `find.byType(Sheet)` is the page;
+- A modal sheet is the whole route, so `find.byType(UnaSheet)` is the page;
   with one detent its handle has no "Resize" semantics (find it by
   `'${w.runtimeType}' == '_SheetHandle'`).
 - **`Transform.scale` in a test:** `getMaxScaleOnAxis` reads 1; read
@@ -1238,8 +1246,8 @@ weight, another font, at or above the reference — is a plain `Icon`.
   is `lib/src/liquid_glass/`, which alone imports `liquid_glass_widgets`
   and the SDK's `cupertino.dart` (see "Liquid Glass"); Flutter is moving
   both out of the SDK (`material_ui`/`cupertino_ui`). So `UnaApp` has its
-  own `ThemeMode`, `UnaPageRoute` and scroll behaviour, `DefaultStyles`
-  sets the root icon theme and selection colours, and `Spinner` is a
+  own `UnaThemeMode`, `UnaPageRoute` and scroll behaviour, `DefaultStyles`
+  sets the root icon theme and selection colours, and `UnaSpinner` is a
   `CustomPainter`. Material widgets in an app need a `UnaMaterial` (theme
   + transparent `Material` + localizations); the example wraps its whole
   app in one.
@@ -1340,68 +1348,68 @@ commands reach the GPU, so GPU-bound work does not show in it.
 - **Counting clips**: walk the painted render tree for
   `RenderClipPath`/`RRect`/`Oval` and name each by its creator's ancestors.
   Measured so (November 2026) the remaining ones are justified (card
-  content clips, shadow slivers, avatars, the bars' backdrop clip); an
-  `AvatarGroup` tells its first `Avatar` not to clip again
+  content clips, shadow slivers, avatars, the bars' backdrop clip); a
+  `UnaAvatarGroup` tells its first `UnaAvatar` not to clip again
   (`AvatarGroupClip`).
-- **Images develop in through `RevealImage`**: one `ColorFiltered` over the
+- **Images develop in through `UnaRevealImage`**: one `ColorFiltered` over the
   placeholder while it plays, the bare `RawImage` after; a cached picture
   (`wasSynchronouslyLoaded`) gets no reveal, so an app precaches what comes
   next.
 - **Cards do not blur.** `cardBlur` is false in every style: a backdrop
   filter per card is paid every frame. Bars, popovers, menus, tooltips,
-  toasts and floating `Glass` are the glass; glass in scrolling content or
-  on a flat fill is `Glass(frosted: false)`, and a label on a photograph a
+  toasts and floating `UnaGlass` are the glass; glass in scrolling content or
+  on a flat fill is `UnaGlass(frosted: false)`, and a label on a photograph a
   plain scrim. Opt in with `StyleTokens.fluid.copyWith(cardBlur: true)` or
-  `CardTheme(blur: …)`. The navigation rail likewise is translucent but not
-  frosted unless `NavigationRailTheme(blur:)`.
-- **A scrolling page is a layer, and so is a card.** `PageContainer` and
-  `Card` each add a `RepaintBoundary`: a scroll paints nothing, and an
+  `UnaCardTheme(blur: …)`. The navigation rail likewise is translucent but not
+  frosted unless `UnaNavigationRailTheme(blur:)`.
+- **A scrolling page is a layer, and so is a card.** `UnaPageContainer` and
+  `UnaCard` each add a `RepaintBoundary`: a scroll paints nothing, and an
   animation on the page repaints the page's own few boxes. A hand-rolled
   `SingleChildScrollView` page needs the boundary itself. A real feed is a
   lazy list.
 - **A theme is switched, not interpolated.** `UnaApp` uses
-  `CrossFadeTheme` (`lib/src/theme/cross_fade_theme.dart`): one build under
+  `UnaCrossFadeTheme` (`lib/src/theme/cross_fade_theme.dart`): one build under
   the new theme, the previous frame faded out over it as a picture, timed
-  from the frame after the rebuild (`AnimatedTheme` rebuilds the app on
+  from the frame after the rebuild (`UnaAnimatedTheme` rebuilds the app on
   every frame of the lerp). Because of that, an implicit animation must not
   chase a theme change: `AnimatedColorBuilder` and `AnimatedFill` jump when
-  the theme did (`ThemeChange`), and `UnaMaterial` does not animate its
+  the theme did (`UnaThemeChange`), and `UnaMaterial` does not animate its
   text style. See "Theme equality is load-bearing".
 - **Something that never stops is painted, not built**, in a layer of its own
-  (`TypingIndicator`). Nothing may be built or scheduled on a screen at rest.
+  (`UnaTypingIndicator`). Nothing may be built or scheduled on a screen at rest.
 - **Never `GoogleFonts.getFont(name)` or `asMap()`**: either keeps all 1,700
   families in the app (8.5 MB of JavaScript). Name the method
   (`GoogleFonts.inter`); `EditorFont.builder` is a tear-off per font.
 - **An icon font with no glyph in use is bundled whole**, not shrunk to
   nothing. `PhosphorFontAnchor` (`lib/src/icons/phosphor_font_anchor.dart`),
-  under every `Theme`, names one glyph of each family, each in an
+  under every `UnaTheme`, names one glyph of each family, each in an
   expression at the call site (the tree-shaker cannot see a constant list
   or a parameter default). A seventh family needs adding there
   (`phosphor_font_anchor_test.dart`). Verified on the web only.
 - `--wasm` was measured and not adopted: without cross-origin isolation
   (GitHub Pages cannot provide it) skwasm rasterises on the main thread.
-- **A pinned bar is its own layer.** `SliverAppBar`'s box is a
+- **A pinned bar is its own layer.** `UnaSliverAppBar`'s box is a
   `RepaintBoundary`; without it a collapsed bar repaints its toolbar on
   every scroll frame (a phone profile page went from fewer than 4 paints
   per frame to 16). No test in this repo holds it.
 
 ## Pressing: `Pressable`, buttons, gestures
 
-- **One primitive.** Everything pressed — `Button`, `IconButton`,
-  `Toggle`, `FloatingActionButton`, `Chip`, `ListTile`, `Card(onTap:)`,
+- **One primitive.** Everything pressed — `UnaButton`, `UnaIconButton`,
+  `UnaToggle`, `UnaFloatingActionButton`, `UnaChip`, `UnaListTile`, `UnaCard(onTap:)`,
   the bars' destinations — is a `Pressable`: press scale, hover from a
   `MouseRegion`, a focus ring that shows only when it should, state fills
   through `AnimatedFill`, Enter/Space activation. A button's look is its
-  variant's `ButtonTheme` with the caller's `style:` merged over it (a
-  `ToggleTheme` for a toggle, a `ContextMenuTheme` for a `MenuItem`); the
-  widgets have no colour, size or decoration parameters. `Card`, `Dialog`
-  and `Sheet` are styled the same way (`style: CardTheme(...)`, even for a
+  variant's `UnaButtonTheme` with the caller's `style:` merged over it (a
+  `UnaToggleTheme` for a toggle, a `UnaContextMenuTheme` for a `UnaMenuItem`); the
+  widgets have no colour, size or decoration parameters. `UnaCard`, `UnaDialog`
+  and `UnaSheet` are styled the same way (`style: UnaCardTheme(...)`, even for a
   card's `padding`); what they show and do stay parameters.
-- **A `Button` or `IconButton` with no `onPressed`, no `onLongPress` and
-  not `loading` is disabled** (dimmed by `ThemeData.disabledOpacity`, no
-  Tab stop, hover or click cursor), as is a `Toggle`, `Chip`, `ListTile` or
+- **A `UnaButton` or `UnaIconButton` with no `onPressed`, no `onLongPress` and
+  not `loading` is disabled** (dimmed by `UnaThemeData.disabledOpacity`, no
+  Tab stop, hover or click cursor), as is a `UnaToggle`, `UnaChip`, `UnaListTile` or
   FAB with no callback. A control that must stay a Tab stop with nothing
-  to do (a `Pagination`'s current page) passes a no-op callback.
+  to do (a `UnaPagination`'s current page) passes a no-op callback.
 - **Rarer gestures are a `UnaGestureDetector` around the control**
   (double tap, secondary tap, long-press phases, pan). The control keeps
   its own tap, so a second `onTap`/`onTapDown` there loses the arena (its
@@ -1411,7 +1419,7 @@ commands reach the GPU, so GPU-bound work does not show in it.
   press in for hover on a device with none; select options, command
   items, the accordion and the sidebar rely on it.
 - **`Pressable(semanticContainer: true)`** makes the region one node
-  (`Button`, `IconButton`, `Toggle`, the FAB), so text beside a button is
+  (`UnaButton`, `UnaIconButton`, `UnaToggle`, the FAB), so text beside a button is
   not merged into its name; the default stays false so a `MergeSemantics`
   or custom actions around a tile still reach it. A loading button is
   announced as "Loading" and disabled (Flutter has no busy flag). A
@@ -1441,7 +1449,6 @@ commands reach the GPU, so GPU-bound work does not show in it.
   `test/src/raw_components/keyboard_activation_test.dart` and its web twin.
 - `Disabled` excludes the focus as well as pointers, and keeps both of its
   wrappers in the tree either way.
-- A file importing both Material and una hides one `ButtonTheme`.
 
 ## Accessibility
 
@@ -1454,7 +1461,7 @@ these are the rules that came out of it.
   `MergeSemantics` joins label and control (checkbox, switch, radio,
   their tiles, the data table's checkboxes).
 - **A field takes its form label** from the `InputDecoratorScope` its
-  `InputDecorator` provides (`TextField`, `OtpField`, `TimeField`); the
+  `InputDecorator` provides (`UnaTextField`, `UnaOtpField`, `UnaTimeField`); the
   painted copies leave the semantics tree only once something has read
   them. An overlay starts an `InputDecoratorScope.none`.
 - **A composite is one Tab stop walked with the arrows**: tab lists,
@@ -1478,7 +1485,7 @@ Every tick goes through `Haptics` (`lib/src/utils/haptics.dart`):
 wheel row, a slider stop, a segment, a detent) and
 `Haptics.impact(context, HapticImpact.medium)` for something that
 happened once (picked up, dropped, armed). Nothing else under `lib/` calls
-`HapticFeedback`. It fires on Android and iOS only, `ThemeData(haptics:
+`HapticFeedback`. It fires on Android and iOS only, `UnaThemeData(haptics:
 false)` switches it off for a subtree, and it is silent under `flutter
 test` unless `Haptics.debugEnabledInTests` is set (and put back). It does
 not look at the pointer: a control also driven by a mouse or a keyboard
@@ -1486,9 +1493,9 @@ ticks only for a finger's changes, as the board and the wheel do.
 
 ## Screen structure
 
-- **`Scaffold` lays its bars over the body** and gives the body a
+- **`UnaScaffold` lays its bars over the body** and gives the body a
   `MediaQuery` whose padding includes them, so a translucent bar shows the
-  page and a `ListView`, `SafeArea` or `PageContainer` insets itself.
+  page and a `ListView`, `SafeArea` or `UnaPageContainer` insets itself.
   Every slot is measured in one `CustomMultiChildLayout`, the insets
   riding to the body on `_BodyConstraints` — nothing may replace that
   constraints object between delegate and body — so a bar of any height
@@ -1498,7 +1505,7 @@ ticks only for a finger's changes, as the board and the wheel do.
 - **`OverlayInsets`** is how floating things clear the bars: a scaffold on
   stage reports how much of each screen edge it reaches its bars cover,
   from the screen edge (the reader subtracts safe area or keyboard). The
-  `Toaster` is an `OverlayInsetsScope`, following the bottom inset only.
+  `UnaToaster` is an `OverlayInsetsScope`, following the bottom inset only.
 - **A drawer's place is linear in the route's animation value.**
   `animateWith` ends *completed* even heading to 0, so closing uses
   `animateBack`. The edge-drag preview is drawn in the navigator's
@@ -1512,7 +1519,7 @@ ticks only for a finger's changes, as the board and the wheel do.
   `SwipeAwayRecognizer` (`lib/src/utils/swipe_away.dart`, shared with the
   page route's back swipe), towards the drawer's edge only. **A mouse's
   drag slop is one pixel**, which a click on a row rarely stays within, so
-  it takes a `mouseSlop` (the touch slop), on a side `Sheet` too. A
+  it takes a `mouseSlop` (the touch slop), on a side `UnaSheet` too. A
   browser's trackpad swipe is scroll signals with no down or up:
   `ScrollSwipe` (same file) starts on a clearly sideways scroll, registers
   every event with the `PointerSignalResolver` so the browser does not go
@@ -1536,7 +1543,7 @@ ticks only for a finger's changes, as the board and the wheel do.
   picture a bar that is not glass puts its buttons on outline discs, and
   keeps them once it has collapsed. The
   titles have `gapMd` over them and `gapXl` under.
-- **`SliverAppBar(overlapsContent:)` is a sliver with no extent**: the
+- **`UnaSliverAppBar(overlapsContent:)` is a sliver with no extent**: the
   next sliver starts under the bar, which still pins, floats or scrolls
   away by the viewport's offset. Only the plain bar: a large one
   collapses by its extent.
@@ -1548,17 +1555,17 @@ ticks only for a finger's changes, as the board and the wheel do.
   collapsed. Never keep a picture behind a collapsed toolbar (a
   `pinBackground` option was removed: grey slab or nothing to stand on).
 - **A scroll-driven bar is written at layout and read at paint**
-  (`AppBarSurfaceBehavior.whenScrolled`, `SliverAppBar`): its listeners are
+  (`UnaAppBarSurfaceBehavior.whenScrolled`, `UnaSliverAppBar`): its listeners are
   render objects, never builders (an app's `surfaceBuilder` is built in
   layout; see "Liquid Glass"). A header's semantics merge into the
   bar's container unless the heading is a container itself.
-- An `AppBar` with no `leading` shows the back, close or menu button that
+- A `UnaAppBar` with no `leading` shows the back, close or menu button that
   applies (`automaticallyImplyLeading`), and with no `actions` over a
   scaffold that has an `endDrawer` the button that opens it
   (`automaticallyImplyActions`, `impliedActions()` in `app_bar_layout.dart`).
 - **A `ListView` with no padding strips the vertical `MediaQuery` padding**
   for its children, so a widget inside that needs the bars' insets reads
-  them at `Scrollable.maybeOf(context, axis:)`'s context (as `TextField`'s
+  them at `Scrollable.maybeOf(context, axis:)`'s context (as `UnaTextField`'s
   default `scrollPadding` does).
 
 ### Routes, tabs, navigation
@@ -1586,76 +1593,76 @@ ticks only for a finger's changes, as the board and the wheel do.
   `TransitionRoute.handle*BackGesture`: the route has its own
   `_pullController` and makes its first overlay entry non-opaque while
   the page below shows. The swipe owns the edge whenever the route can
-  pop; a drawer's edge drag only when it cannot, and `SwipeActions` leaves
+  pop; a drawer's edge drag only when it cannot, and `UnaSwipeActions` leaves
   the first 20 points to it then. `backGesture: false` turns it off.
 - **`UnaScrollBehavior` stretches on Android** (see "Testing" for what
   that does to finders).
-- **One tab list.** `TabBar<T>`, `Tabs<T>` (a tab bar over content) and
-  `SegmentedControl<T>` all build the internal `TabList` (`tab_list.dart`);
-  `Tab` is a data class. The list is one Tab stop (the others
+- **One tab list.** `UnaTabBar<T>`, `UnaTabs<T>` (a tab bar over content) and
+  `UnaSegmentedControl<T>` all build the internal `TabList` (`tab_list.dart`);
+  `UnaTab` is a data class. The list is one Tab stop (the others
   `skipTraversal`), and the arrows move the selection.
   `SemanticsRole.tabBar` throws on a direct child that is not a tab, so a
-  tooltip goes inside the tab's `MergeSemantics`. A controlled `Tabs`/
-  `TabBar` selects a tab only once the parent's value names it, and **with
+  tooltip goes inside the tab's `MergeSemantics`. A controlled `UnaTabs`/
+  `UnaTabBar` selects a tab only once the parent's value names it, and **with
   a `value` and no `onChanged` (nor a `controller`) it is inert**.
 - **`TabPages` is not a `PageView`**: one render object with the hidden
   pages off stage; a page's builder context sits under the
-  `TickerMode`/`Visibility`. `TabsController<T>` is shared by a `TabBar`
-  and a `TabBarView`.
-- **`NavigationScaffold` is a `Scaffold` whose navigation follows the
-  form factor**: `layout:` (`NavigationLayout.auto`, `bottomBar`, `topBar`,
-  `rail`). It passes `Scaffold`'s own slots through (`drawer`,
+  `TickerMode`/`Visibility`. `UnaTabsController<T>` is shared by a `UnaTabBar`
+  and a `UnaTabBarView`.
+- **`UnaNavigationScaffold` is a `UnaScaffold` whose navigation follows the
+  form factor**: `layout:` (`UnaNavigationLayout.auto`, `bottomBar`, `topBar`,
+  `rail`). It passes `UnaScaffold`'s own slots through (`drawer`,
   `endDrawer`, `floatingActionButton`, `banner`, `footer`, `bottomSheet`,
   …), so it is never wrapped in a second scaffold. `showBottomBar: false`
   hides the bottom bar for a screen that needs the whole height;
   `bottomBarBuilder` must return the bar inside the same wrappers on every
   page, or it loses its state. The rail is part of the body and is not
-  exported (it would be a second `Sidebar`); `NavigationRailTheme` styles
+  exported (it would be a second `UnaSidebar`); `UnaNavigationRailTheme` styles
   it. `BottomBarSurface` is the one surface of the bottom bar and
-  `Toolbar`.
-- `ListDetailLayout` on a phone is a nested `Navigator` under a
+  `UnaToolbar`.
+- `UnaListDetailLayout` on a phone is a nested `Navigator` under a
   `NavigatorPopHandler(enabled: detail != null)`.
 
 ## Overlays, sheets and pickers
 
-- **One controller.** `PopoverController` drives popovers, context menus,
+- **One controller.** `UnaPopoverController` drives popovers, context menus,
   tooltips and hover cards: `isOpen`, `open()`, `close()`, `toggle()`,
   `setOpen`, and `openAt(Offset)` for a global point (`position` is it,
   null at the widget's own anchor). There is no separate tooltip or
   context-menu controller.
 - **A sheet's presence is its route's animation.** `_SheetRoute` has a
-  pass-through transition and the `Sheet` places itself; a dismissing drag
+  pass-through transition and the `UnaSheet` places itself; a dismissing drag
   drives the route's controller, created with `AnimationBehavior.preserve`
   (the default runs twenty times faster under reduced motion, and the
   durations given are already reduced). Size between detents is a
   separate `SpringController`, which `_goTo` must unsettle before changing
   the index. A drag that starts in the content is handed between sheet
   and scroll in `_SheetScrollPosition` (`applyUserOffset`/`goBallistic`).
-  `SheetDetent.content` lays the child out twice. `Sheet` is const, so its
-  asserts may not read `detents.length`. `showSheet`'s `builder` returns
-  the `Sheet` (it may wrap it); `start`/`end` resolve against the opener's
+  `UnaSheetDetent.content` lays the child out twice. `UnaSheet` is const, so its
+  asserts may not read `detents.length`. `showUnaSheet`'s `builder` returns
+  the `UnaSheet` (it may wrap it); `start`/`end` resolve against the opener's
   `Directionality`; the page gets loose constraints.
 - **No x on a panel that can be dismissed otherwise** (a tap outside, a
-  drag, a swipe or Escape): `Dialog.showCloseButton` and
-  `Sheet.showCloseButton` default to false and are for a panel shown with
+  drag, a swipe or Escape): `UnaDialog.showCloseButton` and
+  `UnaSheet.showCloseButton` default to false and are for a panel shown with
   `barrierDismissible: false` / `dismissible: false`. The apps follow it.
 - **Pickers change presentation by form factor in one place**, the
   internal `PickerHost` (`picker.dart`): a popover on a desktop, a
   `PickerSheet` on a phone (Cancel/Clear/Done as one row in
-  `Sheet.actions`; `PickerPresentation` overrides the choice). The builder
+  `UnaSheet.actions`; `PickerPresentation` overrides the choice). The builder
   runs again while the sheet leaves, so a "showing" flag guards it.
-  `autofocus` inside a `Popover(requestFocus: true)` never fires (the
+  `autofocus` inside a `UnaPopover(requestFocus: true)` never fires (the
   scope already has focus), hence `PickerFocusOnOpen`.
-- **Picker triggers are fields.** `DatePicker`, `DateRangePicker` and
-  `TimePicker` look like a text field by default, as one button semantics
+- **Picker triggers are fields.** `UnaDatePicker`, `UnaDateRangePicker` and
+  `UnaTimePicker` look like a text field by default, as one button semantics
   node that opens from the keyboard; `variant:` (or the theme's
   `buttonVariant`) makes the trigger a button, and `size` applies to the
-  button look only. A `Select`'s value takes the text field's style.
+  button look only. A `UnaSelect`'s value takes the text field's style.
 - **The wheel paints and does not lay out.** `RenderWheel` listens to the
   `ViewportOffset` and paints rows with a quantised alpha edge fade.
   `Scrollable` keeps the physics object it was first given, so the row
   extent goes through a holder. Anything laid out around the current value
-  slides under the finger: `DateWheelPicker` anchors its rows to the date
+  slides under the finger: `UnaDateWheelPicker` anchors its rows to the date
   it started from.
 - A notifier changed in `didUpdateWidget` must not have listeners in
   another route (`_Selection.replaceDuringBuild` in `select.dart`).
@@ -1667,10 +1674,10 @@ ticks only for a finger's changes, as the board and the wheel do.
   the `FocusableActionDetector` or field.
 - A `Semantics` with increase/decrease actions needs both `value` and
   `increasedValue`/`decreasedValue`.
-- **A labelled part of a composite field is one node.** `DateField` and
-  `TimeField` wrap each part in `MergeSemantics`; a `Semantics(label:)`
-  above a `TextField` merges into the parent instead and leaves the text
-  field unnamed. `DateField` borrows `TimeFieldTheme`; its parts size to
+- **A labelled part of a composite field is one node.** `UnaDateField` and
+  `UnaTimeField` wrap each part in `MergeSemantics`; a `Semantics(label:)`
+  above a `UnaTextField` merges into the parent instead and leaves the text
+  field unnamed. `UnaDateField` borrows `UnaTimeFieldTheme`; its parts size to
   their placeholder letters ("MM", "TT", "JJJJ") as well as their digits,
   and the digits stay left-to-right in RTL while `leading`/`trailing` swap
   ends.
@@ -1680,9 +1687,9 @@ ticks only for a finger's changes, as the board and the wheel do.
 ## Text input
 
 - A list under a field keeps the focus in the field:
-  `Popover(requestFocus: false)` sharing the field's `groupId`, rows under
+  `UnaPopover(requestFocus: false)` sharing the field's `groupId`, rows under
   `ExcludeFocus`, a highlighted index driven by the arrows, the highlight
-  following the pointer on `onHover`, not `onEnter` (`Autocomplete`).
+  following the pointer on `onHover`, not `onEnter` (`UnaAutocomplete`).
 - A text field's semantics node does not merge into an enclosing
   `Semantics`.
 - `TextSelectionControls.getHandleSize` is told neither the handle type nor
@@ -1691,78 +1698,78 @@ ticks only for a finger's changes, as the board and the wheel do.
   selection toolbar's height is asked for outside its surface.
   `SelectedContent` is not exported by `widgets.dart`; `selection_area.dart`
   re-exports it.
-- `Autocomplete.debounce` applies only to a builder that returns a future.
-  `SearchField` clears on Escape and never unfocuses; pass
+- `UnaAutocomplete.debounce` applies only to a builder that returns a future.
+  `UnaSearchField` clears on Escape and never unfocuses; pass
   `clearOnEscape: false` where Escape belongs to a panel.
-- `TagField`'s `Wrap` sits in `Align(heightFactor: 1)` so it fills a
+- `UnaTagField`'s `Wrap` sits in `Align(heightFactor: 1)` so it fills a
   bounded width: a form field's column hands down loose constraints.
 
 ## Lists and rows
 
 - **A section's hairline is painted by the row**, from layout offsets
-  (`ListDividerAnchor`, parent-data offsets, not `getTransformTo`).
-- A `ListTile` inside a `ListSectionScope` takes section padding and
+  (`UnaListDividerAnchor`, parent-data offsets, not `getTransformTo`).
+- A `UnaListTile` inside a `UnaListSectionScope` takes section padding and
   height, a square highlight, a darkening press and an inset focus ring;
-  disabled dims its colours, never an `Opacity`. `ExpansionTile` re-scopes
-  its rows so press fills meet the card's corners. `SliverListSection` is
-  the lazy one (`LicensePage`).
+  disabled dims its colours, never an `Opacity`. `UnaExpansionTile` re-scopes
+  its rows so press fills meet the card's corners. `UnaSliverListSection` is
+  the lazy one (`UnaLicensePage`).
 - **The control tiles draw the real control** under `ExcludeSemantics`,
   `ExcludeFocus` and `IgnorePointer`; the tile is the one control (tests
-  tap the title). A `RadioListTile` takes only its `value` and asserts an
-  `UnaRadioGroup` around it; the group takes a `child` (a `ListSection` of
+  tap the title). A `UnaRadioListTile` takes only its `value` and asserts a
+  `UnaRadioGroup` around it; the group takes a `child` (a `UnaListSection` of
   tiles) as well as `items`, whose vertical `Wrap` gives unbounded width.
 - A swipe recognizer must refuse the directions it has no use for
-  (`SwipeActions` overrides `hasSufficientGlobalDistanceToAccept` with the
+  (`UnaSwipeActions` overrides `hasSufficientGlobalDistanceToAccept` with the
   signed distance, as `SwipeAwayRecognizer` does), or it takes every
   vertical scroll. A trackpad pan is not a pointer-down
-  (`onPointerPanZoomStart`, `RefreshIndicator`).
+  (`onPointerPanZoomStart`, `UnaRefreshIndicator`).
 - `PageView.onPageChanged` fires for every page passed. An internal key
   is a private enum value, never a plain `ValueKey('row')`, which an app's
   own key can equal.
-- **`ReorderableListView` is a `Board` over one bare column**, a `part` of
+- **`UnaReorderableListView` is a `UnaBoard` over one bare column**, a `part` of
   the board library (`reorderable_list_view.dart`). Fix shared behaviour
   in `board_state.dart`; the list overrides it through hooks
   (`_ringsFocus`, `_moreItemActions`, its announcements). `.builder` needs
   `itemId`; `onReorder(from, to)` counts `to` after removal, like
-  `BoardMove.toIndex`.
+  `UnaBoardMove.toIndex`.
 
 ## Toasts, button groups, the stepper
 
-- **One `Toaster` around the navigator** (inside `UnaApp`'s `builder`, so
-  toasts inherit what the builder does). `Toaster.of(context).show(Toast(...))`
+- **One `UnaToaster` around the navigator** (inside `UnaApp`'s `builder`, so
+  toasts inherit what the builder does). `UnaToaster.of(context).show(UnaToast(...))`
   returns an id for `update`, `dismiss`, `dismissAll`. The stack is laid out
   once and every movement is a paint-time transform from springs
   (`RenderToastStack`); a toast past `maxVisible` is not painted,
   hit-tested or in the semantics tree. Removal happens from the fade
   controller's status listener; an exit uses `animateBack`. Each box is 8
   larger for its focus ring. No close button: every pointer kind swipes.
-- Toasts are outside every route's focus scope: F6 (`Toaster.shortcut`)
+- Toasts are outside every route's focus scope: F6 (`UnaToaster.shortcut`)
   moves the focus to them (a toast with no control takes it itself, with
   `DismissShortcut` around its node so Escape reaches it), and leaving
   gives it back with `UnfocusDisposition.previouslyFocusedChild`. The
   48-point swipe threshold is measured after the pan slop. A status icon
   is moved towards the ink until 3:1 (`_toastIconColor`).
-  `ToasterTheme.width` must stay finite (a `lerpDouble` of infinities is
+  `UnaToasterTheme.width` must stay finite (a `lerpDouble` of infinities is
   NaN). Never `await toaster.dismiss()` in a widget test.
-- **Button groups.** `ButtonGroupScope.join` squares the inner corners, and
+- **Button groups.** `UnaButtonGroupScope.join` squares the inner corners, and
   a non-first child's leading side is width 0 with that width added to its
   padding (overlapping neighbours double a translucent hairline). The
   first control built under a child claims its place; the focused child
   is painted last. A replaced control is still mounted while its successor
   builds, so a claim is freed in the scope element's `removeDependent`
   (called by `Element.deactivate`), not by checking `mounted`.
-- `Button(loading:)` wraps the label only once it has been loading
+- `UnaButton(loading:)` wraps the label only once it has been loading
   (`_hasLoaded`), so the label is not re-parented each time loading ends.
-- `Stepper` draws two half-lines per connector on one spring, and builds
+- `UnaStepper` draws two half-lines per connector on one spring, and builds
   only the current step's content, plus the closing one as an inert
   picture.
 
 ## The data table
 
-`UnaTable` is the grid; `DataTable` adds sorting, filtering, paging and
-selection over a `DataTableController<T>`. `DataTableController.remote(
+`UnaTable` is the grid; `UnaDataTable` adds sorting, filtering, paging and
+selection over a `UnaDataTableController<T>`. `UnaDataTableController.remote(
 pageSize:, onPageRequested:, ...)` serves rows it does not hold: the
-callback gets a `DataTablePageRequest` and returns a `DataTablePage`
+callback gets a `UnaDataTablePageRequest` and returns a `UnaDataTablePage`
 (`rows`, optional `rowCount`). The count arrives with the page, never
 through a setter, so an overtaken answer is dropped with its count. The
 first page is asked for when the first listener attaches; a synchronous
@@ -1772,10 +1779,10 @@ while loading; a failure shows "Try again" (`errorBuilder`). `rows=` and
 
 ## The board
 
-`Board` (`lib/src/components/board*.dart`) is controlled: it reports a
-`BoardMove` and flies the card to wherever the next build puts it, so a
+`UnaBoard` (`lib/src/components/board*.dart`) is controlled: it reports a
+`UnaBoardMove` and flies the card to wherever the next build puts it, so a
 parent that refuses, sorts or applies late is still animated correctly.
-`BoardMove.toIndex` is counted after removal (apply is remove-then-insert).
+`UnaBoardMove.toIndex` is counted after removal (apply is remove-then-insert).
 
 - One `Ticker` in `_BoardState` drives everything — neighbour shifts, lifted
   copies, auto-scroll, the slot fading in — and stops when all of it is at
@@ -1803,7 +1810,7 @@ parent that refuses, sorts or applies late is still animated correctly.
 - `MultiDragGestureRecognizer` accepts on pointer-down when alone in the
   arena; `_SlopPointerState` waits for the slop anyway, or a click lifts
   the card. The mouse slop equals the pan slop on purpose, so the deepest
-  listener (the board's) beats a `SelectionArea` around it.
+  listener (the board's) beats a `UnaSelectionArea` around it.
 - **Lifted copies are overlay children of the board**, built by one
   `OverlayPortal` (`_ProxyLayer`), not overlay entries: painted right above
   the board's own route (so under a dialog opened over it) and inheriting
@@ -1849,12 +1856,12 @@ parent that refuses, sorts or applies late is still animated correctly.
 
 ## The chat list and streaming text
 
-`ChatList<T>` (`lib/src/components/chat_list.dart`) is controlled: the
+`UnaChatList<T>` (`lib/src/components/chat_list.dart`) is controlled: the
 parent owns `messages`, oldest first, and `idOf` gives each a stable
-identity. `StreamingText` (`streaming_text.dart`) reveals text that is still
+identity. `UnaStreamingText` (`streaming_text.dart`) reveals text that is still
 arriving. `SpringSize` (`lib/src/utils/spring_size.dart`) is the
-spring-driven `AnimatedSize` both lean on; `ChatBubble` follows its content
-through one (`animateSize`, `ChatBubbleTheme.sizeSpring`).
+spring-driven `AnimatedSize` both lean on; `UnaChatBubble` follows its content
+through one (`animateSize`, `UnaChatBubbleTheme.sizeSpring`).
 
 - The list is a **reversed `CustomScrollView` over one custom sliver**:
   offset zero is the newest message, so at the end new and growing content
@@ -1863,7 +1870,7 @@ through one (`animateSize`, `ChatBubbleTheme.sizeSpring`).
   `_ChatListTransition` opens its height (`Align(heightFactor:)` on a
   `SpringController`) while it fades and grows from the corner its tail is
   in, so the messages above glide instead of jumping; a removed message
-  stays built, with `ChatListItem.isLeaving`, until its height is gone. The
+  stays built, with `UnaChatListItem.isLeaving`, until its height is gone. The
   wrappers are the same moving or at rest, so a message keeps its state.
 - `_RenderChatSliverList` subclasses `RenderSliverList` for three things.
   **Hold still:** once the reader has scrolled back, a layout that moves
@@ -1871,7 +1878,7 @@ through one (`animateSize`, `ChatBubbleTheme.sizeSpring`).
   same layout. **Pin the end:** a lazy list corrects a wrong height guess
   by moving the scroll offset, which at offset zero is backwards, so the
   correction is not passed on and the list is laid out again.
-  **`ChatListAlignment.top`:** the sliver claims the rest of a viewport it
+  **`UnaChatListAlignment.top`:** the sliver claims the rest of a viewport it
   does not fill and paints its children that much higher.
 - The jump-to-latest button listens to `ScrollMetricsNotification`:
   content growing under an idle viewport sends no scroll notification.
@@ -1879,7 +1886,7 @@ through one (`animateSize`, `ChatBubbleTheme.sizeSpring`).
   *constraints* (a resize is followed rigidly) or a change within
   `rigidDistance` on an axis (so text widening a few pixels a frame is not
   smoothed twice).
-- `StreamingText` **lays out all the text that has arrived, sizes itself to
+- `UnaStreamingText` **lays out all the text that has arrived, sizes itself to
   the revealed part and paints through clips**, so a showing line never
   rebreaks and a frame of the reveal costs no layout. The reveal counts
   grapheme clusters. A chunk boundary can leave half a surrogate pair,
@@ -1901,9 +1908,9 @@ through one (`animateSize`, `ChatBubbleTheme.sizeSpring`).
 
 ## Charts
 
-`LineChart` and `BarChart` are thin shells over the internal
-`CartesianChart` (`cartesian_chart.dart`); `DonutChart`, `Sparkline` and
-`ChartLegend` stand alone. What they share — the round ticks
+`UnaLineChart` and `UnaBarChart` are thin shells over the internal
+`CartesianChart` (`cartesian_chart.dart`); `UnaDonutChart`, `UnaSparkline` and
+`UnaChartLegend` stand alone. What they share — the round ticks
 (`niceScale`, d3's `tickIncrement`), number formats, the monotone line
 (d3's `curveMonotoneX`), the tooltip and the hover/touch/keyboard/semantics
 layer (`ChartInteraction`) — is in `chart_support.dart`, not exported.
@@ -1912,18 +1919,18 @@ layer (`ChartInteraction`) — is in `chart_support.dart`, not exported.
   `SpringController` from 0 to 1, the painter lerping from the values (and
   range) on screen when the change began; a frame repaints the chart's
   `RepaintBoundary` and builds nothing (`chart_test.dart` counts). A new
-  change snapshots the values where they are. `ChartSeries` and
-  `ChartSegment` compare by value, so an equal new list starts nothing.
+  change snapshots the values where they are. `UnaChartSeries` and
+  `UnaChartSegment` compare by value, so an equal new list starts nothing.
 - **The tooltip glides by layout.** `ChartTooltipLayer` is a
   `CustomSingleChildLayout` relaid out on two springs, a sibling *over* the
   painter in the chart's own `Stack`, not a portal, so the popover
-  `Surface` blurs the chart under it — and a clipping parent clips it too.
+  `UnaSurface` blurs the chart under it — and a clipping parent clips it too.
 - **Logical coordinates, mirrored once.** Geometry is computed left to
   right; the painter mirrors the canvas for RTL and places text afterwards,
   unmirrored, alignment flipped. Hit-testing mirrors the pointer the same
   way; Left/Right step visually.
 - **Size.** A chart fills a bounded width (it asserts on an unbounded one)
-  and takes `ChartTheme.height` unless its height is *tight* (a loose
+  and takes `UnaChartTheme.height` unless its height is *tight* (a loose
   height would make it screen-tall). A donut is square by the same rule; a
   sparkline keeps `sparklineSize`.
 - **Keys.** Tab in shows the first point; arrows, Home and End step;
@@ -1935,10 +1942,10 @@ layer (`ChartInteraction`) — is in `chart_support.dart`, not exported.
 
 ## The sidebar component
 
-- `SidebarScaffold` owns the responsive behaviour and takes the page as
-  `body:`; `Sidebar` carries the configuration (`side`/`variant`/
+- `UnaSidebarScaffold` owns the responsive behaviour and takes the page as
+  `body:`; `UnaSidebar` carries the configuration (`side`/`variant`/
   `collapsible`) and renders the panel. Descendants read
-  `SidebarScope.of(context)` for the collapsed state — that is how menu
+  `UnaSidebarScope.of(context)` for the collapsed state — that is how menu
   buttons shrink to squares and sub-menus vanish in the icon rail.
 - **Both collapse modes keep content laid out at the expanded width** inside
   an `OverflowBox` and let the animated container clip it (CSS's
@@ -1951,21 +1958,21 @@ layer (`ChartInteraction`) — is in `chart_support.dart`, not exported.
   (icon-label gap, trailing badge) animates to zero on the *same* timeline,
   or the row's minimum width overflows mid-animation.
 - The mobile sheet is imperative: the scaffold listens to the controller and
-  pushes/pops a `Sheet(draggable: true, scrollable: false)` — the sheet's
+  pushes/pops a `UnaSheet(draggable: true, scrollable: false)` — the sheet's
   scroll view would hand the sidebar's `Expanded` column unbounded height,
   surfacing as a misleading `mouse_tracker` assertion. `isMobileOpen`
   (`openMobile()`/`closeMobile()`) and `isOpen` (`open()`/`close()`) are
   independent, as in the reference. Growing past the breakpoint pops the
   sheet (post-frame, from `didChangeDependencies`).
-- A `Sidebar` with no `SidebarScaffold` above it hosts its own
-  `SidebarScope`, so it can be a `Scaffold.drawer`.
+- A `UnaSidebar` with no `UnaSidebarScaffold` above it hosts its own
+  `UnaSidebarScope`, so it can be a `UnaScaffold.drawer`.
 - **The drawer route outlives the scaffold's State**, and its builder
   re-runs on every MediaQuery change, so `_showMobileSheet` captures what
   the builder needs instead of reading `this.widget`/`this.context`. The
   route, captured via `ModalRoute.of`, is closed with `pop` when current
   and `removeRoute` when covered — never a blind `Navigator.pop` — and
   `dispose` removes an orphaned drawer post-frame.
-- `SidebarScaffold.borderRadius` clips the whole scaffold, for embedding in
+- `UnaSidebarScaffold.borderRadius` clips the whole scaffold, for embedding in
   rounded containers (the docs demos).
 - Sidebar metrics vary per style through `sidebarItemHeight`/`Sm`/`Lg` and
   `sidebarItemPaddingX`/`sidebarSubItemPaddingX`; radius reuses
@@ -1992,7 +1999,7 @@ repository in the `serverpod` organisation, checked out beside this one
 `/Users/viktor/Projects/una_<name>`) and live at
 `https://<name>.unakit.dev/`: `una_social`, `una_cowork`
 (boards), `una_banking`, `una_dating` and `una_scaffolding` (every way a
-`Scaffold` frames a screen, with live toggles; nothing links to it). The
+`UnaScaffold` frames a screen, with live toggles; nothing links to it). The
 showcase links the first four (`example/lib/showcase/showcase_demos.dart`).
 Each has its own CI and a `CLAUDE.md` with the rules its screens follow.
 They take `una` from git (`main`, pinned by their locks), with a gitignored
@@ -2005,7 +2012,7 @@ images (`example/assets/images/`) come from its designs.
 
 ### The component library
 
-`screens/components_screen.dart` (a `SidebarScaffold` listing
+`screens/components_screen.dart` (a `UnaSidebarScaffold` listing
 `docs/registry.dart`) → `docs/docs.dart` (the reusable page widgets).
 
 - **The code shown is the code that runs.** Each example is one standalone
@@ -2021,7 +2028,7 @@ images (`example/assets/images/`) come from its designs.
   `componentCategories` (the sidebar's folds and the overview's sections);
   `example/test/docs_categories_test.dart` fails on a page in no category
   or two. On a phone the sidebar is a sheet whose route keeps the
-  `Sidebar` it opened with, so its content listens to the screen's state
+  `UnaSidebar` it opened with, so its content listens to the screen's state
   (`_sidebarRevision`) rather than being rebuilt from above.
 - Slugs, example ids and directory names use the widget's current name
   (`text_field`, not `input`); a half-renamed page shows "Missing source
@@ -2060,7 +2067,7 @@ images (`example/assets/images/`) come from its designs.
   the four looks (a `StylePreset` each) with Liquid Glass under them, then
   Color (a palette's swatch, or any colour as a seed) and Neutral (the
   greys' colour, `NeutralPreset` or any). `const ThemeEditorConfig()` must
-  build to exactly the package default `ThemeData` with Geist — a test
+  build to exactly the package default `UnaThemeData` with Geist — a test
   holds that. Rich configurations for the export and contrast tests are
   test fixtures (`example/test/theme_fixtures.dart`).
 - Style overrides are applied as `baseStyle.copyWith(...)`; page margin and
@@ -2079,11 +2086,11 @@ images (`example/assets/images/`) come from its designs.
 - **Where the bar is follows the page's layout**: a desktop layout at its
   own size has the destinations in the *shell's* full-width top bar; a
   phone layout (or a pinned one too wide for the page) keeps its bars in
-  the page's `NavigationScaffold`, told by the `ShellBar` inherited widget
+  the page's `UnaNavigationScaffold`, told by the `ShellBar` inherited widget
   to show none while the shell shows its own.
 - **Palettes** (`ColorPalette`): eighteen in Tailwind's order — the seven
   built-in schemes and eleven seeds (Tailwind's 600 shades) for
-  `ColorScheme.fromSeed`; `seed` stands in for `colors` when set, and
+  `UnaColorScheme.fromSeed`; `seed` stands in for `colors` when set, and
   `neutral` makes the scheme seeded too. A colour or style field set back
   to its unedited value is no edit (`withColor`/`withStyleValue` drop it).
   The panel's chrome has Liquid Glass off (glass capsules among the rows
@@ -2108,7 +2115,7 @@ images (`example/assets/images/`) come from its designs.
   not Auto. On (`LiquidGlassMode.always`) previews the glass anywhere, at
   the `standard` tier off Apple platforms and in browsers.
 - The panel's controls are the package's own (`ThemeSegments` over a
-  `SegmentedControl`, `Slider`), so `picker.dart` imports no Material.
+  `UnaSegmentedControl`, `UnaSlider`), so `picker.dart` imports no Material.
 - `customizer_panel.dart` is the panel; `app_shell.dart` docks it beside the
   page and lets it cover the viewport below 700px. Docked it is a rounded
   box under the top bar; `AppShell.dockedPanelWidth` (width plus
@@ -2116,7 +2123,7 @@ images (`example/assets/images/`) come from its designs.
   Both come from the panel's own pinned chrome theme, not the edited one,
   whose form factor is chosen from that width.
 - The page is **always** the same child of the shell's `Stack`, under the
-  same ancestors (the shell's `Scaffold` with or without its bar, the
+  same ancestors (the shell's `UnaScaffold` with or without its bar, the
   `ShellBar`), and the panel is added after it. Building the page
   conditionally throws `ComponentsScreen`'s `State` away, so opening the
   editor bounces you back to the first component.
@@ -2125,7 +2132,7 @@ images (`example/assets/images/`) come from its designs.
   which can make it unreadable.
 - Anything the app adds on top of the generated theme is passed *into*
   `ThemeEditorConfig.build()` (`customTextStyles` keeps `main.dart`'s
-  `myCustomStyle`), since the editor owns the whole `TextTheme`.
+  `myCustomStyle`), since the editor owns the whole `UnaTextTheme`.
 - The shell reads its signals in the `SignalBuilder` body, **not** inside the
   `LayoutBuilder` below it: that callback runs during layout, outside
   solidart's tracking, so the panel never opens.

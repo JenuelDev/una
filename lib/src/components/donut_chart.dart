@@ -16,11 +16,11 @@ import 'package:una/src/utils/spring.dart';
 /// middle: a share of traffic, a budget, a breakdown.
 ///
 /// ```dart
-/// DonutChart(
+/// UnaDonutChart(
 ///   segments: const [
-///     ChartSegment(label: 'Chrome', value: 275),
-///     ChartSegment(label: 'Safari', value: 200),
-///     ChartSegment(label: 'Firefox', value: 187),
+///     UnaChartSegment(label: 'Chrome', value: 275),
+///     UnaChartSegment(label: 'Safari', value: 200),
+///     UnaChartSegment(label: 'Firefox', value: 187),
 ///   ],
 ///   center: const Text('662'),
 /// )
@@ -29,7 +29,7 @@ import 'package:una/src/utils/spring.dart';
 /// Each segment takes its share of the sum of all of them, clockwise from
 /// the top, and the next colour of the theme's chart palette unless it
 /// names its own. Segments are parted by a small gap and their corners
-/// rounded, by `ChartTheme.segmentGap` and `segmentRadius`. A [holeRatio]
+/// rounded, by `UnaChartTheme.segmentGap` and `segmentRadius`. A [holeRatio]
 /// of 0 makes a pie.
 ///
 /// Hovering or touching a segment pulls it out of the ring and shows its
@@ -41,11 +41,11 @@ import 'package:una/src/utils/spring.dart';
 /// moves each segment to its new share, on the theme's motion.
 ///
 /// The chart is square: as large as the side it is held to (a `SizedBox`
-/// of a height, an `Expanded`) allows, and otherwise `ChartTheme.height`
+/// of a height, an `Expanded`) allows, and otherwise `UnaChartTheme.height`
 /// (240), or less where there is less room.
-class DonutChart extends StatefulWidget {
+class UnaDonutChart extends StatefulWidget {
   /// Creates a donut of [segments].
-  const DonutChart({
+  const UnaDonutChart({
     required this.segments,
     this.center,
     this.holeRatio,
@@ -58,29 +58,30 @@ class DonutChart extends StatefulWidget {
        );
 
   /// The segments, clockwise from the top.
-  final List<ChartSegment> segments;
+  final List<UnaChartSegment> segments;
 
   /// A widget in the hole: a total, a label. Its text defaults to the
   /// foreground colour; it is given the largest square the hole holds.
   final Widget? center;
 
   /// The radius of the hole as a fraction of the chart's: 0 is a pie.
-  /// Defaults to `ChartTheme.holeRatio` (0.6).
+  /// Defaults to `UnaChartTheme.holeRatio` (0.6).
   final double? holeRatio;
 
   /// Writes a value for the tooltip and assistive technology. Defaults to
   /// the locale's number format, to two decimals.
-  final ChartValueFormatter? valueFormatter;
+  final UnaChartValueFormatter? valueFormatter;
 
   /// What the chart shows, for assistive technology. Defaults to "Donut
   /// chart".
   final String? semanticLabel;
 
   @override
-  State<DonutChart> createState() => _DonutChartState();
+  State<UnaDonutChart> createState() => _DonutChartState();
 }
 
-class _DonutChartState extends State<DonutChart> with TickerProviderStateMixin {
+class _DonutChartState extends State<UnaDonutChart>
+    with TickerProviderStateMixin {
   /// The sweep of the ring: 0 to 1 as it first appears.
   late final _sweep = SpringController(vsync: this);
 
@@ -101,7 +102,7 @@ class _DonutChartState extends State<DonutChart> with TickerProviderStateMixin {
   bool _entered = false;
   ChartActive? _active;
 
-  static List<double> _valuesOf(DonutChart widget) => [
+  static List<double> _valuesOf(UnaDonutChart widget) => [
     for (final s in widget.segments) s.value,
   ];
 
@@ -115,7 +116,7 @@ class _DonutChartState extends State<DonutChart> with TickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(DonutChart oldWidget) {
+  void didUpdateWidget(UnaDonutChart oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (_active != null && _active!.index >= widget.segments.length) {
       _active = null;
@@ -176,7 +177,7 @@ class _DonutChartState extends State<DonutChart> with TickerProviderStateMixin {
   /// The geometry of the ring in a square of [side].
   ({Offset center, double outer, double inner}) _ring(
     double side,
-    ChartTheme chart,
+    UnaChartTheme chart,
   ) {
     final growth = chart.activeSegmentGrowth ?? 6;
     final outer = math.max(0, side / 2 - growth).toDouble();
@@ -188,7 +189,7 @@ class _DonutChartState extends State<DonutChart> with TickerProviderStateMixin {
     );
   }
 
-  int? _indexAt(Offset position, double side, ChartTheme chart) {
+  int? _indexAt(Offset position, double side, UnaChartTheme chart) {
     final ring = _ring(side, chart);
     final d = position - ring.center;
     final distance = d.distance;
@@ -210,7 +211,7 @@ class _DonutChartState extends State<DonutChart> with TickerProviderStateMixin {
     return _to.length - 1;
   }
 
-  Offset? _anchor(double side, ChartTheme chart) {
+  Offset? _anchor(double side, UnaChartTheme chart) {
     final active = _active;
     if (active == null) return null;
     final pointer = active.pointer;
@@ -230,7 +231,7 @@ class _DonutChartState extends State<DonutChart> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final chart = theme.chartTheme;
     final strings = UnaLocalizations.of(context);
     final segments = widget.segments;
@@ -366,8 +367,8 @@ class _DonutPainter extends CustomPainter {
   final double outer;
   final double inner;
   final int? active;
-  final ChartTheme theme;
-  final ColorScheme scheme;
+  final UnaChartTheme theme;
+  final UnaColorScheme scheme;
 
   @override
   void paint(Canvas canvas, Size size) {

@@ -259,7 +259,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'What an outline button paints behind itself in light mode.',
     read: (t) => t.outlineButtonFill,
-    write: (t, v) => t.copyWith(outlineButtonFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(outlineButtonFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'outlineButtonFillDark',
@@ -267,7 +267,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'What an outline button paints behind itself in dark mode, shadcn\'s dark:bg-input/30.',
     read: (t) => t.outlineButtonFillDark,
-    write: (t, v) => t.copyWith(outlineButtonFillDark: v as SurfaceFill),
+    write: (t, v) => t.copyWith(outlineButtonFillDark: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'outlineButtonHoverFill',
@@ -275,7 +275,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The hover fill of an outline or ghost-adjacent button in light mode, shadcn\'s hover:bg-muted.',
     read: (t) => t.outlineButtonHoverFill,
-    write: (t, v) => t.copyWith(outlineButtonHoverFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(outlineButtonHoverFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'outlineButtonHoverFillDark',
@@ -283,7 +283,8 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The hover fill of an outline button in dark mode, shadcn\'s dark:hover:bg-input/50.',
     read: (t) => t.outlineButtonHoverFillDark,
-    write: (t, v) => t.copyWith(outlineButtonHoverFillDark: v as SurfaceFill),
+    write: (t, v) =>
+        t.copyWith(outlineButtonHoverFillDark: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'outlineButtonDarkInputBorder',
@@ -515,7 +516,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'What a text field, textarea or select trigger paints behind itself in light mode.',
     read: (t) => t.fieldFill,
-    write: (t, v) => t.copyWith(fieldFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(fieldFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'fieldFillDark',
@@ -523,7 +524,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The field fill in dark mode, shadcn\'s dark:bg-input/30.',
     read: (t) => t.fieldFillDark,
-    write: (t, v) => t.copyWith(fieldFillDark: v as SurfaceFill),
+    write: (t, v) => t.copyWith(fieldFillDark: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'fieldBorderless',
@@ -651,7 +652,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The wash behind the search box, bg-input/30 in most styles.',
     read: (t) => t.commandSearchFill,
-    write: (t, v) => t.copyWith(commandSearchFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(commandSearchFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'commandSearchFillDark',
@@ -659,7 +660,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The dark-mode wash behind the search box, where it differs (mira is bg-input/20 dark:bg-input/30).',
     read: (t) => t.commandSearchFillDark,
-    write: (t, v) => t.copyWith(commandSearchFillDark: v as SurfaceFill),
+    write: (t, v) => t.copyWith(commandSearchFillDark: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'commandSearchBorderOpacity',
@@ -723,7 +724,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The fill of an unchecked checkbox or radio in light mode.',
     read: (t) => t.controlFill,
-    write: (t, v) => t.copyWith(controlFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(controlFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'controlFillDark',
@@ -731,7 +732,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The fill of an unchecked checkbox or radio in dark mode, shadcn\'s dark:bg-input/30.',
     read: (t) => t.controlFillDark,
-    write: (t, v) => t.copyWith(controlFillDark: v as SurfaceFill),
+    write: (t, v) => t.copyWith(controlFillDark: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'controlBorderless',
@@ -811,7 +812,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The slider\'s inactive track, bg-muted (input/90 in luma and rhea, input/50 in sera).',
     read: (t) => t.sliderTrackFill,
-    write: (t, v) => t.copyWith(sliderTrackFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(sliderTrackFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'sliderThumbFilled',
@@ -1094,7 +1095,7 @@ final styleFields = <StyleField>[
     name: 'glassStrongOpacity',
     group: StyleFieldGroup.glass,
     kind: StyleFieldKind.fraction,
-    doc: 'The opacity of a strong glass surface\'s tint, and of the glass SurfaceFill.',
+    doc: 'The opacity of a strong glass surface\'s tint, and of the glass UnaSurfaceFill.',
     read: (t) => t.glassStrongOpacity,
     write: (t, v) => t.copyWith(glassStrongOpacity: v as double),
   ),
@@ -1637,7 +1638,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The fill of secondary buttons.',
     read: (t) => t.secondaryButtonFill,
-    write: (t, v) => t.copyWith(secondaryButtonFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(secondaryButtonFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'secondaryBadgeFill',
@@ -1645,7 +1646,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The fill of secondary badges.',
     read: (t) => t.secondaryBadgeFill,
-    write: (t, v) => t.copyWith(secondaryBadgeFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(secondaryBadgeFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'secondaryBadgeSubtle',
@@ -1661,7 +1662,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The fill of a progress bar\'s track.',
     read: (t) => t.progressTrackFill,
-    write: (t, v) => t.copyWith(progressTrackFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(progressTrackFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'progressTinted',
@@ -1709,7 +1710,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The fill of a tab list.',
     read: (t) => t.tabsListFill,
-    write: (t, v) => t.copyWith(tabsListFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(tabsListFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'tabSelectedFill',
@@ -1717,7 +1718,7 @@ final styleFields = <StyleField>[
     kind: StyleFieldKind.fill,
     doc: 'The fill of the selected tab.',
     read: (t) => t.tabSelectedFill,
-    write: (t, v) => t.copyWith(tabSelectedFill: v as SurfaceFill),
+    write: (t, v) => t.copyWith(tabSelectedFill: v as UnaSurfaceFill),
   ),
   StyleField(
     name: 'tabUnselectedMuted',

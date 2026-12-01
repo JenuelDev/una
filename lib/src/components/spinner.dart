@@ -6,10 +6,10 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/progress_semantics.dart';
 
-/// The looks of a [Spinner].
-enum SpinnerVariant {
+/// The looks of a [UnaSpinner].
+enum UnaSpinnerVariant {
   /// An arc that turns while it grows and shrinks, over a faint track: the
-  /// indeterminate `ProgressRing`, small. The default.
+  /// indeterminate `UnaProgressRing`, small. The default.
   ring,
 
   /// una's own: a ring of dots with a wave running round it — each dot
@@ -18,34 +18,34 @@ enum SpinnerVariant {
   una,
 }
 
-/// {@template Spinner}
+/// {@template UnaSpinner}
 /// An indeterminate loading indicator.
 ///
 /// The small inline indicator you put inside a button or next to a label
-/// while an action is in flight; `ProgressRing` with a null value is the
-/// larger one, and `ProgressBar` the linear one.
+/// while an action is in flight; `UnaProgressRing` with a null value is the
+/// larger one, and `UnaProgressBar` the linear one.
 ///
 /// ```dart
-/// Button(
+/// UnaButton(
 ///   onPressed: submitting ? null : submit,
-///   leading: submitting ? const Spinner(size: 16) : null,
+///   leading: submitting ? const UnaSpinner(size: 16) : null,
 ///   child: const Text('Save'),
 /// )
 /// ```
 ///
-/// It comes in two variants ([SpinnerVariant]): the ring (the default, the
+/// It comes in two variants ([UnaSpinnerVariant]): the ring (the default, the
 /// indeterminate progress ring) and una, a ring of dots with a wave running
-/// round it. Pass `variant:`, use [Spinner.una], or set
-/// `SpinnerTheme.variant` to change every spinner below — a button's
+/// round it. Pass `variant:`, use [UnaSpinner.una], or set
+/// `UnaSpinnerTheme.variant` to change every spinner below — a button's
 /// `loading` spinner included.
 ///
 /// A spinner takes the ambient icon colour, so it spins in a button's own
 /// content colour. Under reduced motion it holds still and breathes; with
 /// `Motion.none` it holds still.
 /// {@endtemplate}
-class Spinner extends StatefulWidget {
-  /// {@macro Spinner}
-  const Spinner({
+class UnaSpinner extends StatefulWidget {
+  /// {@macro UnaSpinner}
+  const UnaSpinner({
     super.key,
     this.variant,
     this.size,
@@ -56,33 +56,33 @@ class Spinner extends StatefulWidget {
     this.semanticLabel,
   });
 
-  /// A ring of dots with a wave running round it ([SpinnerVariant.una]).
-  const Spinner.una({
+  /// A ring of dots with a wave running round it ([UnaSpinnerVariant.una]).
+  const UnaSpinner.una({
     super.key,
     this.size,
     this.color,
     this.duration,
     this.semanticLabel,
-  }) : variant = SpinnerVariant.una,
+  }) : variant = UnaSpinnerVariant.una,
        trackColor = null,
        strokeWidth = null;
 
-  /// {@template Spinner.variant}
-  /// The look of the spinner. Defaults to [SpinnerVariant.ring].
+  /// {@template UnaSpinner.variant}
+  /// The look of the spinner. Defaults to [UnaSpinnerVariant.ring].
   /// {@endtemplate}
-  final SpinnerVariant? variant;
+  final UnaSpinnerVariant? variant;
 
-  /// {@template Spinner.size}
+  /// {@template UnaSpinner.size}
   /// The diameter of the spinner, defaults to 16.
   /// {@endtemplate}
   final double? size;
 
-  /// {@template Spinner.color}
+  /// {@template UnaSpinner.color}
   /// The colour of the spinner. Defaults to the ambient icon colour.
   /// {@endtemplate}
   final Color? color;
 
-  /// {@template Spinner.trackColor}
+  /// {@template UnaSpinner.trackColor}
   /// The colour of the ring behind the ring variant's arc. Defaults to the
   /// spinner's colour at a fifth of its strength.
   ///
@@ -90,7 +90,7 @@ class Spinner extends StatefulWidget {
   /// {@endtemplate}
   final Color? trackColor;
 
-  /// {@template Spinner.strokeWidth}
+  /// {@template UnaSpinner.strokeWidth}
   /// The thickness of the ring variant's arc. Defaults to a tenth of the
   /// size from 30 points up; below that the line keeps its weight — 3
   /// points — as the ring shrinks, and only a very small ring (under about
@@ -98,7 +98,7 @@ class Spinner extends StatefulWidget {
   /// {@endtemplate}
   final double? strokeWidth;
 
-  /// {@template Spinner.duration}
+  /// {@template UnaSpinner.duration}
   /// The length of one cycle: a grow and shrink of the ring, a lap of
   /// una's wave. Defaults to the variant's own (1333 and 1200 ms); the rest
   /// of the animation keeps pace with it.
@@ -109,10 +109,11 @@ class Spinner extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<Spinner> createState() => _SpinnerState();
+  State<UnaSpinner> createState() => _SpinnerState();
 }
 
-class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
+class _SpinnerState extends State<UnaSpinner>
+    with SingleTickerProviderStateMixin {
   // One clock over a long loop; each painter reads the time off it and
   // draws its own frame, so nothing is rebuilt while it spins. The loop is
   // the ring's whole one, so the default never jumps.
@@ -127,7 +128,7 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
   double _speed = 1;
 
   SpinnerPainter? _painter;
-  SpinnerVariant? _painterVariant;
+  UnaSpinnerVariant? _painterVariant;
   Color? _painterColor;
 
   @override
@@ -137,15 +138,15 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(Spinner oldWidget) {
+  void didUpdateWidget(UnaSpinner oldWidget) {
     super.didUpdateWidget(oldWidget);
     _sync();
   }
 
-  SpinnerVariant get _variant =>
+  UnaSpinnerVariant get _variant =>
       widget.variant ??
-      Theme.of(context).spinnerTheme.variant ??
-      SpinnerVariant.ring;
+      UnaTheme.of(context).spinnerTheme.variant ??
+      UnaSpinnerVariant.ring;
 
   void _sync() {
     _still = stillnessOf(Motion.of(context));
@@ -166,44 +167,44 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
 
   Duration get _elapsed => indeterminateArcLoop * _clock.value;
 
-  Duration _naturalCycle(SpinnerVariant variant) => switch (variant) {
-    SpinnerVariant.ring => indeterminateArcCycle,
+  Duration _naturalCycle(UnaSpinnerVariant variant) => switch (variant) {
+    UnaSpinnerVariant.ring => indeterminateArcCycle,
     _ => _painter!.cycle,
   };
 
-  Duration _restingTime(SpinnerVariant variant) => switch (variant) {
-    SpinnerVariant.ring => indeterminateArcCycle * .3,
+  Duration _restingTime(UnaSpinnerVariant variant) => switch (variant) {
+    UnaSpinnerVariant.ring => indeterminateArcCycle * .3,
     _ => _painter!.restingTime,
   };
 
   /// The time a painter draws: the clock at the variant's pace, or the
   /// resting moment while the spinner holds still.
-  Duration _time(SpinnerVariant variant) =>
+  Duration _time(UnaSpinnerVariant variant) =>
       _still == Stillness.moving ? _elapsed * _speed : _restingTime(variant);
 
   double _opacity() =>
       _still == Stillness.breathing ? spinnerBreath(_elapsed) : 1;
 
   ({double start, double sweep}) _arc() =>
-      indeterminateArc(_time(SpinnerVariant.ring));
+      indeterminateArc(_time(UnaSpinnerVariant.ring));
 
   SpinnerFrame _frame() => (time: _time(_painterVariant!), opacity: _opacity());
 
   /// The painter of a variant other than the ring, kept while its variant
   /// and colour are, so a rebuild does not repaint it for nothing.
-  SpinnerPainter _painterFor(SpinnerVariant variant, Color color) {
+  SpinnerPainter _painterFor(UnaSpinnerVariant variant, Color color) {
     if (_painter == null ||
         _painterVariant != variant ||
         _painterColor != color) {
       _painterVariant = variant;
       _painterColor = color;
       _painter = switch (variant) {
-        SpinnerVariant.una => UnaSpinnerPainter(
+        UnaSpinnerVariant.una => UnaSpinnerPainter(
           color: color,
           frame: _frame,
           repaint: _clock,
         ),
-        SpinnerVariant.ring => throw StateError(
+        UnaSpinnerVariant.ring => throw StateError(
           'The ring is painted by a RingPainter',
         ),
       };
@@ -214,7 +215,7 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final spinnerTheme = theme.spinnerTheme;
     final variant = _variant;
 
@@ -229,7 +230,7 @@ class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
         theme.colorScheme.primary;
 
     final CustomPainter painter;
-    if (variant == SpinnerVariant.ring) {
+    if (variant == UnaSpinnerVariant.ring) {
       _painter = null;
       _painterVariant = null;
       painter = RingPainter(

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `ChipGroup` holds the set of chosen chips. Here any number may be
+/// `UnaChipGroup` holds the set of chosen chips. Here any number may be
 /// chosen and each one shows a check; the arrow keys move between chips.
 class ChipGroupExample extends StatefulWidget {
   const ChipGroupExample({super.key});
@@ -27,7 +27,7 @@ class _ChipGroupExampleState extends State<ChipGroupExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: ChipGroup<String>.multiple(
+      child: UnaChipGroup<String>.multiple(
         semanticLabel: 'Toppings',
         values: chosen,
         onValuesChanged: (values) => setState(() => chosen = values),
@@ -35,7 +35,7 @@ class _ChipGroupExampleState extends State<ChipGroupExample> {
         alignment: WrapAlignment.center,
         items: [
           for (final topping in _toppings)
-            ChipGroupItem(
+            UnaChipGroupItem(
               value: topping,
               label: Text(topping),
               enabled: topping != 'Anchovies',

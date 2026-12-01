@@ -14,13 +14,13 @@ void main() {
   tearDown(() => LiquidGlass.debugHasShaderFilters = null);
 
   Widget screen({LiquidGlassMode? mode, Widget? body, Widget? banner}) =>
-      Scaffold(
+      UnaScaffold(
         banner: banner,
         // No title: on Liquid Glass, only the buttons and the soft edge.
-        appBar: AppBar(
+        appBar: UnaAppBar(
           liquidGlass: mode,
           actions: [
-            IconButton.ghost(
+            UnaIconButton.ghost(
               icon: const PhosphorIcon(PhosphorIconsRegular.bell),
               semanticLabel: 'Alerts',
               onPressed: () {},
@@ -52,7 +52,7 @@ void main() {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      final bar = tester.getRect(find.byType(AppBar));
+      final bar = tester.getRect(find.byType(UnaAppBar));
       final banner = tester.getRect(find.byKey(const Key('banner')));
       expect(banner.top, bar.bottom);
       final edge = tester.getRect(find.byType(LiquidGlassScrollEdge));
@@ -64,8 +64,8 @@ void main() {
         'either: nothing is snapshot until the page scrolls', (tester) async {
       await pumpUna(
         tester,
-        const Scaffold(
-          appBar: AppBar(
+        const UnaScaffold(
+          appBar: UnaAppBar(
             liquidGlass: LiquidGlassMode.always,
             bottom: SizedBox(height: 44, child: Text('Tabs')),
           ),
@@ -138,7 +138,7 @@ void main() {
           tester,
           screen(),
           formFactor: FormFactor.mobile,
-          theme: ThemeData(
+          theme: UnaThemeData(
             liquidGlass: const LiquidGlassTheme(webScrollEdge: true),
           ),
         );
@@ -213,7 +213,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(ScrollEdgeSource),
-        matching: find.byType(AppBar),
+        matching: find.byType(UnaAppBar),
       ),
       findsNothing,
     );

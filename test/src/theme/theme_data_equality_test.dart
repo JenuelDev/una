@@ -2,20 +2,20 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// Locks the value-equality chain behind [ThemeData].
+/// Locks the value-equality chain behind [UnaThemeData].
 ///
-/// [UnaApp] wraps its child in a [AnimatedTheme], an
+/// [UnaApp] wraps its child in a [UnaAnimatedTheme], an
 /// [ImplicitlyAnimatedWidget] that starts a 200ms transition whenever the new
-/// theme is not `==` the old one. Every field of [ThemeData] therefore has
+/// theme is not `==` the old one. Every field of [UnaThemeData] therefore has
 /// to be a proper value type, or an app that constructs its theme inline
 /// re-lerps all 54 component themes on every single rebuild.
 void main() {
-  ThemeData buildTheme() => ThemeData(
+  UnaThemeData buildTheme() => UnaThemeData(
     colorScheme: const GraphiteColorScheme.light(),
     brightness: Brightness.light,
   );
 
-  group('ThemeData equality', () {
+  group('UnaThemeData equality', () {
     test('two identically-constructed themes are equal', () {
       final a = buildTheme();
       final b = buildTheme();
@@ -26,13 +26,13 @@ void main() {
 
     test('decoration is a value type (UnaBorder ==)', () {
       // Regression: UnaBorder had no operator==, so UnaDecoration.==
-      // fell back to identity and every ThemeData was unequal.
+      // fell back to identity and every UnaThemeData was unequal.
       expect(buildTheme().decoration, equals(buildTheme().decoration));
     });
 
     test('breakpoints is a value type (Breakpoints ==)', () {
       // Regression: Breakpoints had no operator== and the factory
-      // allocates a fresh instance per ThemeData.
+      // allocates a fresh instance per UnaThemeData.
       expect(buildTheme().breakpoints, equals(buildTheme().breakpoints));
       expect(Breakpoints(), equals(Breakpoints()));
       expect(Breakpoints().hashCode, equals(Breakpoints().hashCode));
@@ -56,7 +56,7 @@ void main() {
         radius: const BorderRadius.all(Radius.circular(6)),
         effectiveTextTheme: DefaultThemeVariant.defaultTextTheme,
       );
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         colorScheme: const GraphiteColorScheme.light(),
         brightness: Brightness.light,
         variant: variant,
@@ -69,7 +69,7 @@ void main() {
 
     test('a genuine difference still compares unequal', () {
       final a = buildTheme();
-      final b = ThemeData(
+      final b = UnaThemeData(
         colorScheme: const GraphiteColorScheme.dark(),
         brightness: Brightness.dark,
       );
@@ -140,7 +140,7 @@ void main() {
     });
   });
 
-  group('ColorScheme', () {
+  group('UnaColorScheme', () {
     test('swapping two colors changes the hash', () {
       // Regression: hashCode was a chain of `^`, which is commutative.
       const a = GraphiteColorScheme.light();
@@ -174,10 +174,10 @@ void main() {
     });
   });
 
-  group('TextTheme', () {
+  group('UnaTextTheme', () {
     // copyWith has no canMerge parameter, so rebuild through .custom.
-    TextTheme withCanMerge(TextTheme base, {required bool canMerge}) =>
-        TextTheme.custom(
+    UnaTextTheme withCanMerge(UnaTextTheme base, {required bool canMerge}) =>
+        UnaTextTheme.custom(
           canMerge: canMerge,
           h1Large: base.h1Large,
           h1: base.h1,
@@ -201,7 +201,7 @@ void main() {
     test('themes differing only in canMerge are equal and hash alike', () {
       // Regression: canMerge was in hashCode but not in ==, so two themes
       // could be equal while hashing differently.
-      final a = TextTheme(family: 'Geist');
+      final a = UnaTextTheme(family: 'Geist');
       final b = withCanMerge(a, canMerge: false);
 
       expect(a, equals(b));
@@ -209,15 +209,15 @@ void main() {
     });
 
     test('lerp preserves canMerge', () {
-      final a = withCanMerge(TextTheme(family: 'Geist'), canMerge: false);
-      final b = withCanMerge(TextTheme(family: 'Geist'), canMerge: false);
+      final a = withCanMerge(UnaTextTheme(family: 'Geist'), canMerge: false);
+      final b = withCanMerge(UnaTextTheme(family: 'Geist'), canMerge: false);
 
-      expect(TextTheme.lerp(a, b, 0)!.canMerge, isFalse);
-      expect(TextTheme.lerp(a, b, 1)!.canMerge, isFalse);
+      expect(UnaTextTheme.lerp(a, b, 0)!.canMerge, isFalse);
+      expect(UnaTextTheme.lerp(a, b, 1)!.canMerge, isFalse);
     });
 
     test('lerp of two nulls returns null instead of throwing', () {
-      expect(TextTheme.lerp(null, null, .5), isNull);
+      expect(UnaTextTheme.lerp(null, null, .5), isNull);
     });
   });
 
@@ -225,24 +225,24 @@ void main() {
     tester,
   ) async {
     // The end-to-end symptom: UnaApp rebuilding with an equal-but-new
-    // ThemeData used to restart a 200ms lerp across all component themes,
+    // UnaThemeData used to restart a 200ms lerp across all component themes,
     // republishing a new theme every frame.
     final rebuild = ValueNotifier(0);
     addTearDown(rebuild.dispose);
-    final seen = <ThemeData>[];
+    final seen = <UnaThemeData>[];
 
     await tester.pumpWidget(
       ValueListenableBuilder<int>(
         valueListenable: rebuild,
         builder: (context, value, _) {
           return UnaApp(
-            theme: ThemeData(
+            theme: UnaThemeData(
               colorScheme: const GraphiteColorScheme.light(),
               brightness: Brightness.light,
             ),
             home: Builder(
               builder: (context) {
-                seen.add(Theme.of(context));
+                seen.add(UnaTheme.of(context));
                 return const SizedBox.shrink();
               },
             ),
@@ -276,70 +276,73 @@ void main() {
     ];
 
     test('component themes with equal, non-identical lists are equal', () {
-      final a = PopoverTheme(shadows: shadows());
-      final b = PopoverTheme(shadows: shadows());
+      final a = UnaPopoverTheme(shadows: shadows());
+      final b = UnaPopoverTheme(shadows: shadows());
       expect(a, b);
       expect(a.hashCode, b.hashCode);
       expect(
-        CardTheme(shadows: shadows()),
-        CardTheme(shadows: shadows()),
+        UnaCardTheme(shadows: shadows()),
+        UnaCardTheme(shadows: shadows()),
       );
       expect(
-        BottomNavigationBarTheme(shadows: shadows()),
-        BottomNavigationBarTheme(shadows: shadows()),
-      );
-      expect(ToastTheme(shadows: shadows()), ToastTheme(shadows: shadows()));
-      expect(
-        ToastTheme(shadows: shadows()).hashCode,
-        ToastTheme(shadows: shadows()).hashCode,
+        UnaBottomNavigationBarTheme(shadows: shadows()),
+        UnaBottomNavigationBarTheme(shadows: shadows()),
       );
       expect(
-        ToastTheme(shadows: shadows()),
-        isNot(const ToastTheme(shadows: [])),
+        UnaToastTheme(shadows: shadows()),
+        UnaToastTheme(shadows: shadows()),
       );
       expect(
-        BottomNavigationBarTheme(shadows: shadows()).hashCode,
-        BottomNavigationBarTheme(shadows: shadows()).hashCode,
+        UnaToastTheme(shadows: shadows()).hashCode,
+        UnaToastTheme(shadows: shadows()).hashCode,
       );
       expect(
-        BottomNavigationBarTheme(shadows: shadows()),
-        isNot(const BottomNavigationBarTheme(shadows: [])),
+        UnaToastTheme(shadows: shadows()),
+        isNot(const UnaToastTheme(shadows: [])),
       );
       expect(
-        FloatingActionButtonTheme(shadows: shadows()),
-        FloatingActionButtonTheme(shadows: shadows()),
+        UnaBottomNavigationBarTheme(shadows: shadows()).hashCode,
+        UnaBottomNavigationBarTheme(shadows: shadows()).hashCode,
       );
       expect(
-        FloatingActionButtonTheme(shadows: shadows()).hashCode,
-        FloatingActionButtonTheme(shadows: shadows()).hashCode,
+        UnaBottomNavigationBarTheme(shadows: shadows()),
+        isNot(const UnaBottomNavigationBarTheme(shadows: [])),
       );
       expect(
-        FloatingActionButtonTheme(shadows: shadows()),
-        isNot(const FloatingActionButtonTheme(shadows: [])),
+        UnaFloatingActionButtonTheme(shadows: shadows()),
+        UnaFloatingActionButtonTheme(shadows: shadows()),
+      );
+      expect(
+        UnaFloatingActionButtonTheme(shadows: shadows()).hashCode,
+        UnaFloatingActionButtonTheme(shadows: shadows()).hashCode,
+      );
+      expect(
+        UnaFloatingActionButtonTheme(shadows: shadows()),
+        isNot(const UnaFloatingActionButtonTheme(shadows: [])),
       );
       // Deliberately non-const: const lists would be identical anyway.
       expect(
-        SheetTheme(shadows: shadows()),
-        SheetTheme(shadows: shadows()),
+        UnaSheetTheme(shadows: shadows()),
+        UnaSheetTheme(shadows: shadows()),
       );
       expect(
-        SheetTheme(shadows: shadows()).hashCode,
-        SheetTheme(shadows: shadows()).hashCode,
+        UnaSheetTheme(shadows: shadows()).hashCode,
+        UnaSheetTheme(shadows: shadows()).hashCode,
       );
     });
 
     test('different lists still differ', () {
       expect(
-        PopoverTheme(shadows: shadows()),
-        isNot(const PopoverTheme(shadows: [])),
+        UnaPopoverTheme(shadows: shadows()),
+        isNot(const UnaPopoverTheme(shadows: [])),
       );
     });
 
     test('a theme with an inline override equals its rebuild', () {
-      ThemeData build() => ThemeData(
+      UnaThemeData build() => UnaThemeData(
         colorScheme: const GraphiteColorScheme.light(),
         brightness: Brightness.light,
-        cardTheme: CardTheme(shadows: shadows()),
+        cardTheme: UnaCardTheme(shadows: shadows()),
       );
       expect(build(), build());
     });
@@ -347,7 +350,7 @@ void main() {
 
   group('the default theme and the una component themes', () {
     // The eleven themes the fork added, read off a theme.
-    List<Object?> unaThemes(ThemeData t) => [
+    List<Object?> unaThemes(UnaThemeData t) => [
       t.glassTheme,
       t.appBarTheme,
       t.floatingActionButtonTheme,
@@ -371,10 +374,10 @@ void main() {
     ];
 
     test('two separately built default themes are equal', () {
-      // What `UnaApp()` with no theme, or `theme: ThemeData()` written
-      // inline, hands `AnimatedTheme` on every build.
-      final a = ThemeData();
-      final b = ThemeData();
+      // What `UnaApp()` with no theme, or `theme: UnaThemeData()` written
+      // inline, hands `UnaAnimatedTheme` on every build.
+      final a = UnaThemeData();
+      final b = UnaThemeData();
       expect(identical(a, b), isFalse);
       expect(a, equals(b));
       expect(a.hashCode, equals(b.hashCode));
@@ -386,7 +389,7 @@ void main() {
       for (final brightness in Brightness.values) {
         for (final formFactor in FormFactor.values) {
           for (final disableSecondaryBorder in [false, true]) {
-            ThemeData build() => ThemeData(
+            UnaThemeData build() => UnaThemeData(
               brightness: brightness,
               formFactor: formFactor,
               disableSecondaryBorder: disableSecondaryBorder,
@@ -402,7 +405,8 @@ void main() {
     test('for every shipped style', () {
       for (final style in StyleTokens.all) {
         for (final formFactor in FormFactor.values) {
-          ThemeData build() => ThemeData(style: style, formFactor: formFactor);
+          UnaThemeData build() =>
+              UnaThemeData(style: style, formFactor: formFactor);
           expect(build(), equals(build()), reason: style.name);
           expect(build().hashCode, build().hashCode, reason: style.name);
         }
@@ -411,8 +415,8 @@ void main() {
 
     test('each new component theme is a value type', () {
       for (final brightness in Brightness.values) {
-        final a = unaThemes(ThemeData(brightness: brightness));
-        final b = unaThemes(ThemeData(brightness: brightness));
+        final a = unaThemes(UnaThemeData(brightness: brightness));
+        final b = unaThemes(UnaThemeData(brightness: brightness));
         for (var i = 0; i < a.length; i++) {
           expect(a[i], equals(b[i]), reason: '${a[i].runtimeType}');
           expect(
@@ -425,8 +429,8 @@ void main() {
     });
 
     test('each new component theme tells a real difference apart', () {
-      final light = unaThemes(ThemeData());
-      final dark = unaThemes(ThemeData(brightness: Brightness.dark));
+      final light = unaThemes(UnaThemeData());
+      final dark = unaThemes(UnaThemeData(brightness: Brightness.dark));
       for (var i = 0; i < light.length; i++) {
         // The layout theme is all metrics, so brightness does not move it.
         if (light[i] is LayoutTheme) {
@@ -440,31 +444,31 @@ void main() {
         }
       }
       expect(
-        ThemeData().layoutTheme,
-        isNot(ThemeData(formFactor: FormFactor.mobile).layoutTheme),
+        UnaThemeData().layoutTheme,
+        isNot(UnaThemeData(formFactor: FormFactor.mobile).layoutTheme),
       );
       // The toaster theme is all metrics too: where the stack sits and how
       // wide a toast is follow the form factor.
-      expect(ThemeData().toasterTheme, ThemeData().toasterTheme);
+      expect(UnaThemeData().toasterTheme, UnaThemeData().toasterTheme);
       expect(
-        ThemeData().toasterTheme,
-        isNot(ThemeData(formFactor: FormFactor.mobile).toasterTheme),
+        UnaThemeData().toasterTheme,
+        isNot(UnaThemeData(formFactor: FormFactor.mobile).toasterTheme),
       );
     });
 
     test('a form factor, a style or a scheme makes a different theme', () {
-      final base = ThemeData();
-      expect(base, isNot(ThemeData(formFactor: FormFactor.mobile)));
-      expect(base, isNot(ThemeData(style: StyleTokens.crisp)));
+      final base = UnaThemeData();
+      expect(base, isNot(UnaThemeData(formFactor: FormFactor.mobile)));
+      expect(base, isNot(UnaThemeData(style: StyleTokens.crisp)));
       expect(
         base,
-        isNot(ThemeData(colorScheme: const GraphiteColorScheme.light())),
+        isNot(UnaThemeData(colorScheme: const GraphiteColorScheme.light())),
       );
-      expect(base, isNot(ThemeData(brightness: Brightness.dark)));
+      expect(base, isNot(UnaThemeData(brightness: Brightness.dark)));
       // And saying the defaults out loud does not.
       expect(
         base,
-        ThemeData(
+        UnaThemeData(
           style: StyleTokens.fluid,
           colorScheme: const SlateColorScheme.light(),
           formFactor: FormFactor.desktop,
@@ -475,21 +479,24 @@ void main() {
     });
 
     test('an override of a new component theme survives and compares', () {
-      ThemeData build() => ThemeData(
-        chipTheme: const ChipTheme(height: 28),
+      UnaThemeData build() => UnaThemeData(
+        chipTheme: const UnaChipTheme(height: 28),
         layoutTheme: const LayoutTheme(gapLg: 20),
-        glassTheme: const GlassTheme(blur: 8),
+        glassTheme: const UnaGlassTheme(blur: 8),
       );
       final theme = build();
       expect(theme.chipTheme.height, 28);
       // Merged over the derived theme, not replacing it.
-      expect(theme.chipTheme.borderRadius, ThemeData().chipTheme.borderRadius);
+      expect(
+        theme.chipTheme.borderRadius,
+        UnaThemeData().chipTheme.borderRadius,
+      );
       expect(theme.layoutTheme.gap(GapSize.lg), 20);
       expect(theme.layoutTheme.gap(GapSize.md), 12);
       expect(theme.glassTheme.blur, 8);
-      expect(theme.glassTheme.saturation, ThemeData().glassTheme.saturation);
+      expect(theme.glassTheme.saturation, UnaThemeData().glassTheme.saturation);
       expect(theme, equals(build()));
-      expect(theme, isNot(ThemeData()));
+      expect(theme, isNot(UnaThemeData()));
       // And it outlives a form-factor switch.
       final mobile = theme.withFormFactor(FormFactor.mobile);
       expect(mobile.chipTheme.height, 28);
@@ -520,7 +527,7 @@ void main() {
     ) async {
       final rebuild = ValueNotifier(0);
       addTearDown(rebuild.dispose);
-      final seen = <ThemeData>[];
+      final seen = <UnaThemeData>[];
 
       await tester.pumpWidget(
         ValueListenableBuilder<int>(
@@ -530,7 +537,7 @@ void main() {
               // No theme: the app builds its default one on every build.
               home: Builder(
                 builder: (context) {
-                  seen.add(Theme.of(context));
+                  seen.add(UnaTheme.of(context));
                   return const SizedBox.shrink();
                 },
               ),

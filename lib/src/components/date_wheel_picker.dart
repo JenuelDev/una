@@ -7,8 +7,8 @@ import 'package:una/src/i18n/localizations_delegate.dart';
 import 'package:una/src/utils/extensions/date_time.dart';
 import 'package:una/src/utils/intl_locale.dart';
 
-/// What a [DateWheelPicker] chooses.
-enum DateWheelMode {
+/// What a [UnaDateWheelPicker] chooses.
+enum UnaDateWheelMode {
   /// A day, a month and a year.
   date,
 
@@ -23,25 +23,25 @@ enum DateWheelMode {
 /// writes them, or a day and a time.
 ///
 /// ```dart
-/// DateWheelPicker(
+/// UnaDateWheelPicker(
 ///   value: _birthday,
 ///   max: DateTime.now(),
 ///   onChanged: (date) => setState(() => _birthday = date),
 /// )
 /// ```
 ///
-/// It is what `DatePicker` shows in wheel mode, for use on its own in a
-/// page or a dialog. The wheels share one lens (see [WheelPickerGroup]);
+/// It is what `UnaDatePicker` shows in wheel mode, for use on its own in a
+/// page or a dialog. The wheels share one lens (see [UnaWheelPickerGroup]);
 /// a day the month does not have, and any date outside [min] and [max], is
 /// dimmed and cannot be rested on.
-class DateWheelPicker extends StatefulWidget {
+class UnaDateWheelPicker extends StatefulWidget {
   /// Creates wheels that show [value].
-  const DateWheelPicker({
+  const UnaDateWheelPicker({
     required this.value,
     required this.onChanged,
     this.min,
     this.max,
-    this.mode = DateWheelMode.date,
+    this.mode = UnaDateWheelMode.date,
     this.minuteInterval = 1,
     this.use24HourFormat,
     this.visibleItems = 5,
@@ -66,10 +66,10 @@ class DateWheelPicker extends StatefulWidget {
   final DateTime? max;
 
   /// Which wheels show.
-  final DateWheelMode mode;
+  final UnaDateWheelMode mode;
 
   /// The step between two rows of the minutes wheel, in
-  /// [DateWheelMode.dateAndTime]; it must divide 60.
+  /// [UnaDateWheelMode.dateAndTime]; it must divide 60.
   final int minuteInterval;
 
   /// Whether the hours run from 0 to 23. Defaults to what
@@ -87,10 +87,10 @@ class DateWheelPicker extends StatefulWidget {
   final bool enabled;
 
   @override
-  State<DateWheelPicker> createState() => _DateWheelPickerState();
+  State<UnaDateWheelPicker> createState() => _DateWheelPickerState();
 }
 
-class _DateWheelPickerState extends State<DateWheelPicker> {
+class _DateWheelPickerState extends State<UnaDateWheelPicker> {
   /// The date the wheels' rows are laid out around: the years a hundred
   /// either side of it, or the days five years either side. It stays where
   /// it is while the wheels turn — rows that moved with the value would
@@ -100,7 +100,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
   DateTime get value => widget.value;
   DateTime? get min => widget.min;
   DateTime? get max => widget.max;
-  DateWheelMode get mode => widget.mode;
+  UnaDateWheelMode get mode => widget.mode;
   bool get enabled => widget.enabled;
   int get visibleItems => widget.visibleItems;
   MainAxisSize get mainAxisSize => widget.mainAxisSize;
@@ -115,9 +115,9 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
           .startOfDay;
 
   @override
-  void didUpdateWidget(DateWheelPicker oldWidget) {
+  void didUpdateWidget(UnaDateWheelPicker oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final outside = mode == DateWheelMode.dateAndTime
+    final outside = mode == UnaDateWheelMode.dateAndTime
         ? value.isBefore(_firstDay) ||
               value.isAfter(_lastDay.add(const Duration(days: 1)))
         : value.year < _firstYear || value.year > _lastYear;
@@ -170,7 +170,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
     final l = UnaLocalizations.of(context);
     final language = intlDateLocaleOf(context);
 
-    if (mode == DateWheelMode.dateAndTime) {
+    if (mode == UnaDateWheelMode.dateAndTime) {
       return _buildDateAndTime(context, language);
     }
 
@@ -178,11 +178,11 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
     final lastYear = _lastYear;
     final monthName = DateFormat('LLLL', language);
 
-    final years = WheelPicker<int>.builder(
+    final years = UnaWheelPicker<int>.builder(
       semanticLabel: l.datePicker.year,
       enabled: enabled,
       itemCount: lastYear - firstYear + 1,
-      itemBuilder: (index) => WheelPickerItem(
+      itemBuilder: (index) => UnaWheelPickerItem(
         value: firstYear + index,
         label: '${firstYear + index}',
       ),
@@ -191,7 +191,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
       onChanged: (year) => _report(_withMonth(year, value.month)),
     );
 
-    final months = WheelPicker<int>(
+    final months = UnaWheelPicker<int>(
       semanticLabel: l.datePicker.month,
       enabled: enabled,
       looping: true,
@@ -200,7 +200,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
       onChanged: (month) => _report(_withMonth(value.year, month)),
       items: [
         for (var month = 1; month <= 12; month++)
-          WheelPickerItem(
+          UnaWheelPickerItem(
             value: month,
             label: monthName.format(DateTime(value.year, month)),
             enabled: _reachable(
@@ -214,9 +214,9 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
     );
 
     final daysInMonth = value.daysInMonth;
-    final days = mode == DateWheelMode.monthYear
+    final days = mode == UnaDateWheelMode.monthYear
         ? null
-        : WheelPicker<int>(
+        : UnaWheelPicker<int>(
             semanticLabel: l.datePicker.day,
             enabled: enabled,
             looping: true,
@@ -227,7 +227,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
             // month changes; the ones the month lacks are dimmed.
             items: [
               for (var day = 1; day <= 31; day++)
-                WheelPickerItem(
+                UnaWheelPickerItem(
                   value: day,
                   label: '$day',
                   enabled:
@@ -248,7 +248,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
       (pattern.indexOf('y'), years),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
 
-    return WheelPickerGroup(
+    return UnaWheelPickerGroup(
       visibleItems: visibleItems,
       mainAxisSize: mainAxisSize,
       children: [for (final (_, wheel) in order) wheel],
@@ -276,7 +276,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
     final count = indexOf(last) + 1;
     final today = indexOf(value.startOfDay).clamp(0, count - 1);
 
-    final days = WheelPicker<int>.builder(
+    final days = UnaWheelPicker<int>.builder(
       semanticLabel: l.datePicker.day,
       enabled: enabled,
       alignment: AlignmentDirectional.centerEnd,
@@ -289,7 +289,7 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
             dayName.format(DateTime(2023, month, day)),
       ],
       itemBuilder: (index) =>
-          WheelPickerItem(value: index, label: dayName.format(dayAt(index))),
+          UnaWheelPickerItem(value: index, label: dayName.format(dayAt(index))),
       indexOf: (index) => index,
       value: today,
       onChanged: (index) {
@@ -301,12 +301,12 @@ class _DateWheelPickerState extends State<DateWheelPicker> {
     // On the first and the last day the time has a bound of its own.
     final lower = min;
     final upper = max;
-    return WheelPickerGroup(
+    return UnaWheelPickerGroup(
       visibleItems: visibleItems,
       mainAxisSize: mainAxisSize,
       children: [
         days,
-        TimeWheelPicker(
+        UnaTimeWheelPicker(
           value: TimeOfDay.fromDateTime(value),
           enabled: enabled,
           minuteInterval: widget.minuteInterval,

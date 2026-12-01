@@ -23,7 +23,7 @@ final toggleDoc = ComponentDoc(
       id: 'toggle_style',
       title: 'Restyling one toggle',
       description:
-          '`style` takes a `ToggleTheme` that is merged over the variant\'s '
+          '`style` takes a `UnaToggleTheme` that is merged over the variant\'s '
           'theme, so it only says what is different, which here is what '
           'the toggle looks like when it is on.',
       builder: (_) => const ToggleStyleExample(),

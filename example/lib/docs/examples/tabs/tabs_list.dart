@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// Tabs with no content render only their list: a segmented control that
-/// switches something elsewhere on the page.
+/// A `UnaTabs` with no content renders only its list: a segmented control
+/// that switches something elsewhere on the page.
 class TabsListExample extends StatefulWidget {
   const TabsListExample({super.key});
 
@@ -19,18 +19,18 @@ class _TabsListExampleState extends State<TabsListExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 16,
       children: [
-        Tabs<String>(
+        UnaTabs<String>(
           value: range,
           onChanged: (value) => setState(() => range = value),
           tabs: const [
-            Tab(value: 'day', child: Text('Day')),
-            Tab(value: 'week', child: Text('Week')),
-            Tab(value: 'month', child: Text('Month')),
+            UnaTab(value: 'day', child: Text('Day')),
+            UnaTab(value: 'week', child: Text('Week')),
+            UnaTab(value: 'month', child: Text('Month')),
           ],
         ),
         Text(
           'Showing one $range',
-          style: Theme.of(context).textTheme.muted,
+          style: UnaTheme.of(context).textTheme.muted,
         ),
       ],
     );

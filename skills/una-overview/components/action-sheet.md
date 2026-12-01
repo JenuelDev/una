@@ -1,6 +1,6 @@
 # Action Sheet
 
-A short list of choices about the thing just touched. `showActionSheet` presents it as the form factor expects, which is a sheet from the bottom on a phone and a menu or a small dialog on a desktop.
+A short list of choices about the thing just touched. `showUnaActionSheet` presents it as the form factor expects, which is a sheet from the bottom on a phone and a menu or a small dialog on a desktop.
 
 ## From a button
 
@@ -30,29 +30,29 @@ class _ActionSheetBasicExampleState extends State<ActionSheetBasicExample> {
     // Where the button is on screen: the menu's anchor on a desktop.
     final box = buttonContext.findRenderObject()! as RenderBox;
     final rect = box.localToGlobal(Offset.zero) & box.size;
-    final action = await showActionSheet<PostAction>(
+    final action = await showUnaActionSheet<PostAction>(
       context: context,
       anchorRect: rect,
       title: const Text('Post by Maya Lindqvist'),
       message: const Text('Shared with your network'),
       actions: const [
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: PostAction.save,
           isDefault: true,
           icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple),
           label: Text('Save post'),
         ),
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: PostAction.share,
           icon: PhosphorIcon(PhosphorIconsRegular.export),
           label: Text('Share…'),
         ),
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: PostAction.copyLink,
           icon: PhosphorIcon(PhosphorIconsRegular.link),
           label: Text('Copy link'),
         ),
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: PostAction.report,
           destructive: true,
           icon: PhosphorIcon(PhosphorIconsRegular.flag),
@@ -70,7 +70,7 @@ class _ActionSheetBasicExampleState extends State<ActionSheetBasicExample> {
       spacing: 12,
       children: [
         Builder(
-          builder: (buttonContext) => IconButton.outline(
+          builder: (buttonContext) => UnaIconButton.outline(
             semanticLabel: 'More actions',
             icon: const PhosphorIcon(PhosphorIconsRegular.dotsThree),
             onPressed: () => _open(buttonContext),
@@ -78,7 +78,7 @@ class _ActionSheetBasicExampleState extends State<ActionSheetBasicExample> {
         ),
         Text(
           _last == null ? 'Nothing chosen yet' : 'Chose ${_last!.name}',
-          style: Theme.of(context).textTheme.muted,
+          style: UnaTheme.of(context).textTheme.muted,
         ),
       ],
     );
@@ -109,18 +109,18 @@ class _ActionSheetConfirmExampleState extends State<ActionSheetConfirmExample> {
   String _status = 'Draft kept';
 
   Future<void> _close() async {
-    final discard = await showActionSheet<bool>(
+    final discard = await showUnaActionSheet<bool>(
       context: context,
       title: const Text('Discard this draft?'),
       message: const Text('You have written 240 words.'),
       cancelLabel: const Text('Keep writing'),
       actions: const [
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: false,
           isDefault: true,
           label: Text('Save as draft'),
         ),
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: true,
           destructive: true,
           label: Text('Discard'),
@@ -137,11 +137,11 @@ class _ActionSheetConfirmExampleState extends State<ActionSheetConfirmExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
       children: [
-        Button.outline(
+        UnaButton.outline(
           onPressed: _close,
           child: const Text('Close the editor'),
         ),
-        Text(_status, style: Theme.of(context).textTheme.muted),
+        Text(_status, style: UnaTheme.of(context).textTheme.muted),
       ],
     );
   }
@@ -150,7 +150,7 @@ class _ActionSheetConfirmExampleState extends State<ActionSheetConfirmExample> {
 
 ## The list on its own
 
-`ActionSheet` is the list without the presentation, for a card, a popover or a route of your own; `onSelected` decides what a choice does.
+`UnaActionSheet` is the list without the presentation, for a card, a popover or a route of your own; `onSelected` decides what a choice does.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -158,7 +158,7 @@ import 'package:una/una.dart';
 
 enum SortOrder { recent, name, size }
 
-/// `ActionSheet` is the list on its own: put it in a card, a popover or a
+/// `UnaActionSheet` is the list on its own: put it in a card, a popover or a
 /// route of yours, and decide in `onSelected` what a choice does there.
 class ActionSheetInlineExample extends StatefulWidget {
   const ActionSheetInlineExample({super.key});
@@ -175,9 +175,9 @@ class _ActionSheetInlineExampleState extends State<ActionSheetInlineExample> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 300,
-      child: Card(
-        style: CardTheme(padding: EdgeInsets.zero),
-        child: ActionSheet<SortOrder>(
+      child: UnaCard(
+        style: UnaCardTheme(padding: EdgeInsets.zero),
+        child: UnaActionSheet<SortOrder>(
           title: const Text('Sort files by'),
           showCancel: false,
           // Nothing opens here, so nothing should take the focus.
@@ -185,7 +185,7 @@ class _ActionSheetInlineExampleState extends State<ActionSheetInlineExample> {
           onSelected: (action) => setState(() => _order = action.value!),
           actions: [
             for (final order in SortOrder.values)
-              ActionSheetAction(
+              UnaActionSheetAction(
                 value: order,
                 isDefault: order == _order,
                 icon: PhosphorIcon(

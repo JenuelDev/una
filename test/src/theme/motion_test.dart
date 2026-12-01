@@ -163,25 +163,25 @@ void main() {
       expect(StyleTokens.crisp.motion, Motion.calm);
       expect(StyleTokens.pebble.motion, Motion.calm);
       expect(StyleTokens.sharp.motion, Motion.calm);
-      expect(ThemeData().motion, Motion.lively);
-      expect(ThemeData(style: StyleTokens.crisp).motion, Motion.calm);
+      expect(UnaThemeData().motion, Motion.lively);
+      expect(UnaThemeData(style: StyleTokens.crisp).motion, Motion.calm);
     });
 
-    test('ThemeData(motion:) replaces the style motion on both form '
+    test('UnaThemeData(motion:) replaces the style motion on both form '
         'factors', () {
-      final theme = ThemeData(motion: Motion.none);
+      final theme = UnaThemeData(motion: Motion.none);
       expect(theme.motion, Motion.none);
       expect(
         theme.withFormFactor(FormFactor.mobile).motion,
         Motion.none,
       );
       // Everything else about the style is untouched.
-      expect(theme.style.buttonHeight, ThemeData().style.buttonHeight);
-      expect(theme.primaryButtonTheme, ThemeData().primaryButtonTheme);
+      expect(theme.style.buttonHeight, UnaThemeData().style.buttonHeight);
+      expect(theme.primaryButtonTheme, UnaThemeData().primaryButtonTheme);
     });
 
     test('the override survives copyWith, and can be replaced', () {
-      final theme = ThemeData(motion: Motion.none);
+      final theme = UnaThemeData(motion: Motion.none);
       expect(theme.copyWith(style: StyleTokens.sharp).motion, Motion.none);
       expect(
         theme.copyWith(radius: BorderRadius.zero).motion,
@@ -189,25 +189,25 @@ void main() {
       );
       expect(theme.copyWith(motion: Motion.calm).motion, Motion.calm);
       expect(
-        ThemeData().copyWith(motion: Motion.calm),
-        ThemeData(motion: Motion.calm),
+        UnaThemeData().copyWith(motion: Motion.calm),
+        UnaThemeData(motion: Motion.calm),
       );
     });
 
     test('a theme built twice with the same motion is equal', () {
       final custom = Motion.lively.copyWith(pressScale: .9);
-      expect(ThemeData(motion: custom), ThemeData(motion: custom));
+      expect(UnaThemeData(motion: custom), UnaThemeData(motion: custom));
       expect(
-        ThemeData(motion: Motion.lively),
-        ThemeData(),
+        UnaThemeData(motion: Motion.lively),
+        UnaThemeData(),
         reason: 'passing the style motion explicitly changes nothing',
       );
-      expect(ThemeData(motion: custom), isNot(ThemeData()));
+      expect(UnaThemeData(motion: custom), isNot(UnaThemeData()));
     });
 
     test('a theme rebuilt with an equal motion made of new curves is '
         'equal: nothing re-animates', () {
-      ThemeData build() => ThemeData(
+      UnaThemeData build() => UnaThemeData(
         // ignore: prefer_const_constructors
         motion: Motion.lively.copyWith(standard: Cubic(.2, 0, 0, 1)),
       );

@@ -19,10 +19,10 @@ class SpinnerBasicExample extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 24,
       children: [
-        Spinner(),
-        Spinner(size: 24),
-        Spinner(size: 32),
-        Spinner(size: 48),
+        UnaSpinner(),
+        UnaSpinner(size: 24),
+        UnaSpinner(size: 32),
+        UnaSpinner(size: 48),
       ],
     );
   }
@@ -31,7 +31,7 @@ class SpinnerBasicExample extends StatelessWidget {
 
 ## Variants
 
-`variant:` picks a look, or use `Spinner.una()`, which is a ring of dots with a wave running round it, each dot growing and brightening as it passes, then settling. Both read at 16 points and hold up at any size. Under reduced motion a spinner holds still and breathes.
+`variant:` picks a look, or use `UnaSpinner.una()`, which is a ring of dots with a wave running round it, each dot growing and brightening as it passes, then settling. Both read at 16 points and hold up at any size. Under reduced motion a spinner holds still and breathes.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -43,13 +43,13 @@ class SpinnerVariantsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Wrap(
       spacing: 40,
       runSpacing: 32,
       alignment: WrapAlignment.center,
       children: [
-        for (final variant in SpinnerVariant.values)
+        for (final variant in UnaSpinnerVariant.values)
           Column(
             mainAxisSize: MainAxisSize.min,
             spacing: 16,
@@ -59,9 +59,9 @@ class SpinnerVariantsExample extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 spacing: 16,
                 children: [
-                  Spinner(variant: variant),
-                  Spinner(variant: variant, size: 24),
-                  Spinner(variant: variant, size: 56),
+                  UnaSpinner(variant: variant),
+                  UnaSpinner(variant: variant, size: 24),
+                  UnaSpinner(variant: variant, size: 56),
                 ],
               ),
               Text(variant.name, style: theme.textTheme.muted),
@@ -88,7 +88,7 @@ class SpinnerButtonsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 24,
@@ -98,14 +98,14 @@ class SpinnerButtonsExample extends StatelessWidget {
           runSpacing: 12,
           alignment: WrapAlignment.center,
           children: [
-            Button(
+            UnaButton(
               loading: true,
               onPressed: () {},
               child: const Text('Save changes'),
             ),
-            Button.secondary(
+            UnaButton.secondary(
               onPressed: () {},
-              leading: const Spinner.una(),
+              leading: const UnaSpinner.una(),
               child: const Text('Syncing'),
             ),
           ],
@@ -116,7 +116,7 @@ class SpinnerButtonsExample extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              const Spinner.una(),
+              const UnaSpinner.una(),
               Text('Uploading 3 photos…', style: theme.textTheme.muted),
             ],
           ),
@@ -136,7 +136,7 @@ class SpinnerButtonsExample extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 10,
                 children: [
-                  const Spinner.una(size: 24),
+                  const UnaSpinner.una(size: 24),
                   Text(
                     'Working',
                     style: theme.textTheme.small.copyWith(
@@ -156,13 +156,13 @@ class SpinnerButtonsExample extends StatelessWidget {
 
 ## One look for the whole app
 
-`SpinnerTheme(variant: ...)` in `ThemeData(spinnerTheme:)` sets the look of every spinner that does not choose one, a button's `loading` spinner and a loading toast's among them. `SpinnerTheme.duration` sets the pace of one cycle.
+`UnaSpinnerTheme(variant: ...)` in `UnaThemeData(spinnerTheme:)` sets the look of every spinner that does not choose one, a button's `loading` spinner and a loading toast's among them. `UnaSpinnerTheme.duration` sets the pace of one cycle.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `SpinnerTheme.variant` changes every spinner below that does not choose
+/// `UnaSpinnerTheme.variant` changes every spinner below that does not choose
 /// one — here the buttons' loading spinners.
 class SpinnerThemeExample extends StatefulWidget {
   const SpinnerThemeExample({super.key});
@@ -172,7 +172,7 @@ class SpinnerThemeExample extends StatefulWidget {
 }
 
 class _SpinnerThemeExampleState extends State<SpinnerThemeExample> {
-  var _variant = SpinnerVariant.una;
+  var _variant = UnaSpinnerVariant.una;
 
   @override
   Widget build(BuildContext context) {
@@ -180,12 +180,12 @@ class _SpinnerThemeExampleState extends State<SpinnerThemeExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 24,
       children: [
-        SegmentedControl<SpinnerVariant>(
+        UnaSegmentedControl<UnaSpinnerVariant>(
           value: _variant,
           onChanged: (variant) => setState(() => _variant = variant),
           segments: [
-            for (final variant in SpinnerVariant.values)
-              Segment(value: variant, label: Text(variant.name)),
+            for (final variant in UnaSpinnerVariant.values)
+              UnaSegment(value: variant, label: Text(variant.name)),
           ],
         ),
         SpinnerThemeScope(variant: _variant),
@@ -198,24 +198,24 @@ class _SpinnerThemeExampleState extends State<SpinnerThemeExample> {
 class SpinnerThemeScope extends StatelessWidget {
   const SpinnerThemeScope({super.key, required this.variant});
 
-  final SpinnerVariant variant;
+  final UnaSpinnerVariant variant;
 
   @override
   Widget build(BuildContext context) {
-    // In an app this is `ThemeData(spinnerTheme: ...)`; here it is set for
+    // In an app this is `UnaThemeData(spinnerTheme: ...)`; here it is set for
     // the buttons below only.
-    final ambient = Theme.of(context);
-    return Theme(
+    final ambient = UnaTheme.of(context);
+    return UnaTheme(
       data: _themes[variant]![ambient] ??= ambient.copyWith(
-        spinnerTheme: SpinnerTheme(variant: variant),
+        spinnerTheme: UnaSpinnerTheme(variant: variant),
       ),
       child: Wrap(
         spacing: 12,
         runSpacing: 12,
         alignment: WrapAlignment.center,
         children: [
-          Button(loading: true, onPressed: () {}, child: const Text('Pay')),
-          Button.outline(
+          UnaButton(loading: true, onPressed: () {}, child: const Text('Pay')),
+          UnaButton.outline(
             loading: true,
             onPressed: () {},
             child: const Text('Publishing'),
@@ -228,7 +228,8 @@ class SpinnerThemeScope extends StatelessWidget {
   /// A theme is derived once per variant and ambient theme, not on every
   /// build: `copyWith` derives every component theme again.
   static final _themes = {
-    for (final variant in SpinnerVariant.values) variant: Expando<ThemeData>(),
+    for (final variant in UnaSpinnerVariant.values)
+      variant: Expando<UnaThemeData>(),
   };
 }
 ```

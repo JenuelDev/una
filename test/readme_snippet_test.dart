@@ -1,6 +1,6 @@
 // The Usage snippet from README.md, verbatim apart from main(). Keep the two
 // in sync: the README's snippet once did not compile (it used Material's
-// Scaffold, and ThemeMode was not exported) and nothing noticed.
+// Scaffold, and UnaThemeMode was not exported) and nothing noticed.
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -13,9 +13,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UnaApp(
-      theme: ThemeData(),
-      darkTheme: ThemeData(brightness: Brightness.dark),
-      themeMode: ThemeMode.system,
+      theme: UnaThemeData(),
+      darkTheme: UnaThemeData(brightness: Brightness.dark),
+      themeMode: UnaThemeMode.system,
       home: const HomePage(),
     );
   }
@@ -27,15 +27,15 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Card(
-        style: const CardTheme(width: 320),
+      child: UnaCard(
+        style: const UnaCardTheme(width: 320),
         title: const Text('Create project'),
         description: const Text('Deploy your new project in one click.'),
-        footer: Button(
+        footer: UnaButton(
           onPressed: () {},
           child: const Text('Deploy'),
         ),
-        child: const TextField(placeholder: Text('Name of your project')),
+        child: const UnaTextField(placeholder: Text('Name of your project')),
       ),
     );
   }

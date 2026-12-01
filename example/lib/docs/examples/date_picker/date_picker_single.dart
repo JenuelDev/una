@@ -16,7 +16,7 @@ class _DatePickerSingleExampleState extends State<DatePickerSingleExample> {
 
   @override
   Widget build(BuildContext context) {
-    return DatePicker(
+    return UnaDatePicker(
       value: due,
       onChanged: (value) => setState(() => due = value),
       min: DateTime.now(),

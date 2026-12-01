@@ -6,9 +6,9 @@ class ToastVariantsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void show(ToastVariant variant, String title, [String? description]) {
-      Toaster.of(context).show(
-        Toast(
+    void show(UnaToastVariant variant, String title, [String? description]) {
+      UnaToaster.of(context).show(
+        UnaToast(
           variant: variant,
           title: Text(title),
           description: description == null ? null : Text(description),
@@ -21,30 +21,30 @@ class ToastVariantsExample extends StatelessWidget {
       runSpacing: 8,
       alignment: WrapAlignment.center,
       children: [
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Neutral'),
-          onPressed: () => show(ToastVariant.neutral, 'Link copied'),
+          onPressed: () => show(UnaToastVariant.neutral, 'Link copied'),
         ),
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Success'),
           onPressed: () => show(
-            ToastVariant.success,
+            UnaToastVariant.success,
             'Changes saved',
             'Your profile is up to date.',
           ),
         ),
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Warning'),
           onPressed: () => show(
-            ToastVariant.warning,
+            UnaToastVariant.warning,
             'Storage almost full',
             '2 GB of 50 GB left.',
           ),
         ),
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Destructive'),
           onPressed: () => show(
-            ToastVariant.destructive,
+            UnaToastVariant.destructive,
             'Could not send the message',
             'Check your connection and try again.',
           ),

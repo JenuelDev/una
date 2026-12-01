@@ -2,17 +2,17 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 
-/// {@template Scrollbar}
+/// {@template UnaScrollbar}
 /// shadcn/ui's scrollbar, around any scrollable [child]: a thin thumb in the
 /// border colour that fades in while scrolling.
 ///
 /// Use it to give a `ListView`, `GridView` or `CustomScrollView` the same
-/// scrollbar as [ScrollArea]. The platform's own scrollbar is turned off
+/// scrollbar as [UnaScrollArea]. The platform's own scrollbar is turned off
 /// below it, so there is only one.
 /// {@endtemplate}
-class Scrollbar extends StatelessWidget {
-  /// {@macro Scrollbar}
-  const Scrollbar({
+class UnaScrollbar extends StatelessWidget {
+  /// {@macro UnaScrollbar}
+  const UnaScrollbar({
     super.key,
     required this.child,
     this.controller,
@@ -34,46 +34,46 @@ class Scrollbar extends StatelessWidget {
   /// as for Flutter's own scrollbars.
   final ScrollController? controller;
 
-  /// {@template Scrollbar.thickness}
+  /// {@template UnaScrollbar.thickness}
   /// The thumb's thickness. Defaults to 7: shadcn's `w-2.5` track less its
   /// `p-px` padding and its 1px transparent border.
   /// {@endtemplate}
   final double? thickness;
 
-  /// {@template Scrollbar.crossAxisMargin}
+  /// {@template UnaScrollbar.crossAxisMargin}
   /// The gap between the thumb and the edge of the scrollable. Defaults to 1.
   /// {@endtemplate}
   final double? crossAxisMargin;
 
-  /// {@template Scrollbar.mainAxisMargin}
+  /// {@template UnaScrollbar.mainAxisMargin}
   /// The gap between the thumb and the ends of the track. Defaults to 1.
   /// {@endtemplate}
   final double? mainAxisMargin;
 
-  /// {@template Scrollbar.radius}
+  /// {@template UnaScrollbar.radius}
   /// The thumb's corner radius. Defaults to fully rounded, or square in the
   /// styles with square items.
   /// {@endtemplate}
   final Radius? radius;
 
-  /// {@template Scrollbar.thumbColor}
+  /// {@template UnaScrollbar.thumbColor}
   /// The thumb's colour. Defaults to the scheme's `border`.
   /// {@endtemplate}
   final Color? thumbColor;
 
-  /// {@template Scrollbar.thumbVisibility}
+  /// {@template UnaScrollbar.thumbVisibility}
   /// Whether the thumb stays visible when not scrolling. Defaults to false:
-  /// it fades in while scrolling and out after [Scrollbar.timeToFade], like
+  /// it fades in while scrolling and out after [UnaScrollbar.timeToFade], like
   /// Radix's default `hover` type.
   /// {@endtemplate}
   final bool? thumbVisibility;
 
-  /// {@template Scrollbar.fadeDuration}
+  /// {@template UnaScrollbar.fadeDuration}
   /// How long the thumb takes to fade in and out.
   /// {@endtemplate}
   final Duration? fadeDuration;
 
-  /// {@template Scrollbar.timeToFade}
+  /// {@template UnaScrollbar.timeToFade}
   /// How long the thumb stays after scrolling stops. Defaults to 600ms,
   /// Radix's `scrollHideDelay`.
   /// {@endtemplate}
@@ -86,7 +86,7 @@ class Scrollbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scrollTheme = theme.scrollAreaTheme;
 
     return RawScrollbar(
@@ -116,25 +116,25 @@ class Scrollbar extends StatelessWidget {
   }
 }
 
-/// {@template ScrollArea}
+/// {@template UnaScrollArea}
 /// shadcn/ui's ScrollArea: scrolls [child] along [scrollDirection], with a
-/// [Scrollbar].
+/// [UnaScrollbar].
 ///
 /// [child] is the content, not a scrollable; wrap a `ListView` or other
-/// scrollable in a [Scrollbar] instead.
+/// scrollable in a [UnaScrollbar] instead.
 ///
 /// ```dart
 /// SizedBox(
 ///   height: 200,
-///   child: ScrollArea(
+///   child: UnaScrollArea(
 ///     child: Column(children: [for (final tag in tags) Text(tag)]),
 ///   ),
 /// )
 /// ```
 /// {@endtemplate}
-class ScrollArea extends StatefulWidget {
-  /// {@macro ScrollArea}
-  const ScrollArea({
+class UnaScrollArea extends StatefulWidget {
+  /// {@macro UnaScrollArea}
+  const UnaScrollArea({
     super.key,
     required this.child,
     this.controller,
@@ -162,7 +162,7 @@ class ScrollArea extends StatefulWidget {
   /// The scroll physics.
   final ScrollPhysics? physics;
 
-  /// {@macro Scrollbar.thumbVisibility}
+  /// {@macro UnaScrollbar.thumbVisibility}
   final bool? thumbVisibility;
 
   /// Whether to fade the edges that have more content beyond them, a cue
@@ -177,10 +177,10 @@ class ScrollArea extends StatefulWidget {
   final double edgeShadowExtent;
 
   @override
-  State<ScrollArea> createState() => _ScrollAreaState();
+  State<UnaScrollArea> createState() => _ScrollAreaState();
 }
 
-class _ScrollAreaState extends State<ScrollArea> {
+class _ScrollAreaState extends State<UnaScrollArea> {
   ScrollController? _ownController;
   ScrollController get _controller =>
       widget.controller ?? (_ownController ??= ScrollController());
@@ -210,7 +210,7 @@ class _ScrollAreaState extends State<ScrollArea> {
   }
 
   Widget _edge(BuildContext context, {required bool start}) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final color =
         widget.edgeShadowColor ??
         theme.colorScheme.foreground.withValues(
@@ -244,7 +244,7 @@ class _ScrollAreaState extends State<ScrollArea> {
 
   @override
   Widget build(BuildContext context) {
-    final result = Scrollbar(
+    final result = UnaScrollbar(
       controller: _controller,
       thumbVisibility: widget.thumbVisibility,
       child: SingleChildScrollView(

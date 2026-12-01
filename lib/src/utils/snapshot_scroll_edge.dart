@@ -26,12 +26,12 @@ import 'package:una/src/utils/scroll_edge_profile.dart';
 // The snapshot is taken while the frame's scene is built, not while it is
 // painted: by then everything under the bar has been painted this frame,
 // whichever repaint boundaries were dirty. The page it is taken from is the
-// one a `ScrollEdgeSource` marks — a `Scaffold` marks its body. A bar
-// inside that page (a `SliverAppBar`) keeps itself out of the picture with
+// one a `ScrollEdgeSource` marks — a `UnaScaffold` marks its body. A bar
+// inside that page (a `UnaSliverAppBar`) keeps itself out of the picture with
 // a `ScrollEdgeExclusion`, or its own buttons would be blurred into its
 // edge.
 //
-// Not for an edge inside the page it snapshots (a `SliverAppBar`'s): a
+// Not for an edge inside the page it snapshots (a `UnaSliverAppBar`'s): a
 // snapshot taken while that page is halfway into the scene took its
 // content out of the frames that followed, and an article vanished as its
 // bar collapsed. That edge takes its snapshot after the frame and draws it

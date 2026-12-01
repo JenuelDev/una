@@ -25,7 +25,7 @@ final spinnerDoc = ComponentDoc(
       id: 'spinner_variants',
       title: 'Variants',
       description:
-          '`variant:` picks a look, or use `Spinner.una()`, which is a ring '
+          '`variant:` picks a look, or use `UnaSpinner.una()`, which is a ring '
           'of dots with a wave running round it, each dot growing and '
           'brightening as it passes, then settling. Both read at 16 points '
           'and hold up at any size. Under reduced motion a spinner holds '
@@ -46,10 +46,10 @@ final spinnerDoc = ComponentDoc(
       id: 'spinner_theme',
       title: 'One look for the whole app',
       description:
-          '`SpinnerTheme(variant: ...)` in `ThemeData(spinnerTheme:)` sets '
+          '`UnaSpinnerTheme(variant: ...)` in `UnaThemeData(spinnerTheme:)` sets '
           'the look of every spinner that does not choose one, a button\'s '
           '`loading` spinner and a loading toast\'s among them. '
-          '`SpinnerTheme.duration` sets the pace of one cycle.',
+          '`UnaSpinnerTheme.duration` sets the pace of one cycle.',
       builder: (_) => const SpinnerThemeExample(),
     ),
   ],

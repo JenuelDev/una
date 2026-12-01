@@ -15,7 +15,7 @@ class _PaginationIconsOnlyExampleState
 
   @override
   Widget build(BuildContext context) {
-    return PaginationCompact(
+    return UnaPaginationCompact(
       page: page,
       pageCount: 12,
       onPageChanged: (value) => setState(() => page = value),

@@ -25,21 +25,21 @@ class _SliderValueIndicatorExampleState
         gap: GapSize.xl,
         children: [
           const Gap.lg(),
-          Slider(
+          UnaSlider(
             semanticLabel: 'Volume',
             value: volume,
             max: 100,
-            valueIndicator: SliderValueIndicator.whileDragging,
+            valueIndicator: UnaSliderValueIndicator.whileDragging,
             valueLabel: (value) => '${value.round()}%',
             onChanged: (value) => setState(() => volume = value),
           ),
-          RangeSlider(
+          UnaRangeSlider(
             semanticLabel: 'Price',
             values: price,
             max: 1000,
             divisions: 20,
             showDivisionMarks: false,
-            valueIndicator: SliderValueIndicator.always,
+            valueIndicator: UnaSliderValueIndicator.always,
             valueLabel: (value) => '\$${value.round()}',
             onChanged: (values) => setState(() => price = values),
           ),

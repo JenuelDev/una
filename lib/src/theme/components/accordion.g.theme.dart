@@ -9,10 +9,14 @@ part of 'accordion.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$AccordionTheme {
+mixin _$UnaAccordionTheme {
   bool get canMerge => true;
 
-  static AccordionTheme? lerp(AccordionTheme? a, AccordionTheme? b, double t) {
+  static UnaAccordionTheme? lerp(
+    UnaAccordionTheme? a,
+    UnaAccordionTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$AccordionTheme {
       return t == 0.0 ? a : null;
     }
 
-    return AccordionTheme(
+    return UnaAccordionTheme(
       icon: t < 0.5 ? a.icon : b.icon,
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       underlineTitleOnHover: t < 0.5
@@ -36,16 +40,16 @@ mixin _$AccordionTheme {
     );
   }
 
-  AccordionTheme copyWith({
+  UnaAccordionTheme copyWith({
     Widget? icon,
     EdgeInsetsGeometry? padding,
     bool? underlineTitleOnHover,
     TextStyle? titleStyle,
     bool? maintainState,
   }) {
-    final _this = (this as AccordionTheme);
+    final _this = (this as UnaAccordionTheme);
 
-    return AccordionTheme(
+    return UnaAccordionTheme(
       icon: icon ?? _this.icon,
       padding: padding ?? _this.padding,
       underlineTitleOnHover:
@@ -55,8 +59,8 @@ mixin _$AccordionTheme {
     );
   }
 
-  AccordionTheme merge(AccordionTheme? other) {
-    final _this = (this as AccordionTheme);
+  UnaAccordionTheme merge(UnaAccordionTheme? other) {
+    final _this = (this as UnaAccordionTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -85,8 +89,8 @@ mixin _$AccordionTheme {
       return false;
     }
 
-    final _this = (this as AccordionTheme);
-    final _other = (other as AccordionTheme);
+    final _this = (this as UnaAccordionTheme);
+    final _other = (other as UnaAccordionTheme);
 
     return _other.icon == _this.icon &&
         _other.padding == _this.padding &&
@@ -97,7 +101,7 @@ mixin _$AccordionTheme {
 
   @override
   int get hashCode {
-    final _this = (this as AccordionTheme);
+    final _this = (this as UnaAccordionTheme);
 
     return Object.hash(
       runtimeType,

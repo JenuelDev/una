@@ -9,7 +9,7 @@ import 'package:una/una.dart';
 import 'support.dart' show setUpFonts;
 
 /// The Swipe Actions page as the component library shows it, inside the
-/// docs' `SelectionArea`: a row swipes with a finger and with a mouse, on a
+/// docs' `UnaSelectionArea`: a row swipes with a finger and with a mouse, on a
 /// phone and on a desktop.
 void main() {
   setUpAll(setUpFonts);
@@ -26,7 +26,7 @@ void main() {
         await tester.pumpWidget(
           UnaApp(
             builder: (context, child) => UnaMaterial(child: child!),
-            home: Scaffold(body: ComponentDocPage(doc: swipeActionsDoc)),
+            home: UnaScaffold(body: ComponentDocPage(doc: swipeActionsDoc)),
           ),
         );
         await tester.pump(const Duration(milliseconds: 300));

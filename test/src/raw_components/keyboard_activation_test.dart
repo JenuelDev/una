@@ -22,37 +22,37 @@ void main() {
       onPressed: activate,
       builder: (context, states) => const Text('Row'),
     ),
-    'Button': (activate) => Button(
+    'Button': (activate) => UnaButton(
       onPressed: activate,
       child: const Text('Save'),
     ),
-    'IconButton': (activate) => IconButton(
+    'UnaIconButton': (activate) => UnaIconButton(
       onPressed: activate,
       semanticLabel: 'Add',
       icon: const PhosphorIcon(PhosphorIconsRegular.plus),
     ),
-    'ListTile': (activate) => ListTile(
+    'UnaListTile': (activate) => UnaListTile(
       title: const Text('Account'),
       onTap: activate,
     ),
-    'SwitchListTile': (activate) => SwitchListTile(
+    'UnaSwitchListTile': (activate) => UnaSwitchListTile(
       title: const Text('Read receipts'),
       value: false,
       onChanged: (_) => activate(),
     ),
-    'Chip': (activate) => Chip(
+    'Chip': (activate) => UnaChip(
       label: const Text('Remote'),
       onPressed: activate,
     ),
-    'Checkbox': (activate) => Checkbox(
+    'Checkbox': (activate) => UnaCheckbox(
       value: false,
       onChanged: (_) => activate(),
     ),
-    'Switch': (activate) => Switch(
+    'Switch': (activate) => UnaSwitch(
       value: false,
       onChanged: (_) => activate(),
     ),
-    'Card': (activate) => Card(
+    'Card': (activate) => UnaCard(
       onTap: activate,
       child: const Text('Open'),
     ),
@@ -64,7 +64,7 @@ void main() {
         var activations = 0;
         await tester.pumpWidget(
           UnaApp(
-            home: Scaffold(
+            home: UnaScaffold(
               // Scrollable: on the web Space scrolls unless something
               // takes it first.
               body: ListView(
@@ -106,7 +106,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       UnaApp(
-        home: Scaffold(
+        home: UnaScaffold(
           body: ListView(
             controller: controller,
             children: [

@@ -6,20 +6,20 @@ import 'package:una/src/components/chart_data.dart';
 /// round ticks, gridlines and a tooltip.
 ///
 /// ```dart
-/// LineChart(
+/// UnaLineChart(
 ///   labels: const ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
 ///   series: const [
-///     ChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-///     ChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
+///     UnaChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+///     UnaChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
 ///   ],
 ///   area: true,
 /// )
 /// ```
 ///
 /// Each series takes the next colour of the theme's chart palette
-/// (`ColorScheme.chart1`…`chart5`) unless it names its own. The lines are
+/// (`UnaColorScheme.chart1`…`chart5`) unless it names its own. The lines are
 /// smooth curves that never overshoot a point unless [interpolation] says
-/// otherwise ([LineInterpolation.monotone], the default); [area] fills
+/// otherwise ([UnaLineInterpolation.monotone], the default); [area] fills
 /// under each line with its colour, fading to nothing at the baseline.
 ///
 /// Hovering, touching or dragging across the chart shows a tooltip with the
@@ -34,15 +34,15 @@ import 'package:una/src/components/chart_data.dart';
 ///
 /// The chart fills the width it is given, which must be bounded. Its
 /// height is the one it is held to (a `SizedBox`, an `Expanded`), and
-/// `ChartTheme.height` (240) where it is free to choose. In a
+/// `UnaChartTheme.height` (240) where it is free to choose. In a
 /// right-to-left reading direction the x axis runs from the right.
-class LineChart extends StatelessWidget {
+class UnaLineChart extends StatelessWidget {
   /// Creates a line chart of [series] over [labels], or over [xValues].
-  const LineChart({
+  const UnaLineChart({
     required this.series,
     this.labels,
     this.xValues,
-    this.interpolation = LineInterpolation.monotone,
+    this.interpolation = UnaLineInterpolation.monotone,
     this.area = false,
     this.dots = false,
     this.valueFormatter,
@@ -62,7 +62,7 @@ class LineChart extends StatelessWidget {
 
   /// The series, each with a value per x position. The first is drawn on
   /// top.
-  final List<ChartSeries> series;
+  final List<UnaChartSeries> series;
 
   /// A label per x position, evenly spaced: months, days, names.
   final List<String>? labels;
@@ -74,7 +74,7 @@ class LineChart extends StatelessWidget {
 
   /// How each line joins its points. A smooth curve that never overshoots
   /// by default.
-  final LineInterpolation interpolation;
+  final UnaLineInterpolation interpolation;
 
   /// Whether each line fills the area under it, in its colour fading to
   /// nothing at the baseline.
@@ -85,14 +85,14 @@ class LineChart extends StatelessWidget {
 
   /// Writes a value for the tooltip and assistive technology (a currency,
   /// a unit). Defaults to the locale's number format, to two decimals.
-  final ChartValueFormatter? valueFormatter;
+  final UnaChartValueFormatter? valueFormatter;
 
   /// Writes a tick of the y axis. Defaults to as many decimals as the
   /// ticks' step has, compact (`12K`) for large numbers.
-  final ChartValueFormatter? tickFormatter;
+  final UnaChartValueFormatter? tickFormatter;
 
   /// Writes an x value, for a chart over [xValues].
-  final ChartValueFormatter? xFormatter;
+  final UnaChartValueFormatter? xFormatter;
 
   /// The bottom of the y axis. Defaults to zero, or the round number below
   /// the lowest value when that is negative.
@@ -119,7 +119,7 @@ class LineChart extends StatelessWidget {
   Widget build(BuildContext context) {
     return CartesianChart(
       kind: CartesianKind.line,
-      name: 'LineChart',
+      name: 'UnaLineChart',
       series: series,
       labels: labels,
       xValues: xValues,

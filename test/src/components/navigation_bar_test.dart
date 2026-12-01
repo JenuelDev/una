@@ -13,7 +13,7 @@ import '../../decoration_finders.dart';
 import '../../una_harness.dart';
 
 /// Icons are told apart by key: `home` / `home-selected`, and so on.
-List<NavigationDestination> destinations(
+List<UnaNavigationDestination> destinations(
   int count, {
   Map<int, int> badgeCounts = const {},
   Set<int> dots = const {},
@@ -21,7 +21,7 @@ List<NavigationDestination> destinations(
   const names = ['Home', 'Jobs', 'Chat', 'Me', 'More', 'Six'];
   return [
     for (var i = 0; i < count; i++)
-      NavigationDestination(
+      UnaNavigationDestination(
         icon: Icon(PhosphorIconsRegular.house, key: Key('${names[i]}-icon')),
         selectedIcon: Icon(
           PhosphorIconsFill.house,
@@ -36,8 +36,8 @@ List<NavigationDestination> destinations(
 
 /// The badges that show: every destination carries one, hidden until it has
 /// something to say, so that it can pop in.
-Iterable<IndicatorBadge> shownBadges(WidgetTester tester) => tester
-    .widgetList<IndicatorBadge>(find.byType(IndicatorBadge))
+Iterable<UnaIndicatorBadge> shownBadges(WidgetTester tester) => tester
+    .widgetList<UnaIndicatorBadge>(find.byType(UnaIndicatorBadge))
     .where((badge) => badge.visible);
 
 /// The travelling selection indicator of the bar of type [bar].
@@ -52,10 +52,10 @@ RenderMovingIndicator movingIndicator(WidgetTester tester, Type bar) =>
     );
 
 void main() {
-  group('NavigationBarTheme', () {
+  group('UnaNavigationBarTheme', () {
     test('is fed by the style and the scheme', () {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
+        final theme = UnaThemeData(brightness: brightness);
         final nav = theme.navigationBarTheme;
         final s = theme.colorScheme;
         expect(nav.itemWidth, 88);
@@ -75,7 +75,7 @@ void main() {
     });
   });
 
-  group('NavigationBar', () {
+  group('UnaNavigationBar', () {
     Widget bar({
       int count = 4,
       int? selectedIndex = 0,
@@ -85,7 +85,7 @@ void main() {
       Set<int> dots = const {},
     }) {
       return Center(
-        child: NavigationBar(
+        child: UnaNavigationBar(
           destinations: destinations(
             count,
             badgeCounts: badgeCounts,
@@ -100,7 +100,7 @@ void main() {
 
     Finder item(int i) => find
         .descendant(
-          of: find.byType(NavigationBar),
+          of: find.byType(UnaNavigationBar),
           matching: find.byType(Pressable),
         )
         .at(i);
@@ -109,7 +109,7 @@ void main() {
     /// coordinates, or null when there is none. The line is one shape, drawn
     /// by the bar, that travels between the destinations.
     Rect? indicator(WidgetTester tester) {
-      final render = movingIndicator(tester, NavigationBar);
+      final render = movingIndicator(tester, UnaNavigationBar);
       final rect = render.indicatorRect;
       if (rect == null) return null;
       return MatrixUtils.transformRect(render.getTransformTo(null), rect);
@@ -149,11 +149,11 @@ void main() {
     ) async {
       for (final formFactor in FormFactor.values) {
         await pumpUna(tester, bar(), formFactor: formFactor);
-        final theme = themeOf(tester, find.byType(NavigationBar));
+        final theme = themeOf(tester, find.byType(UnaNavigationBar));
         final height = formFactor == FormFactor.mobile ? 44.0 : 64.0;
         expect(theme.appBarTheme.height, height);
         expect(
-          tester.getSize(find.byType(NavigationBar)),
+          tester.getSize(find.byType(UnaNavigationBar)),
           Size(88 * 4, height),
         );
         for (var i = 0; i < 4; i++) {
@@ -164,7 +164,7 @@ void main() {
 
     testWidgets('height overrides the app bar height', (tester) async {
       await pumpUna(tester, bar(height: 48));
-      expect(tester.getSize(find.byType(NavigationBar)).height, 48);
+      expect(tester.getSize(find.byType(UnaNavigationBar)).height, 48);
     });
 
     testWidgets('lays the destinations out in reading order', (tester) async {
@@ -201,10 +201,10 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: NavigationBar(
+          child: UnaNavigationBar(
             selectedIndex: 0,
             destinations: [
-              NavigationDestination(
+              UnaNavigationDestination(
                 icon: Icon(PhosphorIconsRegular.house),
                 label: 'Notifications and more',
               ),
@@ -261,9 +261,9 @@ void main() {
         await pumpUna(
           tester,
           bar(selectedIndex: 1, onDestinationSelected: (_) {}),
-          theme: ThemeData(brightness: brightness),
+          theme: UnaThemeData(brightness: brightness),
         );
-        final s = themeOf(tester, find.byType(NavigationBar)).colorScheme;
+        final s = themeOf(tester, find.byType(UnaNavigationBar)).colorScheme;
 
         expect(find.byKey(const Key('Jobs-selected')), findsOneWidget);
         expect(find.byKey(const Key('Jobs-icon')), findsNothing);
@@ -299,10 +299,10 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: NavigationBar(
+          child: UnaNavigationBar(
             selectedIndex: 0,
             destinations: [
-              NavigationDestination(
+              UnaNavigationDestination(
                 icon: Icon(PhosphorIconsRegular.house, key: Key('only')),
                 label: 'Home',
               ),
@@ -318,7 +318,7 @@ void main() {
     ) async {
       useTraditionalHighlights();
       await pumpUna(tester, bar(onDestinationSelected: (_) {}));
-      final s = themeOf(tester, find.byType(NavigationBar)).colorScheme;
+      final s = themeOf(tester, find.byType(UnaNavigationBar)).colorScheme;
 
       final gesture = await hoverAt(tester, tester.getCenter(item(2)));
       // The colours fade.
@@ -343,7 +343,7 @@ void main() {
             bar(selectedIndex: selected),
             textDirection: direction,
           );
-          final theme = themeOf(tester, find.byType(NavigationBar));
+          final theme = themeOf(tester, find.byType(UnaNavigationBar));
           final cell = tester.getRect(item(selected));
           final line = indicator(tester)!;
           // Inset 12 from each side of the cell, 3 tall.
@@ -373,22 +373,22 @@ void main() {
         tester,
         Align(
           alignment: Alignment.topCenter,
-          child: AppBar(
+          child: UnaAppBar(
             primary: false,
-            middle: NavigationBar(
+            middle: UnaNavigationBar(
               selectedIndex: 1,
               destinations: destinations(4),
             ),
           ),
         ),
       );
-      final appBar = tester.getRect(find.byType(AppBar));
+      final appBar = tester.getRect(find.byType(UnaAppBar));
       final line = indicator(tester)!;
       expect(line.bottom, closeTo(appBar.bottom, .1));
       expect(line.top, closeTo(appBar.bottom - 3, .1));
       // The navigation bar is centred in the app bar.
       expect(
-        tester.getCenter(find.byType(NavigationBar)).dx,
+        tester.getCenter(find.byType(UnaNavigationBar)).dx,
         closeTo(appBar.center.dx, .5),
       );
     });
@@ -425,7 +425,7 @@ void main() {
       expect(badge.count, isNull);
       expect(
         find.descendant(
-          of: find.byType(IndicatorBadge),
+          of: find.byType(UnaIndicatorBadge),
           matching: find.byType(Text),
         ),
         findsNothing,
@@ -493,8 +493,8 @@ void main() {
       await pumpUna(
         tester,
         bar(),
-        theme: ThemeData(
-          navigationBarTheme: const NavigationBarTheme(
+        theme: UnaThemeData(
+          navigationBarTheme: const UnaNavigationBarTheme(
             itemWidth: 60,
             iconSize: 18,
             selectedIconColor: colour,
@@ -517,10 +517,10 @@ void main() {
     });
   });
 
-  group('BottomNavigationBarTheme', () {
+  group('UnaBottomNavigationBarTheme', () {
     test('is a floating glass pill in the una style', () {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(
+        final theme = UnaThemeData(
           brightness: brightness,
           formFactor: FormFactor.mobile,
         );
@@ -581,8 +581,10 @@ void main() {
     Color over(Color color, Color backdrop) =>
         Color.alphaBlend(color, backdrop);
 
-    ThemeData dark() =>
-        ThemeData(brightness: Brightness.dark, formFactor: FormFactor.mobile);
+    UnaThemeData dark() => UnaThemeData(
+      brightness: Brightness.dark,
+      formFactor: FormFactor.mobile,
+    );
 
     test('is told from the page and from a card by its fill and its rim', () {
       final theme = dark();
@@ -674,7 +676,7 @@ void main() {
 
     test('it is never thicker than the other bars, and solid when they '
         'are', () {
-      ThemeData withBars(double opacity) => ThemeData(
+      UnaThemeData withBars(double opacity) => UnaThemeData(
         brightness: Brightness.dark,
         formFactor: FormFactor.mobile,
         style: StyleTokens.fluid.copyWith(
@@ -699,7 +701,7 @@ void main() {
     });
 
     test('the light bar and the shadcn styles are as they were', () {
-      final light = ThemeData(formFactor: FormFactor.mobile);
+      final light = UnaThemeData(formFactor: FormFactor.mobile);
       final bar = light.bottomNavigationBarTheme;
       expect(
         bar.backgroundColor,
@@ -713,7 +715,7 @@ void main() {
         StyleTokens.sharp,
       ]) {
         for (final brightness in Brightness.values) {
-          final theme = ThemeData(
+          final theme = UnaThemeData(
             style: style,
             brightness: brightness,
             formFactor: FormFactor.mobile,
@@ -750,7 +752,7 @@ void main() {
               color: page,
               child: Align(
                 alignment: Alignment.bottomCenter,
-                child: BottomNavigationBar(
+                child: UnaBottomNavigationBar(
                   selectedIndex: 0,
                   onDestinationSelected: (_) {},
                   destinations: destinations(4),
@@ -763,7 +765,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       final pill = tester.getRect(
         find.descendant(
-          of: find.byType(BottomNavigationBar),
+          of: find.byType(UnaBottomNavigationBar),
           matching: find.byType(ClipRRect),
         ),
       );
@@ -816,12 +818,12 @@ void main() {
     });
   });
 
-  group('BottomNavigationBar', () {
+  group('UnaBottomNavigationBar', () {
     Widget bar({
       int count = 4,
       int? selectedIndex = 0,
       ValueChanged<int>? onDestinationSelected,
-      NavigationAction? action,
+      UnaNavigationAction? action,
       bool? floating,
       bool? showLabels,
       Map<int, int> badgeCounts = const {},
@@ -831,7 +833,7 @@ void main() {
         data: MediaQueryData(padding: EdgeInsets.only(bottom: bottomInset)),
         child: Align(
           alignment: Alignment.bottomCenter,
-          child: BottomNavigationBar(
+          child: UnaBottomNavigationBar(
             destinations: destinations(count, badgeCounts: badgeCounts),
             selectedIndex: selectedIndex,
             onDestinationSelected: onDestinationSelected,
@@ -885,14 +887,14 @@ void main() {
         'one: tabs as wide as the longest label needs', (tester) async {
       Widget labelled(List<String> labels) => Align(
         alignment: Alignment.bottomCenter,
-        child: BottomNavigationBar(
+        child: UnaBottomNavigationBar(
           selectedIndex: 1,
           onDestinationSelected: (_) {},
           showLabels: true,
           floating: true,
           destinations: [
             for (final (i, label) in labels.indexed)
-              NavigationDestination(
+              UnaNavigationDestination(
                 icon: Icon(PhosphorIconsRegular.house, key: Key('icon-$i')),
                 label: label,
               ),
@@ -902,8 +904,8 @@ void main() {
       // Short: the test font's letters are as wide as they are tall.
       const labels = ['Go', 'Places', 'Me'];
       await pumpUna(tester, labelled(labels), formFactor: FormFactor.mobile);
-      final context = tester.element(find.byType(BottomNavigationBar));
-      final theme = Theme.of(context);
+      final context = tester.element(find.byType(UnaBottomNavigationBar));
+      final theme = UnaTheme.of(context);
       final bar = theme.bottomNavigationBarTheme;
       final padding = bar.padding!.resolve(TextDirection.ltr);
       final width = LiquidGlassTabBar.tabWidthFor(
@@ -915,7 +917,7 @@ void main() {
         labelStyle: bar.labelStyle ?? theme.textTheme.caption,
       );
       final items = find.descendant(
-        of: find.byType(BottomNavigationBar),
+        of: find.byType(UnaBottomNavigationBar),
         matching: find.byType(Pressable),
       );
       expect(items, findsNWidgets(3));
@@ -955,21 +957,22 @@ void main() {
       expect(item.bottom, greaterThan(scaled.bottom));
     });
 
-    NavigationAction action([VoidCallback? onPressed]) => NavigationAction(
-      icon: const Icon(PhosphorIconsRegular.plus, key: Key('action-icon')),
-      label: 'Create post',
-      onPressed: onPressed ?? () {},
-    );
+    UnaNavigationAction action([VoidCallback? onPressed]) =>
+        UnaNavigationAction(
+          icon: const Icon(PhosphorIconsRegular.plus, key: Key('action-icon')),
+          label: 'Create post',
+          onPressed: onPressed ?? () {},
+        );
 
     Finder items() => find.descendant(
-      of: find.byType(BottomNavigationBar),
+      of: find.byType(UnaBottomNavigationBar),
       matching: find.byType(Pressable),
     );
 
     /// The bar's own surface: the pill, or the full-width strip.
     Finder surface() => find
         .descendant(
-          of: find.byType(BottomNavigationBar),
+          of: find.byType(UnaBottomNavigationBar),
           matching: find.byWidgetPredicate(
             (w) => w is Container && w is! AnimatedContainer,
           ),
@@ -1053,7 +1056,7 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, bar(), formFactor: FormFactor.mobile);
-      final theme = themeOf(tester, find.byType(BottomNavigationBar));
+      final theme = themeOf(tester, find.byType(UnaBottomNavigationBar));
       final decoration =
           tester.widget<Container>(surface()).decoration! as BoxDecoration;
 
@@ -1068,7 +1071,7 @@ void main() {
       final shadow = tester.widget<DecoratedBox>(
         find
             .descendant(
-              of: find.byType(BottomNavigationBar),
+              of: find.byType(UnaBottomNavigationBar),
               matching: find.byWidgetPredicate(
                 (w) => w is DecoratedBox && w.decoration is ShadowDecoration,
               ),
@@ -1085,7 +1088,7 @@ void main() {
       await pumpUna(tester, bar(), formFactor: FormFactor.mobile);
       final filter = tester.widget<BackdropFilter>(
         find.descendant(
-          of: find.byType(BottomNavigationBar),
+          of: find.byType(UnaBottomNavigationBar),
           matching: find.byType(BackdropFilter),
         ),
       );
@@ -1099,7 +1102,7 @@ void main() {
         tester,
         bar(),
         formFactor: FormFactor.mobile,
-        theme: ThemeData(
+        theme: UnaThemeData(
           style: StyleTokens.crisp,
           colorScheme: const GraphiteColorScheme.light(),
         ),
@@ -1116,10 +1119,10 @@ void main() {
             data: MediaQueryData(padding: EdgeInsets.only(bottom: bottomInset)),
             child: Builder(
               builder: (context) {
-                reported = BottomNavigationBar.heightOf(context);
+                reported = UnaBottomNavigationBar.heightOf(context);
                 return Align(
                   alignment: Alignment.bottomCenter,
-                  child: BottomNavigationBar(
+                  child: UnaBottomNavigationBar(
                     destinations: destinations(4),
                     selectedIndex: 0,
                   ),
@@ -1132,7 +1135,7 @@ void main() {
         // 52 + 12 of padding + 2 of outline + 22 of margin, plus the inset.
         expect(reported, 88 + bottomInset);
         expect(
-          tester.getSize(find.byType(BottomNavigationBar)).height,
+          tester.getSize(find.byType(UnaBottomNavigationBar)).height,
           reported,
         );
       }
@@ -1147,10 +1150,10 @@ void main() {
             data: MediaQueryData(padding: EdgeInsets.only(bottom: bottomInset)),
             child: Builder(
               builder: (context) {
-                reported = BottomNavigationBar.heightOf(context);
+                reported = UnaBottomNavigationBar.heightOf(context);
                 return Align(
                   alignment: Alignment.bottomCenter,
-                  child: BottomNavigationBar(
+                  child: UnaBottomNavigationBar(
                     destinations: destinations(4),
                     selectedIndex: 0,
                   ),
@@ -1159,14 +1162,14 @@ void main() {
             ),
           ),
           formFactor: FormFactor.mobile,
-          theme: ThemeData(
-            bottomNavigationBarTheme: const BottomNavigationBarTheme(
+          theme: UnaThemeData(
+            bottomNavigationBarTheme: const UnaBottomNavigationBarTheme(
               floating: false,
             ),
           ),
         );
         expect(
-          tester.getSize(find.byType(BottomNavigationBar)).height,
+          tester.getSize(find.byType(UnaBottomNavigationBar)).height,
           reported,
           reason: 'inset $bottomInset',
         );
@@ -1180,8 +1183,8 @@ void main() {
         bar(floating: false, bottomInset: 34),
         formFactor: FormFactor.mobile,
       );
-      final theme = themeOf(tester, find.byType(BottomNavigationBar));
-      final strip = tester.getRect(find.byType(BottomNavigationBar));
+      final theme = themeOf(tester, find.byType(UnaBottomNavigationBar));
+      final strip = tester.getRect(find.byType(UnaBottomNavigationBar));
       expect(strip.width, 390);
       expect(strip.bottom, 844);
       // Items, padding, a top hairline and the inset inside the strip.
@@ -1202,7 +1205,7 @@ void main() {
       // A docked bar casts no floating shadow.
       expect(
         find.descendant(
-          of: find.byType(BottomNavigationBar),
+          of: find.byType(UnaBottomNavigationBar),
           matching: find.byWidgetPredicate(
             (w) => w is DecoratedBox && w.decoration is ShadowDecoration,
           ),
@@ -1265,9 +1268,12 @@ void main() {
           tester,
           bar(selectedIndex: 1, onDestinationSelected: (_) {}),
           formFactor: FormFactor.mobile,
-          theme: ThemeData(brightness: brightness),
+          theme: UnaThemeData(brightness: brightness),
         );
-        final s = themeOf(tester, find.byType(BottomNavigationBar)).colorScheme;
+        final s = themeOf(
+          tester,
+          find.byType(UnaBottomNavigationBar),
+        ).colorScheme;
 
         expect(find.byKey(const Key('Jobs-selected')), findsOneWidget);
         expect(find.byKey(const Key('Jobs-icon')), findsNothing);
@@ -1320,7 +1326,7 @@ void main() {
 
     testWidgets('floating items are pills', (tester) async {
       await pumpUna(tester, bar(), formFactor: FormFactor.mobile);
-      final theme = themeOf(tester, find.byType(BottomNavigationBar));
+      final theme = themeOf(tester, find.byType(UnaBottomNavigationBar));
       expect(itemBox(tester, 0).borderRadius, theme.radii.full);
     });
 
@@ -1365,7 +1371,10 @@ void main() {
         ),
         formFactor: FormFactor.mobile,
       );
-      final s = themeOf(tester, find.byType(BottomNavigationBar)).colorScheme;
+      final s = themeOf(
+        tester,
+        find.byType(UnaBottomNavigationBar),
+      ).colorScheme;
 
       // The action is the third pressable of five.
       expect(items(), findsNWidgets(5));
@@ -1390,7 +1399,7 @@ void main() {
       await pumpUna(
         tester,
         bar(
-          action: const NavigationAction(
+          action: const UnaNavigationAction(
             icon: Icon(PhosphorIconsRegular.plus),
             label: 'Create post',
             onPressed: null,
@@ -1462,19 +1471,19 @@ void main() {
           data: const MediaQueryData(),
           child: Align(
             alignment: Alignment.bottomCenter,
-            child: BottomNavigationBar(
+            child: UnaBottomNavigationBar(
               selectedIndex: 0,
               onDestinationSelected: (_) {},
               action: action(),
               destinations: [
                 ...destinations(3, badgeCounts: const {1: 4, 2: 0}),
                 // A dot says "something new", not how much.
-                const NavigationDestination(
+                const UnaNavigationDestination(
                   icon: Icon(PhosphorIconsRegular.bell),
                   label: 'Alerts',
                   showBadge: true,
                 ),
-                const NavigationDestination(
+                const UnaNavigationDestination(
                   icon: Icon(PhosphorIconsRegular.chatCircleDots),
                   label: 'Inbox',
                   badgeCount: 300,
@@ -1525,7 +1534,7 @@ void main() {
       expect(rings.map((r) => r.visible), [true, false, false, false, false]);
       // The pill clips for its backdrop blur; an outside ring would be cut.
       expect(rings.every((r) => r.inset), isTrue);
-      final theme = themeOf(tester, find.byType(BottomNavigationBar));
+      final theme = themeOf(tester, find.byType(UnaBottomNavigationBar));
       expect(rings.every((r) => r.borderRadius == theme.radii.full), isTrue);
     });
 
@@ -1552,7 +1561,7 @@ void main() {
         surfaceSize: const Size(320, 568),
       );
       expect(tester.takeException(), isNull);
-      final theme = themeOf(tester, find.byType(BottomNavigationBar));
+      final theme = themeOf(tester, find.byType(UnaBottomNavigationBar));
       final themed = theme.bottomNavigationBarTheme.itemWidth!;
       expect(themed, 52);
 
@@ -1584,7 +1593,7 @@ void main() {
       expect(tester.takeException(), isNull);
       final themed = themeOf(
         tester,
-        find.byType(BottomNavigationBar),
+        find.byType(UnaBottomNavigationBar),
       ).bottomNavigationBarTheme.itemWidth!;
       expect(items(), findsNWidgets(6));
       for (var i = 0; i < 6; i++) {
@@ -1612,8 +1621,8 @@ void main() {
         tester,
         bar(),
         formFactor: FormFactor.mobile,
-        theme: ThemeData(
-          bottomNavigationBarTheme: const BottomNavigationBarTheme(
+        theme: UnaThemeData(
+          bottomNavigationBarTheme: const UnaBottomNavigationBarTheme(
             itemWidth: 60,
             itemHeight: 40,
             iconSize: 20,

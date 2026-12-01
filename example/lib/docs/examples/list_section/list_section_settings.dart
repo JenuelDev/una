@@ -31,24 +31,24 @@ class _ListSectionSettingsExampleState
   Widget build(BuildContext context) {
     // A style may set its overlines in capitals; the header is the caller's
     // text, so the caller applies the case.
-    final overline = Theme.of(context).style.overline;
+    final overline = UnaTheme.of(context).style.overline;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       child: UnaColumn(
         gap: GapSize.lg,
         mainAxisSize: MainAxisSize.min,
         children: [
-          ListSection(
+          UnaListSection(
             header: Text(overline.applyCase('Notifications')),
             footer: const Text('Mentions and replies are always delivered.'),
             children: [
-              SwitchListTile(
+              UnaSwitchListTile(
                 secondary: const PhosphorIcon(PhosphorIconsRegular.bell),
                 title: const Text('Push notifications'),
                 value: push,
                 onChanged: (value) => setState(() => push = value),
               ),
-              SwitchListTile(
+              UnaSwitchListTile(
                 secondary: const PhosphorIcon(
                   PhosphorIconsRegular.envelopeSimple,
                 ),
@@ -57,7 +57,7 @@ class _ListSectionSettingsExampleState
                 value: digest,
                 onChanged: (value) => setState(() => digest = value),
               ),
-              ListTile(
+              UnaListTile(
                 leading: const PhosphorIcon(PhosphorIconsRegular.speakerHigh),
                 title: const Text('Sound'),
                 value: const Text('Chime'),
@@ -69,20 +69,20 @@ class _ListSectionSettingsExampleState
           UnaRadioGroup<_Audience>(
             value: audience,
             onChanged: (value) => setState(() => audience = value),
-            child: ListSection(
+            child: UnaListSection(
               header: Text(overline.applyCase('Who can message you')),
               children: [
                 for (final option in _Audience.values)
-                  RadioListTile<_Audience>(
+                  UnaRadioListTile<_Audience>(
                     title: Text(option.label),
                     value: option,
                   ),
               ],
             ),
           ),
-          ListSection(
+          UnaListSection(
             children: [
-              ListTile(
+              UnaListTile(
                 leading: const PhosphorIcon(PhosphorIconsRegular.signOut),
                 title: const Text('Sign out'),
                 destructive: true,

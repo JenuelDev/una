@@ -31,9 +31,9 @@ class _FloatingActionButtonExtendedExampleState
   Widget build(BuildContext context) {
     return PhoneFrame(
       height: 460,
-      child: Scaffold(
-        appBar: const AppBar(title: Text('Inbox')),
-        floatingActionButton: FloatingActionButton(
+      child: UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Inbox')),
+        floatingActionButton: UnaFloatingActionButton(
           icon: const PhosphorIcon(PhosphorIconsRegular.pencilSimple),
           label: const Text('Compose'),
           extended: _extended,
@@ -44,7 +44,7 @@ class _FloatingActionButtonExtendedExampleState
           child: ListView(
             children: [
               for (var i = 1; i <= 24; i++)
-                ListTile(
+                UnaListTile(
                   title: Text('Message $i'),
                   subtitle: const Text('Scroll down, then back up'),
                 ),

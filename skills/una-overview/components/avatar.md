@@ -19,12 +19,12 @@ class AvatarDefaultExample extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 8,
       children: [
-        Avatar(
+        UnaAvatar(
           'https://avatars.githubusercontent.com/u/124599?v=4',
           fallback: Text('CN'),
         ),
         // The fallback shows while loading, or if the image fails.
-        Avatar('', fallback: Text('AB')),
+        UnaAvatar('', fallback: Text('AB')),
       ],
     );
   }

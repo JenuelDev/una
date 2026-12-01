@@ -50,7 +50,7 @@ const double _desktopSheetMaxWidth = 640;
 const double _flingVelocity = 700;
 
 /// How much of the page stays visible past the safe area above a sheet at
-/// [SheetDetent.large], and the least of it that does.
+/// [UnaSheetDetent.large], and the least of it that does.
 const double _largeGap = 12;
 const double _largeMinStrip = 40;
 
@@ -59,18 +59,18 @@ const double _largeMinStrip = 40;
 const double _handleExtent = 20;
 const double _handlePaddingCut = 12;
 
-/// Shows a [Sheet] over the page as a modal route: a barrier behind it, the
+/// Shows a [UnaSheet] over the page as a modal route: a barrier behind it, the
 /// focus held inside it, and Escape, the system back button and — when it
 /// is [dismissible] — a tap on the barrier or a drag closing it.
 ///
-/// [builder] returns the [Sheet] (it may wrap it, in a provider say). The
+/// [builder] returns the [UnaSheet] (it may wrap it, in a provider say). The
 /// sheet comes from [side]: the theme's by default, and then the bottom.
-/// [SheetSide.start] and [SheetSide.end] follow the text direction.
+/// [UnaSheetSide.start] and [UnaSheetSide.end] follow the text direction.
 ///
 /// ```dart
-/// final choice = await showSheet<String>(
+/// final choice = await showUnaSheet<String>(
 ///   context: context,
-///   builder: (context) => Sheet(
+///   builder: (context) => UnaSheet(
 ///     title: const Text('Share'),
 ///     child: ShareTargets(
 ///       onSelected: (target) => Navigator.of(context).pop(target),
@@ -80,12 +80,12 @@ const double _handlePaddingCut = 12;
 /// ```
 ///
 /// The future completes with the value the route was popped with. The
-/// barrier defaults to the dialog's: `DialogTheme.barrierColor` and
+/// barrier defaults to the dialog's: `UnaDialogTheme.barrierColor` and
 /// `barrierBlurSigma`.
-Future<T?> showSheet<T>({
+Future<T?> showUnaSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
-  SheetSide? side,
+  UnaSheetSide? side,
   bool dismissible = true,
   Color? barrierColor,
   double? barrierBlurSigma,
@@ -93,12 +93,12 @@ Future<T?> showSheet<T>({
   bool useRootNavigator = false,
   RouteSettings? routeSettings,
 }) {
-  final theme = Theme.of(context, listen: false);
+  final theme = UnaTheme.of(context, listen: false);
   final motion = Motion.of(context);
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
   // Resolved here, where the sheet is asked for: the route is built under
   // the navigator, which need not share the opener's text direction.
-  final effectiveSide = (side ?? theme.sheetTheme.side ?? SheetSide.bottom)
+  final effectiveSide = (side ?? theme.sheetTheme.side ?? UnaSheetSide.bottom)
       .resolve(Directionality.of(context));
 
   late final _SheetRoute<T> route;
@@ -137,11 +137,11 @@ Future<T?> showSheet<T>({
 /// The route of a modal sheet.
 ///
 /// Its animation is the sheet's *presence*: 1 when the sheet is all there,
-/// 0 when it is gone. The route does not move the sheet — the [Sheet] reads
+/// 0 when it is gone. The route does not move the sheet — the [UnaSheet] reads
 /// the animation and places itself — but the barrier fades and the blur
 /// behind it grows with it, which is why a drag that dismisses the sheet
 /// drives this controller rather than an offset of the sheet's own.
-class _SheetRoute<T> extends DialogRoute<T> {
+class _SheetRoute<T> extends UnaDialogRoute<T> {
   _SheetRoute({
     required super.pageBuilder,
     super.barrierDismissible,
@@ -179,7 +179,7 @@ class _SheetRoute<T> extends DialogRoute<T> {
   }
 }
 
-/// Tells a [Sheet] which route presents it, and from which side.
+/// Tells a [UnaSheet] which route presents it, and from which side.
 ///
 /// A sheet takes the scope for itself and hides it from its content, so a
 /// second sheet placed inside the first one is an inline sheet.
@@ -191,7 +191,7 @@ class _SheetScope extends InheritedWidget {
   });
 
   final _SheetRoute<Object?>? route;
-  final SheetSide? side;
+  final UnaSheetSide? side;
 
   static _SheetScope? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_SheetScope>();
@@ -207,7 +207,7 @@ class _SheetScope extends InheritedWidget {
 class _SheetInsets extends StatelessWidget {
   const _SheetInsets({required this.side, required this.child});
 
-  final SheetSide side;
+  final UnaSheetSide side;
   final Widget child;
 
   @override
@@ -226,8 +226,8 @@ class _SheetInsets extends StatelessWidget {
   }
 }
 
-/// The edge of the page a [Sheet] is attached to.
-enum SheetSide {
+/// The edge of the page a [UnaSheet] is attached to.
+enum UnaSheetSide {
   /// The top edge.
   top,
 
@@ -248,40 +248,41 @@ enum SheetSide {
   end;
 
   /// Whether the sheet moves along the vertical axis: [top] and [bottom].
-  bool get isVertical => this == SheetSide.top || this == SheetSide.bottom;
+  bool get isVertical =>
+      this == UnaSheetSide.top || this == UnaSheetSide.bottom;
 
   /// This side with [start] and [end] turned into [left] or [right] for
   /// [direction]. The other four are returned as they are.
-  SheetSide resolve(TextDirection direction) => switch (this) {
-    SheetSide.start =>
-      direction == TextDirection.ltr ? SheetSide.left : SheetSide.right,
-    SheetSide.end =>
-      direction == TextDirection.ltr ? SheetSide.right : SheetSide.left,
+  UnaSheetSide resolve(TextDirection direction) => switch (this) {
+    UnaSheetSide.start =>
+      direction == TextDirection.ltr ? UnaSheetSide.left : UnaSheetSide.right,
+    UnaSheetSide.end =>
+      direction == TextDirection.ltr ? UnaSheetSide.right : UnaSheetSide.left,
     _ => this,
   };
 }
 
 enum _DetentKind { content, fraction, height, large }
 
-/// A size a [Sheet] comes to rest at, measured along the axis it moves on:
+/// A size a [UnaSheet] comes to rest at, measured along the axis it moves on:
 /// its height for a sheet from the top or bottom, its width for one from a
 /// side.
 ///
 /// A sheet with several detents can be dragged, flung or sent between them
-/// (`SheetController.animateTo`). With one — [content], the default — it is
+/// (`UnaSheetController.animateTo`). With one — [content], the default — it is
 /// as big as what it holds.
 ///
 /// ```dart
-/// Sheet(
-///   detents: const [SheetDetent.medium, SheetDetent.large],
+/// UnaSheet(
+///   detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
 ///   builder: (context, controller) => ListView(controller: controller),
 /// )
 /// ```
 @immutable
-class SheetDetent {
+class UnaSheetDetent {
   /// A share of the room the sheet has: its page for a modal sheet, its
-  /// parent for an inline one. `SheetDetent.fraction(.25)` is a quarter.
-  const SheetDetent.fraction(double fraction)
+  /// parent for an inline one. `UnaSheetDetent.fraction(.25)` is a quarter.
+  const UnaSheetDetent.fraction(double fraction)
     : assert(
         fraction > 0 && fraction <= 1,
         'A fraction is greater than 0 and at most 1.',
@@ -291,57 +292,57 @@ class SheetDetent {
 
   /// A fixed size in logical pixels, never more than the room there is. For
   /// a sheet from the left or right it is the width.
-  const SheetDetent.height(double height)
+  const UnaSheetDetent.height(double height)
     : assert(height > 0, 'A height is greater than 0.'),
       _kind = _DetentKind.height,
       _value = height;
 
-  const SheetDetent._(this._kind) : _value = 0;
+  const UnaSheetDetent._(this._kind) : _value = 0;
 
   /// As big as the sheet's content, up to [large]. Content that does not
   /// fit scrolls.
-  static const content = SheetDetent._(_DetentKind.content);
+  static const content = UnaSheetDetent._(_DetentKind.content);
 
   /// Half of the room.
-  static const medium = SheetDetent.fraction(.5);
+  static const medium = UnaSheetDetent.fraction(.5);
 
   /// All of the room but a strip of the page behind, which stays visible —
   /// and clear of the status bar — as a reminder of where the sheet came
   /// from and as something to tap to close it.
-  static const large = SheetDetent._(_DetentKind.large);
+  static const large = UnaSheetDetent._(_DetentKind.large);
 
   /// All of the room. The sheet's content keeps clear of the status bar.
-  static const full = SheetDetent.fraction(1);
+  static const full = UnaSheetDetent.fraction(1);
 
   final _DetentKind _kind;
   final double _value;
 
   @override
   bool operator ==(Object other) =>
-      other is SheetDetent && other._kind == _kind && other._value == _value;
+      other is UnaSheetDetent && other._kind == _kind && other._value == _value;
 
   @override
   int get hashCode => Object.hash(_kind, _value);
 
   @override
   String toString() => switch (_kind) {
-    _DetentKind.content => 'SheetDetent.content',
-    _DetentKind.large => 'SheetDetent.large',
-    _DetentKind.fraction => 'SheetDetent.fraction($_value)',
-    _DetentKind.height => 'SheetDetent.height($_value)',
+    _DetentKind.content => 'UnaSheetDetent.content',
+    _DetentKind.large => 'UnaSheetDetent.large',
+    _DetentKind.fraction => 'UnaSheetDetent.fraction($_value)',
+    _DetentKind.height => 'UnaSheetDetent.height($_value)',
   };
 }
 
-/// Moves a [Sheet] between its detents and closes it.
+/// Moves a [UnaSheet] between its detents and closes it.
 ///
 /// ```dart
-/// final sheet = SheetController();
+/// final sheet = UnaSheetController();
 ///
-/// Sheet(
+/// UnaSheet(
 ///   controller: sheet,
-///   detents: const [SheetDetent.medium, SheetDetent.large],
-///   child: Button(
-///     onPressed: () => sheet.animateTo(SheetDetent.large),
+///   detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
+///   child: UnaButton(
+///     onPressed: () => sheet.animateTo(UnaSheetDetent.large),
 ///     child: const Text('Show more'),
 ///   ),
 /// )
@@ -349,40 +350,40 @@ class SheetDetent {
 ///
 /// It notifies its listeners when [detent] changes. Dispose it with the
 /// state that made it.
-class SheetController extends ChangeNotifier {
+class UnaSheetController extends ChangeNotifier {
   _SheetState? _state;
-  SheetDetent? _detent;
+  UnaSheetDetent? _detent;
 
   /// The detent the sheet rests on or is on its way to; null until the
   /// controller is given to a sheet.
-  SheetDetent? get detent => _detent;
+  UnaSheetDetent? get detent => _detent;
 
   /// Whether a mounted sheet is using this controller.
   bool get isAttached => _state != null;
 
   /// Sends the sheet to [detent], which must be one of its detents, on the
   /// theme's surface spring. Does nothing while no sheet is attached.
-  void animateTo(SheetDetent detent) => _state?._goToDetent(detent);
+  void animateTo(UnaSheetDetent detent) => _state?._goToDetent(detent);
 
   /// Puts the sheet on [detent], which must be one of its detents, at once.
-  void jumpTo(SheetDetent detent) =>
+  void jumpTo(UnaSheetDetent detent) =>
       _state?._goToDetent(detent, animate: false);
 
   /// Closes the sheet: a modal sheet's route is popped (unless a
   /// `PopScope` objects), an inline sheet's `onDismissed` is called.
   void close() => _state?._requestClose();
 
-  void _setDetent(SheetDetent value) {
+  void _setDetent(UnaSheetDetent value) {
     if (_detent == value) return;
     _detent = value;
     notifyListeners();
   }
 }
 
-/// {@template Sheet}
+/// {@template UnaSheet}
 /// A panel attached to an edge of the page.
 ///
-/// Shown with [showSheet] it is modal: it slides in over a barrier and
+/// Shown with [showUnaSheet] it is modal: it slides in over a barrier and
 /// holds the focus until it is closed. Placed in the tree — in a `Stack`,
 /// or a scaffold's bottom-sheet slot — it is an inline sheet: no route, no
 /// barrier, and the page around it stays in use.
@@ -394,9 +395,9 @@ class SheetController extends ChangeNotifier {
 /// moves the sheet before it scrolls.
 ///
 /// **Detents.** By default a sheet is as big as its content
-/// ([SheetDetent.content]). Give it [detents] and it rests on any of them:
+/// ([UnaSheetDetent.content]). Give it [detents] and it rests on any of them:
 /// the user drags or flings it from one to the next, and a
-/// [SheetController] sends it there.
+/// [UnaSheetController] sends it there.
 ///
 /// **Dragging.** On a touch screen a sheet follows the finger: pulled
 /// towards its edge it goes down a detent, and past the smallest one a
@@ -410,9 +411,9 @@ class SheetController extends ChangeNotifier {
 /// wider than a readable column; a sheet from a side is the usual choice
 /// there.
 /// {@endtemplate}
-class Sheet extends StatefulWidget {
-  /// {@macro Sheet}
-  const Sheet({
+class UnaSheet extends StatefulWidget {
+  /// {@macro UnaSheet}
+  const UnaSheet({
     super.key,
     this.title,
     this.description,
@@ -443,24 +444,24 @@ class Sheet extends StatefulWidget {
          'Give a sheet a child or a builder, not both.',
        );
 
-  /// {@template Sheet.title}
+  /// {@template UnaSheet.title}
   /// The title, at the top of the sheet. It names the sheet for a screen
   /// reader unless a [semanticLabel] does.
   /// {@endtemplate}
   final Widget? title;
 
-  /// {@template Sheet.description}
+  /// {@template UnaSheet.description}
   /// A line or two under the title that says what the sheet is for.
   /// {@endtemplate}
   final Widget? description;
 
-  /// {@template Sheet.child}
+  /// {@template UnaSheet.child}
   /// The content of the sheet. It scrolls when it does not fit, unless
   /// [scrollable] is false.
   /// {@endtemplate}
   final Widget? child;
 
-  /// {@template Sheet.builder}
+  /// {@template UnaSheet.builder}
   /// Builds the content of a sheet that scrolls by itself, in place of
   /// [child]: give the scroll controller to the list. A drag on the list
   /// then moves the sheet first — up to its largest detent before the list
@@ -471,41 +472,41 @@ class Sheet extends StatefulWidget {
   /// {@endtemplate}
   final ScrollableWidgetBuilder? builder;
 
-  /// {@template Sheet.actions}
+  /// {@template UnaSheet.actions}
   /// The buttons that end the sheet: in a row at its end on a desktop,
   /// stacked and as wide as the sheet on a phone, the first one at the
   /// bottom.
   ///
-  /// An action that is not a `Button` — a row of them, say, for two
+  /// An action that is not a `UnaButton` — a row of them, say, for two
   /// choices side by side on a phone too — is given the sheet's width and
   /// lays out its own children.
   /// {@endtemplate}
   final List<Widget> actions;
 
-  /// {@template Sheet.side}
-  /// The edge the sheet is attached to. A sheet shown with [showSheet]
+  /// {@template UnaSheet.side}
+  /// The edge the sheet is attached to. A sheet shown with [showUnaSheet]
   /// takes the side it was shown from; otherwise the default is the
   /// theme's, and then the bottom.
   /// {@endtemplate}
-  final SheetSide? side;
+  final UnaSheetSide? side;
 
-  /// {@template Sheet.detents}
+  /// {@template UnaSheet.detents}
   /// The sizes the sheet rests at. Null, the default, is
-  /// `[SheetDetent.content]`.
+  /// `[UnaSheetDetent.content]`.
   /// {@endtemplate}
-  final List<SheetDetent>? detents;
+  final List<UnaSheetDetent>? detents;
 
   /// The detent the sheet opens at; the first of [detents] by default.
-  final SheetDetent? initialDetent;
+  final UnaSheetDetent? initialDetent;
 
   /// Called when the sheet heads for another detent: after a drag or a
   /// fling, a key press on the handle, or a call on the [controller].
-  final ValueChanged<SheetDetent>? onDetentChanged;
+  final ValueChanged<UnaSheetDetent>? onDetentChanged;
 
   /// Moves the sheet between its detents and closes it from outside.
-  final SheetController? controller;
+  final UnaSheetController? controller;
 
-  /// {@template Sheet.draggable}
+  /// {@template UnaSheet.draggable}
   /// Whether dragging the sheet moves it.
   ///
   /// Null, the default, follows the pointer: a finger or a stylus drags the
@@ -516,7 +517,7 @@ class Sheet extends StatefulWidget {
   /// {@endtemplate}
   final bool? draggable;
 
-  /// {@template Sheet.showDragHandle}
+  /// {@template UnaSheet.showDragHandle}
   /// Whether the drag handle shows at the sheet's open edge.
   ///
   /// By default it does on a sheet from the top or bottom that can be
@@ -529,29 +530,29 @@ class Sheet extends StatefulWidget {
   /// draggable and focusable.
   final Widget? dragHandle;
 
-  /// {@template Sheet.scrollable}
+  /// {@template UnaSheet.scrollable}
   /// Whether the sheet scrolls its content when it does not fit. Defaults
-  /// to true. Set it to false for a [Sheet.child] that lays out its own
+  /// to true. Set it to false for a [UnaSheet.child] that lays out its own
   /// scrolling and needs a bounded height. Not used with a
-  /// [Sheet.builder].
+  /// [UnaSheet.builder].
   /// {@endtemplate}
   final bool? scrollable;
 
-  /// {@template Sheet.showCloseButton}
+  /// {@template UnaSheet.showCloseButton}
   /// Whether the sheet has a close button in its top end corner. None by
-  /// default (or as `SheetTheme.showCloseButton` says): a modal sheet is
+  /// default (or as `UnaSheetTheme.showCloseButton` says): a modal sheet is
   /// dismissed by a tap outside it, a drag or the back gesture, and an x
   /// beside those is clutter. Leave it off for any sheet that can be
   /// dismissed so; it is for one shown with `dismissible: false`.
   /// {@endtemplate}
   final bool? showCloseButton;
 
-  /// {@template Sheet.closeIcon}
+  /// {@template UnaSheet.closeIcon}
   /// The icon of the close button; a cross by default.
   /// {@endtemplate}
   final Widget? closeIcon;
 
-  /// {@template Sheet.closeButton}
+  /// {@template UnaSheet.closeButton}
   /// A widget that stands in for the close button, shown in the sheet's top
   /// end corner whatever [showCloseButton] says. It closes the sheet
   /// itself; [closeIcon] is not used.
@@ -559,50 +560,50 @@ class Sheet extends StatefulWidget {
   final Widget? closeButton;
 
   /// Called when the sheet is dismissed: by the close button, by
-  /// `SheetController.close` and by a drag that dismisses it. A modal sheet
+  /// `UnaSheetController.close` and by a drag that dismisses it. A modal sheet
   /// pops its route when this is null (`Navigator.maybePop`, which a
   /// `PopScope` can refuse); an inline sheet has no default, since only its
   /// parent can take it away.
   final VoidCallback? onDismissed;
 
-  /// {@template Sheet.useSafeArea}
+  /// {@template UnaSheet.useSafeArea}
   /// Whether the content keeps clear of the system's bars and cut-outs
   /// while the surface runs under them. Defaults to true.
   /// {@endtemplate}
   final bool? useSafeArea;
 
-  /// {@template Sheet.titlePinned}
+  /// {@template UnaSheet.titlePinned}
   /// Whether the title stays in place while the content scrolls. Defaults
-  /// to false; with a [Sheet.builder] it always does.
+  /// to false; with a [UnaSheet.builder] it always does.
   /// {@endtemplate}
   final bool? titlePinned;
 
-  /// {@template Sheet.descriptionPinned}
+  /// {@template UnaSheet.descriptionPinned}
   /// Whether the description stays in place while the content scrolls.
-  /// Defaults to false; with a [Sheet.builder] it always does.
+  /// Defaults to false; with a [UnaSheet.builder] it always does.
   /// {@endtemplate}
   final bool? descriptionPinned;
 
-  /// {@template Sheet.actionsPinned}
+  /// {@template UnaSheet.actionsPinned}
   /// Whether the actions stay in place while the content scrolls. Defaults
   /// to true.
   /// {@endtemplate}
   final bool? actionsPinned;
 
-  /// Overrides of the theme's `SheetTheme` for this sheet: its padding
+  /// Overrides of the theme's `UnaSheetTheme` for this sheet: its padding
   /// and gaps, size limits, fill, filter, border, corners, shadows, the
   /// styles of its text, where its close button sits and how its drag
   /// handle looks. It is merged over the theme, so only the fields that are
   /// set change anything; a `borderRadius` here is used as it is, where
   /// the theme's gives its corners to the side the sheet comes from.
-  final SheetTheme? style;
+  final UnaSheetTheme? style;
 
   /// The accessible name of the sheet, announced when it opens. Without
   /// one a modal sheet is named by its [title].
   final String? semanticLabel;
 
   @override
-  State<Sheet> createState() => _SheetState();
+  State<UnaSheet> createState() => _SheetState();
 }
 
 /// How a modal sheet's place follows its route's animation.
@@ -619,7 +620,7 @@ enum _Presence {
   exiting,
 }
 
-class _SheetState extends State<Sheet> with TickerProviderStateMixin {
+class _SheetState extends State<UnaSheet> with TickerProviderStateMixin {
   final _layoutKey = GlobalKey(debugLabel: 'Sheet layout');
   final _handleFocus = FocusNode(debugLabel: 'Sheet handle');
 
@@ -632,7 +633,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
   late final _scroll = _SheetScrollController(this);
 
   _SheetRoute<Object?>? _route;
-  SheetSide? _scopeSide;
+  UnaSheetSide? _scopeSide;
 
   /// What slides the sheet without resizing it: its route's animation and
   /// the pull on a sheet that cannot go. Sliding is paint only, so the
@@ -644,8 +645,8 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
   late Animation<double> _fade = ComputedAnimation(_slides, () => _opacity);
 
   Motion _motion = Motion.none;
-  late SheetSide _side;
-  late List<SheetDetent> _detents;
+  late UnaSheetSide _side;
+  late List<UnaSheetDetent> _detents;
   int _index = 0;
 
   /// Whether the sheet rests on `_detents[_index]`. While it does it is laid
@@ -689,29 +690,29 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     _bind(widget.controller);
   }
 
-  static List<SheetDetent> _detentsOf(Sheet widget) {
+  static List<UnaSheetDetent> _detentsOf(UnaSheet widget) {
     final detents = widget.detents;
     assert(
       detents == null || detents.isNotEmpty,
       'A sheet needs at least one detent.',
     );
     return detents == null || detents.isEmpty
-        ? const [SheetDetent.content]
+        ? const [UnaSheetDetent.content]
         : detents;
   }
 
-  void _bind(SheetController? controller) {
+  void _bind(UnaSheetController? controller) {
     if (controller == null) return;
     assert(
       controller._state == null || controller._state == this,
-      'A SheetController is used by one sheet at a time.',
+      'A UnaSheetController is used by one sheet at a time.',
     );
     controller
       .._state = this
       .._detent = _detents[_index];
   }
 
-  void _unbind(SheetController? controller) {
+  void _unbind(UnaSheetController? controller) {
     if (controller?._state == this) controller!._state = null;
   }
 
@@ -740,7 +741,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(Sheet oldWidget) {
+  void didUpdateWidget(UnaSheet oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
       _unbind(oldWidget.controller);
@@ -900,12 +901,12 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
 
   bool get _hasStops => _detents.length > 1;
 
-  bool get _hasContentDetent => _detents.contains(SheetDetent.content);
+  bool get _hasContentDetent => _detents.contains(UnaSheetDetent.content);
 
   /// Whether the sheet is laid out as big as its content wants.
-  bool get _isNatural => _settled && _detents[_index] == SheetDetent.content;
+  bool get _isNatural => _settled && _detents[_index] == UnaSheetDetent.content;
 
-  double _resolve(SheetDetent detent) {
+  double _resolve(UnaSheetDetent detent) {
     final px = switch (detent._kind) {
       _DetentKind.content => math.min(
         _render?.naturalExtent ?? _naturalCap,
@@ -998,7 +999,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     });
   }
 
-  void _goToDetent(SheetDetent detent, {bool animate = true}) {
+  void _goToDetent(UnaSheetDetent detent, {bool animate = true}) {
     final index = _detents.indexOf(detent);
     assert(index >= 0, "$detent is not one of the sheet's detents.");
     if (index < 0) return;
@@ -1157,10 +1158,10 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
   }
 
   // The pointer's travel towards the edge, per side.
-  double _closing(SheetSide side, Offset delta) => switch (side) {
-    SheetSide.bottom => delta.dy,
-    SheetSide.top => -delta.dy,
-    SheetSide.right => delta.dx,
+  double _closing(UnaSheetSide side, Offset delta) => switch (side) {
+    UnaSheetSide.bottom => delta.dy,
+    UnaSheetSide.top => -delta.dy,
+    UnaSheetSide.right => delta.dx,
     _ => -delta.dx,
   };
 
@@ -1184,7 +1185,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
   // Two fingers on a Mac's trackpad, in a browser, on a sheet from a side:
   // a sideways scroll towards its edge takes it there, as a finger does.
   late final _scrollSwipe = ScrollSwipe(
-    direction: () => _side == SheetSide.right ? 1 : -1,
+    direction: () => _side == UnaSheetSide.right ? 1 : -1,
     canStart: () =>
         mounted &&
         !_side.isVertical &&
@@ -1256,7 +1257,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
           SwipeAwayRecognizer:
               GestureRecognizerFactoryWithHandlers<SwipeAwayRecognizer>(
                 () => SwipeAwayRecognizer(
-                  towardsLeaving: () => _side == SheetSide.right ? 1 : -1,
+                  towardsLeaving: () => _side == UnaSheetSide.right ? 1 : -1,
                   mouseSlop: kTouchSlop,
                   debugOwner: this,
                   supportedDevices: devices,
@@ -1275,15 +1276,15 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     final key = event.logicalKey;
     // The arrow that points away from the sheet's edge makes it larger.
     final (grow, shrink) = switch (_side) {
-      SheetSide.bottom => (
+      UnaSheetSide.bottom => (
         LogicalKeyboardKey.arrowUp,
         LogicalKeyboardKey.arrowDown,
       ),
-      SheetSide.top => (
+      UnaSheetSide.top => (
         LogicalKeyboardKey.arrowDown,
         LogicalKeyboardKey.arrowUp,
       ),
-      SheetSide.right => (
+      UnaSheetSide.right => (
         LogicalKeyboardKey.arrowLeft,
         LogicalKeyboardKey.arrowRight,
       ),
@@ -1306,15 +1307,16 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sheetTheme = theme.sheetTheme.merge(widget.style);
     final direction = Directionality.of(context);
     final mobile = theme.formFactor == FormFactor.mobile;
     final modal = _isModal;
 
     _themeDraggable = sheetTheme.draggable;
-    _side = (_scopeSide ?? widget.side ?? sheetTheme.side ?? SheetSide.bottom)
-        .resolve(direction);
+    _side =
+        (_scopeSide ?? widget.side ?? sheetTheme.side ?? UnaSheetSide.bottom)
+            .resolve(direction);
     final side = _side;
     final vertical = side.isVertical;
 
@@ -1335,11 +1337,11 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     final borderRadius =
         widget.style?.borderRadius ??
         switch (side) {
-          SheetSide.bottom => BorderRadius.only(
+          UnaSheetSide.bottom => BorderRadius.only(
             topLeft: themeRadius.topLeft,
             topRight: themeRadius.topRight,
           ),
-          SheetSide.top => BorderRadius.only(
+          UnaSheetSide.top => BorderRadius.only(
             bottomLeft: themeRadius.bottomLeft,
             bottomRight: themeRadius.bottomRight,
           ),
@@ -1352,9 +1354,9 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     // it — the status bar over a full-height sheet — and is applied in
     // [_frame]. The other three are always inside the surface.
     final (safeOpen, safeFixed) = switch (side) {
-      SheetSide.bottom => (safe.top, safe.copyWith(top: 0)),
-      SheetSide.top => (safe.bottom, safe.copyWith(bottom: 0)),
-      SheetSide.left => (safe.right, safe.copyWith(right: 0)),
+      UnaSheetSide.bottom => (safe.top, safe.copyWith(top: 0)),
+      UnaSheetSide.top => (safe.bottom, safe.copyWith(bottom: 0)),
+      UnaSheetSide.left => (safe.right, safe.copyWith(right: 0)),
       _ => (safe.left, safe.copyWith(left: 0)),
     };
 
@@ -1364,7 +1366,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
     final listToEdge =
         widget.builder != null &&
         widget.actions.isEmpty &&
-        side != SheetSide.top;
+        side != UnaSheetSide.top;
     final contentSafe = listToEdge ? safeFixed.copyWith(bottom: 0) : safeFixed;
 
     final scrollable =
@@ -1460,14 +1462,14 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
         final cross = vertical ? constraints.maxWidth : constraints.maxHeight;
         if (!available.isFinite || !cross.isFinite) {
           throw FlutterError.fromParts([
-            ErrorSummary('A Sheet was given unbounded constraints.'),
+            ErrorSummary('A UnaSheet was given unbounded constraints.'),
             ErrorDescription(
               'A sheet measures its detents against the room it has, so it '
               'needs a bounded width and height: $constraints.',
             ),
             ErrorHint(
-              'Show it with showSheet, or place it in a Stack, a '
-              "Scaffold's bottom-sheet slot or another box of a known size.",
+              'Show it with showUnaSheet, or place it in a Stack, a '
+              "UnaScaffold's bottom-sheet slot or another box of a known size.",
             ),
           ]);
         }
@@ -1512,9 +1514,9 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
                 ? 0.0
                 : (extent - (available - safeOpen)).clamp(0.0, safeOpen);
             final inset = switch (side) {
-              SheetSide.bottom => EdgeInsets.only(top: reach),
-              SheetSide.top => EdgeInsets.only(bottom: reach),
-              SheetSide.left => EdgeInsets.only(right: reach),
+              UnaSheetSide.bottom => EdgeInsets.only(top: reach),
+              UnaSheetSide.top => EdgeInsets.only(bottom: reach),
+              UnaSheetSide.left => EdgeInsets.only(right: reach),
               _ => EdgeInsets.only(left: reach),
             };
 
@@ -1595,7 +1597,7 @@ class _SheetState extends State<Sheet> with TickerProviderStateMixin {
 /// actions and the close button.
 ///
 /// It is the part that does not change while the sheet moves, so it is
-/// built once per rebuild of the [Sheet] and handed to each frame as it is.
+/// built once per rebuild of the [UnaSheet] and handed to each frame as it is.
 class _SheetContent extends StatelessWidget {
   const _SheetContent({
     required this.side,
@@ -1624,7 +1626,7 @@ class _SheetContent extends StatelessWidget {
     required this.handle,
   });
 
-  final SheetSide side;
+  final UnaSheetSide side;
 
   /// Whether the sheet's height is given rather than taken from the
   /// content: the content then fills it, with the actions at its end.
@@ -1654,7 +1656,7 @@ class _SheetContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final fit = fill ? FlexFit.tight : FlexFit.loose;
     final hasBuilder = builder != null;
 
@@ -1706,8 +1708,11 @@ class _SheetContent extends StatelessWidget {
                     // any other action — a row of buttons — is handed the
                     // width and lays out its own, where a button asked to
                     // be as wide as a row would have no width to take.
-                    if (action is Button)
-                      Theme(data: expandedActionsThemeOf(theme), child: action)
+                    if (action is UnaButton)
+                      UnaTheme(
+                        data: expandedActionsThemeOf(theme),
+                        child: action,
+                      )
                     else
                       action,
                 ],
@@ -1761,13 +1766,13 @@ class _SheetContent extends StatelessWidget {
     var insets = padding + safeArea;
     if (handle != null) {
       insets = switch (side) {
-        SheetSide.bottom => insets.copyWith(
+        UnaSheetSide.bottom => insets.copyWith(
           top: math.max(0, padding.top - _handlePaddingCut),
         ),
-        SheetSide.top => insets.copyWith(
+        UnaSheetSide.top => insets.copyWith(
           bottom: math.max(0, padding.bottom - _handlePaddingCut),
         ),
-        SheetSide.left => insets.copyWith(
+        UnaSheetSide.left => insets.copyWith(
           right: math.max(0, padding.right - _handlePaddingCut),
         ),
         _ => insets.copyWith(
@@ -1821,14 +1826,14 @@ class _SheetContent extends StatelessWidget {
         // Left and right here are physical: the side is.
         textDirection: TextDirection.ltr,
         children: switch (side) {
-          SheetSide.bottom || SheetSide.right => [handle, rest],
+          UnaSheetSide.bottom || UnaSheetSide.right => [handle, rest],
           _ => [rest, handle],
         },
       );
     }
 
     return Semantics(
-      // As `Dialog` does: a modal sheet names and scopes its route, and its
+      // As `UnaDialog` does: a modal sheet names and scopes its route, and its
       // children are described one by one rather than as one label.
       scopesRoute: modal,
       explicitChildNodes: true,
@@ -1852,12 +1857,12 @@ class _SheetCloseButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // A finger needs more to aim at than a pointer does.
     final size = mobile ? 32.0 : 24.0;
-    return IconButton.ghost(
+    return UnaIconButton.ghost(
       icon: icon ?? const PhosphorIcon(PhosphorIconsRegular.x, size: 16),
-      style: ButtonTheme(
+      style: UnaButtonTheme(
         width: size,
         height: size,
         padding: EdgeInsets.zero,
@@ -1887,8 +1892,8 @@ class _SheetHandle extends StatefulWidget {
     required this.child,
   });
 
-  final SheetTheme? style;
-  final SheetSide side;
+  final UnaSheetTheme? style;
+  final UnaSheetSide side;
   final FocusNode focusNode;
 
   /// Whether the sheet has more than one detent. A handle that resizes
@@ -1910,7 +1915,7 @@ class _SheetHandleState extends State<_SheetHandle> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sheetTheme = theme.sheetTheme.merge(widget.style);
     final vertical = widget.side.isVertical;
     final length = sheetTheme.dragHandleWidth ?? 36.0;
@@ -2053,7 +2058,7 @@ class _SheetScrollPosition extends ScrollPositionWithSingleContext {
     // axis the scrollable grows along; flip it back for a reversed one.
     final pointer = axisDirectionIsReversed(axisDirection) ? -delta : delta;
     return switch (sheet._side) {
-      SheetSide.bottom || SheetSide.right => pointer,
+      UnaSheetSide.bottom || UnaSheetSide.right => pointer,
       _ => -pointer,
     };
   }
@@ -2150,7 +2155,7 @@ class _SheetLayout extends SingleChildRenderObjectWidget {
     super.key,
   });
 
-  final SheetSide side;
+  final UnaSheetSide side;
 
   /// Whether to take all the room there is and hold the sheet against its
   /// edge of it — a modal sheet in its route — rather than be the size of
@@ -2216,7 +2221,7 @@ class _SheetLayout extends SingleChildRenderObjectWidget {
 
 class _RenderSheetLayout extends RenderShiftedBox {
   _RenderSheetLayout({
-    required SheetSide side,
+    required UnaSheetSide side,
     required bool fill,
     required double? extent,
     required double naturalMin,
@@ -2242,9 +2247,9 @@ class _RenderSheetLayout extends RenderShiftedBox {
   /// How big the content wanted to be when it was last asked.
   double? naturalExtent;
 
-  SheetSide get side => _side;
-  SheetSide _side;
-  set side(SheetSide value) {
+  UnaSheetSide get side => _side;
+  UnaSheetSide _side;
+  set side(UnaSheetSide value) {
     if (_side == value) return;
     _side = value;
     markNeedsLayout();
@@ -2403,12 +2408,12 @@ class _RenderSheetLayout extends RenderShiftedBox {
 
     // Flush with the sheet's edge, centred across it.
     (child.parentData! as BoxParentData).offset = switch (_side) {
-      SheetSide.bottom => Offset(
+      UnaSheetSide.bottom => Offset(
         (size.width - child.size.width) / 2,
         size.height - child.size.height,
       ),
-      SheetSide.top => Offset((size.width - child.size.width) / 2, 0),
-      SheetSide.right => Offset(
+      UnaSheetSide.top => Offset((size.width - child.size.width) / 2, 0),
+      UnaSheetSide.right => Offset(
         size.width - child.size.width,
         (size.height - child.size.height) / 2,
       ),
@@ -2420,9 +2425,9 @@ class _RenderSheetLayout extends RenderShiftedBox {
   Offset get _slide {
     final distance = hiddenFraction() * childExtent + hiddenPixels();
     return switch (_side) {
-      SheetSide.bottom => Offset(0, distance),
-      SheetSide.top => Offset(0, -distance),
-      SheetSide.right => Offset(distance, 0),
+      UnaSheetSide.bottom => Offset(0, distance),
+      UnaSheetSide.top => Offset(0, -distance),
+      UnaSheetSide.right => Offset(distance, 0),
       _ => Offset(-distance, 0),
     };
   }

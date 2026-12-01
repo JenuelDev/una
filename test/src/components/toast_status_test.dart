@@ -25,7 +25,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester,
     Widget toast, {
-    ThemeData? theme,
+    UnaThemeData? theme,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(800, 600);
@@ -46,7 +46,7 @@ void main() {
     final box = tester.widget<DecoratedBox>(
       find
           .descendant(
-            of: find.byType(Toast),
+            of: find.byType(UnaToast),
             matching: find.byWidgetPredicate(
               (w) => w is DecoratedBox && w.decoration is ShadowDecoration,
             ),
@@ -61,7 +61,7 @@ void main() {
   test('every style washes a status toast, and its title still reads', () {
     for (final style in styles) {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(style: style, brightness: brightness);
+        final theme = UnaThemeData(style: style, brightness: brightness);
         final toast = theme.toastTheme;
         final opacity = toast.statusTintOpacity!;
         expect(opacity, greaterThan(0), reason: '$style $brightness');
@@ -99,17 +99,17 @@ void main() {
 
   testWidgets('each status has a surface of its own', (tester) async {
     for (final brightness in Brightness.values) {
-      final theme = ThemeData(brightness: brightness);
-      final fills = <ToastVariant, Color>{};
+      final theme = UnaThemeData(brightness: brightness);
+      final fills = <UnaToastVariant, Color>{};
       for (final variant in [
-        ToastVariant.neutral,
-        ToastVariant.success,
-        ToastVariant.warning,
-        ToastVariant.destructive,
+        UnaToastVariant.neutral,
+        UnaToastVariant.success,
+        UnaToastVariant.warning,
+        UnaToastVariant.destructive,
       ]) {
         await pump(
           tester,
-          Toast(variant: variant, title: const Text('Saved')),
+          UnaToast(variant: variant, title: const Text('Saved')),
           theme: theme,
         );
         fills[variant] = fillOf(tester);
@@ -125,8 +125,8 @@ void main() {
       tester,
       const SizedBox(
         width: 320,
-        child: Toast(
-          variant: ToastVariant.success,
+        child: UnaToast(
+          variant: UnaToastVariant.success,
           title: Text('Invitation sent'),
           description: Text(
             'Ada will get an email with a link to the workspace, and you '

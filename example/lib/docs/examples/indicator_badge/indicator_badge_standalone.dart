@@ -8,34 +8,34 @@ class IndicatorBadgeStandaloneExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
-      child: Card(
-        style: CardTheme(padding: const EdgeInsets.all(8)),
+      child: UnaCard(
+        style: UnaCardTheme(padding: const EdgeInsets.all(8)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.tray),
               title: const Text('Inbox'),
-              trailing: const IndicatorBadge(count: 24),
+              trailing: const UnaIndicatorBadge(count: 24),
               onTap: () {},
             ),
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.userPlus),
               title: const Text('Invitations'),
-              trailing: IndicatorBadge(
+              trailing: UnaIndicatorBadge(
                 count: 2,
                 color: scheme.tint,
                 foregroundColor: scheme.tintForeground,
               ),
               onTap: () {},
             ),
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.calendarBlank),
               title: const Text('Events'),
-              trailing: IndicatorBadge(
+              trailing: UnaIndicatorBadge(
                 label: const Text('New'),
                 color: scheme.success,
               ),

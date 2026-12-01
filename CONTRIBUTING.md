@@ -50,9 +50,9 @@ It also checks imports (below), that generated files are up to date, and that th
 
 ## Adding a component
 
-1. Write the widget in `lib/src/components/<name>.dart` and its theme in `lib/src/theme/components/<name>.dart`, following an existing component. Name it without a prefix (`Avatar`, `Dialog`); use a `Una` prefix only if the name clashes with Flutter's widgets layer.
+1. Write the widget in `lib/src/components/<name>.dart` and its theme in `lib/src/theme/components/<name>.dart`, following an existing component. Name it with the `Una` prefix (`UnaAvatar`, `UnaDialog`), and its theme, controller and variants after it (`UnaAvatarTheme`).
 2. Export it from `lib/una.dart` and update `test/public_api.txt`.
-3. Add its defaults to `lib/src/theme/themes/default_theme_variant.dart`, and add its theme to `ThemeData` and to `test/src/theme/theme_data_equality_test.dart`.
+3. Add its defaults to `lib/src/theme/themes/default_theme_variant.dart`, and add its theme to `UnaThemeData` and to `test/src/theme/theme_data_equality_test.dart`.
 4. Add a docs page: an example under `example/lib/docs/examples/<slug>/`, a `ComponentDoc` in `example/lib/docs/pages/<slug>.dart`, entries in `componentDocs` and `componentCategories` in `example/lib/docs/registry.dart`, and the asset directory in `example/pubspec.yaml` if it is new. Then regenerate the skill.
 5. Add tests under `test/src/components/`.
 

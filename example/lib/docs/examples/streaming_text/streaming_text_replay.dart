@@ -29,7 +29,7 @@ class _StreamingTextReplayExampleState
   ];
   static const _pauses = [90, 420, 60, 700, 40, 240, 520, 120, 0];
 
-  final _text = StreamingTextController();
+  final _text = UnaStreamingTextController();
   Timer? _timer;
 
   @override
@@ -75,9 +75,9 @@ class _StreamingTextReplayExampleState
           // Room for the whole text, so the buttons below do not move.
           SizedBox(
             height: 150,
-            child: StreamingText.controller(
+            child: UnaStreamingText.controller(
               _text,
-              style: Theme.of(context).textTheme.p,
+              style: UnaTheme.of(context).textTheme.p,
             ),
           ),
           ListenableBuilder(
@@ -85,8 +85,8 @@ class _StreamingTextReplayExampleState
             builder: (context, _) => Row(
               spacing: 8,
               children: [
-                Button(onPressed: _play, child: const Text('Replay')),
-                Button.outline(
+                UnaButton(onPressed: _play, child: const Text('Replay')),
+                UnaButton.outline(
                   enabled: !_text.isDone,
                   onPressed: _stop,
                   child: const Text('Stop'),

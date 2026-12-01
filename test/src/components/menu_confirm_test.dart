@@ -8,7 +8,7 @@ import 'package:una/una.dart';
 /// the menu close and the row's callback run. Without motion there is no
 /// blink.
 void main() {
-  Future<PopoverController> pumpMenu(
+  Future<UnaPopoverController> pumpMenu(
     WidgetTester tester, {
     required VoidCallback onOpen,
     Motion? motion,
@@ -16,19 +16,19 @@ void main() {
     tester.view.physicalSize = const Size(800, 600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       UnaApp(
-        theme: ThemeData(motion: motion),
+        theme: UnaThemeData(motion: motion),
         formFactor: FormFactor.desktop,
         home: Align(
           alignment: Alignment.topLeft,
-          child: DropdownMenu(
+          child: UnaDropdownMenu(
             controller: controller,
             items: [
-              MenuItem(onPressed: onOpen, child: const Text('Open')),
-              MenuItem(onPressed: () {}, child: const Text('Save')),
+              UnaMenuItem(onPressed: onOpen, child: const Text('Open')),
+              UnaMenuItem(onPressed: () {}, child: const Text('Save')),
             ],
             builder: (context, controller, _) => const Text('Anchor'),
           ),
@@ -48,7 +48,7 @@ void main() {
             .descendant(
               of: find.ancestor(
                 of: find.text(label),
-                matching: find.byType(Button),
+                matching: find.byType(UnaButton),
               ),
               matching: find.byType(Decorator),
             )

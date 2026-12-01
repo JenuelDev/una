@@ -7,7 +7,7 @@ final iconButtonDoc = ComponentDoc(
   slug: 'icon_button',
   title: 'Icon Button',
   description:
-      'A square button holding a single icon. It is a `Button` in the '
+      'A square button holding a single icon. It is a `UnaButton` in the '
       'square sizes, with the name an icon-only control needs.',
   examples: [
     ComponentExample(
@@ -15,7 +15,7 @@ final iconButtonDoc = ComponentDoc(
       title: 'Variants',
       description:
           'The button variants except the link. Over a photograph, '
-          '`IconButton.glass` puts the icon on a disc of glass, which is '
+          '`UnaIconButton.glass` puts the icon on a disc of glass, which is '
           'Liquid Glass on iOS and macOS and frosted elsewhere (see Button, '
           'Over a picture).',
       builder: (_) => const IconButtonVariantsExample(),
@@ -27,7 +27,7 @@ final iconButtonDoc = ComponentDoc(
           'An icon alone says little. `tooltip` names the button on hover, '
           'on keyboard focus and on a long press, and is what a screen '
           'reader calls it unless `semanticLabel` says otherwise. '
-          '`loading` swaps the icon for a spinner, as on `Button`.',
+          '`loading` swaps the icon for a spinner, as on `UnaButton`.',
       builder: (_) => const IconButtonTooltipExample(),
     ),
     ComponentExample(
@@ -36,7 +36,7 @@ final iconButtonDoc = ComponentDoc(
       description:
           '`size` takes the three button sizes and reads them as the '
           'theme\'s square ones, which size the glyph on their own. Anything '
-          'else is the `style`, the same `ButtonTheme` a `Button` takes, '
+          'else is the `style`, the same `UnaButtonTheme` a `UnaButton` takes, '
           'whose width, height, padding and icon size replace the size\'s.',
       builder: (_) => const IconButtonSizesExample(),
     ),

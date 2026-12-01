@@ -13,8 +13,8 @@ import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/swipe_away.dart';
 
-// The drawer of a `Scaffold`: the route it is shown in and the gestures that
-// move it. Internal; `Scaffold` is the public face.
+// The drawer of a `UnaScaffold`: the route it is shown in and the gestures that
+// move it. Internal; `UnaScaffold` is the public face.
 
 /// The widest a drawer grows, and the share of a narrow screen it takes.
 const _maxDrawerWidth = 360.0;
@@ -42,7 +42,7 @@ bool drawerSlides(Motion motion) => !motion.reduced && !motion.smooth.isInstant;
 /// The dialog's barrier is as light as it is because the page behind it is
 /// also blurred. A drawer follows a finger, and a full-screen blur on every
 /// frame of that is not worth its cost, so the scrim is deeper instead.
-Color _drawerScrimColor(ThemeData? theme) {
+Color _drawerScrimColor(UnaThemeData? theme) {
   final barrier =
       theme?.primaryDialogTheme.barrierColor ?? const Color(0x1a000000);
   return barrier.withValues(alpha: math.min(barrier.a * 2.5, 1));
@@ -107,7 +107,7 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
 
   /// The theme of the scaffold, when it is not the navigator's own: a
   /// drawer opened from a re-themed subtree keeps that theme.
-  final ThemeData? theme;
+  final UnaThemeData? theme;
 
   /// What assistive technology calls the drawer.
   final String semanticLabel;
@@ -138,9 +138,9 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
   @override
   Curve get barrierCurve => Curves.linear;
 
-  ThemeData? get _navigatorTheme {
+  UnaThemeData? get _navigatorTheme {
     final context = navigator?.context;
-    return context == null ? null : Theme.maybeOf(context, listen: false);
+    return context == null ? null : UnaTheme.maybeOf(context, listen: false);
   }
 
   @override
@@ -259,7 +259,7 @@ class ScaffoldDrawerRoute extends PopupRoute<void> {
         onWidth: (width) => panelWidth = width,
       ),
     );
-    if (theme case final theme?) page = Theme(data: theme, child: page);
+    if (theme case final theme?) page = UnaTheme(data: theme, child: page);
     return page;
   }
 
@@ -400,7 +400,7 @@ class _DrawerPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sheet = theme.sheetTheme;
     final direction = Directionality.of(context);
     // The physical side the panel is on.
@@ -501,11 +501,11 @@ class DrawerDragPreview extends StatelessWidget {
   final ValueChanged<double> onWidth;
 
   /// The scaffold's theme, when it is not the overlay's own.
-  final ThemeData? theme;
+  final UnaThemeData? theme;
 
   @override
   Widget build(BuildContext context) {
-    final scrim = _drawerScrimColor(theme ?? Theme.of(context));
+    final scrim = _drawerScrimColor(theme ?? UnaTheme.of(context));
     Widget preview = IgnorePointer(
       child: Stack(
         fit: StackFit.expand,
@@ -530,7 +530,9 @@ class DrawerDragPreview extends StatelessWidget {
         ],
       ),
     );
-    if (theme case final theme?) preview = Theme(data: theme, child: preview);
+    if (theme case final theme?) {
+      preview = UnaTheme(data: theme, child: preview);
+    }
     return preview;
   }
 }

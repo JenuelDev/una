@@ -3,12 +3,13 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'indicator_badge.g.theme.dart';
 
-/// The theme of `IndicatorBadge`: every value the widget does not set itself.
+/// The theme of `UnaIndicatorBadge`: every value the widget does not set
+/// itself.
 @themeGen
 @immutable
-class IndicatorBadgeTheme with _$IndicatorBadgeTheme {
+class UnaIndicatorBadgeTheme with _$UnaIndicatorBadgeTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const IndicatorBadgeTheme({
+  const UnaIndicatorBadgeTheme({
     bool canMerge = true,
     this.size,
     this.dotSize,
@@ -52,9 +53,9 @@ class IndicatorBadgeTheme with _$IndicatorBadgeTheme {
   final double? ringWidth;
 
   /// Linearly interpolates between two themes.
-  static IndicatorBadgeTheme? lerp(
-    IndicatorBadgeTheme? a,
-    IndicatorBadgeTheme? b,
+  static UnaIndicatorBadgeTheme? lerp(
+    UnaIndicatorBadgeTheme? a,
+    UnaIndicatorBadgeTheme? b,
     double t,
-  ) => _$IndicatorBadgeTheme.lerp(a, b, t);
+  ) => _$UnaIndicatorBadgeTheme.lerp(a, b, t);
 }

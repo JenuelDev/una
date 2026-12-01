@@ -15,17 +15,17 @@ void main() {
     await pumpUna(
       tester,
       Center(
-        child: OtpField(
+        child: UnaOtpField(
           maxLength: 4,
           obscureText: true,
           onChanged: (value) => changed = value,
           children: const [
-            OtpFieldGroup(
+            UnaOtpFieldGroup(
               children: [
-                OtpFieldSlot(),
-                OtpFieldSlot(),
-                OtpFieldSlot(),
-                OtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
               ],
             ),
           ],
@@ -33,7 +33,7 @@ void main() {
       ),
     );
     Finder slot(int i) => find.descendant(
-      of: find.byType(OtpFieldSlot).at(i),
+      of: find.byType(UnaOtpFieldSlot).at(i),
       matching: find.byType(EditableText),
     );
     await tester.enterText(slot(0), '7');
@@ -48,7 +48,7 @@ void main() {
     double dotScale(int i) => tester
         .widget<AnimatedScale>(
           find.descendant(
-            of: find.byType(OtpFieldSlot).at(i),
+            of: find.byType(UnaOtpFieldSlot).at(i),
             matching: find.byType(AnimatedScale),
           ),
         )
@@ -63,11 +63,11 @@ void main() {
     await pumpUna(
       tester,
       const Center(
-        child: OtpField(
+        child: UnaOtpField(
           maxLength: 2,
           initialValue: '12',
           children: [
-            OtpFieldGroup(children: [OtpFieldSlot(), OtpFieldSlot()]),
+            UnaOtpFieldGroup(children: [UnaOtpFieldSlot(), UnaOtpFieldSlot()]),
           ],
         ),
       ),

@@ -7,14 +7,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'command.g.theme.dart';
 
-/// {@template CommandTheme}
-/// Theme for the `Command` widget.
+/// {@template UnaCommandTheme}
+/// Theme for the `UnaCommand` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class CommandTheme with _$CommandTheme {
-  /// {@macro CommandTheme}
-  const CommandTheme({
+class UnaCommandTheme with _$UnaCommandTheme {
+  /// {@macro UnaCommandTheme}
+  const UnaCommandTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.backgroundColor,
@@ -55,16 +55,16 @@ class CommandTheme with _$CommandTheme {
   bool get canMerge => _canMerge;
 
   /// Whether the command palette in a dialog draws with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
-  /// {@macro Command.backgroundColor}
+  /// {@macro UnaCommand.backgroundColor}
   final Color? backgroundColor;
 
-  /// {@macro Command.decoration}
+  /// {@macro UnaCommand.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Command.padding}
+  /// {@macro UnaCommand.padding}
   final EdgeInsetsGeometry? padding;
 
   /// The padding around the search field.
@@ -73,16 +73,16 @@ class CommandTheme with _$CommandTheme {
   /// The padding around the scrollable option list.
   final EdgeInsetsGeometry? optionsPadding;
 
-  /// The style of a `CommandGroup` heading.
+  /// The style of a `UnaCommandGroup` heading.
   final TextStyle? groupHeadingStyle;
 
-  /// The padding around a `CommandGroup` heading.
+  /// The padding around a `UnaCommandGroup` heading.
   final EdgeInsetsGeometry? groupHeadingPadding;
 
-  /// The padding inside a `CommandItem`.
+  /// The padding inside a `UnaCommandItem`.
   final EdgeInsetsGeometry? itemPadding;
 
-  /// The text style of a `CommandItem`.
+  /// The text style of a `UnaCommandItem`.
   final TextStyle? itemTextStyle;
 
   /// The background color of the highlighted item.
@@ -100,10 +100,10 @@ class CommandTheme with _$CommandTheme {
   /// The gap between an item's leading widget, label and trailing widget.
   final double? itemGap;
 
-  /// {@macro Command.height}
+  /// {@macro UnaCommand.height}
   final double? height;
 
-  /// {@macro Command.width}
+  /// {@macro UnaCommand.width}
   final double? width;
 
   /// The padding around the empty state.
@@ -149,13 +149,13 @@ class CommandTheme with _$CommandTheme {
   /// `[&_svg:not([class*='size-'])]:size-4`.
   final double? itemIconSize;
 
-  /// {@macro Command.surfaceFilter}
+  /// {@macro UnaCommand.surfaceFilter}
   final ImageFilter? surfaceFilter;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static CommandTheme? lerp(
-    CommandTheme? a,
-    CommandTheme? b,
+  static UnaCommandTheme? lerp(
+    UnaCommandTheme? a,
+    UnaCommandTheme? b,
     double t,
-  ) => _$CommandTheme.lerp(a, b, t);
+  ) => _$UnaCommandTheme.lerp(a, b, t);
 }

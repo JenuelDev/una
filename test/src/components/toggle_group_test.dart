@@ -2,12 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// `ToggleGroup` as a controlled value control, and its form fields.
+/// `UnaToggleGroup` as a controlled value control, and its form fields.
 void main() {
   const items = [
-    ToggleGroupItem(value: 'a', child: Text('A')),
-    ToggleGroupItem(value: 'b', child: Text('B')),
-    ToggleGroupItem(value: 'c', child: Text('C')),
+    UnaToggleGroupItem(value: 'a', child: Text('A')),
+    UnaToggleGroupItem(value: 'b', child: Text('B')),
+    UnaToggleGroupItem(value: 'c', child: Text('C')),
   ];
 
   Future<void> pump(WidgetTester tester, Widget child) => tester.pumpWidget(
@@ -18,16 +18,16 @@ void main() {
   /// it, so a tap aimed at its label would not reach anything: aim at the
   /// toggle itself, whose own region a tap still reaches.
   Finder toggle(String label) =>
-      find.ancestor(of: find.text(label), matching: find.byType(Toggle));
+      find.ancestor(of: find.text(label), matching: find.byType(UnaToggle));
 
   Set<String> selected(WidgetTester tester) => {
     for (final (index, toggle)
-        in tester.widgetList<Toggle>(find.byType(Toggle)).indexed)
+        in tester.widgetList<UnaToggle>(find.byType(UnaToggle)).indexed)
       if (toggle.value) items[index].value,
   };
 
   bool allEnabled(WidgetTester tester) => tester
-      .widgetList<Toggle>(find.byType(Toggle))
+      .widgetList<UnaToggle>(find.byType(UnaToggle))
       .every((toggle) => toggle.enabled && toggle.onChanged != null);
 
   group('controlled', () {
@@ -41,7 +41,7 @@ void main() {
         StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return ToggleGroup<String>.multiple(
+            return UnaToggleGroup<String>.multiple(
               values: values,
               onValuesChanged: reported.add,
               items: items,
@@ -73,7 +73,7 @@ void main() {
         reported.clear();
         await pump(
           tester,
-          ToggleGroup<String>(
+          UnaToggleGroup<String>(
             value: 'a',
             allowDeselection: allow,
             onChanged: reported.add,
@@ -92,7 +92,7 @@ void main() {
       final reported = <Set<String>>[];
       await pump(
         tester,
-        ToggleGroup<String>.multiple(
+        UnaToggleGroup<String>.multiple(
           values: const {'a'},
           allowDeselection: false,
           onValuesChanged: reported.add,
@@ -117,7 +117,7 @@ void main() {
         StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return ToggleGroup<String>(
+            return UnaToggleGroup<String>(
               value: value,
               onChanged: (_) {},
               items: items,
@@ -132,7 +132,10 @@ void main() {
     });
 
     testWidgets('with no callback the group is disabled', (tester) async {
-      await pump(tester, const ToggleGroup<String>(value: 'a', items: items));
+      await pump(
+        tester,
+        const UnaToggleGroup<String>(value: 'a', items: items),
+      );
       expect(allEnabled(tester), isFalse);
       await tester.tap(toggle('B'));
       await tester.pump();
@@ -140,13 +143,13 @@ void main() {
 
       await pump(
         tester,
-        const ToggleGroup<String>.multiple(values: {'a'}, items: items),
+        const UnaToggleGroup<String>.multiple(values: {'a'}, items: items),
       );
       expect(allEnabled(tester), isFalse);
 
       await pump(
         tester,
-        ToggleGroup<String>.multiple(
+        UnaToggleGroup<String>.multiple(
           values: const {'a'},
           onValuesChanged: (_) {},
           items: items,
@@ -163,7 +166,7 @@ void main() {
       final reported = <Set<String>>[];
       await pump(
         tester,
-        ToggleGroup<String>.multiple(
+        UnaToggleGroup<String>.multiple(
           initialValues: const {'b'},
           onValuesChanged: reported.add,
           items: items,
@@ -188,7 +191,7 @@ void main() {
       final reported = <String?>[];
       await pump(
         tester,
-        ToggleGroup<String>(
+        UnaToggleGroup<String>(
           initialValue: 'b',
           onChanged: reported.add,
           items: items,
@@ -203,7 +206,7 @@ void main() {
 
     test('a value and an initial value together are refused', () {
       expect(
-        () => ToggleGroup<String>(
+        () => UnaToggleGroup<String>(
           value: 'a',
           initialValue: 'a',
           items: items,
@@ -211,7 +214,7 @@ void main() {
         throwsAssertionError,
       );
       expect(
-        () => ToggleGroup<String>.multiple(
+        () => UnaToggleGroup<String>.multiple(
           values: const {'a'},
           initialValues: const {'a'},
           items: items,
@@ -226,11 +229,11 @@ void main() {
       final reported = <Set<String>>[];
       await pump(
         tester,
-        ToggleGroup<String>.multiple(
+        UnaToggleGroup<String>.multiple(
           onValuesChanged: reported.add,
           items: const [
-            ToggleGroupItem(value: 'a', child: Text('A')),
-            ToggleGroupItem(value: 'b', enabled: false, child: Text('B')),
+            UnaToggleGroupItem(value: 'a', child: Text('A')),
+            UnaToggleGroupItem(value: 'b', enabled: false, child: Text('B')),
           ],
         ),
       );
@@ -241,7 +244,7 @@ void main() {
     });
   });
 
-  group('ToggleGroupMultipleFormField', () {
+  group('UnaToggleGroupMultipleFormField', () {
     testWidgets('holds the selection for the form: validated, saved and '
         'reset with it', (tester) async {
       final formKey = GlobalKey<UnaFormState>();
@@ -250,7 +253,7 @@ void main() {
         tester,
         UnaForm(
           key: formKey,
-          child: ToggleGroupMultipleFormField<String>(
+          child: UnaToggleGroupMultipleFormField<String>(
             id: 'days',
             label: const Text('Delivery days'),
             initialValue: const {'a'},
@@ -282,7 +285,7 @@ void main() {
       await pump(
         tester,
         UnaForm(
-          child: ToggleGroupMultipleFormField<String>(
+          child: UnaToggleGroupMultipleFormField<String>(
             id: 'size',
             enabled: false,
             initialValue: const {'a'},
@@ -296,7 +299,7 @@ void main() {
     });
   });
 
-  group('ToggleGroupFormField', () {
+  group('UnaToggleGroupFormField', () {
     testWidgets('holds one value: a tap replaces it, a second tap clears '
         'it, and a reset brings it back', (tester) async {
       final formKey = GlobalKey<UnaFormState>();
@@ -304,7 +307,7 @@ void main() {
         tester,
         UnaForm(
           key: formKey,
-          child: ToggleGroupFormField<String>(
+          child: UnaToggleGroupFormField<String>(
             id: 'size',
             initialValue: 'a',
             validator: (size) => size == null ? 'Pick a size' : null,
@@ -332,7 +335,7 @@ void main() {
       await pump(
         tester,
         UnaForm(
-          child: ToggleGroupFormField<String>(
+          child: UnaToggleGroupFormField<String>(
             id: 'size',
             enabled: false,
             initialValue: 'a',

@@ -9,14 +9,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'context_menu.g.theme.dart';
 
-/// {@template ContextMenuTheme}
-/// Theme for the `ContextMenu` widget.
+/// {@template UnaContextMenuTheme}
+/// Theme for the `UnaContextMenu` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class ContextMenuTheme with _$ContextMenuTheme {
-  /// {@macro ContextMenuTheme}
-  const ContextMenuTheme({
+class UnaContextMenuTheme with _$UnaContextMenuTheme {
+  /// {@macro UnaContextMenuTheme}
+  const UnaContextMenuTheme({
     bool canMerge = true,
     this.constraints,
     this.padding,
@@ -57,10 +57,10 @@ class ContextMenuTheme with _$ContextMenuTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro ContextMenu.constraints}
+  /// {@macro UnaContextMenu.constraints}
   final BoxConstraints? constraints;
 
-  /// {@macro ContextMenu.padding}
+  /// {@macro UnaContextMenu.padding}
   final EdgeInsetsGeometry? padding;
 
   /// The padding of the leading widget, defaults to
@@ -102,8 +102,8 @@ class ContextMenuTheme with _$ContextMenuTheme {
   final double? height;
 
   /// The variant of the button of the context menu item, defaults to
-  /// [ButtonVariant.ghost].
-  final ButtonVariant? buttonVariant;
+  /// [UnaButtonVariant.ghost].
+  final UnaButtonVariant? buttonVariant;
 
   /// The decoration of the context menu item, defaults to
   /// `UnaDecoration(secondaryBorder: UnaBorder.none)`.
@@ -140,7 +140,7 @@ class ContextMenuTheme with _$ContextMenuTheme {
   /// Constraints applied to every item row.
   final BoxConstraints? itemConstraints;
 
-  /// {@macro ContextMenu.padding}
+  /// {@macro UnaContextMenu.padding}
   final EdgeInsetsGeometry? subMenuPadding;
 
   /// The background color of the context menu item, defaults to
@@ -151,16 +151,16 @@ class ContextMenuTheme with _$ContextMenuTheme {
   /// defaults to `theme.colorScheme.accent`.
   final Color? selectedBackgroundColor;
 
-  /// {@macro MenuItem.closeOnTap}
+  /// {@macro UnaMenuItem.closeOnTap}
   final bool? closeOnTap;
 
-  /// {@macro Popover.shadows}
+  /// {@macro UnaPopover.shadows}
   final List<BoxShadow>? shadows;
 
-  /// {@macro Popover.decoration}
+  /// {@macro UnaPopover.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Popover.filter}
+  /// {@macro UnaPopover.filter}
   final ImageFilter? filter;
 
   /// The side of the box a checkable row keeps for its check mark or dot,
@@ -171,37 +171,37 @@ class ContextMenuTheme with _$ContextMenuTheme {
   /// scale, so the mark keeps its size beside an enlarged label.
   final double? indicatorSize;
 
-  /// The style of a `MenuLabel`, the heading of a group of rows.
+  /// The style of a `UnaMenuLabel`, the heading of a group of rows.
   final TextStyle? labelTextStyle;
 
-  /// The space around a `MenuLabel`, inside [itemPadding].
+  /// The space around a `UnaMenuLabel`, inside [itemPadding].
   final EdgeInsetsGeometry? labelPadding;
 
-  /// The style of a row's `MenuShortcut`. Its colour is taken from
+  /// The style of a row's `UnaMenuShortcut`. Its colour is taken from
   /// [trailingTextStyle], or from [selectedTrailingTextStyle] while the
   /// row is highlighted.
   final TextStyle? shortcutTextStyle;
 
-  /// The colour of a `MenuDivider`.
+  /// The colour of a `UnaMenuDivider`.
   final Color? dividerColor;
 
-  /// The space around a `MenuDivider`.
+  /// The space around a `UnaMenuDivider`.
   final EdgeInsetsGeometry? dividerMargin;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ContextMenuTheme? lerp(
-    ContextMenuTheme? a,
-    ContextMenuTheme? b,
+  static UnaContextMenuTheme? lerp(
+    UnaContextMenuTheme? a,
+    UnaContextMenuTheme? b,
     double t,
-  ) => _$ContextMenuTheme.lerp(a, b, t);
+  ) => _$UnaContextMenuTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is ContextMenuTheme &&
+      other is UnaContextMenuTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 

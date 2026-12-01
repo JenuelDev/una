@@ -33,7 +33,7 @@ final motionDoc = ComponentDoc(
           description:
               '`StyleTokens.fluid` moves with `Motion.lively`; `crisp`, '
               '`pebble` and `sharp` with the quieter `Motion.calm`. Pass `motion:` to '
-              '`ThemeData` to replace it, or `Motion.none` to switch every '
+              '`UnaThemeData` to replace it, or `Motion.none` to switch every '
               'transition off.',
           minPreviewHeight: 260,
           builder: (_) => const MotionTokensExample(),
@@ -56,9 +56,9 @@ final motionDoc = ComponentDoc(
             '`Motion.lively.copyWith(...)`.',
           ),
           DocParagraph(
-            'A component theme can still say otherwise. `TabsTheme` has an '
-            '`indicatorSpring`, `ButtonTheme` a `pressScale` and a '
-            '`transitionDuration`, `ProgressBarTheme` a `spring`. Left '
+            'A component theme can still say otherwise. `UnaTabsTheme` has an '
+            '`indicatorSpring`, `UnaButtonTheme` a `pressScale` and a '
+            '`transitionDuration`, `UnaProgressBarTheme` a `spring`. Left '
             'null, they follow the tokens.',
           ),
         ],
@@ -96,9 +96,9 @@ final motionDoc = ComponentDoc(
           id: 'motion_indicator',
           title: 'MovingIndicator',
           description:
-              'The travelling selection of `Tabs`, `TabBar`, `ToggleGroup`, '
+              'The travelling selection of `UnaTabs`, `UnaTabBar`, `UnaToggleGroup`, '
               'the navigation bars and the menubar. (The highlighted row '
-              'of a menu, a `Select` or a `Command` does not travel. It '
+              'of a menu, a `UnaSelect` or a `UnaCommand` does not travel. It '
               'follows the pointer and the arrow keys at once.) The '
               'indicator is painted, not laid out, so nothing is rebuilt '
               'while it moves.',
@@ -111,8 +111,8 @@ final motionDoc = ComponentDoc(
           id: 'motion_entrance',
           title: 'Entrance and PopIn',
           description:
-              'For content that appears in response to the user. Wrap an '
-              '`Alert` or an `Empty` in an `Entrance` where it should '
+              'For content that appears in response to the user. Wrap a '
+              '`UnaAlert` or a `UnaEmpty` in an `Entrance` where it should '
               'arrive; on their own they are simply there, so a page of '
               'them does not animate when it opens.',
           minPreviewHeight: 240,
@@ -123,16 +123,16 @@ final motionDoc = ComponentDoc(
         title: 'Overlays and pages',
         children: [
           DocParagraph(
-            'A `Popover`, a menu, a `Select` list, a date picker, a '
-            '`Tooltip` and a `Dialog` all arrive the same way, in a fade '
+            'A `UnaPopover`, a menu, a `UnaSelect` list, a date picker, a '
+            '`UnaTooltip` and a `UnaDialog` all arrive the same way, in a fade '
             'with a little growth out of the edge that faces what opened '
             'them — `overlayScale` and `overlayTravel` on the `snappy` '
             'spring — and they leave over `fast`, sooner than they came. '
             'The portal publishes that edge as a `MotionOrigin`, which the '
             'entrance reads. No component takes a duration, a curve or a '
             'list of effects of its own. To move something differently, '
-            'give its subtree another `Motion` with `ThemeData(motion:)`, '
-            'and `Motion.none` to show it at once. A menu of a `Menubar` '
+            'give its subtree another `Motion` with `UnaThemeData(motion:)`, '
+            'and `Motion.none` to show it at once. A menu of a `UnaMenubar` '
             'or a tooltip that takes over from its neighbour only fades.',
           ),
           DocParagraph(
@@ -154,7 +154,7 @@ final motionDoc = ComponentDoc(
             'springs arrive at once, nothing scales, stretches or travels, '
             'and what is left is a short plain fade. Every component and '
             'every widget on this page goes through it, so there is '
-            'nothing to do per screen. A `Skeleton` stops shimmering '
+            'nothing to do per screen. A `UnaSkeleton` stops shimmering '
             'altogether.',
           ),
         ],

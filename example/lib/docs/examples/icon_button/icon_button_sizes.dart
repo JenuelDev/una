@@ -6,32 +6,32 @@ class IconButtonSizesExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        IconButton.outline(
-          size: ButtonSize.sm,
+        UnaIconButton.outline(
+          size: UnaButtonSize.sm,
           tooltip: 'Add',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
         ),
-        IconButton.outline(
+        UnaIconButton.outline(
           tooltip: 'Add',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
         ),
-        IconButton.outline(
-          size: ButtonSize.lg,
+        UnaIconButton.outline(
+          size: UnaButtonSize.lg,
           tooltip: 'Add',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
         ),
         // Anything else is the style: a small, quiet close button.
-        IconButton.ghost(
-          style: ButtonTheme(
+        UnaIconButton.ghost(
+          style: UnaButtonTheme(
             width: 24,
             height: 24,
             iconSize: 14,

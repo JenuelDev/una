@@ -13,7 +13,7 @@ final _motion = Motion.lively.copyWith(snappy: const MotionSpring());
 
 Widget _app(Widget child, {bool reduceMotion = false, Motion? motion}) {
   return UnaApp(
-    theme: ThemeData(motion: motion ?? _motion),
+    theme: UnaThemeData(motion: motion ?? _motion),
     home: Builder(
       builder: (context) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
@@ -199,19 +199,19 @@ void main() {
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Card(
+            UnaCard(
               onTap: () {},
               child: const SizedBox(width: 200, height: 80),
             ),
             SizedBox(
               width: 200,
-              child: ListTile(title: const Text('Row'), onTap: () {}),
+              child: UnaListTile(title: const Text('Row'), onTap: () {}),
             ),
           ],
         ),
       ),
     );
-    for (final type in [Card, ListTile]) {
+    for (final type in [UnaCard, UnaListTile]) {
       double scale() => tester
           .widget<Transform>(
             find

@@ -8,7 +8,7 @@ import 'package:una/una.dart';
 import '../../una_harness.dart';
 
 /// [DestinationStack] shows one destination's page and keeps the others
-/// alive off stage; and a [BottomNavigationBar] can show its labels.
+/// alive off stage; and a [UnaBottomNavigationBar] can show its labels.
 const _frame = Duration(milliseconds: 16);
 
 /// A page that counts its builds and holds a text field, to tell whether
@@ -327,7 +327,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
 
       index = 0;
-      await pumpUna(tester, app(), theme: ThemeData(motion: Motion.none));
+      await pumpUna(tester, app(), theme: UnaThemeData(motion: Motion.none));
       rebuild(() => index = 1);
       await tester.pump();
       final none = _incoming(tester, 'search');
@@ -376,18 +376,18 @@ void main() {
     });
   });
 
-  group('BottomNavigationBar labels', () {
+  group('UnaBottomNavigationBar labels', () {
     const destinations = [
-      NavigationDestination(
+      UnaNavigationDestination(
         icon: PhosphorIcon(PhosphorIconsRegular.house),
         label: 'Home',
       ),
-      NavigationDestination(
+      UnaNavigationDestination(
         icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
         label: 'Messages',
         badgeCount: 2,
       ),
-      NavigationDestination(
+      UnaNavigationDestination(
         icon: PhosphorIcon(PhosphorIconsRegular.user),
         label: 'Me',
       ),
@@ -395,13 +395,13 @@ void main() {
 
     Widget bar({bool? showLabels, bool? floating, int index = 0}) => Align(
       alignment: Alignment.bottomCenter,
-      child: BottomNavigationBar(
+      child: UnaBottomNavigationBar(
         destinations: destinations,
         selectedIndex: index,
         onDestinationSelected: (_) {},
         showLabels: showLabels,
         floating: floating,
-        action: NavigationAction(
+        action: UnaNavigationAction(
           icon: const PhosphorIcon(PhosphorIconsBold.plus),
           label: 'Compose',
           onPressed: () {},
@@ -423,23 +423,25 @@ void main() {
             tester,
             bar(floating: floating),
             formFactor: FormFactor.mobile,
-            theme: ThemeData(style: style),
+            theme: UnaThemeData(style: style),
           );
-          final plain = tester.getSize(find.byType(BottomNavigationBar)).height;
+          final plain = tester
+              .getSize(find.byType(UnaBottomNavigationBar))
+              .height;
           await tester.pumpWidget(const SizedBox.shrink());
 
           await pumpUna(
             tester,
             bar(showLabels: true, floating: floating),
             formFactor: FormFactor.mobile,
-            theme: ThemeData(style: style),
+            theme: UnaThemeData(style: style),
           );
           expect(tester.takeException(), isNull);
-          final theme = Theme.of(
-            tester.element(find.byType(BottomNavigationBar)),
+          final theme = UnaTheme.of(
+            tester.element(find.byType(UnaBottomNavigationBar)),
           );
           final labelled = tester
-              .getSize(find.byType(BottomNavigationBar))
+              .getSize(find.byType(UnaBottomNavigationBar))
               .height;
           // The icon, its label and a little air fit a destination of
           // the style's own height where that is a phone's; a shorter one
@@ -492,20 +494,20 @@ void main() {
         tester,
         Builder(
           builder: (context) {
-            measured = BottomNavigationBar.heightOf(context);
+            measured = UnaBottomNavigationBar.heightOf(context);
             return bar();
           },
         ),
         formFactor: FormFactor.mobile,
-        theme: ThemeData(
-          bottomNavigationBarTheme: const BottomNavigationBarTheme(
+        theme: UnaThemeData(
+          bottomNavigationBarTheme: const UnaBottomNavigationBarTheme(
             showLabels: true,
           ),
         ),
       );
       expect(find.text('Messages'), findsOneWidget);
       expect(
-        tester.getSize(find.byType(BottomNavigationBar)).height,
+        tester.getSize(find.byType(UnaBottomNavigationBar)).height,
         moreOrLessEquals(measured, epsilon: .01),
       );
     });
@@ -519,7 +521,9 @@ void main() {
         formFactor: FormFactor.mobile,
       );
       await tester.pump(const Duration(milliseconds: 300));
-      final theme = Theme.of(tester.element(find.byType(BottomNavigationBar)));
+      final theme = UnaTheme.of(
+        tester.element(find.byType(UnaBottomNavigationBar)),
+      );
       Color colourOf(String label) =>
           tester.widget<Text>(find.text(label)).style!.color!;
       expect(
@@ -544,7 +548,7 @@ void main() {
         formFactor: FormFactor.mobile,
       );
       expect(tester.takeException(), isNull);
-      final barRect = tester.getRect(find.byType(BottomNavigationBar));
+      final barRect = tester.getRect(find.byType(UnaBottomNavigationBar));
       final label = tester.getRect(find.text('Home'));
       expect(label.bottom, lessThanOrEqualTo(barRect.bottom));
     });

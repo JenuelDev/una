@@ -12,7 +12,7 @@ class CarouselCardsExample extends StatefulWidget {
 }
 
 class _CarouselCardsExampleState extends State<CarouselCardsExample> {
-  final controller = CarouselController();
+  final controller = UnaCarouselController();
 
   static const _jobs = [
     ('Staff Product Designer', 'Birchline · Copenhagen'),
@@ -36,18 +36,18 @@ class _CarouselCardsExampleState extends State<CarouselCardsExample> {
         gap: GapSize.md,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Carousel(
+          UnaCarousel(
             controller: controller,
             height: 176,
             viewportFraction: .78,
             semanticLabel: 'Recommended jobs',
             children: [
               for (final (title, company) in _jobs)
-                Card(
+                UnaCard(
                   title: Text(title, maxLines: 1),
                   description: Text(company, maxLines: 1),
-                  footer: Button.outline(
-                    size: ButtonSize.sm,
+                  footer: UnaButton.outline(
+                    size: UnaButtonSize.sm,
                     onPressed: () {},
                     child: const Text('View'),
                   ),
@@ -57,7 +57,7 @@ class _CarouselCardsExampleState extends State<CarouselCardsExample> {
           // The controller reports each change of page.
           ListenableBuilder(
             listenable: controller,
-            builder: (context, _) => PageIndicator(
+            builder: (context, _) => UnaPageIndicator(
               count: _jobs.length,
               index: controller.page,
               onSelected: controller.animateToPage,

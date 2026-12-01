@@ -19,7 +19,7 @@ class _SegmentedControlExpandedExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
       child: Column(
@@ -30,16 +30,16 @@ class _SegmentedControlExpandedExampleState
           Semantics(
             label: 'Billing period',
             container: true,
-            child: SegmentedControl<String>(
+            child: UnaSegmentedControl<String>(
               expands: true,
               enabled: !locked,
               value: plan,
               onChanged: (value) => setState(() => plan = value),
               segments: const [
-                Segment(value: 'monthly', label: Text('Monthly')),
-                Segment(value: 'yearly', label: Text('Yearly')),
+                UnaSegment(value: 'monthly', label: Text('Monthly')),
+                UnaSegment(value: 'yearly', label: Text('Yearly')),
                 // Not on offer yet.
-                Segment(
+                UnaSegment(
                   value: 'lifetime',
                   label: Text('Lifetime'),
                   enabled: false,
@@ -47,7 +47,7 @@ class _SegmentedControlExpandedExampleState
               ],
             ),
           ),
-          Switch(
+          UnaSwitch(
             value: locked,
             onChanged: (value) => setState(() => locked = value),
             label: const Text('Lock the choice'),

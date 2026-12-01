@@ -12,7 +12,7 @@ class ChartsLineStylesExample extends StatefulWidget {
 }
 
 class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
-  LineInterpolation interpolation = LineInterpolation.monotone;
+  UnaLineInterpolation interpolation = UnaLineInterpolation.monotone;
   bool dots = true;
 
   @override
@@ -28,22 +28,25 @@ class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
             runSpacing: 12,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              SegmentedControl<LineInterpolation>(
+              UnaSegmentedControl<UnaLineInterpolation>(
                 value: interpolation,
                 onChanged: (value) => setState(() => interpolation = value),
                 segments: const [
-                  Segment(
-                    value: LineInterpolation.monotone,
+                  UnaSegment(
+                    value: UnaLineInterpolation.monotone,
                     label: Text('Curve'),
                   ),
-                  Segment(
-                    value: LineInterpolation.linear,
+                  UnaSegment(
+                    value: UnaLineInterpolation.linear,
                     label: Text('Straight'),
                   ),
-                  Segment(value: LineInterpolation.step, label: Text('Step')),
+                  UnaSegment(
+                    value: UnaLineInterpolation.step,
+                    label: Text('Step'),
+                  ),
                 ],
               ),
-              Switch(
+              UnaSwitch(
                 value: dots,
                 onChanged: (value) => setState(() => dots = value),
                 label: const Text('Dots'),
@@ -52,7 +55,7 @@ class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
           ),
           SizedBox(
             height: 220,
-            child: LineChart(
+            child: UnaLineChart(
               // Response time against load.
               xValues: const [10, 20, 40, 80, 120, 160, 200],
               xFormatter: (rps) => '${rps.round()} rps',
@@ -60,11 +63,11 @@ class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
               interpolation: interpolation,
               dots: dots,
               series: const [
-                ChartSeries(
+                UnaChartSeries(
                   label: 'p50',
                   values: [42, 44, 47, 55, 68, 90, 131],
                 ),
-                ChartSeries(
+                UnaChartSeries(
                   label: 'p95',
                   values: [88, 91, 102, 130, 176, 248, 362],
                 ),

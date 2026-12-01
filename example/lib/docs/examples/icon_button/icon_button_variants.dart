@@ -10,27 +10,27 @@ class IconButtonVariantsExample extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        IconButton(
+        UnaIconButton(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
         ),
-        IconButton.secondary(
+        UnaIconButton.secondary(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
         ),
-        IconButton.destructive(
+        UnaIconButton.destructive(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
         ),
-        IconButton.outline(
+        UnaIconButton.outline(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
         ),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),

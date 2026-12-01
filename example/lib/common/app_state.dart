@@ -10,14 +10,14 @@ import 'package:una/una.dart';
 /// All of it is provided above `UnaApp` (see `App` in `main.dart`), so
 /// every route — including full-screen ones a screen pushes — can read it.
 
-final themeModeProvider = Provider((_) => Signal(ThemeMode.light));
+final themeModeProvider = Provider((_) => Signal(UnaThemeMode.light));
 
 final directionalityProvider = Provider((context) => Signal(TextDirection.ltr));
 
 /// The theme the whole app is built from, edited by the customizer panel.
 ///
 /// Compared by value, not by identity: a write here rebuilds two full
-/// [ThemeData]s and restarts a 200 ms lerp across every component theme,
+/// [UnaThemeData]s and restarts a 200 ms lerp across every component theme,
 /// which is far too expensive to spend on a `copyWith` that changed nothing.
 final themeConfigProvider = Provider(
   (_) => Signal(
@@ -81,6 +81,7 @@ void toggleThemeMode(BuildContext context) {
   themeModeProvider
       .of(context)
       .updateValue(
-        (mode) => mode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light,
+        (mode) =>
+            mode == UnaThemeMode.light ? UnaThemeMode.dark : UnaThemeMode.light,
       );
 }

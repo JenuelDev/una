@@ -8,7 +8,7 @@ class SliderBasicExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return const SizedBox(
       width: 300,
-      child: Slider(
+      child: UnaSlider(
         initialValue: 33,
         max: 100,
       ),

@@ -6,14 +6,14 @@ import 'package:una/src/utils/spring.dart';
 
 /// A customizable linear progress indicator widget.
 ///
-/// The [ProgressBar] widget displays a styled progress bar with
+/// The [UnaProgressBar] widget displays a styled progress bar with
 /// configurable colors, height, and border radius. It integrates with
-/// [Theme] for consistent styling. A determinate bar glides to a new
+/// [UnaTheme] for consistent styling. A determinate bar glides to a new
 /// value on the theme's motion tokens; an indeterminate one is painted, not
 /// rebuilt, for as long as it runs.
-class ProgressBar extends StatefulWidget {
+class UnaProgressBar extends StatefulWidget {
   /// Creates a progress bar widget with the specified properties.
-  const ProgressBar({
+  const UnaProgressBar({
     super.key,
     this.value,
     this.trackColor,
@@ -26,65 +26,65 @@ class ProgressBar extends StatefulWidget {
     this.innerBorderRadius,
   });
 
-  /// {@template ProgressBar.value}
+  /// {@template UnaProgressBar.value}
   /// The progress value between 0.0 and 1.0.
   /// If null, displays an indeterminate progress animation.
   /// {@endtemplate}
   final double? value;
 
-  /// {@template ProgressBar.trackColor}
-  /// The colour of the track the progress fills, as on a `ProgressRing`.
+  /// {@template UnaProgressBar.trackColor}
+  /// The colour of the track the progress fills, as on a `UnaProgressRing`.
   /// Defaults to the theme's.
   /// {@endtemplate}
   final Color? trackColor;
 
-  /// {@template ProgressBar.color}
+  /// {@template UnaProgressBar.color}
   /// The color of the progress indicator itself.
   /// Defaults to the theme's primary color if not specified; overridden by
-  /// [ProgressBar.valueColor] if set.
+  /// [UnaProgressBar.valueColor] if set.
   /// {@endtemplate}
   final Color? color;
 
-  /// {@template ProgressBar.valueColor}
+  /// {@template UnaProgressBar.valueColor}
   /// An animated color value for the progress indicator.
   /// Overrides [color] if provided; defaults to null (uses [color]).
   /// {@endtemplate}
   final Animation<Color?>? valueColor;
 
-  /// {@template ProgressBar.height}
+  /// {@template UnaProgressBar.height}
   /// The height of the bar. Defaults to the theme's.
   /// {@endtemplate}
   final double? height;
 
-  /// {@template ProgressBar.semanticLabel}
+  /// {@template UnaProgressBar.semanticLabel}
   /// The accessibility label for the progress bar.
   /// Provides context to screen readers; defaults to null.
   /// {@endtemplate}
   final String? semanticLabel;
 
-  /// {@template ProgressBar.semanticValue}
+  /// {@template UnaProgressBar.semanticValue}
   /// The progress as assistive technology reads it. Defaults to [value] as
   /// a percentage, and to nothing while the bar is indeterminate.
   /// {@endtemplate}
   final String? semanticValue;
 
-  /// {@template ProgressBar.borderRadius}
+  /// {@template UnaProgressBar.borderRadius}
   /// The border radius of the progress bar's outer container.
   /// Defaults to a circular radius of 16 if not specified.
   /// {@endtemplate}
   final BorderRadius? borderRadius;
 
-  /// {@template ProgressBar.innerBorderRadius}
+  /// {@template UnaProgressBar.innerBorderRadius}
   /// The border radius of the progress indicator itself.
   /// Defaults to zero (sharp edges) if not specified.
   /// {@endtemplate}
   final BorderRadius? innerBorderRadius;
 
   @override
-  State<ProgressBar> createState() => _ProgressState();
+  State<UnaProgressBar> createState() => _ProgressState();
 }
 
-class _ProgressState extends State<ProgressBar>
+class _ProgressState extends State<UnaProgressBar>
     with SingleTickerProviderStateMixin {
   static const int _kIndeterminateLinearDuration = 1800;
 
@@ -139,7 +139,7 @@ class _ProgressState extends State<ProgressBar>
   }
 
   @override
-  void didUpdateWidget(ProgressBar oldWidget) {
+  void didUpdateWidget(UnaProgressBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if ((widget.value == null) != (oldWidget.value == null)) {
       _syncController();
@@ -163,7 +163,7 @@ class _ProgressState extends State<ProgressBar>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final height = widget.height ?? theme.progressBarTheme.height ?? 16.0;
     final effectiveColor =
         widget.color ??

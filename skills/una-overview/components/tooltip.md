@@ -13,9 +13,9 @@ class TooltipBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Text('Add to library'),
-      child: Button.outline(
+      child: UnaButton.outline(
         onPressed: () {},
         child: const Text('Show Tooltip'),
       ),
@@ -83,7 +83,7 @@ class _SideTooltip extends StatelessWidget {
       ),
     };
 
-    return Tooltip(
+    return UnaTooltip(
       anchor: anchor,
       // The arrow points back at the trigger, opposite the placement side.
       arrowDirection: switch (direction) {
@@ -93,7 +93,7 @@ class _SideTooltip extends StatelessWidget {
         AxisDirection.right => AxisDirection.left,
       },
       builder: (context) => const Text('Add to library'),
-      child: Button.outline(onPressed: () {}, child: Text(label)),
+      child: UnaButton.outline(onPressed: () {}, child: Text(label)),
     );
   }
 }
@@ -110,9 +110,9 @@ class TooltipIconExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Text('Additional information'),
-      child: IconButton.ghost(
+      child: UnaIconButton.ghost(
         icon: const PhosphorIcon(PhosphorIconsRegular.info),
         onPressed: () {},
       ),
@@ -134,13 +134,13 @@ class TooltipLongContentExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       // Long content wraps at the tooltip's max width.
       builder: (context) => const Text(
         'To learn more about how this works, check out the docs. If you '
         'have any questions, please reach out to us.',
       ),
-      child: Button.outline(
+      child: UnaButton.outline(
         onPressed: () {},
         child: const Text('Show Tooltip'),
       ),
@@ -164,10 +164,10 @@ class TooltipDisabledExample extends StatelessWidget {
   Widget build(BuildContext context) {
     // A disabled button absorbs pointer events, so a wrapper reports the
     // hover on its behalf.
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Text('This feature is currently unavailable'),
       child: UnaGestureDetector(
-        child: Button.outline(
+        child: UnaButton.outline(
           enabled: false,
           onPressed: () {},
           child: const Text('Disabled'),
@@ -189,16 +189,16 @@ class TooltipKeyboardExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text('Save Changes'),
           SizedBox(width: 6),
-          Kbd('S'),
+          UnaKbd('S'),
         ],
       ),
-      child: IconButton.outline(
+      child: UnaIconButton.outline(
         icon: const PhosphorIcon(PhosphorIconsRegular.floppyDisk),
         onPressed: () {},
       ),
@@ -218,9 +218,9 @@ class TooltipLinkExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Text('Click to read the documentation'),
-      child: Button.link(
+      child: UnaButton.link(
         onPressed: () {},
         child: const Text('Learn more'),
       ),
@@ -240,7 +240,7 @@ class TooltipFormattedExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) {
         final style = DefaultTextStyle.of(context).style;
         return Column(
@@ -259,7 +259,7 @@ class TooltipFormattedExample extends StatelessWidget {
           ],
         );
       },
-      child: Button.outline(onPressed: () {}, child: const Text('Status')),
+      child: UnaButton.outline(onPressed: () {}, child: const Text('Status')),
     );
   }
 }

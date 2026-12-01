@@ -20,11 +20,11 @@ final responsiveDoc = ComponentDoc(
         children: [
           DocParagraph(
             "The theme carries six breakpoints matching Tailwind's "
-            'scale. Override any of them on `ThemeData`.',
+            'scale. Override any of them on `UnaThemeData`.',
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   breakpoints: Breakpoints(
     tn: 0,     // tiny
     sm: 640,
@@ -49,7 +49,7 @@ ThemeData(
             code: '''
 ResponsiveBuilder(
   builder: (context, breakpoint) {
-    final sm = breakpoint >= Theme.of(context).breakpoints.sm;
+    final sm = breakpoint >= UnaTheme.of(context).breakpoints.sm;
     return sm ? const WideLayout() : const NarrowLayout();
   },
 )''',

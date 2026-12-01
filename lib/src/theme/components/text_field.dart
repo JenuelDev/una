@@ -4,14 +4,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'text_field.g.theme.dart';
 
-/// {@template TextFieldTheme}
-/// Theme for the `TextField` widget.
+/// {@template UnaTextFieldTheme}
+/// Theme for the `UnaTextField` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class TextFieldTheme with _$TextFieldTheme {
-  /// {@macro TextFieldTheme}
-  const TextFieldTheme({
+class UnaTextFieldTheme with _$UnaTextFieldTheme {
+  /// {@macro UnaTextFieldTheme}
+  const UnaTextFieldTheme({
     bool canMerge = true,
     this.decoration,
     this.padding,
@@ -41,66 +41,66 @@ class TextFieldTheme with _$TextFieldTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro TextField.decoration}
+  /// {@macro UnaTextField.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro TextField.padding}
+  /// {@macro UnaTextField.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro TextField.style}
+  /// {@macro UnaTextField.style}
   final TextStyle? style;
 
-  /// {@macro TextField.cursorColor}
+  /// {@macro UnaTextField.cursorColor}
   final Color? cursorColor;
 
-  /// {@macro TextField.cursorWidth}
+  /// {@macro UnaTextField.cursorWidth}
   final double? cursorWidth;
 
-  /// {@macro TextField.cursorHeight}
+  /// {@macro UnaTextField.cursorHeight}
   final double? cursorHeight;
 
-  /// {@macro TextField.cursorRadius}
+  /// {@macro UnaTextField.cursorRadius}
   final Radius? cursorRadius;
 
-  /// {@macro TextField.cursorOpacityAnimates}
+  /// {@macro UnaTextField.cursorOpacityAnimates}
   final bool? cursorOpacityAnimates;
 
-  /// {@macro TextField.placeholderStyle}
+  /// {@macro UnaTextField.placeholderStyle}
   final TextStyle? placeholderStyle;
 
-  /// {@macro TextField.alignment}
+  /// {@macro UnaTextField.alignment}
   final AlignmentGeometry? alignment;
 
-  /// {@macro TextField.placeholderAlignment}
+  /// {@macro UnaTextField.placeholderAlignment}
   final AlignmentGeometry? placeholderAlignment;
 
-  /// {@macro TextField.inputPadding}
+  /// {@macro UnaTextField.inputPadding}
   final EdgeInsetsGeometry? inputPadding;
 
-  /// {@macro TextField.mainAxisAlignment}
+  /// {@macro UnaTextField.mainAxisAlignment}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@macro TextField.crossAxisAlignment}
+  /// {@macro UnaTextField.crossAxisAlignment}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@macro TextField.gap}
+  /// {@macro UnaTextField.gap}
   final double? gap;
 
-  /// {@macro TextField.constraints}
+  /// {@macro UnaTextField.constraints}
   final BoxConstraints? constraints;
 
-  /// {@macro TextField.scrollbarPadding}
+  /// {@macro UnaTextField.scrollbarPadding}
   final EdgeInsetsGeometry? scrollbarPadding;
 
-  /// {@macro TextField.verticalGap}
+  /// {@macro UnaTextField.verticalGap}
   final double? verticalGap;
 
-  /// {@macro TextField.useBrowserContextMenu}
+  /// {@macro UnaTextField.useBrowserContextMenu}
   final bool? useBrowserContextMenu;
 
   /// Whether a text field's selection menu is the operating system's own
   /// where it can draw one — iOS 16 and later — instead of the package's
-  /// `TextSelectionToolbar`. Defaults to false.
+  /// `UnaTextSelectionToolbar`. Defaults to false.
   ///
   /// The system's menu is not themed, but pasting from it does not raise
   /// iOS's "allow paste" dialog, which a paste from any menu drawn by the
@@ -109,9 +109,9 @@ class TextFieldTheme with _$TextFieldTheme {
   final bool? useSystemContextMenu;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static TextFieldTheme? lerp(
-    TextFieldTheme? a,
-    TextFieldTheme? b,
+  static UnaTextFieldTheme? lerp(
+    UnaTextFieldTheme? a,
+    UnaTextFieldTheme? b,
     double t,
-  ) => _$TextFieldTheme.lerp(a, b, t);
+  ) => _$UnaTextFieldTheme.lerp(a, b, t);
 }

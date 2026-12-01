@@ -11,15 +11,15 @@ class SliverAppBarFloatingExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PhoneFrame(
-      child: Scaffold(
+      child: UnaScaffold(
         body: CustomScrollView(
           slivers: [
-            SliverAppBar(
+            UnaSliverAppBar(
               pinned: false,
               floating: true,
               title: const Text('Feed'),
               actions: [
-                IconButton.ghost(
+                UnaIconButton.ghost(
                   icon: const PhosphorIcon(PhosphorIconsRegular.bell),
                   semanticLabel: 'Notifications',
                   onPressed: () {},
@@ -28,7 +28,7 @@ class SliverAppBarFloatingExample extends StatelessWidget {
             ),
             SliverList.builder(
               itemCount: 40,
-              itemBuilder: (context, index) => ListTile(
+              itemBuilder: (context, index) => UnaListTile(
                 title: Text('Post ${index + 1}'),
                 subtitle: const Text('Scroll down, then a little back up'),
               ),

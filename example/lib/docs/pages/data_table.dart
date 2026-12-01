@@ -7,8 +7,8 @@ final dataTableDoc = ComponentDoc(
   title: 'Data Table',
   description:
       'Rows and columns with sorting, filtering, selection and paging, '
-      'all held by a `DataTableController`; made with '
-      '`DataTableController.remote`, it asks a server for one page at a '
+      'all held by a `UnaDataTableController`; made with '
+      '`UnaDataTableController.remote`, it asks a server for one page at a '
       'time instead. For cells of your own with none of that, use '
       '`UnaTable`, the grid it is built on.',
   examples: [
@@ -27,9 +27,9 @@ final dataTableDoc = ComponentDoc(
       id: 'data_table_remote',
       title: 'Rows from a server',
       description:
-          '`DataTableController.remote` holds one page and asks a source '
+          '`UnaDataTableController.remote` holds one page and asks a source '
           'for each. `onPageRequested` gets the page, the sort and the '
-          '`query`, and answers with a `DataTablePage` of rows and, '
+          '`query`, and answers with a `UnaDataTablePage` of rows and, '
           'optionally, the `rowCount`. Skeleton rows stand in while a page '
           'loads, and an answer overtaken by a newer request is dropped. '
           'The table sorts and filters nothing itself. A column is '

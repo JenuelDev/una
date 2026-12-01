@@ -1,10 +1,10 @@
 # Chat List
 
-A conversation as a lazily built list of messages, anchored to the newest. `ChatList` is generic over your message type and controlled by its parent. Give it the messages, oldest first, an `idOf` and an `itemBuilder`. It animates what is added, removed or resized, keeps the end in view while the reader is there, and holds the view still once they have scrolled away.
+A conversation as a lazily built list of messages, anchored to the newest. `UnaChatList` is generic over your message type and controlled by its parent. Give it the messages, oldest first, an `idOf` and an `itemBuilder`. It animates what is added, removed or resized, keeps the end in view while the reader is there, and holds the view still once they have scrolled away.
 
 ## Messages arriving
 
-A new message opens its height on a spring, so the ones above glide up, while it grows out of the corner its tail is in. `directionOf` says which side that is. `sameGroup` sets a run of one sender tighter, and `item.isLastInGroup` tells the builder which bubble keeps the tail. A reply that starts as a `TypingIndicator` and becomes text keeps its id, so it is one bubble changing size, not two messages.
+A new message opens its height on a spring, so the ones above glide up, while it grows out of the corner its tail is in. `directionOf` says which side that is. `sameGroup` sets a run of one sender tighter, and `item.isLastInGroup` tells the builder which bubble keeps the tail. A reply that starts as a `UnaTypingIndicator` and becomes text keeps its id, so it is one bubble changing size, not two messages.
 
 ```dart
 import 'dart:async';
@@ -83,27 +83,27 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
         children: [
           SizedBox(
             height: 320,
-            child: ChatList<_Message>(
+            child: UnaChatList<_Message>(
               messages: _messages,
               idOf: (message) => message.id,
               directionOf: (message) => message.mine
-                  ? ChatBubbleDirection.outgoing
-                  : ChatBubbleDirection.incoming,
+                  ? UnaChatBubbleDirection.outgoing
+                  : UnaChatBubbleDirection.incoming,
               // A run of one sender is set tighter and shares one tail.
               sameGroup: (a, b) => a.mine == b.mine,
               itemBuilder: (context, item) {
                 final (id: _, :text, :mine) = item.message;
-                return ChatBubble(
+                return UnaChatBubble(
                   direction: mine
-                      ? ChatBubbleDirection.outgoing
-                      : ChatBubbleDirection.incoming,
+                      ? UnaChatBubbleDirection.outgoing
+                      : UnaChatBubbleDirection.incoming,
                   showTail: item.isLastInGroup,
                   child: mine
                       ? Text(text!)
-                      : StreamingText(
+                      : UnaStreamingText(
                           text ?? '',
                           streaming: text == null,
-                          placeholder: const TypingIndicator(),
+                          placeholder: const UnaTypingIndicator(),
                         ),
                 );
               },
@@ -113,8 +113,11 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
             mainAxisAlignment: MainAxisAlignment.end,
             gap: GapSize.sm,
             children: [
-              Button.outline(onPressed: _receive, child: const Text('Receive')),
-              Button(onPressed: _send, child: const Text('Send')),
+              UnaButton.outline(
+                onPressed: _receive,
+                child: const Text('Receive'),
+              ),
+              UnaButton(onPressed: _send, child: const Text('Send')),
             ],
           ),
         ],
@@ -126,7 +129,7 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
 
 ## Following a streamed reply
 
-While the reader is within `ChatListTheme.followDistance` of the end, the list follows content that grows. Scroll back while the reply is still being written and the view holds exactly where it is. A `ChatListController` reports `atEnd` and `unseenCount` and scrolls back with `scrollToEnd`, which is what the round button does; pass `showJumpToLatest: false` to hide it or a `jumpToLatestBuilder` for your own. Older messages added at the start, from `onStartReached`, never move the view.
+While the reader is within `UnaChatListTheme.followDistance` of the end, the list follows content that grows. Scroll back while the reply is still being written and the view holds exactly where it is. A `UnaChatListController` reports `atEnd` and `unseenCount` and scrolls back with `scrollToEnd`, which is what the round button does; pass `showJumpToLatest: false` to hide it or a `jumpToLatestBuilder` for your own. Older messages added at the start, from `onStartReached`, never move the view.
 
 ```dart
 import 'dart:async';
@@ -155,7 +158,7 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
 
   // Each reply keeps its text in a controller, so a bubble that is
   // scrolled out of the lazy list and built again loses nothing.
-  final _replies = <StreamingTextController>[];
+  final _replies = <UnaStreamingTextController>[];
   Timer? _timer;
 
   bool get _writing => _replies.isNotEmpty && !_replies.last.isDone;
@@ -170,7 +173,7 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
   }
 
   void _ask() {
-    final reply = StreamingTextController();
+    final reply = UnaStreamingTextController();
     setState(() => _replies.add(reply));
     // A stand-in for a model: a few words at a time, unevenly.
     final words = _answer.split(' ');
@@ -203,22 +206,22 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
         children: [
           SizedBox(
             height: 320,
-            child: ChatList<int>(
+            child: UnaChatList<int>(
               // Questions are even, the replies to them odd.
               messages: [for (var i = 0; i < _replies.length * 2; i++) i],
               idOf: (index) => index,
               directionOf: (index) => index.isEven
-                  ? ChatBubbleDirection.outgoing
-                  : ChatBubbleDirection.incoming,
+                  ? UnaChatBubbleDirection.outgoing
+                  : UnaChatBubbleDirection.incoming,
               itemBuilder: (context, item) => item.message.isEven
-                  ? const ChatBubble(
-                      direction: ChatBubbleDirection.outgoing,
+                  ? const UnaChatBubble(
+                      direction: UnaChatBubbleDirection.outgoing,
                       child: Text('How does the list follow a reply?'),
                     )
-                  : ChatBubble(
-                      child: StreamingText.controller(
+                  : UnaChatBubble(
+                      child: UnaStreamingText.controller(
                         _replies[item.message ~/ 2],
-                        placeholder: const TypingIndicator(),
+                        placeholder: const UnaTypingIndicator(),
                       ),
                     ),
             ),
@@ -226,8 +229,8 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: _writing
-                ? Button.outline(onPressed: _stop, child: const Text('Stop'))
-                : Button(onPressed: _ask, child: const Text('Ask')),
+                ? UnaButton.outline(onPressed: _stop, child: const Text('Stop'))
+                : UnaButton(onPressed: _ask, child: const Text('Ask')),
           ),
         ],
       ),

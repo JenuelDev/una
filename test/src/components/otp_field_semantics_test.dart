@@ -8,18 +8,18 @@ import '../../una_harness.dart';
 /// an obscured field gives no digit away.
 void main() {
   Finder slot(int i) => find.descendant(
-    of: find.byType(OtpFieldSlot).at(i),
+    of: find.byType(UnaOtpFieldSlot).at(i),
     matching: find.byType(EditableText),
   );
 
   Widget field({bool obscure = false, String? semanticLabel}) => Center(
-    child: OtpField(
+    child: UnaOtpField(
       maxLength: 3,
       obscureText: obscure,
       semanticLabel: semanticLabel,
       children: const [
-        OtpFieldGroup(
-          children: [OtpFieldSlot(), OtpFieldSlot(), OtpFieldSlot()],
+        UnaOtpFieldGroup(
+          children: [UnaOtpFieldSlot(), UnaOtpFieldSlot(), UnaOtpFieldSlot()],
         ),
       ],
     ),
@@ -53,12 +53,12 @@ void main() {
     await pumpUna(
       tester,
       Center(
-        child: OtpFormField(
+        child: UnaOtpFormField(
           maxLength: 2,
           label: const Text('PIN'),
           description: const Text('From the letter'),
           children: const [
-            OtpFieldGroup(children: [OtpFieldSlot(), OtpFieldSlot()]),
+            UnaOtpFieldGroup(children: [UnaOtpFieldSlot(), UnaOtpFieldSlot()]),
           ],
         ),
       ),

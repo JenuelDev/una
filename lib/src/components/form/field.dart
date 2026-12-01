@@ -22,7 +22,7 @@ typedef FromValueTransformer<T> = T Function(dynamic value);
 ///
 /// The [UnaFormField] extends [FormField] to provide a styled input
 /// field with a label, error display, and description, integrated with
-/// `Theme` via [InputDecorator]. It supports validation, focus
+/// `UnaTheme` via [InputDecorator]. It supports validation, focus
 /// management, and value transformation, designed for use within a
 /// [UnaForm].
 @immutable

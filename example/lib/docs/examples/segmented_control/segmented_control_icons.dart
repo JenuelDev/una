@@ -15,11 +15,11 @@ class SegmentedControlIconsExample extends StatefulWidget {
 class _SegmentedControlIconsExampleState
     extends State<SegmentedControlIconsExample> {
   String layout = 'list';
-  ThemeMode mode = ThemeMode.light;
+  UnaThemeMode mode = UnaThemeMode.light;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: theme.layoutTheme.gap(GapSize.lg),
@@ -27,23 +27,23 @@ class _SegmentedControlIconsExampleState
         Semantics(
           label: 'Layout',
           container: true,
-          child: SegmentedControl<String>(
+          child: UnaSegmentedControl<String>(
             value: layout,
             onChanged: (value) => setState(() => layout = value),
             segments: const [
-              Segment(
+              UnaSegment(
                 value: 'list',
                 icon: PhosphorIcon(PhosphorIconsRegular.listBullets),
                 semanticLabel: 'List',
                 tooltip: 'List',
               ),
-              Segment(
+              UnaSegment(
                 value: 'grid',
                 icon: PhosphorIcon(PhosphorIconsRegular.squaresFour),
                 semanticLabel: 'Grid',
                 tooltip: 'Grid',
               ),
-              Segment(
+              UnaSegment(
                 value: 'board',
                 icon: PhosphorIcon(PhosphorIconsRegular.kanban),
                 semanticLabel: 'Board',
@@ -55,22 +55,22 @@ class _SegmentedControlIconsExampleState
         Semantics(
           label: 'Appearance',
           container: true,
-          child: SegmentedControl<ThemeMode>(
+          child: UnaSegmentedControl<UnaThemeMode>(
             value: mode,
             onChanged: (value) => setState(() => mode = value),
             segments: const [
-              Segment(
-                value: ThemeMode.light,
+              UnaSegment(
+                value: UnaThemeMode.light,
                 icon: PhosphorIcon(PhosphorIconsRegular.sun),
                 label: Text('Light'),
               ),
-              Segment(
-                value: ThemeMode.dark,
+              UnaSegment(
+                value: UnaThemeMode.dark,
                 icon: PhosphorIcon(PhosphorIconsRegular.moon),
                 label: Text('Dark'),
               ),
-              Segment(
-                value: ThemeMode.system,
+              UnaSegment(
+                value: UnaThemeMode.system,
                 icon: PhosphorIcon(PhosphorIconsRegular.desktop),
                 label: Text('System'),
               ),

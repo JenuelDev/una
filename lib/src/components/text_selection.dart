@@ -22,20 +22,20 @@ import 'package:una/src/utils/entrance.dart';
 /// target of at least 48 points whatever its drawn size (the framework
 /// widens it).
 ///
-/// `TextField`, `Textarea` and `SelectionArea` use
+/// `UnaTextField`, `UnaTextarea` and `UnaSelectionArea` use
 /// [UnaTextSelectionControls.adaptive] by default: these controls where
 /// the platform is touch-first (iOS, Android, Fuchsia) and none on a
 /// desktop, where a selection is made with the pointer and has no handles.
 /// Pass an instance as `selectionControls` to get handles everywhere:
 ///
 /// ```dart
-/// TextField(selectionControls: unaTextSelectionControls)
+/// UnaTextField(selectionControls: unaTextSelectionControls)
 /// ```
 ///
-/// Colour and size come from `ThemeData.textSelectionTheme`.
+/// Colour and size come from `UnaThemeData.textSelectionTheme`.
 ///
 /// The controls draw handles only. The menu over a selection is built by
-/// the field's `contextMenuBuilder` — a [TextSelectionToolbar] by default
+/// the field's `contextMenuBuilder` — a [UnaTextSelectionToolbar] by default
 /// on touch platforms.
 class UnaTextSelectionControls extends TextSelectionControls
     with TextSelectionHandleControls {
@@ -100,7 +100,7 @@ class UnaTextSelectionControls extends TextSelectionControls
     double textLineHeight, [
     VoidCallback? onTap,
   ]) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final selection = theme.textSelectionTheme;
     final dot = _dot = selection.handleSize ?? _fallbackDot;
     return SizedBox.fromSize(
@@ -203,14 +203,14 @@ class _HandlePainter extends CustomPainter {
 /// When the actions do not fit the screen's width, a caret at the end pages
 /// to the rest and one at the start pages back.
 ///
-/// `TextField`, `Textarea` and `SelectionArea` show one by default on iOS
-/// and Android. To add an action of your own, build one from the field's
+/// `UnaTextField`, `UnaTextarea` and `UnaSelectionArea` show one by default on
+/// iOS and Android. To add an action of your own, build one from the field's
 /// items:
 ///
 /// ```dart
-/// TextField(
+/// UnaTextField(
 ///   contextMenuBuilder: (context, editableTextState) {
-///     return TextSelectionToolbar.buttonItems(
+///     return UnaTextSelectionToolbar.buttonItems(
 ///       anchors: editableTextState.contextMenuAnchors,
 ///       buttonItems: [
 ///         ...editableTextState.contextMenuButtonItems,
@@ -229,12 +229,12 @@ class _HandlePainter extends CustomPainter {
 ///
 /// The toolbar never takes the keyboard focus: the field keeps its caret
 /// and its keyboard while the toolbar shows. Height, colours and the gap to
-/// the selection come from `ThemeData.textSelectionTheme`.
-class TextSelectionToolbar extends StatelessWidget {
+/// the selection come from `UnaThemeData.textSelectionTheme`.
+class UnaTextSelectionToolbar extends StatelessWidget {
   /// Creates a toolbar of [children] — usually
-  /// [TextSelectionToolbarButton]s — that sits above [anchorAbove] when it
+  /// [UnaTextSelectionToolbarButton]s — that sits above [anchorAbove] when it
   /// fits there and below [anchorBelow] otherwise.
-  const TextSelectionToolbar({
+  const UnaTextSelectionToolbar({
     required this.anchorAbove,
     required this.anchorBelow,
     required this.children,
@@ -274,7 +274,7 @@ class TextSelectionToolbar extends StatelessWidget {
   }
 
   /// Creates the toolbar for a [SelectableRegion], which is what a
-  /// `SelectionArea` is: copy and select all.
+  /// `UnaSelectionArea` is: copy and select all.
   static Widget selectableRegion({
     required SelectableRegionState selectableRegionState,
     Key? key,
@@ -332,7 +332,7 @@ class TextSelectionToolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(children.isNotEmpty, 'A selection toolbar needs an action.');
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final selection = theme.textSelectionTheme;
     final motion = Motion.of(context);
     final direction = Directionality.of(context);
@@ -365,8 +365,8 @@ class TextSelectionToolbar extends StatelessWidget {
     // outside the decoration and reaches the row as a minimum.
     Widget toolbar = ConstrainedBox(
       constraints: BoxConstraints(minHeight: height),
-      child: Surface(
-        kind: SurfaceKind.menu,
+      child: UnaSurface(
+        kind: UnaSurfaceKind.menu,
         padding: EdgeInsets.zero,
         decoration: decoration,
         textStyle: selection.toolbarTextStyle,
@@ -418,7 +418,7 @@ class TextSelectionToolbar extends StatelessWidget {
   }
 }
 
-/// Builds a [TextSelectionToolbar] from framework button items.
+/// Builds a [UnaTextSelectionToolbar] from framework button items.
 class _ButtonItemsToolbar extends StatelessWidget {
   const _ButtonItemsToolbar({
     required this.anchors,
@@ -433,14 +433,14 @@ class _ButtonItemsToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final children = <Widget>[
       for (final item in buttonItems)
-        if (TextSelectionToolbar.labelFor(context, item) case final label?)
-          TextSelectionToolbarButton(
+        if (UnaTextSelectionToolbar.labelFor(context, item) case final label?)
+          UnaTextSelectionToolbarButton(
             onPressed: item.onPressed,
             child: Text(label),
           ),
     ];
     if (children.isEmpty) return const SizedBox.shrink();
-    return TextSelectionToolbar(
+    return UnaTextSelectionToolbar(
       anchorAbove: anchors.primaryAnchor,
       anchorBelow: anchors.secondaryAnchor ?? anchors.primaryAnchor,
       children: children,
@@ -448,14 +448,14 @@ class _ButtonItemsToolbar extends StatelessWidget {
   }
 }
 
-/// One action of a [TextSelectionToolbar]: a label, or an icon, that fills
+/// One action of a [UnaTextSelectionToolbar]: a label, or an icon, that fills
 /// the toolbar's height.
 ///
 /// Pressed or hovered it takes the wash a highlighted menu row takes, at
 /// once. It does not take the keyboard focus.
-class TextSelectionToolbarButton extends StatelessWidget {
+class UnaTextSelectionToolbarButton extends StatelessWidget {
   /// Creates a toolbar action showing [child].
-  const TextSelectionToolbarButton({
+  const UnaTextSelectionToolbarButton({
     required this.child,
     this.onPressed,
     this.semanticLabel,
@@ -473,7 +473,7 @@ class TextSelectionToolbarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final selection = theme.textSelectionTheme;
     final pressedColor =
         selection.toolbarPressedColor ??
@@ -544,14 +544,14 @@ class _ToolbarPagerState extends State<_ToolbarPager> {
   Widget build(BuildContext context) {
     final l = UnaLocalizations.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final size = Theme.of(context).textSelectionTheme.toolbarTextStyle;
+    final size = UnaTheme.of(context).textSelectionTheme.toolbarTextStyle;
     final iconSize = (size?.fontSize ?? 14) + 2;
     return _ToolbarItems(
       page: _page,
       dividerColor: widget.dividerColor,
       textDirection: Directionality.of(context),
       children: [
-        TextSelectionToolbarButton(
+        UnaTextSelectionToolbarButton(
           semanticLabel: l.input.previousActions,
           onPressed: () => setState(() => _page = math.max(0, _page - 1)),
           child: PhosphorIcon(
@@ -561,7 +561,7 @@ class _ToolbarPagerState extends State<_ToolbarPager> {
             size: iconSize,
           ),
         ),
-        TextSelectionToolbarButton(
+        UnaTextSelectionToolbarButton(
           semanticLabel: l.input.moreActions,
           onPressed: () => setState(() => _page++),
           child: PhosphorIcon(

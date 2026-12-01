@@ -22,20 +22,20 @@ import 'package:una/src/utils/system_overlay_style.dart';
 /// that collapses into the toolbar.
 ///
 /// Use it as the first sliver of the `CustomScrollView` that is a
-/// `Scaffold`'s body, and give the scaffold no `appBar`:
+/// `UnaScaffold`'s body, and give the scaffold no `appBar`:
 ///
 /// ```dart
-/// Scaffold(
+/// UnaScaffold(
 ///   body: CustomScrollView(
 ///     slivers: [
-///       SliverAppBar.large(title: const Text('Library')),
+///       UnaSliverAppBar.large(title: const Text('Library')),
 ///       SliverList.builder(itemBuilder: _album),
 ///     ],
 ///   ),
 /// )
 /// ```
 ///
-/// **The plain bar** looks like an `AppBar`. [pinned], the default, keeps it
+/// **The plain bar** looks like a `UnaAppBar`. [pinned], the default, keeps it
 /// at the top; unpinned it scrolls away with the page, and with [floating]
 /// it comes back as soon as the page is scrolled the other way, settling
 /// fully in or out when the scrolling stops. With no [title] it is only
@@ -43,12 +43,12 @@ import 'package:una/src/utils/system_overlay_style.dart';
 /// or on una's own bar as discs — and takes its surface as the page scrolls
 /// under it (see [surfaceBehavior]).
 ///
-/// **[SliverAppBar.large]** sets the title large under the toolbar, at the
+/// **[UnaSliverAppBar.large]** sets the title large under the toolbar, at the
 /// page margin, as it is on a top-level screen on iOS and Android. As the
 /// page scrolls, the large title goes with it and dissolves as it passes
 /// under the toolbar, and the same title comes in small. Until then the
 /// bar is bare — only its buttons, over the page — and it takes its
-/// surface (see `AppBar`) as the small title comes in, on the same timer.
+/// surface (see `UnaAppBar`) as the small title comes in, on the same timer.
 /// A `background` — a photograph, a gradient — fills the expanded area and
 /// scrolls away with the page, behind the toolbar. With bouncing physics
 /// the expanded area grows when the page is pulled down, the picture
@@ -59,9 +59,9 @@ import 'package:una/src/utils/system_overlay_style.dart';
 /// A primary bar covers the status bar itself and styles its icons.
 ///
 /// Vertical, top-to-bottom scroll views only.
-class SliverAppBar extends StatefulWidget {
+class UnaSliverAppBar extends StatefulWidget {
   /// Creates an app bar for a scroll view.
-  const SliverAppBar({
+  const UnaSliverAppBar({
     this.leading,
     this.automaticallyImplyLeading = true,
     this.title,
@@ -95,7 +95,7 @@ class SliverAppBar extends StatefulWidget {
        stretch = false;
 
   /// Creates an app bar with a large title that collapses into the toolbar.
-  const SliverAppBar.large({
+  const UnaSliverAppBar.large({
     required Widget this.title,
     this.subtitle,
     this.leading,
@@ -130,7 +130,7 @@ class SliverAppBar extends StatefulWidget {
 
   final bool _large;
 
-  /// The widget at the start of the toolbar. See `AppBar.leading`.
+  /// The widget at the start of the toolbar. See `UnaAppBar.leading`.
   final Widget? leading;
 
   /// Whether a bar without a [leading] shows the button its place calls
@@ -146,7 +146,7 @@ class SliverAppBar extends StatefulWidget {
   final Widget? subtitle;
 
   /// The style of the large title, over the theme's
-  /// `AppBarTheme.largeTitleStyle`: a white title on a dark [background],
+  /// `UnaAppBarTheme.largeTitleStyle`: a white title on a dark [background],
   /// say. The small title in the collapsed toolbar is the same [title]
   /// widget and keeps the bar's own style and colour, which is why the
   /// large one is not styled on the widget itself.
@@ -156,18 +156,18 @@ class SliverAppBar extends StatefulWidget {
   /// theme's.
   final bool? centerTitle;
 
-  /// A widget centred in the toolbar. See `AppBar.middle`.
+  /// A widget centred in the toolbar. See `UnaAppBar.middle`.
   final Widget? middle;
 
   /// The widgets at the end of the toolbar.
   final List<Widget> actions;
 
   /// Whether a bar without [actions] over a scaffold with an end drawer
-  /// shows the button that opens it. See `AppBar.automaticallyImplyActions`.
+  /// shows the button that opens it. See `UnaAppBar.automaticallyImplyActions`.
   final bool automaticallyImplyActions;
 
   /// A row at the bottom of the bar that stays when the bar collapses: a
-  /// search field, a `TabBar`, filter chips. Any height.
+  /// search field, a `UnaTabBar`, filter chips. Any height.
   final Widget? bottom;
 
   /// What fills the expanded area of a large bar, behind the toolbar and
@@ -224,7 +224,7 @@ class SliverAppBar extends StatefulWidget {
   final EdgeInsetsGeometry? padding;
 
   /// The bar's colour. Defaults to the theme's. See
-  /// `AppBar.backgroundColor`.
+  /// `UnaAppBar.backgroundColor`.
   final Color? backgroundColor;
 
   /// Whether a hairline is drawn under una's own bar while it has its
@@ -232,27 +232,27 @@ class SliverAppBar extends StatefulWidget {
   final bool showBorder;
 
   /// When the plain bar shows its surface. Defaults to the theme's. See
-  /// `AppBar.surfaceBehavior`.
+  /// `UnaAppBar.surfaceBehavior`.
   ///
   /// A bar with no [title] (nor [middle]) does not ask the theme, on
   /// Liquid Glass or off it: it is only its buttons while the page is at
   /// its top — on una's own bar as discs, which they stay — and takes its
   /// surface as the page scrolls under it. A bar that says
-  /// [AppBarSurfaceBehavior.always] itself keeps its surface at rest, with
+  /// [UnaAppBarSurfaceBehavior.always] itself keeps its surface at rest, with
   /// bare buttons on it.
   ///
   /// A large bar does not ask: it is bare until its title is in the
   /// toolbar. The one exception is an opaque bar of Liquid Glass with no
   /// [background], which is filled from the start, expanded area and all.
-  final AppBarSurfaceBehavior? surfaceBehavior;
+  final UnaAppBarSurfaceBehavior? surfaceBehavior;
 
   /// The style of the system's status bar over this bar. See
-  /// `AppBar.systemOverlayStyle`.
+  /// `UnaAppBar.systemOverlayStyle`.
   final SystemUiOverlayStyle? systemOverlayStyle;
 
   /// The widest the bar's content box grows, its horizontal [padding]
   /// included, before it is centred. Defaults to the theme's: the page's
-  /// width plus its margins, so the bar lines up with a `PageContainer`.
+  /// width plus its margins, so the bar lines up with a `UnaPageContainer`.
   /// A screen whose columns are wider sets the bar to match them.
   final double? maxWidth;
 
@@ -266,21 +266,21 @@ class SliverAppBar extends StatefulWidget {
   /// the status bar.
   final bool primary;
 
-  /// Whether the bar is Liquid Glass. See `AppBar.liquidGlass`.
+  /// Whether the bar is Liquid Glass. See `UnaAppBar.liquidGlass`.
   final LiquidGlassMode? liquidGlass;
 
-  /// Whether the bar's surface is translucent. See `AppBar.translucent`.
+  /// Whether the bar's surface is translucent. See `UnaAppBar.translucent`.
   final bool? translucent;
 
   /// Builds what the collapsed bar stands on, instead of the bar's own
-  /// surface. See `AppBar.surfaceBuilder`.
+  /// surface. See `UnaAppBar.surfaceBuilder`.
   ///
   /// The widget fills the collapsed bar's box — status bar, toolbar and
   /// [bottom] — at the top of the scroll view, also while a large bar is
-  /// expanded below it. Its `AppBarSurfaceState` says how far the page
+  /// expanded below it. Its `UnaAppBarSurfaceState` says how far the page
   /// has scrolled, how far it is pulled down past its top, how far a large
   /// bar has collapsed and how much of its small title shows.
-  final AppBarSurfaceBuilder? surfaceBuilder;
+  final UnaAppBarSurfaceBuilder? surfaceBuilder;
 
   /// Whether the plain bar is laid *over* the slivers after it rather than
   /// above them: it takes no room in the scroll view, and the page starts
@@ -292,26 +292,26 @@ class SliverAppBar extends StatefulWidget {
   /// Liquid Glass with no title does.
   ///
   /// The page is left to keep its own first lines clear of the bar:
-  /// `AppBar.heightOf` is how tall the bar is.
+  /// `UnaAppBar.heightOf` is how tall the bar is.
   final bool overlapsContent;
 
   @override
-  State<SliverAppBar> createState() => _SliverAppBarState();
+  State<UnaSliverAppBar> createState() => _SliverAppBarState();
 }
 
-class _SliverAppBarState extends State<SliverAppBar>
+class _SliverAppBarState extends State<UnaSliverAppBar>
     with TickerProviderStateMixin {
   final _scroll = _BarScroll();
 
   // A bar with no expanded area takes its surface as the page scrolls
-  // under it, with the scroll, as an `AppBar` does: run on a timer as soon
+  // under it, with the scroll, as a `UnaAppBar` does: run on a timer as soon
   // as anything was under it, a surface popped in over the page's first
   // lines. A large bar takes its surface with its small title.
   late final _scrolledUnder = AnimationController(vsync: this);
   double? _underTarget;
 
   /// The largest step the surface takes with the scroll in one go (a jump
-  /// further is eased): an `AppBar`'s.
+  /// further is eased): a `UnaAppBar`'s.
   static const _maxStep = .25;
 
   // The settle of a floating bar that the reader left half shown.
@@ -385,7 +385,7 @@ class _SliverAppBarState extends State<SliverAppBar>
   }
 
   @override
-  void didUpdateWidget(SliverAppBar oldWidget) {
+  void didUpdateWidget(UnaSliverAppBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget._large != widget._large) {
       _inlineShown = null;
@@ -474,7 +474,7 @@ class _SliverAppBarState extends State<SliverAppBar>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bar = theme.appBarTheme;
     final scheme = theme.colorScheme;
     final motion = Motion.of(context);
@@ -503,7 +503,7 @@ class _SliverAppBarState extends State<SliverAppBar>
     // until its title is in the toolbar, and takes its surface with it.
     // Only an opaque bar of Liquid Glass is opaque from the start, large
     // title and all, unless a picture goes under it. A plain bar is asked,
-    // as an `AppBar` is — and una's own with no title, which is only its
+    // as a `UnaAppBar` is — and una's own with no title, which is only its
     // buttons, is bare until the page scrolls under it, as the glass one
     // is clear: its panel over the page's first lines, or the picture the
     // page starts with, was a header with nothing in it.
@@ -515,7 +515,7 @@ class _SliverAppBarState extends State<SliverAppBar>
                 widget.surfaceBehavior,
                 bareAtRest: !titled && !liquid,
               ) ==
-              AppBarSurfaceBehavior.always;
+              UnaAppBarSurfaceBehavior.always;
     // Buttons that stand on the page at rest have a surface of their own,
     // and keep it once the bar's has come in: they do not change under the
     // finger.
@@ -583,7 +583,7 @@ class _SliverAppBarState extends State<SliverAppBar>
             actionsGap: widget.actionsGap,
           )
         : AppBarToolbar(
-            // A floor, as in an `AppBar`: a line of scaled text that needs
+            // A floor, as in a `UnaAppBar`: a line of scaled text that needs
             // more room gets it.
             height: toolbarHeight,
             leading: leading,
@@ -732,7 +732,7 @@ class _SliverAppBarState extends State<SliverAppBar>
               child: AppBarCustomSurface(
                 builder: widget.surfaceBuilder!,
                 listenable: _surfaceState,
-                stateOf: (size) => AppBarSurfaceState(
+                stateOf: (size) => UnaAppBarSurfaceState(
                   size: size,
                   topInset: topInset,
                   scrollOffset: _scroll.offset,
@@ -825,8 +825,8 @@ class _BarScroll extends ChangeNotifier {
   double under = 0;
 
   /// How far the page scrolls under a bar with no expanded area for its
-  /// surface to come in all the way: an `AppBar`'s.
-  static const underReach = AppBarSurfaceState.scrolledUnderExtent;
+  /// surface to come in all the way: a `UnaAppBar`'s.
+  static const underReach = UnaAppBarSurfaceState.scrolledUnderExtent;
 
   /// How far the page has scrolled, and how far it is pulled down past its
   /// top, for a bar with a surface of the app's own; 0 for any other,
@@ -1149,7 +1149,7 @@ class _RenderSliverBar extends RenderSliverSingleBoxAdapter {
     }
     assert(
       constraints.axisDirection == AxisDirection.down,
-      'A SliverAppBar goes at the top of a vertical scroll view that is not '
+      'A UnaSliverAppBar goes at the top of a vertical scroll view that is not '
       'reversed.',
     );
     child.layout(constraints.asBoxConstraints(), parentUsesSize: true);

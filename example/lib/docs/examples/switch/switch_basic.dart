@@ -13,7 +13,7 @@ class _SwitchBasicExampleState extends State<SwitchBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Switch(
+    return UnaSwitch(
       value: value,
       onChanged: (v) => setState(() => value = v),
       label: const Text('Airplane Mode'),

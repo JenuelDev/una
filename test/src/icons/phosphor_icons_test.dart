@@ -174,13 +174,13 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: IconButton(
+          child: UnaIconButton(
             icon: const PhosphorDuotoneIcon(PhosphorIconsDuotone.house),
             onPressed: () {},
           ),
         ),
       );
-      final theme = themeOf(tester, find.byType(IconButton));
+      final theme = themeOf(tester, find.byType(UnaIconButton));
       expect(
         tester.getSize(find.byType(PhosphorDuotoneIcon)),
         Size.square(theme.buttonSizesTheme.icon!.iconSize!),

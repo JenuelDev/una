@@ -34,7 +34,7 @@ import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/text_theme/theme.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// Derives the Material [ThemeData] a [ThemeData] implies: its colours,
+/// Derives the Material [m.ThemeData] a [UnaThemeData] implies: its colours,
 /// font, divider, text selection, icon and scrollbar themes.
 ///
 /// [UnaMaterial] installs it. Call it yourself to theme a `MaterialApp`
@@ -43,12 +43,12 @@ import 'package:una/src/theme/theme.dart';
 /// ```dart
 /// UnaApp.custom(
 ///   appBuilder: (context) => MaterialApp(
-///     theme: materialThemeFrom(Theme.of(context)),
+///     theme: materialThemeFrom(UnaTheme.of(context)),
 ///     builder: (context, child) => UnaAppBuilder(child: child!),
 ///   ),
 /// )
 /// ```
-m.ThemeData materialThemeFrom(ThemeData themeData) {
+m.ThemeData materialThemeFrom(UnaThemeData themeData) {
   final theme = m.ThemeData(
     fontFamily: themeData.textTheme.family,
     colorScheme: m.ColorScheme(
@@ -94,14 +94,14 @@ m.ThemeData materialThemeFrom(ThemeData themeData) {
 /// Lets Material and Cupertino widgets in [child] follow the nearest una
 /// theme.
 ///
-/// It installs the Material [Theme] that [materialThemeFrom] derives
+/// It installs the Material [m.Theme] that [materialThemeFrom] derives
 /// (Cupertino widgets take their theme from it) and a transparent [Material],
 /// and adds the Material and Cupertino localizations when no ancestor
 /// provides them. Widgets such as `TextField`, `Slider` and `InkWell` need
 /// all three.
 ///
 /// Put one around the whole app through `UnaApp.builder`, or around a
-/// subtree. Inside a `ThemeScope` it follows that scope's theme.
+/// subtree. Inside a `UnaThemeScope` it follows that scope's theme.
 /// {@endtemplate}
 class UnaMaterial extends StatelessWidget {
   /// {@macro UnaMaterial}
@@ -110,7 +110,7 @@ class UnaMaterial extends StatelessWidget {
   /// The widget below this widget in the tree.
   final Widget child;
 
-  /// Changes the Material [ThemeData] derived from the una theme. It
+  /// Changes the Material [m.ThemeData] derived from the una theme. It
   /// receives the derived theme and returns the theme to use.
   final m.ThemeData Function(BuildContext context, m.ThemeData theme)?
   themeBuilder;
@@ -123,7 +123,7 @@ class UnaMaterial extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final source = Theme.of(context);
+    final source = UnaTheme.of(context);
     var theme = _derived[source] ??= materialThemeFrom(source);
     if (themeBuilder case final builder?) theme = builder(context, theme);
 
@@ -138,7 +138,7 @@ class UnaMaterial extends StatelessWidget {
         // the default text style of everything under it: for the 200 ms
         // after a change of theme every `Text` in the subtree would be
         // rebuilt on every frame. una changes theme as a whole (see
-        // `CrossFadeTheme`); the style follows at once.
+        // `UnaCrossFadeTheme`); the style follows at once.
         animationDuration: Duration.zero,
         child: child,
       ),

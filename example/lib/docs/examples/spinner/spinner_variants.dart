@@ -7,13 +7,13 @@ class SpinnerVariantsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Wrap(
       spacing: 40,
       runSpacing: 32,
       alignment: WrapAlignment.center,
       children: [
-        for (final variant in SpinnerVariant.values)
+        for (final variant in UnaSpinnerVariant.values)
           Column(
             mainAxisSize: MainAxisSize.min,
             spacing: 16,
@@ -23,9 +23,9 @@ class SpinnerVariantsExample extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 spacing: 16,
                 children: [
-                  Spinner(variant: variant),
-                  Spinner(variant: variant, size: 24),
-                  Spinner(variant: variant, size: 56),
+                  UnaSpinner(variant: variant),
+                  UnaSpinner(variant: variant, size: 24),
+                  UnaSpinner(variant: variant, size: 56),
                 ],
               ),
               Text(variant.name, style: theme.textTheme.muted),

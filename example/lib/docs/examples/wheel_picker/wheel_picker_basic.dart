@@ -27,17 +27,17 @@ class _WheelPickerBasicExampleState extends State<WheelPickerBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        WheelPicker<int>(
+        UnaWheelPicker<int>(
           semanticLabel: 'Remind me in',
           value: minutes,
           onChanged: (value) => setState(() => minutes = value),
           items: [
             for (final MapEntry(key: m, value: label) in _choices.entries)
-              WheelPickerItem(value: m, label: label),
+              UnaWheelPickerItem(value: m, label: label),
           ],
         ),
         const Gap.md(),

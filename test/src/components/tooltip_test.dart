@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Theme, ThemeData, Tooltip;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -22,10 +22,10 @@ void main() {
   }
 
   group('Tooltip', () {
-    testWidgets('DatePicker matches goldens', (tester) async {
+    testWidgets('UnaDatePicker matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Tooltip(
+          UnaTooltip(
             builder: (context) {
               return const Text('Tooltip');
             },
@@ -35,7 +35,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Tooltip),
+        find.byType(UnaTooltip),
         matchesGoldenFile('goldens/tooltip.png'),
       );
       await tester.pumpAndSettle();
@@ -54,7 +54,7 @@ void main() {
             Center(
               child: GestureDetector(
                 onTap: () => taps++,
-                child: Tooltip(
+                child: UnaTooltip(
                   builder: (_) => const Text('Tooltip'),
                   child: const SizedBox.square(
                     key: trigger,
@@ -87,7 +87,7 @@ void main() {
                 ),
               ),
               Center(
-                child: Tooltip(
+                child: UnaTooltip(
                   builder: (_) => const Text('Tooltip'),
                   child: const SizedBox.square(
                     key: trigger,
@@ -111,7 +111,7 @@ void main() {
     // text-background` at `text-xs`, borderless and shadowless, with a
     // per-style radius one notch under the popover's.
     test('the surface is inverted, shadowless, at text-xs', () {
-      final theme = ThemeData(style: StyleTokens.crisp);
+      final theme = UnaThemeData(style: StyleTokens.crisp);
       final tooltip = theme.tooltipTheme;
       expect(tooltip.decoration?.color, theme.colorScheme.foreground);
       expect(tooltip.filter, isNull);
@@ -125,7 +125,7 @@ void main() {
 
     test('in the una style it is inverted glass', () {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
+        final theme = UnaThemeData(brightness: brightness);
         final tooltip = theme.tooltipTheme;
         final style = theme.style;
         final opacity = brightness == Brightness.dark
@@ -136,7 +136,7 @@ void main() {
           tooltip.decoration?.color,
           theme.colorScheme.foreground.withValues(alpha: opacity),
         );
-        // The same glass as the bars and the `Glass` widget.
+        // The same glass as the bars and the `UnaGlass` widget.
         expect(
           tooltip.filter,
           Backdrop.filterFor(
@@ -150,7 +150,7 @@ void main() {
 
     test('the radius follows the style, and square styles sharpen the tip', () {
       BorderRadius radiusOf(StyleTokens style) =>
-          ThemeData(
+          UnaThemeData(
             style: style,
           ).tooltipTheme.decoration!.border!.borderRadius!.resolve(
             TextDirection.ltr,
@@ -166,7 +166,7 @@ void main() {
       expect(radiusOf(StyleTokens.sharp), BorderRadius.zero);
       expect(radiusOf(FixtureStyles.sera), BorderRadius.zero);
       expect(
-        ThemeData(style: StyleTokens.sharp).tooltipTheme.arrowRadius,
+        UnaThemeData(style: StyleTokens.sharp).tooltipTheme.arrowRadius,
         0,
       );
     });
@@ -175,17 +175,17 @@ void main() {
   group('content inversion', () {
     testWidgets('the builder context sees the inverted text style and the '
         'kbd re-theme', (tester) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       TextStyle? seenStyle;
       await tester.pumpWidget(
         createTestWidget(
           Center(
-            child: Tooltip(
+            child: UnaTooltip(
               controller: controller,
               builder: (context) {
                 seenStyle = DefaultTextStyle.of(context).style;
-                return const Kbd('S');
+                return const UnaKbd('S');
               },
               child: const Text('trigger'),
             ),
@@ -196,7 +196,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      final theme = Theme.of(tester.element(find.text('trigger')));
+      final theme = UnaTheme.of(tester.element(find.text('trigger')));
       // A custom builder reads the tooltip's own style through its context —
       // it used to get the page's, which painted foreground-on-foreground.
       expect(seenStyle?.color, theme.colorScheme.background);
@@ -217,12 +217,12 @@ void main() {
     testWidgets('rides the bottom edge when the tooltip sits above', (
       tester,
     ) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         createTestWidget(
           Center(
-            child: Tooltip(
+            child: UnaTooltip(
               controller: controller,
               builder: (_) => const Text('Tooltip'),
               child: const Text('trigger'),
@@ -248,14 +248,14 @@ void main() {
     testWidgets('flips above when the portal falls back below', (
       tester,
     ) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         createTestWidget(
           Align(
             // No room above: the fallback anchor places the tooltip below.
             alignment: Alignment.topCenter,
-            child: Tooltip(
+            child: UnaTooltip(
               controller: controller,
               builder: (_) => const Text('Tooltip'),
               child: const Text('trigger'),
@@ -277,12 +277,12 @@ void main() {
     });
 
     testWidgets('can be turned off', (tester) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         createTestWidget(
           Center(
-            child: Tooltip(
+            child: UnaTooltip(
               controller: controller,
               showArrow: false,
               builder: (_) => const Text('Tooltip'),

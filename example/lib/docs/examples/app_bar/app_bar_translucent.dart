@@ -42,7 +42,7 @@ class _Screen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
@@ -50,15 +50,15 @@ class _Screen extends StatelessWidget {
         Text(label, style: theme.textTheme.small),
         PhoneFrame(
           height: 420,
-          child: Scaffold(
-            appBar: AppBar(
+          child: UnaScaffold(
+            appBar: UnaAppBar(
               translucent: translucent,
               liquidGlass: glass
                   ? LiquidGlassMode.always
                   : LiquidGlassMode.never,
               title: const Text('Lofoten'),
               actions: [
-                IconButton(
+                UnaIconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.heart),
                   semanticLabel: 'Save',
                   onPressed: () {},
@@ -84,7 +84,11 @@ class _Screen extends StatelessWidget {
                   'Ryten',
                   'Haukland',
                 ])
-                  ListTile(title: Text(name), showChevron: true, onTap: () {}),
+                  UnaListTile(
+                    title: Text(name),
+                    showChevron: true,
+                    onTap: () {},
+                  ),
               ],
             ),
           ),

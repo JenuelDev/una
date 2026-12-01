@@ -8,27 +8,27 @@ class ChartsLineExample extends StatelessWidget {
 
   static const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
   static const series = [
-    ChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-    ChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
+    UnaChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+    UnaChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
   ];
 
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 560),
-      child: const Card(
+      child: const UnaCard(
         title: Text('Visitors'),
         description: Text('January – June 2026'),
         child: UnaColumn(
           gap: GapSize.md,
           children: [
-            LineChart(
+            UnaLineChart(
               labels: months,
               series: series,
               area: true,
               semanticLabel: 'Visitors by month',
             ),
-            ChartLegend(entries: series),
+            UnaChartLegend(entries: series),
           ],
         ),
       ),

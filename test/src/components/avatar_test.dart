@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -9,7 +9,7 @@ import 'package:una/src/theme/style.dart';
 
 void main() {
   // Helper method to create a test widget wrapped in UnaApp and Scaffold
-  Widget createTestWidget(Widget child, {ThemeData? theme}) {
+  Widget createTestWidget(Widget child, {UnaThemeData? theme}) {
     return UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
       theme: theme,
@@ -24,7 +24,7 @@ void main() {
       const customSize = Size(60, 60);
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar(
+          const UnaAvatar(
             'assets/test_image.png',
             size: customSize,
           ),
@@ -52,7 +52,7 @@ void main() {
       );
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar(
+          const UnaAvatar(
             'assets/test_image.png',
             shape: customShape,
           ),
@@ -73,7 +73,7 @@ void main() {
       const customBackgroundColor = Colors.blue;
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar(
+          const UnaAvatar(
             'assets/test_image.png',
             backgroundColor: customBackgroundColor,
           ),
@@ -92,7 +92,7 @@ void main() {
       const customFit = BoxFit.cover;
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar(
+          const UnaAvatar(
             'assets/test_image.png',
             fit: customFit,
           ),
@@ -113,7 +113,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar('assets/test_image.png'),
+          const UnaAvatar('assets/test_image.png'),
         ),
       );
 
@@ -137,8 +137,8 @@ void main() {
     testWidgets("nova keeps shadcn's size-8 avatar", (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar('assets/test_image.png'),
-          theme: ThemeData(style: StyleTokens.crisp),
+          const UnaAvatar('assets/test_image.png'),
+          theme: UnaThemeData(style: StyleTokens.crisp),
         ),
       );
 
@@ -152,7 +152,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar('assets/test_image.png'),
+          const UnaAvatar('assets/test_image.png'),
         ),
       );
 
@@ -169,7 +169,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar('', fallback: Text('AB')),
+          const UnaAvatar('', fallback: Text('AB')),
         ),
       );
 
@@ -182,7 +182,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar(
+          const UnaAvatar(
             'https://example.invalid/avatar.png',
             fallback: Text('AB'),
           ),
@@ -205,9 +205,9 @@ void main() {
         return tester.widget<Image>(image).image;
       }
 
-      const network = Avatar('https://example.invalid/a.png');
-      const asset = Avatar('img/a.png', package: 'my_pkg');
-      const provider = Avatar.image(AssetImage('img/b.png'));
+      const network = UnaAvatar('https://example.invalid/a.png');
+      const asset = UnaAvatar('img/a.png', package: 'my_pkg');
+      const provider = UnaAvatar.image(AssetImage('img/b.png'));
       await tester.pumpWidget(
         createTestWidget(const Column(children: [network, asset, provider])),
       );
@@ -220,11 +220,11 @@ void main() {
       expect(providerOf(provider), const AssetImage('img/b.png'));
     });
 
-    testWidgets('Avatar.image with no image shows the fallback', (
+    testWidgets('UnaAvatar.image with no image shows the fallback', (
       tester,
     ) async {
       await tester.pumpWidget(
-        createTestWidget(const Avatar.image(null, fallback: Text('AB'))),
+        createTestWidget(const UnaAvatar.image(null, fallback: Text('AB'))),
       );
       expect(find.text('AB'), findsOneWidget);
       expect(find.byType(Image), findsNothing);
@@ -233,7 +233,7 @@ void main() {
     testWidgets('Avatar matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Avatar(
+          const UnaAvatar(
             null,
             fallback: Icon(PhosphorIconsRegular.envelopeSimple),
           ),
@@ -241,7 +241,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Avatar),
+        find.byType(UnaAvatar),
         matchesGoldenFile('goldens/avatar.png'),
       );
     });

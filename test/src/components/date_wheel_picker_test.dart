@@ -7,7 +7,7 @@ import '../../una_harness.dart';
 
 void main() {
   Finder wheelOf(String label) => find.byWidgetPredicate(
-    (w) => w is WheelPicker && w.semanticLabel == label,
+    (w) => w is UnaWheelPicker && w.semanticLabel == label,
   );
 
   Future<void> rest(WidgetTester tester) async {
@@ -33,7 +33,7 @@ void main() {
   Widget wheels({
     required List<DateTime> reported,
     required DateTime value,
-    DateWheelMode mode = DateWheelMode.date,
+    UnaDateWheelMode mode = UnaDateWheelMode.date,
     DateTime? min,
     DateTime? max,
     Locale? locale,
@@ -41,7 +41,7 @@ void main() {
     var date = value;
     Widget picker = StatefulBuilder(
       builder: (context, setState) => Center(
-        child: DateWheelPicker(
+        child: UnaDateWheelPicker(
           value: date,
           mode: mode,
           min: min,
@@ -67,7 +67,7 @@ void main() {
     return picker;
   }
 
-  group('DateWheelPicker', () {
+  group('UnaDateWheelPicker', () {
     testWidgets('has a wheel for the day, the month and the year under one '
         'lens', (tester) async {
       await pumpUna(
@@ -77,7 +77,7 @@ void main() {
       expect(wheelOf('Day'), findsOneWidget);
       expect(wheelOf('Month'), findsOneWidget);
       expect(wheelOf('Year'), findsOneWidget);
-      expect(find.byType(Glass), findsOneWidget);
+      expect(find.byType(UnaGlass), findsOneWidget);
       expect(tester.getSemantics(wheelOf('Month')).value, 'May');
       expect(tester.getSemantics(wheelOf('Day')).value, '15');
       expect(tester.getSemantics(wheelOf('Year')).value, '2024');
@@ -114,12 +114,12 @@ void main() {
         tester,
         wheels(reported: reported, value: DateTime(2024, 5, 15)),
       );
-      final years = tester.widget<WheelPicker<int>>(wheelOf('Year'));
+      final years = tester.widget<UnaWheelPicker<int>>(wheelOf('Year'));
       final count = years.itemCount;
       final first = years.itemBuilder!(0).value;
       await turn(tester, 'Year', 4);
       expect(reported.last.year, 2028);
-      final after = tester.widget<WheelPicker<int>>(wheelOf('Year'));
+      final after = tester.widget<UnaWheelPicker<int>>(wheelOf('Year'));
       expect(after.itemCount, count);
       expect(after.itemBuilder!(0).value, first);
     });
@@ -192,7 +192,7 @@ void main() {
         wheels(
           reported: reported,
           value: DateTime(2024, 5, 15),
-          mode: DateWheelMode.monthYear,
+          mode: UnaDateWheelMode.monthYear,
         ),
       );
       expect(wheelOf('Day'), findsNothing);
@@ -208,10 +208,10 @@ void main() {
         wheels(
           reported: reported,
           value: DateTime(2024, 5, 15, 9, 30),
-          mode: DateWheelMode.dateAndTime,
+          mode: UnaDateWheelMode.dateAndTime,
         ),
       );
-      expect(find.byType(Glass), findsOneWidget);
+      expect(find.byType(UnaGlass), findsOneWidget);
       expect(tester.getSemantics(wheelOf('Day')).value, 'Wed 15 May');
       await turn(tester, 'Day', 3);
       expect(reported.last, DateTime(2024, 5, 18, 9, 30));
@@ -231,7 +231,7 @@ void main() {
         wheels(
           reported: reported,
           value: DateTime(2024, 5, 15, 12),
-          mode: DateWheelMode.dateAndTime,
+          mode: UnaDateWheelMode.dateAndTime,
           min: min,
         ),
       );
@@ -265,7 +265,7 @@ void main() {
     testWidgets('builds in every layout and at a doubled text scale', (
       tester,
     ) async {
-      for (final mode in DateWheelMode.values) {
+      for (final mode in UnaDateWheelMode.values) {
         await expectBuildsInEveryLayout(
           tester,
           (_) => wheels(

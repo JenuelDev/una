@@ -26,7 +26,7 @@ void main() {
         home: Center(
           child: SizedBox(
             width: 300,
-            child: Autocomplete<String>(
+            child: UnaAutocomplete<String>(
               optionsBuilder: (value) => value.text.isEmpty
                   ? const <String>[]
                   : const ['Apple', 'Apricot', 'Avocado'],
@@ -36,7 +36,7 @@ void main() {
         ),
       ),
     );
-    await tester.enterText(find.byType(TextField), 'a');
+    await tester.enterText(find.byType(UnaTextField), 'a');
     await _settle(tester);
     expect(find.text('Apricot'), findsOneWidget);
 
@@ -58,7 +58,7 @@ void main() {
           child: SizedBox(
             width: 200,
             child: StatefulBuilder(
-              builder: (context, setState) => NumberField(
+              builder: (context, setState) => UnaNumberField(
                 value: value,
                 min: 0,
                 max: 10,
@@ -86,12 +86,12 @@ void main() {
     var pressed = 0;
     await tester.pumpWidget(
       UnaApp(
-        home: TextSelectionToolbar(
+        home: UnaTextSelectionToolbar(
           anchorAbove: const Offset(160, 200),
           anchorBelow: const Offset(160, 220),
           children: [
             for (var i = 0; i < 8; i++)
-              TextSelectionToolbarButton(
+              UnaTextSelectionToolbarButton(
                 onPressed: () => pressed++,
                 child: Text('Action $i'),
               ),
@@ -119,11 +119,11 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         formFactor: FormFactor.desktop,
-        home: Scaffold(
+        home: UnaScaffold(
           body: Builder(
             builder: (context) => Center(
-              child: Button(
-                onPressed: () => showSearch<String>(
+              child: UnaButton(
+                onPressed: () => showUnaSearch<String>(
                   context: context,
                   debounce: Duration.zero,
                   builder: (context, query, close) => Text('Query: $query'),
@@ -137,7 +137,7 @@ void main() {
     );
     await tester.tap(find.text('Open'));
     await _settle(tester);
-    await tester.enterText(find.byType(SearchField), 'teal');
+    await tester.enterText(find.byType(UnaSearchField), 'teal');
     await _settle(tester);
     expect(find.text('Query: teal'), findsOneWidget);
 
@@ -147,6 +147,6 @@ void main() {
     expect(find.text('Query: '), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await _settle(tester);
-    expect(find.byType(SearchField), findsNothing);
+    expect(find.byType(UnaSearchField), findsNothing);
   });
 }

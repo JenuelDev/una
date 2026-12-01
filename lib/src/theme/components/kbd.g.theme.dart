@@ -9,10 +9,10 @@ part of 'kbd.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$KbdTheme {
+mixin _$UnaKbdTheme {
   bool get canMerge => true;
 
-  static KbdTheme? lerp(KbdTheme? a, KbdTheme? b, double t) {
+  static UnaKbdTheme? lerp(UnaKbdTheme? a, UnaKbdTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$KbdTheme {
       return t == 0.0 ? a : null;
     }
 
-    return KbdTheme(
+    return UnaKbdTheme(
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       foregroundColor: Color.lerp(a.foregroundColor, b.foregroundColor, t),
       border: UnaBorder.lerp(a.border, b.border, t),
@@ -37,7 +37,7 @@ mixin _$KbdTheme {
     );
   }
 
-  KbdTheme copyWith({
+  UnaKbdTheme copyWith({
     Color? backgroundColor,
     Color? foregroundColor,
     UnaBorder? border,
@@ -47,9 +47,9 @@ mixin _$KbdTheme {
     double? minWidth,
     double? height,
   }) {
-    final _this = (this as KbdTheme);
+    final _this = (this as UnaKbdTheme);
 
-    return KbdTheme(
+    return UnaKbdTheme(
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       foregroundColor: foregroundColor ?? _this.foregroundColor,
       border: border ?? _this.border,
@@ -61,8 +61,8 @@ mixin _$KbdTheme {
     );
   }
 
-  KbdTheme merge(KbdTheme? other) {
-    final _this = (this as KbdTheme);
+  UnaKbdTheme merge(UnaKbdTheme? other) {
+    final _this = (this as UnaKbdTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -94,8 +94,8 @@ mixin _$KbdTheme {
       return false;
     }
 
-    final _this = (this as KbdTheme);
-    final _other = (other as KbdTheme);
+    final _this = (this as UnaKbdTheme);
+    final _other = (other as UnaKbdTheme);
 
     return _other.backgroundColor == _this.backgroundColor &&
         _other.foregroundColor == _this.foregroundColor &&
@@ -109,7 +109,7 @@ mixin _$KbdTheme {
 
   @override
   int get hashCode {
-    final _this = (this as KbdTheme);
+    final _this = (this as UnaKbdTheme);
 
     return Object.hash(
       runtimeType,

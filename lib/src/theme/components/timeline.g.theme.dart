@@ -9,10 +9,14 @@ part of 'timeline.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TimelineTheme {
+mixin _$UnaTimelineTheme {
   bool get canMerge => true;
 
-  static TimelineTheme? lerp(TimelineTheme? a, TimelineTheme? b, double t) {
+  static UnaTimelineTheme? lerp(
+    UnaTimelineTheme? a,
+    UnaTimelineTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$TimelineTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TimelineTheme(
+    return UnaTimelineTheme(
       lineColor: Color.lerp(a.lineColor, b.lineColor, t),
       lineWidth: lerpDouble$(a.lineWidth, b.lineWidth, t),
       gap: lerpDouble$(a.gap, b.gap, t),
@@ -34,16 +38,16 @@ mixin _$TimelineTheme {
     );
   }
 
-  TimelineTheme copyWith({
+  UnaTimelineTheme copyWith({
     Color? lineColor,
     double? lineWidth,
     double? gap,
     double? spacing,
     double? lineGap,
   }) {
-    final _this = (this as TimelineTheme);
+    final _this = (this as UnaTimelineTheme);
 
-    return TimelineTheme(
+    return UnaTimelineTheme(
       lineColor: lineColor ?? _this.lineColor,
       lineWidth: lineWidth ?? _this.lineWidth,
       gap: gap ?? _this.gap,
@@ -52,8 +56,8 @@ mixin _$TimelineTheme {
     );
   }
 
-  TimelineTheme merge(TimelineTheme? other) {
-    final _this = (this as TimelineTheme);
+  UnaTimelineTheme merge(UnaTimelineTheme? other) {
+    final _this = (this as UnaTimelineTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -82,8 +86,8 @@ mixin _$TimelineTheme {
       return false;
     }
 
-    final _this = (this as TimelineTheme);
-    final _other = (other as TimelineTheme);
+    final _this = (this as UnaTimelineTheme);
+    final _other = (other as UnaTimelineTheme);
 
     return _other.lineColor == _this.lineColor &&
         _other.lineWidth == _this.lineWidth &&
@@ -94,7 +98,7 @@ mixin _$TimelineTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TimelineTheme);
+    final _this = (this as UnaTimelineTheme);
 
     return Object.hash(
       runtimeType,

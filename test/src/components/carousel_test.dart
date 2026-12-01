@@ -17,7 +17,7 @@ void main() {
 
   Widget carousel({
     int count = 4,
-    CarouselController? controller,
+    UnaCarouselController? controller,
     int initialPage = 0,
     double viewportFraction = 1,
     double? spacing,
@@ -34,7 +34,7 @@ void main() {
     child: SizedBox(
       width: width,
       height: axis == Axis.vertical ? 300 : null,
-      child: Carousel(
+      child: UnaCarousel(
         controller: controller,
         initialPage: initialPage,
         viewportFraction: viewportFraction,
@@ -72,11 +72,11 @@ void main() {
 
   /// Connects a mouse and puts it over the carousel.
   Future<TestGesture> hover(WidgetTester tester) =>
-      hoverAt(tester, tester.getCenter(find.byType(Carousel)));
+      hoverAt(tester, tester.getCenter(find.byType(UnaCarousel)));
 
-  group('CarouselTheme', () {
+  group('UnaCarouselTheme', () {
     test('is fed by the style and the scheme', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       final carousel = theme.carouselTheme;
       expect(carousel.arrowSize, theme.style.iconButtonSize);
       expect(carousel.arrowColor, theme.colorScheme.popover);
@@ -86,12 +86,12 @@ void main() {
         greaterThanOrEqualTo(44),
       );
       expect(
-        ThemeData(
-          carouselTheme: const CarouselTheme(dotSize: 9),
+        UnaThemeData(
+          carouselTheme: const UnaCarouselTheme(dotSize: 9),
         ).copyWith(radius: BorderRadius.circular(3)).carouselTheme.dotSize,
         9,
       );
-      expect(ThemeData(), ThemeData());
+      expect(UnaThemeData(), UnaThemeData());
     });
   });
 
@@ -158,15 +158,15 @@ void main() {
     testWidgets('height, aspectRatio, or the room it is given decide its '
         'size', (tester) async {
       await pumpUna(tester, carousel(height: 120));
-      expect(tester.getSize(find.byType(Carousel)), const Size(400, 120));
+      expect(tester.getSize(find.byType(UnaCarousel)), const Size(400, 120));
       await pumpUna(tester, carousel(height: null, aspectRatio: 2));
-      expect(tester.getSize(find.byType(Carousel)), const Size(400, 200));
+      expect(tester.getSize(find.byType(UnaCarousel)), const Size(400, 200));
       await pumpUna(
         tester,
         SizedBox(
           width: 300,
           height: 150,
-          child: Carousel(children: const [Text('a'), Text('b')]),
+          child: UnaCarousel(children: const [Text('a'), Text('b')]),
         ),
       );
       expect(tester.takeException(), isNull);
@@ -185,7 +185,7 @@ void main() {
       await pumpUna(tester, carousel());
       expect(
         find.descendant(
-          of: find.byType(Carousel),
+          of: find.byType(UnaCarousel),
           matching: find.byType(ClipRRect),
         ),
         findsNothing,
@@ -198,7 +198,7 @@ void main() {
         tester
             .widget<ClipRRect>(
               find.descendant(
-                of: find.byType(Carousel),
+                of: find.byType(UnaCarousel),
                 matching: find.byType(ClipRRect),
               ),
             )
@@ -222,9 +222,9 @@ void main() {
     });
   });
 
-  group('CarouselController', () {
+  group('UnaCarouselController', () {
     testWidgets('moves, steps, jumps and reports the page', (tester) async {
-      final controller = CarouselController();
+      final controller = UnaCarouselController();
       addTearDown(controller.dispose);
       var notified = 0;
       controller.addListener(() => notified++);
@@ -252,7 +252,7 @@ void main() {
     });
 
     testWidgets('a looping carousel goes the short way round', (tester) async {
-      final controller = CarouselController();
+      final controller = UnaCarouselController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
@@ -274,7 +274,7 @@ void main() {
     testWidgets('a second step while the first is under way goes one page '
         'further', (tester) async {
       for (final loop in [false, true]) {
-        final controller = CarouselController();
+        final controller = UnaCarouselController();
         addTearDown(controller.dispose);
         changes.clear();
         await pumpUna(tester, const SizedBox());
@@ -299,7 +299,7 @@ void main() {
 
     testWidgets('a programmatic move is monotone and settles; under '
         'Motion.none it jumps', (tester) async {
-      final controller = CarouselController();
+      final controller = UnaCarouselController();
       addTearDown(controller.dispose);
       await pumpUna(tester, carousel(controller: controller));
       controller.nextPage();
@@ -322,7 +322,7 @@ void main() {
       await pumpUna(
         tester,
         carousel(controller: controller),
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
       );
       controller.nextPage();
       await tester.pump();
@@ -347,7 +347,7 @@ void main() {
       expect(arrow('Next page'), findsOneWidget);
       expect(opacityOf(tester, arrow('Next page')), 0);
 
-      await mouse.moveTo(tester.getCenter(find.byType(Carousel)));
+      await mouse.moveTo(tester.getCenter(find.byType(UnaCarousel)));
       await tester.pumpAndSettle();
       expect(opacityOf(tester, arrow('Next page')), 1);
       expect(opacityOf(tester, arrow('Previous page')), 0);
@@ -463,7 +463,7 @@ void main() {
       FocusRing ring() => tester.widget<FocusRing>(
         find
             .descendant(
-              of: find.byType(Carousel),
+              of: find.byType(UnaCarousel),
               matching: find.byType(FocusRing),
             )
             .first,
@@ -519,7 +519,7 @@ void main() {
       await tester.pump();
 
       final finger = await tester.startGesture(
-        tester.getCenter(find.byType(Carousel)),
+        tester.getCenter(find.byType(UnaCarousel)),
       );
       await tester.pump(interval * 2);
       expect(changes, isEmpty);
@@ -588,7 +588,7 @@ void main() {
         'each page', (tester) async {
       final handle = tester.ensureSemantics();
       await pumpUna(tester, carousel(initialPage: 1));
-      final node = tester.getSemantics(find.byType(Carousel));
+      final node = tester.getSemantics(find.byType(UnaCarousel));
       final data = node.getSemanticsData();
       expect(data.label, 'Photos');
       expect(data.value, 'Page 2 of 4');
@@ -606,7 +606,7 @@ void main() {
     });
   });
 
-  group('PageIndicator', () {
+  group('UnaPageIndicator', () {
     Widget indicator({
       int count = 5,
       int index = 0,
@@ -614,9 +614,9 @@ void main() {
       PageController? controller,
       int maxVisible = 7,
       Axis axis = Axis.horizontal,
-      PageIndicatorVariant variant = PageIndicatorVariant.plain,
+      UnaPageIndicatorVariant variant = UnaPageIndicatorVariant.plain,
     }) => Center(
-      child: PageIndicator(
+      child: UnaPageIndicator(
         count: count,
         index: index,
         onSelected: onSelected,
@@ -703,7 +703,7 @@ void main() {
           indicator(index: 1, onSelected: selected.add),
           textDirection: direction,
         );
-        final rect = tester.getRect(find.byType(PageIndicator));
+        final rect = tester.getRect(find.byType(UnaPageIndicator));
         // The last dot is at the end edge.
         await tester.tapAt(
           direction == TextDirection.ltr
@@ -723,7 +723,7 @@ void main() {
 
     testWidgets('a tap on a dot selects its page when the indicator is '
         'stretched', (tester) async {
-      for (final variant in PageIndicatorVariant.values) {
+      for (final variant in UnaPageIndicatorVariant.values) {
         for (final direction in TextDirection.values) {
           final selected = <int>[];
           await pumpUna(
@@ -732,7 +732,7 @@ void main() {
               alignment: Alignment.topCenter,
               child: SizedBox(
                 width: 300,
-                child: PageIndicator(
+                child: UnaPageIndicator(
                   count: 5,
                   index: 2,
                   variant: variant,
@@ -770,7 +770,7 @@ void main() {
               alignment: Alignment.topLeft,
               child: ValueListenableBuilder(
                 valueListenable: index,
-                builder: (context, index, _) => PageIndicator(
+                builder: (context, index, _) => UnaPageIndicator(
                   count: 3,
                   index: index,
                   // A translucent white, as the dark border is, to an
@@ -814,7 +814,7 @@ void main() {
       await pumpUna(tester, indicator());
       expect(
         find.descendant(
-          of: find.byType(PageIndicator),
+          of: find.byType(UnaPageIndicator),
           matching: find.byType(GestureDetector),
         ),
         findsNothing,
@@ -835,7 +835,7 @@ void main() {
                 children: const [Text('A'), Text('B'), Text('C')],
               ),
             ),
-            PageIndicator(count: 3, index: 0, controller: controller),
+            UnaPageIndicator(count: 3, index: 0, controller: controller),
           ],
         ),
       );
@@ -858,7 +858,7 @@ void main() {
         tester,
         indicator(index: 1, onSelected: selected.add),
       );
-      final node = tester.getSemantics(find.byType(PageIndicator));
+      final node = tester.getSemantics(find.byType(UnaPageIndicator));
       final data = node.getSemanticsData();
       expect(data.value, 'Page 2 of 5');
       expect(data.increasedValue, 'Page 3 of 5');
@@ -871,7 +871,7 @@ void main() {
 
       await pumpUna(tester, indicator(index: 4));
       expect(
-        tester.getSemantics(find.byType(PageIndicator)).label,
+        tester.getSemantics(find.byType(UnaPageIndicator)).label,
         'Page 5 of 5',
       );
       handle.dispose();
@@ -882,12 +882,12 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        indicator(variant: PageIndicatorVariant.overlay),
+        indicator(variant: UnaPageIndicatorVariant.overlay),
       );
-      final theme = themeOf(tester, find.byType(PageIndicator));
+      final theme = themeOf(tester, find.byType(UnaPageIndicator));
       final capsule = tester.widget<DecoratedBox>(
         find.descendant(
-          of: find.byType(PageIndicator),
+          of: find.byType(UnaPageIndicator),
           matching: find.byType(DecoratedBox),
         ),
       );
@@ -901,22 +901,22 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, carousel(showIndicator: true));
-      final indicator = tester.widget<PageIndicator>(
-        find.byType(PageIndicator),
+      final indicator = tester.widget<UnaPageIndicator>(
+        find.byType(UnaPageIndicator),
       );
       expect(indicator.count, 4);
-      expect(indicator.variant, PageIndicatorVariant.overlay);
+      expect(indicator.variant, UnaPageIndicatorVariant.overlay);
       expect(indicator.controller, isNotNull);
       await tester.fling(find.text('Page 0'), const Offset(-200, 0), 1500);
       await tester.pumpAndSettle();
       expect(
-        tester.widget<PageIndicator>(find.byType(PageIndicator)).index,
+        tester.widget<UnaPageIndicator>(find.byType(UnaPageIndicator)).index,
         1,
       );
       // A single page needs no indicator.
       await pumpUna(tester, const SizedBox());
       await pumpUna(tester, carousel(count: 1, showIndicator: true));
-      expect(find.byType(PageIndicator), findsNothing);
+      expect(find.byType(UnaPageIndicator), findsNothing);
     });
   });
 }

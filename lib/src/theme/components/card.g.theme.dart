@@ -9,10 +9,10 @@ part of 'card.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$CardTheme {
+mixin _$UnaCardTheme {
   bool get canMerge => true;
 
-  static CardTheme? lerp(CardTheme? a, CardTheme? b, double t) {
+  static UnaCardTheme? lerp(UnaCardTheme? a, UnaCardTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$CardTheme {
       return t == 0.0 ? a : null;
     }
 
-    return CardTheme(
+    return UnaCardTheme(
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       borderRadius: BorderRadius.lerp(a.borderRadius, b.borderRadius, t),
@@ -62,7 +62,7 @@ mixin _$CardTheme {
     );
   }
 
-  CardTheme copyWith({
+  UnaCardTheme copyWith({
     EdgeInsetsGeometry? padding,
     Color? backgroundColor,
     BorderRadius? borderRadius,
@@ -85,9 +85,9 @@ mixin _$CardTheme {
     double? saturation,
     double? pressScale,
   }) {
-    final _this = (this as CardTheme);
+    final _this = (this as UnaCardTheme);
 
-    return CardTheme(
+    return UnaCardTheme(
       padding: padding ?? _this.padding,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       borderRadius: borderRadius ?? _this.borderRadius,
@@ -115,8 +115,8 @@ mixin _$CardTheme {
     );
   }
 
-  CardTheme merge(CardTheme? other) {
-    final _this = (this as CardTheme);
+  UnaCardTheme merge(UnaCardTheme? other) {
+    final _this = (this as UnaCardTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -163,8 +163,8 @@ mixin _$CardTheme {
       return false;
     }
 
-    final _this = (this as CardTheme);
-    final _other = (other as CardTheme);
+    final _this = (this as UnaCardTheme);
+    final _other = (other as UnaCardTheme);
 
     return _other.padding == _this.padding &&
         _other.backgroundColor == _this.backgroundColor &&
@@ -191,7 +191,7 @@ mixin _$CardTheme {
 
   @override
   int get hashCode {
-    final _this = (this as CardTheme);
+    final _this = (this as UnaCardTheme);
 
     return Object.hashAll([
       runtimeType,

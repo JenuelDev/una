@@ -7,7 +7,7 @@ import 'package:una/src/utils/debug_check.dart';
 /// A widget that displays an avatar image with customizable size, shape, and
 /// fallback.
 ///
-/// The [Avatar] widget renders an image from a provided source, falling
+/// The [UnaAvatar] widget renders an image from a provided source, falling
 /// back to [fallback] while the image loads, if it fails to load, or when
 /// there is no source.
 ///
@@ -15,13 +15,13 @@ import 'package:una/src/utils/debug_check.dart';
 /// it shows at the moment. Without a label it is decorative and reads as
 /// nothing — the usual case, an avatar beside the name it belongs to — so
 /// initials read while the picture loads do not change underfoot.
-class Avatar extends StatelessWidget {
+class UnaAvatar extends StatelessWidget {
   /// Creates an avatar showing the image at [src], a URL or an asset path.
   ///
   /// A `String` starting with `http://` or `https://` is loaded with a
   /// [NetworkImage]; any other is loaded as an asset with [AssetImage], from
   /// [package] if set. Null or an empty string shows [fallback].
-  const Avatar(
+  const UnaAvatar(
     this.src, {
     super.key,
     this.fallback,
@@ -36,7 +36,7 @@ class Avatar extends StatelessWidget {
   /// Creates an avatar showing [image], for any other source: a file, memory
   /// bytes, a cached network image, or an SVG rasterised by an
   /// `ImageProvider`. Null shows [fallback].
-  const Avatar.image(
+  const UnaAvatar.image(
     this.image, {
     super.key,
     this.fallback,
@@ -48,29 +48,29 @@ class Avatar extends StatelessWidget {
   }) : src = null,
        package = null;
 
-  /// {@template Avatar.src}
+  /// {@template UnaAvatar.src}
   /// The URL or asset path of the image, for the default constructor.
   /// {@endtemplate}
   final String? src;
 
-  /// {@template Avatar.image}
-  /// The image, for [Avatar.image].
+  /// {@template UnaAvatar.image}
+  /// The image, for [UnaAvatar.image].
   /// {@endtemplate}
   final ImageProvider? image;
 
-  /// {@template Avatar.fallback}
+  /// {@template UnaAvatar.fallback}
   /// The widget shown while the image loads, if it fails to load, or when
   /// there is no image. Usually initials or an icon.
   /// {@endtemplate}
   final Widget? fallback;
 
-  /// {@template Avatar.size}
+  /// {@template UnaAvatar.size}
   /// The size of the avatar, overriding the theme default if specified.
   /// Defines both width and height; defaults to 40x40 if not set.
   /// {@endtemplate}
   final Size? size;
 
-  /// {@template Avatar.shape}
+  /// {@template UnaAvatar.shape}
   /// The shape of the avatar's border, overriding the theme default if
   /// specified.
   /// Typically a [CircleBorder], but can be customized
@@ -78,26 +78,26 @@ class Avatar extends StatelessWidget {
   /// {@endtemplate}
   final ShapeBorder? shape;
 
-  /// {@template Avatar.backgroundColor}
+  /// {@template UnaAvatar.backgroundColor}
   /// The background color of the avatar, displayed behind the image.
   /// Overrides the theme's muted color if provided.
   /// {@endtemplate}
   final Color? backgroundColor;
 
-  /// {@template Avatar.package}
+  /// {@template UnaAvatar.package}
   /// The package name for asset images, used when [src] is an asset path.
   /// Optional and only relevant for asset-based images.
   /// {@endtemplate}
   final String? package;
 
-  /// {@template Avatar.fit}
+  /// {@template UnaAvatar.fit}
   /// How the image should fit within the avatar's bounds.
   /// Overrides the theme default if specified; affects image scaling and
   /// cropping.
   /// {@endtemplate}
   final BoxFit? fit;
 
-  /// {@template Avatar.semanticLabel}
+  /// {@template UnaAvatar.semanticLabel}
   /// What assistive technology reads for the avatar: who it shows. Null
   /// makes it decorative.
   /// {@endtemplate}
@@ -117,7 +117,7 @@ class Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final avatarTheme = theme.avatarTheme;
     final size = this.size ?? avatarTheme.size ?? const Size.square(40);
     final shape = this.shape ?? avatarTheme.shape ?? const CircleBorder();
@@ -177,7 +177,7 @@ class Avatar extends StatelessWidget {
         errorBuilder: (context, error, stackTrace) =>
             fallback ?? const SizedBox.shrink(),
       );
-      // An avatar that fills an `AvatarGroup`'s place is already clipped to
+      // An avatar that fills a `UnaAvatarGroup`'s place is already clipped to
       // that circle by the group. Otherwise the picture is cut to the
       // shape: an oval or a rounded rectangle where the shape is one, which
       // the renderer clips analytically, a path only for any other shape.

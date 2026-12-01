@@ -7,7 +7,7 @@ import 'dart:math' as math;
 // lays a veil of the page colour over its blur, and una's did too at first:
 // over a picture, or a page that is not the page colour, it was a white
 // wash at the top of the screen. A bar that wants one builds it itself
-// (`AppBar.surfaceBuilder`).
+// (`UnaAppBar.surfaceBuilder`).
 //
 // One class for both ways the edge is drawn: the package's graduated blur
 // on Impeller and the snapshot in a browser.

@@ -17,13 +17,13 @@ class _PageIndicatorBasicExampleState extends State<PageIndicatorBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       gap: GapSize.lg,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(_steps[step], style: theme.textTheme.h4),
-        PageIndicator(
+        UnaPageIndicator(
           count: _steps.length,
           index: step,
           onSelected: (index) => setState(() => step = index),
@@ -32,12 +32,12 @@ class _PageIndicatorBasicExampleState extends State<PageIndicatorBasicExample> {
           gap: GapSize.sm,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Button.outline(
+            UnaButton.outline(
               enabled: step > 0,
               onPressed: () => setState(() => step--),
               child: const Text('Back'),
             ),
-            Button(
+            UnaButton(
               enabled: step < _steps.length - 1,
               onPressed: () => setState(() => step++),
               child: const Text('Next'),

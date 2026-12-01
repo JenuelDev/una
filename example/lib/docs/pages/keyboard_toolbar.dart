@@ -12,8 +12,8 @@ final keyboardToolbarDoc = ComponentDoc(
       id: 'keyboard_toolbar_basic',
       title: 'Default',
       description:
-          'Pass a builder to `TextField.keyboardToolbarBuilder`; '
-          '`DefaultKeyboardToolbar` hides any of its three buttons with '
+          'Pass a builder to `UnaTextField.keyboardToolbarBuilder`; '
+          '`UnaDefaultKeyboardToolbar` hides any of its three buttons with '
           '`showPreviousButton`, `showNextButton` and `showDoneButton`. '
           'Run on an iOS or Android device to see it.',
 

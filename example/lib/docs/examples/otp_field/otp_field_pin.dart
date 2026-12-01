@@ -7,7 +7,7 @@ class OtpFieldPinExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OtpField(
+    return UnaOtpField(
       maxLength: 4,
       obscureText: true,
       keyboardType: TextInputType.number,
@@ -15,12 +15,12 @@ class OtpFieldPinExample extends StatelessWidget {
       autofillHints: const [],
       onCompleted: (pin) {},
       children: const [
-        OtpFieldGroup(
+        UnaOtpFieldGroup(
           children: [
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
           ],
         ),
       ],

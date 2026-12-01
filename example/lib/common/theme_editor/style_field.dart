@@ -101,7 +101,7 @@ class StyleField {
     final double v => _number(v),
     final bool v => '$v',
     final RadiusToken v => 'RadiusToken.${v.name}',
-    final SurfaceFill v => 'SurfaceFill.${v.name}',
+    final UnaSurfaceFill v => 'UnaSurfaceFill.${v.name}',
     final List<BoxShadow> v => shadowName(v) ?? '[/* custom shadow */]',
     final TextRole v => textRoleSource(v),
     final Motion v => 'Motion.${motionName(v) ?? 'calm'}',

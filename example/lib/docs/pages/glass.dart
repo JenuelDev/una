@@ -9,7 +9,7 @@ final glassDoc = ComponentDoc(
   description:
       'A frosted surface, which is a translucent tint over a blurred, '
       'saturated backdrop, with a hairline border. Blur, saturation and '
-      'opacity come from the style, so `Glass` follows the theme and its '
+      'opacity come from the style, so `UnaGlass` follows the theme and its '
       'brightness.',
   examples: [
     ComponentExample(
@@ -17,8 +17,8 @@ final glassDoc = ComponentDoc(
       title: 'Regular and strong',
       description:
           '`level` picks how much of the backdrop shows through. Use '
-          '`GlassLevel.strong` for a surface that carries text, and '
-          '`GlassLevel.bar` for a panel that should match the bottom bar.',
+          '`UnaGlassLevel.strong` for a surface that carries text, and '
+          '`UnaGlassLevel.bar` for a panel that should match the bottom bar.',
       minPreviewHeight: 320,
       builder: (_) => const GlassLevelsExample(),
     ),
@@ -37,7 +37,7 @@ final glassDoc = ComponentDoc(
       title: 'Floating chrome',
       description:
           'Scroll the list beneath the toolbar. `shadows` are painted '
-          'outside the surface and never show through it. Each `Glass` is '
+          'outside the surface and never show through it. Each `UnaGlass` is '
           'a compositing layer, so a handful on screen is fine and a long '
           'list of them is not.',
       minPreviewHeight: 360,
@@ -58,7 +58,7 @@ final glassDoc = ComponentDoc(
             columns: ['Widget', 'What it is', 'Use it for'],
             rows: [
               [
-                '`Card`',
+                '`UnaCard`',
                 'Content on the page. Translucent in the default style but '
                     'not blurred (unless the style sets `cardBlur`), so a '
                     'page of them costs nothing per frame. It has a title, '
@@ -68,16 +68,16 @@ final glassDoc = ComponentDoc(
                     'else that scrolls with the page.',
               ],
               [
-                '`Surface`',
+                '`UnaSurface`',
                 'The skin of something that floats, with the popover\'s or '
                     'the menu\'s colours, hairline, shadow and filter, '
-                    'exactly as `Popover` and the menus paint them.',
+                    'exactly as `UnaPopover` and the menus paint them.',
                 'An overlay you place yourself, such as a search panel '
                     'under a field, a custom menu or a hover preview. '
-                    '`Popover` already wraps its content in one.',
+                    '`UnaPopover` already wraps its content in one.',
               ],
               [
-                '`Glass`',
+                '`UnaGlass`',
                 'The raw material, which is a tint over the blurred '
                     'backdrop, with a hairline. No padding rules, no text '
                     'style, no meaning.',

@@ -27,14 +27,14 @@ class _ProgressRingBasicExampleState extends State<ProgressRingBasicExample> {
             gap: GapSize.xl,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              ProgressRing(value: value, semanticLabel: 'Upload'),
-              ProgressRing(
+              UnaProgressRing(value: value, semanticLabel: 'Upload'),
+              UnaProgressRing(
                 value: value,
                 size: 72,
                 semanticLabel: 'Upload',
                 child: Text('$percent%'),
               ),
-              ProgressRing(
+              UnaProgressRing(
                 value: value,
                 size: 72,
                 semanticLabel: 'Upload',
@@ -46,7 +46,7 @@ class _ProgressRingBasicExampleState extends State<ProgressRingBasicExample> {
               ),
             ],
           ),
-          Slider(
+          UnaSlider(
             value: value,
             semanticLabel: 'Progress',
             onChanged: (next) => setState(() => value = next),

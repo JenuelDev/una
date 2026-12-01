@@ -19,7 +19,7 @@ import 'package:una/src/utils/provider.dart';
 
 /// The result of resizing a panel.
 ///
-/// Plumbing between a [ResizablePanelGroup] and its controller; not part
+/// Plumbing between a [UnaResizablePanelGroup] and its controller; not part
 /// of the package's public API.
 @internal
 enum ResizeResult {
@@ -37,9 +37,9 @@ enum ResizeResult {
 
 /// The size information of a panel.
 ///
-/// Plumbing between a [ResizablePanelGroup] and its controller; not part
+/// Plumbing between a [UnaResizablePanelGroup] and its controller; not part
 /// of the package's public API. Read sizes with
-/// [ResizableController.sizes].
+/// [UnaResizableController.sizes].
 @internal
 class PanelInfo {
   /// Creates the size information of a panel. All sizes are fractions of the
@@ -102,17 +102,17 @@ class PanelInfo {
   }
 }
 
-/// Holds the sizes of the panels in a [ResizablePanelGroup] and resizes
+/// Holds the sizes of the panels in a [UnaResizablePanelGroup] and resizes
 /// them.
 ///
-/// Pass one to [ResizablePanelGroup.controller] to read or change the
+/// Pass one to [UnaResizablePanelGroup.controller] to read or change the
 /// sizes from outside: [sizes] are the current fractions, [setSizes] applies
 /// new ones and [reset] goes back to each panel's default. It notifies its
 /// listeners whenever a size changes. When none is given, the group creates
 /// its own.
-class ResizableController extends ChangeNotifier {
+class UnaResizableController extends ChangeNotifier {
   /// Creates a controller with no panels.
-  ResizableController();
+  UnaResizableController();
 
   /// The size information of each panel, in layout order.
   @internal
@@ -123,7 +123,7 @@ class ResizableController extends ChangeNotifier {
 
   /// The size of each panel as a fraction of the group, in layout order.
   ///
-  /// Empty until a [ResizablePanelGroup] has been built with this
+  /// Empty until a [UnaResizablePanelGroup] has been built with this
   /// controller.
   List<double> get sizes => [for (final panel in panelsInfo) panel.size];
 
@@ -152,7 +152,7 @@ class ResizableController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// {@template ResizableController.registerPanel}
+  /// {@template UnaResizableController.registerPanel}
   /// This method adds a new panel to the controller and returns its index.
   /// {@endtemplate}
   @internal
@@ -182,7 +182,7 @@ class ResizableController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// {@template ResizableController.getPanelInfo}
+  /// {@template UnaResizableController.getPanelInfo}
   /// This method retrieves the information of a panel at the specified index.
   /// Throws an exception if the index is out of bounds.
   /// {@endtemplate}
@@ -415,11 +415,11 @@ class ResizableController extends ChangeNotifier {
       .asFixed(6);
 }
 
-/// {@template ResizablePanelGroup}
+/// {@template UnaResizablePanelGroup}
 /// A widget that provides a group of resizable panels, allowing users to
 /// adjust the size of each panel dynamically.
 ///
-/// The [ResizablePanelGroup] manages multiple [ResizablePanel] widgets
+/// The [UnaResizablePanelGroup] manages multiple [UnaResizablePanel] widgets
 /// and provides functionality to resize them by dragging dividers between them.
 /// It supports both horizontal and vertical arrangements of panels, and allows
 /// customization of the appearance and behavior of the dividers and handles.
@@ -434,9 +434,9 @@ class ResizableController extends ChangeNotifier {
 /// as "Resize panel" with the size of that panel, and can make it larger or
 /// smaller.
 /// {@endtemplate}
-class ResizablePanelGroup extends StatefulWidget {
-  /// {@macro ResizablePanelGroup}
-  const ResizablePanelGroup({
+class UnaResizablePanelGroup extends StatefulWidget {
+  /// {@macro UnaResizablePanelGroup}
+  const UnaResizablePanelGroup({
     super.key,
     required this.children,
     this.axis = Axis.horizontal,
@@ -457,103 +457,103 @@ class ResizablePanelGroup extends StatefulWidget {
     this.handleSize,
   });
 
-  /// {@template ResizablePanelGroup.axis}
+  /// {@template UnaResizablePanelGroup.axis}
   /// The axis along which the panels are arranged.
   /// Can be either [Axis.horizontal] or [Axis.vertical].
   /// {@endtemplate}
   final Axis axis;
 
-  /// {@template ResizablePanelGroup.children}
+  /// {@template UnaResizablePanelGroup.children}
   /// The list of resizable panels to be displayed in the group.
-  /// Each panel must be a [ResizablePanel].
+  /// Each panel must be a [UnaResizablePanel].
   /// {@endtemplate}
-  final List<ResizablePanel> children;
+  final List<UnaResizablePanel> children;
 
-  /// {@template ResizablePanelGroup.mainAxisAlignment}
+  /// {@template UnaResizablePanelGroup.mainAxisAlignment}
   /// The alignment of the panels along the main axis.
   /// {@endtemplate}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@template ResizablePanelGroup.crossAxisAlignment}
+  /// {@template UnaResizablePanelGroup.crossAxisAlignment}
   /// The alignment of the panels along the cross axis.
   /// {@endtemplate}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@template ResizablePanelGroup.mainAxisSize}
+  /// {@template UnaResizablePanelGroup.mainAxisSize}
   /// The size of the main axis for the panels.
   /// {@endtemplate}
   final MainAxisSize? mainAxisSize;
 
-  /// {@template ResizablePanelGroup.verticalDirection}
+  /// {@template UnaResizablePanelGroup.verticalDirection}
   /// The vertical direction for the panels' layout.
   /// Can be set to [VerticalDirection.down] or [VerticalDirection.up].
   /// {@endtemplate}
   final VerticalDirection? verticalDirection;
 
-  /// {@template ResizablePanelGroup.controller}
+  /// {@template UnaResizablePanelGroup.controller}
   /// The controller that manages the resizable panels.
   /// If not provided, a new controller will be created.
   /// {@endtemplate}
-  final ResizableController? controller;
+  final UnaResizableController? controller;
 
-  /// {@template ResizablePanelGroup.showHandle}
+  /// {@template UnaResizablePanelGroup.showHandle}
   /// Whether to show the resize handle between panels.
   /// {@endtemplate}
   final bool? showHandle;
 
-  /// {@template ResizablePanelGroup.handleIcon}
+  /// {@template UnaResizablePanelGroup.handleIcon}
   /// A custom widget to use as the resize handle.
   /// If provided, this will be displayed instead of the default grip and
-  /// its decoration. Defaults to `ResizableTheme.handleIcon`.
+  /// its decoration. Defaults to `UnaResizableTheme.handleIcon`.
   /// {@endtemplate}
   final Widget? handleIcon;
 
-  /// {@template ResizablePanelGroup.dividerSize}
+  /// {@template UnaResizablePanelGroup.dividerSize}
   /// The size of the divider between panels.
   /// {@endtemplate}
   final double? dividerSize;
 
-  /// {@template ResizablePanelGroup.dividerThickness}
+  /// {@template UnaResizablePanelGroup.dividerThickness}
   /// The thickness of the divider between panels.
   /// {@endtemplate}
   final double? dividerThickness;
 
-  /// {@template ResizablePanelGroup.onDividerDoubleTap}
+  /// {@template UnaResizablePanelGroup.onDividerDoubleTap}
   /// Callback function that is triggered when the divider is double-tapped.
   /// {@endtemplate}
   final VoidCallback? onDividerDoubleTap;
 
-  /// {@template ResizablePanelGroup.resetOnDoubleTap}
+  /// {@template UnaResizablePanelGroup.resetOnDoubleTap}
   /// Whether to reset the panel sizes on double-tap of the divider.
   /// {@endtemplate}
   final bool? resetOnDoubleTap;
 
-  /// {@template ResizablePanelGroup.dividerColor}
+  /// {@template UnaResizablePanelGroup.dividerColor}
   /// The color of the divider between panels.
   /// {@endtemplate}
   final Color? dividerColor;
 
-  /// {@template ResizablePanelGroup.handleDecoration}
+  /// {@template UnaResizablePanelGroup.handleDecoration}
   /// Custom decoration for the resize handle.
   /// {@endtemplate}
   final UnaDecoration? handleDecoration;
 
-  /// {@template ResizablePanelGroup.handlePadding}
+  /// {@template UnaResizablePanelGroup.handlePadding}
   /// Padding around the resize handle.
   /// {@endtemplate}
   final EdgeInsetsGeometry? handlePadding;
 
-  /// {@template ResizablePanelGroup.handleSize}
+  /// {@template UnaResizablePanelGroup.handleSize}
   /// The size of the resize handle icon.
   /// {@endtemplate}
   final double? handleSize;
 
   @override
-  State<ResizablePanelGroup> createState() => _ResizablePanelGroupState();
+  State<UnaResizablePanelGroup> createState() => _ResizablePanelGroupState();
 }
 
-class _ResizablePanelGroupState extends State<ResizablePanelGroup> {
-  ResizableController? _internalController;
+class _ResizablePanelGroupState extends State<UnaResizablePanelGroup> {
+  UnaResizableController? _internalController;
 
   /// Sets the mouse cursor while a divider is dragged.
   late final mouseCursorController = context.read<MouseCursorController>();
@@ -591,11 +591,11 @@ class _ResizablePanelGroupState extends State<ResizablePanelGroup> {
   /// The number of dividers, one fewer than the number of panels.
   int get dividersCount => widget.children.length - 1;
 
-  /// The controller in use: [ResizablePanelGroup.controller], or an
+  /// The controller in use: [UnaResizablePanelGroup.controller], or an
   /// internal one when that is null.
-  ResizableController get controller {
+  UnaResizableController get controller {
     if (widget.controller != null) return widget.controller!;
-    return _internalController ??= ResizableController();
+    return _internalController ??= UnaResizableController();
   }
 
   @override
@@ -608,7 +608,7 @@ class _ResizablePanelGroupState extends State<ResizablePanelGroup> {
   }
 
   @override
-  void didUpdateWidget(covariant ResizablePanelGroup oldWidget) {
+  void didUpdateWidget(covariant UnaResizablePanelGroup oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Adding and removing panels
     if (oldWidget.children.length != widget.children.length) {
@@ -829,7 +829,7 @@ class _ResizablePanelGroupState extends State<ResizablePanelGroup> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveShowHandle =
         widget.showHandle ?? theme.resizableTheme.showHandle ?? false;
     final effectiveDividerSize =
@@ -896,7 +896,7 @@ class _ResizablePanelGroupState extends State<ResizablePanelGroup> {
         final rtl = Directionality.of(context) == TextDirection.rtl;
 
         final divider = switch (widget.axis) {
-          Axis.horizontal => Divider.vertical(
+          Axis.horizontal => UnaDivider.vertical(
             margin: EdgeInsets.symmetric(horizontal: effectiveDividerSize / 2),
             thickness: effectiveDividerThickness,
             color: effectiveDividerColor,
@@ -904,7 +904,7 @@ class _ResizablePanelGroupState extends State<ResizablePanelGroup> {
           Axis.vertical => SizedBox(
             // double.infinity doesn't work, just providing a big number
             width: 50000,
-            child: Divider(
+            child: UnaDivider(
               margin: EdgeInsets.symmetric(vertical: effectiveDividerSize / 2),
               thickness: effectiveDividerThickness,
               color: effectiveDividerColor,
@@ -1111,18 +1111,18 @@ class _ResizablePanelGroupState extends State<ResizablePanelGroup> {
   }
 }
 
-/// {@template ResizablePanel}
+/// {@template UnaResizablePanel}
 /// A widget that represents a single resizable panel within a
-/// [ResizablePanelGroup].
+/// [UnaResizablePanelGroup].
 ///
-/// The [ResizablePanel] allows users to define a panel that can be resized
+/// The [UnaResizablePanel] allows users to define a panel that can be resized
 /// dynamically. It requires an ID for uniqueness, a child widget to display,
 /// and size constraints to control the resizing behavior. This panel can be
 /// part of a larger group of panels that can be resized relative to each other.
 /// {@endtemplate}
-class ResizablePanel extends StatelessWidget {
-  /// {@macro ResizablePanel}
-  const ResizablePanel({
+class UnaResizablePanel extends StatelessWidget {
+  /// {@macro UnaResizablePanel}
+  const UnaResizablePanel({
     super.key,
     required this.id,
     required this.child,
@@ -1147,32 +1147,32 @@ class ResizablePanel extends StatelessWidget {
          ' or equal to maxSize',
        );
 
-  /// {@template ResizablePanel.id}
+  /// {@template UnaResizablePanel.id}
   /// The unique identifier for the panel.
   /// This ID must be unique among all panels in the group to ensure proper
   /// management and resizing behavior.
   /// {@endtemplate}
   final Object id;
 
-  /// {@template ResizablePanel.child}
+  /// {@template UnaResizablePanel.child}
   /// The child widget displayed within the panel.
   /// This can be any widget that represents the content of the panel.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@template ResizablePanel.defaultSize}
+  /// {@template UnaResizablePanel.defaultSize}
   /// The default size of the panel when it is first displayed.
   /// This value must be between [minSize] and [maxSize].
   /// {@endtemplate}
   final double defaultSize;
 
-  /// {@template ResizablePanel.minSize}
+  /// {@template UnaResizablePanel.minSize}
   /// The minimum size the panel can be resized to.
   /// This value must be greater than or equal to 0.
   /// {@endtemplate}
   final double minSize;
 
-  /// {@template ResizablePanel.maxSize}
+  /// {@template UnaResizablePanel.maxSize}
   /// The maximum size the panel can be resized to.
   /// This value must be greater than or equal to 0.
   /// {@endtemplate}

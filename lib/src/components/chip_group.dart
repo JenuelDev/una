@@ -6,11 +6,11 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/chip.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// One chip of a [ChipGroup].
+/// One chip of a [UnaChipGroup].
 @immutable
-class ChipGroupItem<T> {
+class UnaChipGroupItem<T> {
   /// Creates a chip that stands for [value].
-  const ChipGroupItem({
+  const UnaChipGroupItem({
     required this.value,
     required this.label,
     this.leading,
@@ -38,18 +38,18 @@ class ChipGroupItem<T> {
 /// the choices of a field.
 ///
 /// ```dart
-/// ChipGroup<String>.multiple(
+/// UnaChipGroup<String>.multiple(
 ///   values: _filters,
 ///   onValuesChanged: (values) => setState(() => _filters = values),
 ///   items: const [
-///     ChipGroupItem(value: 'remote', label: Text('Remote')),
-///     ChipGroupItem(value: 'full', label: Text('Full-time')),
+///     UnaChipGroupItem(value: 'remote', label: Text('Remote')),
+///     UnaChipGroupItem(value: 'full', label: Text('Full-time')),
 ///   ],
 /// )
 /// ```
 ///
 /// It is controlled. The unnamed constructor holds one chosen chip:
-/// [value], reported through [onChanged]. [ChipGroup.multiple] holds a set:
+/// [value], reported through [onChanged]. [UnaChipGroup.multiple] holds a set:
 /// [values], reported through [onValuesChanged]. Either way the callback
 /// gets what a tap would make of the selection and the parent decides;
 /// with no callback the group is disabled. With [allowDeselection] false
@@ -67,16 +67,16 @@ class ChipGroupItem<T> {
 ///
 /// The group is one Tab stop; the arrow keys, Home and End move the focus
 /// between its chips. [leading] and [trailing] are Tab stops of their own.
-class ChipGroup<T> extends StatefulWidget {
+class UnaChipGroup<T> extends StatefulWidget {
   /// Creates a group of chips of which at most one is chosen.
-  const ChipGroup({
+  const UnaChipGroup({
     required this.items,
     this.value,
     required this.onChanged,
     this.allowDeselection = true,
     this.wrap = true,
     this.showCheckmark,
-    this.variant = ChipVariant.outline,
+    this.variant = UnaChipVariant.outline,
     this.alignment = WrapAlignment.start,
     this.padding,
     this.semanticLabel,
@@ -88,14 +88,14 @@ class ChipGroup<T> extends StatefulWidget {
        onValuesChanged = null;
 
   /// Creates a group of chips of which any number are chosen.
-  const ChipGroup.multiple({
+  const UnaChipGroup.multiple({
     required this.items,
     required this.values,
     required this.onValuesChanged,
     this.allowDeselection = true,
     this.wrap = true,
     this.showCheckmark,
-    this.variant = ChipVariant.outline,
+    this.variant = UnaChipVariant.outline,
     this.alignment = WrapAlignment.start,
     this.padding,
     this.semanticLabel,
@@ -106,11 +106,11 @@ class ChipGroup<T> extends StatefulWidget {
        value = null,
        onChanged = null;
 
-  /// Whether the group was made by [ChipGroup.multiple].
+  /// Whether the group was made by [UnaChipGroup.multiple].
   final bool _multiple;
 
   /// The chips, in order.
-  final List<ChipGroupItem<T>> items;
+  final List<UnaChipGroupItem<T>> items;
 
   /// The value of the chosen chip, or null for none.
   final T? value;
@@ -120,10 +120,10 @@ class ChipGroup<T> extends StatefulWidget {
   /// disables the group.
   final ValueChanged<T?>? onChanged;
 
-  /// The values of the chosen chips of a [ChipGroup.multiple].
+  /// The values of the chosen chips of a [UnaChipGroup.multiple].
   final Set<T> values;
 
-  /// Called with the new set when a chip of a [ChipGroup.multiple] is
+  /// Called with the new set when a chip of a [UnaChipGroup.multiple] is
   /// tapped. Null disables the group.
   final ValueChanged<Set<T>>? onValuesChanged;
 
@@ -139,7 +139,7 @@ class ChipGroup<T> extends StatefulWidget {
   final bool? showCheckmark;
 
   /// How the chips are outlined.
-  final ChipVariant variant;
+  final UnaChipVariant variant;
 
   /// How the chips of a row are placed when the group is wider than they
   /// are. Only for a group that wraps.
@@ -153,19 +153,19 @@ class ChipGroup<T> extends StatefulWidget {
   /// What the group chooses, for assistive technology.
   final String? semanticLabel;
 
-  /// An action before the chips, usually a [Chip] with `onPressed`. It
+  /// An action before the chips, usually a [UnaChip] with `onPressed`. It
   /// stays at the start of the first row.
   final Widget? leading;
 
-  /// An action after the chips, usually a [Chip] with `onPressed`. It
+  /// An action after the chips, usually a [UnaChip] with `onPressed`. It
   /// stays at the end of the first row.
   final Widget? trailing;
 
   @override
-  State<ChipGroup<T>> createState() => _ChipGroupState<T>();
+  State<UnaChipGroup<T>> createState() => _ChipGroupState<T>();
 }
 
-class _ChipGroupState<T> extends State<ChipGroup<T>> {
+class _ChipGroupState<T> extends State<UnaChipGroup<T>> {
   final _nodes = <FocusNode>[];
   final _scroll = ScrollController();
 
@@ -183,7 +183,7 @@ class _ChipGroupState<T> extends State<ChipGroup<T>> {
   }
 
   @override
-  void didUpdateWidget(ChipGroup<T> oldWidget) {
+  void didUpdateWidget(UnaChipGroup<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     _syncNodes();
   }
@@ -205,7 +205,7 @@ class _ChipGroupState<T> extends State<ChipGroup<T>> {
     while (_nodes.length < count) {
       final index = _nodes.length;
       late final FocusNode node;
-      node = FocusNode(debugLabel: 'ChipGroup chip $index')
+      node = FocusNode(debugLabel: 'UnaChipGroup chip $index')
         ..addListener(() {
           if (node.hasFocus && _current != _nodes.indexOf(node)) {
             setState(() => _current = _nodes.indexOf(node));
@@ -241,7 +241,7 @@ class _ChipGroupState<T> extends State<ChipGroup<T>> {
     return firstEnabled ?? _current;
   }
 
-  void _toggle(ChipGroupItem<T> item) {
+  void _toggle(UnaChipGroupItem<T> item) {
     final values = _chosen;
     final chosen = values.contains(item.value);
     final Set<T> next;
@@ -302,7 +302,7 @@ class _ChipGroupState<T> extends State<ChipGroup<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final chip = theme.chipTheme;
     final spacing = chip.groupSpacing ?? 8;
 
@@ -313,7 +313,7 @@ class _ChipGroupState<T> extends State<ChipGroup<T>> {
           builder: (context) {
             // One Tab stop for the group: the arrows reach the others.
             _nodes[index].skipTraversal = index != stop;
-            return Chip(
+            return UnaChip(
               label: item.label,
               leading: item.leading,
               semanticLabel: item.semanticLabel,

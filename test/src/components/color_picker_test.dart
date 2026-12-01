@@ -17,7 +17,7 @@ class _Host extends StatefulWidget {
   final Color initial;
   final bool showAlpha;
   final List<Color>? swatches;
-  final ColorPickerMode? mode;
+  final UnaColorPickerMode? mode;
   final bool enabled;
 
   @override
@@ -36,7 +36,7 @@ class _HostState extends State<_Host> {
     return Center(
       child: SizedBox(
         width: 260,
-        child: ColorPicker(
+        child: UnaColorPicker(
           value: value,
           showAlpha: widget.showAlpha,
           swatches: widget.swatches,
@@ -72,7 +72,7 @@ void main() {
     });
   });
 
-  group('ColorPicker', () {
+  group('UnaColorPicker', () {
     testWidgets('a tap in the area sets saturation and brightness', (
       tester,
     ) async {
@@ -80,8 +80,8 @@ void main() {
       final area = tester.getRect(sliderNamed('Saturation and brightness'));
       // The thumb's centre stays a radius in from each edge, so the area's
       // values span its size less a thumb at each end.
-      final r = Theme.of(
-        tester.element(find.byType(ColorPicker)),
+      final r = UnaTheme.of(
+        tester.element(find.byType(UnaColorPicker)),
       ).sliderTheme.thumbRadius!;
       final span = area.deflate(r);
       await tester.tapAt(
@@ -168,10 +168,10 @@ void main() {
     testWidgets('a hex typed in full sets the colour', (tester) async {
       await pumpUna(tester, const _Host());
       expect(find.text('#0F766E'), findsOneWidget);
-      await tester.enterText(find.byType(TextField), '#B4');
+      await tester.enterText(find.byType(UnaTextField), '#B4');
       await tester.pump();
       expect(host(tester).changes, isEmpty);
-      await tester.enterText(find.byType(TextField), '#B45309');
+      await tester.enterText(find.byType(UnaTextField), '#B45309');
       await tester.pump();
       expect(host(tester).value, const Color(0xFFB45309));
     });
@@ -203,7 +203,7 @@ void main() {
             await pumpUna(
               tester,
               const _Host(initial: Color(0xFF4338CA), swatches: swatches),
-              theme: ThemeData(
+              theme: UnaThemeData(
                 style: style,
                 radius: BorderRadius.circular(radius),
               ),
@@ -289,7 +289,7 @@ void main() {
     });
   });
 
-  group('ColorPickerButton', () {
+  group('UnaColorPickerButton', () {
     Future<void> rest(WidgetTester tester) async {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));
@@ -303,7 +303,7 @@ void main() {
       var color = const Color(0xFF0F766E);
       return StatefulBuilder(
         builder: (context, setState) => Center(
-          child: ColorPickerButton(
+          child: UnaColorPickerButton(
             value: color,
             presentation: presentation,
             semanticLabel: 'Accent',
@@ -321,9 +321,9 @@ void main() {
     ) async {
       final handle = tester.ensureSemantics();
       await pumpUna(tester, button([]));
-      final theme = themeOf(tester, find.byType(ColorPickerButton));
+      final theme = themeOf(tester, find.byType(UnaColorPickerButton));
       expect(
-        tester.getSize(find.byType(ColorPickerButton)),
+        tester.getSize(find.byType(UnaColorPickerButton)),
         Size.square(theme.style.inputHeight),
       );
       expect(
@@ -338,16 +338,16 @@ void main() {
     ) async {
       final reported = <Color>[];
       await pumpUna(tester, button(reported));
-      await tester.tap(find.byType(ColorPickerButton));
+      await tester.tap(find.byType(UnaColorPickerButton));
       await rest(tester);
-      expect(find.byType(ColorPicker), findsOneWidget);
-      expect(find.byType(Sheet), findsNothing);
-      await tester.enterText(find.byType(TextField), '#B45309');
+      expect(find.byType(UnaColorPicker), findsOneWidget);
+      expect(find.byType(UnaSheet), findsNothing);
+      await tester.enterText(find.byType(UnaTextField), '#B45309');
       await tester.pump();
       expect(reported, [const Color(0xFFB45309)]);
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await rest(tester);
-      expect(find.byType(ColorPicker), findsNothing);
+      expect(find.byType(UnaColorPicker), findsNothing);
     });
 
     testWidgets('on a phone it opens a sheet whose Done reports the draft', (
@@ -359,23 +359,23 @@ void main() {
         button(reported),
         formFactor: FormFactor.mobile,
       );
-      await tester.tap(find.byType(ColorPickerButton));
+      await tester.tap(find.byType(UnaColorPickerButton));
       await rest(tester);
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(find.text('Select colour'), findsOneWidget);
-      await tester.enterText(find.byType(TextField), '#B45309');
+      await tester.enterText(find.byType(UnaTextField), '#B45309');
       await tester.pump();
       expect(reported, isEmpty);
-      await tester.tap(find.widgetWithText(Button, 'Done'));
+      await tester.tap(find.widgetWithText(UnaButton, 'Done'));
       await rest(tester);
       expect(reported, [const Color(0xFFB45309)]);
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
       // Cancel drops a draft.
-      await tester.tap(find.byType(ColorPickerButton));
+      await tester.tap(find.byType(UnaColorPickerButton));
       await rest(tester);
-      await tester.enterText(find.byType(TextField), '#000000');
+      await tester.enterText(find.byType(UnaTextField), '#000000');
       await tester.pump();
-      await tester.tap(find.widgetWithText(Button, 'Cancel'));
+      await tester.tap(find.widgetWithText(UnaButton, 'Cancel'));
       await rest(tester);
       expect(reported, hasLength(1));
       expect(tester.takeException(), isNull);
@@ -385,16 +385,19 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: ColorPickerButton(value: Color(0xFF0F766E), onChanged: null),
+          child: UnaColorPickerButton(
+            value: Color(0xFF0F766E),
+            onChanged: null,
+          ),
         ),
       );
-      await tester.tap(find.byType(ColorPickerButton), warnIfMissed: false);
+      await tester.tap(find.byType(UnaColorPickerButton), warnIfMissed: false);
       await rest(tester);
-      expect(find.byType(ColorPicker), findsNothing);
+      expect(find.byType(UnaColorPicker), findsNothing);
     });
   });
 
-  group('ColorPicker modes', () {
+  group('UnaColorPicker modes', () {
     _HostState host(WidgetTester tester) =>
         tester.state<_HostState>(find.byType(_Host));
 
@@ -402,7 +405,10 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, const _Host());
-      expect(find.byType(SegmentedControl<ColorPickerMode>), findsOneWidget);
+      expect(
+        find.byType(UnaSegmentedControl<UnaColorPickerMode>),
+        findsOneWidget,
+      );
       for (final label in ['Spectrum', 'Grid', 'Sliders']) {
         expect(find.text(label), findsOneWidget);
       }
@@ -429,19 +435,22 @@ void main() {
         const Center(
           child: SizedBox(
             width: 260,
-            child: ColorPicker(
+            child: UnaColorPicker(
               value: Color(0xFF0F766E),
               onChanged: null,
-              modes: [ColorPickerMode.spectrum],
+              modes: [UnaColorPickerMode.spectrum],
             ),
           ),
         ),
       );
-      expect(find.byType(SegmentedControl<ColorPickerMode>), findsNothing);
+      expect(
+        find.byType(UnaSegmentedControl<UnaColorPickerMode>),
+        findsNothing,
+      );
     });
 
     testWidgets('a tap in the grid picks the cell under it', (tester) async {
-      await pumpUna(tester, const _Host(mode: ColorPickerMode.grid));
+      await pumpUna(tester, const _Host(mode: UnaColorPickerMode.grid));
       final grid = find.byWidgetPredicate(
         (w) => w is CustomPaint && '${w.painter.runtimeType}' == '_GridPainter',
       );
@@ -462,7 +471,7 @@ void main() {
     });
 
     testWidgets('a slider changes only its channel', (tester) async {
-      await pumpUna(tester, const _Host(mode: ColorPickerMode.sliders));
+      await pumpUna(tester, const _Host(mode: UnaColorPickerMode.sliders));
       final before = host(tester).value;
       final red = find.bySemanticsLabel('Red');
       final rect = tester.getRect(red);
@@ -480,7 +489,7 @@ void main() {
       final disabled = tester.widget<Disabled>(
         find
             .ancestor(
-              of: find.byType(SegmentedControl<ColorPickerMode>),
+              of: find.byType(UnaSegmentedControl<UnaColorPickerMode>),
               matching: find.byType(Disabled),
             )
             .first,

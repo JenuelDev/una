@@ -8,7 +8,7 @@ class IconTileBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     return Wrap(
       spacing: 16,
@@ -16,23 +16,25 @@ class IconTileBasicExample extends StatelessWidget {
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        const IconTile(icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple)),
-        const IconTile(
+        const UnaIconTile(
+          icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple),
+        ),
+        const UnaIconTile(
           size: 32,
           iconSize: 18,
           icon: PhosphorIcon(PhosphorIconsRegular.fileText),
         ),
-        const IconTile(
+        const UnaIconTile(
           size: 56,
           iconSize: 28,
           icon: PhosphorIcon(PhosphorIconsRegular.chartLineUp),
         ),
-        IconTile(
+        UnaIconTile(
           backgroundColor: scheme.successMuted,
           foregroundColor: scheme.success,
           icon: const PhosphorIcon(PhosphorIconsRegular.checkCircle),
         ),
-        IconTile(
+        UnaIconTile(
           backgroundColor: scheme.muted,
           foregroundColor: scheme.mutedForeground,
           borderRadius: theme.radii.full,

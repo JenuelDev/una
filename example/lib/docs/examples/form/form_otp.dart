@@ -20,31 +20,31 @@ class _FormOtpExampleState extends State<FormOtpExample> {
         crossAxisAlignment: CrossAxisAlignment.start,
         gap: GapSize.lg,
         children: [
-          OtpFormField(
+          UnaOtpFormField(
             id: 'otp',
             maxLength: 6,
             label: const Text('OTP'),
             description: const Text('Enter your one-time password.'),
             validator: (v) => v.contains(' ') ? 'Fill the whole code' : null,
             children: const [
-              OtpFieldGroup(
+              UnaOtpFieldGroup(
                 children: [
-                  OtpFieldSlot(),
-                  OtpFieldSlot(),
-                  OtpFieldSlot(),
+                  UnaOtpFieldSlot(),
+                  UnaOtpFieldSlot(),
+                  UnaOtpFieldSlot(),
                 ],
               ),
               PhosphorIcon(PhosphorIconsRegular.dotOutline),
-              OtpFieldGroup(
+              UnaOtpFieldGroup(
                 children: [
-                  OtpFieldSlot(),
-                  OtpFieldSlot(),
-                  OtpFieldSlot(),
+                  UnaOtpFieldSlot(),
+                  UnaOtpFieldSlot(),
+                  UnaOtpFieldSlot(),
                 ],
               ),
             ],
           ),
-          Button(
+          UnaButton(
             child: const Text('Verify'),
             onPressed: () => formKey.currentState!.saveAndValidate(),
           ),

@@ -8,7 +8,7 @@ class AlertDestructiveExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 576),
-      child: const Alert.destructive(
+      child: const UnaAlert.destructive(
         icon: PhosphorIcon(PhosphorIconsRegular.warningCircle),
         title: Text('Error'),
         description: Text('Your session has expired. Please log in again.'),

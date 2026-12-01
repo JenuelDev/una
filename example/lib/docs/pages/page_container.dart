@@ -7,18 +7,18 @@ final pageContainerDoc = ComponentDoc(
   slug: 'page_container',
   title: 'Page Container',
   description:
-      '`PageContainer` centres page content, caps its width and gives it '
+      '`UnaPageContainer` centres page content, caps its width and gives it '
       'the page margins of the theme, so every screen lines up with the app '
       'bar. `FormFactorBuilder` picks between two layouts where a screen '
       'is arranged differently on a phone.',
   examples: [
     ComponentExample(
       id: 'page_container_basic',
-      title: 'PageContainer',
+      title: 'UnaPageContainer',
       description:
           'Margins and the maximum width come from '
-          '`ThemeData.layoutTheme`, so they tighten on a phone. The safe '
-          'area, which inside a `Scaffold` includes the bars, is added to '
+          '`UnaThemeData.layoutTheme`, so they tighten on a phone. The safe '
+          'area, which inside a `UnaScaffold` includes the bars, is added to '
           'the padding; with `scrollable` the content still scrolls '
           'beneath them.',
       minPreviewHeight: 400,
@@ -31,7 +31,7 @@ final pageContainerDoc = ComponentDoc(
       description:
           'Use it where the layout is rearranged, not merely resized, '
           'because sizes already follow the form factor through the theme. '
-          'For a one-off branch read `Theme.of(context).formFactor`.',
+          'For a one-off branch read `UnaTheme.of(context).formFactor`.',
       minPreviewHeight: 380,
       padding: const EdgeInsets.all(16),
       builder: (_) => const FormFactorBuilderExample(),

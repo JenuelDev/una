@@ -12,8 +12,8 @@ class BackButtonBasicExample extends StatelessWidget {
     return UnaRow(
       mainAxisSize: MainAxisSize.min,
       children: [
-        BackButton(onPressed: () {}),
-        CloseButton(onPressed: () {}),
+        UnaBackButton(onPressed: () {}),
+        UnaCloseButton(onPressed: () {}),
       ],
     );
   }

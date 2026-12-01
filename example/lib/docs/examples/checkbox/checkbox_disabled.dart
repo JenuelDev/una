@@ -6,7 +6,7 @@ class CheckboxDisabledExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Checkbox(
+    return UnaCheckbox(
       value: true,
       enabled: false,
       onChanged: (v) {},

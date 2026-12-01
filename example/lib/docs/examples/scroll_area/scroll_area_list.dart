@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// Scrollbar gives any scrollable — here a lazily built list — the same
-/// scrollbar as ScrollArea.
+/// `UnaScrollbar` gives any scrollable — here a lazily built list — the
+/// same scrollbar as `UnaScrollArea`.
 class ScrollAreaListExample extends StatefulWidget {
   const ScrollAreaListExample({super.key});
 
@@ -21,11 +21,11 @@ class _ScrollAreaListExampleState extends State<ScrollAreaListExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 240,
       height: 240,
-      child: Scrollbar(
+      child: UnaScrollbar(
         controller: controller,
         thumbVisibility: true,
         child: ListView.builder(

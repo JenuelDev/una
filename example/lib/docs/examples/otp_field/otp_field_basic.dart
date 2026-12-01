@@ -6,23 +6,23 @@ class OtpFieldBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OtpField(
+    return UnaOtpField(
       maxLength: 6,
       onChanged: (value) {},
       children: const [
-        OtpFieldGroup(
+        UnaOtpFieldGroup(
           children: [
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
           ],
         ),
         PhosphorIcon(PhosphorIconsRegular.dotOutline),
-        OtpFieldGroup(
+        UnaOtpFieldGroup(
           children: [
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
           ],
         ),
       ],

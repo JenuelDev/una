@@ -9,13 +9,13 @@ final navigationBarDoc = ComponentDoc(
   slug: 'navigation_bar',
   title: 'Navigation Bar',
   description:
-      'The destinations of an app. `NavigationBar` is the row of icons over '
-      'labels for the top of a wide screen; `BottomNavigationBar` is the '
+      'The destinations of an app. `UnaNavigationBar` is the row of icons over '
+      'labels for the top of a wide screen; `UnaBottomNavigationBar` is the '
       'bar at the bottom of a phone, icons only unless it is asked for '
-      'labels. Both take the same `NavigationDestination`s, and '
-      '`NavigationScaffold` switches between them — or puts them in a '
+      'labels. Both take the same `UnaNavigationDestination`s, and '
+      '`UnaNavigationScaffold` switches between them — or puts them in a '
       'rail down the start edge, for a tablet. For a sidebar of '
-      'sections, use `Sidebar`.',
+      'sections, use `UnaSidebar`.',
   examples: [
     ComponentExample(
       id: 'navigation_bar_top',
@@ -31,9 +31,9 @@ final navigationBarDoc = ComponentDoc(
       title: 'Floating bottom bar with an action',
       description:
           'In the default style the bottom bar floats. It is a glass pill '
-          'as wide as its destinations. A `NavigationAction`, for the one '
+          'as wide as its destinations. A `UnaNavigationAction`, for the one '
           'thing the app is for, sits between the two halves or, with '
-          '`actionPlacement: NavigationActionPlacement.detached`, on a '
+          '`actionPlacement: UnaNavigationActionPlacement.detached`, on a '
           'disc of its own at the end. That is the split bar of iOS 26, '
           'which a bar on Liquid Glass always is. Labels are read to '
           'assistive technology rather than shown.',

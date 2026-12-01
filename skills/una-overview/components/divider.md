@@ -1,6 +1,6 @@
 # Divider
 
-A hairline between pieces of content, with `Divider` across a column and `Divider.vertical` between the items of a row. `margin` overrides the space the theme puts around it.
+A hairline between pieces of content, with `UnaDivider` across a column and `UnaDivider.vertical` between the items of a row. `margin` overrides the space the theme puts around it.
 
 ## Default
 
@@ -13,7 +13,7 @@ class DividerBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 300,
       child: Column(
@@ -26,7 +26,7 @@ class DividerBasicExample extends StatelessWidget {
             'A design system for Flutter.',
             style: theme.textTheme.muted,
           ),
-          const Divider(
+          const UnaDivider(
             margin: EdgeInsets.symmetric(vertical: 16),
           ),
           const SizedBox(
@@ -34,11 +34,11 @@ class DividerBasicExample extends StatelessWidget {
             child: Row(
               children: [
                 Text('Blog'),
-                Divider.vertical(
+                UnaDivider.vertical(
                   margin: EdgeInsets.symmetric(horizontal: 16),
                 ),
                 Text('Docs'),
-                Divider.vertical(
+                UnaDivider.vertical(
                   margin: EdgeInsets.symmetric(horizontal: 16),
                 ),
                 Text('Source'),

@@ -18,7 +18,7 @@ import 'package:una/src/utils/mouse_area.dart';
 import 'package:una/src/utils/mouse_cursor_provider.dart';
 
 /// Which of [UnaApp.theme] and [UnaApp.darkTheme] the app uses.
-enum ThemeMode {
+enum UnaThemeMode {
   /// Follow the platform's brightness setting.
   system,
 
@@ -42,14 +42,14 @@ enum UnaAppType {
 
 /// The root widget of a una app.
 ///
-/// It provides the [Theme], the localizations and the toaster. Below them
+/// It provides the [UnaTheme], the localizations and the toaster. Below them
 /// it builds a [WidgetsApp], or calls [appBuilder] for [UnaApp.custom].
 ///
 /// una does not depend on Material or Cupertino. To use their widgets in the
 /// same app, wrap them in a `UnaMaterial` from `package:una/material.dart`,
 /// usually through [builder].
 class UnaApp extends StatefulWidget {
-  /// Creates a [UnaApp] providing a [Theme].
+  /// Creates a [UnaApp] providing a [UnaTheme].
   const UnaApp({
     super.key,
     this.navigatorKey,
@@ -139,7 +139,7 @@ class UnaApp extends StatefulWidget {
   /// build the app widget.
   ///
   /// Use it to put a `MaterialApp` or a `CupertinoApp` below the una theme.
-  /// Theme it with `materialThemeFrom(Theme.of(context))` from
+  /// Theme it with `materialThemeFrom(UnaTheme.of(context))` from
   /// `package:una/material.dart`, and return a [UnaAppBuilder] from its
   /// `builder` to get the toaster.
   const UnaApp.custom({
@@ -194,15 +194,15 @@ class UnaApp extends StatefulWidget {
   /// Default visual properties, like colors fonts and shapes, for this app's
   /// una widgets.
   ///
-  /// A second [darkTheme] [ThemeData] value, which is used to provide a
+  /// A second [darkTheme] [UnaThemeData] value, which is used to provide a
   /// dark version of the user interface can also be specified. [themeMode] will
   /// control which theme will be used if a [darkTheme] is provided.
   ///
   /// The default value of this property is the value of
-  /// `ThemeData(brightness: Brightness.light)`.
-  final ThemeData? theme;
+  /// `UnaThemeData(brightness: Brightness.light)`.
+  final UnaThemeData? theme;
 
-  /// The [ThemeData] to use when a 'dark mode' is requested by the
+  /// The [UnaThemeData] to use when a 'dark mode' is requested by the
   /// system.
   ///
   /// Some host platforms allow the users to select a system-wide 'dark mode',
@@ -210,32 +210,32 @@ class UnaApp extends StatefulWidget {
   /// dark theme just for this application. This is theme that will be used for
   /// such cases. [themeMode] will control which theme will be used.
   ///
-  /// This theme should have a [ThemeData.brightness] set to
+  /// This theme should have a [UnaThemeData.brightness] set to
   /// [Brightness.dark].
   ///
   /// Uses [theme] instead when null. Defaults to the value of
-  /// [ThemeData(brightness: Brightness.light)] when both [darkTheme] and
+  /// [UnaThemeData(brightness: Brightness.light)] when both [darkTheme] and
   /// [theme] are null.
-  final ThemeData? darkTheme;
+  final UnaThemeData? darkTheme;
 
   /// Determines which theme will be used by the application if both [theme]
   /// and [darkTheme] are provided.
   ///
-  /// If set to [ThemeMode.system], the choice of which theme to use will
+  /// If set to [UnaThemeMode.system], the choice of which theme to use will
   /// be based on the user's system preferences. If the
   /// [MediaQuery.platformBrightnessOf] is [Brightness.light], [theme] will be
   /// used. If it is [Brightness.dark], [darkTheme] will be used (unless it is
   /// null, in which case [theme] will be used.
   ///
-  /// If set to [ThemeMode.light] the [theme] will always be used,
+  /// If set to [UnaThemeMode.light] the [theme] will always be used,
   /// regardless of the user's system preference.
   ///
-  /// If set to [ThemeMode.dark] the [darkTheme] will be used
+  /// If set to [UnaThemeMode.dark] the [darkTheme] will be used
   /// regardless of the user's system preference. If [darkTheme] is null
   /// then it will fallback to using [theme].
   ///
-  /// The default value is [ThemeMode.system].
-  final ThemeMode? themeMode;
+  /// The default value is [UnaThemeMode.system].
+  final UnaThemeMode? themeMode;
 
   /// The class of screen the theme is laid out for.
   ///
@@ -515,8 +515,8 @@ class UnaApp extends StatefulWidget {
   ///    in a subtree.
   final ScrollBehavior scrollBehavior;
 
-  /// The curve of the cross-fade from one [ThemeData] to another (see
-  /// [CrossFadeTheme]), defaults to [Curves.linear].
+  /// The curve of the cross-fade from one [UnaThemeData] to another (see
+  /// [UnaCrossFadeTheme]), defaults to [Curves.linear].
   final Curve themeCurve;
 
   /// A custom app widget builder.
@@ -571,7 +571,7 @@ class _AppState extends State<UnaApp> {
         // Applied at once, with the previous frame faded out over it:
         // interpolating the theme instead rebuilds the whole app on every
         // frame of the transition.
-        child: CrossFadeTheme(
+        child: UnaCrossFadeTheme(
           data: theme(context),
           curve: widget.themeCurve,
           child: MouseAreaSurface(
@@ -586,26 +586,26 @@ class _AppState extends State<UnaApp> {
     );
   }
 
-  // One instance, not one per build: constructing a `ThemeData` derives
+  // One instance, not one per build: constructing a `UnaThemeData` derives
   // every component theme, and a new one each time is also a miss in the
-  // form-factor cache and a full comparison in `CrossFadeTheme`.
-  static final ThemeData _defaultLightTheme = ThemeData(
+  // form-factor cache and a full comparison in `UnaCrossFadeTheme`.
+  static final UnaThemeData _defaultLightTheme = UnaThemeData(
     brightness: Brightness.light,
   );
 
-  ThemeData get effectiveLightTheme => widget.theme ?? _defaultLightTheme;
+  UnaThemeData get effectiveLightTheme => widget.theme ?? _defaultLightTheme;
 
-  ThemeData? get effectiveDarkTheme => widget.darkTheme;
+  UnaThemeData? get effectiveDarkTheme => widget.darkTheme;
 
-  ThemeData theme(BuildContext context) {
-    final mode = widget.themeMode ?? ThemeMode.system;
+  UnaThemeData theme(BuildContext context) {
+    final mode = widget.themeMode ?? UnaThemeMode.system;
     final platformBrightness = MediaQuery.platformBrightnessOf(context);
     final useDarkStyle =
-        mode == ThemeMode.dark ||
-        (mode == ThemeMode.system && platformBrightness == Brightness.dark);
+        mode == UnaThemeMode.dark ||
+        (mode == UnaThemeMode.system && platformBrightness == Brightness.dark);
 
     final data = () {
-      late ThemeData result;
+      late UnaThemeData result;
       final lightTheme = effectiveLightTheme;
       if (useDarkStyle) {
         result = effectiveDarkTheme ?? lightTheme;
@@ -631,7 +631,7 @@ class _AppState extends State<UnaApp> {
   }
 
   Widget _buildApp(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     switch (widget.type) {
       case UnaAppType.standard:
         if (usesRouter) {
@@ -719,7 +719,7 @@ class _AppState extends State<UnaApp> {
 
 /// Describes how [Scrollable] widgets behave for [UnaApp]s.
 ///
-/// Vertical scrollables get a [Scrollbar] on every platform but Android
+/// Vertical scrollables get a [UnaScrollbar] on every platform but Android
 /// and Fuchsia, where scrollbars are not shown. On those two a scrollable
 /// dragged past its end stretches, as it has on Android since version 12,
 /// instead of showing the glow the widgets layer falls back to.
@@ -729,7 +729,7 @@ class _AppState extends State<UnaApp> {
 ///  * [ScrollBehavior], the default scrolling behavior extended by this class.
 class UnaScrollBehavior extends ScrollBehavior {
   /// Creates a UnaScrollBehavior that decorates vertical [Scrollable]s with
-  /// a [Scrollbar] based on the current platform.
+  /// a [UnaScrollbar] based on the current platform.
   const UnaScrollBehavior();
 
   @override
@@ -747,7 +747,7 @@ class UnaScrollBehavior extends ScrollBehavior {
           case TargetPlatform.iOS:
           case TargetPlatform.linux:
           case TargetPlatform.windows:
-            return Scrollbar(controller: details.controller, child: child);
+            return UnaScrollbar(controller: details.controller, child: child);
           case TargetPlatform.android:
           case TargetPlatform.fuchsia:
             return child;
@@ -803,7 +803,7 @@ class UnaAppBuilder extends StatelessWidget {
   final Widget? child;
 
   /// {@template UnaAppBuilder.backgroundColor}
-  /// The background color of the page, defaults to `Theme.of(context).colorScheme.background`.
+  /// The background color of the page, defaults to `UnaTheme.of(context).colorScheme.background`.
   /// {@endtemplate}
   final Color? backgroundColor;
 
@@ -812,22 +812,24 @@ class UnaAppBuilder extends StatelessWidget {
     // Why are we surrounding a builder with a builder?
     //
     // The widget.builder may contain code that invokes
-    // Theme.of(), which should return the theme we selected
-    // above in CrossFadeTheme. However, if we invoke
-    // widget.builder() directly as the child of CrossFadeTheme
+    // UnaTheme.of(), which should return the theme we selected
+    // above in UnaCrossFadeTheme. However, if we invoke
+    // widget.builder() directly as the child of UnaCrossFadeTheme
     // then there is no Context separating them, and the
     // widget.builder() will not find the theme. Therefore, we
     // surround widget.builder with yet another builder so that
-    // a context separates them and Theme.of() correctly
-    // resolves to the theme we passed to CrossFadeTheme.
+    // a context separates them and UnaTheme.of() correctly
+    // resolves to the theme we passed to UnaCrossFadeTheme.
     return Builder(
       builder: (BuildContext context) {
-        // The `Toaster` goes around the [child], inside [builder], so that
+        // The `UnaToaster` goes around the [child], inside [builder], so that
         // any `InheritedWidget` the [builder] introduces (such as a
         // `Directionality`) is inherited by the toasts.
-        final effectiveChild = child != null ? Toaster(child: child!) : child;
+        final effectiveChild = child != null
+            ? UnaToaster(child: child!)
+            : child;
         return ColoredBox(
-          color: backgroundColor ?? Theme.of(context).colorScheme.background,
+          color: backgroundColor ?? UnaTheme.of(context).colorScheme.background,
           // The app-wide half of Liquid Glass: the package's accessibility
           // switch and, if the theme asks, its adaptive quality.
           child: switch (builder?.call(context, effectiveChild) ??

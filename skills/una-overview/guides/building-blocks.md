@@ -7,15 +7,15 @@ the focus ring or haptics.
 
 ## Restyling a built-in control first
 
-Often a style object is enough. `Button`, `IconButton` and `Toggle` take
-one `style:`, a `ButtonTheme` (a `ToggleTheme` for `Toggle`) merged over
-the variant's theme. Every colour, size, padding and decoration lives
-there, not in constructor parameters:
+Often a style object is enough. `UnaButton`, `UnaIconButton` and `UnaToggle`
+take one `style:`, a `UnaButtonTheme` (a `UnaToggleTheme` for `UnaToggle`)
+merged over the variant's theme. Every colour, size, padding and decoration
+lives there, not in constructor parameters:
 
 ```dart
-Button(
-  style: ButtonTheme(
-    backgroundColor: Theme.of(context).colorScheme.success,
+UnaButton(
+  style: UnaButtonTheme(
+    backgroundColor: UnaTheme.of(context).colorScheme.success,
     height: 48,
   ),
   onPressed: () {},
@@ -24,25 +24,25 @@ Button(
 ```
 
 - A button's API is `child`, `leading`, `trailing`, `onPressed`,
-  `onLongPress`, `variant` (or the shortcuts `Button.outline`,
+  `onLongPress`, `variant` (or the shortcuts `UnaButton.outline`,
   `.secondary`, `.ghost`, `.destructive`, `.link`, `.glass`), `size`
-  (`ButtonSize.sm`, `regular`, `lg`), `enabled`, `loading`, `expands`,
+  (`UnaButtonSize.sm`, `regular`, `lg`), `enabled`, `loading`, `expands`,
   `semanticLabel` and `style`. With no `onPressed` or `onLongPress` (and
   not `loading`) it is disabled.
-- An icon-only button is an `IconButton(icon:, semanticLabel:)`, with an
-  optional `tooltip:`. There is no `ButtonSize.icon`.
-- A pressable pill is a `Chip`; a `Badge` is a static label and takes no
+- An icon-only button is a `UnaIconButton(icon:, semanticLabel:)`, with an
+  optional `tooltip:`. There is no `UnaButtonSize.icon`.
+- A pressable pill is a `UnaChip`; a `UnaBadge` is a static label and takes no
   callbacks.
 - For a double tap, a secondary tap or a tap-down, wrap the button in a
   `UnaGestureDetector` (below); the button keeps its own tap.
 
 ## Pressable
 
-`Pressable` is the behaviour under everything that is pressed (`Button`,
-`IconButton`, `Toggle`, `Chip`, `ListTile`, the navigation bars, the FAB).
-It handles pointer and keyboard activation (Enter and Space, also on the
-web), hover, the press scale, the cursor and the button semantics, and
-hands its interaction states to a builder. It paints nothing.
+`Pressable` is the behaviour under everything that is pressed (`UnaButton`,
+`UnaIconButton`, `UnaToggle`, `UnaChip`, `UnaListTile`, the navigation bars, the
+FAB). It handles pointer and keyboard activation (Enter and Space, also on the
+web), hover, the press scale, the cursor and the button semantics, and hands its
+interaction states to a builder. It paints nothing.
 
 ```dart
 class Swatch extends StatelessWidget {
@@ -59,7 +59,7 @@ class Swatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Pressable(
       onPressed: onPressed,
       selected: selected,
@@ -135,7 +135,7 @@ void _onStep(BuildContext context, int step) {
   or armed (`light`, the default, for a drop or a toggle; `heavy`
   rarely).
 - A call does nothing on the web or desktop platforms (it fires on
-  Android and iOS), under `ThemeData(haptics: false)` (for the app or a
+  Android and iOS), under `UnaThemeData(haptics: false)` (for the app or a
   subtree), and in tests unless `Haptics.debugEnabledInTests` is set.
 - It does not look at the pointer kind. A control also driven by a mouse
   or the keyboard ticks only for a finger's changes, as the board and the

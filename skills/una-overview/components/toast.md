@@ -1,6 +1,6 @@
 # Toast
 
-A short message that floats over the app and leaves by itself. `UnaApp` installs one `Toaster` above the navigator; `Toaster.of(context)` shows, replaces and dismisses `Toast`s in it. On a desktop the stack sits in the bottom end corner and a toast has a close button on hover; on a phone a toast spans the bottom of the page and is swiped away, down or sideways.
+A short message that floats over the app and leaves by itself. `UnaApp` installs one `UnaToaster` above the navigator; `UnaToaster.of(context)` shows, replaces and dismisses `UnaToast`s in it. On a desktop the stack sits in the bottom end corner and a toast has a close button on hover; on a phone a toast spans the bottom of the page and is swiped away, down or sideways.
 
 ## Default
 
@@ -15,19 +15,19 @@ class ToastBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
+    return UnaButton.outline(
       child: const Text('Add to calendar'),
       onPressed: () {
-        final toaster = Toaster.of(context);
+        final toaster = UnaToaster.of(context);
         // The id is how the action finds its own toast again.
         final id = UniqueKey();
         toaster.show(
-          Toast(
+          UnaToast(
             id: id,
             title: const Text('Scheduled: Catch up'),
             description: const Text('Friday at 5:57 PM'),
-            action: Button.outline(
-              size: ButtonSize.sm,
+            action: UnaButton.outline(
+              size: UnaButtonSize.sm,
               child: const Text('Undo'),
               onPressed: () => toaster.dismiss(id),
             ),
@@ -41,7 +41,7 @@ class ToastBasicExample extends StatelessWidget {
 
 ## Variants
 
-Every variant is a popover surface — glass in a style whose popovers are. A success, warning or destructive toast washes it in the `success`, `warning` or `destructive` colour of the scheme (`ToastTheme.statusTintOpacity`) and leads with an icon in that colour, on the title's line. `leading` replaces the icon. A destructive toast is announced assertively.
+Every variant is a popover surface — glass in a style whose popovers are. A success, warning or destructive toast washes it in the `success`, `warning` or `destructive` colour of the scheme (`UnaToastTheme.statusTintOpacity`) and leads with an icon in that colour, on the title's line. `leading` replaces the icon. A destructive toast is announced assertively.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -52,9 +52,9 @@ class ToastVariantsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void show(ToastVariant variant, String title, [String? description]) {
-      Toaster.of(context).show(
-        Toast(
+    void show(UnaToastVariant variant, String title, [String? description]) {
+      UnaToaster.of(context).show(
+        UnaToast(
           variant: variant,
           title: Text(title),
           description: description == null ? null : Text(description),
@@ -67,30 +67,30 @@ class ToastVariantsExample extends StatelessWidget {
       runSpacing: 8,
       alignment: WrapAlignment.center,
       children: [
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Neutral'),
-          onPressed: () => show(ToastVariant.neutral, 'Link copied'),
+          onPressed: () => show(UnaToastVariant.neutral, 'Link copied'),
         ),
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Success'),
           onPressed: () => show(
-            ToastVariant.success,
+            UnaToastVariant.success,
             'Changes saved',
             'Your profile is up to date.',
           ),
         ),
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Warning'),
           onPressed: () => show(
-            ToastVariant.warning,
+            UnaToastVariant.warning,
             'Storage almost full',
             '2 GB of 50 GB left.',
           ),
         ),
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Destructive'),
           onPressed: () => show(
-            ToastVariant.destructive,
+            UnaToastVariant.destructive,
             'Could not send the message',
             'Check your connection and try again.',
           ),
@@ -103,7 +103,7 @@ class ToastVariantsExample extends StatelessWidget {
 
 ## Loading, then a result
 
-A `ToastVariant.loading` toast shows a spinner and stays. `update` replaces it where it is with its result, which then lives as long as any result. `dismissible: false` takes away the swipe, the close button and Escape.
+A `UnaToastVariant.loading` toast shows a spinner and stays. `update` replaces it where it is with its result, which then lives as long as any result. `dismissible: false` takes away the swipe, the close button and Escape.
 
 ```dart
 import 'dart:async';
@@ -128,11 +128,11 @@ class _ToastLoadingExampleState extends State<ToastLoadingExample> {
   }
 
   void _start() {
-    final toaster = Toaster.of(context);
+    final toaster = UnaToaster.of(context);
     // A loading toast stays until it is replaced or dismissed.
     final id = toaster.show(
-      const Toast(
-        variant: ToastVariant.loading,
+      const UnaToast(
+        variant: UnaToastVariant.loading,
         title: Text('Uploading 3 photos…'),
         dismissible: false,
       ),
@@ -142,8 +142,8 @@ class _ToastLoadingExampleState extends State<ToastLoadingExample> {
       // The same toast, where it is, with its result.
       toaster.update(
         id,
-        const Toast(
-          variant: ToastVariant.success,
+        const UnaToast(
+          variant: UnaToastVariant.success,
           title: Text('3 photos uploaded'),
         ),
       );
@@ -152,7 +152,7 @@ class _ToastLoadingExampleState extends State<ToastLoadingExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
+    return UnaButton.outline(
       onPressed: _start,
       child: const Text('Upload'),
     );
@@ -180,29 +180,29 @@ class _ToastStackExampleState extends State<ToastStackExample> {
 
   @override
   Widget build(BuildContext context) {
-    final toaster = Toaster.of(context);
+    final toaster = UnaToaster.of(context);
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       alignment: WrapAlignment.center,
       children: [
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Show a toast'),
           onPressed: () {
             _count++;
             toaster.show(
-              Toast(
+              UnaToast(
                 title: Text('Message $_count'),
                 description: const Text('Point at the stack to open it.'),
               ),
             );
           },
         ),
-        Button.outline(
+        UnaButton.outline(
           child: const Text('One that stays'),
           onPressed: () => toaster.show(
-            const Toast(
-              variant: ToastVariant.warning,
+            const UnaToast(
+              variant: UnaToastVariant.warning,
               title: Text('You are offline'),
               description: Text('Changes are kept on this device.'),
               // No clock: it stays until it is dismissed.
@@ -210,7 +210,7 @@ class _ToastStackExampleState extends State<ToastStackExample> {
             ),
           ),
         ),
-        Button.ghost(
+        UnaButton.ghost(
           onPressed: toaster.dismissAll,
           child: const Text('Dismiss all'),
         ),
@@ -222,7 +222,7 @@ class _ToastStackExampleState extends State<ToastStackExample> {
 
 ## On its own
 
-Outside a toaster a `Toast` is a plain widget, for a settings preview or a design review. Its look comes from `ThemeData.toastTheme`; where the stack sits, how wide a toast is and how many show come from `ThemeData.toasterTheme`.
+Outside a toaster a `UnaToast` is a plain widget, for a settings preview or a design review. Its look comes from `UnaThemeData.toastTheme`; where the stack sits, how wide a toast is and how many show come from `UnaThemeData.toasterTheme`.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -233,28 +233,28 @@ class ToastInlineExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A `Toast` is a widget: outside a toaster it is a picture of one.
+    // A `UnaToast` is a widget: outside a toaster it is a picture of one.
     return UnaColumn(
       gap: GapSize.md,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Toast(title: Text('Link copied')),
-        const Toast(
-          variant: ToastVariant.success,
+        const UnaToast(title: Text('Link copied')),
+        const UnaToast(
+          variant: UnaToastVariant.success,
           title: Text('Changes saved'),
           description: Text('Your profile is up to date.'),
         ),
-        Toast(
-          variant: ToastVariant.destructive,
+        UnaToast(
+          variant: UnaToastVariant.destructive,
           title: const Text('Could not send the message'),
-          action: Button.outline(
-            size: ButtonSize.sm,
+          action: UnaButton.outline(
+            size: UnaButtonSize.sm,
             onPressed: () {},
             child: const Text('Retry'),
           ),
         ),
-        const Toast(
-          variant: ToastVariant.loading,
+        const UnaToast(
+          variant: UnaToastVariant.loading,
           title: Text('Uploading 3 photos…'),
         ),
       ],

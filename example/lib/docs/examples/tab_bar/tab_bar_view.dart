@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// A bar in one place and its pages in another, on one `TabsController`:
+/// A bar in one place and its pages in another, on one `UnaTabsController`:
 /// swipe the page and the line under the tabs goes with the finger.
 class TabBarViewExample extends StatefulWidget {
   const TabBarViewExample({super.key});
@@ -17,7 +17,7 @@ class _TabBarViewExampleState extends State<TabBarViewExample> {
     'Media': ['Launch day', 'The team offsite', 'Whiteboard, week 12'],
   };
 
-  final tabs = TabsController<String>(value: 'Posts');
+  final tabs = UnaTabsController<String>(value: 'Posts');
 
   @override
   void dispose() {
@@ -27,10 +27,10 @@ class _TabBarViewExampleState extends State<TabBarViewExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // A phone-sized frame: swiping is a touch gesture, so try it with a
     // finger or a trackpad.
-    return Theme(
+    return UnaTheme(
       data: theme.withFormFactor(FormFactor.mobile),
       child: Container(
         width: 340,
@@ -48,16 +48,16 @@ class _TabBarViewExampleState extends State<TabBarViewExample> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AppBar(title: Text('Ada Okafor')),
-              TabBar<String>(
+              const UnaAppBar(title: Text('Ada Okafor')),
+              UnaTabBar<String>(
                 controller: tabs,
                 tabs: [
                   for (final name in _sections.keys)
-                    Tab(value: name, child: Text(name)),
+                    UnaTab(value: name, child: Text(name)),
                 ],
               ),
               Expanded(
-                child: TabBarView<String>(
+                child: UnaTabBarView<String>(
                   controller: tabs,
                   pages: {
                     for (final MapEntry(key: name, value: rows)
@@ -68,7 +68,7 @@ class _TabBarViewExampleState extends State<TabBarViewExample> {
                         ),
                         children: [
                           for (final row in rows)
-                            ListTile(
+                            UnaListTile(
                               title: Text(row),
                               subtitle: Text(name),
                             ),

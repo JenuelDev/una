@@ -1,6 +1,6 @@
 # Calendar
 
-A month calendar that selects a day, several days or a range. Its parameters say what it does, namely bounds, how many months show, where the week starts and how the caption is laid out. How it looks is the theme's `CalendarTheme`, which `calendarTheme` overrides for one calendar. Cells grow with the text scale and a month that does not fit its room is shown whole, smaller. `DatePicker` puts a calendar behind a button.
+A month calendar that selects a day, several days or a range. Its parameters say what it does, namely bounds, how many months show, where the week starts and how the caption is laid out. How it looks is the theme's `UnaCalendarTheme`, which `calendarTheme` overrides for one calendar. Cells grow with the text scale and a month that does not fit its room is shown whole, smaller. `UnaDatePicker` puts a calendar behind a button.
 
 ## One day
 
@@ -24,7 +24,7 @@ class _CalendarSingleExampleState extends State<CalendarSingleExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Calendar(
+    return UnaCalendar(
       value: day,
       allowDeselection: true,
       onChanged: (value) => setState(() => day = value),
@@ -35,7 +35,7 @@ class _CalendarSingleExampleState extends State<CalendarSingleExample> {
 
 ## A range
 
-`Calendar.range` takes `range` and `onRangeChanged`. `min` and `max` are the earliest and latest day; `minDays` and `maxDays` bound the length of the range. Once it has both its days, the next tap starts a new range.
+`UnaCalendar.range` takes `range` and `onRangeChanged`. `min` and `max` are the earliest and latest day; `minDays` and `maxDays` bound the length of the range. Once it has both its days, the next tap starts a new range.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -56,7 +56,7 @@ class _CalendarRangeExampleState extends State<CalendarRangeExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Calendar.range(
+    return UnaCalendar.range(
       range: stay,
       onRangeChanged: (value) => setState(() => stay = value),
       min: DateTime.now(),
@@ -69,7 +69,7 @@ class _CalendarRangeExampleState extends State<CalendarRangeExample> {
 
 ## Several days
 
-`Calendar.multiple` takes `values` and `onValuesChanged`. `selectableDayPredicate` disables days one by one, `captionLayout` puts the month and year in dropdowns, and `showWeekNumbers` adds a column.
+`UnaCalendar.multiple` takes `values` and `onValuesChanged`. `selectableDayPredicate` disables days one by one, `captionLayout` puts the month and year in dropdowns, and `showWeekNumbers` adds a column.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -90,12 +90,12 @@ class _CalendarMultipleExampleState extends State<CalendarMultipleExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Calendar.multiple(
+    return UnaCalendar.multiple(
       values: days,
       onValuesChanged: (value) => setState(() => days = value),
       maxSelected: 3,
       selectableDayPredicate: (day) => day.weekday <= DateTime.friday,
-      captionLayout: CalendarCaptionLayout.dropdown,
+      captionLayout: UnaCalendarCaptionLayout.dropdown,
       showWeekNumbers: true,
     );
   }
@@ -104,13 +104,13 @@ class _CalendarMultipleExampleState extends State<CalendarMultipleExample> {
 
 ## Restyled
 
-Cell size and radius, button variants, text styles and the formats of the labels are all fields of `CalendarTheme`.
+Cell size and radius, button variants, text styles and the formats of the labels are all fields of `UnaCalendarTheme`.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// How a calendar looks is the theme's `CalendarTheme`. `calendarTheme`
+/// How a calendar looks is the theme's `UnaCalendarTheme`. `calendarTheme`
 /// overrides part of it for one calendar: here larger, rounder cells, the
 /// week starting on Sunday and one-letter weekday names.
 class CalendarThemeExample extends StatefulWidget {
@@ -127,15 +127,15 @@ class _CalendarThemeExampleState extends State<CalendarThemeExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Calendar(
+    final theme = UnaTheme.of(context);
+    return UnaCalendar(
       value: day,
       onChanged: (value) => setState(() => day = value),
       weekStartsOn: DateTime.sunday,
-      calendarTheme: CalendarTheme(
+      calendarTheme: UnaCalendarTheme(
         dayButtonSize: 44,
         dayButtonBorderRadius: theme.radii.full,
-        todayButtonVariant: ButtonVariant.outline,
+        todayButtonVariant: UnaButtonVariant.outline,
         formatWeekday: (date) => _letters[date.weekday - 1],
       ),
     );

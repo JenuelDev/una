@@ -5,7 +5,7 @@ import 'package:una/una.dart';
 ///
 /// "In review" takes two tickets: drag a third over it and the column says
 /// no, and the ticket springs back when it is let go. With
-/// `BoardDragTrigger.handle` only the grip drags, so the rest of the card
+/// `UnaBoardDragTrigger.handle` only the grip drags, so the rest of the card
 /// stays free for its own gestures.
 class BoardLimitExample extends StatefulWidget {
   const BoardLimitExample({super.key});
@@ -43,25 +43,25 @@ class _BoardLimitExampleState extends State<BoardLimitExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       height: 440,
-      child: Board<_Ticket>(
+      child: UnaBoard<_Ticket>(
         // Tickets are told apart by their number, so one keeps its place
         // and its state when its other fields change.
         itemId: (ticket) => ticket.id,
         itemSemanticLabel: (ticket) => ticket.title,
-        dragTrigger: BoardDragTrigger.handle,
+        dragTrigger: UnaBoardDragTrigger.handle,
         columns: [
           for (final MapEntry(key: name, value: tickets) in columns.entries)
-            BoardColumn(
+            UnaBoardColumn(
               id: name,
               label: name,
               items: tickets,
               limit: name == 'In review' ? 2 : null,
               footer: name == 'Backlog'
-                  ? Button.ghost(
-                      style: ButtonTheme(
+                  ? UnaButton.ghost(
+                      style: UnaButtonTheme(
                         width: double.infinity,
                         mainAxisAlignment: MainAxisAlignment.start,
                       ),
@@ -72,10 +72,10 @@ class _BoardLimitExampleState extends State<BoardLimitExample> {
                   : null,
             ),
         ],
-        itemBuilder: (context, ticket, details) => Card(
+        itemBuilder: (context, ticket, details) => UnaCard(
           leading: Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
-            child: BoardDragHandle(
+            child: UnaBoardDragHandle(
               child: PhosphorIcon(
                 PhosphorIconsRegular.dotsSixVertical,
                 size: 18,
@@ -92,7 +92,7 @@ class _BoardLimitExampleState extends State<BoardLimitExample> {
               Row(
                 spacing: 8,
                 children: [
-                  Badge.secondary(child: Text(ticket.area)),
+                  UnaBadge.secondary(child: Text(ticket.area)),
                   Text('#${ticket.id}', style: theme.textTheme.muted),
                   const Spacer(),
                   Text('${ticket.points} pt', style: theme.textTheme.muted),

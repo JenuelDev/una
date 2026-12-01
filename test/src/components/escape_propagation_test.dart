@@ -11,10 +11,10 @@ void main() {
       UnaApp(
         home: Builder(
           builder: (context) => Center(
-            child: Button(
-              onPressed: () => showDialog<void>(
+            child: UnaButton(
+              onPressed: () => showUnaDialog<void>(
                 context: context,
-                builder: (context) => Dialog(
+                builder: (context) => UnaDialog(
                   title: const Text('Dialog'),
                   child: content,
                 ),
@@ -42,9 +42,9 @@ void main() {
     addTearDown(focusNode.dispose);
     await openDialog(
       tester,
-      Tooltip(
+      UnaTooltip(
         builder: (_) => const Text('tip'),
-        child: Button(
+        child: UnaButton(
           focusNode: focusNode,
           onPressed: () {},
           child: const Text('trigger'),
@@ -61,16 +61,16 @@ void main() {
   testWidgets('Escape closes an open popover first, then the dialog', (
     tester,
   ) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     final focusNode = FocusNode();
     addTearDown(controller.dispose);
     addTearDown(focusNode.dispose);
     await openDialog(
       tester,
-      Popover(
+      UnaPopover(
         controller: controller,
         builder: (_) => const Text('content'),
-        child: Button(
+        child: UnaButton(
           focusNode: focusNode,
           onPressed: controller.toggle,
           child: const Text('trigger'),
@@ -109,7 +109,7 @@ void main() {
           dismissed++;
           open = false;
         },
-        child: TextField(focusNode: focusNode),
+        child: UnaTextField(focusNode: focusNode),
       ),
     );
     focusNode.requestFocus();

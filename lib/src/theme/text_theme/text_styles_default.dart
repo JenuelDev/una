@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// The default text styles of a `TextTheme`, before a style's text roles
+/// The default text styles of a `UnaTextTheme`, before a style's text roles
 /// are applied.
 ///
 /// `family` is null by default, so text uses the platform font unless the

@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// `LicensePage` and `showLicensePage`.
+/// `UnaLicensePage` and `showUnaLicensePage`.
 void main() {
   void register(Map<List<String>, String> licenses) {
     LicenseRegistry.reset();
@@ -52,8 +52,8 @@ void main() {
             home ??
             Builder(
               builder: (context) => Center(
-                child: Button(
-                  onPressed: () => showLicensePage(
+                child: UnaButton(
+                  onPressed: () => showUnaLicensePage(
                     context: context,
                     applicationVersion: '2.4.0',
                     applicationLegalese: '© Demo Labs',
@@ -92,20 +92,20 @@ void main() {
     await tester.tap(find.text('Open'));
     // A spinner does not settle: fixed frames.
     await settle(tester);
-    expect(find.byType(Spinner), findsOneWidget);
-    expect(find.byType(ListTile), findsNothing);
+    expect(find.byType(UnaSpinner), findsOneWidget);
+    expect(find.byType(UnaListTile), findsNothing);
     // Under the fake clock the close is only delivered by the next pump.
     unawaited(late.close());
     await settle(tester);
-    expect(find.byType(Spinner), findsNothing);
+    expect(find.byType(UnaSpinner), findsNothing);
 
     final names = tester
-        .widgetList<ListTile>(find.byType(ListTile))
+        .widgetList<UnaListTile>(find.byType(UnaListTile))
         .map((tile) => (tile.title as Text).data)
         .toList();
     expect(names, ['Demo', 'Alpha', 'beta', 'zebra']);
     final counts = tester
-        .widgetList<ListTile>(find.byType(ListTile))
+        .widgetList<UnaListTile>(find.byType(UnaListTile))
         .map((tile) => (tile.subtitle! as Text).data)
         .toList();
     expect(counts, ['1 license', '2 licenses', '1 license', '1 license']);
@@ -121,7 +121,7 @@ void main() {
     expect(find.text('2.4.0'), findsOneWidget);
     expect(find.text('© Demo Labs'), findsOneWidget);
     expect(find.byIcon(PhosphorIconsFill.circlesThree), findsOneWidget);
-    final theme = Theme.of(tester.element(find.text('2.4.0')));
+    final theme = UnaTheme.of(tester.element(find.text('2.4.0')));
     expect(
       tester.widget<Text>(find.text('2.4.0')).style,
       theme.textTheme.muted,
@@ -138,16 +138,16 @@ void main() {
     expect(find.text('Its second paragraph.'), findsOneWidget);
     expect(find.text('A licence shared by two packages.'), findsOneWidget);
     // One hairline between its two licences.
-    expect(find.byType(Divider), findsOneWidget);
+    expect(find.byType(UnaDivider), findsOneWidget);
     expect(find.text('Zebra licence text.'), findsNothing);
 
-    await tester.tap(find.byType(IconButton));
+    await tester.tap(find.byType(UnaIconButton));
     await settle(tester);
     expect(find.text('Alpha first licence.'), findsNothing);
     expect(find.text('zebra'), findsOneWidget);
 
     // And Back again leaves the licences altogether.
-    await tester.tap(find.byType(IconButton));
+    await tester.tap(find.byType(UnaIconButton));
     await settle(tester);
     expect(find.text('Licenses'), findsNothing);
     expect(find.text('Open'), findsOneWidget);
@@ -173,10 +173,10 @@ void main() {
       'from the widget', (tester) async {
     await pump(
       tester,
-      home: const LicensePage(applicationName: 'Other'),
+      home: const UnaLicensePage(applicationName: 'Other'),
     );
     await settle(tester);
-    expect(find.byType(IconButton), findsNothing);
+    expect(find.byType(UnaIconButton), findsNothing);
     expect(find.text('Other'), findsOneWidget);
     expect(find.text('zebra'), findsOneWidget);
   });
@@ -185,11 +185,11 @@ void main() {
     tester,
   ) async {
     LicenseRegistry.reset();
-    await pump(tester, home: const LicensePage(applicationVersion: '1.0'));
+    await pump(tester, home: const UnaLicensePage(applicationVersion: '1.0'));
     await settle(tester);
     expect(tester.takeException(), isNull);
-    expect(find.byType(Spinner), findsNothing);
-    expect(find.byType(ListTile), findsNothing);
+    expect(find.byType(UnaSpinner), findsNothing);
+    expect(find.byType(UnaListTile), findsNothing);
     expect(find.text('1.0'), findsOneWidget);
   });
 
@@ -198,10 +198,10 @@ void main() {
       for (var i = 0; i < 400; i++)
         ['package_${i.toString().padLeft(3, '0')}']: 'Licence $i',
     });
-    await pump(tester, home: const LicensePage());
+    await pump(tester, home: const UnaLicensePage());
     await settle(tester);
     expect(find.text('package_000'), findsOneWidget);
-    expect(find.byType(ListTile).evaluate().length, lessThan(40));
+    expect(find.byType(UnaListTile).evaluate().length, lessThan(40));
     expect(find.text('package_399', skipOffstage: false), findsNothing);
   });
 
@@ -209,30 +209,38 @@ void main() {
       'phone, a centred column on a desktop, clear of the app bar', (
     tester,
   ) async {
-    await pump(tester, size: const Size(390, 800), home: const LicensePage());
+    await pump(
+      tester,
+      size: const Size(390, 800),
+      home: const UnaLicensePage(),
+    );
     await settle(tester);
-    var theme = Theme.of(tester.element(find.byType(LicensePage)));
+    var theme = UnaTheme.of(tester.element(find.byType(UnaLicensePage)));
     final margin = theme.layoutTheme.pagePadding!.resolve(TextDirection.ltr);
     // The rows are on the section's card, which keeps to the margins; a
     // row is inside the card's hairline.
-    var tile = tester.getRect(find.byType(ListTile).first);
-    expect(find.byType(SliverListSection), findsOneWidget);
+    var tile = tester.getRect(find.byType(UnaListTile).first);
+    expect(find.byType(UnaSliverListSection), findsOneWidget);
     expect(tile.left, inInclusiveRange(margin.left, margin.left + 2));
     expect(
       tile.right,
       inInclusiveRange(388 - margin.right, 390 - margin.right),
     );
-    final bar = tester.getRect(find.byType(AppBar));
+    final bar = tester.getRect(find.byType(UnaAppBar));
     expect(
       tester.getRect(find.text('Demo').first).top,
       greaterThan(bar.bottom),
     );
 
     await tester.pumpWidget(const SizedBox.shrink());
-    await pump(tester, size: const Size(1400, 800), home: const LicensePage());
+    await pump(
+      tester,
+      size: const Size(1400, 800),
+      home: const UnaLicensePage(),
+    );
     await settle(tester);
-    theme = Theme.of(tester.element(find.byType(LicensePage)));
-    tile = tester.getRect(find.byType(ListTile).first);
+    theme = UnaTheme.of(tester.element(find.byType(UnaLicensePage)));
+    tile = tester.getRect(find.byType(UnaListTile).first);
     expect(tile.center.dx, moreOrLessEquals(700));
     expect(tile.width, lessThanOrEqualTo(720));
   });
@@ -250,14 +258,14 @@ void main() {
     // The rows' chevrons, and the app bar's back button.
     expect(
       find.descendant(
-        of: find.byType(ListTile),
+        of: find.byType(UnaListTile),
         matching: find.byIcon(PhosphorIconsRegular.caretLeft),
       ),
       findsWidgets,
     );
     expect(
       find.descendant(
-        of: find.byType(BackButton),
+        of: find.byType(UnaBackButton),
         matching: find.byIcon(PhosphorIconsRegular.caretRight),
       ),
       findsOneWidget,

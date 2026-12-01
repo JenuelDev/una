@@ -8,7 +8,7 @@ import 'package:una/src/theme/theme.dart';
 /// desktop, and one over the other on a phone.
 ///
 /// ```dart
-/// ListDetailLayout(
+/// UnaListDetailLayout(
 ///   list: ConversationList(
 ///     selected: open,
 ///     onSelected: (id) => setState(() => open = id),
@@ -16,7 +16,7 @@ import 'package:una/src/theme/theme.dart';
 ///   detail: open == null
 ///       ? null
 ///       : Conversation(key: ValueKey(open), id: open!),
-///   placeholder: const Empty(title: Text('Pick a conversation')),
+///   placeholder: const UnaEmpty(title: Text('Pick a conversation')),
 ///   onDetailClosed: () => setState(() => open = null),
 /// )
 /// ```
@@ -34,11 +34,11 @@ import 'package:una/src/theme/theme.dart';
 /// form factor changes.
 ///
 /// It follows the theme's form factor, not the window: read
-/// `Theme.of(context).formFactor` in [detail] to decide whether its app bar
+/// `UnaTheme.of(context).formFactor` in [detail] to decide whether its app bar
 /// needs a back button.
-class ListDetailLayout extends StatefulWidget {
+class UnaListDetailLayout extends StatefulWidget {
   /// Creates a list-detail layout.
-  const ListDetailLayout({
+  const UnaListDetailLayout({
     required this.list,
     this.detail,
     this.placeholder,
@@ -71,10 +71,10 @@ class ListDetailLayout extends StatefulWidget {
   final VoidCallback? onDetailClosed;
 
   @override
-  State<ListDetailLayout> createState() => _ListDetailLayoutState();
+  State<UnaListDetailLayout> createState() => _ListDetailLayoutState();
 }
 
-class _ListDetailLayoutState extends State<ListDetailLayout> {
+class _ListDetailLayoutState extends State<UnaListDetailLayout> {
   // The two keep their state when the form factor moves them from one
   // arrangement to the other.
   final _listKey = GlobalKey(debugLabel: 'list');
@@ -86,7 +86,7 @@ class _ListDetailLayoutState extends State<ListDetailLayout> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final list = KeyedSubtree(key: _listKey, child: widget.list);
     final detail = widget.detail == null
         ? null
@@ -122,16 +122,16 @@ class _ListDetailLayoutState extends State<ListDetailLayout> {
           final share = width.isFinite && width > 0
               ? (widget.listWidth / width).clamp(.15, .6)
               : .3;
-          return ResizablePanelGroup(
+          return UnaResizablePanelGroup(
             children: [
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 'list',
                 defaultSize: share,
                 minSize: .15,
                 maxSize: .6,
                 child: list,
               ),
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 'detail',
                 defaultSize: 1 - share,
                 minSize: .4,

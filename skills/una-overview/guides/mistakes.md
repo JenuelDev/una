@@ -8,11 +8,12 @@ against the list before calling it done.
 | Wrong | Right |
 | --- | --- |
 | `import 'package:flutter/material.dart';` in a una app | `package:flutter/widgets.dart` + `package:una/una.dart`. Material widgets only through `package:una/material.dart` and `UnaMaterial` ([theming.md](theming.md)). |
-| `MaterialApp`, `Scaffold` from Material, `Icons.home` | `UnaApp`, una's `Scaffold`, `PhosphorIcon(PhosphorIconsRegular.house)` |
+| `MaterialApp`, `Scaffold` from Material, `Icons.home` | `UnaApp`, una's `UnaScaffold`, `PhosphorIcon(PhosphorIconsRegular.house)` |
 | `StyleTokens.una`, `.nova`, `.maia`, `.lyra`, `unaMobile` | `StyleTokens.fluid`, `.crisp`, `.pebble`, `.sharp`, `fluidMobile` |
 | `TealColorScheme`, `ZincColorScheme`, `NeutralColorScheme`, `StoneColorScheme`, `BlueColorScheme` | `SlateColorScheme` (default), `OceanColorScheme`, `GraphiteColorScheme`, `ForestColorScheme`, `IrisColorScheme`, `EmberColorScheme`, `RoseColorScheme` |
 | `scheme.applyAccentScheme(AccentScheme.violetLight)` | `scheme.applyAccent(const Color(0xFF7C3AED))` |
-| `Shad*`, `LucideIcons`, `Button.raw`, `ButtonSize.icon`, `TooltipController`, `effects:` | none of these exist ([SKILL.md](../SKILL.md)) |
+| `Button`, `Card`, `ThemeData`, `Theme.of(context)`, `showSheet` (una's names without the prefix) | `UnaButton`, `UnaCard`, `UnaThemeData`, `UnaTheme.of(context)`, `showUnaSheet`: every component, its theme and its show function carry `Una`; `Gap`, `Pressable`, `StyleTokens` and the other utilities do not |
+| `Shad*`, `LucideIcons`, `UnaButton.raw`, `UnaButtonSize.icon`, `TooltipController`, `effects:` | none of these exist ([SKILL.md](../SKILL.md)) |
 | `Row`/`Column`/`Form`/`Table` where una's is meant | `UnaRow`, `UnaColumn`, `UnaForm`, `UnaTable` (plain `Row` and `Column` are fine when you want Flutter's) |
 
 ## Spacing and size
@@ -20,15 +21,15 @@ against the list before calling it done.
 | Wrong | Right |
 | --- | --- |
 | `SizedBox(height: 16)` between two cards | `UnaColumn(gap: GapSize.lg)` or `const Gap.lg()` |
-| `Padding(padding: EdgeInsets.all(24), child: page)` | `PageContainer(child: page)`: margins per form factor, maximum width, safe area |
-| `EdgeInsets.only(top: 64)` to clear the app bar | nothing: the `Scaffold` puts the bars' heights in the body's `MediaQuery` padding, which `PageContainer` and `ListView` add |
-| `Padding` inside a `Card` | the card already pads; change it with `Card(style: CardTheme(padding: ...))` |
+| `Padding(padding: EdgeInsets.all(24), child: page)` | `UnaPageContainer(child: page)`: margins per form factor, maximum width, safe area |
+| `EdgeInsets.only(top: 64)` to clear the app bar | nothing: the `UnaScaffold` puts the bars' heights in the body's `MediaQuery` padding, which `UnaPageContainer` and `ListView` add |
+| `Padding` inside a `UnaCard` | the card already pads; change it with `UnaCard(style: UnaCardTheme(padding: ...))` |
 | `if (MediaQuery.sizeOf(context).width < 600) ... height: 44` | leave the height to the widget; branch with `FormFactorBuilder` only to rearrange |
 | `Text(..., style: TextStyle(fontSize: 18))` | a role: `theme.textTheme.large` |
-| `PhosphorIcon(..., size: 16)` inside a `Button` | no `size`: the button hands it down |
+| `PhosphorIcon(..., size: 16)` inside a `UnaButton` | no `size`: the button hands it down |
 | `BorderRadius.circular(12)` | `theme.radii.lg` |
-| `Divider()` between sections of a card | `const Divider(margin: EdgeInsets.zero)` |
-| `theme.gap(GapSize.md)` | `theme.layoutTheme.gap(GapSize.md)` (ThemeData has no `gap`) |
+| `UnaDivider()` between sections of a card | `const UnaDivider(margin: EdgeInsets.zero)` |
+| `theme.gap(GapSize.md)` | `theme.layoutTheme.gap(GapSize.md)` (UnaThemeData has no `gap`) |
 
 ## Colour and type
 
@@ -46,29 +47,29 @@ against the list before calling it done.
 
 | Wrong | Right |
 | --- | --- |
-| `IconButton.ghost(...)` in an `AppBar`'s actions | `IconButton(...)`: the bar picks ghost, an outline disc over a picture, or plain on a Liquid Glass capsule |
+| `UnaIconButton.ghost(...)` in a `UnaAppBar`'s actions | `UnaIconButton(...)`: the bar picks ghost, an outline disc over a picture, or plain on a Liquid Glass capsule |
 | A hand-built back button in `leading` | nothing: the bar implies back, close or menu |
-| A `Scaffold` inside each destination of a `NavigationScaffold` | page content only; full-screen views are pushed routes with their own `Scaffold` |
+| A `UnaScaffold` inside each destination of a `UnaNavigationScaffold` | page content only; full-screen views are pushed routes with their own `UnaScaffold` |
 | `MaterialPageRoute`, `PageRouteBuilder` | `UnaPageRoute` (back gestures, the theme's motion) |
-| Two layouts for list and detail, switched by width | `ListDetailLayout` |
-| A `Row` of `IconButton`s as a bottom bar | `BottomNavigationBar` (destinations) or `Toolbar` (actions) |
-| A `Container` with a colour, a radius and a `boxShadow` as a panel | `Card`, `Surface` or `Glass` ([surfaces.md](surfaces.md)) |
+| Two layouts for list and detail, switched by width | `UnaListDetailLayout` |
+| A `Row` of `UnaIconButton`s as a bottom bar | `UnaBottomNavigationBar` (destinations) or `UnaToolbar` (actions) |
+| A `Container` with a colour, a radius and a `boxShadow` as a panel | `UnaCard`, `UnaSurface` or `UnaGlass` ([surfaces.md](surfaces.md)) |
 | `if (Platform.isIOS)` to pick glass, padding or a widget | nothing: the theme and the components decide ([liquid-glass.md](liquid-glass.md)) |
 
 ## Glass, motion and performance
 
 | Wrong | Right |
 | --- | --- |
-| `Opacity`, `FadeTransition`, `AnimatedOpacity` around `Glass`, a bar or a surface | let the overlay fade itself; for your own content use `Entrance` |
-| A frosted `Glass` per list row or card | `Glass(frosted: false)` inside scrolling content |
-| A `BackdropFilter` for a label on a photo | a plain scrim: `Glass(frosted: false, color: ...)` or a gradient |
+| `Opacity`, `FadeTransition`, `AnimatedOpacity` around `UnaGlass`, a bar or a surface | let the overlay fade itself; for your own content use `Entrance` |
+| A frosted `UnaGlass` per list row or card | `UnaGlass(frosted: false)` inside scrolling content |
+| A `BackdropFilter` for a label on a photo | a plain scrim: `UnaGlass(frosted: false, color: ...)` or a gradient |
 | `BoxDecoration(boxShadow: ...)` on a translucent surface | `ShadowDecoration.box(...)` |
 | `AnimatedContainer` to fade a fill between states | `AnimatedFill` |
 | `duration: const Duration(milliseconds: 300)` in an animation of your own | `Motion.of(context).normal` / `.snappy` / `.smooth` |
-| `Theme.of(context).motion` | `Motion.of(context)` (honours reduced motion) |
-| `ThemeData(...)` or `theme.copyWith(...)` in a `build` | build themes once; a subtree's re-themed copy is cached per ambient theme (an `Expando<ThemeData>`) |
+| `UnaTheme.of(context).motion` | `Motion.of(context)` (honours reduced motion) |
+| `UnaThemeData(...)` or `theme.copyWith(...)` in a `build` | build themes once; a subtree's re-themed copy is cached per ambient theme (an `Expando<UnaThemeData>`) |
 | `CurvedAnimation(parent: controller, ...)` in `build` | `controller.drive(CurveTween(curve: ...))` |
-| `GoogleFonts.getFont(name)`, `GoogleFonts.asMap()` | `TextTheme.fromGoogleFont(GoogleFonts.geist)` |
+| `GoogleFonts.getFont(name)`, `GoogleFonts.asMap()` | `UnaTextTheme.fromGoogleFont(GoogleFonts.geist)` |
 | `SingleChildScrollView` + `Column` for a feed | `ListView.builder` / slivers |
 | `HapticFeedback.selectionClick()` | `Haptics.selection(context)` |
 

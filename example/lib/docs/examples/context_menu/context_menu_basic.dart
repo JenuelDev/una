@@ -18,28 +18,28 @@ class _ContextMenuBasicExampleState extends State<ContextMenuBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final apple =
         defaultTargetPlatform == TargetPlatform.macOS ||
         defaultTargetPlatform == TargetPlatform.iOS;
-    return ContextMenuRegion(
+    return UnaContextMenuRegion(
       constraints: const BoxConstraints(minWidth: 260),
       items: [
         // With a checkable row in the menu, every row keeps the column of
-        // the check marks free: no `MenuItem.inset` is needed.
-        MenuItem(
+        // the check marks free: no `UnaMenuItem.inset` is needed.
+        UnaMenuItem(
           // Different keys per platform, so the text is given as it is.
-          shortcut: MenuShortcut.text(apple ? '⌘[' : 'Alt+←'),
+          shortcut: UnaMenuShortcut.text(apple ? '⌘[' : 'Alt+←'),
           child: const Text('Back'),
         ),
-        MenuItem(
+        UnaMenuItem(
           enabled: false,
-          shortcut: MenuShortcut.text(apple ? '⌘]' : 'Alt+→'),
+          shortcut: UnaMenuShortcut.text(apple ? '⌘]' : 'Alt+→'),
           child: const Text('Forward'),
         ),
-        MenuItem(
+        UnaMenuItem(
           // The same key with the platform's own modifier.
-          shortcut: MenuShortcut(
+          shortcut: UnaMenuShortcut(
             SingleActivator(
               LogicalKeyboardKey.keyR,
               meta: apple,
@@ -48,35 +48,35 @@ class _ContextMenuBasicExampleState extends State<ContextMenuBasicExample> {
           ),
           child: const Text('Reload'),
         ),
-        const MenuItem(
+        const UnaMenuItem(
           trailing: PhosphorIcon(PhosphorIconsRegular.caretRight),
           items: [
-            MenuItem(child: Text('Save Page As...')),
-            MenuItem(child: Text('Create Shortcut...')),
-            MenuDivider(),
-            MenuItem(child: Text('Developer Tools')),
+            UnaMenuItem(child: Text('Save Page As...')),
+            UnaMenuItem(child: Text('Create Shortcut...')),
+            UnaMenuDivider(),
+            UnaMenuItem(child: Text('Developer Tools')),
           ],
           child: Text('More Tools'),
         ),
-        const MenuDivider(),
-        MenuCheckboxItem(
+        const UnaMenuDivider(),
+        UnaMenuCheckboxItem(
           value: bookmarks,
           onChanged: (value) => setState(() => bookmarks = value),
           child: const Text('Show Bookmarks Bar'),
         ),
-        MenuCheckboxItem(
+        UnaMenuCheckboxItem(
           value: fullUrls,
           onChanged: (value) => setState(() => fullUrls = value),
           child: const Text('Show Full URLs'),
         ),
-        const MenuDivider(),
-        const MenuLabel(child: Text('People')),
-        MenuRadioGroup<String>(
+        const UnaMenuDivider(),
+        const UnaMenuLabel(child: Text('People')),
+        UnaMenuRadioGroup<String>(
           value: person,
           onChanged: (value) => setState(() => person = value),
           children: const [
-            MenuRadioItem(value: 'pedro', child: Text('Pedro Duarte')),
-            MenuRadioItem(value: 'colm', child: Text('Colm Tuite')),
+            UnaMenuRadioItem(value: 'pedro', child: Text('Pedro Duarte')),
+            UnaMenuRadioItem(value: 'colm', child: Text('Colm Tuite')),
           ],
         ),
       ],

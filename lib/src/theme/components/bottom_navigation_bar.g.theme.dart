@@ -9,12 +9,12 @@ part of 'bottom_navigation_bar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$BottomNavigationBarTheme {
+mixin _$UnaBottomNavigationBarTheme {
   bool get canMerge => true;
 
-  static BottomNavigationBarTheme? lerp(
-    BottomNavigationBarTheme? a,
-    BottomNavigationBarTheme? b,
+  static UnaBottomNavigationBarTheme? lerp(
+    UnaBottomNavigationBarTheme? a,
+    UnaBottomNavigationBarTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$BottomNavigationBarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return BottomNavigationBarTheme(
+    return UnaBottomNavigationBarTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       floating: t < 0.5 ? a.floating : b.floating,
       actionPlacement: t < 0.5 ? a.actionPlacement : b.actionPlacement,
@@ -74,10 +74,10 @@ mixin _$BottomNavigationBarTheme {
     );
   }
 
-  BottomNavigationBarTheme copyWith({
+  UnaBottomNavigationBarTheme copyWith({
     LiquidGlassMode? liquidGlass,
     bool? floating,
-    NavigationActionPlacement? actionPlacement,
+    UnaNavigationActionPlacement? actionPlacement,
     double? itemWidth,
     double? itemHeight,
     double? iconSize,
@@ -101,9 +101,9 @@ mixin _$BottomNavigationBarTheme {
     TextStyle? labelStyle,
     double? labeledItemWidth,
   }) {
-    final _this = (this as BottomNavigationBarTheme);
+    final _this = (this as UnaBottomNavigationBarTheme);
 
-    return BottomNavigationBarTheme(
+    return UnaBottomNavigationBarTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       floating: floating ?? _this.floating,
       actionPlacement: actionPlacement ?? _this.actionPlacement,
@@ -136,8 +136,8 @@ mixin _$BottomNavigationBarTheme {
     );
   }
 
-  BottomNavigationBarTheme merge(BottomNavigationBarTheme? other) {
-    final _this = (this as BottomNavigationBarTheme);
+  UnaBottomNavigationBarTheme merge(UnaBottomNavigationBarTheme? other) {
+    final _this = (this as UnaBottomNavigationBarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -186,8 +186,8 @@ mixin _$BottomNavigationBarTheme {
       return false;
     }
 
-    final _this = (this as BottomNavigationBarTheme);
-    final _other = (other as BottomNavigationBarTheme);
+    final _this = (this as UnaBottomNavigationBarTheme);
+    final _other = (other as UnaBottomNavigationBarTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.floating == _this.floating &&
@@ -218,7 +218,7 @@ mixin _$BottomNavigationBarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as BottomNavigationBarTheme);
+    final _this = (this as UnaBottomNavigationBarTheme);
 
     return Object.hashAll([
       runtimeType,

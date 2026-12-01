@@ -20,7 +20,7 @@ class _Opener extends StatelessWidget {
   Widget build(BuildContext context) {
     return Align(
       alignment: Alignment.topLeft,
-      child: Button(
+      child: UnaButton(
         onPressed: () => onOpen(context),
         child: const Text('Open'),
       ),
@@ -34,7 +34,7 @@ const _desktop = Size(1280, 800);
 /// The rectangle the sheet's surface is painted in.
 Rect _surface(WidgetTester tester) {
   final decorated = find.descendant(
-    of: find.byType(Sheet),
+    of: find.byType(UnaSheet),
     matching: find.byType(DecoratedBox),
   );
   return tester.getRect(decorated.first);
@@ -44,10 +44,10 @@ Future<void> _open(
   WidgetTester tester, {
   required WidgetBuilder builder,
   FormFactor formFactor = FormFactor.mobile,
-  SheetSide? side,
+  UnaSheetSide? side,
   bool dismissible = true,
   TextDirection textDirection = TextDirection.ltr,
-  ThemeData? theme,
+  UnaThemeData? theme,
   void Function(Object? result)? onResult,
   bool settleAfter = true,
 }) async {
@@ -55,7 +55,7 @@ Future<void> _open(
     tester,
     _Opener(
       onOpen: (context) async {
-        final result = await showSheet<Object?>(
+        final result = await showUnaSheet<Object?>(
           context: context,
           side: side,
           dismissible: dismissible,
@@ -86,7 +86,7 @@ void main() {
         'content', (tester) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           title: Text('Title'),
           child: SizedBox(height: 100),
         ),
@@ -105,7 +105,7 @@ void main() {
       await _open(
         tester,
         formFactor: FormFactor.desktop,
-        builder: (context) => const Sheet(child: SizedBox(height: 100)),
+        builder: (context) => const UnaSheet(child: SizedBox(height: 100)),
       );
       final rect = _surface(tester);
       expect(rect.width, 640);
@@ -117,8 +117,8 @@ void main() {
         'narrow page, 384 at most', (tester) async {
       await _open(
         tester,
-        side: SheetSide.left,
-        builder: (context) => const Sheet(child: Text('Side')),
+        side: UnaSheetSide.left,
+        builder: (context) => const UnaSheet(child: Text('Side')),
       );
       var rect = _surface(tester);
       expect(rect.left, 0);
@@ -130,8 +130,8 @@ void main() {
       await _open(
         tester,
         formFactor: FormFactor.desktop,
-        side: SheetSide.right,
-        builder: (context) => const Sheet(child: Text('Side')),
+        side: UnaSheetSide.right,
+        builder: (context) => const UnaSheet(child: Text('Side')),
       );
       rect = _surface(tester);
       expect(rect.right, _desktop.width);
@@ -143,8 +143,8 @@ void main() {
         'on a Mac with two fingers on the trackpad', (tester) async {
       await _open(
         tester,
-        side: SheetSide.left,
-        builder: (context) => const Sheet(child: Text('Side')),
+        side: UnaSheetSide.left,
+        builder: (context) => const UnaSheet(child: Text('Side')),
       );
       // Away from the edge is not the sheet's.
       await tester.dragFrom(const Offset(100, 400), const Offset(150, 0));
@@ -152,15 +152,15 @@ void main() {
       expect(_surface(tester).left, 0);
       await tester.dragFrom(const Offset(250, 400), const Offset(-220, 0));
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
 
       await tester.pumpWidget(const SizedBox.shrink());
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
       try {
         await _open(
           tester,
-          side: SheetSide.right,
-          builder: (context) => const Sheet(child: Text('Side')),
+          side: UnaSheetSide.right,
+          builder: (context) => const UnaSheet(child: Text('Side')),
         );
         final right = _surface(tester).right;
         // Fingers to the right: the content is asked to scroll left.
@@ -178,7 +178,7 @@ void main() {
         expect(_surface(tester).right, greaterThan(right + 150));
         await tester.pump(const Duration(milliseconds: 200));
         await tester.pumpAndSettle();
-        expect(find.byType(Sheet), findsNothing);
+        expect(find.byType(UnaSheet), findsNothing);
         await tester.pumpWidget(const SizedBox.shrink());
       } finally {
         debugDefaultTargetPlatformOverride = null;
@@ -192,9 +192,9 @@ void main() {
         final ltr = direction == TextDirection.ltr;
         await _open(
           tester,
-          side: SheetSide.start,
+          side: UnaSheetSide.start,
           textDirection: direction,
-          builder: (context) => const Sheet(child: Text('Side')),
+          builder: (context) => const UnaSheet(child: Text('Side')),
         );
         var rect = _surface(tester);
         expect(ltr ? rect.left : rect.right, ltr ? 0 : _phone.width);
@@ -202,36 +202,38 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
         await _open(
           tester,
-          side: SheetSide.end,
+          side: UnaSheetSide.end,
           textDirection: direction,
-          builder: (context) => const Sheet(child: Text('Side')),
+          builder: (context) => const UnaSheet(child: Text('Side')),
         );
         rect = _surface(tester);
         expect(ltr ? rect.right : rect.left, ltr ? _phone.width : 0);
       });
     }
 
-    test('SheetSide.resolve leaves the physical sides alone', () {
+    test('UnaSheetSide.resolve leaves the physical sides alone', () {
       for (final side in [
-        SheetSide.top,
-        SheetSide.bottom,
-        SheetSide.left,
-        SheetSide.right,
+        UnaSheetSide.top,
+        UnaSheetSide.bottom,
+        UnaSheetSide.left,
+        UnaSheetSide.right,
       ]) {
         expect(side.resolve(TextDirection.rtl), side);
       }
-      expect(SheetSide.start.resolve(TextDirection.ltr), SheetSide.left);
-      expect(SheetSide.start.resolve(TextDirection.rtl), SheetSide.right);
-      expect(SheetSide.end.resolve(TextDirection.ltr), SheetSide.right);
-      expect(SheetSide.end.resolve(TextDirection.rtl), SheetSide.left);
+      expect(UnaSheetSide.start.resolve(TextDirection.ltr), UnaSheetSide.left);
+      expect(UnaSheetSide.start.resolve(TextDirection.rtl), UnaSheetSide.right);
+      expect(UnaSheetSide.end.resolve(TextDirection.ltr), UnaSheetSide.right);
+      expect(UnaSheetSide.end.resolve(TextDirection.rtl), UnaSheetSide.left);
     });
 
     testWidgets('constraints set the width of a side sheet', (tester) async {
       await _open(
         tester,
-        side: SheetSide.right,
-        builder: (context) => const Sheet(
-          style: SheetTheme(constraints: BoxConstraints.tightFor(width: 288)),
+        side: UnaSheetSide.right,
+        builder: (context) => const UnaSheet(
+          style: UnaSheetTheme(
+            constraints: BoxConstraints.tightFor(width: 288),
+          ),
           child: Text('Side'),
         ),
       );
@@ -239,11 +241,11 @@ void main() {
     });
 
     testWidgets('each detent is measured against the room', (tester) async {
-      Future<double> heightAt(SheetDetent detent) async {
+      Future<double> heightAt(UnaSheetDetent detent) async {
         await tester.pumpWidget(const SizedBox.shrink());
         await _open(
           tester,
-          builder: (context) => Sheet(
+          builder: (context) => UnaSheet(
             detents: [detent],
             child: const Text('Content'),
           ),
@@ -251,27 +253,27 @@ void main() {
         return _surface(tester).height;
       }
 
-      expect(await heightAt(SheetDetent.medium), _phone.height / 2);
+      expect(await heightAt(UnaSheetDetent.medium), _phone.height / 2);
       expect(
-        await heightAt(const SheetDetent.fraction(.25)),
+        await heightAt(const UnaSheetDetent.fraction(.25)),
         _phone.height / 4,
       );
-      expect(await heightAt(const SheetDetent.height(320)), 320);
-      expect(await heightAt(SheetDetent.full), _phone.height);
+      expect(await heightAt(const UnaSheetDetent.height(320)), 320);
+      expect(await heightAt(UnaSheetDetent.full), _phone.height);
       // A strip of the page stays visible above a large sheet.
-      final large = await heightAt(SheetDetent.large);
+      final large = await heightAt(UnaSheetDetent.large);
       expect(large, lessThan(_phone.height - 30));
       expect(large, greaterThan(_phone.height - 80));
       // Never more than there is.
-      expect(await heightAt(const SheetDetent.height(5000)), _phone.height);
+      expect(await heightAt(const UnaSheetDetent.height(5000)), _phone.height);
     });
 
     testWidgets('initialDetent picks where it opens', (tester) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(
-          detents: [SheetDetent.medium, SheetDetent.full],
-          initialDetent: SheetDetent.full,
+        builder: (context) => const UnaSheet(
+          detents: [UnaSheetDetent.medium, UnaSheetDetent.full],
+          initialDetent: UnaSheetDetent.full,
           child: Text('Content'),
         ),
       );
@@ -282,7 +284,7 @@ void main() {
         'page', (tester) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(child: SizedBox(height: 3000)),
+        builder: (context) => const UnaSheet(child: SizedBox(height: 3000)),
       );
       final rect = _surface(tester);
       expect(rect.top, greaterThan(30));
@@ -296,7 +298,7 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        const SingleChildScrollView(child: Sheet(child: Text('Lost'))),
+        const SingleChildScrollView(child: UnaSheet(child: Text('Lost'))),
       );
       final error = tester.takeException();
       expect(error, isFlutterError);
@@ -309,11 +311,11 @@ void main() {
       tester.view.viewPadding = const FakeViewPadding(top: 47, bottom: 34);
       await _open(
         tester,
-        builder: (context) => const Sheet(
-          style: SheetTheme(padding: EdgeInsets.zero),
+        builder: (context) => const UnaSheet(
+          style: UnaSheetTheme(padding: EdgeInsets.zero),
           showCloseButton: false,
           showDragHandle: false,
-          detents: [SheetDetent.medium, SheetDetent.full],
+          detents: [UnaSheetDetent.medium, UnaSheetDetent.full],
           scrollable: false,
           child: ColoredBox(
             key: ValueKey('content'),
@@ -332,7 +334,7 @@ void main() {
       // At half height the status bar is far away.
       expect(content.top, moreOrLessEquals(surface.top, epsilon: 1.5));
 
-      final sheet = tester.widget<Sheet>(find.byType(Sheet));
+      final sheet = tester.widget<UnaSheet>(find.byType(UnaSheet));
       expect(sheet.detents, hasLength(2));
       await tester.fling(
         find.byKey(const ValueKey('content')),
@@ -368,10 +370,10 @@ void main() {
           .setMockMethodCallHandler(SystemChannels.platform, null);
     });
 
-    Widget sheet(BuildContext context) => const Sheet(
-      style: SheetTheme(padding: EdgeInsets.zero),
+    Widget sheet(BuildContext context) => const UnaSheet(
+      style: UnaSheetTheme(padding: EdgeInsets.zero),
       showCloseButton: false,
-      detents: [SheetDetent.medium, SheetDetent.full],
+      detents: [UnaSheetDetent.medium, UnaSheetDetent.full],
       scrollable: false,
       // Opaque, so the sheet's own recognizer hears the drag.
       child: ColoredBox(
@@ -396,13 +398,13 @@ void main() {
       expect(calls, kIsWeb ? isEmpty : ['HapticFeedbackType.selectionClick']);
     });
 
-    testWidgets('ThemeData(haptics: false) keeps the detent silent', (
+    testWidgets('UnaThemeData(haptics: false) keeps the detent silent', (
       tester,
     ) async {
       await _open(
         tester,
         builder: sheet,
-        theme: ThemeData(haptics: false),
+        theme: UnaThemeData(haptics: false),
       );
       await tester.timedDrag(
         find.byKey(const ValueKey('content')),
@@ -420,8 +422,8 @@ void main() {
       await _open(
         tester,
         onResult: (value) => result = value,
-        builder: (context) => Sheet(
-          child: Button(
+        builder: (context) => UnaSheet(
+          child: UnaButton(
             onPressed: () => Navigator.of(context).pop('picked'),
             child: const Text('Pick'),
           ),
@@ -430,7 +432,7 @@ void main() {
       await tester.tap(find.text('Pick'));
       await tester.pumpAndSettle();
       expect(result, 'picked');
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('a tap on the barrier and Escape close a dismissible sheet', (
@@ -438,18 +440,18 @@ void main() {
     ) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(child: Text('Content')),
+        builder: (context) => const UnaSheet(child: Text('Content')),
       );
       await tester.tapAt(const Offset(200, 100));
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
 
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('dismissible: false keeps it through a barrier tap and a '
@@ -457,14 +459,14 @@ void main() {
       await _open(
         tester,
         dismissible: false,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           title: Text('Stay'),
           child: SizedBox(height: 200),
         ),
       );
       await tester.tapAt(const Offset(200, 100));
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
 
       // It gives a little under the finger and comes back.
       final resting = tester.getTopLeft(find.text('Stay')).dy;
@@ -479,7 +481,7 @@ void main() {
       expect(pulled, lessThan(resting + 120));
       await gesture.up();
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(tester.getTopLeft(find.text('Stay')).dy, resting);
     });
 
@@ -487,7 +489,7 @@ void main() {
         'for one', (tester) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(title: Text('Title')),
+        builder: (context) => const UnaSheet(title: Text('Title')),
       );
       expect(find.bySemanticsLabel('Close'), findsNothing);
 
@@ -495,7 +497,7 @@ void main() {
       await _open(
         tester,
         builder: (context) =>
-            const Sheet(title: Text('Title'), showCloseButton: true),
+            const UnaSheet(title: Text('Title'), showCloseButton: true),
       );
       final close = find.bySemanticsLabel('Close');
       expect(close, findsOneWidget);
@@ -503,13 +505,15 @@ void main() {
       expect(tester.getCenter(close).dx, greaterThan(_phone.width - 60));
       await tester.tap(close);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await _open(
         tester,
-        theme: ThemeData(sheetTheme: const SheetTheme(showCloseButton: true)),
-        builder: (context) => const Sheet(title: Text('Title')),
+        theme: UnaThemeData(
+          sheetTheme: const UnaSheetTheme(showCloseButton: true),
+        ),
+        builder: (context) => const UnaSheet(title: Text('Title')),
       );
       expect(find.bySemanticsLabel('Close'), findsOneWidget);
     });
@@ -537,10 +541,10 @@ void main() {
         ),
       );
       unawaited(
-        showSheet<void>(
+        showUnaSheet<void>(
           context: opener,
           builder: (context) =>
-              const Sheet(title: Text('Title'), showCloseButton: true),
+              const UnaSheet(title: Text('Title'), showCloseButton: true),
         ),
       );
       await tester.pumpAndSettle();
@@ -559,7 +563,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await _open(
         tester,
-        builder: (context) => const Sheet(title: Text('Share')),
+        builder: (context) => const UnaSheet(title: Text('Share')),
       );
       expect(
         tester.getSemantics(find.text('Share')),
@@ -569,7 +573,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await _open(
         tester,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           title: Text('Share'),
           semanticLabel: 'Share this post',
         ),
@@ -585,8 +589,8 @@ void main() {
     testWidgets('holds the focus and gives it back', (tester) async {
       await _open(
         tester,
-        builder: (context) => Sheet(
-          child: Button(onPressed: () {}, child: const Text('Inside')),
+        builder: (context) => UnaSheet(
+          child: UnaButton(onPressed: () {}, child: const Text('Inside')),
         ),
       );
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -594,36 +598,36 @@ void main() {
       final focused = FocusManager.instance.primaryFocus!.context!;
       expect(
         find.descendant(
-          of: find.byType(Sheet),
+          of: find.byType(UnaSheet),
           matching: find.byWidget(focused.widget),
         ),
         findsOneWidget,
       );
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('actions stack full width on a phone, first at the bottom, '
         'and sit in a row at the end on a desktop', (tester) async {
-      Widget sheet(BuildContext context) => Sheet(
+      Widget sheet(BuildContext context) => UnaSheet(
         title: const Text('Title'),
         actions: [
-          Button.outline(onPressed: () {}, child: const Text('Cancel')),
-          Button(onPressed: () {}, child: const Text('Save')),
+          UnaButton.outline(onPressed: () {}, child: const Text('Cancel')),
+          UnaButton(onPressed: () {}, child: const Text('Save')),
         ],
       );
       await _open(tester, builder: sheet);
-      var cancel = tester.getRect(find.widgetWithText(Button, 'Cancel'));
-      var save = tester.getRect(find.widgetWithText(Button, 'Save'));
+      var cancel = tester.getRect(find.widgetWithText(UnaButton, 'Cancel'));
+      var save = tester.getRect(find.widgetWithText(UnaButton, 'Save'));
       expect(cancel.width, save.width);
       expect(cancel.width, greaterThan(300));
       expect(cancel.top, greaterThan(save.bottom));
 
       await tester.pumpWidget(const SizedBox.shrink());
       await _open(tester, formFactor: FormFactor.desktop, builder: sheet);
-      cancel = tester.getRect(find.widgetWithText(Button, 'Cancel'));
-      save = tester.getRect(find.widgetWithText(Button, 'Save'));
+      cancel = tester.getRect(find.widgetWithText(UnaButton, 'Cancel'));
+      save = tester.getRect(find.widgetWithText(UnaButton, 'Save'));
       expect(cancel.top, save.top);
       expect(cancel.right, lessThan(save.left));
       expect(save.right, greaterThan(_surface(tester).right - 40));
@@ -633,14 +637,14 @@ void main() {
       await _open(
         tester,
         formFactor: FormFactor.desktop,
-        side: SheetSide.end,
-        builder: (context) => Sheet(
+        side: UnaSheetSide.end,
+        builder: (context) => UnaSheet(
           title: const Text('Title'),
-          actions: [Button(onPressed: () {}, child: const Text('Save'))],
+          actions: [UnaButton(onPressed: () {}, child: const Text('Save'))],
           child: const Text('Short'),
         ),
       );
-      final save = tester.getRect(find.widgetWithText(Button, 'Save'));
+      final save = tester.getRect(find.widgetWithText(UnaButton, 'Save'));
       expect(save.bottom, greaterThan(_desktop.height - 40));
     });
 
@@ -652,28 +656,28 @@ void main() {
           maxScaleFactor: 2,
           child: Builder(
             builder: (context) => _Opener(
-              onOpen: (context) => showSheet<void>(
+              onOpen: (context) => showUnaSheet<void>(
                 context: context,
                 builder: (context) => MediaQuery.withClampedTextScaling(
                   minScaleFactor: 2,
                   maxScaleFactor: 2,
-                  child: Sheet(
+                  child: UnaSheet(
                     title: const Text('A longer title than usual'),
                     description: const Text(
                       'A description that takes more than one line of the '
                       'sheet at this size.',
                     ),
                     actions: [
-                      Button.outline(
+                      UnaButton.outline(
                         onPressed: () {},
                         child: const Text('Cancel'),
                       ),
-                      Button(
+                      UnaButton(
                         onPressed: () {},
                         child: const Text('Save changes'),
                       ),
                     ],
-                    child: const TextField(placeholder: Text('Name')),
+                    child: const UnaTextField(placeholder: Text('Name')),
                   ),
                 ),
               ),
@@ -695,7 +699,7 @@ void main() {
       await _open(
         tester,
         settleAfter: false,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           title: Text('Title'),
           child: SizedBox(height: 200),
         ),
@@ -728,7 +732,7 @@ void main() {
         expect(leaving[i], greaterThanOrEqualTo(leaving[i - 1] - .01));
       }
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('sliding in, out and under a finger builds nothing', (
@@ -739,7 +743,7 @@ void main() {
       await _open(
         tester,
         settleAfter: false,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           title: const Text('Title'),
           child: Builder(
             builder: (context) {
@@ -750,7 +754,7 @@ void main() {
         ),
       );
       await tester.pump();
-      final element = tester.element(find.byType(Sheet));
+      final element = tester.element(find.byType(UnaSheet));
       // Anything under the sheet that is rebuilt would mark its element.
       void countDirty(Element e) {
         if (e.dirty) frames++;
@@ -788,7 +792,7 @@ void main() {
       await _open(
         tester,
         settleAfter: false,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           title: Text('Title'),
           child: SizedBox(height: 200),
         ),
@@ -799,7 +803,7 @@ void main() {
       final fade = tester.widget<FadeTransition>(
         find
             .descendant(
-              of: find.byType(Sheet),
+              of: find.byType(UnaSheet),
               matching: find.byType(FadeTransition),
             )
             .first,
@@ -813,9 +817,9 @@ void main() {
     testWidgets('with no motion it is there at once', (tester) async {
       await _open(
         tester,
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
         settleAfter: false,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           title: Text('Title'),
           child: SizedBox(height: 200),
         ),
@@ -829,7 +833,7 @@ void main() {
   });
 
   group('dragging', () {
-    Widget sheet(BuildContext context) => const Sheet(
+    Widget sheet(BuildContext context) => const UnaSheet(
       title: Text('Title'),
       child: SizedBox(height: 300),
     );
@@ -837,7 +841,7 @@ void main() {
     testWidgets('follows the finger, lightens the barrier, and comes back '
         'from a short pull', (tester) async {
       await _open(tester, builder: sheet);
-      final route = ModalRoute.of(tester.element(find.byType(Sheet)))!;
+      final route = ModalRoute.of(tester.element(find.byType(UnaSheet)))!;
       final resting = tester.getTopLeft(find.text('Title')).dy;
       final gesture = await tester.startGesture(
         tester.getCenter(find.text('Title')),
@@ -849,7 +853,7 @@ void main() {
       expect(route.animation!.value, lessThan(1));
       await gesture.up();
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(tester.getTopLeft(find.text('Title')).dy, resting);
       expect(route.animation!.value, 1);
     });
@@ -865,14 +869,14 @@ void main() {
       await tester.pump();
       await gesture.up();
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('a fling closes it from anywhere', (tester) async {
       await _open(tester, builder: sheet);
       await tester.fling(find.text('Title'), const Offset(0, 80), 1500);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('a fling over slow frames still closes it', (tester) async {
@@ -889,7 +893,7 @@ void main() {
       }
       await gesture.up(timeStamp: t + const Duration(milliseconds: 5));
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('a PopScope that refuses sends it back up', (tester) async {
@@ -897,13 +901,13 @@ void main() {
         tester,
         builder: (context) => const PopScope(
           canPop: false,
-          child: Sheet(title: Text('Title'), child: SizedBox(height: 300)),
+          child: UnaSheet(title: Text('Title'), child: SizedBox(height: 300)),
         ),
       );
       final resting = tester.getTopLeft(find.text('Title')).dy;
       await tester.fling(find.text('Title'), const Offset(0, 120), 1500);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(tester.getTopLeft(find.text('Title')).dy, resting);
     });
 
@@ -925,7 +929,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await _open(
         tester,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           draggable: true,
           title: Text('Title'),
           child: SizedBox(height: 300),
@@ -948,7 +952,7 @@ void main() {
     ) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           draggable: false,
           title: Text('Title'),
           child: SizedBox(height: 300),
@@ -958,32 +962,32 @@ void main() {
       final resting = tester.getTopLeft(find.text('Title')).dy;
       await tester.fling(find.text('Title'), const Offset(0, 200), 1500);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(tester.getTopLeft(find.text('Title')).dy, resting);
     });
 
     testWidgets('a side sheet is swiped back to its edge', (tester) async {
       await _open(
         tester,
-        side: SheetSide.left,
-        builder: (context) => const Sheet(title: Text('Title')),
+        side: UnaSheetSide.left,
+        builder: (context) => const UnaSheet(title: Text('Title')),
       );
       await tester.fling(find.text('Title'), const Offset(-80, 0), 1500);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
   });
 
   group('detents', () {
-    const detents = [SheetDetent.medium, SheetDetent.large];
+    const detents = [UnaSheetDetent.medium, UnaSheetDetent.large];
 
     testWidgets('a drag moves it to the nearest detent and reports it', (
       tester,
     ) async {
-      final changes = <SheetDetent>[];
+      final changes = <UnaSheetDetent>[];
       await _open(
         tester,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           detents: detents,
           onDetentChanged: changes.add,
           title: const Text('Title'),
@@ -1004,7 +1008,7 @@ void main() {
       await tester.pumpAndSettle();
       final large = _surface(tester).height;
       expect(large, greaterThan(_phone.height - 80));
-      expect(changes, [SheetDetent.large]);
+      expect(changes, [UnaSheetDetent.large]);
 
       // A little way down: it comes back.
       gesture = await tester.startGesture(
@@ -1016,30 +1020,30 @@ void main() {
       await gesture.up();
       await tester.pumpAndSettle();
       expect(_surface(tester).height, large);
-      expect(changes, [SheetDetent.large]);
+      expect(changes, [UnaSheetDetent.large]);
 
       // A fling down: one detent, not out.
       await tester.fling(find.text('Title'), const Offset(0, 60), 1500);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(_surface(tester).height, _phone.height / 2);
-      expect(changes, [SheetDetent.large, SheetDetent.medium]);
+      expect(changes, [UnaSheetDetent.large, UnaSheetDetent.medium]);
     });
 
     testWidgets('settles without overshooting and pumpAndSettle returns', (
       tester,
     ) async {
-      final controller = SheetController();
+      final controller = UnaSheetController();
       addTearDown(controller.dispose);
       await _open(
         tester,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           controller: controller,
           detents: detents,
           child: const Text('Content'),
         ),
       );
-      controller.animateTo(SheetDetent.large);
+      controller.animateTo(UnaSheetDetent.large);
       await tester.pump();
       final heights = <double>[];
       for (var i = 0; i < 40; i++) {
@@ -1055,26 +1059,26 @@ void main() {
       expect(heights.first, lessThan(large));
     });
 
-    testWidgets('SheetController moves, jumps, reports and closes', (
+    testWidgets('UnaSheetController moves, jumps, reports and closes', (
       tester,
     ) async {
-      final controller = SheetController();
+      final controller = UnaSheetController();
       addTearDown(controller.dispose);
       var notified = 0;
       controller.addListener(() => notified++);
       await _open(
         tester,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           controller: controller,
           detents: detents,
           child: const Text('Content'),
         ),
       );
       expect(controller.isAttached, isTrue);
-      expect(controller.detent, SheetDetent.medium);
+      expect(controller.detent, UnaSheetDetent.medium);
 
-      controller.animateTo(SheetDetent.large);
-      expect(controller.detent, SheetDetent.large);
+      controller.animateTo(UnaSheetDetent.large);
+      expect(controller.detent, UnaSheetDetent.large);
       expect(notified, 1);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
@@ -1086,14 +1090,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(_surface(tester).height, greaterThan(_phone.height - 80));
 
-      controller.jumpTo(SheetDetent.medium);
+      controller.jumpTo(UnaSheetDetent.medium);
       await tester.pump();
       expect(_surface(tester).height, _phone.height / 2);
       expect(notified, 2);
 
       controller.close();
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
       expect(controller.isAttached, isFalse);
     });
 
@@ -1102,7 +1106,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await _open(
         tester,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           detents: detents,
           child: Text('Content'),
         ),
@@ -1134,7 +1138,7 @@ void main() {
       // Down again does not close it: Escape does that.
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
 
       await tester.tap(grabber);
       await tester.pumpAndSettle();
@@ -1156,7 +1160,7 @@ void main() {
       await _open(
         tester,
         formFactor: FormFactor.desktop,
-        builder: (context) => const Sheet(
+        builder: (context) => const UnaSheet(
           detents: detents,
           child: Text('Content'),
         ),
@@ -1177,22 +1181,22 @@ void main() {
 
     testWidgets('a content detent beside others is measured while the sheet '
         'is elsewhere', (tester) async {
-      final controller = SheetController();
+      final controller = UnaSheetController();
       addTearDown(controller.dispose);
       await _open(
         tester,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           controller: controller,
-          detents: const [SheetDetent.content, SheetDetent.large],
-          initialDetent: SheetDetent.large,
+          detents: const [UnaSheetDetent.content, UnaSheetDetent.large],
+          initialDetent: UnaSheetDetent.large,
           showDragHandle: false,
           showCloseButton: false,
-          style: const SheetTheme(padding: EdgeInsets.zero),
+          style: const UnaSheetTheme(padding: EdgeInsets.zero),
           child: const SizedBox(height: 200),
         ),
       );
       expect(_surface(tester).height, greaterThan(_phone.height - 80));
-      controller.animateTo(SheetDetent.content);
+      controller.animateTo(UnaSheetDetent.content);
       await tester.pumpAndSettle();
       // The content and the sheet's hairline.
       expect(_surface(tester).height, moreOrLessEquals(202, epsilon: .5));
@@ -1200,34 +1204,34 @@ void main() {
 
     testWidgets('a change of detents keeps the sheet where it was if it '
         'can', (tester) async {
-      var list = const [SheetDetent.medium, SheetDetent.large];
+      var list = const [UnaSheetDetent.medium, UnaSheetDetent.large];
       late StateSetter rebuild;
       await _open(
         tester,
         builder: (context) => StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return Sheet(
+            return UnaSheet(
               detents: list,
-              initialDetent: SheetDetent.large,
+              initialDetent: UnaSheetDetent.large,
               child: const Text('Content'),
             );
           },
         ),
       );
       final large = _surface(tester).height;
-      rebuild(() => list = const [SheetDetent.large, SheetDetent.full]);
+      rebuild(() => list = const [UnaSheetDetent.large, UnaSheetDetent.full]);
       await tester.pumpAndSettle();
       expect(_surface(tester).height, large);
-      rebuild(() => list = const [SheetDetent.medium]);
+      rebuild(() => list = const [UnaSheetDetent.medium]);
       await tester.pumpAndSettle();
       expect(_surface(tester).height, _phone.height / 2);
     });
   });
 
   group('a list that drives the sheet', () {
-    Widget sheet(BuildContext context) => Sheet(
-      detents: const [SheetDetent.medium, SheetDetent.large],
+    Widget sheet(BuildContext context) => UnaSheet(
+      detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
       title: const Text('Rows'),
       builder: (context, controller) => _rows(controller),
     );
@@ -1263,9 +1267,9 @@ void main() {
         'sheet, then closes it', (tester) async {
       await _open(
         tester,
-        builder: (context) => Sheet(
-          detents: const [SheetDetent.medium, SheetDetent.large],
-          initialDetent: SheetDetent.large,
+        builder: (context) => UnaSheet(
+          detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
+          initialDetent: UnaSheetDetent.large,
           title: const Text('Rows'),
           builder: (context, controller) => _rows(controller),
         ),
@@ -1291,24 +1295,24 @@ void main() {
       expect(_surface(tester).height, lessThan(large - 100));
       await gesture.up();
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(_surface(tester).height, _phone.height / 2);
 
       // From the smallest detent a fling takes it away.
       await tester.fling(find.text('Row 1'), const Offset(0, 120), 1500);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
-    Future<SheetController> scrolledAtLarge(WidgetTester tester) async {
-      final controller = SheetController();
+    Future<UnaSheetController> scrolledAtLarge(WidgetTester tester) async {
+      final controller = UnaSheetController();
       addTearDown(controller.dispose);
       await _open(
         tester,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           controller: controller,
-          detents: const [SheetDetent.medium, SheetDetent.large],
-          initialDetent: SheetDetent.large,
+          detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
+          initialDetent: UnaSheetDetent.large,
           builder: (context, scroll) => _rows(scroll),
         ),
       );
@@ -1324,7 +1328,7 @@ void main() {
         'settles on a detent it is sent to', (tester) async {
       final controller = await scrolledAtLarge(tester);
       final scrolled = offset(tester);
-      controller.animateTo(SheetDetent.medium);
+      controller.animateTo(UnaSheetDetent.medium);
       await tester.pumpAndSettle();
       expect(_surface(tester).height, _phone.height / 2);
 
@@ -1347,7 +1351,7 @@ void main() {
     testWidgets('after a drag that only scrolled the list, a detent the '
         'controller chose follows a resize', (tester) async {
       final controller = await scrolledAtLarge(tester);
-      controller.animateTo(SheetDetent.medium);
+      controller.animateTo(UnaSheetDetent.medium);
       await tester.pumpAndSettle();
       expect(_surface(tester).height, _phone.height / 2);
 
@@ -1373,16 +1377,16 @@ void main() {
         'to close', (tester) async {
       await _open(
         tester,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           child: Column(
             children: [for (var i = 0; i < 40; i++) Text('Line $i')],
           ),
         ),
       );
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       await tester.fling(find.text('Line 3'), const Offset(0, 150), 1500);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('a list that ends the sheet runs under the home indicator', (
@@ -1411,7 +1415,7 @@ void main() {
         Positioned.fill(
           child: Align(
             alignment: Alignment.topCenter,
-            child: Button(onPressed: () {}, child: const Text('Behind')),
+            child: UnaButton(onPressed: () {}, child: const Text('Behind')),
           ),
         ),
         Positioned(left: 0, right: 0, bottom: 0, top: 0, child: sheet),
@@ -1428,14 +1432,14 @@ void main() {
           children: [
             Align(
               alignment: Alignment.topCenter,
-              child: Button(
+              child: UnaButton(
                 onPressed: () => pressed++,
                 child: const Text('Behind'),
               ),
             ),
             const Align(
               alignment: Alignment.bottomCenter,
-              child: Sheet(
+              child: UnaSheet(
                 title: Text('Now playing'),
                 child: SizedBox(height: 80),
               ),
@@ -1446,7 +1450,7 @@ void main() {
       );
       // The page's own route is the only one.
       expect(
-        Navigator.of(tester.element(find.byType(Sheet))).canPop(),
+        Navigator.of(tester.element(find.byType(UnaSheet))).canPop(),
         isFalse,
       );
       final rect = _surface(tester);
@@ -1471,8 +1475,8 @@ void main() {
             child: host(
               const Align(
                 alignment: Alignment.bottomCenter,
-                child: Sheet(
-                  detents: [SheetDetent.height(120), SheetDetent.medium],
+                child: UnaSheet(
+                  detents: [UnaSheetDetent.height(120), UnaSheetDetent.medium],
                   title: Text('Peek'),
                   child: Text('Content'),
                 ),
@@ -1493,7 +1497,7 @@ void main() {
       expect(_surface(tester).height, 120);
       await tester.fling(find.text('Peek'), const Offset(0, 100), 1500);
       await tester.pumpAndSettle();
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(_surface(tester).height, 120);
       expect(_surface(tester).bottom, _phone.height);
     });
@@ -1502,13 +1506,13 @@ void main() {
       tester,
     ) async {
       var closed = 0;
-      final controller = SheetController();
+      final controller = UnaSheetController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
         Align(
           alignment: Alignment.bottomCenter,
-          child: Sheet(
+          child: UnaSheet(
             controller: controller,
             onDismissed: () => closed++,
             showCloseButton: true,
@@ -1528,13 +1532,13 @@ void main() {
     ) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(
-          detents: [SheetDetent.full],
+        builder: (context) => const UnaSheet(
+          detents: [UnaSheetDetent.full],
           scrollable: false,
           showCloseButton: false,
           child: Align(
             alignment: Alignment.bottomCenter,
-            child: Sheet(key: ValueKey('inner'), title: Text('Inner')),
+            child: UnaSheet(key: ValueKey('inner'), title: Text('Inner')),
           ),
         ),
       );
@@ -1557,7 +1561,7 @@ void main() {
         StyleTokens.sharp,
       ]) {
         for (final brightness in Brightness.values) {
-          final theme = ThemeData(brightness: brightness, style: style);
+          final theme = UnaThemeData(brightness: brightness, style: style);
           final sheet = theme.sheetTheme;
           expect(sheet.backgroundColor, theme.colorScheme.background);
           expect(sheet.showCloseButton, isNull);
@@ -1573,13 +1577,13 @@ void main() {
     ) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(child: SizedBox(height: 100)),
+        builder: (context) => const UnaSheet(child: SizedBox(height: 100)),
       );
-      final theme = Theme.of(tester.element(find.byType(Sheet)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaSheet)));
       final clip = tester.widget<ClipRRect>(
         find
             .descendant(
-              of: find.byType(Sheet),
+              of: find.byType(UnaSheet),
               matching: find.byType(ClipRRect),
             )
             .first,
@@ -1591,24 +1595,26 @@ void main() {
       expect(radius.bottomRight, Radius.zero);
     });
 
-    testWidgets('SheetTheme and the widget override the look', (tester) async {
+    testWidgets('UnaSheetTheme and the widget override the look', (
+      tester,
+    ) async {
       await _open(
         tester,
-        theme: ThemeData(
-          sheetTheme: const SheetTheme(
+        theme: UnaThemeData(
+          sheetTheme: const UnaSheetTheme(
             backgroundColor: Color(0xff112233),
             showDragHandle: false,
-            side: SheetSide.top,
+            side: UnaSheetSide.top,
           ),
         ),
-        builder: (context) => const Sheet(child: SizedBox(height: 100)),
+        builder: (context) => const UnaSheet(child: SizedBox(height: 100)),
       );
       expect(_surface(tester).top, 0);
       expect(find.bySemanticsLabel('Resize'), findsNothing);
       final box = tester.widget<DecoratedBox>(
         find
             .descendant(
-              of: find.byType(Sheet),
+              of: find.byType(UnaSheet),
               matching: find.byType(DecoratedBox),
             )
             .first,
@@ -1621,15 +1627,17 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await _open(
         tester,
-        builder: (context) => const Sheet(
-          style: SheetTheme(borderRadius: BorderRadius.all(Radius.circular(3))),
+        builder: (context) => const UnaSheet(
+          style: UnaSheetTheme(
+            borderRadius: BorderRadius.all(Radius.circular(3)),
+          ),
           child: SizedBox(height: 100),
         ),
       );
       final clip = tester.widget<ClipRRect>(
         find
             .descendant(
-              of: find.byType(Sheet),
+              of: find.byType(UnaSheet),
               matching: find.byType(ClipRRect),
             )
             .first,
@@ -1642,10 +1650,10 @@ void main() {
         tester,
         (layout) => Align(
           alignment: Alignment.bottomCenter,
-          child: Sheet(
+          child: UnaSheet(
             title: const Text('Title'),
             description: const Text('Description'),
-            actions: [Button(onPressed: () {}, child: const Text('Done'))],
+            actions: [UnaButton(onPressed: () {}, child: const Text('Done'))],
             child: const Text('Content'),
           ),
         ),
@@ -1656,12 +1664,12 @@ void main() {
         'several detents', (tester) async {
       await _open(
         tester,
-        builder: (context) => const Sheet(child: Text('Content')),
+        builder: (context) => const UnaSheet(child: Text('Content')),
       );
       // One detent: something to drag, nothing to resize.
       expect(find.bySemanticsLabel('Resize'), findsNothing);
       expect(
-        tester.getSize(find.byType(Sheet)).height,
+        tester.getSize(find.byType(UnaSheet)).height,
         greaterThan(0),
       );
 
@@ -1669,8 +1677,8 @@ void main() {
       await _open(
         tester,
         formFactor: FormFactor.desktop,
-        builder: (context) => const Sheet(
-          detents: [SheetDetent.medium, SheetDetent.large],
+        builder: (context) => const UnaSheet(
+          detents: [UnaSheetDetent.medium, UnaSheetDetent.large],
           child: Text('Content'),
         ),
       );
@@ -1678,18 +1686,18 @@ void main() {
     });
   });
 
-  test('SheetDetent compares by value', () {
+  test('UnaSheetDetent compares by value', () {
     // Through a variable: written out, the analyzer asks for the constant.
-    SheetDetent fraction(double value) => SheetDetent.fraction(value);
-    expect(fraction(.5), SheetDetent.medium);
-    expect(fraction(1), SheetDetent.full);
-    expect(fraction(.5).hashCode, SheetDetent.medium.hashCode);
-    expect(const SheetDetent.height(100), const SheetDetent.height(100));
+    UnaSheetDetent fraction(double value) => UnaSheetDetent.fraction(value);
+    expect(fraction(.5), UnaSheetDetent.medium);
+    expect(fraction(1), UnaSheetDetent.full);
+    expect(fraction(.5).hashCode, UnaSheetDetent.medium.hashCode);
+    expect(const UnaSheetDetent.height(100), const UnaSheetDetent.height(100));
     expect(
-      const SheetDetent.height(100),
-      isNot(const SheetDetent.height(101)),
+      const UnaSheetDetent.height(100),
+      isNot(const UnaSheetDetent.height(101)),
     );
-    expect(SheetDetent.content, isNot(SheetDetent.large));
-    expect('${SheetDetent.large}', 'SheetDetent.large');
+    expect(UnaSheetDetent.content, isNot(UnaSheetDetent.large));
+    expect('${UnaSheetDetent.large}', 'UnaSheetDetent.large');
   });
 }

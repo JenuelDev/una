@@ -495,7 +495,7 @@ class _PortalState extends State<Portal> {
   /// its anchor puts it is left there, edge or not — a menu under a
   /// trigger at the edge of the screen stays in line with the trigger.
   double get _screenMargin =>
-      Theme.maybeOf(context)?.layoutTheme.gap(GapSize.sm) ?? 8;
+      UnaTheme.maybeOf(context)?.layoutTheme.gap(GapSize.sm) ?? 8;
 
   void _calculatePosition() {
     // Only auto-position when the overlay is visible.
@@ -779,7 +779,7 @@ class _PortalState extends State<Portal> {
         overlayChildBuilder: (context) {
           // Built under the anchor, but not part of it: a menu opened from
           // a button in a bar does not take the bar's look for its buttons,
-          // and the text of a popover is not part of a `SelectionArea`
+          // and the text of a popover is not part of a `UnaSelectionArea`
           // around the page — the long press that opens a hover card, or a
           // Select All, would otherwise paint the selection over it. Nor
           // is a field in it the form field the anchor is in.

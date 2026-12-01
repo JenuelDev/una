@@ -9,10 +9,10 @@ part of 'table.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TableTheme {
+mixin _$UnaTableTheme {
   bool get canMerge => true;
 
-  static TableTheme? lerp(TableTheme? a, TableTheme? b, double t) {
+  static UnaTableTheme? lerp(UnaTableTheme? a, UnaTableTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$TableTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TableTheme(
+    return UnaTableTheme(
       diagonalDragBehavior: t < 0.5
           ? a.diagonalDragBehavior
           : b.diagonalDragBehavior,
@@ -48,7 +48,7 @@ mixin _$TableTheme {
     );
   }
 
-  TableTheme copyWith({
+  UnaTableTheme copyWith({
     DiagonalDragBehavior? diagonalDragBehavior,
     DragStartBehavior? dragStartBehavior,
     ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior,
@@ -65,9 +65,9 @@ mixin _$TableTheme {
     Color? footerColor,
     Color? footerHoverColor,
   }) {
-    final _this = (this as TableTheme);
+    final _this = (this as UnaTableTheme);
 
-    return TableTheme(
+    return UnaTableTheme(
       diagonalDragBehavior: diagonalDragBehavior ?? _this.diagonalDragBehavior,
       dragStartBehavior: dragStartBehavior ?? _this.dragStartBehavior,
       keyboardDismissBehavior:
@@ -87,8 +87,8 @@ mixin _$TableTheme {
     );
   }
 
-  TableTheme merge(TableTheme? other) {
-    final _this = (this as TableTheme);
+  UnaTableTheme merge(UnaTableTheme? other) {
+    final _this = (this as UnaTableTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -131,8 +131,8 @@ mixin _$TableTheme {
       return false;
     }
 
-    final _this = (this as TableTheme);
-    final _other = (other as TableTheme);
+    final _this = (this as UnaTableTheme);
+    final _other = (other as UnaTableTheme);
 
     return _other.diagonalDragBehavior == _this.diagonalDragBehavior &&
         _other.dragStartBehavior == _this.dragStartBehavior &&
@@ -153,7 +153,7 @@ mixin _$TableTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TableTheme);
+    final _this = (this as UnaTableTheme);
 
     return Object.hash(
       runtimeType,

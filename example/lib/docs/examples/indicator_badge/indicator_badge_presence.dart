@@ -8,16 +8,16 @@ class IndicatorBadgePresenceExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
 
     Widget person(String photo, String initial, {required Color color}) {
-      return IndicatorBadge(
+      return UnaIndicatorBadge(
         alignment: AlignmentDirectional.bottomEnd,
         overhang: 0,
         size: 12,
         color: color,
         ringColor: scheme.background,
-        child: Avatar(
+        child: UnaAvatar(
           photo,
           size: const Size.square(48),
           fallback: Text(initial),

@@ -1,6 +1,6 @@
 # Search Field
 
-A text field for a search, with a magnifier, a clear button while it has text and the keyboard's search action, at the metrics of `TextField`. For suggestions under the field see `Autocomplete`; for a full-screen search, `showSearch`.
+A text field for a search, with a magnifier, a clear button while it has text and the keyboard's search action, at the metrics of `UnaTextField`. For suggestions under the field see `UnaAutocomplete`; for a full-screen search, `showUnaSearch`.
 
 ## Default
 
@@ -25,7 +25,7 @@ class _SearchFieldBasicExampleState extends State<SearchFieldBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final matches = [
       for (final fruit in fruits)
         if (fruit.toLowerCase().contains(query.toLowerCase())) fruit,
@@ -38,7 +38,7 @@ class _SearchFieldBasicExampleState extends State<SearchFieldBasicExample> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // The clear button and Escape both empty the field.
-          SearchField(
+          UnaSearchField(
             placeholder: const Text('Search fruit'),
             onChanged: (value) => setState(() => query = value),
           ),
@@ -56,7 +56,7 @@ class _SearchFieldBasicExampleState extends State<SearchFieldBasicExample> {
 
 ## With a shortcut hint
 
-`trailing` takes a hint or an action. `SearchField.shortcutLabel` names the platform's search chord.
+`trailing` takes a hint or an action. `UnaSearchField.shortcutLabel` names the platform's search chord.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -69,10 +69,10 @@ class SearchFieldShortcutExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: SearchField(
+      child: UnaSearchField(
         // ⌘K on an Apple platform, Ctrl K elsewhere. Listen for the chord
-        // with `SearchField.isSearchShortcut` where the app wants it.
-        trailing: Kbd(SearchField.shortcutLabel),
+        // with `UnaSearchField.isSearchShortcut` where the app wants it.
+        trailing: UnaKbd(UnaSearchField.shortcutLabel),
       ),
     );
   }
@@ -127,7 +127,7 @@ class _SearchFieldLoadingExampleState extends State<SearchFieldLoadingExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
@@ -135,7 +135,7 @@ class _SearchFieldLoadingExampleState extends State<SearchFieldLoadingExample> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SearchField(
+          UnaSearchField(
             // The magnifier is a spinner while results are on their way.
             loading: request != null,
             onChanged: search,
@@ -166,7 +166,7 @@ class SearchFieldCancelExample extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 360),
       // The phone pattern: focus the field and "Cancel" slides in beside
       // it. It clears the field and puts the keyboard away.
-      child: const SearchField(
+      child: const UnaSearchField(
         placeholder: Text('Search messages'),
         showCancel: true,
       ),

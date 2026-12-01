@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/components/select.dart';
-import 'package:una/una.dart' hide Scaffold;
+import 'package:una/una.dart';
 
 void main() {
   // Helper method to create a test widget wrapped in UnaApp and Scaffold
@@ -17,7 +17,7 @@ void main() {
     testWidgets('Select matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Select<String>(
+          UnaSelect<String>(
             onChanged: (_) {},
             placeholder: const Text('Select a fruit'),
             options: [
@@ -28,7 +28,7 @@ void main() {
                 ),
               ),
               ...['apple', 'banana', 'watermelon'].map(
-                (fruit) => SelectOption(
+                (fruit) => UnaSelectOption(
                   value: fruit,
                   child: Text(fruit),
                 ),
@@ -40,7 +40,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Select<String>),
+        find.byType(UnaSelect<String>),
         matchesGoldenFile('goldens/select.png'),
       );
     });
@@ -52,16 +52,16 @@ void main() {
         await tester.pumpWidget(
           createTestWidget(
             multiple
-                ? const Select<String>.multiple(
+                ? const UnaSelect<String>.multiple(
                     placeholder: Text('Fruit'),
                     options: [
-                      SelectOption(value: 'apple', child: Text('Apple')),
+                      UnaSelectOption(value: 'apple', child: Text('Apple')),
                     ],
                   )
-                : const Select<String>(
+                : const UnaSelect<String>(
                     placeholder: Text('Fruit'),
                     options: [
-                      SelectOption(value: 'apple', child: Text('Apple')),
+                      UnaSelectOption(value: 'apple', child: Text('Apple')),
                     ],
                   ),
           ),
@@ -76,10 +76,12 @@ void main() {
       var tapped = 0;
       await tester.pumpWidget(
         createTestWidget(
-          Select<String>(
+          UnaSelect<String>(
             placeholder: const Text('Fruit'),
             onTap: () => tapped++,
-            options: const [SelectOption(value: 'apple', child: Text('Apple'))],
+            options: const [
+              UnaSelectOption(value: 'apple', child: Text('Apple')),
+            ],
           ),
         ),
       );
@@ -89,10 +91,12 @@ void main() {
     });
   });
 
-  group('SelectMultipleFormField', () {
-    /// Returns an iterable of [SelectOption] widgets for the given [fruits].
+  group('UnaSelectMultipleFormField', () {
+    /// Returns an iterable of [UnaSelectOption] widgets for the given [fruits].
     Iterable<Widget> fruitOptions(List<String> fruits) {
-      return fruits.map((f) => SelectOption<String>(value: f, child: Text(f)));
+      return fruits.map(
+        (f) => UnaSelectOption<String>(value: f, child: Text(f)),
+      );
     }
 
     testWidgets('onChanged fires on the first selection', (tester) async {
@@ -100,7 +104,7 @@ void main() {
 
       await tester.pumpWidget(
         createTestWidget(
-          SelectMultipleFormField<String>(
+          UnaSelectMultipleFormField<String>(
             onChanged: changes.add,
             placeholder: const Text('Select fruits'),
             selectedOptionsBuilder: (context, values) =>
@@ -112,7 +116,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final selectState = tester.state<SelectState<String>>(
-        find.byType(Select<String>),
+        find.byType(UnaSelect<String>),
       );
 
       selectState.select('apple');
@@ -129,7 +133,7 @@ void main() {
 
         await tester.pumpWidget(
           createTestWidget(
-            SelectMultipleFormField<String>(
+            UnaSelectMultipleFormField<String>(
               onChanged: changes.add,
               placeholder: const Text('Select fruits'),
               selectedOptionsBuilder: (context, values) =>
@@ -141,7 +145,7 @@ void main() {
         await tester.pumpAndSettle();
 
         final selectState = tester.state<SelectState<String>>(
-          find.byType(Select<String>),
+          find.byType(UnaSelect<String>),
         );
 
         selectState.select('apple');
@@ -168,7 +172,7 @@ void main() {
 
       await tester.pumpWidget(
         createTestWidget(
-          SelectMultipleFormField<String>(
+          UnaSelectMultipleFormField<String>(
             onChanged: changes.add,
             placeholder: const Text('Select fruits'),
             selectedOptionsBuilder: (context, values) =>
@@ -180,7 +184,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final selectState = tester.state<SelectState<String>>(
-        find.byType(Select<String>),
+        find.byType(UnaSelect<String>),
       );
 
       selectState.select('apple');
@@ -207,7 +211,7 @@ void main() {
           createTestWidget(
             UnaForm(
               key: formKey,
-              child: SelectMultipleFormField<String>(
+              child: UnaSelectMultipleFormField<String>(
                 id: 'fruits',
                 placeholder: const Text('Select fruits'),
                 selectedOptionsBuilder: (context, values) =>
@@ -220,7 +224,7 @@ void main() {
         await tester.pumpAndSettle();
 
         final selectState = tester.state<SelectState<String>>(
-          find.byType(Select<String>),
+          find.byType(UnaSelect<String>),
         );
 
         selectState.select('apple');

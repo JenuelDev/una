@@ -19,8 +19,8 @@ import 'package:una/src/utils/pop_in.dart';
 import 'package:una/src/utils/separated_iterable.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
 
-/// Variants available for the [Button] widget.
-enum ButtonVariant {
+/// Variants available for the [UnaButton] widget.
+enum UnaButtonVariant {
   /// Filled with the primary colour. The default.
   primary,
 
@@ -45,21 +45,21 @@ enum ButtonVariant {
   ///
   /// It is Liquid Glass wherever the app draws Liquid Glass (iOS and
   /// macOS by default, see `LiquidGlassTheme.mode` and
-  /// `GlassTheme.liquidGlass`), and una's frosted glass elsewhere: a blur
+  /// `UnaGlassTheme.liquidGlass`), and una's frosted glass elsewhere: a blur
   /// of what is behind, the glass tint and a hairline. Each is a backdrop
   /// filter, so it is for a few buttons over a picture, not for every row
   /// of a list.
   glass,
 }
 
-/// Size options available for the [Button] widget.
+/// Size options available for the [UnaButton] widget.
 ///
 /// Maps onto shadcn/ui's `size` prop: [regular] is `default`, plus `sm` and
-/// `lg`. An `IconButton` takes the same three and reads them as the square
+/// `lg`. A `UnaIconButton` takes the same three and reads them as the square
 /// sizes, shadcn's `icon`, `icon-sm` and `icon-lg`.
 ///
-/// The concrete metrics for each size come from `ButtonSizesTheme`.
-enum ButtonSize {
+/// The concrete metrics for each size come from `UnaButtonSizesTheme`.
+enum UnaButtonSize {
   /// The default size, shadcn's `default`.
   regular,
 
@@ -74,7 +74,7 @@ enum ButtonSize {
 /// does something when pressed.
 ///
 /// ```dart
-/// Button(
+/// UnaButton(
 ///   onPressed: _save,
 ///   leading: const PhosphorIcon(PhosphorIconsRegular.floppyDisk),
 ///   child: const Text('Save'),
@@ -83,19 +83,19 @@ enum ButtonSize {
 ///
 /// It comes in seven variants — primary, secondary, outline, ghost,
 /// destructive, link and glass — and three sizes. Pass [variant], or use
-/// the named constructors ([Button.outline], [Button.ghost], …), which are
-/// shortcuts for it. A button that holds only an icon is an `IconButton`.
+/// the named constructors ([UnaButton.outline], [UnaButton.ghost], …), which
+/// are shortcuts for it. A button that holds only an icon is a `UnaIconButton`.
 ///
-/// Over a photograph, use [Button.glass]: Liquid Glass on Apple platforms,
+/// Over a photograph, use [UnaButton.glass]: Liquid Glass on Apple platforms,
 /// una's frosted glass elsewhere.
 ///
-/// How it looks comes from the variant's `ButtonTheme` in the theme. To
-/// change one button, pass a [style]: a `ButtonTheme` that is merged over
+/// How it looks comes from the variant's `UnaButtonTheme` in the theme. To
+/// change one button, pass a [style]: a `UnaButtonTheme` that is merged over
 /// the variant's, so it only says what is different.
 ///
 /// ```dart
-/// Button.outline(
-///   style: ButtonTheme(
+/// UnaButton.outline(
+///   style: UnaButtonTheme(
 ///     decoration: theme.buttonDecoration(radius: theme.radii.full),
 ///     padding: const EdgeInsets.symmetric(horizontal: 20),
 ///   ),
@@ -109,11 +109,11 @@ enum ButtonSize {
 /// from `Pressable`, as for every other control. For a gesture a button has
 /// no callback for — a double tap, a secondary tap, the moment a press
 /// starts — wrap it in a `UnaGestureDetector`.
-class Button extends StatefulWidget {
+class UnaButton extends StatefulWidget {
   /// Creates a button: the primary variant unless [variant] says otherwise
-  /// or, in an `AppBar` or `SliverAppBar`, the variant the bar gives the
+  /// or, in a `UnaAppBar` or `UnaSliverAppBar`, the variant the bar gives the
   /// buttons in it.
-  const Button({
+  const UnaButton({
     super.key,
     this.variant,
     this.child,
@@ -137,7 +137,7 @@ class Button extends StatefulWidget {
 
   /// Creates a destructive variant button widget, typically for warning or
   /// error actions.
-  const Button.destructive({
+  const UnaButton.destructive({
     super.key,
     this.child,
     this.leading,
@@ -156,11 +156,11 @@ class Button extends StatefulWidget {
     this.mouseCursor,
     this.semanticLabel,
     this.style,
-  }) : variant = ButtonVariant.destructive;
+  }) : variant = UnaButtonVariant.destructive;
 
   /// Creates an outline variant button widget, typically with a bordered
   /// appearance.
-  const Button.outline({
+  const UnaButton.outline({
     super.key,
     this.child,
     this.leading,
@@ -179,11 +179,11 @@ class Button extends StatefulWidget {
     this.mouseCursor,
     this.semanticLabel,
     this.style,
-  }) : variant = ButtonVariant.outline;
+  }) : variant = UnaButtonVariant.outline;
 
   /// Creates a secondary variant button widget, typically for less prominent
   /// actions.
-  const Button.secondary({
+  const UnaButton.secondary({
     super.key,
     this.child,
     this.leading,
@@ -202,10 +202,10 @@ class Button extends StatefulWidget {
     this.mouseCursor,
     this.semanticLabel,
     this.style,
-  }) : variant = ButtonVariant.secondary;
+  }) : variant = UnaButtonVariant.secondary;
 
   /// Creates a ghost variant button widget, typically with minimal styling.
-  const Button.ghost({
+  const UnaButton.ghost({
     super.key,
     this.child,
     this.leading,
@@ -224,10 +224,10 @@ class Button extends StatefulWidget {
     this.mouseCursor,
     this.semanticLabel,
     this.style,
-  }) : variant = ButtonVariant.ghost;
+  }) : variant = UnaButtonVariant.ghost;
 
   /// Creates a link variant button widget, styled like a hyperlink.
-  const Button.link({
+  const UnaButton.link({
     super.key,
     required this.child,
     this.leading,
@@ -246,12 +246,12 @@ class Button extends StatefulWidget {
     this.mouseCursor,
     this.semanticLabel,
     this.style,
-  }) : variant = ButtonVariant.link;
+  }) : variant = UnaButtonVariant.link;
 
   /// Creates a button on a round piece of glass: Liquid Glass where the
   /// app draws it, frosted glass elsewhere. For a button over a picture.
-  /// See [ButtonVariant.glass].
-  const Button.glass({
+  /// See [UnaButtonVariant.glass].
+  const UnaButton.glass({
     super.key,
     this.child,
     this.leading,
@@ -270,9 +270,9 @@ class Button extends StatefulWidget {
     this.mouseCursor,
     this.semanticLabel,
     this.style,
-  }) : variant = ButtonVariant.glass;
+  }) : variant = UnaButtonVariant.glass;
 
-  /// {@template Button.onPressed}
+  /// {@template UnaButton.onPressed}
   /// Called when the button is tapped, or activated from the keyboard with
   /// Enter or Space while it has the focus.
   ///
@@ -282,66 +282,66 @@ class Button extends StatefulWidget {
   /// {@endtemplate}
   final VoidCallback? onPressed;
 
-  /// {@template Button.onLongPress}
+  /// {@template UnaButton.onLongPress}
   /// Called when the button is held.
   /// {@endtemplate}
   final VoidCallback? onLongPress;
 
-  /// {@template Button.leading}
+  /// {@template UnaButton.leading}
   /// The widget before the [child], usually an icon. It takes the button's
   /// icon size and foreground colour.
   /// {@endtemplate}
   final Widget? leading;
 
-  /// {@template Button.child}
+  /// {@template UnaButton.child}
   /// The label, usually a [Text]. It takes the button's text style and
   /// foreground colour, and is centred.
   /// {@endtemplate}
   final Widget? child;
 
-  /// {@template Button.trailing}
+  /// {@template UnaButton.trailing}
   /// The widget after the [child], usually an icon. It takes the button's
   /// icon size and foreground colour.
   /// {@endtemplate}
   final Widget? trailing;
 
-  /// {@template Button.variant}
+  /// {@template UnaButton.variant}
   /// Which of the theme's button looks this is. The named constructors set
   /// it.
   ///
-  /// Null is primary, except in the leading, title and action slots of an
-  /// `AppBar` or `SliverAppBar`, where the bar picks the look for what it
+  /// Null is primary, except in the leading, title and action slots of a
+  /// `UnaAppBar` or `UnaSliverAppBar`, where the bar picks the look for what it
   /// is drawn on: ghost on its own surface and on a capsule of Liquid Glass,
-  /// outline over a `SliverAppBar.background` picture. Name a variant to
+  /// outline over a `UnaSliverAppBar.background` picture. Name a variant to
   /// keep it everywhere.
   /// {@endtemplate}
-  final ButtonVariant? variant;
+  final UnaButtonVariant? variant;
 
-  /// {@template Button.size}
+  /// {@template UnaButton.size}
   /// The size: its height, padding and icon size come from the theme's
-  /// `ButtonSizesTheme`. Defaults to the variant theme's, which is
-  /// [ButtonSize.regular] unless a theme says otherwise.
+  /// `UnaButtonSizesTheme`. Defaults to the variant theme's, which is
+  /// [UnaButtonSize.regular] unless a theme says otherwise.
   /// {@endtemplate}
-  final ButtonSize? size;
+  final UnaButtonSize? size;
 
-  /// {@template Button.mouseCursor}
+  /// {@template UnaButton.mouseCursor}
   /// The cursor over the enabled button. Defaults to the variant theme's,
   /// which is [SystemMouseCursors.click] unless a theme says otherwise.
   /// {@endtemplate}
   final MouseCursor? mouseCursor;
 
-  /// {@template Button.autofocus}
+  /// {@template UnaButton.autofocus}
   /// Whether the button takes the focus when it is first built, if nothing
   /// else has it.
   /// {@endtemplate}
   final bool autofocus;
 
-  /// {@template Button.focusNode}
+  /// {@template UnaButton.focusNode}
   /// The focus node to use; one is created when null.
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template Button.enabled}
+  /// {@template UnaButton.enabled}
   /// Whether the button responds. A disabled button is dimmed by the
   /// theme's `disabledOpacity`, takes no focus and ignores presses. A button
   /// with no [onPressed] or [onLongPress] that is not [loading] is disabled
@@ -349,7 +349,7 @@ class Button extends StatefulWidget {
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template Button.loading}
+  /// {@template UnaButton.loading}
   /// Whether the button's action is in progress.
   ///
   /// A loading button shows a spinner and keeps its size. It ignores
@@ -362,7 +362,7 @@ class Button extends StatefulWidget {
   /// as wide as it was.
   ///
   /// ```dart
-  /// Button(
+  /// UnaButton(
   ///   loading: _saving,
   ///   onPressed: _save,
   ///   child: const Text('Save'),
@@ -370,7 +370,7 @@ class Button extends StatefulWidget {
   /// ```
   final bool loading;
 
-  /// {@template Button.statesController}
+  /// {@template UnaButton.statesController}
   /// Holds the button's interaction states ([WidgetState.hovered],
   /// [WidgetState.pressed], [WidgetState.focused] and
   /// [WidgetState.disabled]) for whoever else wants to follow them.
@@ -382,67 +382,73 @@ class Button extends StatefulWidget {
   /// {@endtemplate}
   final WidgetStatesController? statesController;
 
-  /// {@template Button.onHover}
+  /// {@template UnaButton.onHover}
   /// Called when a mouse pointer enters or leaves the enabled button.
   /// {@endtemplate}
   final ValueChanged<bool>? onHover;
 
-  /// {@template Button.onFocusChange}
+  /// {@template UnaButton.onFocusChange}
   /// Called when the button gains or loses the focus.
   /// {@endtemplate}
   final ValueChanged<bool>? onFocusChange;
 
-  /// {@template Button.expands}
-  /// Whether the [Button.child] takes all the room the button has, pushing
-  /// [Button.leading] and [Button.trailing] to its ends. Defaults to the
+  /// {@template UnaButton.expands}
+  /// Whether the [UnaButton.child] takes all the room the button has, pushing
+  /// [UnaButton.leading] and [UnaButton.trailing] to its ends. Defaults to the
   /// variant theme's, which is false.
   /// {@endtemplate}
   final bool? expands;
 
-  /// {@template Button.semanticLabel}
+  /// {@template UnaButton.semanticLabel}
   /// What assistive technology reads for the button, in place of its
   /// content. A button with a text label does not need one.
   /// {@endtemplate}
   final String? semanticLabel;
 
-  /// {@template Button.style}
+  /// {@template UnaButton.style}
   /// Overrides of the variant's look for this one button: colours, padding,
   /// decoration, sizes, text style, press response.
   ///
-  /// It is merged over the variant's `ButtonTheme` from the theme, so only
+  /// It is merged over the variant's `UnaButtonTheme` from the theme, so only
   /// the fields that are set change anything, and a
-  /// `ButtonTheme.decoration` is merged into the variant's rather than
+  /// `UnaButtonTheme.decoration` is merged into the variant's rather than
   /// replacing it. Build it from the theme, outside `build` where it does
   /// not depend on anything that changes.
   /// {@endtemplate}
-  final ButtonTheme? style;
+  final UnaButtonTheme? style;
 
   /// The theme a button of [variant] starts from under [context]: the one
   /// its [style] is merged over.
-  static ButtonTheme themeOf(BuildContext context, ButtonVariant variant) {
-    return variantTheme(Theme.of(context), variant);
+  static UnaButtonTheme themeOf(
+    BuildContext context,
+    UnaButtonVariant variant,
+  ) {
+    return variantTheme(UnaTheme.of(context), variant);
   }
 
   /// The theme a button of [variant] starts from under [theme]: the
-  /// variant's `ButtonTheme`, which [themeOf] reads from the context.
+  /// variant's `UnaButtonTheme`, which [themeOf] reads from the context.
   @internal
-  static ButtonTheme variantTheme(ThemeData theme, ButtonVariant variant) {
+  static UnaButtonTheme variantTheme(
+    UnaThemeData theme,
+    UnaButtonVariant variant,
+  ) {
     return switch (variant) {
-      ButtonVariant.primary => theme.primaryButtonTheme,
-      ButtonVariant.destructive => theme.destructiveButtonTheme,
-      ButtonVariant.secondary => theme.secondaryButtonTheme,
-      ButtonVariant.ghost => theme.ghostButtonTheme,
-      ButtonVariant.outline => theme.outlineButtonTheme,
-      ButtonVariant.link => theme.linkButtonTheme,
-      ButtonVariant.glass => theme.glassButtonTheme,
+      UnaButtonVariant.primary => theme.primaryButtonTheme,
+      UnaButtonVariant.destructive => theme.destructiveButtonTheme,
+      UnaButtonVariant.secondary => theme.secondaryButtonTheme,
+      UnaButtonVariant.ghost => theme.ghostButtonTheme,
+      UnaButtonVariant.outline => theme.outlineButtonTheme,
+      UnaButtonVariant.link => theme.linkButtonTheme,
+      UnaButtonVariant.glass => theme.glassButtonTheme,
     };
   }
 
   @override
-  State<Button> createState() => _ButtonState();
+  State<UnaButton> createState() => _ButtonState();
 }
 
-class _ButtonState extends State<Button> {
+class _ButtonState extends State<UnaButton> {
   /// Whether the button has been built in its loading state. From then on
   /// the label keeps the wrapper the spinner is swapped in under, so it is
   /// not re-parented — and its state lost — each time loading ends.
@@ -451,26 +457,29 @@ class _ButtonState extends State<Button> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final iconTheme = IconTheme.of(context);
     final variant = BarButtonScope.variantOf(context, widget.variant);
-    final style = Button.variantTheme(
+    final style = UnaButton.variantTheme(
       theme,
       variant,
     ).merge(BarButtonScope.styleOf(context, widget.style, variant: variant));
-    final glass = variant == ButtonVariant.glass;
+    final glass = variant == UnaButtonVariant.glass;
 
     final sizes = style.sizesTheme;
-    final sizeTheme = switch (widget.size ?? style.size ?? ButtonSize.regular) {
-      ButtonSize.regular => sizes?.regular ?? theme.buttonSizesTheme.regular!,
-      ButtonSize.sm => sizes?.sm ?? theme.buttonSizesTheme.sm!,
-      ButtonSize.lg => sizes?.lg ?? theme.buttonSizesTheme.lg!,
+    final sizeTheme = switch (widget.size ??
+        style.size ??
+        UnaButtonSize.regular) {
+      UnaButtonSize.regular =>
+        sizes?.regular ?? theme.buttonSizesTheme.regular!,
+      UnaButtonSize.sm => sizes?.sm ?? theme.buttonSizesTheme.sm!,
+      UnaButtonSize.lg => sizes?.lg ?? theme.buttonSizesTheme.lg!,
     };
 
     var decoration = style.decoration ?? const UnaDecoration();
-    // In a `ButtonGroup` the corners and the edge towards a neighbour are
+    // In a `UnaButtonGroup` the corners and the edge towards a neighbour are
     // the group's to decide.
-    final group = ButtonGroupScope.maybeOf(context);
+    final group = UnaButtonGroupScope.maybeOf(context);
     if (group != null) {
       decoration = group.join(
         decoration,
@@ -762,7 +771,7 @@ class _GlassUnder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!glass) return child;
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final radius = borderRadius.topLeft.x;
     // Liquid Glass is the package's own, as it draws it. Frosted glass is
     // una's, to see through: what is behind blurred and saturated as the
@@ -787,7 +796,7 @@ class _GlassUnder extends StatelessWidget {
                   interactive: true,
                   child: const SizedBox.expand(),
                 )
-              : Glass(
+              : UnaGlass(
                   color: tint,
                   blur: glassTheme.blur,
                   saturation: glassTheme.saturation,
@@ -890,7 +899,7 @@ class _LoadingSwapState extends State<_LoadingSwap> {
             child: PopIn(
               visible: _loading,
               child: ExcludeSemantics(
-                child: Spinner(size: widget.spinnerSize),
+                child: UnaSpinner(size: widget.spinnerSize),
               ),
             ),
           ),

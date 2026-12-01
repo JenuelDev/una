@@ -1,17 +1,17 @@
-// The theme for an individual size of Button.
+// The theme for an individual size of UnaButton.
 import 'package:flutter/widgets.dart';
 import 'package:theme_extensions_builder_annotation/theme_extensions_builder_annotation.dart';
 
 part 'button_sizes.g.theme.dart';
 
-/// {@template ButtonSizeTheme}
-/// The metrics of one `Button` size: its height, padding and icon size.
+/// {@template UnaButtonSizeTheme}
+/// The metrics of one `UnaButton` size: its height, padding and icon size.
 /// {@endtemplate}
 @themeGen
 @immutable
-class ButtonSizeTheme with _$ButtonSizeTheme {
-  /// {@macro ButtonSizeTheme}
-  const ButtonSizeTheme({
+class UnaButtonSizeTheme with _$UnaButtonSizeTheme {
+  /// {@macro UnaButtonSizeTheme}
+  const UnaButtonSizeTheme({
     bool canMerge = true,
     required this.height,
     required this.padding,
@@ -43,23 +43,23 @@ class ButtonSizeTheme with _$ButtonSizeTheme {
   final double? iconSize;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ButtonSizeTheme? lerp(
-    ButtonSizeTheme? a,
-    ButtonSizeTheme? b,
+  static UnaButtonSizeTheme? lerp(
+    UnaButtonSizeTheme? a,
+    UnaButtonSizeTheme? b,
     double t,
   ) {
-    return _$ButtonSizeTheme.lerp(a, b, t);
+    return _$UnaButtonSizeTheme.lerp(a, b, t);
   }
 }
 
-/// {@template ButtonSizesTheme}
-/// The theme for the predefined sizes of Button.
+/// {@template UnaButtonSizesTheme}
+/// The theme for the predefined sizes of `UnaButton`.
 /// {@endtemplate}
 @themeGen
 @immutable
-class ButtonSizesTheme with _$ButtonSizesTheme {
-  /// {@macro ButtonSizesTheme}
-  const ButtonSizesTheme({
+class UnaButtonSizesTheme with _$UnaButtonSizesTheme {
+  /// {@macro UnaButtonSizesTheme}
+  const UnaButtonSizesTheme({
     bool canMerge = true,
     this.regular,
     this.sm,
@@ -76,31 +76,31 @@ class ButtonSizesTheme with _$ButtonSizesTheme {
   bool get canMerge => _canMerge;
 
   /// The default size, shadcn's `size-default`.
-  final ButtonSizeTheme? regular;
+  final UnaButtonSizeTheme? regular;
 
   /// The small size, shadcn's `size-sm`.
-  final ButtonSizeTheme? sm;
+  final UnaButtonSizeTheme? sm;
 
   /// The large size, shadcn's `size-lg`.
-  final ButtonSizeTheme? lg;
+  final UnaButtonSizeTheme? lg;
 
   /// The square sizes, shadcn's `size-icon`, `size-icon-sm` and
   /// `size-icon-lg`.
   ///
   /// Separate from [sm]/[lg] because the reference sizes an icon button's
   /// glyph independently of a text button's at the same step.
-  final ButtonSizeTheme? icon;
+  final UnaButtonSizeTheme? icon;
 
   /// The small square size, shadcn's `size-icon-sm`. See [icon].
-  final ButtonSizeTheme? iconSm;
+  final UnaButtonSizeTheme? iconSm;
 
   /// The large square size, shadcn's `size-icon-lg`. See [icon].
-  final ButtonSizeTheme? iconLg;
+  final UnaButtonSizeTheme? iconLg;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ButtonSizesTheme? lerp(
-    ButtonSizesTheme? a,
-    ButtonSizesTheme? b,
+  static UnaButtonSizesTheme? lerp(
+    UnaButtonSizesTheme? a,
+    UnaButtonSizesTheme? b,
     double t,
-  ) => _$ButtonSizesTheme.lerp(a, b, t);
+  ) => _$UnaButtonSizesTheme.lerp(a, b, t);
 }

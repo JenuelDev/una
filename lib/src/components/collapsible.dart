@@ -4,10 +4,10 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/expand_reveal.dart';
 
-/// Controls the open state of a [Collapsible].
-class CollapsibleController extends ChangeNotifier {
+/// Controls the open state of a [UnaCollapsible].
+class UnaCollapsibleController extends ChangeNotifier {
   /// Creates a controller. [isOpen] sets whether the content starts shown.
-  CollapsibleController({bool isOpen = false}) : _open = isOpen;
+  UnaCollapsibleController({bool isOpen = false}) : _open = isOpen;
 
   bool _open;
 
@@ -31,16 +31,16 @@ class CollapsibleController extends ChangeNotifier {
   }
 }
 
-/// Builds the trigger of a [Collapsible].
+/// Builds the trigger of a [UnaCollapsible].
 ///
 /// [open] is the current state and [toggle] flips it.
-typedef CollapsibleTriggerBuilder = Widget Function(
+typedef UnaCollapsibleTriggerBuilder = Widget Function(
   BuildContext context,
   bool open,
   VoidCallback toggle,
 );
 
-/// {@template Collapsible}
+/// {@template UnaCollapsible}
 /// An expandable/collapsible section.
 ///
 /// Mirrors shadcn/ui's `Collapsible`: the primitive underneath an accordion,
@@ -48,8 +48,8 @@ typedef CollapsibleTriggerBuilder = Widget Function(
 /// of them.
 ///
 /// ```dart
-/// Collapsible(
-///   trigger: (context, open, toggle) => Button.ghost(
+/// UnaCollapsible(
+///   trigger: (context, open, toggle) => UnaButton.ghost(
 ///     onPressed: toggle,
 ///     child: Text(open ? 'Hide' : 'Show'),
 ///   ),
@@ -58,11 +58,11 @@ typedef CollapsibleTriggerBuilder = Widget Function(
 /// ```
 ///
 /// For a group of sections where opening one closes the others, use
-/// `Accordion` instead.
+/// `UnaAccordion` instead.
 /// {@endtemplate}
-class Collapsible extends StatefulWidget {
-  /// {@macro Collapsible}
-  const Collapsible({
+class UnaCollapsible extends StatefulWidget {
+  /// {@macro UnaCollapsible}
+  const UnaCollapsible({
     super.key,
     required this.child,
     this.trigger,
@@ -83,12 +83,12 @@ class Collapsible extends StatefulWidget {
   ///
   /// Optional: leave it null and drive the collapsible from a [controller] when
   /// the trigger lives elsewhere in your layout.
-  final CollapsibleTriggerBuilder? trigger;
+  final UnaCollapsibleTriggerBuilder? trigger;
 
   /// An external controller for the open state.
   ///
   /// When null an internal one is created, seeded from [initiallyOpen].
-  final CollapsibleController? controller;
+  final UnaCollapsibleController? controller;
 
   /// Whether the collapsible starts open. Ignored when [controller] is set.
   final bool initiallyOpen;
@@ -96,7 +96,7 @@ class Collapsible extends StatefulWidget {
   /// Called whenever the open state changes.
   final ValueChanged<bool>? onOpenChanged;
 
-  /// {@template Collapsible.crossAxisAlignment}
+  /// {@template UnaCollapsible.crossAxisAlignment}
   /// How the trigger and content are aligned horizontally.
   /// {@endtemplate}
   final CrossAxisAlignment? crossAxisAlignment;
@@ -108,17 +108,17 @@ class Collapsible extends StatefulWidget {
   final bool maintainState;
 
   @override
-  State<Collapsible> createState() => _CollapsibleState();
+  State<UnaCollapsible> createState() => _CollapsibleState();
 }
 
-/// The state of a [Collapsible].
-class _CollapsibleState extends State<Collapsible>
+/// The state of a [UnaCollapsible].
+class _CollapsibleState extends State<UnaCollapsible>
     with SingleTickerProviderStateMixin {
-  CollapsibleController? _internalController;
+  UnaCollapsibleController? _internalController;
 
-  /// The controller in use: [Collapsible.controller] when given, otherwise
+  /// The controller in use: [UnaCollapsible.controller] when given, otherwise
   /// an internal one.
-  CollapsibleController get controller =>
+  UnaCollapsibleController get controller =>
       widget.controller ?? _internalController!;
 
   late final AnimationController _animationController = AnimationController(
@@ -136,7 +136,7 @@ class _CollapsibleState extends State<Collapsible>
   void initState() {
     super.initState();
     if (widget.controller == null) {
-      _internalController = CollapsibleController(
+      _internalController = UnaCollapsibleController(
         isOpen: widget.initiallyOpen,
       );
     }
@@ -144,7 +144,7 @@ class _CollapsibleState extends State<Collapsible>
   }
 
   @override
-  void didUpdateWidget(Collapsible oldWidget) {
+  void didUpdateWidget(UnaCollapsible oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
       (oldWidget.controller ?? _internalController)?.removeListener(
@@ -177,7 +177,7 @@ class _CollapsibleState extends State<Collapsible>
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final collapsibleTheme = theme.collapsibleTheme;
 
     // Open and shut on the surface spring, for as long as it takes to

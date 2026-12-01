@@ -8,14 +8,14 @@ import '../../una_harness.dart';
 
 const _menubar = Align(
   alignment: Alignment.topLeft,
-  child: Menubar(
+  child: UnaMenubar(
     items: [
-      MenubarItem(
-        items: [MenuItem(child: Text('New file'))],
+      UnaMenubarItem(
+        items: [UnaMenuItem(child: Text('New file'))],
         child: Text('File'),
       ),
-      MenubarItem(
-        items: [MenuItem(child: Text('Undo'))],
+      UnaMenubarItem(
+        items: [UnaMenuItem(child: Text('Undo'))],
         child: Text('Edit'),
       ),
     ],

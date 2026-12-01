@@ -12,17 +12,17 @@ void main() {
   BoxDecoration surfaceOf(WidgetTester tester) {
     final container = tester.widget<Container>(
       find.descendant(
-        of: find.byType(Glass),
+        of: find.byType(UnaGlass),
         matching: find.byType(Container),
       ),
     );
     return container.decoration! as BoxDecoration;
   }
 
-  group('GlassTheme', () {
+  group('UnaGlassTheme', () {
     test("is fed by the style's glass tokens and the scheme", () {
-      final light = ThemeData();
-      final dark = ThemeData(brightness: Brightness.dark);
+      final light = UnaThemeData();
+      final dark = UnaThemeData(brightness: Brightness.dark);
 
       expect(light.glassTheme.blur, StyleTokens.fluid.glassBlur);
       expect(light.glassTheme.blur, 24);
@@ -39,13 +39,13 @@ void main() {
     });
 
     test('lerps', () {
-      final a = ThemeData().glassTheme;
-      final b = ThemeData(brightness: Brightness.dark).glassTheme;
-      final mid = GlassTheme.lerp(a, b, .5)!;
+      final a = UnaThemeData().glassTheme;
+      final b = UnaThemeData(brightness: Brightness.dark).glassTheme;
+      final mid = UnaGlassTheme.lerp(a, b, .5)!;
       expect(mid.opacity, closeTo(.68, 1e-9));
       expect(mid.color, Color.lerp(a.color, b.color, .5));
-      expect(GlassTheme.lerp(a, b, 0), a);
-      expect(GlassTheme.lerp(a, b, 1), b);
+      expect(UnaGlassTheme.lerp(a, b, 0), a);
+      expect(UnaGlassTheme.lerp(a, b, 1), b);
     });
   });
 
@@ -56,7 +56,7 @@ void main() {
       await expectBuildsInEveryLayout(
         tester,
         (layout) => const Center(
-          child: Glass(
+          child: UnaGlass(
             padding: EdgeInsets.all(12),
             child: Text('Floating'),
           ),
@@ -73,10 +73,10 @@ void main() {
       for (final brightness in Brightness.values) {
         await pumpUna(
           tester,
-          const Center(child: Glass(child: Text('Hi'))),
-          theme: ThemeData(brightness: brightness),
+          const Center(child: UnaGlass(child: Text('Hi'))),
+          theme: UnaThemeData(brightness: brightness),
         );
-        final theme = themeOf(tester, find.byType(Glass));
+        final theme = themeOf(tester, find.byType(UnaGlass));
         final expected = brightness == Brightness.dark ? .66 : .7;
 
         expect(
@@ -93,10 +93,10 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(level: GlassLevel.strong, child: Text('Hi')),
+          child: UnaGlass(level: UnaGlassLevel.strong, child: Text('Hi')),
         ),
       );
-      final theme = themeOf(tester, find.byType(Glass));
+      final theme = themeOf(tester, find.byType(UnaGlass));
       final tint = surfaceOf(tester).color!;
 
       expect(tint, theme.colorScheme.card.withValues(alpha: .9));
@@ -110,10 +110,10 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(level: GlassLevel.bar, child: Text('Hi')),
+          child: UnaGlass(level: UnaGlassLevel.bar, child: Text('Hi')),
         ),
       );
-      final theme = themeOf(tester, find.byType(Glass));
+      final theme = themeOf(tester, find.byType(UnaGlass));
       expect(
         surfaceOf(tester).color,
         theme.bottomNavigationBarTheme.backgroundColor,
@@ -124,7 +124,7 @@ void main() {
         await pumpUna(
           tester,
           const Center(
-            child: Glass(level: GlassLevel.bar, child: Text('Hi')),
+            child: UnaGlass(level: UnaGlassLevel.bar, child: Text('Hi')),
           ),
           formFactor: FormFactor.mobile,
         );
@@ -142,19 +142,19 @@ void main() {
         'opacity multiplies it', (tester) async {
       const card = Color(0x80ffffff);
       for (final (level, opacity) in [
-        (GlassLevel.regular, .7),
-        (GlassLevel.strong, .9),
+        (UnaGlassLevel.regular, .7),
+        (UnaGlassLevel.strong, .9),
       ]) {
         await pumpUna(
           tester,
           Center(
-            child: Glass(level: level, child: const Text('Hi')),
+            child: UnaGlass(level: level, child: const Text('Hi')),
           ),
-          theme: ThemeData(
+          theme: UnaThemeData(
             colorScheme: const OceanColorScheme.light().copyWith(card: card),
           ),
         );
-        final theme = themeOf(tester, find.byType(Glass));
+        final theme = themeOf(tester, find.byType(UnaGlass));
         expect(theme.colorScheme.card, card);
         expect(theme.glassTheme.color, card);
 
@@ -166,37 +166,40 @@ void main() {
       }
     });
 
-    testWidgets("a translucent GlassTheme colour is multiplied by the theme's "
-        'opacities too', (tester) async {
-      const colour = Color(0x40102030);
-      for (final (level, opacity) in [
-        (GlassLevel.regular, .5),
-        (GlassLevel.strong, .8),
-      ]) {
-        await pumpUna(
-          tester,
-          Center(
-            child: Glass(level: level, child: const Text('Hi')),
-          ),
-          theme: ThemeData(
-            glassTheme: const GlassTheme(
-              color: colour,
-              opacity: .5,
-              strongOpacity: .8,
+    testWidgets(
+      "a translucent UnaGlassTheme colour is multiplied by the theme's "
+      'opacities too',
+      (tester) async {
+        const colour = Color(0x40102030);
+        for (final (level, opacity) in [
+          (UnaGlassLevel.regular, .5),
+          (UnaGlassLevel.strong, .8),
+        ]) {
+          await pumpUna(
+            tester,
+            Center(
+              child: UnaGlass(level: level, child: const Text('Hi')),
             ),
-          ),
-        );
-        final tint = surfaceOf(tester).color!;
-        expect(tint.a, closeTo(colour.a * opacity, 1e-6), reason: level.name);
-        expect(tint.withValues(alpha: 1), colour.withValues(alpha: 1));
-      }
-    });
+            theme: UnaThemeData(
+              glassTheme: const UnaGlassTheme(
+                color: colour,
+                opacity: .5,
+                strongOpacity: .8,
+              ),
+            ),
+          );
+          final tint = surfaceOf(tester).color!;
+          expect(tint.a, closeTo(colour.a * opacity, 1e-6), reason: level.name);
+          expect(tint.withValues(alpha: 1), colour.withValues(alpha: 1));
+        }
+      },
+    );
 
     testWidgets('an opaque card colour gives exactly the level opacity', (
       tester,
     ) async {
-      await pumpUna(tester, const Center(child: Glass(child: Text('Hi'))));
-      final theme = themeOf(tester, find.byType(Glass));
+      await pumpUna(tester, const Center(child: UnaGlass(child: Text('Hi'))));
+      final theme = themeOf(tester, find.byType(UnaGlass));
       expect(theme.colorScheme.card.a, 1);
       expect(
         surfaceOf(tester).color!.a,
@@ -209,10 +212,10 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(
+          child: UnaGlass(
             color: scrim,
             // Ignored once a colour is given.
-            level: GlassLevel.strong,
+            level: UnaGlassLevel.strong,
             child: Text('Hi'),
           ),
         ),
@@ -223,11 +226,11 @@ void main() {
     testWidgets('blurs and saturates its backdrop from the theme', (
       tester,
     ) async {
-      await pumpUna(tester, const Center(child: Glass(child: Text('Hi'))));
+      await pumpUna(tester, const Center(child: UnaGlass(child: Text('Hi'))));
 
       final filter = tester.widget<BackdropFilter>(
         find.descendant(
-          of: find.byType(Glass),
+          of: find.byType(UnaGlass),
           matching: find.byType(BackdropFilter),
         ),
       );
@@ -240,7 +243,9 @@ void main() {
     testWidgets('blur and saturation can be set per surface', (tester) async {
       await pumpUna(
         tester,
-        const Center(child: Glass(blur: 6, saturation: 1, child: Text('Hi'))),
+        const Center(
+          child: UnaGlass(blur: 6, saturation: 1, child: Text('Hi')),
+        ),
       );
       expect(
         tester.widget<BackdropFilter>(find.byType(BackdropFilter)).filter,
@@ -250,7 +255,9 @@ void main() {
       // With both neutral there is no backdrop layer at all, only the tint.
       await pumpUna(
         tester,
-        const Center(child: Glass(blur: 0, saturation: 1, child: Text('Hi'))),
+        const Center(
+          child: UnaGlass(blur: 0, saturation: 1, child: Text('Hi')),
+        ),
       );
       expect(find.byType(BackdropFilter), findsNothing);
       expect(surfaceOf(tester).color, isNotNull);
@@ -259,11 +266,11 @@ void main() {
     testWidgets("the filter is clipped to the surface's corners", (
       tester,
     ) async {
-      await pumpUna(tester, const Center(child: Glass(child: Text('Hi'))));
-      final theme = themeOf(tester, find.byType(Glass));
+      await pumpUna(tester, const Center(child: UnaGlass(child: Text('Hi'))));
+      final theme = themeOf(tester, find.byType(UnaGlass));
       final clip = tester.widget<ClipRRect>(
         find.descendant(
-          of: find.byType(Glass),
+          of: find.byType(UnaGlass),
           matching: find.byType(ClipRRect),
         ),
       );
@@ -274,14 +281,14 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(borderRadius: custom, child: Text('Hi')),
+          child: UnaGlass(borderRadius: custom, child: Text('Hi')),
         ),
       );
       expect(
         tester
             .widget<ClipRRect>(
               find.descendant(
-                of: find.byType(Glass),
+                of: find.byType(UnaGlass),
                 matching: find.byType(ClipRRect),
               ),
             )
@@ -294,8 +301,8 @@ void main() {
     testWidgets("draws a hairline in the theme's glass border colour", (
       tester,
     ) async {
-      await pumpUna(tester, const Center(child: Glass(child: Text('Hi'))));
-      final theme = themeOf(tester, find.byType(Glass));
+      await pumpUna(tester, const Center(child: UnaGlass(child: Text('Hi'))));
+      final theme = themeOf(tester, find.byType(UnaGlass));
       final border = surfaceOf(tester).border! as Border;
       expect(border.top.color, theme.colorScheme.border);
       expect(border.top.width, 1);
@@ -306,7 +313,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(
+          child: UnaGlass(
             width: 100,
             height: 60,
             border: Border.fromBorderSide(BorderSide.none),
@@ -329,7 +336,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(
+          child: UnaGlass(
             width: 120,
             height: 80,
             padding: EdgeInsets.all(10),
@@ -337,7 +344,7 @@ void main() {
           ),
         ),
       );
-      expect(tester.getSize(find.byType(Glass)), const Size(120, 80));
+      expect(tester.getSize(find.byType(UnaGlass)), const Size(120, 80));
       // 10 of padding and the 1px hairline on each side.
       expect(tester.getSize(find.byKey(const Key('fill'))), const Size(98, 58));
     });
@@ -346,31 +353,31 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(
+          child: UnaGlass(
             padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: SizedBox(width: 50, height: 20),
           ),
         ),
       );
-      expect(tester.getSize(find.byType(Glass)), const Size(68, 30));
+      expect(tester.getSize(find.byType(UnaGlass)), const Size(68, 30));
     });
 
     testWidgets('constraints and alignment reach the surface', (tester) async {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(
+          child: UnaGlass(
             constraints: BoxConstraints(minWidth: 200, minHeight: 100),
             child: SizedBox(key: Key('dot'), width: 10, height: 10),
           ),
         ),
       );
-      expect(tester.getSize(find.byType(Glass)), const Size(200, 100));
+      expect(tester.getSize(find.byType(UnaGlass)), const Size(200, 100));
 
       await pumpUna(
         tester,
         const Center(
-          child: Glass(
+          child: UnaGlass(
             width: 200,
             height: 100,
             alignment: Alignment.bottomRight,
@@ -378,7 +385,7 @@ void main() {
           ),
         ),
       );
-      final glass = tester.getRect(find.byType(Glass));
+      final glass = tester.getRect(find.byType(UnaGlass));
       final dot = tester.getRect(find.byKey(const Key('dot')));
       expect(glass.size, const Size(200, 100));
       // Inside the hairline.
@@ -387,10 +394,10 @@ void main() {
     });
 
     testWidgets('casts no shadow unless given one', (tester) async {
-      await pumpUna(tester, const Center(child: Glass(child: Text('Hi'))));
+      await pumpUna(tester, const Center(child: UnaGlass(child: Text('Hi'))));
       expect(
         find.descendant(
-          of: find.byType(Glass),
+          of: find.byType(UnaGlass),
           matching: find.byType(DecoratedBox),
         ),
         // Only the Container's own decoration.
@@ -410,10 +417,13 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Glass(shadows: shadows, child: SizedBox.square(dimension: 50)),
+          child: UnaGlass(
+            shadows: shadows,
+            child: SizedBox.square(dimension: 50),
+          ),
         ),
       );
-      final theme = themeOf(tester, find.byType(Glass));
+      final theme = themeOf(tester, find.byType(UnaGlass));
 
       // Carried by a `ShadowDecoration`, which clips them to the outside of
       // the surface's outline — a raw `BoxShadow` would show through the
@@ -421,7 +431,7 @@ void main() {
       final outer = tester.widget<DecoratedBox>(
         find
             .descendant(
-              of: find.byType(Glass),
+              of: find.byType(UnaGlass),
               matching: find.byType(DecoratedBox),
             )
             .first,
@@ -435,15 +445,15 @@ void main() {
       // The tinted surface itself carries none.
       expect(surfaceOf(tester).boxShadow, isNull);
       // And the shadow takes no space.
-      expect(tester.getSize(find.byType(Glass)), const Size.square(52));
+      expect(tester.getSize(find.byType(UnaGlass)), const Size.square(52));
     });
 
     testWidgets('follows a theme override', (tester) async {
       await pumpUna(
         tester,
-        const Center(child: Glass(child: Text('Hi'))),
-        theme: ThemeData(
-          glassTheme: const GlassTheme(
+        const Center(child: UnaGlass(child: Text('Hi'))),
+        theme: UnaThemeData(
+          glassTheme: const UnaGlassTheme(
             color: Color(0xff102030),
             opacity: .5,
             borderColor: Color(0xff405060),
@@ -468,10 +478,10 @@ void main() {
     testWidgets('with no child it is still a surface', (tester) async {
       await pumpUna(
         tester,
-        const Center(child: Glass(width: 40, height: 40)),
+        const Center(child: UnaGlass(width: 40, height: 40)),
       );
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(find.byType(Glass)), const Size.square(40));
+      expect(tester.getSize(find.byType(UnaGlass)), const Size.square(40));
     });
   });
 }

@@ -17,12 +17,12 @@ void main() {
       tester,
       Center(
         child: StatefulBuilder(
-          builder: (context, setState) => Select<String>(
+          builder: (context, setState) => UnaSelect<String>(
             value: value,
             placeholder: const Text('Fruit'),
             options: const [
-              SelectOption(value: 'apple', child: Text('Apple')),
-              SelectOption(value: 'pear', child: Text('Pear')),
+              UnaSelectOption(value: 'apple', child: Text('Apple')),
+              UnaSelectOption(value: 'pear', child: Text('Pear')),
             ],
             selectedOptionBuilder: (context, v) => Text(v),
             onChanged: (v) => setState(() => value = v),
@@ -48,7 +48,7 @@ void main() {
   testWidgets('a checkbox focused by Tab shows its ring', (tester) async {
     await pumpUna(
       tester,
-      Center(child: Checkbox(value: false, onChanged: (_) {})),
+      Center(child: UnaCheckbox(value: false, onChanged: (_) {})),
     );
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();

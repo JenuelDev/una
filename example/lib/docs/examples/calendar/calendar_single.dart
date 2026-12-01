@@ -15,7 +15,7 @@ class _CalendarSingleExampleState extends State<CalendarSingleExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Calendar(
+    return UnaCalendar(
       value: day,
       allowDeselection: true,
       onChanged: (value) => setState(() => day = value),

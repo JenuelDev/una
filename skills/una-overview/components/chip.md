@@ -1,6 +1,6 @@
 # Chip
 
-A compact pill for a filter, a choice or a tag. With `onSelected` it toggles, with `onPressed` it is a button, and with neither it is a static tag. A chip that can be tapped is 32 high on a desktop and 36 on a phone; a static tag keeps the desktop height. `ChipGroup` holds the chosen chip, `ChipGroup.multiple` the chosen set.
+A compact pill for a filter, a choice or a tag. With `onSelected` it toggles, with `onPressed` it is a button, and with neither it is a static tag. A chip that can be tapped is 32 high on a desktop and 36 on a phone; a static tag keeps the desktop height. `UnaChipGroup` holds the chosen chip, `UnaChipGroup.multiple` the chosen set.
 
 ## Filters
 
@@ -38,7 +38,7 @@ class _ChipFiltersExampleState extends State<ChipFiltersExample> {
       alignment: WrapAlignment.center,
       children: [
         for (final MapEntry(key: label, value: icon) in _filters.entries)
-          Chip(
+          UnaChip(
             label: Text(label),
             leading: PhosphorIcon(icon),
             selected: selected.contains(label),
@@ -54,7 +54,7 @@ class _ChipFiltersExampleState extends State<ChipFiltersExample> {
 
 ## Variants
 
-`ChipVariant.outline` is the default. `soft` is a muted fill for read-only tags, and `dashed` marks something absent or suggested.
+`UnaChipVariant.outline` is the default. `soft` is a muted fill for read-only tags, and `dashed` marks something absent or suggested.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -67,7 +67,7 @@ class ChipVariantsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     Widget row(String name, List<Widget> chips) {
       return UnaColumn(
@@ -89,29 +89,32 @@ class ChipVariantsExample extends StatelessWidget {
         gap: GapSize.lg,
         children: [
           row('Outline', const [
-            Chip(label: Text('Copenhagen')),
-            Chip(
+            UnaChip(label: Text('Copenhagen')),
+            UnaChip(
               label: Text('Hybrid'),
               leading: PhosphorIcon(PhosphorIconsRegular.buildings),
             ),
           ]),
           // Soft: read-only tags, such as a person's skills.
           row('Soft', const [
-            Chip(label: Text('Design systems'), variant: ChipVariant.soft),
-            Chip(label: Text('Prototyping'), variant: ChipVariant.soft),
-            Chip(label: Text('Research'), variant: ChipVariant.soft),
+            UnaChip(
+              label: Text('Design systems'),
+              variant: UnaChipVariant.soft,
+            ),
+            UnaChip(label: Text('Prototyping'), variant: UnaChipVariant.soft),
+            UnaChip(label: Text('Research'), variant: UnaChipVariant.soft),
           ]),
           // Dashed: something absent or suggested.
           row('Dashed', [
-            Chip(
+            UnaChip(
               label: const Text('Add a skill'),
               leading: const PhosphorIcon(PhosphorIconsRegular.plus),
-              variant: ChipVariant.dashed,
+              variant: UnaChipVariant.dashed,
               onPressed: () {},
             ),
-            const Chip(
+            const UnaChip(
               label: Text('Accessibility'),
-              variant: ChipVariant.dashed,
+              variant: UnaChipVariant.dashed,
             ),
           ]),
         ],
@@ -147,7 +150,7 @@ class _ChipRemovableExampleState extends State<ChipRemovableExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
@@ -159,19 +162,19 @@ class _ChipRemovableExampleState extends State<ChipRemovableExample> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             for (final term in terms)
-              Chip(
+              UnaChip(
                 label: Text(term),
                 onPressed: () => setState(() => opened = term),
                 onDeleted: () => setState(() => terms.remove(term)),
                 deleteSemanticLabel: 'Remove $term',
               ),
             if (terms.length < _all.length)
-              Chip(
+              UnaChip(
                 label: const Text('Reset'),
                 leading: const PhosphorIcon(
                   PhosphorIconsRegular.arrowCounterClockwise,
                 ),
-                variant: ChipVariant.dashed,
+                variant: UnaChipVariant.dashed,
                 onPressed: () => setState(
                   () => terms
                     ..clear()
@@ -192,13 +195,13 @@ class _ChipRemovableExampleState extends State<ChipRemovableExample> {
 
 ## A group
 
-`ChipGroup.multiple` is controlled. `values` is the chosen set and `onValuesChanged` reports the set a tap would make. The group is one Tab stop; the arrow keys, Home and End move between its chips. `showCheckmark` marks the chosen ones.
+`UnaChipGroup.multiple` is controlled. `values` is the chosen set and `onValuesChanged` reports the set a tap would make. The group is one Tab stop; the arrow keys, Home and End move between its chips. `showCheckmark` marks the chosen ones.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `ChipGroup` holds the set of chosen chips. Here any number may be
+/// `UnaChipGroup` holds the set of chosen chips. Here any number may be
 /// chosen and each one shows a check; the arrow keys move between chips.
 class ChipGroupExample extends StatefulWidget {
   const ChipGroupExample({super.key});
@@ -224,7 +227,7 @@ class _ChipGroupExampleState extends State<ChipGroupExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: ChipGroup<String>.multiple(
+      child: UnaChipGroup<String>.multiple(
         semanticLabel: 'Toppings',
         values: chosen,
         onValuesChanged: (values) => setState(() => chosen = values),
@@ -232,7 +235,7 @@ class _ChipGroupExampleState extends State<ChipGroupExample> {
         alignment: WrapAlignment.center,
         items: [
           for (final topping in _toppings)
-            ChipGroupItem(
+            UnaChipGroupItem(
               value: topping,
               label: Text(topping),
               enabled: topping != 'Anchovies',
@@ -246,7 +249,7 @@ class _ChipGroupExampleState extends State<ChipGroupExample> {
 
 ## A scrolling filter bar
 
-`wrap: false` keeps the chips on one row that scrolls and fades at an edge it continues beyond. `ChipGroup` with `value` and `allowDeselection: false` is a choice of exactly one. Give the page's margin as `padding` so the chips scroll to the screen's edge. `leading` and `trailing` hold an action (here the sort order) that stays put while the chips scroll.
+`wrap: false` keeps the chips on one row that scrolls and fades at an edge it continues beyond. `UnaChipGroup` with `value` and `allowDeselection: false` is a choice of exactly one. Give the page's margin as `padding` so the chips scroll to the screen's edge. `leading` and `trailing` hold an action (here the sort order) that stays put while the chips scroll.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -280,7 +283,7 @@ class _ChipGroupScrollExampleState extends State<ChipGroupScrollExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
-      child: ChipGroup<String>(
+      child: UnaChipGroup<String>(
         semanticLabel: 'Show',
         value: filter,
         onChanged: (value) => setState(() => filter = value!),
@@ -289,7 +292,7 @@ class _ChipGroupScrollExampleState extends State<ChipGroupScrollExample> {
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
         leading: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Chip(
+          child: UnaChip(
             leading: PhosphorIcon(
               newestFirst
                   ? PhosphorIconsRegular.sortDescending
@@ -301,7 +304,7 @@ class _ChipGroupScrollExampleState extends State<ChipGroupScrollExample> {
         ),
         items: [
           for (final MapEntry(key: name, value: icon) in _filters.entries)
-            ChipGroupItem(
+            UnaChipGroupItem(
               value: name,
               label: Text(name),
               leading: PhosphorIcon(icon),

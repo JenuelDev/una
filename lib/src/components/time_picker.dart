@@ -8,27 +8,27 @@ import 'package:una/src/i18n/localizations_delegate.dart';
 import 'package:una/src/icons/phosphor_icons.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// A field that shows a time and opens a way to change it: a [TimeField]
+/// A field that shows a time and opens a way to change it: a [UnaTimeField]
 /// in a popover on a desktop, wheels in a bottom sheet on a phone.
 ///
 /// ```dart
-/// TimePicker(
+/// UnaTimePicker(
 ///   value: _start,
 ///   onChanged: (time) => setState(() => _start = time),
 ///   minuteInterval: 5,
 /// )
 /// ```
 ///
-/// It is the counterpart of `DatePicker`. In the popover the time is typed
+/// It is the counterpart of `UnaDatePicker`. In the popover the time is typed
 /// and taken as it is typed. In the sheet the wheels turn a draft:
 /// Done reports it, Cancel — or a tap outside — leaves the time as it was,
 /// and with [allowDeselection] there is a Clear that reports null.
 ///
 /// [presentation] forces one or the other. The trigger is a field, or the
 /// button [variant] names; [triggerBuilder] replaces it.
-class TimePicker extends StatefulWidget {
+class UnaTimePicker extends StatefulWidget {
   /// Creates a time picker.
-  const TimePicker({
+  const UnaTimePicker({
     required this.value,
     required this.onChanged,
     this.minuteInterval = 1,
@@ -107,10 +107,10 @@ class TimePicker extends StatefulWidget {
   /// The button the trigger is. Null (the default, and the theme's) makes
   /// it a field, like a text field or a select, to sit among the fields of
   /// a form; a variant makes it that button.
-  final ButtonVariant? variant;
+  final UnaButtonVariant? variant;
 
   /// The size of the button, when [variant] makes it one.
-  final ButtonSize? size;
+  final UnaButtonSize? size;
 
   /// The width of the trigger. Defaults to the theme's; null there makes it
   /// as wide as its content.
@@ -129,22 +129,22 @@ class TimePicker extends StatefulWidget {
   final bool autofocus;
 
   /// Opens and closes the picker from outside.
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
   /// Builds the control that opens the picker, in place of the button.
   final PickerTriggerBuilder<TimeOfDay?>? triggerBuilder;
 
   /// Whether the popover takes the focus when it opens, on the hours.
   /// False leaves the focus where it is and makes the time's fields the
-  /// next Tab stops, as `DatePicker.requestFocus` does.
+  /// next Tab stops, as `UnaDatePicker.requestFocus` does.
   final bool requestFocus;
 
   @override
-  State<TimePicker> createState() => _TimePickerState();
+  State<UnaTimePicker> createState() => _TimePickerState();
 }
 
-class _TimePickerState extends State<TimePicker> {
-  final _fieldNode = FocusNode(debugLabel: 'TimePicker field');
+class _TimePickerState extends State<UnaTimePicker> {
+  final _fieldNode = FocusNode(debugLabel: 'UnaTimePicker field');
 
   @override
   void dispose() {
@@ -167,7 +167,7 @@ class _TimePickerState extends State<TimePicker> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final picker = theme.timePickerTheme;
     final l = UnaLocalizations.of(context);
     final value = widget.value;
@@ -203,7 +203,7 @@ class _TimePickerState extends State<TimePicker> {
         );
       },
       popoverBuilder: (context, close) {
-        final field = TimeField(
+        final field = UnaTimeField(
           value: value,
           onChanged: widget.onChanged,
           min: widget.min,
@@ -237,7 +237,7 @@ class _TimePickerState extends State<TimePicker> {
   }
 }
 
-/// How `TimePicker` writes [time] by default: `14:05` on the 24-hour clock,
+/// How `UnaTimePicker` writes [time] by default: `14:05` on the 24-hour clock,
 /// `2:05 PM` on the 12-hour one, with the localized day period.
 String formatTimeOfDay(
   BuildContext context,
@@ -256,7 +256,7 @@ String formatTimeOfDay(
   return '${time.hourOfPeriod}:${two(time.minute)}$seconds $period';
 }
 
-/// The sheet of a [TimePicker]: wheels turning a draft, and the row that
+/// The sheet of a [UnaTimePicker]: wheels turning a draft, and the row that
 /// keeps or drops it.
 class _TimeSheet extends StatefulWidget {
   const _TimeSheet({
@@ -302,14 +302,14 @@ class _TimeSheetState extends State<_TimeSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final wheels = Theme.of(context).timePickerTheme.sheetWheelItems ?? 5;
+    final wheels = UnaTheme.of(context).timePickerTheme.sheetWheelItems ?? 5;
     return PickerSheet(
       title: widget.title,
       onDone: () => widget.onDone(_draft),
       onCancel: widget.onCancel,
       onClear: widget.allowClear ? () => widget.onDone(null) : null,
       child: Center(
-        child: TimeWheelPicker(
+        child: UnaTimeWheelPicker(
           value: _draft,
           onChanged: (time) => setState(() => _draft = time),
           minuteInterval: widget.minuteInterval,

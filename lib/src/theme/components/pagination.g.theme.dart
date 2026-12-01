@@ -9,12 +9,12 @@ part of 'pagination.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$PaginationTheme {
+mixin _$UnaPaginationTheme {
   bool get canMerge => true;
 
-  static PaginationTheme? lerp(
-    PaginationTheme? a,
-    PaginationTheme? b,
+  static UnaPaginationTheme? lerp(
+    UnaPaginationTheme? a,
+    UnaPaginationTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$PaginationTheme {
       return t == 0.0 ? a : null;
     }
 
-    return PaginationTheme(
+    return UnaPaginationTheme(
       gap: lerpDouble$(a.gap, b.gap, t),
       mainAxisAlignment: t < 0.5 ? a.mainAxisAlignment : b.mainAxisAlignment,
       siblingCount: t < 0.5 ? a.siblingCount : b.siblingCount,
@@ -43,7 +43,7 @@ mixin _$PaginationTheme {
     );
   }
 
-  PaginationTheme copyWith({
+  UnaPaginationTheme copyWith({
     double? gap,
     MainAxisAlignment? mainAxisAlignment,
     int? siblingCount,
@@ -51,9 +51,9 @@ mixin _$PaginationTheme {
     bool? showEdges,
     TextStyle? ellipsisTextStyle,
   }) {
-    final _this = (this as PaginationTheme);
+    final _this = (this as UnaPaginationTheme);
 
-    return PaginationTheme(
+    return UnaPaginationTheme(
       gap: gap ?? _this.gap,
       mainAxisAlignment: mainAxisAlignment ?? _this.mainAxisAlignment,
       siblingCount: siblingCount ?? _this.siblingCount,
@@ -63,8 +63,8 @@ mixin _$PaginationTheme {
     );
   }
 
-  PaginationTheme merge(PaginationTheme? other) {
-    final _this = (this as PaginationTheme);
+  UnaPaginationTheme merge(UnaPaginationTheme? other) {
+    final _this = (this as UnaPaginationTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -96,8 +96,8 @@ mixin _$PaginationTheme {
       return false;
     }
 
-    final _this = (this as PaginationTheme);
-    final _other = (other as PaginationTheme);
+    final _this = (this as UnaPaginationTheme);
+    final _other = (other as UnaPaginationTheme);
 
     return _other.gap == _this.gap &&
         _other.mainAxisAlignment == _this.mainAxisAlignment &&
@@ -109,7 +109,7 @@ mixin _$PaginationTheme {
 
   @override
   int get hashCode {
-    final _this = (this as PaginationTheme);
+    final _this = (this as UnaPaginationTheme);
 
     return Object.hash(
       runtimeType,

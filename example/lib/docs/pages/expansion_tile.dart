@@ -8,15 +8,15 @@ final expansionTileDoc = ComponentDoc(
   description:
       'A list row that opens to show rows of its own, such as settings '
       'folded under a heading or the parts of an order. The heading is a '
-      '`ListTile` ending in a caret; the rows unfold on the theme\'s '
-      'spring. For panels of content rather than rows, use `Accordion` or '
-      '`Collapsible`.',
+      '`UnaListTile` ending in a caret; the rows unfold on the theme\'s '
+      'spring. For panels of content rather than rows, use `UnaAccordion` or '
+      '`UnaCollapsible`.',
   examples: [
     ComponentExample(
       id: 'expansion_tile_settings',
       title: 'In a section',
       description:
-          'Inside a `ListSection` the heading and its rows take the '
+          'Inside a `UnaListSection` the heading and its rows take the '
           'section\'s padding and fill to the card\'s corners. `value` '
           'sums up what is folded away.',
       builder: (_) => const ExpansionTileSettingsExample(),

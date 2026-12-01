@@ -10,7 +10,7 @@ double _contrast(Color a, Color b) {
   return (math.max(la, lb) + .05) / (math.min(la, lb) + .05);
 }
 
-/// `ColorScheme.fromSeed` makes a scheme the way the built-in ones are
+/// `UnaColorScheme.fromSeed` makes a scheme the way the built-in ones are
 /// made, so any seed gets the contrast they have.
 void main() {
   final seeds = <Color>[
@@ -27,7 +27,7 @@ void main() {
       'brightnesses', () {
     for (final seed in seeds) {
       for (final brightness in Brightness.values) {
-        final s = ColorScheme.fromSeed(seed, brightness: brightness);
+        final s = UnaColorScheme.fromSeed(seed, brightness: brightness);
         final why = '$seed $brightness';
         expect(
           _contrast(s.foreground, s.background),
@@ -78,7 +78,7 @@ void main() {
       Color(0xffa8a29e),
     ]) {
       for (final brightness in Brightness.values) {
-        final s = ColorScheme.fromSeed(
+        final s = UnaColorScheme.fromSeed(
           seed,
           brightness: brightness,
           neutral: neutral,
@@ -91,11 +91,17 @@ void main() {
       }
     }
     // A pure grey gives true greys: the page has no tint of the red seed.
-    final pure = ColorScheme.fromSeed(seed, neutral: const Color(0xff808080));
+    final pure = UnaColorScheme.fromSeed(
+      seed,
+      neutral: const Color(0xff808080),
+    );
     final page = pure.background;
     expect((page.r - page.b).abs(), lessThan(.01));
     // A slate leans cool: blue over red on the page.
-    final slate = ColorScheme.fromSeed(seed, neutral: const Color(0xff64748b));
+    final slate = UnaColorScheme.fromSeed(
+      seed,
+      neutral: const Color(0xff64748b),
+    );
     expect(slate.background.b, greaterThan(slate.background.r));
     // The primary is the seed's either way.
     expect(pure.primary, slate.primary);
@@ -103,7 +109,7 @@ void main() {
 
   test("Ocean's own primary seeds a scheme close to Ocean", () {
     const ocean = OceanColorScheme.light();
-    final seeded = ColorScheme.fromSeed(ocean.primary);
+    final seeded = UnaColorScheme.fromSeed(ocean.primary);
     for (final (a, b) in [
       (seeded.primary, ocean.primary),
       (seeded.background, ocean.background),
@@ -117,7 +123,7 @@ void main() {
 
   test('a grey seed is monochrome: the primary is the ink', () {
     for (final brightness in Brightness.values) {
-      final s = ColorScheme.fromSeed(
+      final s = UnaColorScheme.fromSeed(
         const Color(0xff808080),
         brightness: brightness,
       );
@@ -128,11 +134,11 @@ void main() {
 
   test("the seed's hue carries to the primary, light and dark", () {
     const seed = Color(0xff16a34a);
-    final light = ColorScheme.fromSeed(seed);
-    final dark = ColorScheme.fromSeed(seed, brightness: Brightness.dark);
+    final light = UnaColorScheme.fromSeed(seed);
+    final dark = UnaColorScheme.fromSeed(seed, brightness: Brightness.dark);
     expect(light.primary.g, greaterThan(light.primary.r));
     expect(dark.tint.g, greaterThan(dark.tint.r));
     // A value: the same seed is the same scheme.
-    expect(ColorScheme.fromSeed(seed), light);
+    expect(UnaColorScheme.fromSeed(seed), light);
   });
 }

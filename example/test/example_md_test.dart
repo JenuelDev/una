@@ -12,13 +12,13 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UnaApp(
-      theme: ThemeData(
+      theme: UnaThemeData(
         colorScheme: const GraphiteColorScheme.light(),
         // One of the four styles: fluid (the default), crisp, pebble or
         // sharp.
         style: StyleTokens.crisp,
       ),
-      darkTheme: ThemeData(
+      darkTheme: UnaThemeData(
         colorScheme: const GraphiteColorScheme.dark(),
         style: StyleTokens.crisp,
       ),
@@ -32,16 +32,16 @@ class SignUpCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      style: const CardTheme(width: 360),
+    return UnaCard(
+      style: const UnaCardTheme(width: 360),
       title: const Text('Create an account'),
       description: const Text('Enter your details to get started.'),
       footer: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Button(
-            onPressed: () => Toaster.of(context).show(
-              const Toast(title: Text('Account created')),
+          UnaButton(
+            onPressed: () => UnaToaster.of(context).show(
+              const UnaToast(title: Text('Account created')),
             ),
             child: const Text('Sign up'),
           ),
@@ -51,12 +51,12 @@ class SignUpCard extends StatelessWidget {
         gap: GapSize.md,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const TextField(placeholder: Text('Email')),
-          Select<String>(
+          const UnaTextField(placeholder: Text('Email')),
+          UnaSelect<String>(
             placeholder: const Text('Plan'),
             options: const [
-              SelectOption(value: 'free', child: Text('Free')),
-              SelectOption(value: 'pro', child: Text('Pro')),
+              UnaSelectOption(value: 'free', child: Text('Free')),
+              UnaSelectOption(value: 'pro', child: Text('Pro')),
             ],
             selectedOptionBuilder: (context, value) => Text(value),
           ),

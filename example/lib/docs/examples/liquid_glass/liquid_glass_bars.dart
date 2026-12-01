@@ -14,11 +14,11 @@ class LiquidGlassBarsExample extends StatefulWidget {
   State<LiquidGlassBarsExample> createState() => _LiquidGlassBarsExampleState();
 }
 
-final _themes = Expando<ThemeData>();
+final _themes = Expando<UnaThemeData>();
 
 /// The ambient theme with Liquid Glass on everywhere, at the phone form
 /// factor — a desktop's top bar stays solid — derived once.
-ThemeData _liquid(ThemeData ambient) => _themes[ambient] ??= ambient
+UnaThemeData _liquid(UnaThemeData ambient) => _themes[ambient] ??= ambient
     .copyWith(
       liquidGlass: ambient.liquidGlass.copyWith(mode: LiquidGlassMode.always),
     )
@@ -29,52 +29,52 @@ class _LiquidGlassBarsExampleState extends State<LiquidGlassBarsExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Theme(
+    final theme = UnaTheme.of(context);
+    return UnaTheme(
       data: _liquid(theme),
       child: ClipRRect(
         borderRadius: theme.radii.xl2,
         child: SizedBox(
           width: 390,
           height: 520,
-          child: Scaffold(
-            appBar: AppBar(
+          child: UnaScaffold(
+            appBar: UnaAppBar(
               title: const Text('Inbox'),
-              surfaceBehavior: AppBarSurfaceBehavior.whenScrolled,
+              surfaceBehavior: UnaAppBarSurfaceBehavior.whenScrolled,
               actions: [
-                IconButton(
+                UnaIconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.funnel),
                   semanticLabel: 'Filter',
                   onPressed: () {},
                 ),
-                IconButton(
+                UnaIconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.dotsThree),
                   semanticLabel: 'More',
                   onPressed: () {},
                 ),
               ],
             ),
-            bottomNavigationBar: BottomNavigationBar(
+            bottomNavigationBar: UnaBottomNavigationBar(
               selectedIndex: selected,
               onDestinationSelected: (index) =>
                   setState(() => selected = index),
-              action: NavigationAction(
+              action: UnaNavigationAction(
                 icon: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
                 label: 'Search',
                 onPressed: () {},
               ),
               destinations: const [
-                NavigationDestination(
+                UnaNavigationDestination(
                   icon: PhosphorIcon(PhosphorIconsRegular.tray),
                   selectedIcon: PhosphorIcon(PhosphorIconsFill.tray),
                   label: 'Inbox',
                 ),
-                NavigationDestination(
+                UnaNavigationDestination(
                   icon: PhosphorIcon(PhosphorIconsRegular.paperPlaneTilt),
                   selectedIcon: PhosphorIcon(PhosphorIconsFill.paperPlaneTilt),
                   label: 'Sent',
                 ),
-                NavigationDestination(
+                UnaNavigationDestination(
                   icon: PhosphorIcon(PhosphorIconsRegular.archive),
                   selectedIcon: PhosphorIcon(PhosphorIconsFill.archive),
                   label: 'Archive',
@@ -83,7 +83,7 @@ class _LiquidGlassBarsExampleState extends State<LiquidGlassBarsExample> {
             ),
             body: ListView.builder(
               itemCount: 30,
-              itemBuilder: (context, index) => ListTile(
+              itemBuilder: (context, index) => UnaListTile(
                 leading: Container(
                   width: 36,
                   height: 36,

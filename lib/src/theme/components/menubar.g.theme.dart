@@ -9,10 +9,14 @@ part of 'menubar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$MenubarTheme {
+mixin _$UnaMenubarTheme {
   bool get canMerge => true;
 
-  static MenubarTheme? lerp(MenubarTheme? a, MenubarTheme? b, double t) {
+  static UnaMenubarTheme? lerp(
+    UnaMenubarTheme? a,
+    UnaMenubarTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$MenubarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return MenubarTheme(
+    return UnaMenubarTheme(
       borderRadius: BorderRadiusGeometry.lerp(
         a.borderRadius,
         b.borderRadius,
@@ -115,7 +119,7 @@ mixin _$MenubarTheme {
     );
   }
 
-  MenubarTheme copyWith({
+  UnaMenubarTheme copyWith({
     BorderRadiusGeometry? borderRadius,
     EdgeInsetsGeometry? padding,
     Color? backgroundColor,
@@ -126,8 +130,8 @@ mixin _$MenubarTheme {
     UnaDecoration? decoration,
     ImageFilter? filter,
     AnchorBase? anchor,
-    ButtonVariant? buttonVariant,
-    ButtonSize? buttonSize,
+    UnaButtonVariant? buttonVariant,
+    UnaButtonSize? buttonSize,
     MouseCursor? buttonMouseCursor,
     double? buttonWidth,
     double? buttonHeight,
@@ -151,9 +155,9 @@ mixin _$MenubarTheme {
     bool? buttonExpands,
     bool? selectOnHover,
   }) {
-    final _this = (this as MenubarTheme);
+    final _this = (this as UnaMenubarTheme);
 
-    return MenubarTheme(
+    return UnaMenubarTheme(
       borderRadius: borderRadius ?? _this.borderRadius,
       padding: padding ?? _this.padding,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
@@ -201,8 +205,8 @@ mixin _$MenubarTheme {
     );
   }
 
-  MenubarTheme merge(MenubarTheme? other) {
-    final _this = (this as MenubarTheme);
+  UnaMenubarTheme merge(UnaMenubarTheme? other) {
+    final _this = (this as UnaMenubarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -262,8 +266,8 @@ mixin _$MenubarTheme {
       return false;
     }
 
-    final _this = (this as MenubarTheme);
-    final _other = (other as MenubarTheme);
+    final _this = (this as UnaMenubarTheme);
+    final _other = (other as UnaMenubarTheme);
 
     return _other.borderRadius == _this.borderRadius &&
         _other.padding == _this.padding &&
@@ -306,7 +310,7 @@ mixin _$MenubarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as MenubarTheme);
+    final _this = (this as UnaMenubarTheme);
 
     return Object.hashAll([
       runtimeType,

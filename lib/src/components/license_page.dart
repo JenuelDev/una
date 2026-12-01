@@ -16,24 +16,24 @@ import 'package:una/src/theme/components/layout.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 
-/// Pushes a [LicensePage]: the licences of the software the app is built
+/// Pushes a [UnaLicensePage]: the licences of the software the app is built
 /// from.
 ///
-/// The arguments are those of [LicensePage.new]. The page is pushed on the
+/// The arguments are those of [UnaLicensePage.new]. The page is pushed on the
 /// navigator nearest to [context], or on the root one with
 /// [useRootNavigator]. The future completes when the page is popped.
 ///
 /// ```dart
-/// ListTile(
+/// UnaListTile(
 ///   title: const Text('Licenses'),
-///   onTap: () => showLicensePage(
+///   onTap: () => showUnaLicensePage(
 ///     context: context,
 ///     applicationName: 'Demo',
 ///     applicationVersion: '2.4.0',
 ///   ),
 /// )
 /// ```
-Future<void> showLicensePage({
+Future<void> showUnaLicensePage({
   required BuildContext context,
   String? applicationName,
   String? applicationVersion,
@@ -43,7 +43,7 @@ Future<void> showLicensePage({
 }) {
   return Navigator.of(context, rootNavigator: useRootNavigator).push<void>(
     UnaPageRoute<void>(
-      builder: (context) => LicensePage(
+      builder: (context) => UnaLicensePage(
         applicationName: applicationName,
         applicationVersion: applicationVersion,
         applicationIcon: applicationIcon,
@@ -66,11 +66,11 @@ Future<void> showLicensePage({
 /// only when given, except for the name, which falls back to the title of
 /// the app's `Title` widget.
 ///
-/// It is a whole page with its own `Scaffold` and `AppBar`; show it with
-/// [showLicensePage], or build it as a destination of your own.
-class LicensePage extends StatefulWidget {
+/// It is a whole page with its own `UnaScaffold` and `UnaAppBar`; show it with
+/// [showUnaLicensePage], or build it as a destination of your own.
+class UnaLicensePage extends StatefulWidget {
   /// Creates a page of licences.
-  const LicensePage({
+  const UnaLicensePage({
     super.key,
     this.applicationName,
     this.applicationVersion,
@@ -91,7 +91,7 @@ class LicensePage extends StatefulWidget {
   final String? applicationLegalese;
 
   @override
-  State<LicensePage> createState() => _LicensePageState();
+  State<UnaLicensePage> createState() => _LicensePageState();
 }
 
 /// One package and its licences, each as its paragraphs.
@@ -102,7 +102,7 @@ class _PackageLicenses {
   final licenses = <List<LicenseParagraph>>[];
 }
 
-class _LicensePageState extends State<LicensePage> {
+class _LicensePageState extends State<UnaLicensePage> {
   List<_PackageLicenses>? _packages;
   bool _disposed = false;
 
@@ -163,7 +163,7 @@ class _LicensePageState extends State<LicensePage> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final strings = UnaLocalizations.of(context).licensePage;
     final packages = _packages;
     final name = _applicationName;
@@ -204,8 +204,8 @@ class _LicensePageState extends State<LicensePage> {
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(
+    return UnaScaffold(
+      appBar: UnaAppBar(
         title: Text(strings.title),
       ),
       body: _PageScroll(
@@ -215,18 +215,18 @@ class _LicensePageState extends State<LicensePage> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.xl)),
-                child: const Center(child: Spinner()),
+                child: const Center(child: UnaSpinner()),
               ),
             )
           else
             // Hundreds of packages: a section that builds the rows in view.
-            SliverListSection.builder(
+            UnaSliverListSection.builder(
               margin: EdgeInsets.zero,
               itemCount: packages.length,
               itemBuilder: (context, index) {
                 final package = packages[index];
                 final count = package.licenses.length;
-                return ListTile(
+                return UnaListTile(
                   title: Text(package.name),
                   subtitle: Text(
                     count == 1
@@ -252,7 +252,7 @@ class _PackageLicensePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // One row per paragraph, and a hairline between two licences: a long
     // licence is built as it is scrolled to.
     final rows = <LicenseParagraph?>[
@@ -262,8 +262,8 @@ class _PackageLicensePage extends StatelessWidget {
       ],
     ];
     final gap = theme.layoutTheme.gap(GapSize.md);
-    return Scaffold(
-      appBar: AppBar(
+    return UnaScaffold(
+      appBar: UnaAppBar(
         title: Text(package.name, overflow: TextOverflow.ellipsis),
       ),
       body: _PageScroll(
@@ -273,7 +273,7 @@ class _PackageLicensePage extends StatelessWidget {
             itemBuilder: (context, index) {
               final paragraph = rows[index];
               if (paragraph == null) {
-                return Divider(margin: EdgeInsets.symmetric(vertical: gap));
+                return UnaDivider(margin: EdgeInsets.symmetric(vertical: gap));
               }
               final centred =
                   paragraph.indent == LicenseParagraph.centeredIndent;
@@ -305,7 +305,7 @@ class _PageScroll extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final layout = theme.layoutTheme;
     final margin = (layout.pagePadding ?? const EdgeInsets.all(24)).resolve(
       Directionality.of(context),

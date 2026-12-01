@@ -35,8 +35,8 @@ step held in a variable. A `Gap` sizes itself along its flex's axis.
 const cards = UnaColumn(
   gap: GapSize.lg, // 16 on a desktop, 12 on a phone
   children: [
-    Card(title: Text('Profile')),
-    Card(title: Text('Activity')),
+    UnaCard(title: Text('Profile')),
+    UnaCard(title: Text('Activity')),
   ],
 );
 
@@ -55,7 +55,7 @@ A card laid out entirely with named gaps: `lg` between its sections, `sm`
 between related controls, `xs` between an icon and its label.
 
 ```dart
-Card(
+UnaCard(
   child: UnaColumn(
     gap: GapSize.lg,
     mainAxisSize: MainAxisSize.min,
@@ -79,14 +79,14 @@ Card(
           ),
         ],
       ),
-      const Divider(margin: EdgeInsets.zero),
+      const UnaDivider(margin: EdgeInsets.zero),
       UnaRow(
         gap: GapSize.sm,
         children: [
           Expanded(
-            child: Button(onPressed: () {}, child: const Text('Apply')),
+            child: UnaButton(onPressed: () {}, child: const Text('Apply')),
           ),
-          Button.outline(onPressed: () {}, child: const Text('Save')),
+          UnaButton.outline(onPressed: () {}, child: const Text('Save')),
         ],
       ),
     ],
@@ -96,18 +96,18 @@ Card(
 
 ## The layout theme
 
-The scale lives on `ThemeData.layoutTheme`, a `LayoutTheme`, with the page
+The scale lives on `UnaThemeData.layoutTheme`, a `LayoutTheme`, with the page
 margins (`pagePadding`) and the page width (`pageMaxWidth`). The style
 fills it in for the current form factor. Read it for a value the layout
 widgets do not cover, and override it like any other component theme:
 
 ```dart
 // Reading: padding that matches the gap between cards.
-final layout = Theme.of(context).layoutTheme;
+final layout = UnaTheme.of(context).layoutTheme;
 final inset = EdgeInsets.all(layout.gap(GapSize.lg));
 
 // Overriding: a roomier app.
-final roomy = ThemeData(
+final roomy = UnaThemeData(
   layoutTheme: const LayoutTheme(
     gapLg: 20,
     gapXl: 32,
@@ -119,30 +119,33 @@ final roomy = ThemeData(
 `layoutTheme.gap(GapSize.x)` keeps a padding, a `Wrap`'s `spacing` or a
 `Row`'s `spacing` on the scale: `EdgeInsets.only(top:
 layout.gap(GapSize.xs))`, `Wrap(spacing: layout.gap(GapSize.sm), ...)`.
-`ThemeData` itself has no `gap` method; an app that reaches for it often
-adds a one-line extension on `ThemeData`
+`UnaThemeData` itself has no `gap` method; an app that reaches for it often
+adds a one-line extension on `UnaThemeData`
 (`double gap(GapSize s) => layoutTheme.gap(s);`).
 
-An override on `ThemeData.layoutTheme` applies to both form factors. To
+An override on `UnaThemeData.layoutTheme` applies to both form factors. To
 change the scale for one only, set the style's tokens instead: `gapLg` and
 `gapXl` on `StyleTokens`, and on its `mobile` counterpart.
 
 ## Page margins
 
-`PageContainer` is the gap scale's counterpart for a whole page: it applies
+`UnaPageContainer` is the gap scale's counterpart for a whole page: it applies
 `layoutTheme.pagePadding` (24 on a desktop, 16 on a phone), caps the page,
-margins included, at `pageMaxWidth` (1280) and centres it. An `AppBar` caps
+margins included, at `pageMaxWidth` (1280) and centres it. A `UnaAppBar` caps
 its content to match, so the bar and the page line up. The safe area,
-which inside a `Scaffold` includes the bars, is added to the padding.
+which inside a `UnaScaffold` includes the bars, is added to the padding.
 
 ```dart
-const jobs = Scaffold(
-  appBar: AppBar(title: Text('Jobs')),
-  body: PageContainer(
+const jobs = UnaScaffold(
+  appBar: UnaAppBar(title: Text('Jobs')),
+  body: UnaPageContainer(
     scrollable: true,
     child: UnaColumn(
       gap: GapSize.lg,
-      children: [Card(title: Text('Recommended')), Card(title: Text('Saved'))],
+      children: [
+        UnaCard(title: Text('Recommended')),
+        UnaCard(title: Text('Saved')),
+      ],
     ),
   ),
 );
@@ -152,8 +155,8 @@ A page of a few cards scrolls with `scrollable: true`, and the page is a
 layer of its own, so scrolling repaints nothing. A long feed is a lazy
 list instead (a `ListView.builder` or slivers) with the same margins.
 
-- `PageContainer(maxWidth: ...)` centres a page narrower than the app bar
-  (a profile, a form); `PageContainer(padding: ...)` replaces the page
+- `UnaPageContainer(maxWidth: ...)` centres a page narrower than the app bar
+  (a profile, a form); `UnaPageContainer(padding: ...)` replaces the page
   margins, and the safe area is still added.
 - **A strip that runs to the screen edge** (a filter bar of chips that
   scrolls sideways on a phone, a row of stories) cannot live inside the
@@ -162,14 +165,14 @@ list instead (a `ListView.builder` or slivers) with the same margins.
 
 ```dart
 Widget build(BuildContext context) {
-  final theme = Theme.of(context);
+  final theme = UnaTheme.of(context);
   final margin = (theme.layoutTheme.pagePadding ?? EdgeInsets.zero)
       .resolve(Directionality.of(context));
   Widget inset(Widget child) => Padding(
     padding: EdgeInsets.only(left: margin.left, right: margin.right),
     child: child,
   );
-  return PageContainer(
+  return UnaPageContainer(
     scrollable: true,
     padding: EdgeInsets.only(top: margin.top, bottom: margin.bottom),
     child: UnaColumn(
@@ -178,19 +181,19 @@ Widget build(BuildContext context) {
       mainAxisSize: MainAxisSize.min,
       children: [
         inset(Text('Jobs', style: theme.textTheme.h1)),
-        ChipGroup<String>(
+        UnaChipGroup<String>(
           value: _filter,
           onChanged: (value) => setState(() => _filter = value!),
           allowDeselection: false,
           wrap: false, // one row that scrolls, fading at its edges
           padding: EdgeInsets.symmetric(horizontal: margin.left),
           items: const [
-            ChipGroupItem(value: 'all', label: Text('All')),
-            ChipGroupItem(value: 'remote', label: Text('Remote')),
-            ChipGroupItem(value: 'hybrid', label: Text('Hybrid')),
+            UnaChipGroupItem(value: 'all', label: Text('All')),
+            UnaChipGroupItem(value: 'remote', label: Text('Remote')),
+            UnaChipGroupItem(value: 'hybrid', label: Text('Hybrid')),
           ],
         ),
-        inset(const Card(title: Text('Results'))),
+        inset(const UnaCard(title: Text('Results'))),
       ],
     ),
   );
@@ -202,15 +205,15 @@ Widget build(BuildContext context) {
 On a desktop, decide how many columns fit from the width the page actually
 has, not from the form factor, so a window between 800 and 1200 wide
 degrades column by column. Read it with a `LayoutBuilder` inside the
-`PageContainer`, put `GapSize.xl` between the columns and `GapSize.lg`
+`UnaPageContainer`, put `GapSize.xl` between the columns and `GapSize.lg`
 between the cards in each:
 
 ```dart
-PageContainer(
+UnaPageContainer(
   scrollable: true,
   child: LayoutBuilder(
     builder: (context, constraints) {
-      final columnGap = Theme.of(context).layoutTheme.gap(GapSize.xl);
+      final columnGap = UnaTheme.of(context).layoutTheme.gap(GapSize.xl);
       const railWidth = 320.0;
       final main = UnaColumn(
         gap: GapSize.lg,
@@ -250,32 +253,32 @@ of the same screen is usually a different widget under
 
 ## Inside a card
 
-A `Card` already pads its content with `theme.cardTheme.padding`, styles
+A `UnaCard` already pads its content with `theme.cardTheme.padding`, styles
 its title and description and spaces them; do not pad inside it again. Lay
 the content out with the same gap scale:
 
 - `GapSize.md` between the blocks of a card (header, body, media,
   actions), `GapSize.xs` between a title and its muted line, `GapSize.sm`
   between buttons.
-- A `Divider` between sections of a card passes `margin: EdgeInsets.zero`:
+- A `UnaDivider` between sections of a card passes `margin: EdgeInsets.zero`:
   the shadcn-derived styles (`crisp`, `pebble`, `sharp`) give a divider a
   16-point margin of its own.
 - Change a card's padding or radius through its `style`, never by
-  wrapping it: `Card(style: CardTheme(padding: EdgeInsets.all(
+  wrapping it: `UnaCard(style: UnaCardTheme(padding: EdgeInsets.all(
   theme.layoutTheme.gap(GapSize.xl))), child: ...)`.
 - A panel laid out like a card without being one takes
   `theme.cardTheme.padding` as its padding, so it lines up.
 - Full-width children of a card or a form: `UnaColumn` with
-  `crossAxisAlignment: CrossAxisAlignment.stretch`, a `Divider` between
+  `crossAxisAlignment: CrossAxisAlignment.stretch`, a `UnaDivider` between
   groups, the primary action above an outline cancel.
 
 ## Spacing steps
 
-The second scale is numeric. `ThemeData.spacing` is one step, 4 logical
+The second scale is numeric. `UnaThemeData.spacing` is one step, 4 logical
 pixels by default, and `spacing: 3`, `Gap(2)` and `UnaPadding.all(4)` are
 multiples of it; `theme.spacing(6)` reads a measure in pixels. Steps do
 not follow the form factor. They rescale together when the step changes
-(`ThemeData(spacing: const Spacing(step: 5))`), and the named gaps scale
+(`UnaThemeData(spacing: const Spacing(step: 5))`), and the named gaps scale
 with them. Use steps for the inside of a component, where a design gives a
 specific measure, and the named gaps for the space between components.
 `Gap.raw(10)` is in pixels and bypasses both scales, for a value that is
@@ -286,9 +289,9 @@ UnaColumn(
   spacing: 3, // 12 at the default step
   crossAxisAlignment: CrossAxisAlignment.stretch,
   children: [
-    const TextField(placeholder: Text('Email')),
-    const TextField(placeholder: Text('Password')),
-    Button(onPressed: () {}, child: const Text('Sign in')),
+    const UnaTextField(placeholder: Text('Email')),
+    const UnaTextField(placeholder: Text('Password')),
+    UnaButton(onPressed: () {}, child: const Text('Sign in')),
   ],
 )
 

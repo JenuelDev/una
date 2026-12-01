@@ -6,9 +6,9 @@ final backButtonDoc = ComponentDoc(
   slug: 'back_button',
   title: 'Back Button',
   description:
-      'The two buttons that leave a page. `BackButton` is a caret pointing '
-      'at the start of the line; `CloseButton` is a cross. Each pops the '
-      'page it is on, and an `AppBar` shows the right one by itself, which '
+      'The two buttons that leave a page. `UnaBackButton` is a caret pointing '
+      'at the start of the line; `UnaCloseButton` is a cross. Each pops the '
+      'page it is on, and a `UnaAppBar` shows the right one by itself, which '
       'is a back button on a page that can be popped and a close button on '
       'a full-screen dialog.',
   examples: [

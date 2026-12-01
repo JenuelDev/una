@@ -9,10 +9,14 @@ part of 'stepper.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$StepperTheme {
+mixin _$UnaStepperTheme {
   bool get canMerge => true;
 
-  static StepperTheme? lerp(StepperTheme? a, StepperTheme? b, double t) {
+  static UnaStepperTheme? lerp(
+    UnaStepperTheme? a,
+    UnaStepperTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$StepperTheme {
       return t == 0.0 ? a : null;
     }
 
-    return StepperTheme(
+    return UnaStepperTheme(
       indicatorSize: lerpDouble$(a.indicatorSize, b.indicatorSize, t),
       indicatorColor: Color.lerp(a.indicatorColor, b.indicatorColor, t),
       indicatorBorderColor: Color.lerp(
@@ -71,7 +75,7 @@ mixin _$StepperTheme {
     );
   }
 
-  StepperTheme copyWith({
+  UnaStepperTheme copyWith({
     double? indicatorSize,
     Color? indicatorColor,
     Color? indicatorBorderColor,
@@ -91,9 +95,9 @@ mixin _$StepperTheme {
     EdgeInsetsGeometry? contentPadding,
     MotionSpring? connectorSpring,
   }) {
-    final _this = (this as StepperTheme);
+    final _this = (this as UnaStepperTheme);
 
-    return StepperTheme(
+    return UnaStepperTheme(
       indicatorSize: indicatorSize ?? _this.indicatorSize,
       indicatorColor: indicatorColor ?? _this.indicatorColor,
       indicatorBorderColor: indicatorBorderColor ?? _this.indicatorBorderColor,
@@ -117,8 +121,8 @@ mixin _$StepperTheme {
     );
   }
 
-  StepperTheme merge(StepperTheme? other) {
-    final _this = (this as StepperTheme);
+  UnaStepperTheme merge(UnaStepperTheme? other) {
+    final _this = (this as UnaStepperTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -164,8 +168,8 @@ mixin _$StepperTheme {
       return false;
     }
 
-    final _this = (this as StepperTheme);
-    final _other = (other as StepperTheme);
+    final _this = (this as UnaStepperTheme);
+    final _other = (other as UnaStepperTheme);
 
     return _other.indicatorSize == _this.indicatorSize &&
         _other.indicatorColor == _this.indicatorColor &&
@@ -189,7 +193,7 @@ mixin _$StepperTheme {
 
   @override
   int get hashCode {
-    final _this = (this as StepperTheme);
+    final _this = (this as UnaStepperTheme);
 
     return Object.hash(
       runtimeType,

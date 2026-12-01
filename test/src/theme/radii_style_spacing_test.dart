@@ -101,7 +101,7 @@ void main() {
     });
 
     test('the default theme carries that scale and base', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       expect(theme.radius, const BorderRadius.all(Radius.circular(10)));
       expect(theme.radii.scale, StyleTokens.fluid.radiusScale);
       expect(
@@ -121,13 +121,13 @@ void main() {
       );
       // On both form factors.
       expect(
-        ThemeData(formFactor: FormFactor.mobile).radii,
+        UnaThemeData(formFactor: FormFactor.mobile).radii,
         theme.radii,
       );
     });
 
     test('the una surfaces land on the scale', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       double radiusOf(BorderRadiusGeometry? r) =>
           r!.resolve(TextDirection.ltr).topLeft.x;
 
@@ -158,7 +158,7 @@ void main() {
     });
 
     test('a theme radius rescales the una steps', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         radius: const BorderRadius.all(Radius.circular(20)),
       );
       expect(theme.radii.sm.topLeft.x, closeTo(12, 1e-9));
@@ -168,7 +168,7 @@ void main() {
 
     test('the shadcn styles keep a base of 8 on the Tailwind scale', () {
       for (final style in [StyleTokens.crisp, StyleTokens.pebble]) {
-        final theme = ThemeData(style: style);
+        final theme = UnaThemeData(style: style);
         expect(theme.radius.topLeft.x, 8, reason: style.name);
         expect(theme.radii.sm.topLeft.x, 6, reason: style.name);
         expect(theme.radii.lg.topLeft.x, 10, reason: style.name);
@@ -304,9 +304,9 @@ void main() {
         expect(style.subtitle, isNull, reason: style.name);
         expect(style.small, isNull, reason: style.name);
       }
-      final vega = ThemeData(style: FixtureStyles.vega);
-      final mira = ThemeData(style: FixtureStyles.mira);
-      final sera = ThemeData(style: FixtureStyles.sera);
+      final vega = UnaThemeData(style: FixtureStyles.vega);
+      final mira = UnaThemeData(style: FixtureStyles.mira);
+      final sera = UnaThemeData(style: FixtureStyles.sera);
 
       expect(vega.textTheme.small.fontSize, 14);
       expect(vega.textTheme.small.fontWeight, FontWeight.w500);
@@ -332,7 +332,7 @@ void main() {
       // role, large `subtitle`, and small and muted `small`. A role that
       // names no weight (body, small) keeps the text theme's own.
       void expectScale(
-        ThemeData theme, {
+        UnaThemeData theme, {
         required double h1,
         required double h1Tracking,
         required double h3,
@@ -366,7 +366,7 @@ void main() {
       // subtitle 14/20 and small 13/18, over a 16-point medium title and
       // 14-point body.
       for (final style in const [StyleTokens.crisp, StyleTokens.pebble]) {
-        final theme = ThemeData(style: style);
+        final theme = UnaThemeData(style: style);
         expectScale(
           theme,
           h1: 30,
@@ -389,7 +389,7 @@ void main() {
       // lyra is a step smaller throughout: display 24/32, headline 18/24,
       // subtitle 13/18 and small 12/16, over a 14-point title and 12-point
       // body.
-      final lyra = ThemeData(style: StyleTokens.sharp);
+      final lyra = UnaThemeData(style: StyleTokens.sharp);
       expectScale(
         lyra,
         h1: 24,
@@ -409,7 +409,7 @@ void main() {
 
       // una is unchanged, on a desktop and on a phone.
       expectScale(
-        ThemeData(),
+        UnaThemeData(),
         h1: 30,
         h1Tracking: -.75,
         h3: 20,
@@ -419,7 +419,7 @@ void main() {
         large: 15,
         small: 13,
       );
-      final phone = ThemeData(formFactor: FormFactor.mobile);
+      final phone = UnaThemeData(formFactor: FormFactor.mobile);
       expect(phone.textTheme.h1.fontSize, 28);
       expect(phone.textTheme.p.fontSize, 15);
       expect(phone.textTheme.h3.fontSize, 20);
@@ -431,7 +431,7 @@ void main() {
     test('a textarea keeps a moderate radius in the round styles', () {
       // maia has rounded-4xl buttons but a rounded-xl textarea: a 32px radius
       // on a tall box eats into the text.
-      final maia = ThemeData(style: StyleTokens.pebble);
+      final maia = UnaThemeData(style: StyleTokens.pebble);
       final buttonRadius =
           (maia.primaryButtonTheme.decoration!.border!.borderRadius!
                   as BorderRadius)
@@ -450,7 +450,7 @@ void main() {
     test(
       'OTP slots round only the ends of the strip, at the control radius',
       () {
-        final maia = ThemeData(style: StyleTokens.pebble);
+        final maia = UnaThemeData(style: StyleTokens.pebble);
 
         expect(maia.otpFieldTheme.middleBorderRadius, BorderRadius.zero);
         expect(maia.otpFieldTheme.firstBorderRadius!.topLeft.x, 32);
@@ -467,7 +467,7 @@ void main() {
     test('every field ring is concentric with its own shape', () {
       // The ring used to be built once from the control radius, so a textarea
       // — which has a radius of its own — was ringed in the wrong shape.
-      final maia = ThemeData(style: StyleTokens.pebble);
+      final maia = UnaThemeData(style: StyleTokens.pebble);
 
       final controlRing =
           maia.decoration.secondaryFocusedBorder!.borderRadius! as BorderRadius;
@@ -481,7 +481,7 @@ void main() {
     });
 
     test('OTP slots ring like any other field', () {
-      final vega = ThemeData(style: FixtureStyles.vega);
+      final vega = UnaThemeData(style: FixtureStyles.vega);
       final ring = vega.otpFieldTheme.decoration!.secondaryFocusedBorder!.top!;
 
       expect(ring.width, vega.style.ringWidth);
@@ -495,7 +495,7 @@ void main() {
       // Textarea resolved padding, alignment and gap from `textFieldTheme`,
       // which made every textarea-specific value in `textareaTheme` dead —
       // a multi-line field was padded like a single-line one.
-      final theme = ThemeData(style: StyleTokens.crisp);
+      final theme = UnaThemeData(style: StyleTokens.crisp);
 
       expect(
         theme.textareaTheme.padding,
@@ -508,7 +508,7 @@ void main() {
     });
 
     test('a single-line field centres its text in its fixed height', () {
-      final theme = ThemeData(style: StyleTokens.crisp);
+      final theme = UnaThemeData(style: StyleTokens.crisp);
 
       // nova sizes its fields `h-8`.
       expect(theme.textFieldTheme.constraints!.minHeight, 32);
@@ -521,7 +521,7 @@ void main() {
 
     test('checkbox and radio share their unchecked look', () {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
+        final theme = UnaThemeData(brightness: brightness);
         final fill = theme.checkboxTheme.uncheckedColor;
 
         expect(fill, theme.radioTheme.decoration!.color, reason: '$brightness');
@@ -537,7 +537,7 @@ void main() {
     });
 
     test('overlays are light and blurred, as shadcn draws them', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
 
       // `bg-black/10` — light enough that the palette behind stays visible,
       // which only works because the barrier is also blurred.
@@ -549,7 +549,7 @@ void main() {
     test('tabs are as wide as their labels, not the bar', () {
       // shadcn's TabsList is `w-fit`; ours stretched every tab across the
       // whole bar, which read as enormous padding inside it.
-      final theme = ThemeData(style: StyleTokens.crisp);
+      final theme = UnaThemeData(style: StyleTokens.crisp);
       expect(theme.tabsTheme.expandTabs ?? false, isFalse);
       expect(theme.tabsTheme.padding, const EdgeInsets.all(3)); // p-[3px]
       expect(
@@ -587,7 +587,7 @@ void main() {
     });
 
     test('fields outline with --input, surfaces with a foreground wash', () {
-      final theme = ThemeData(style: StyleTokens.crisp);
+      final theme = UnaThemeData(style: StyleTokens.crisp);
 
       expect(
         theme.textFieldTheme.decoration!.border!.top!.color,
@@ -605,8 +605,8 @@ void main() {
     });
 
     test('sera underlines its fields instead of boxing them', () {
-      final sera = ThemeData(style: FixtureStyles.sera);
-      final vega = ThemeData(style: FixtureStyles.vega);
+      final sera = UnaThemeData(style: FixtureStyles.sera);
+      final vega = UnaThemeData(style: FixtureStyles.vega);
 
       final seraBorder = sera.textFieldTheme.decoration!.border!;
       expect(seraBorder.bottom, isNotNull);
@@ -687,15 +687,15 @@ void main() {
     });
   });
 
-  group('ThemeData style and spacing', () {
+  group('UnaThemeData style and spacing', () {
     test('the card radius follows the theme radius', () {
-      // The bug this pins: CardTheme.borderRadius was hardcoded to 8, so
+      // The bug this pins: UnaCardTheme.borderRadius was hardcoded to 8, so
       // setting a radius moved buttons and inputs but left cards alone.
-      final small = ThemeData(
+      final small = UnaThemeData(
         style: StyleTokens.crisp,
         radius: const BorderRadius.all(Radius.circular(4)),
       );
-      final large = ThemeData(
+      final large = UnaThemeData(
         style: StyleTokens.crisp,
         radius: const BorderRadius.all(Radius.circular(16)),
       );
@@ -709,7 +709,7 @@ void main() {
     });
 
     test('a style reshapes every radius at once', () {
-      final lyra = ThemeData(style: StyleTokens.sharp);
+      final lyra = UnaThemeData(style: StyleTokens.sharp);
       expect(lyra.cardTheme.borderRadius, BorderRadius.zero);
       expect(lyra.primaryDialogTheme.borderRadius, BorderRadius.zero);
       expect(
@@ -717,13 +717,13 @@ void main() {
         BorderRadius.zero,
       );
 
-      final luma = ThemeData(style: FixtureStyles.luma);
+      final luma = UnaThemeData(style: FixtureStyles.luma);
       expect(luma.cardTheme.borderRadius!.topLeft.x, greaterThan(8));
     });
 
     test('button labels follow the style typography', () {
-      final vega = ThemeData(style: FixtureStyles.vega);
-      final sera = ThemeData(style: FixtureStyles.sera);
+      final vega = UnaThemeData(style: FixtureStyles.vega);
+      final sera = UnaThemeData(style: FixtureStyles.sera);
 
       expect(
         vega.primaryButtonTheme.textStyle!.fontSize,
@@ -752,8 +752,8 @@ void main() {
     });
 
     test('the metrics reach the component themes', () {
-      final mira = ThemeData(style: FixtureStyles.mira);
-      final sera = ThemeData(style: FixtureStyles.sera);
+      final mira = UnaThemeData(style: FixtureStyles.mira);
+      final sera = UnaThemeData(style: FixtureStyles.sera);
 
       expect(mira.buttonSizesTheme.regular!.height, 28);
       expect(sera.buttonSizesTheme.regular!.height, 40);
@@ -782,8 +782,8 @@ void main() {
     });
 
     test('the focus ring follows the style', () {
-      final lyra = ThemeData(style: StyleTokens.sharp);
-      final vega = ThemeData(style: FixtureStyles.vega);
+      final lyra = UnaThemeData(style: StyleTokens.sharp);
+      final vega = UnaThemeData(style: FixtureStyles.vega);
 
       expect(lyra.decoration.secondaryFocusedBorder!.top!.width, 1);
       expect(vega.decoration.secondaryFocusedBorder!.top!.width, 3);
@@ -792,8 +792,8 @@ void main() {
     });
 
     test('spacing drives component padding', () {
-      final normal = ThemeData(style: StyleTokens.crisp);
-      final tight = ThemeData(
+      final normal = UnaThemeData(style: StyleTokens.crisp);
+      final tight = UnaThemeData(
         style: StyleTokens.crisp,
         spacing: const Spacing(step: 2),
       );
@@ -811,7 +811,7 @@ void main() {
     });
 
     test('style and spacing survive copyWith', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         style: FixtureStyles.rhea,
         spacing: const Spacing(step: 5),
       );
@@ -836,7 +836,7 @@ void main() {
         effectiveTextTheme: DefaultThemeVariant.defaultTextTheme,
         style: FixtureStyles.rhea,
       );
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         variant: variant,
         radius: const BorderRadius.all(Radius.circular(16)),
       );
@@ -856,7 +856,7 @@ void main() {
         radius: const BorderRadius.all(Radius.circular(6)),
         effectiveTextTheme: DefaultThemeVariant.defaultTextTheme,
       );
-      final theme = ThemeData(variant: variant);
+      final theme = UnaThemeData(variant: variant);
 
       expect(theme.variant, same(variant));
       // The theme's own radius agrees with the variant rather than defaulting

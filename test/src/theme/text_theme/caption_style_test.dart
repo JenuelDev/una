@@ -2,20 +2,20 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-// `TextTheme.caption` is the app-facing fine-print style: the size, line
+// `UnaTextTheme.caption` is the app-facing fine-print style: the size, line
 // height and tracking of the style's `caption` role, at the regular weight
 // and in the muted colour. Screens read it instead of shrinking `muted`
 // with a literal font size, so it has to follow the style, the form factor
 // and the scheme.
 
 void main() {
-  group('TextTheme.caption', () {
+  group('UnaTextTheme.caption', () {
     for (final style in StyleTokens.all) {
       for (final formFactor in FormFactor.values) {
         for (final brightness in Brightness.values) {
           test('${style.name}, ${formFactor.name}, ${brightness.name}: the '
               'caption role, regular and muted', () {
-            final theme = ThemeData(
+            final theme = UnaThemeData(
               style: style,
               formFactor: formFactor,
               brightness: brightness,
@@ -43,7 +43,7 @@ void main() {
     }
 
     test('follows a customised caption role', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         style: StyleTokens.fluid.copyWith(
           caption: const TextRole(
             fontSize: 16,
@@ -65,8 +65,8 @@ void main() {
 
     test('a text theme that states its own caption colour keeps it', () {
       const ink = Color(0xFF123456);
-      final theme = ThemeData(
-        textTheme: TextTheme(
+      final theme = UnaThemeData(
+        textTheme: UnaTextTheme(
           caption: const TextStyle(color: ink, fontWeight: FontWeight.w400),
         ),
       );
@@ -76,7 +76,7 @@ void main() {
     test('is carried by copyWith, merge, apply, lerp and equality', () {
       const a = TextStyle(fontSize: 10);
       const b = TextStyle(fontSize: 20);
-      final base = TextTheme();
+      final base = UnaTextTheme();
       final withA = base.copyWith(caption: a);
       final withB = base.copyWith(caption: b);
 
@@ -87,7 +87,7 @@ void main() {
 
       expect(base.merge(withA).caption.fontSize, 10);
       expect(withA.apply(fontSizeFactor: 2).caption.fontSize, 20);
-      expect(TextTheme.lerp(withA, withB, .5)!.caption.fontSize, 15);
+      expect(UnaTextTheme.lerp(withA, withB, .5)!.caption.fontSize, 15);
     });
 
     test('a font builder reaches it, and its weight changes keep the face', () {
@@ -116,7 +116,9 @@ void main() {
         fontWeight: fontWeight,
       );
 
-      final theme = ThemeData(textTheme: TextTheme.fromGoogleFont(builder));
+      final theme = UnaThemeData(
+        textTheme: UnaTextTheme.fromGoogleFont(builder),
+      );
       final caption = theme.textTheme.caption;
       expect(caption, isA<BuilderTextStyle>());
       expect(caption.fontFamily, 'Fake_400');

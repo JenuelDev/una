@@ -38,27 +38,27 @@ class _ScaffoldFooterExampleState extends State<ScaffoldFooterExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
       // On a real phone the platform reports the keyboard; here a stand-in
       // is raised while the field has the focus.
       keyboardHeight: _focus.hasFocus ? 180 : 0,
-      child: Scaffold(
-        appBar: const AppBar(title: Text('Mei Tanaka')),
-        bottomNavigationBar: BottomNavigationBar(
+      child: UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Mei Tanaka')),
+        bottomNavigationBar: UnaBottomNavigationBar(
           selectedIndex: 1,
           onDestinationSelected: (_) {},
           destinations: const [
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.house),
               label: 'Home',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.chatCircleDots),
               label: 'Messages',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.user),
               label: 'Profile',
             ),
@@ -67,8 +67,8 @@ class _ScaffoldFooterExampleState extends State<ScaffoldFooterExample> {
         // Above the bottom bar, and above the keyboard when it is up.
         footer: Padding(
           padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.sm)),
-          child: Glass(
-            level: GlassLevel.strong,
+          child: UnaGlass(
+            level: UnaGlassLevel.strong,
             borderRadius: theme.radii.full,
             shadows: theme.style.floatingShadow,
             padding: EdgeInsetsDirectional.only(
@@ -78,7 +78,7 @@ class _ScaffoldFooterExampleState extends State<ScaffoldFooterExample> {
             child: Row(
               children: [
                 Expanded(
-                  child: TextField(
+                  child: UnaTextField(
                     controller: _draft,
                     focusNode: _focus,
                     placeholder: const Text('Write a message…'),
@@ -86,7 +86,7 @@ class _ScaffoldFooterExampleState extends State<ScaffoldFooterExample> {
                     onSubmitted: (_) => _send(),
                   ),
                 ),
-                IconButton(
+                UnaIconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.paperPlaneTilt),
                   semanticLabel: 'Send',
                   onPressed: _send,
@@ -110,10 +110,10 @@ class _ScaffoldFooterExampleState extends State<ScaffoldFooterExample> {
                     padding: EdgeInsets.only(
                       bottom: theme.layoutTheme.gap(GapSize.sm),
                     ),
-                    child: ChatBubble(
+                    child: UnaChatBubble(
                       direction: index.isOdd
-                          ? ChatBubbleDirection.outgoing
-                          : ChatBubbleDirection.incoming,
+                          ? UnaChatBubbleDirection.outgoing
+                          : UnaChatBubbleDirection.incoming,
                       child: Text(message),
                     ),
                   ),

@@ -13,40 +13,42 @@ void main() {
     );
   }
 
-  group('ProgressBar', () {
-    testWidgets('ProgressBar indeterminate matches goldens', (tester) async {
-      await tester.pumpWidget(createTestWidget(const ProgressBar()));
+  group('UnaProgressBar', () {
+    testWidgets('UnaProgressBar indeterminate matches goldens', (tester) async {
+      await tester.pumpWidget(createTestWidget(const UnaProgressBar()));
 
       await expectLater(
-        find.byType(ProgressBar),
+        find.byType(UnaProgressBar),
         matchesGoldenFile('goldens/progress_indeterminate.png'),
       );
     });
 
-    testWidgets('ProgressBar determinate matches goldens', (tester) async {
-      await tester.pumpWidget(createTestWidget(const ProgressBar(value: 0.5)));
+    testWidgets('UnaProgressBar determinate matches goldens', (tester) async {
+      await tester.pumpWidget(
+        createTestWidget(const UnaProgressBar(value: 0.5)),
+      );
 
       await expectLater(
-        find.byType(ProgressBar),
+        find.byType(UnaProgressBar),
         matchesGoldenFile('goldens/progress_determinate.png'),
       );
     });
 
-    testWidgets('announces a percentage, as a ProgressRing does, or the '
+    testWidgets('announces a percentage, as a UnaProgressRing does, or the '
         'value it is given', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
         createTestWidget(
-          const ProgressBar(value: .42, semanticLabel: 'Upload'),
+          const UnaProgressBar(value: .42, semanticLabel: 'Upload'),
         ),
       );
       expect(
-        tester.getSemantics(find.byType(ProgressBar)),
+        tester.getSemantics(find.byType(UnaProgressBar)),
         matchesSemantics(label: 'Upload', value: '42%'),
       );
       await tester.pumpWidget(
         createTestWidget(
-          const ProgressBar(
+          const UnaProgressBar(
             value: .42,
             semanticLabel: 'Upload',
             semanticValue: 'Almost half',
@@ -54,7 +56,7 @@ void main() {
         ),
       );
       expect(
-        tester.getSemantics(find.byType(ProgressBar)),
+        tester.getSemantics(find.byType(UnaProgressBar)),
         matchesSemantics(label: 'Upload', value: 'Almost half'),
       );
       handle.dispose();
@@ -68,7 +70,7 @@ void main() {
         createTestWidget(
           ValueListenableBuilder<double?>(
             valueListenable: value,
-            builder: (context, v, _) => ProgressBar(value: v),
+            builder: (context, v, _) => UnaProgressBar(value: v),
           ),
         ),
       );

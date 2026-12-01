@@ -17,38 +17,38 @@ import 'package:una/src/utils/intl_locale.dart';
 import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// Possible ways for a user to interact with a [Slider].
-enum SliderInteraction {
-  /// Allows the user to interact with a [Slider] by tapping or sliding
+/// Possible ways for a user to interact with a [UnaSlider].
+enum UnaSliderInteraction {
+  /// Allows the user to interact with a [UnaSlider] by tapping or sliding
   /// anywhere on the track.
   ///
   /// Essentially all possible interactions are allowed.
   ///
-  /// This is different from [SliderInteraction.slideOnly] as when you try
+  /// This is different from [UnaSliderInteraction.slideOnly] as when you try
   /// to slide anywhere other than the thumb, the thumb will move to the first
   /// point of contact.
   tapAndSlide,
 
-  /// Allows the user to interact with a [Slider] by only tapping anywhere
+  /// Allows the user to interact with a [UnaSlider] by only tapping anywhere
   /// on the track.
   ///
   /// Sliding interaction is ignored.
   tapOnly,
 
-  /// Allows the user to interact with a [Slider] only by sliding anywhere
+  /// Allows the user to interact with a [UnaSlider] only by sliding anywhere
   /// on the track.
   ///
   /// Tapping interaction is ignored.
   slideOnly,
 
-  /// Allows the user to interact with a [Slider] only by sliding the thumb.
+  /// Allows the user to interact with a [UnaSlider] only by sliding the thumb.
   ///
   /// Tapping and sliding interactions on the track are ignored.
   slideThumb,
 }
 
 /// When a slider shows its value in a bubble above the thumb.
-enum SliderValueIndicator {
+enum UnaSliderValueIndicator {
   /// Never. The value is still announced to assistive technology.
   never,
 
@@ -64,13 +64,13 @@ enum SliderValueIndicator {
 /// Allows users to select a value from a continuous range by dragging a thumb
 /// along a track.
 ///
-/// See [RangeSlider] for a slider with more than one thumb.
-class Slider extends StatefulWidget {
-  /// Creates a [Slider].
+/// See [UnaRangeSlider] for a slider with more than one thumb.
+class UnaSlider extends StatefulWidget {
+  /// Creates a [UnaSlider].
   ///
   /// Give [value] to hold the value yourself, changing it in [onChanged],
   /// or [initialValue] to let the slider keep it.
-  const Slider({
+  const UnaSlider({
     super.key,
     this.value,
     this.initialValue,
@@ -97,7 +97,7 @@ class Slider extends StatefulWidget {
     this.onChangeEnd,
     this.divisions,
     this.showDivisionMarks = true,
-    this.valueIndicator = SliderValueIndicator.never,
+    this.valueIndicator = UnaSliderValueIndicator.never,
     this.valueLabel,
     this.semanticLabel,
     this.semanticFormatterCallback,
@@ -115,14 +115,14 @@ class Slider extends StatefulWidget {
   /// The value the slider starts with when it keeps its own state.
   final double? initialValue;
 
-  /// {@template Slider.onChanged}
+  /// {@template UnaSlider.onChanged}
   /// Callback that is called when the slider value changes.
   ///
   /// Provides the new value as an argument.
   /// {@endtemplate}
   final ValueChanged<double>? onChanged;
 
-  /// {@template Slider.enabled}
+  /// {@template UnaSlider.enabled}
   /// Whether the slider is enabled.
   ///
   /// When disabled, the slider cannot be interacted with and visually appears
@@ -130,21 +130,21 @@ class Slider extends StatefulWidget {
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template Slider.min}
+  /// {@template UnaSlider.min}
   /// The minimum value the slider can take.
   ///
   /// Defaults to 0.0.
   /// {@endtemplate}
   final double? min;
 
-  /// {@template Slider.max}
+  /// {@template UnaSlider.max}
   /// The maximum value the slider can take.
   ///
   /// Defaults to 1.0.
   /// {@endtemplate}
   final double? max;
 
-  /// {@template Slider.focusNode}
+  /// {@template UnaSlider.focusNode}
   /// The focus node to control the focus state of the slider.
   ///
   /// If null, a default [FocusNode] will be created internally.
@@ -156,119 +156,119 @@ class Slider extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<bool>? onFocusChange;
 
-  /// {@template Slider.autofocus}
+  /// {@template UnaSlider.autofocus}
   /// Whether the slider should automatically focus when it is first built.
   ///
   /// Defaults to false.
   /// {@endtemplate}
   final bool autofocus;
 
-  /// {@template Slider.mouseCursor}
+  /// {@template UnaSlider.mouseCursor}
   /// The cursor for the slider when it is enabled.
   ///
   /// Defaults to [SystemMouseCursors.click].
   /// {@endtemplate}
   final MouseCursor? mouseCursor;
 
-  /// {@template Slider.disabledMouseCursor}
+  /// {@template UnaSlider.disabledMouseCursor}
   /// The cursor for the slider when it is disabled.
   ///
   /// Defaults to [SystemMouseCursors.forbidden].
   /// {@endtemplate}
   final MouseCursor? disabledMouseCursor;
 
-  /// {@template Slider.thumbColor}
+  /// {@template UnaSlider.thumbColor}
   /// The color of the slider thumb when enabled.
   ///
   /// Defaults to the theme's background color.
   /// {@endtemplate}
   final Color? thumbColor;
 
-  /// {@template Slider.disabledThumbColor}
+  /// {@template UnaSlider.disabledThumbColor}
   /// The color of the slider thumb when disabled.
   ///
   /// Defaults to the theme's background color.
   /// {@endtemplate}
   final Color? disabledThumbColor;
 
-  /// {@template Slider.thumbBorderColor}
+  /// {@template UnaSlider.thumbBorderColor}
   /// The border color of the slider thumb when enabled.
   ///
   /// Defaults to the theme's primary color.
   /// {@endtemplate}
   final Color? thumbBorderColor;
 
-  /// {@template Slider.disabledThumbBorderColor}
+  /// {@template UnaSlider.disabledThumbBorderColor}
   /// The border color of the slider thumb when disabled.
   ///
   /// Defaults to a semi-transparent version of the theme's primary color.
   /// {@endtemplate}
   final Color? disabledThumbBorderColor;
 
-  /// {@template Slider.activeTrackColor}
+  /// {@template UnaSlider.activeTrackColor}
   /// The color of the active portion of the slider track.
   ///
   /// Defaults to the theme's primary color.
   /// {@endtemplate}
   final Color? activeTrackColor;
 
-  /// {@template Slider.inactiveTrackColor}
+  /// {@template UnaSlider.inactiveTrackColor}
   /// The color of the inactive portion of the slider track.
   ///
   /// Defaults to the theme's secondary color.
   /// {@endtemplate}
   final Color? inactiveTrackColor;
 
-  /// {@template Slider.disabledActiveTrackColor}
+  /// {@template UnaSlider.disabledActiveTrackColor}
   /// The color of the active track when the slider is disabled.
   ///
   /// Defaults to a semi-transparent version of the theme's primary color.
   /// {@endtemplate}
   final Color? disabledActiveTrackColor;
 
-  /// {@template Slider.disabledInactiveTrackColor}
+  /// {@template UnaSlider.disabledInactiveTrackColor}
   /// The color of the inactive track when the slider is disabled.
   ///
   /// Defaults to a semi-transparent version of the theme's secondary color.
   /// {@endtemplate}
   final Color? disabledInactiveTrackColor;
 
-  /// {@template Slider.trackHeight}
+  /// {@template UnaSlider.trackHeight}
   /// The height of the slider track.
   ///
   /// Defaults to 8.0.
   /// {@endtemplate}
   final double? trackHeight;
 
-  /// {@template Slider.thumbRadius}
+  /// {@template UnaSlider.thumbRadius}
   /// The radius of the slider thumb.
   ///
   /// Defaults to 10.0.
   /// {@endtemplate}
   final double? thumbRadius;
 
-  /// {@template Slider.onChangeStart}
+  /// {@template UnaSlider.onChangeStart}
   /// Callback that is called when the user starts to change the slider value.
   ///
   /// Provides the starting value as an argument.
   /// {@endtemplate}
   final ValueChanged<double>? onChangeStart;
 
-  /// {@template Slider.onChangeEnd}
+  /// {@template UnaSlider.onChangeEnd}
   /// Callback that is called when the user finishes changing the slider value.
   ///
   /// Provides the ending value as an argument.
   /// {@endtemplate}
   final ValueChanged<double>? onChangeEnd;
 
-  /// {@template Slider.divisions}
+  /// {@template UnaSlider.divisions}
   /// The number of discrete divisions the slider has.
   ///
   /// When provided, the slider will snap to these divisions.
   /// {@endtemplate}
   final int? divisions;
 
-  /// {@template Slider.showDivisionMarks}
+  /// {@template UnaSlider.showDivisionMarks}
   /// Whether to draw the tick marks on the track when [divisions] is set.
   ///
   /// Snapping still applies either way; set this to false for a clean track
@@ -276,42 +276,42 @@ class Slider extends StatefulWidget {
   /// {@endtemplate}
   final bool showDivisionMarks;
 
-  /// {@template Slider.valueIndicator}
+  /// {@template UnaSlider.valueIndicator}
   /// When the value shows in a bubble above the thumb: never, while the
   /// thumb is dragged, hovered or focused, or always.
   /// {@endtemplate}
-  final SliderValueIndicator valueIndicator;
+  final UnaSliderValueIndicator valueIndicator;
 
-  /// {@template Slider.valueLabel}
+  /// {@template UnaSlider.valueLabel}
   /// Turns a value into the text of the bubble, and into what assistive
   /// technology reads when there is no [semanticFormatterCallback].
   /// Defaults to the number, with decimals only when it has any.
   /// {@endtemplate}
   final String Function(double value)? valueLabel;
 
-  /// {@template Slider.semanticLabel}
+  /// {@template UnaSlider.semanticLabel}
   /// The slider's accessible name, announced by assistive technologies
   /// together with its value.
   /// {@endtemplate}
   final String? semanticLabel;
 
-  /// {@template Slider.semanticFormatterCallback}
+  /// {@template UnaSlider.semanticFormatterCallback}
   /// A semantic formatter to be called by assistive technologies.
   /// {@endtemplate}
   final String Function(double value)? semanticFormatterCallback;
 
-  /// {@template Slider.allowedInteraction}
+  /// {@template UnaSlider.allowedInteraction}
   /// Configures how the user can interact with the slider.
   ///
-  /// Defaults to `SliderInteraction.tapAndSlide`.
+  /// Defaults to `UnaSliderInteraction.tapAndSlide`.
   /// {@endtemplate}
-  final SliderInteraction? allowedInteraction;
+  final UnaSliderInteraction? allowedInteraction;
 
   @override
-  State<Slider> createState() => _SliderState();
+  State<UnaSlider> createState() => _SliderState();
 }
 
-class _SliderState extends State<Slider> {
+class _SliderState extends State<UnaSlider> {
   late double _value = widget.value ?? widget.initialValue!;
 
   @override
@@ -376,19 +376,19 @@ class _SliderState extends State<Slider> {
 /// always the ends of the range.
 ///
 /// ```dart
-/// RangeSlider(
+/// UnaRangeSlider(
 ///   values: _range,
 ///   max: 100,
 ///   onChanged: (values) => setState(() => _range = values),
 /// )
 /// ```
-class RangeSlider extends StatefulWidget {
-  /// Creates a [RangeSlider].
+class UnaRangeSlider extends StatefulWidget {
+  /// Creates a [UnaRangeSlider].
   ///
   /// Give [values] to hold the values yourself, changing them in
   /// [onChanged], or [initialValues] to let the slider keep them: one per
   /// thumb, in ascending order.
-  const RangeSlider({
+  const UnaRangeSlider({
     super.key,
     this.values,
     this.initialValues,
@@ -414,7 +414,7 @@ class RangeSlider extends StatefulWidget {
     this.onChangeEnd,
     this.divisions,
     this.showDivisionMarks = true,
-    this.valueIndicator = SliderValueIndicator.never,
+    this.valueIndicator = UnaSliderValueIndicator.never,
     this.valueLabel,
     this.semanticLabel,
     this.semanticFormatterCallback,
@@ -434,23 +434,23 @@ class RangeSlider extends StatefulWidget {
   /// per thumb in ascending order.
   final List<double>? initialValues;
 
-  /// {@template RangeSlider.onChanged}
+  /// {@template UnaRangeSlider.onChanged}
   /// Callback that is called when any of the slider values change.
   ///
   /// Provides the full list of values as an argument.
   /// {@endtemplate}
   final ValueChanged<List<double>>? onChanged;
 
-  /// {@macro Slider.enabled}
+  /// {@macro UnaSlider.enabled}
   final bool enabled;
 
-  /// {@macro Slider.min}
+  /// {@macro UnaSlider.min}
   final double? min;
 
-  /// {@macro Slider.max}
+  /// {@macro UnaSlider.max}
   final double? max;
 
-  /// {@template RangeSlider.autofocus}
+  /// {@template UnaRangeSlider.autofocus}
   /// Whether the lowest thumb should automatically focus when the slider is
   /// first built.
   ///
@@ -462,85 +462,85 @@ class RangeSlider extends StatefulWidget {
   /// their own.
   final FocusNode? focusNode;
 
-  /// {@macro Slider.mouseCursor}
+  /// {@macro UnaSlider.mouseCursor}
   final MouseCursor? mouseCursor;
 
-  /// {@macro Slider.disabledMouseCursor}
+  /// {@macro UnaSlider.disabledMouseCursor}
   final MouseCursor? disabledMouseCursor;
 
-  /// {@macro Slider.thumbColor}
+  /// {@macro UnaSlider.thumbColor}
   final Color? thumbColor;
 
-  /// {@macro Slider.disabledThumbColor}
+  /// {@macro UnaSlider.disabledThumbColor}
   final Color? disabledThumbColor;
 
-  /// {@macro Slider.thumbBorderColor}
+  /// {@macro UnaSlider.thumbBorderColor}
   final Color? thumbBorderColor;
 
-  /// {@macro Slider.disabledThumbBorderColor}
+  /// {@macro UnaSlider.disabledThumbBorderColor}
   final Color? disabledThumbBorderColor;
 
-  /// {@macro Slider.activeTrackColor}
+  /// {@macro UnaSlider.activeTrackColor}
   final Color? activeTrackColor;
 
-  /// {@macro Slider.inactiveTrackColor}
+  /// {@macro UnaSlider.inactiveTrackColor}
   final Color? inactiveTrackColor;
 
-  /// {@macro Slider.disabledActiveTrackColor}
+  /// {@macro UnaSlider.disabledActiveTrackColor}
   final Color? disabledActiveTrackColor;
 
-  /// {@macro Slider.disabledInactiveTrackColor}
+  /// {@macro UnaSlider.disabledInactiveTrackColor}
   final Color? disabledInactiveTrackColor;
 
-  /// {@macro Slider.trackHeight}
+  /// {@macro UnaSlider.trackHeight}
   final double? trackHeight;
 
-  /// {@macro Slider.thumbRadius}
+  /// {@macro UnaSlider.thumbRadius}
   final double? thumbRadius;
 
-  /// {@template RangeSlider.onChangeStart}
+  /// {@template UnaRangeSlider.onChangeStart}
   /// Callback that is called when the user starts to change a value.
   ///
   /// Provides the values as they were when the gesture started.
   /// {@endtemplate}
   final ValueChanged<List<double>>? onChangeStart;
 
-  /// {@template RangeSlider.onChangeEnd}
+  /// {@template UnaRangeSlider.onChangeEnd}
   /// Callback that is called when the user finishes changing a value.
   ///
   /// Provides the final values as an argument.
   /// {@endtemplate}
   final ValueChanged<List<double>>? onChangeEnd;
 
-  /// {@macro Slider.divisions}
+  /// {@macro UnaSlider.divisions}
   final int? divisions;
 
-  /// {@macro Slider.showDivisionMarks}
+  /// {@macro UnaSlider.showDivisionMarks}
   final bool showDivisionMarks;
 
-  /// {@template RangeSlider.semanticFormatterCallback}
+  /// {@template UnaRangeSlider.semanticFormatterCallback}
   /// A semantic formatter to be called by assistive technologies, with the
   /// value of one thumb and its index.
   /// {@endtemplate}
   final String Function(double value, int index)? semanticFormatterCallback;
 
-  /// {@macro Slider.allowedInteraction}
-  final SliderInteraction? allowedInteraction;
+  /// {@macro UnaSlider.allowedInteraction}
+  final UnaSliderInteraction? allowedInteraction;
 
-  /// {@macro Slider.valueIndicator}
-  final SliderValueIndicator valueIndicator;
+  /// {@macro UnaSlider.valueIndicator}
+  final UnaSliderValueIndicator valueIndicator;
 
-  /// {@macro Slider.valueLabel}
+  /// {@macro UnaSlider.valueLabel}
   final String Function(double value)? valueLabel;
 
-  /// {@macro Slider.semanticLabel}
+  /// {@macro UnaSlider.semanticLabel}
   final String? semanticLabel;
 
   @override
-  State<RangeSlider> createState() => _RangeSliderState();
+  State<UnaRangeSlider> createState() => _RangeSliderState();
 }
 
-class _RangeSliderState extends State<RangeSlider> {
+class _RangeSliderState extends State<UnaRangeSlider> {
   late List<double> _values = List.of(
     widget.values ?? widget.initialValues!,
   );
@@ -585,7 +585,7 @@ class _RangeSliderState extends State<RangeSlider> {
   }
 }
 
-/// The slider implementation both [Slider] and [RangeSlider] render.
+/// The slider implementation both [UnaSlider] and [UnaRangeSlider] render.
 ///
 /// Holds no value of its own — the values come down from the wrapper's
 /// controller and go back up through [onValuesChanged] — so there is exactly
@@ -652,9 +652,9 @@ class _SliderCore extends StatefulWidget {
   final ValueChanged<List<double>>? onChangeEnd;
   final int? divisions;
   final bool showDivisionMarks;
-  final SliderInteraction? allowedInteraction;
+  final UnaSliderInteraction? allowedInteraction;
   final String Function(double value, int index)? semanticFormatter;
-  final SliderValueIndicator valueIndicator;
+  final UnaSliderValueIndicator valueIndicator;
   final String Function(double value)? valueLabel;
 
   /// The slider's name, on every thumb's node; a thumb of several also
@@ -669,7 +669,7 @@ class _SliderCoreState extends State<_SliderCore> {
   /// The focus nodes this state owns, by thumb index.
   ///
   /// Thumb 0 uses the caller's node when there is one, so
-  /// [Slider.focusNode] still addresses the thumb it always did.
+  /// [UnaSlider.focusNode] still addresses the thumb it always did.
   final _ownedFocusNodes = <int, FocusNode>{};
 
   FocusNode _focusNodeFor(int index) {
@@ -731,7 +731,8 @@ class _SliderCoreState extends State<_SliderCore> {
 
   // The bounds are read through the theme here as well as in build, so a
   // theme-level min/max reaches the interaction maths and not just the paint.
-  SliderTheme get _sliderTheme => Theme.of(context, listen: false).sliderTheme;
+  UnaSliderTheme get _sliderTheme =>
+      UnaTheme.of(context, listen: false).sliderTheme;
 
   /// Whether the drag in progress is a finger's or a stylus's.
   bool _touchDrag = false;
@@ -907,7 +908,7 @@ class _SliderCoreState extends State<_SliderCore> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveMouseCursor =
         widget.mouseCursor ??
@@ -977,19 +978,19 @@ class _SliderCoreState extends State<_SliderCore> {
         widget.thumbRadius ?? theme.sliderTheme.thumbRadius ?? 10.0;
 
     final effectiveAllowedInteraction =
-        widget.allowedInteraction ?? SliderInteraction.tapAndSlide;
+        widget.allowedInteraction ?? UnaSliderInteraction.tapAndSlide;
 
     final canTap =
         widget.enabled &&
-        (effectiveAllowedInteraction == SliderInteraction.tapAndSlide ||
-            effectiveAllowedInteraction == SliderInteraction.tapOnly);
+        (effectiveAllowedInteraction == UnaSliderInteraction.tapAndSlide ||
+            effectiveAllowedInteraction == UnaSliderInteraction.tapOnly);
     final canSlideTrack =
         widget.enabled &&
-        (effectiveAllowedInteraction == SliderInteraction.tapAndSlide ||
-            effectiveAllowedInteraction == SliderInteraction.slideOnly);
+        (effectiveAllowedInteraction == UnaSliderInteraction.tapAndSlide ||
+            effectiveAllowedInteraction == UnaSliderInteraction.slideOnly);
     final canSlideThumb =
         widget.enabled &&
-        effectiveAllowedInteraction != SliderInteraction.tapOnly;
+        effectiveAllowedInteraction != UnaSliderInteraction.tapOnly;
 
     // The thumb's ring is the same one fields draw: colour, opacity and width
     // all come from the theme's focus ring rather than being invented here.
@@ -1084,7 +1085,7 @@ class _SliderCoreState extends State<_SliderCore> {
           String semanticValue(double value) =>
               widget.semanticFormatter?.call(value, index) ??
               (widget.valueLabel != null ||
-                      widget.valueIndicator != SliderValueIndicator.never
+                      widget.valueIndicator != UnaSliderValueIndicator.never
                   ? _labelOf(value)
                   : percent.format(fractionOf(value)));
           final increased = _constrain(index, value + _step);
@@ -1129,7 +1130,7 @@ class _SliderCoreState extends State<_SliderCore> {
                 focusNode: _focusNodeFor(index),
                 canRequestFocus: widget.enabled,
                 // Only the first thumb reports focus to the caller: it is the
-                // one [Slider.focusNode] addresses.
+                // one [UnaSlider.focusNode] addresses.
                 onFocusChange: index == 0 ? widget.onFocusChange : null,
                 autofocus: widget.autofocus && index == 0,
                 onKeyEvent: (node, event) {
@@ -1144,13 +1145,13 @@ class _SliderCoreState extends State<_SliderCore> {
                           hoveredThumb == index ||
                           draggingThumb == index);
                   final bubbleVisible = switch (widget.valueIndicator) {
-                    SliderValueIndicator.never => false,
-                    SliderValueIndicator.always => true,
-                    SliderValueIndicator.whileDragging => ringVisible,
+                    UnaSliderValueIndicator.never => false,
+                    UnaSliderValueIndicator.always => true,
+                    UnaSliderValueIndicator.whileDragging => ringVisible,
                   };
                   return _SliderValueBubble(
                     enabled:
-                        widget.valueIndicator != SliderValueIndicator.never,
+                        widget.valueIndicator != UnaSliderValueIndicator.never,
                     visible: bubbleVisible,
                     label: _labelOf(value),
                     child: SizedBox(
@@ -1165,7 +1166,7 @@ class _SliderCoreState extends State<_SliderCore> {
                       // scrolls the page.
                       // The thumb is grabbed on contact, as a native
                       // slider's is: held still, a finger lost the arena to
-                      // a long press around it (the docs' `SelectionArea`)
+                      // a long press around it (the docs' `UnaSelectionArea`)
                       // half a second in, which cancelled the drag and took
                       // the Liquid Glass lens away while the finger was
                       // still down.
@@ -1570,7 +1571,7 @@ class _SliderValueBubbleState extends State<_SliderValueBubble> {
   @override
   Widget build(BuildContext context) {
     if (!widget.enabled) return widget.child;
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tooltip = theme.tooltipTheme;
     final motion = Motion.of(context);
     final color = tooltip.decoration?.color ?? theme.colorScheme.foreground;

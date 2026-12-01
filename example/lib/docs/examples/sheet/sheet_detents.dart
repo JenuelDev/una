@@ -3,14 +3,14 @@ import 'package:una/una.dart';
 
 /// Detents are the sizes a sheet rests at. Drag it, fling it, press the
 /// arrow keys with the handle focused, or send it somewhere with a
-/// `SheetController`.
+/// `UnaSheetController`.
 class SheetDetentsExample extends StatelessWidget {
   const SheetDetentsExample({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
-      onPressed: () => showSheet<void>(
+    return UnaButton.outline(
+      onPressed: () => showUnaSheet<void>(
         context: context,
         builder: (context) => const _TripSheet(),
       ),
@@ -27,8 +27,8 @@ class _TripSheet extends StatefulWidget {
 }
 
 class _TripSheetState extends State<_TripSheet> {
-  final _sheet = SheetController();
-  var _detent = SheetDetent.medium;
+  final _sheet = UnaSheetController();
+  var _detent = UnaSheetDetent.medium;
 
   @override
   void dispose() {
@@ -38,18 +38,18 @@ class _TripSheetState extends State<_TripSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final expanded = _detent == SheetDetent.large;
-    return Sheet(
+    final theme = UnaTheme.of(context);
+    final expanded = _detent == UnaSheetDetent.large;
+    return UnaSheet(
       controller: _sheet,
-      detents: const [SheetDetent.medium, SheetDetent.large],
+      detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
       onDetentChanged: (detent) => setState(() => _detent = detent),
       title: const Text('Lisbon, three days'),
       description: Text(expanded ? 'The whole plan' : 'Day one'),
       actions: [
-        Button.outline(
+        UnaButton.outline(
           onPressed: () => _sheet.animateTo(
-            expanded ? SheetDetent.medium : SheetDetent.large,
+            expanded ? UnaSheetDetent.medium : UnaSheetDetent.large,
           ),
           child: Text(expanded ? 'Show less' : 'Show all three days'),
         ),

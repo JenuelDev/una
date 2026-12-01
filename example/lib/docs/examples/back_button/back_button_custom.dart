@@ -11,17 +11,17 @@ class BackButtonCustomExample extends StatelessWidget {
     return UnaRow(
       mainAxisSize: MainAxisSize.min,
       children: [
-        BackButton(
+        UnaBackButton(
           icon: const PhosphorIcon(PhosphorIconsRegular.arrowLeft),
           semanticLabel: 'Back to inbox',
           onPressed: () {},
         ),
-        CloseButton(
+        UnaCloseButton(
           icon: const PhosphorIcon(PhosphorIconsRegular.caretDown),
           semanticLabel: 'Minimise',
           onPressed: () {},
         ),
-        const BackButton(enabled: false),
+        const UnaBackButton(enabled: false),
       ],
     );
   }

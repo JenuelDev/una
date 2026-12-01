@@ -8,10 +8,10 @@ class GlassLevelsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
-    Widget panel(GlassLevel level, String title, String caption) {
-      return Glass(
+    Widget panel(UnaGlassLevel level, String title, String caption) {
+      return UnaGlass(
         level: level,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Column(
@@ -46,12 +46,12 @@ class GlassLevelsExample extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   panel(
-                    GlassLevel.regular,
+                    UnaGlassLevel.regular,
                     'Regular',
                     'A light tint. The photo stays visible.',
                   ),
                   panel(
-                    GlassLevel.strong,
+                    UnaGlassLevel.strong,
                     'Strong',
                     'A heavy tint, for longer text.',
                   ),

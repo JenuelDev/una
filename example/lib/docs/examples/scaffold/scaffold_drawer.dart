@@ -21,16 +21,16 @@ class _ScaffoldDrawerExampleState extends State<ScaffoldDrawerExample> {
     (PhosphorIconsRegular.archive, 'Archive'),
   ];
 
-  final _scaffold = GlobalKey<ScaffoldState>();
+  final _scaffold = GlobalKey<UnaScaffoldState>();
   int _selected = 0;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
-      child: Scaffold(
+      child: UnaScaffold(
         key: _scaffold,
-        appBar: AppBar(title: Text(_folders[_selected].$2)),
+        appBar: UnaAppBar(title: Text(_folders[_selected].$2)),
         drawer: SafeArea(
           child: ListView(
             padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.sm)),
@@ -40,7 +40,7 @@ class _ScaffoldDrawerExampleState extends State<ScaffoldDrawerExample> {
                 child: Text('Mail', style: theme.textTheme.h4),
               ),
               for (final (index, (icon, label)) in _folders.indexed)
-                ListTile(
+                UnaListTile(
                   leading: PhosphorIcon(icon),
                   title: Text(label),
                   selected: index == _selected,

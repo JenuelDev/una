@@ -15,7 +15,7 @@ is. There is no `flutter_animate` dependency, and no component takes
 ```dart
 UnaApp(
   // Overrides the style's motion on both form factors.
-  theme: ThemeData(motion: Motion.calm),
+  theme: UnaThemeData(motion: Motion.calm),
   home: const HomePage(),
 )
 ```
@@ -25,7 +25,7 @@ motion for part of the app, re-theme that subtree.
 
 ## Reading it
 
-Read it with `Motion.of(context)`, never `Theme.of(context).motion`.
+Read it with `Motion.of(context)`, never `UnaTheme.of(context).motion`.
 `of` returns the reduced form (`motion.reduce()`) when the platform asks
 for reduced motion (`MediaQuery.disableAnimationsOf`): springs become
 instant, nothing scales, stretches or travels, and every fade is `fast`
@@ -67,8 +67,8 @@ overshoots (0, the default, never does). A spring keeps its velocity when
 its target changes, so an interrupted transition turns around where it
 is.
 
-A component theme can still say otherwise: `TabsTheme.indicatorSpring`,
-`ButtonTheme.pressScale`, `ProgressBarTheme.spring`. Left null, they
+A component theme can still say otherwise: `UnaTabsTheme.indicatorSpring`,
+`UnaButtonTheme.pressScale`, `UnaProgressBarTheme.spring`. Left null, they
 follow the tokens.
 
 ## What already moves
@@ -78,17 +78,16 @@ Nothing to do for these:
 - Popovers, menus, the select list, tooltips, dialogs and sheets grow from
   their anchor or edge and leave faster than they arrive. Pages slide in
   on `UnaPageRoute`.
-- `Tabs`, `TabBar`, `SegmentedControl`, the navigation bars, toggle groups
-  and menubar triggers have one selection indicator that travels between
-  items. The highlighted row of a menu, a `Select` or a `Command` does not
-  travel or fade: it is on the row under the pointer or the arrow keys at
-  once.
+- `UnaTabs`, `UnaTabBar`, `UnaSegmentedControl`, the navigation bars, toggle
+  groups and menubar triggers have one selection indicator that travels between
+  items. The highlighted row of a menu, a `UnaSelect` or a `UnaCommand` does not
+  travel or fade: it is on the row under the pointer or the arrow keys at once.
 - Everything on `Pressable` (buttons, toggles, chips, cards with `onTap`,
   list tiles) shrinks slightly while pressed. `style: const
-  ButtonTheme(pressScale: 1)` switches it off on one button;
+  UnaButtonTheme(pressScale: 1)` switches it off on one button;
   `pressScale: 1` on a `Pressable`.
-- `Switch`, `Checkbox`, `Radio`, `Accordion`, `Collapsible`,
-  `ProgressBar`, `Slider`, toasts, sheets, badges, the `Board`, the
+- `UnaSwitch`, `UnaCheckbox`, `UnaRadio`, `UnaAccordion`, `UnaCollapsible`,
+  `UnaProgressBar`, `UnaSlider`, toasts, sheets, badges, the `UnaBoard`, the
   reorderable list and the chat list move on springs.
 
 ## Building blocks
@@ -120,7 +119,7 @@ class Counter extends StatelessWidget {
       value: count,
       child: ContentSwitch(
         value: count,
-        child: Text('$count', style: Theme.of(context).textTheme.h3),
+        child: Text('$count', style: UnaTheme.of(context).textTheme.h3),
       ),
     );
   }
@@ -140,7 +139,7 @@ class Counter extends StatelessWidget {
   opacity layer loses its backdrop on some renderers, the web among them.
 - **Do not make a `CurvedAnimation` in `build`**: it leaks a listener on
   every rebuild. Use `controller.drive(CurveTween(curve: ...))`.
-- **Wrap a static `Alert` or `Empty` in an `Entrance`** only where it
+- **Wrap a static `UnaAlert` or `UnaEmpty` in an `Entrance`** only where it
   arrives in response to the user; on their own they are simply there, so a
   page of them does not animate when it opens.
 - **Nothing animates forever at rest.** Something that never stops (a

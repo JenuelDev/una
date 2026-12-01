@@ -4,7 +4,7 @@ A placeholder to show while content is loading, in the shape of the content it s
 
 ## Default
 
-A block of any size, with `width` and `height` or the size its parent gives it; `Skeleton.circle` for a round one. In the default style a soft band of light sweeps across it; the other styles pulse. Every skeleton moves to one clock, and the band is laid across the whole screen, so neighbours shimmer as one surface. Under reduced motion it holds still.
+A block of any size, with `width` and `height` or the size its parent gives it; `UnaSkeleton.circle` for a round one. In the default style a soft band of light sweeps across it; the other styles pulse. Every skeleton moves to one clock, and the band is laid across the whole screen, so neighbours shimmer as one surface. Under reduced motion it holds still.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -18,15 +18,15 @@ class SkeletonCardExample extends StatelessWidget {
     return const Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Skeleton.circle(size: 48),
+        UnaSkeleton.circle(size: 48),
         SizedBox(width: 12),
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Skeleton(width: 220, height: 16),
+            UnaSkeleton(width: 220, height: 16),
             SizedBox(height: 8),
-            Skeleton(width: 160, height: 16),
+            UnaSkeleton(width: 160, height: 16),
           ],
         ),
       ],
@@ -37,7 +37,7 @@ class SkeletonCardExample extends StatelessWidget {
 
 ## Text
 
-`SkeletonText` is `lines` bars in a text `style`, each as tall as the text's capitals and spaced at its line height, so the block is as tall as the text that replaces it. The lines vary a little and the last is shorter (`lastLineWidthFactor`).
+`UnaSkeletonText` is `lines` bars in a text `style`, each as tall as the text's capitals and spaced at its line height, so the block is as tall as the text that replaces it. The lines vary a little and the last is shorter (`lastLineWidthFactor`).
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -49,7 +49,7 @@ class SkeletonTextExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final text = UnaTheme.of(context).textTheme;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       child: Column(
@@ -57,8 +57,8 @@ class SkeletonTextExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 12,
         children: [
-          SkeletonText(lines: 1, style: text.h3, lastLineWidthFactor: .5),
-          SkeletonText(lines: 4, style: text.p),
+          UnaSkeletonText(lines: 1, style: text.h3, lastLineWidthFactor: .5),
+          UnaSkeletonText(lines: 4, style: text.p),
         ],
       ),
     );
@@ -68,7 +68,7 @@ class SkeletonTextExample extends StatelessWidget {
 
 ## List tiles
 
-`SkeletonListTile` has a list tile's padding, gap and text styles. It shows an avatar by default as `leading` (null for none), a title, `subtitleLines` of subtitle and an optional `trailing` placeholder.
+`UnaSkeletonListTile` has a list tile's padding, gap and text styles. It shows an avatar by default as `leading` (null for none), a title, `subtitleLines` of subtitle and an optional `trailing` placeholder.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -85,10 +85,10 @@ class SkeletonListExample extends StatelessWidget {
       child: const Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SkeletonListTile(),
-          SkeletonListTile(trailing: Skeleton.button(width: 64)),
-          SkeletonListTile(subtitleLines: 2),
-          SkeletonListTile(leading: Skeleton(width: 40, height: 40)),
+          UnaSkeletonListTile(),
+          UnaSkeletonListTile(trailing: UnaSkeleton.button(width: 64)),
+          UnaSkeletonListTile(subtitleLines: 2),
+          UnaSkeletonListTile(leading: UnaSkeleton(width: 40, height: 40)),
         ],
       ),
     );
@@ -98,7 +98,7 @@ class SkeletonListExample extends StatelessWidget {
 
 ## Cards
 
-`SkeletonCard` is a real card with a media block across its top (`mediaAspectRatio`, null for none), a title, `lines` of description and `actions` button placeholders.
+`UnaSkeletonCard` is a real card with a media block across its top (`mediaAspectRatio`, null for none), a title, `lines` of description and `actions` button placeholders.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -115,8 +115,8 @@ class SkeletonCardsExample extends StatelessWidget {
       runSpacing: 16,
       alignment: WrapAlignment.center,
       children: [
-        SkeletonCard(width: 280, actions: 2),
-        SkeletonCard(width: 280, mediaAspectRatio: null, lines: 4),
+        UnaSkeletonCard(width: 280, actions: 2),
+        UnaSkeletonCard(width: 280, mediaAspectRatio: null, lines: 4),
       ],
     );
   }
@@ -125,7 +125,7 @@ class SkeletonCardsExample extends StatelessWidget {
 
 ## Chat
 
-`SkeletonChatBubble` is a bubble of the chat bubble theme's corners and padding, `lines` tall, on the side its `direction` puts it, with the tail corner squared off.
+`UnaSkeletonChatBubble` is a bubble of the chat bubble theme's corners and padding, `lines` tall, on the side its `direction` puts it, with the tail corner squared off.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -143,14 +143,14 @@ class SkeletonChatExample extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 8,
         children: [
-          SkeletonChatBubble(),
-          SkeletonChatBubble(lines: 1, widthFactor: .45),
-          SkeletonChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaSkeletonChatBubble(),
+          UnaSkeletonChatBubble(lines: 1, widthFactor: .45),
+          UnaSkeletonChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             lines: 3,
           ),
-          SkeletonChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaSkeletonChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             lines: 1,
             widthFactor: .3,
           ),
@@ -163,7 +163,7 @@ class SkeletonChatExample extends StatelessWidget {
 
 ## Table rows
 
-`SkeletonTableRow` has the table theme's row height and cell padding; `flex` shares the width between the columns and `row` varies the bars from one row to the next.
+`UnaSkeletonTableRow` has the table theme's row height and cell padding; `flex` shares the width between the columns and `row` varies the bars from one row to the next.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -182,7 +182,7 @@ class SkeletonTableExample extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (var row = 0; row < 5; row++)
-            SkeletonTableRow(columns: 4, flex: const [3, 2, 2, 1], row: row),
+            UnaSkeletonTableRow(columns: 4, flex: const [3, 2, 2, 1], row: row),
         ],
       ),
     );
@@ -192,7 +192,7 @@ class SkeletonTableExample extends StatelessWidget {
 
 ## Avatars, chips and buttons
 
-`Skeleton.avatar`, `Skeleton.chip` and `Skeleton.button` take their size and corners from the component they stand in for.
+`UnaSkeleton.avatar`, `UnaSkeleton.chip` and `UnaSkeleton.button` take their size and corners from the component they stand in for.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -212,10 +212,10 @@ class SkeletonControlsExample extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 8,
           children: [
-            Skeleton.avatar(),
-            Skeleton.avatar(),
-            Skeleton.avatar(),
-            Skeleton.avatar(size: 48),
+            UnaSkeleton.avatar(),
+            UnaSkeleton.avatar(),
+            UnaSkeleton.avatar(),
+            UnaSkeleton.avatar(size: 48),
           ],
         ),
         Wrap(
@@ -223,10 +223,10 @@ class SkeletonControlsExample extends StatelessWidget {
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            Skeleton.chip(),
-            Skeleton.chip(width: 96),
-            Skeleton.chip(width: 56),
-            Skeleton.chip(width: 80),
+            UnaSkeleton.chip(),
+            UnaSkeleton.chip(width: 96),
+            UnaSkeleton.chip(width: 56),
+            UnaSkeleton.chip(width: 80),
           ],
         ),
         Wrap(
@@ -234,9 +234,9 @@ class SkeletonControlsExample extends StatelessWidget {
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            Skeleton.button(size: ButtonSize.sm),
-            Skeleton.button(),
-            Skeleton.button(size: ButtonSize.lg, width: 120),
+            UnaSkeleton.button(size: UnaButtonSize.sm),
+            UnaSkeleton.button(),
+            UnaSkeleton.button(size: UnaButtonSize.lg, width: 120),
           ],
         ),
       ],
@@ -273,14 +273,14 @@ class _SkeletonSwapExampleState extends State<SkeletonSwapExample> {
         mainAxisSize: MainAxisSize.min,
         spacing: 16,
         children: [
-          SwitchListTile(
+          UnaSwitchListTile(
             value: _loaded,
             onChanged: (value) => setState(() => _loaded = value),
             title: const Text('Loaded'),
           ),
           if (_loaded)
-            const ListTile(
-              leading: Avatar(
+            const UnaListTile(
+              leading: UnaAvatar(
                 'assets/images/avatar_mei_tanaka.jpg',
                 fallback: Text('MT'),
               ),
@@ -288,7 +288,7 @@ class _SkeletonSwapExampleState extends State<SkeletonSwapExample> {
               subtitle: Text('Shared three photos with you'),
             )
           else
-            const SkeletonListTile(),
+            const UnaSkeletonListTile(),
         ],
       ),
     );

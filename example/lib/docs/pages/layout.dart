@@ -101,7 +101,7 @@ Row(
         title: 'The layout theme',
         children: [
           DocParagraph(
-            'The scale lives on `ThemeData.layoutTheme`, a `LayoutTheme`, '
+            'The scale lives on `UnaThemeData.layoutTheme`, a `LayoutTheme`, '
             'together with the page margins and the page width. The '
             'style fills it in for the current form factor. Read it for '
             'a value the layout widgets do not cover, and override it '
@@ -110,11 +110,11 @@ Row(
           CodeBlock(
             code: '''
 // Reading: padding that matches the gap between cards.
-final layout = Theme.of(context).layoutTheme;
+final layout = UnaTheme.of(context).layoutTheme;
 EdgeInsets.all(layout.gap(GapSize.lg));
 
 // Overriding: a roomier app.
-ThemeData(
+UnaThemeData(
   layoutTheme: const LayoutTheme(
     gapLg: 20,
     gapXl: 32,
@@ -133,17 +133,17 @@ ThemeData(
         title: 'Page margins',
         children: [
           DocParagraph(
-            '`PageContainer` is the gap scale\'s counterpart for a whole '
+            '`UnaPageContainer` is the gap scale\'s counterpart for a whole '
             'page. It applies `layoutTheme.pagePadding` (24 on a desktop, '
             '16 on a phone), caps the content at `pageMaxWidth` and '
-            'centres it. An `AppBar` caps its content to match, so the '
+            'centres it. A `UnaAppBar` caps its content to match, so the '
             'bar and the page line up. See the Page Container page.',
           ),
           CodeBlock(
             code: '''
-Scaffold(
-  appBar: const AppBar(title: Text('Jobs')),
-  body: PageContainer(
+UnaScaffold(
+  appBar: const UnaAppBar(title: Text('Jobs')),
+  body: UnaPageContainer(
     scrollable: true,
     child: UnaColumn(gap: GapSize.lg, children: sections),
   ),
@@ -155,7 +155,7 @@ Scaffold(
         title: 'Spacing steps',
         children: [
           DocParagraph(
-            'The second scale is numeric. `ThemeData.spacing` is one '
+            'The second scale is numeric. `UnaThemeData.spacing` is one '
             'step, 4 logical pixels by default, and `spacing: 3`, '
             '`Gap(2)` and `UnaPadding.all(4)` are multiples of it. '
             'Steps do not follow the form factor. Changing the step '
@@ -165,7 +165,7 @@ Scaffold(
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   spacing: const Spacing(step: 5), // everything in steps grows by a quarter
 )''',
           ),
@@ -216,7 +216,7 @@ ThemeData(
           title: 'Card sections',
           description:
               'Use `UnaColumn` with `crossAxisAlignment: stretch` '
-              'inside a card. Put `Divider` between groups.',
+              'inside a card. Put `UnaDivider` between groups.',
           builder: (_) => const LayoutCardSectionsExample(),
         ),
       ),

@@ -30,15 +30,16 @@ void main() {
   const white = Color(0xffffffff);
   const shadcn = [StyleTokens.crisp, StyleTokens.pebble, StyleTokens.sharp];
 
-  ThemeData themeOf(StyleTokens style, Brightness brightness) => ThemeData(
-    style: style,
-    brightness: brightness,
-    colorScheme: style == StyleTokens.fluid
-        ? null
-        : brightness == Brightness.dark
-        ? const GraphiteColorScheme.dark()
-        : const GraphiteColorScheme.light(),
-  );
+  UnaThemeData themeOf(StyleTokens style, Brightness brightness) =>
+      UnaThemeData(
+        style: style,
+        brightness: brightness,
+        colorScheme: style == StyleTokens.fluid
+            ? null
+            : brightness == Brightness.dark
+            ? const GraphiteColorScheme.dark()
+            : const GraphiteColorScheme.light(),
+      );
 
   group('the toast themes', () {
     test('a toast is a popover surface: glass in the una style', () {
@@ -151,7 +152,7 @@ void main() {
   group('on screen', () {
     Future<FrameSampler> pump(
       WidgetTester tester,
-      ThemeData theme,
+      UnaThemeData theme,
       Color backdrop,
     ) async {
       tester.view.devicePixelRatio = 1;
@@ -166,7 +167,7 @@ void main() {
           UnaApp(
             theme: theme.copyWith(
               // Room under the toast for its shadow to be read.
-              toasterTheme: const ToasterTheme(padding: EdgeInsets.all(40)),
+              toasterTheme: const UnaToasterTheme(padding: EdgeInsets.all(40)),
             ),
             darkTheme: theme,
             home: ColoredBox(
@@ -180,8 +181,8 @@ void main() {
       return sampler;
     }
 
-    ToasterState toasterOf(WidgetTester tester) =>
-        Toaster.of(tester.element(find.byKey(const Key('host'))));
+    UnaToasterState toasterOf(WidgetTester tester) =>
+        UnaToaster.of(tester.element(find.byKey(const Key('host'))));
 
     Future<void> settle(WidgetTester tester) async {
       for (var i = 0; i < 50; i++) {
@@ -210,13 +211,13 @@ void main() {
             final where = '${style.name} ${brightness.name} over $name';
             final sampler = await pump(tester, theme, backdrop);
             toasterOf(tester).show(
-              const Toast(
+              const UnaToast(
                 title: Text('Invitation sent'),
                 description: Text('She will see it in her network tab.'),
               ),
             );
             await settle(tester);
-            final rect = tester.getRect(find.byType(Toast));
+            final rect = tester.getRect(find.byType(UnaToast));
             final x = rect.center.dx + 60;
             final seen = await sampler.pixels(tester, [
               Offset(x, rect.bottom - 6), // the fill, clear of the text
@@ -298,7 +299,7 @@ void main() {
       );
       final toaster = toasterOf(tester);
       for (final title in ['One', 'Two', 'Three']) {
-        toaster.show(Toast(title: Text(title)));
+        toaster.show(UnaToast(title: Text(title)));
         await settle(tester);
       }
       // The clip around each toast: its slot, plus the room it leaves the
@@ -342,7 +343,7 @@ void main() {
           themeOf(StyleTokens.fluid, Brightness.light),
           const Color(0xfff3f5f7),
         );
-        toasterOf(tester).show(const Toast(title: Text('Saved')));
+        toasterOf(tester).show(const UnaToast(title: Text('Saved')));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 16));
         await tester.pump(const Duration(milliseconds: 40));
@@ -362,7 +363,7 @@ void main() {
         }
 
         final filter = find.descendant(
-          of: find.byType(Toast),
+          of: find.byType(UnaToast),
           matching: find.byType(BackdropFilter),
         );
         expect(filter, findsOneWidget);

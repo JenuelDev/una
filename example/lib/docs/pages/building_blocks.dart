@@ -22,7 +22,7 @@ final buildingBlocksDoc = ComponentDoc(
   body: (context) => DocProse(
     children: [
       const DocParagraph(
-        'Reach for a component first. A `Chip`, a `ListTile` or a `Card` '
+        'Reach for a component first. A `UnaChip`, a `UnaListTile` or a `UnaCard` '
         'with `onTap` already behaves, looks and animates like the rest of '
         'the system. When none fits, build on these instead of on a bare '
         '`GestureDetector` and a `BoxDecoration`, because they are where '
@@ -123,7 +123,7 @@ final buildingBlocksDoc = ComponentDoc(
             'such as a form section waiting on a switch or a toolbar while '
             'a save is in flight. While `enabled` is false the subtree '
             'absorbs pointers, is excluded from focus traversal and is '
-            'drawn at `ThemeData.disabledOpacity` (0.5 by default) or its '
+            'drawn at `UnaThemeData.disabledOpacity` (0.5 by default) or its '
             'own `disabledOpacity`. '
             '`showForbiddenCursor` adds the not-allowed cursor.',
           ),
@@ -200,7 +200,7 @@ final buildingBlocksDoc = ComponentDoc(
             '`backdrop-filter: blur()`) composed with a saturation, clipped '
             'to `borderRadius`. With a blur of 0 and a saturation of 1 it '
             'returns its child untouched, so an opaque style pays for no '
-            'layer. Use `Glass` when you want the theme\'s tint, hairline '
+            'layer. Use `UnaGlass` when you want the theme\'s tint, hairline '
             'and opacity with it; use `Backdrop` when the tint is your own.',
           ),
           DocBullets(
@@ -212,8 +212,8 @@ final buildingBlocksDoc = ComponentDoc(
                   'filter samples whatever was painted before it, so a '
                   'shadow drawn first is blurred back into the glass.',
               'Do not fade glass with an `Opacity` around it, because the '
-                  'filter samples an empty layer while it fades. `Popover`, '
-                  '`Tooltip` and dialogs fade their glass from the inside.',
+                  'filter samples an empty layer while it fades. `UnaPopover`, '
+                  '`UnaTooltip` and dialogs fade their glass from the inside.',
             ],
           ),
         ],
@@ -238,7 +238,7 @@ final buildingBlocksDoc = ComponentDoc(
             'arguments of a `BoxDecoration`, with `shadows` in place of '
             '`boxShadow`, and paints the shadow outside the shape only. '
             'Every surface in the package draws its shadow this way; '
-            '`Glass`, `Card` and `Surface` do it for you.',
+            '`UnaGlass`, `UnaCard` and `UnaSurface` do it for you.',
           ),
         ],
       ),
@@ -260,7 +260,7 @@ final buildingBlocksDoc = ComponentDoc(
             'the board) all ask through `Haptics`. Call it from your own '
             'controls and they follow the same three rules. Only Android '
             'and iOS tick, never the web or the desktop. '
-            '`ThemeData(haptics: false)` silences everything below that '
+            '`UnaThemeData(haptics: false)` silences everything below that '
             'theme. A widget test hears nothing unless it sets '
             '`Haptics.debugEnabledInTests`.',
           ),
@@ -275,7 +275,7 @@ Haptics.impact(context);
 Haptics.impact(context, HapticImpact.medium);
 
 // Off for the whole app.
-UnaApp(theme: ThemeData(haptics: false), home: const Home());''',
+UnaApp(theme: UnaThemeData(haptics: false), home: const Home());''',
           ),
           DocParagraph(
             '`Haptics` does not know what kind of pointer caused a change. '
@@ -301,11 +301,11 @@ UnaApp(theme: ThemeData(haptics: false), home: const Home());''',
         title: 'OverlayInsets',
         children: [
           DocParagraph(
-            'A `Scaffold` reports what it puts at the edges of the screen, '
+            'A `UnaScaffold` reports what it puts at the edges of the screen, '
             'namely its bars, footer, floating action button and the '
             'keyboard under it. An `OverlayInsetsScope` collects the '
             'reports, and whatever floats over every screen reads them to '
-            'stay clear. The `Toaster` in `UnaApp` is a scope and a reader '
+            'stay clear. The `UnaToaster` in `UnaApp` is a scope and a reader '
             'already, which is how a toast rises above a bottom bar. You '
             'need a scope of your own only for something else that floats, '
             'such as a mini player, an offline banner or a chat bubble.',
@@ -340,7 +340,7 @@ UnaApp(theme: ThemeData(haptics: false), home: const Home());''',
             'component themes and the gap scale. `FormFactorBuilder` is '
             'for a screen that is arranged differently on a phone, for '
             'example a list beside its detail on a desktop and one after '
-            'the other on a phone. It reads `Theme.of(context).formFactor`, '
+            'the other on a phone. It reads `UnaTheme.of(context).formFactor`, '
             'never the window width, so it follows a pinned form factor and '
             'a re-themed subtree. See Form Factors for where the value '
             'comes from.',

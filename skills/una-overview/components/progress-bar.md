@@ -1,6 +1,6 @@
 # Progress Bar
 
-A `ProgressBar` shows how much of a task is complete, or that work is under way when the amount is unknown.
+A `UnaProgressBar` shows how much of a task is complete, or that work is under way when the amount is unknown.
 
 ## Determinate and indeterminate
 
@@ -20,9 +20,9 @@ class ProgressBarBasicExample extends StatelessWidget {
         spacing: 24,
         children: [
           // Determinate: pass a value between 0 and 1.
-          ProgressBar(value: .5),
+          UnaProgressBar(value: .5),
           // Indeterminate: leave the value out.
-          const ProgressBar(),
+          const UnaProgressBar(),
         ],
       ),
     );

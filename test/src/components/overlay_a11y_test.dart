@@ -36,7 +36,7 @@ Future<void> _frames(WidgetTester tester, [int count = 20]) async {
 
 void main() {
   group('Toast', () {
-    Future<ToasterState> pumpToaster(
+    Future<UnaToasterState> pumpToaster(
       WidgetTester tester, {
       bool accessibleNavigation = false,
       FormFactor formFactor = FormFactor.desktop,
@@ -55,7 +55,7 @@ void main() {
         ),
         formFactor: formFactor,
       );
-      return Toaster.of(ctx);
+      return UnaToaster.of(ctx);
     }
 
     Future<void> elapse(WidgetTester tester, Duration duration) async {
@@ -76,12 +76,15 @@ void main() {
       );
       final toaster = await pumpToaster(tester, accessibleNavigation: true);
       toaster.show(
-        Toast(
+        UnaToast(
           title: const Text('Deleted'),
-          action: Button.outline(onPressed: () {}, child: const Text('Undo')),
+          action: UnaButton.outline(
+            onPressed: () {},
+            child: const Text('Undo'),
+          ),
         ),
       );
-      toaster.show(const Toast(title: Text('Saved')));
+      toaster.show(const UnaToast(title: Text('Saved')));
       await elapse(tester, const Duration(seconds: 8));
       expect(find.text('Deleted'), findsOneWidget);
       // One with nothing to act on still goes.
@@ -93,9 +96,12 @@ void main() {
     ) async {
       final toaster = await pumpToaster(tester);
       toaster.show(
-        Toast(
+        UnaToast(
           title: const Text('Deleted'),
-          action: Button.outline(onPressed: () {}, child: const Text('Undo')),
+          action: UnaButton.outline(
+            onPressed: () {},
+            child: const Text('Undo'),
+          ),
         ),
       );
       await elapse(tester, const Duration(seconds: 8));
@@ -106,13 +112,13 @@ void main() {
   group('Command', () {
     Widget palette() => const UnaApp(
       home: Center(
-        child: Command(
+        child: UnaCommand(
           groups: [
-            CommandGroup(
+            UnaCommandGroup(
               items: [
-                CommandItem(label: 'Apple'),
-                CommandItem(label: 'Banana'),
-                CommandItem(label: 'Cherry'),
+                UnaCommandItem(label: 'Apple'),
+                UnaCommandItem(label: 'Banana'),
+                UnaCommandItem(label: 'Cherry'),
               ],
             ),
           ],
@@ -151,14 +157,14 @@ void main() {
     });
   });
 
-  testWidgets("showPopover's barrier is named Dismiss", (tester) async {
+  testWidgets("showUnaPopover's barrier is named Dismiss", (tester) async {
     final handle = tester.ensureSemantics();
     await pumpUna(
       tester,
       Builder(
         builder: (context) => Center(
-          child: Button(
-            onPressed: () => showPopover<void>(
+          child: UnaButton(
+            onPressed: () => showUnaPopover<void>(
               context: context,
               anchorRect: const Rect.fromLTWH(100, 100, 40, 20),
               builder: (_) => const Text('Inside'),
@@ -184,8 +190,8 @@ void main() {
         tester,
         const Column(
           children: [
-            Alert(title: Text('Note')),
-            Alert(variant: AlertVariant.warning, title: Text('Careful')),
+            UnaAlert(title: Text('Note')),
+            UnaAlert(variant: UnaAlertVariant.warning, title: Text('Careful')),
           ],
         ),
       );
@@ -220,11 +226,11 @@ void main() {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!dismissed)
-                Alert(
+                UnaAlert(
                   title: const Text('Note'),
                   onDismissed: () => setState(() => dismissed = true),
                 ),
-              Button(onPressed: () {}, child: const Text('Next')),
+              UnaButton(onPressed: () {}, child: const Text('Next')),
             ],
           ),
         ),
@@ -233,7 +239,7 @@ void main() {
       await tester.pump();
       final close = FocusManager.instance.primaryFocus;
       expect(
-        close?.context?.findAncestorWidgetOfExactType<Alert>(),
+        close?.context?.findAncestorWidgetOfExactType<UnaAlert>(),
         isNotNull,
       );
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -241,7 +247,7 @@ void main() {
       expect(dismissed, isTrue);
       final focus = FocusManager.instance.primaryFocus;
       expect(
-        focus?.context?.findAncestorWidgetOfExactType<Button>(),
+        focus?.context?.findAncestorWidgetOfExactType<UnaButton>(),
         isNotNull,
       );
       expect(
@@ -254,7 +260,7 @@ void main() {
     });
   });
 
-  group('NavigationMenu', () {
+  group('UnaNavigationMenu', () {
     for (final collapsed in [false, true]) {
       testWidgets('is a navigation landmark with its name'
           '${collapsed ? ', collapsed' : ''}', (tester) async {
@@ -263,11 +269,11 @@ void main() {
           tester,
           Align(
             alignment: Alignment.topCenter,
-            child: NavigationMenu(
+            child: UnaNavigationMenu(
               collapsed: collapsed,
               semanticLabel: 'Main',
               items: [
-                NavigationMenuItem(
+                UnaNavigationMenuItem(
                   label: const Text('Pricing'),
                   onPressed: () {},
                 ),

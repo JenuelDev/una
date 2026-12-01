@@ -9,12 +9,12 @@ RenderSkeleton _renderOf(WidgetTester tester, [Finder? finder]) =>
     tester.renderObject<RenderSkeleton>(
       finder ??
           find.descendant(
-            of: find.byType(Skeleton),
+            of: find.byType(UnaSkeleton),
             matching: find.byType(SkeletonPaint),
           ),
     );
 
-Widget _app(Widget child, {bool reduceMotion = false, ThemeData? theme}) =>
+Widget _app(Widget child, {bool reduceMotion = false, UnaThemeData? theme}) =>
     UnaApp(
       theme: theme,
       home: Builder(
@@ -31,19 +31,19 @@ void main() {
   group('Skeleton', () {
     testWidgets('renders at the requested size', (tester) async {
       await tester.pumpWidget(
-        _app(const Skeleton(width: 200, height: 16, animate: false)),
+        _app(const UnaSkeleton(width: 200, height: 16, animate: false)),
       );
-      expect(tester.getSize(find.byType(Skeleton)), const Size(200, 16));
+      expect(tester.getSize(find.byType(UnaSkeleton)), const Size(200, 16));
     });
 
     testWidgets('reads its colours from the theme', (tester) async {
       await tester.pumpWidget(
         _app(
-          const Skeleton(width: 10, height: 10),
-          theme: ThemeData(
+          const UnaSkeleton(width: 10, height: 10),
+          theme: UnaThemeData(
             colorScheme: const GraphiteColorScheme.light(),
             brightness: Brightness.light,
-            skeletonTheme: const SkeletonTheme(
+            skeletonTheme: const UnaSkeletonTheme(
               color: Color(0xFF123456),
               highlightColor: Color(0xFF654321),
               animate: false,
@@ -61,7 +61,7 @@ void main() {
       tester,
     ) async {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
+        final theme = UnaThemeData(brightness: brightness);
         final base = theme.skeletonTheme.color!;
         final highlight = theme.skeletonTheme.highlightColor!;
         // The same colour, only its alpha changes: no other colour on the way.
@@ -82,7 +82,7 @@ void main() {
     testWidgets('is hidden from semantics', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
-        _app(const Skeleton(width: 10, height: 10, animate: false)),
+        _app(const UnaSkeleton(width: 10, height: 10, animate: false)),
       );
       expect(find.byType(ExcludeSemantics), findsWidgets);
       handle.dispose();
@@ -96,9 +96,9 @@ void main() {
           const Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Skeleton(width: 100, height: 20),
+              UnaSkeleton(width: 100, height: 20),
               SizedBox(height: 40),
-              Skeleton(width: 300, height: 20),
+              UnaSkeleton(width: 300, height: 20),
             ],
           ),
         ),
@@ -120,7 +120,7 @@ void main() {
     });
 
     testWidgets('the band crosses and then rests', (tester) async {
-      await tester.pumpWidget(_app(const Skeleton(width: 100, height: 20)));
+      await tester.pumpWidget(_app(const UnaSkeleton(width: 100, height: 20)));
       final centres = <double?>[];
       for (var i = 0; i < 18; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -136,7 +136,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        _app(const Skeleton(width: 100, height: 20), reduceMotion: true),
+        _app(const UnaSkeleton(width: 100, height: 20), reduceMotion: true),
       );
       expect(_renderOf(tester).motion, SkeletonMotion.still);
       expect(_renderOf(tester).isListening, isFalse);
@@ -150,7 +150,7 @@ void main() {
         _app(
           const TickerMode(
             enabled: false,
-            child: Skeleton(width: 100, height: 20),
+            child: UnaSkeleton(width: 100, height: 20),
           ),
         ),
       );
@@ -160,7 +160,7 @@ void main() {
       await tester.pumpWidget(
         _app(
           const IndexedStack(
-            children: [SizedBox(), Skeleton(width: 100, height: 20)],
+            children: [SizedBox(), UnaSkeleton(width: 100, height: 20)],
           ),
         ),
       );
@@ -183,11 +183,11 @@ void main() {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Skeleton.avatar(key: Key('avatar')),
-              Skeleton.button(key: Key('button')),
-              Skeleton.button(key: Key('sm'), size: ButtonSize.sm),
-              Skeleton.chip(key: Key('chip')),
-              Skeleton.circle(key: Key('circle'), size: 12),
+              UnaSkeleton.avatar(key: Key('avatar')),
+              UnaSkeleton.button(key: Key('button')),
+              UnaSkeleton.button(key: Key('sm'), size: UnaButtonSize.sm),
+              UnaSkeleton.chip(key: Key('chip')),
+              UnaSkeleton.circle(key: Key('circle'), size: 12),
             ],
           ),
         ),
@@ -217,7 +217,7 @@ void main() {
   });
 
   group('Skeleton shapes', () {
-    testWidgets('SkeletonText is as tall as the text it stands in for', (
+    testWidgets('UnaSkeletonText is as tall as the text it stands in for', (
       tester,
     ) async {
       const style = TextStyle(fontSize: 15, height: 22 / 15);
@@ -226,13 +226,13 @@ void main() {
         const Center(
           child: SizedBox(
             width: 300,
-            child: SkeletonText(lines: 4, style: style),
+            child: UnaSkeletonText(lines: 4, style: style),
           ),
         ),
       );
-      expect(tester.getSize(find.byType(SkeletonText)).height, 88);
+      expect(tester.getSize(find.byType(UnaSkeletonText)).height, 88);
       final widths = find
-          .byType(Skeleton)
+          .byType(UnaSkeleton)
           .evaluate()
           .map((e) => tester.getSize(find.byWidget(e.widget)).width)
           .toList();
@@ -245,31 +245,31 @@ void main() {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SkeletonText(),
-          SkeletonText(lines: 1),
-          SkeletonListTile(),
-          SkeletonListTile(
+          UnaSkeletonText(),
+          UnaSkeletonText(lines: 1),
+          UnaSkeletonListTile(),
+          UnaSkeletonListTile(
             leading: null,
             subtitleLines: 2,
-            trailing: Skeleton.button(width: 64),
+            trailing: UnaSkeleton.button(width: 64),
           ),
-          SkeletonCard(actions: 2),
-          SkeletonCard(mediaAspectRatio: null, lines: 3),
-          SkeletonChatBubble(),
-          SkeletonChatBubble(direction: ChatBubbleDirection.outgoing),
-          SkeletonTableRow(),
-          SkeletonTableRow(columns: 3, flex: [2, 1, 1], row: 1),
+          UnaSkeletonCard(actions: 2),
+          UnaSkeletonCard(mediaAspectRatio: null, lines: 3),
+          UnaSkeletonChatBubble(),
+          UnaSkeletonChatBubble(direction: UnaChatBubbleDirection.outgoing),
+          UnaSkeletonTableRow(),
+          UnaSkeletonTableRow(columns: 3, flex: [2, 1, 1], row: 1),
           Wrap(
             children: [
-              Skeleton.avatar(),
-              Skeleton.button(),
-              Skeleton.chip(),
+              UnaSkeleton.avatar(),
+              UnaSkeleton.button(),
+              UnaSkeleton.chip(),
             ],
           ),
           Row(
             children: [
               // Unbounded: a text and a bubble take a width of their own.
-              SkeletonText(lines: 2),
+              UnaSkeletonText(lines: 2),
             ],
           ),
         ],
@@ -317,10 +317,10 @@ void main() {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SkeletonChatBubble(key: Key('in')),
-                SkeletonChatBubble(
+                UnaSkeletonChatBubble(key: Key('in')),
+                UnaSkeletonChatBubble(
                   key: Key('out'),
-                  direction: ChatBubbleDirection.outgoing,
+                  direction: UnaChatBubbleDirection.outgoing,
                 ),
               ],
             ),
@@ -331,13 +331,13 @@ void main() {
       final incoming = tester.getRect(
         find.descendant(
           of: find.byKey(const Key('in')),
-          matching: find.byType(Skeleton),
+          matching: find.byType(UnaSkeleton),
         ),
       );
       final outgoing = tester.getRect(
         find.descendant(
           of: find.byKey(const Key('out')),
-          matching: find.byType(Skeleton),
+          matching: find.byType(UnaSkeleton),
         ),
       );
       expect(incoming.left, box.left);

@@ -4,14 +4,14 @@ import 'package:una/src/components/spinner.dart';
 
 part 'spinner.g.theme.dart';
 
-/// {@template SpinnerTheme}
-/// Theme for the `Spinner` widget.
+/// {@template UnaSpinnerTheme}
+/// Theme for the `UnaSpinner` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class SpinnerTheme with _$SpinnerTheme {
-  /// {@macro SpinnerTheme}
-  const SpinnerTheme({
+class UnaSpinnerTheme with _$UnaSpinnerTheme {
+  /// {@macro UnaSpinnerTheme}
+  const UnaSpinnerTheme({
     bool canMerge = true,
     this.variant,
     this.color,
@@ -27,31 +27,31 @@ class SpinnerTheme with _$SpinnerTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Spinner.variant}
+  /// {@macro UnaSpinner.variant}
   ///
   /// Set here, it is the look of every spinner below that does not choose
   /// one: a button's `loading` spinner, a toast's, a search field's.
-  final SpinnerVariant? variant;
+  final UnaSpinnerVariant? variant;
 
-  /// {@macro Spinner.color}
+  /// {@macro UnaSpinner.color}
   final Color? color;
 
-  /// {@macro Spinner.trackColor}
+  /// {@macro UnaSpinner.trackColor}
   final Color? trackColor;
 
-  /// {@macro Spinner.size}
+  /// {@macro UnaSpinner.size}
   final double? size;
 
-  /// {@macro Spinner.strokeWidth}
+  /// {@macro UnaSpinner.strokeWidth}
   final double? strokeWidth;
 
-  /// {@macro Spinner.duration}
+  /// {@macro UnaSpinner.duration}
   final Duration? duration;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SpinnerTheme? lerp(
-    SpinnerTheme? a,
-    SpinnerTheme? b,
+  static UnaSpinnerTheme? lerp(
+    UnaSpinnerTheme? a,
+    UnaSpinnerTheme? b,
     double t,
-  ) => _$SpinnerTheme.lerp(a, b, t);
+  ) => _$UnaSpinnerTheme.lerp(a, b, t);
 }

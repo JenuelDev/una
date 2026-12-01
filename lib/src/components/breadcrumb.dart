@@ -11,7 +11,7 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 
-/// {@template Breadcrumb}
+/// {@template UnaBreadcrumb}
 /// A breadcrumb navigation component that displays the current page location
 /// within a navigational hierarchy.
 ///
@@ -21,9 +21,9 @@ import 'package:una/src/utils/extensions/text_style.dart';
 /// It is a navigation landmark for assistive technology, and its last item
 /// is announced as the selected one: the page the reader is on.
 /// {@endtemplate}
-class Breadcrumb extends StatelessWidget {
-  /// {@macro Breadcrumb}
-  const Breadcrumb({
+class UnaBreadcrumb extends StatelessWidget {
+  /// {@macro UnaBreadcrumb}
+  const UnaBreadcrumb({
     super.key,
     required this.children,
     this.separator,
@@ -43,36 +43,36 @@ class Breadcrumb extends StatelessWidget {
   /// If null, uses the default chevron right icon.
   final Widget? separator;
 
-  /// {@template Breadcrumb.wrapAlignment}
+  /// {@template UnaBreadcrumb.wrapAlignment}
   /// How the children should be placed along the wraps main axis.
   /// {@endtemplate}
   final WrapAlignment? mainAxisAlignment;
 
-  /// {@template Breadcrumb.wrapCrossAxisAlignment}
+  /// {@template UnaBreadcrumb.wrapCrossAxisAlignment}
   /// How the children should be placed along the wraps cross axis.
   /// {@endtemplate}
   final WrapCrossAlignment? crossAxisAlignment;
 
-  /// {@template Breadcrumb.verticalDirection}
+  /// {@template UnaBreadcrumb.verticalDirection}
   /// The vertical direction to use for the breadcrumb.
   /// {@endtemplate}
   final VerticalDirection? verticalDirection;
 
-  /// {@template Breadcrumb.spacing}
+  /// {@template UnaBreadcrumb.spacing}
   /// The spacing between breadcrumb items.
   /// Defaults to 10.
   /// {@endtemplate}
   final double? spacing;
 
-  /// {@template Breadcrumb.itemTextStyle}
+  /// {@template UnaBreadcrumb.itemTextStyle}
   /// The style for the breadcrumb link text.
-  /// defaults to [Theme.of(context).textTheme.small]
+  /// defaults to [UnaTheme.of(context).textTheme.small]
   /// {@endtemplate}
   final TextStyle? textStyle;
 
-  /// {@template Breadcrumb.lastItemTextColor}
+  /// {@template UnaBreadcrumb.lastItemTextColor}
   /// The color for the last breadcrumb items text.
-  /// defaults to [Theme.of(context).colorScheme.foreground]
+  /// defaults to [UnaTheme.of(context).colorScheme.foreground]
   /// {@endtemplate}
   final Color? lastItemTextColor;
 
@@ -82,11 +82,13 @@ class Breadcrumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final breadcrumbTheme = theme.breadcrumbTheme;
 
     final effectiveSeparator =
-        separator ?? breadcrumbTheme.separator ?? const BreadcrumbSeparator();
+        separator ??
+        breadcrumbTheme.separator ??
+        const UnaBreadcrumbSeparator();
 
     final effectiveMainAxisAlignment =
         mainAxisAlignment ??
@@ -163,15 +165,15 @@ class Breadcrumb extends StatelessWidget {
   }
 }
 
-/// {@template BreadcrumbLink}
+/// {@template UnaBreadcrumbLink}
 /// A clickable breadcrumb item that navigates when tapped.
 ///
 /// This widget wraps content in a clickable area and applies appropriate
 /// hover and focus styling for interactive breadcrumb items.
 /// {@endtemplate}
-class BreadcrumbLink extends StatefulWidget {
-  /// {@macro BreadcrumbLink}
-  const BreadcrumbLink({
+class UnaBreadcrumbLink extends StatefulWidget {
+  /// {@macro UnaBreadcrumbLink}
+  const UnaBreadcrumbLink({
     super.key,
     required this.child,
     this.onPressed,
@@ -187,21 +189,21 @@ class BreadcrumbLink extends StatefulWidget {
   /// Called when the breadcrumb link is tapped.
   final VoidCallback? onPressed;
 
-  /// {@template Breadcrumb.linkNormalTextColor}
+  /// {@template UnaBreadcrumb.linkNormalTextColor}
   /// The color for the breadcrumb link text when not hovered.
-  /// defaults to [Theme.of(context).colorScheme.mutedForeground]
+  /// defaults to [UnaTheme.of(context).colorScheme.mutedForeground]
   /// {@endtemplate}
   final Color? normalTextColor;
 
-  /// {@template Breadcrumb.linkHoverTextColor}
+  /// {@template UnaBreadcrumb.linkHoverTextColor}
   /// The color for the breadcrumb link text when hovered.
-  /// defaults to [Theme.of(context).colorScheme.foreground]
+  /// defaults to [UnaTheme.of(context).colorScheme.foreground]
   /// {@endtemplate}
   final Color? hoverTextColor;
 
-  /// {@template Breadcrumb.linkTextStyle}
+  /// {@template UnaBreadcrumb.linkTextStyle}
   /// The style for the breadcrumb link text.
-  /// defaults to [Theme.of(context).textTheme.small]
+  /// defaults to [UnaTheme.of(context).textTheme.small]
   /// {@endtemplate}
   final TextStyle? textStyle;
 
@@ -209,15 +211,15 @@ class BreadcrumbLink extends StatefulWidget {
   final void Function(bool)? onHover;
 
   @override
-  State<BreadcrumbLink> createState() => _BreadcrumbLinkState();
+  State<UnaBreadcrumbLink> createState() => _BreadcrumbLinkState();
 }
 
-class _BreadcrumbLinkState extends State<BreadcrumbLink> {
+class _BreadcrumbLinkState extends State<UnaBreadcrumbLink> {
   bool isHovered = false;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveNormalColor =
         widget.normalTextColor ??
@@ -240,10 +242,10 @@ class _BreadcrumbLinkState extends State<BreadcrumbLink> {
             .copyWith(fontWeight: FontWeight.normal)
             .fallback(color: theme.colorScheme.mutedForeground);
 
-    return Button(
-      variant: ButtonVariant.link,
+    return UnaButton(
+      variant: UnaButtonVariant.link,
       // Zero dimensions: the button is as large as its child.
-      style: const ButtonTheme(
+      style: const UnaButtonTheme(
         pressScale: 1,
         padding: EdgeInsets.zero,
         height: 0,
@@ -263,35 +265,35 @@ class _BreadcrumbLinkState extends State<BreadcrumbLink> {
   }
 }
 
-/// {@template BreadcrumbSeparator}
+/// {@template UnaBreadcrumbSeparator}
 /// A separator widget used between breadcrumb items.
 ///
 /// This widget provides a visual separator between breadcrumb items.
 /// By default, it displays a chevron right icon.
 /// {@endtemplate}
-class BreadcrumbSeparator extends StatelessWidget {
-  /// {@macro BreadcrumbSeparator}
-  const BreadcrumbSeparator({
+class UnaBreadcrumbSeparator extends StatelessWidget {
+  /// {@macro UnaBreadcrumbSeparator}
+  const UnaBreadcrumbSeparator({
     super.key,
     this.size,
     this.color,
   });
 
-  /// {@template Breadcrumb.separatorSize}
+  /// {@template UnaBreadcrumb.separatorSize}
   /// The size of the separator.
   /// defaults value is 14.0
   /// {@endtemplate}
   final double? size;
 
-  /// {@template Breadcrumb.separatorColor}
+  /// {@template UnaBreadcrumb.separatorColor}
   /// The color of the separator.
-  /// defaults to `ColorScheme.mutedForeground`
+  /// defaults to `UnaColorScheme.mutedForeground`
   /// {@endtemplate}
   final Color? color;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveSeparatorSize =
         size ?? theme.breadcrumbTheme.separatorSize ?? 14.0;
     final effectiveColor =
@@ -307,21 +309,21 @@ class BreadcrumbSeparator extends StatelessWidget {
   }
 }
 
-/// {@template BreadcrumbEllipsis}
+/// {@template UnaBreadcrumbEllipsis}
 /// An ellipsis indicator for breadcrumb navigation.
 ///
 /// This widget is used to indicate that there are more breadcrumb items
 /// that are not currently visible, typically in a collapsed state.
 /// It's often used with dropdown menus to show hidden breadcrumb levels.
 /// {@endtemplate}
-class BreadcrumbEllipsis extends StatelessWidget {
-  /// {@macro BreadcrumbEllipsis}
-  const BreadcrumbEllipsis({
+class UnaBreadcrumbEllipsis extends StatelessWidget {
+  /// {@macro UnaBreadcrumbEllipsis}
+  const UnaBreadcrumbEllipsis({
     super.key,
     this.size,
   });
 
-  /// {@template Breadcrumb.ellipsisSize}
+  /// {@template UnaBreadcrumb.ellipsisSize}
   /// The size of the ellipsis indicator.
   /// defaults value is 16.0
   /// {@endtemplate}
@@ -329,9 +331,9 @@ class BreadcrumbEllipsis extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveSize = size ?? theme.breadcrumbTheme.ellipsisSize ?? 16.0;
-    // Read as what it stands for; inside a `BreadcrumbDropdown` it names the
+    // Read as what it stands for; inside a `UnaBreadcrumbDropdown` it names the
     // button.
     return Semantics(
       label: UnaLocalizations.of(context).navigation.morePages,
@@ -348,16 +350,16 @@ class BreadcrumbEllipsis extends StatelessWidget {
   }
 }
 
-/// {@template BreadcrumbDropdown}
+/// {@template UnaBreadcrumbDropdown}
 /// A dropdown breadcrumb item that displays a menu when clicked.
 ///
 /// This widget is used to show collapsed breadcrumb items in a dropdown menu,
 /// typically represented by an ellipsis. It follows the shadcn/ui pattern of
 /// using a popover to show hidden navigation levels.
 /// {@endtemplate}
-class BreadcrumbDropdown extends StatefulWidget {
-  /// {@macro BreadcrumbDropdown}
-  const BreadcrumbDropdown({
+class UnaBreadcrumbDropdown extends StatefulWidget {
+  /// {@macro UnaBreadcrumbDropdown}
+  const UnaBreadcrumbDropdown({
     super.key,
     required this.child,
     required this.items,
@@ -374,21 +376,21 @@ class BreadcrumbDropdown extends StatefulWidget {
   final Widget child;
 
   /// The list of dropdown menu items to display.
-  final List<BreadcrumbDropMenuItem> items;
+  final List<UnaBreadcrumbDropMenuItem> items;
 
-  /// {@template Breadcrumb.dropdownMenuBackgroundColor}
+  /// {@template UnaBreadcrumb.dropdownMenuBackgroundColor}
   /// The color for dropdown menu. defaults to
-  /// [Theme.of(context).colorScheme.popover]
+  /// [UnaTheme.of(context).colorScheme.popover]
   /// {@endtemplate}
   final Color? backgroundColor;
 
-  /// {@template Breadcrumb.dropdownMenuPadding}
+  /// {@template UnaBreadcrumb.dropdownMenuPadding}
   /// The padding value for dropdown menu. defaults to
   /// [EdgeInsets.all(4)]
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Breadcrumb.dropdownMenuAnchor}
+  /// {@template UnaBreadcrumb.dropdownMenuAnchor}
   /// The anchor configuration for the dropdown popover.
   /// Defaults to
   /// ```dart
@@ -401,32 +403,32 @@ class BreadcrumbDropdown extends StatefulWidget {
   /// {@endtemplate}
   final AnchorBase? anchor;
 
-  /// {@template Breadcrumb.dropdownArrowGap}
+  /// {@template UnaBreadcrumb.dropdownArrowGap}
   /// The gap between the child and dropdown icon.
   /// defaults to 4
   /// {@endtemplate}
   final double? arrowGap;
 
-  /// {@macro Breadcrumb.linkNormalTextColor}
+  /// {@macro UnaBreadcrumb.linkNormalTextColor}
   final Color? normalTextColor;
 
-  /// {@macro Breadcrumb.linkHoverTextColor}
+  /// {@macro UnaBreadcrumb.linkHoverTextColor}
   final Color? hoverTextColor;
 
-  /// {@template Breadcrumb.showDropdownArrow}
+  /// {@template UnaBreadcrumb.showDropdownArrow}
   /// Whether to show the dropdown arrow icon.
   /// Defaults to true.
   /// {@endtemplate}
   final bool? showDropdownArrow;
 
   @override
-  State<BreadcrumbDropdown> createState() => _BreadcrumbDropdownState();
+  State<UnaBreadcrumbDropdown> createState() => _BreadcrumbDropdownState();
 }
 
-class _BreadcrumbDropdownState extends State<BreadcrumbDropdown> {
+class _BreadcrumbDropdownState extends State<UnaBreadcrumbDropdown> {
   // The trigger's colour, caret and expanded state follow the menu however
   // it opens or closes: its own tap, Escape, a tap outside.
-  late final controller = PopoverController()..addListener(_openChanged);
+  late final controller = UnaPopoverController()..addListener(_openChanged);
   bool isHovered = false;
 
   void _openChanged() {
@@ -443,7 +445,7 @@ class _BreadcrumbDropdownState extends State<BreadcrumbDropdown> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveDropdownMenuBackgroundColor =
         widget.backgroundColor ??
@@ -493,7 +495,7 @@ class _BreadcrumbDropdownState extends State<BreadcrumbDropdown> {
 
     final motion = Motion.of(context);
 
-    return Popover(
+    return UnaPopover(
       anchor: effectiveAnchor,
       decoration: UnaDecoration(
         color: effectiveDropdownMenuBackgroundColor,
@@ -512,7 +514,7 @@ class _BreadcrumbDropdownState extends State<BreadcrumbDropdown> {
       child: MergeSemantics(
         child: Semantics(
           expanded: controller.isOpen,
-          child: BreadcrumbLink(
+          child: UnaBreadcrumbLink(
             normalTextColor: effectiveTextColor,
             onHover: (isHovered) => setState(() => this.isHovered = isHovered),
             onPressed: controller.toggle,
@@ -543,15 +545,15 @@ class _BreadcrumbDropdownState extends State<BreadcrumbDropdown> {
   }
 }
 
-/// {@template Breadcrumb.DropMenuItem}
+/// {@template UnaBreadcrumb.DropMenuItem}
 /// A single item in a breadcrumb dropdown.
 ///
 /// This widget represents a child in a dropdown menu and can
 /// contain text, links, or other interactive elements.
 /// {@endtemplate}
-class BreadcrumbDropMenuItem extends StatelessWidget {
-  /// {@macro Breadcrumb.DropMenuItem}
-  const BreadcrumbDropMenuItem({
+class UnaBreadcrumbDropMenuItem extends StatelessWidget {
+  /// {@macro UnaBreadcrumb.DropMenuItem}
+  const UnaBreadcrumbDropMenuItem({
     super.key,
     required this.child,
     this.onPressed,
@@ -565,13 +567,13 @@ class BreadcrumbDropMenuItem extends StatelessWidget {
   /// Called when the Widget is tapped.
   final VoidCallback? onPressed;
 
-  /// {@template Breadcrumb.dropdownTextStyle}
+  /// {@template UnaBreadcrumb.dropdownTextStyle}
   /// The text style for dropdown menu items.
-  /// defaults to [Theme.of(context).textTheme.small]
+  /// defaults to [UnaTheme.of(context).textTheme.small]
   /// {@endtemplate}
   final TextStyle? textStyle;
 
-  /// {@template Breadcrumb.dropdownItemPadding}
+  /// {@template UnaBreadcrumb.dropdownItemPadding}
   /// The padding value for dropdown menu items.
   /// defaults to [EdgeInsets.symmetric(horizontal: 12, vertical: 10)]
   /// {@endtemplate}
@@ -579,7 +581,7 @@ class BreadcrumbDropMenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveTextStyle =
         textStyle ??
         theme.breadcrumbTheme.dropdownTextStyle ??
@@ -591,9 +593,9 @@ class BreadcrumbDropMenuItem extends StatelessWidget {
         theme.breadcrumbTheme.dropdownItemPadding ??
         const EdgeInsets.symmetric(horizontal: 12, vertical: 10);
 
-    return Button(
-      variant: ButtonVariant.ghost,
-      style: ButtonTheme(
+    return UnaButton(
+      variant: UnaButtonVariant.ghost,
+      style: UnaButtonTheme(
         pressScale: 1,
         height: 0,
         width: 0,

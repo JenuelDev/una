@@ -7,9 +7,9 @@ final tabsDoc = ComponentDoc(
   slug: 'tabs',
   title: 'Tabs',
   description:
-      'Sections of content shown one at a time, as a `TabBar` with the '
+      'Sections of content shown one at a time, as a `UnaTabBar` with the '
       "selected tab's `content` under it. Controlled with `value` and "
-      '`onChanged`, or by a `TabsController`. On a touch screen the '
+      '`onChanged`, or by a `UnaTabsController`. On a touch screen the '
       "content can be swiped to the next tab's, and the bar's selection "
       'follows the finger.',
   examples: [
@@ -28,7 +28,7 @@ final tabsDoc = ComponentDoc(
       id: 'tabs_underline',
       title: 'Underline',
       description:
-          '`variant: TabBarVariant.underline` puts the content under a '
+          '`variant: UnaTabBarVariant.underline` puts the content under a '
           'row of text tabs. The content is as tall as the tab showing; '
           'set `expandContent` to fill the height left under the bar '
           'instead. `swipeable: false` switches the swipe off.',
@@ -40,7 +40,7 @@ final tabsDoc = ComponentDoc(
       title: 'Tabs list',
       description:
           'With no content, only the bar is shown. To pick a value this '
-          'way, use a `SegmentedControl`, which a screen reader hears as '
+          'way, use a `UnaSegmentedControl`, which a screen reader hears as '
           'radio buttons rather than tabs.',
       minPreviewHeight: 160,
       builder: (_) => const TabsListExample(),

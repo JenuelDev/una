@@ -16,11 +16,11 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/haptics.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
 
-/// One row of a [WheelPicker].
+/// One row of a [UnaWheelPicker].
 @immutable
-class WheelPickerItem<T> {
+class UnaWheelPickerItem<T> {
   /// Creates a row that stands for [value] and reads [label].
-  const WheelPickerItem({
+  const UnaWheelPickerItem({
     required this.value,
     required this.label,
     this.enabled = true,
@@ -38,18 +38,20 @@ class WheelPickerItem<T> {
   final bool enabled;
 }
 
-/// Returns the row at [index] of a [WheelPicker.builder].
-typedef WheelPickerItemBuilder<T> = WheelPickerItem<T> Function(int index);
+/// Returns the row at [index] of a [UnaWheelPicker.builder].
+typedef UnaWheelPickerItemBuilder<T> = UnaWheelPickerItem<T> Function(
+  int index,
+);
 
 /// A wheel of rows, one of which rests under a lens.
 ///
 /// ```dart
-/// WheelPicker<int>(
+/// UnaWheelPicker<int>(
 ///   value: _minutes,
 ///   onChanged: (value) => setState(() => _minutes = value),
 ///   items: [
 ///     for (var m = 0; m < 60; m += 5)
-///       WheelPickerItem(value: m, label: '$m min'),
+///       UnaWheelPickerItem(value: m, label: '$m min'),
 ///   ],
 /// )
 /// ```
@@ -74,11 +76,11 @@ typedef WheelPickerItemBuilder<T> = WheelPickerItem<T> Function(int index);
 ///
 /// Rows are text, drawn by the wheel itself: turning it paints and never
 /// lays out or builds, however long the list. Put several wheels in a
-/// [WheelPickerGroup] to share one lens.
-class WheelPicker<T> extends StatefulWidget {
+/// [UnaWheelPickerGroup] to share one lens.
+class UnaWheelPicker<T> extends StatefulWidget {
   /// Creates a wheel over [items].
-  const WheelPicker({
-    required List<WheelPickerItem<T>> this.items,
+  const UnaWheelPicker({
+    required List<UnaWheelPickerItem<T>> this.items,
     required this.value,
     required this.onChanged,
     this.onChangeEnd,
@@ -105,18 +107,18 @@ class WheelPicker<T> extends StatefulWidget {
   /// [indexOf] is its inverse: the index of the row that stands for a value.
   ///
   /// ```dart
-  /// WheelPicker<int>.builder(
+  /// UnaWheelPicker<int>.builder(
   ///   itemCount: 201,
   ///   itemBuilder: (index) =>
-  ///       WheelPickerItem(value: 1900 + index, label: '${1900 + index}'),
+  ///       UnaWheelPickerItem(value: 1900 + index, label: '${1900 + index}'),
   ///   indexOf: (year) => year - 1900,
   ///   value: _year,
   ///   onChanged: (year) => setState(() => _year = year),
   /// )
   /// ```
-  const WheelPicker.builder({
+  const UnaWheelPicker.builder({
     required int this.itemCount,
-    required WheelPickerItemBuilder<T> this.itemBuilder,
+    required UnaWheelPickerItemBuilder<T> this.itemBuilder,
     required int Function(T value) this.indexOf,
     required this.value,
     required this.onChanged,
@@ -137,16 +139,16 @@ class WheelPicker<T> extends StatefulWidget {
        assert(visibleItems > 0, 'A wheel shows at least one row.');
 
   /// The rows, first at the top.
-  final List<WheelPickerItem<T>>? items;
+  final List<UnaWheelPickerItem<T>>? items;
 
-  /// The number of rows of a [WheelPicker.builder].
+  /// The number of rows of a [UnaWheelPicker.builder].
   final int? itemCount;
 
-  /// Makes the row at an index of a [WheelPicker.builder].
-  final WheelPickerItemBuilder<T>? itemBuilder;
+  /// Makes the row at an index of a [UnaWheelPicker.builder].
+  final UnaWheelPickerItemBuilder<T>? itemBuilder;
 
   /// The index of the row that stands for a value, in a
-  /// [WheelPicker.builder].
+  /// [UnaWheelPicker.builder].
   final int Function(T value)? indexOf;
 
   /// The value of the row the wheel rests on.
@@ -162,11 +164,11 @@ class WheelPicker<T> extends StatefulWidget {
 
   /// The height of a row. Defaults to the theme's, which is a touch target
   /// on a phone, and grows with the text scale. Inside a
-  /// [WheelPickerGroup] the group's is used.
+  /// [UnaWheelPickerGroup] the group's is used.
   final double? itemExtent;
 
   /// How many rows fit in the wheel's height; the wheel is that many
-  /// [itemExtent]s tall. Inside a [WheelPickerGroup] the group's is used.
+  /// [itemExtent]s tall. Inside a [UnaWheelPickerGroup] the group's is used.
   final int visibleItems;
 
   /// Whether the rows repeat without end, so that the first follows the
@@ -176,11 +178,11 @@ class WheelPicker<T> extends StatefulWidget {
   /// The wheel's width. Defaults to the width of its widest label and the
   /// theme's padding; `double.infinity` fills the room the parent gives.
   ///
-  /// A [WheelPicker.builder] with more than 64 rows measures a sample of
+  /// A [UnaWheelPicker.builder] with more than 64 rows measures a sample of
   /// them; give [sizingLabels] when the rows differ much in width.
   final double? width;
 
-  /// The labels a [WheelPicker.builder] is made wide enough for, in place
+  /// The labels a [UnaWheelPicker.builder] is made wide enough for, in place
   /// of a sample of its rows: the widest things a row can read, such as
   /// each weekday with each month.
   final List<String>? sizingLabels;
@@ -201,7 +203,7 @@ class WheelPicker<T> extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<WheelPicker<T>> createState() => _WheelPickerState<T>();
+  State<UnaWheelPicker<T>> createState() => _WheelPickerState<T>();
 }
 
 /// What the wheel's render object asks for while it paints.
@@ -223,14 +225,14 @@ class _WheelMetrics {
   double itemExtent = 1;
 }
 
-class _WheelPickerState<T> extends State<WheelPicker<T>>
+class _WheelPickerState<T> extends State<UnaWheelPicker<T>>
     implements _WheelSource {
   ScrollController? _controller;
   FocusNode? _ownNode;
   final _metrics = _WheelMetrics();
 
   /// Rows a builder has made, until the widget is next rebuilt.
-  final _built = <int, WheelPickerItem<T>>{};
+  final _built = <int, UnaWheelPickerItem<T>>{};
 
   /// Bumped whenever the rows may read differently, to repaint the wheel.
   int _revision = 0;
@@ -275,7 +277,8 @@ class _WheelPickerState<T> extends State<WheelPicker<T>>
   double _measuredWidth = 0;
 
   FocusNode get _focusNode =>
-      widget.focusNode ?? (_ownNode ??= FocusNode(debugLabel: 'WheelPicker'));
+      widget.focusNode ??
+      (_ownNode ??= FocusNode(debugLabel: 'UnaWheelPicker'));
 
   double get _extent => _metrics.itemExtent;
 
@@ -284,7 +287,7 @@ class _WheelPickerState<T> extends State<WheelPicker<T>>
 
   bool get _looping => widget.looping && count > 1;
 
-  WheelPickerItem<T> _itemAt(int index) {
+  UnaWheelPickerItem<T> _itemAt(int index) {
     final items = widget.items;
     if (items != null) return items[index];
     final cached = _built[index];
@@ -338,7 +341,7 @@ class _WheelPickerState<T> extends State<WheelPicker<T>>
   }
 
   @override
-  void didUpdateWidget(WheelPicker<T> oldWidget) {
+  void didUpdateWidget(UnaWheelPicker<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(widget.items, oldWidget.items) ||
         widget.itemBuilder != oldWidget.itemBuilder ||
@@ -734,7 +737,7 @@ class _WheelPickerState<T> extends State<WheelPicker<T>>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final wheel = theme.wheelPickerTheme;
     final group = _WheelGroupScope.maybeOf(context);
     final direction = Directionality.of(context);
@@ -897,12 +900,12 @@ class _WheelLens extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final wheel = theme.wheelPickerTheme;
     final borderWidth = wheel.lensBorderWidth ?? 0;
     // It lies on the flat surface the wheel is in, so it is glass without a
     // filter: there is nothing behind it to blur.
-    return Glass(
+    return UnaGlass(
       frosted: false,
       height: height,
       width: double.infinity,
@@ -920,14 +923,18 @@ class _WheelLens extends StatelessWidget {
   }
 }
 
-/// Several [WheelPicker]s side by side under one lens.
+/// Several [UnaWheelPicker]s side by side under one lens.
 ///
 /// ```dart
-/// WheelPickerGroup(
+/// UnaWheelPickerGroup(
 ///   children: [
-///     WheelPicker<int>(value: _hours, onChanged: _setHours, items: hours),
+///     UnaWheelPicker<int>(value: _hours, onChanged: _setHours, items: hours),
 ///     const Text('h'),
-///     WheelPicker<int>(value: _minutes, onChanged: _setMinutes, items: mins),
+///     UnaWheelPicker<int>(
+///       value: _minutes,
+///       onChanged: _setMinutes,
+///       items: mins,
+///     ),
 ///     const Text('min'),
 ///   ],
 /// )
@@ -937,9 +944,9 @@ class _WheelLens extends StatelessWidget {
 /// wheels one row height and one number of visible rows. A child that is not
 /// a wheel — a colon, a unit — is centred on the lens and set in the style
 /// of the selected row.
-class WheelPickerGroup extends StatelessWidget {
+class UnaWheelPickerGroup extends StatelessWidget {
   /// Creates a group of wheels that share a lens.
-  const WheelPickerGroup({
+  const UnaWheelPickerGroup({
     required this.children,
     this.itemExtent,
     this.visibleItems = 5,
@@ -974,7 +981,7 @@ class WheelPickerGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final wheel = theme.wheelPickerTheme;
     final base = itemExtent ?? wheel.itemExtent ?? 36;
     final extent = textScaledMaxHeight(context, base);
@@ -1179,7 +1186,7 @@ class _WheelLabel {
   final TextPainter painter;
 }
 
-/// The render object of a `WheelPicker`: it paints the rows around a scroll
+/// The render object of a `UnaWheelPicker`: it paints the rows around a scroll
 /// offset and repaints, without laying anything out, when the offset moves.
 ///
 /// Public for tests, which read [debugLayoutCount] and [debugPaintCount]; it

@@ -4,7 +4,7 @@ A row with actions behind it, uncovered by swiping it sideways, to archive or de
 
 ## An inbox
 
-Swipe a row with a finger, drag it with the mouse or swipe two fingers sideways on a trackpad. Let go past half of the actions and they stay open; swipe across most of the row and the outer one runs. An action that returns true removes the row. It slides out, the gap closes and `onRemoved` is called. Right-click a row, or press the menu key while it has the focus, for the same actions as a menu. `SwipeActionsScope` keeps one row open at a time. The row casts a soft shadow onto the actions it uncovers. Its colour and reach are `edgeShadowColor` and `edgeShadowWidth` of the theme's `SwipeActionsTheme` (a width of 0 draws none).
+Swipe a row with a finger, drag it with the mouse or swipe two fingers sideways on a trackpad. Let go past half of the actions and they stay open; swipe across most of the row and the outer one runs. An action that returns true removes the row. It slides out, the gap closes and `onRemoved` is called. Right-click a row, or press the menu key while it has the focus, for the same actions as a menu. `UnaSwipeActionsScope` keeps one row open at a time. The row casts a soft shadow onto the actions it uncovers. Its colour and reach are `edgeShadowColor` and `edgeShadowWidth` of the theme's `UnaSwipeActionsTheme` (a width of 0 draws none).
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -32,20 +32,20 @@ class _SwipeActionsInboxExampleState extends State<SwipeActionsInboxExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
       // One row open at a time.
-      child: SwipeActionsScope(
-        child: ListSection(
+      child: UnaSwipeActionsScope(
+        child: UnaListSection(
           children: [
             for (final (name, text) in messages)
-              SwipeActions(
+              UnaSwipeActions(
                 // The row is told apart by its message, not its position:
                 // the list gets shorter under it.
                 key: ValueKey(name),
                 leading: [
-                  SwipeAction(
+                  UnaSwipeAction(
                     icon: const PhosphorIcon(PhosphorIconsRegular.envelope),
                     label: unread.contains(name) ? 'Read' : 'Unread',
                     backgroundColor: theme.colorScheme.tint,
@@ -59,14 +59,14 @@ class _SwipeActionsInboxExampleState extends State<SwipeActionsInboxExample> {
                   ),
                 ],
                 trailing: [
-                  SwipeAction(
+                  UnaSwipeAction(
                     icon: const PhosphorIcon(PhosphorIconsRegular.trash),
                     label: 'Delete',
                     destructive: true,
                     // True: the row slides out and the gap closes.
                     onPressed: () => true,
                   ),
-                  SwipeAction(
+                  UnaSwipeAction(
                     icon: const PhosphorIcon(PhosphorIconsRegular.archive),
                     label: 'Archive',
                     onPressed: () => true,
@@ -75,12 +75,12 @@ class _SwipeActionsInboxExampleState extends State<SwipeActionsInboxExample> {
                 onRemoved: () => setState(
                   () => messages.removeWhere((message) => message.$1 == name),
                 ),
-                child: ListTile(
-                  leading: Avatar('', fallback: Text(name[0])),
+                child: UnaListTile(
+                  leading: UnaAvatar('', fallback: Text(name[0])),
                   title: Text(name),
                   subtitle: Text(text),
                   trailing: unread.contains(name)
-                      ? IndicatorBadge(
+                      ? UnaIndicatorBadge(
                           color: theme.colorScheme.tint,
                           semanticLabel: 'Unread',
                         )
@@ -120,19 +120,19 @@ class _SwipeActionsConfirmExampleState
   final files = ['Brand guidelines.pdf', 'Q3 roadmap.key', 'Interview notes'];
 
   Future<bool> _confirm(String file) async {
-    final sure = await showDialog<bool>(
+    final sure = await showUnaDialog<bool>(
       context: context,
-      builder: (context) => Dialog.alert(
+      builder: (context) => UnaDialog.alert(
         title: Text('Delete "$file"?'),
         description: const Text(
           'It is removed for everyone it is shared with.',
         ),
         actions: [
-          Button.outline(
+          UnaButton.outline(
             child: const Text('Cancel'),
             onPressed: () => Navigator.of(context).pop(false),
           ),
-          Button.destructive(
+          UnaButton.destructive(
             child: const Text('Delete'),
             onPressed: () => Navigator.of(context).pop(true),
           ),
@@ -146,29 +146,29 @@ class _SwipeActionsConfirmExampleState
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: ListSection(
-        variant: ListSectionVariant.plain,
+      child: UnaListSection(
+        variant: UnaListSectionVariant.plain,
         children: [
           for (final file in files)
-            SwipeActions(
+            UnaSwipeActions(
               key: ValueKey(file),
               fullSwipe: false,
               trailing: [
-                SwipeAction(
+                UnaSwipeAction(
                   icon: const PhosphorIcon(PhosphorIconsRegular.trash),
                   label: 'Delete',
                   destructive: true,
                   onPressed: () => _confirm(file),
                 ),
-                SwipeAction(
+                UnaSwipeAction(
                   icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork),
                   label: 'Share',
                   onPressed: () => false,
                 ),
               ],
               onRemoved: () => setState(() => files.remove(file)),
-              child: ListTile(
-                leading: const IconTile(
+              child: UnaListTile(
+                leading: const UnaIconTile(
                   icon: PhosphorIcon(PhosphorIconsRegular.file),
                 ),
                 title: Text(file),

@@ -35,7 +35,7 @@ void main() {
   // test/src/icons/phosphor_icons_test.dart).
   group('una bundles no text fonts', () {
     test('the default text theme uses the platform font', () {
-      final theme = TextTheme();
+      final theme = UnaTextTheme();
       expect(theme.family, isNull);
       for (final style in [
         theme.h1Large,
@@ -57,22 +57,22 @@ void main() {
     });
 
     test('the resolved theme names no family either', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       expect(theme.textTheme.family, isNull);
       expect(theme.textTheme.p.fontFamily, isNull);
     });
 
     test('a package qualifies only a family the caller named', () {
-      expect(TextTheme(package: 'my_fonts').family, isNull);
+      expect(UnaTextTheme(package: 'my_fonts').family, isNull);
       expect(
-        TextTheme(family: 'Inter', package: 'my_fonts').family,
+        UnaTextTheme(family: 'Inter', package: 'my_fonts').family,
         'packages/my_fonts/Inter',
       );
-      expect(TextTheme(family: 'Inter').p.fontFamily, 'Inter');
+      expect(UnaTextTheme(family: 'Inter').p.fontFamily, 'Inter');
     });
 
     test('input OTP slots use tabular figures, not a monospace family', () {
-      final style = ThemeData().otpFieldTheme.style!;
+      final style = UnaThemeData().otpFieldTheme.style!;
       expect(style.fontFamily, isNull);
       expect(style.fontFeatures, contains(const FontFeature.tabularFigures()));
     });
@@ -81,13 +81,13 @@ void main() {
   group('fromGoogleFont', () {
     test('the same builder gives an equal text theme', () {
       expect(
-        TextTheme.fromGoogleFont(_fakeGoogleFont),
-        TextTheme.fromGoogleFont(_fakeGoogleFont),
+        UnaTextTheme.fromGoogleFont(_fakeGoogleFont),
+        UnaTextTheme.fromGoogleFont(_fakeGoogleFont),
       );
     });
 
     test('the family follows the weight', () {
-      final theme = TextTheme.fromGoogleFont(_fakeGoogleFont);
+      final theme = UnaTextTheme.fromGoogleFont(_fakeGoogleFont);
       expect(theme.h1.fontFamily, 'Fake_800');
       expect(
         theme.p.copyWith(fontWeight: FontWeight.w700).fontFamily,

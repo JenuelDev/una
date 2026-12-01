@@ -3,13 +3,13 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'carousel.g.theme.dart';
 
-/// The theme of `Carousel` and `PageIndicator`: every value the widgets do
-/// not set themselves.
+/// The theme of `UnaCarousel` and `UnaPageIndicator`: every value the widgets
+/// do not set themselves.
 @themeGen
 @immutable
-class CarouselTheme with _$CarouselTheme {
+class UnaCarouselTheme with _$UnaCarouselTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const CarouselTheme({
+  const UnaCarouselTheme({
     bool canMerge = true,
     this.spacing,
     this.arrowSize,
@@ -92,6 +92,9 @@ class CarouselTheme with _$CarouselTheme {
   final EdgeInsetsGeometry? overlayPadding;
 
   /// Linearly interpolates between two themes.
-  static CarouselTheme? lerp(CarouselTheme? a, CarouselTheme? b, double t) =>
-      _$CarouselTheme.lerp(a, b, t);
+  static UnaCarouselTheme? lerp(
+    UnaCarouselTheme? a,
+    UnaCarouselTheme? b,
+    double t,
+  ) => _$UnaCarouselTheme.lerp(a, b, t);
 }

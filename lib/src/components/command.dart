@@ -21,14 +21,14 @@ import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/gesture_detector.dart';
 import 'package:una/src/utils/shadow.dart';
 
-/// A single selectable row in a [Command].
+/// A single selectable row in a [UnaCommand].
 ///
 /// This is a description rather than a widget: the command renders it, so that
 /// filtering, highlighting and keyboard navigation stay in one place.
 @immutable
-class CommandItem {
+class UnaCommandItem {
   /// Creates an item. Only [label] is required.
-  const CommandItem({
+  const UnaCommandItem({
     required this.label,
     this.onSelected,
     this.leading,
@@ -47,7 +47,7 @@ class CommandItem {
   /// An icon shown before the label.
   final Widget? leading;
 
-  /// Shown at the end of the row, typically a `Kbd` shortcut hint.
+  /// Shown at the end of the row, typically a `UnaKbd` shortcut hint.
   final Widget? trailing;
 
   /// Extra terms the filter should match, for synonyms the label omits.
@@ -58,18 +58,18 @@ class CommandItem {
   /// Whether the item can be chosen.
   final bool enabled;
 
-  /// An arbitrary payload, surfaced through [Command.onSelected].
+  /// An arbitrary payload, surfaced through [UnaCommand.onSelected].
   final Object? value;
 
   /// The haystack the default filter searches.
   String get searchText => [label, ...keywords].join(' ').toLowerCase();
 }
 
-/// A titled run of [CommandItem]s.
+/// A titled run of [UnaCommandItem]s.
 @immutable
-class CommandGroup {
+class UnaCommandGroup {
   /// Creates a group of [items] under an optional [heading].
-  const CommandGroup({
+  const UnaCommandGroup({
     required this.items,
     this.heading,
   });
@@ -79,32 +79,32 @@ class CommandGroup {
   final String? heading;
 
   /// The items in the group, in display order.
-  final List<CommandItem> items;
+  final List<UnaCommandItem> items;
 }
 
 /// Filters items against the current query.
 ///
 /// Return the items to show, in the order to show them.
-typedef CommandFilter = List<CommandItem> Function(
-  List<CommandItem> items,
+typedef UnaCommandFilter = List<UnaCommandItem> Function(
+  List<UnaCommandItem> items,
   String query,
 );
 
-/// {@template Command}
+/// {@template UnaCommand}
 /// A searchable command palette.
 ///
 /// Mirrors shadcn/ui's `Command`: a filter field over a grouped, keyboard
-/// navigable list. Use [showCommandDialog] for the ⌘K overlay, or embed
-/// [Command] directly inside a popover or a page.
+/// navigable list. Use [showUnaCommandDialog] for the ⌘K overlay, or embed
+/// [UnaCommand] directly inside a popover or a page.
 ///
 /// ```dart
-/// Command(
+/// UnaCommand(
 ///   groups: [
-///     CommandGroup(
+///     UnaCommandGroup(
 ///       heading: 'Suggestions',
 ///       items: [
-///         CommandItem(label: 'Calendar', onSelected: openCalendar),
-///         CommandItem(label: 'Search Emoji', keywords: ['emoji']),
+///         UnaCommandItem(label: 'Calendar', onSelected: openCalendar),
+///         UnaCommandItem(label: 'Search Emoji', keywords: ['emoji']),
 ///       ],
 ///     ),
 ///   ],
@@ -115,9 +115,9 @@ typedef CommandFilter = List<CommandItem> Function(
 /// Escape closes. The highlight is a roving one — the search field keeps
 /// keyboard focus throughout, so the user can keep typing.
 /// {@endtemplate}
-class Command extends StatefulWidget {
-  /// {@macro Command}
-  const Command({
+class UnaCommand extends StatefulWidget {
+  /// {@macro UnaCommand}
+  const UnaCommand({
     super.key,
     required this.groups,
     this.placeholder,
@@ -142,7 +142,7 @@ class Command extends StatefulWidget {
   /// The grouped items.
   ///
   /// Pass a single group with no heading for an ungrouped list.
-  final List<CommandGroup> groups;
+  final List<UnaCommandGroup> groups;
 
   /// The placeholder of the search field.
   final Widget? placeholder;
@@ -154,8 +154,8 @@ class Command extends StatefulWidget {
   final Widget Function(BuildContext context, String query)? emptyBuilder;
 
   /// Called with the chosen item, after the item's own
-  /// [CommandItem.onSelected].
-  final ValueChanged<CommandItem>? onSelected;
+  /// [UnaCommandItem.onSelected].
+  final ValueChanged<UnaCommandItem>? onSelected;
 
   /// Called whenever the query changes.
   final ValueChanged<String>? onQueryChanged;
@@ -165,7 +165,7 @@ class Command extends StatefulWidget {
   /// Defaults to a case-insensitive substring match over the label and
   /// keywords, preserving the declared order. Supply your own for fuzzy or
   /// server-side matching.
-  final CommandFilter? filter;
+  final UnaCommandFilter? filter;
 
   /// A controller for the search field.
   final TextEditingController? controller;
@@ -176,17 +176,17 @@ class Command extends StatefulWidget {
   /// Called when Escape is pressed.
   final VoidCallback? onEscape;
 
-  /// {@template Command.backgroundColor}
+  /// {@template UnaCommand.backgroundColor}
   /// The background color of the palette.
   /// {@endtemplate}
   final Color? backgroundColor;
 
-  /// {@template Command.decoration}
+  /// {@template UnaCommand.decoration}
   /// The decoration of the palette.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Command.surfaceFilter}
+  /// {@template UnaCommand.surfaceFilter}
   /// A filter applied to what is behind the palette, such as the blur of a
   /// glass surface. Defaults to the theme's, which is null in a style with
   /// solid surfaces. Not used when [decoration] is
@@ -194,17 +194,17 @@ class Command extends StatefulWidget {
   /// {@endtemplate}
   final ImageFilter? surfaceFilter;
 
-  /// {@template Command.padding}
+  /// {@template UnaCommand.padding}
   /// The padding around the palette's contents.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Command.height}
+  /// {@template UnaCommand.height}
   /// The height of the palette.
   /// {@endtemplate}
   final double? height;
 
-  /// {@template Command.width}
+  /// {@template UnaCommand.width}
   /// The width of the palette.
   /// {@endtemplate}
   final double? width;
@@ -217,7 +217,7 @@ class Command extends StatefulWidget {
 
   /// The corner radius of an item, overriding the theme's.
   ///
-  /// [showCommandDialog] passes the theme's `dialogItemBorderRadius` here —
+  /// [showUnaCommandDialog] passes the theme's `dialogItemBorderRadius` here —
   /// shadcn rounds items a step further inside a dialog than inline.
   final BorderRadiusGeometry? itemBorderRadius;
 
@@ -226,8 +226,8 @@ class Command extends StatefulWidget {
   ///
   /// Exposed so a custom [filter] can fall back to it, and so the matching
   /// rule can be tested directly.
-  static List<CommandItem> defaultFilter(
-    List<CommandItem> items,
+  static List<UnaCommandItem> defaultFilter(
+    List<UnaCommandItem> items,
     String query,
   ) {
     final normalized = query.trim().toLowerCase();
@@ -236,14 +236,14 @@ class Command extends StatefulWidget {
   }
 
   @override
-  State<Command> createState() => _CommandState();
+  State<UnaCommand> createState() => _CommandState();
 }
 
-/// The state of a [Command].
-class _CommandState extends State<Command> {
+/// The state of a [UnaCommand].
+class _CommandState extends State<UnaCommand> {
   TextEditingController? _internalController;
 
-  /// The controller of the search field: [Command.controller] when given,
+  /// The controller of the search field: [UnaCommand.controller] when given,
   /// otherwise an internal one.
   TextEditingController get searchController =>
       widget.controller ?? _internalController!;
@@ -278,7 +278,7 @@ class _CommandState extends State<Command> {
   /// Groups are flattened because the highlight moves across group boundaries
   /// — a user pressing Down at the end of one group lands on the first item of
   /// the next.
-  List<CommandItem> _visibleItems = const [];
+  List<UnaCommandItem> _visibleItems = const [];
 
   @override
   void initState() {
@@ -292,7 +292,7 @@ class _CommandState extends State<Command> {
   }
 
   @override
-  void didUpdateWidget(Command oldWidget) {
+  void didUpdateWidget(UnaCommand oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
       (oldWidget.controller ?? _internalController)?.removeListener(
@@ -340,7 +340,7 @@ class _CommandState extends State<Command> {
     final l = UnaLocalizations.of(context);
     // Filtered again rather than read from the last build, which a timer
     // can come before.
-    final filter = widget.filter ?? Command.defaultFilter;
+    final filter = widget.filter ?? UnaCommand.defaultFilter;
     final count = widget.groups.fold(
       0,
       (count, group) => count + filter(group.items, _query).length,
@@ -417,7 +417,7 @@ class _CommandState extends State<Command> {
     );
   }
 
-  void _select(CommandItem item) {
+  void _select(UnaCommandItem item) {
     if (!item.enabled) return;
     item.onSelected?.call();
     widget.onSelected?.call(item);
@@ -431,15 +431,15 @@ class _CommandState extends State<Command> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final commandTheme = theme.commandTheme;
 
-    final filter = widget.filter ?? Command.defaultFilter;
+    final filter = widget.filter ?? UnaCommand.defaultFilter;
 
     // Filter per group so an empty group can drop its heading too, while the
     // flat list keeps the highlight indices aligned with what is rendered.
-    final filteredGroups = <(CommandGroup, List<CommandItem>)>[];
-    final flat = <CommandItem>[];
+    final filteredGroups = <(UnaCommandGroup, List<UnaCommandItem>)>[];
+    final flat = <UnaCommandItem>[];
     for (final group in widget.groups) {
       final matches = filter(group.items, _query);
       if (matches.isEmpty) continue;
@@ -521,7 +521,7 @@ class _CommandState extends State<Command> {
     }
 
     // `.cn-command-empty py-6 text-center text-sm`: a single quiet line, not
-    // the Empty hero.
+    // the `UnaEmpty` hero.
     var body = flat.isEmpty
         ? (widget.emptyBuilder?.call(context, _query) ??
               Padding(
@@ -598,7 +598,7 @@ class _CommandState extends State<Command> {
               padding:
                   commandTheme.searchPadding ??
                   const EdgeInsets.fromLTRB(8, 8, 8, 0),
-              child: TextField(
+              child: UnaTextField(
                 controller: searchController,
                 focusNode: _searchFocusNode,
                 autofocus: widget.autofocus,
@@ -690,7 +690,7 @@ class _CommandItemView extends StatelessWidget {
     required this.onHover,
   });
 
-  final CommandItem item;
+  final UnaCommandItem item;
   final bool highlighted;
   final BorderRadiusGeometry radius;
   final double iconSize;
@@ -699,7 +699,7 @@ class _CommandItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final commandTheme = theme.commandTheme;
 
     final foreground = !item.enabled
@@ -765,25 +765,25 @@ class _CommandItemView extends StatelessWidget {
   }
 }
 
-/// Shows a [Command] as a modal palette, the ⌘K pattern.
+/// Shows a [UnaCommand] as a modal palette, the ⌘K pattern.
 ///
 /// Returns the value of the chosen item, or null if dismissed.
-Future<T?> showCommandDialog<T>({
+Future<T?> showUnaCommandDialog<T>({
   required BuildContext context,
-  required List<CommandGroup> groups,
+  required List<UnaCommandGroup> groups,
   Widget? placeholder,
-  CommandFilter? filter,
+  UnaCommandFilter? filter,
   Widget Function(BuildContext context, String query)? emptyBuilder,
   bool barrierDismissible = true,
   double? width,
   double? height,
 }) {
-  return showDialog<T>(
+  return showUnaDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
     builder: (context) {
       final label = UnaLocalizations.of(context).command.label;
-      final theme = Theme.of(context);
+      final theme = UnaTheme.of(context);
       final commandTheme = theme.commandTheme;
       // `.cn-command-dialog top-1/3 translate-y-0`: the top edge sits at a
       // third of the screen and stays put while filtering changes the
@@ -797,10 +797,10 @@ Future<T?> showCommandDialog<T>({
       );
       return Padding(
         padding: EdgeInsets.fromLTRB(16, topOffset, 16, 16),
-        child: Dialog(
+        child: UnaDialog(
           // It has no title to be named by.
           semanticLabel: label,
-          style: DialogTheme(
+          style: UnaDialogTheme(
             alignment: Alignment.topCenter,
             constraints: const BoxConstraints(maxWidth: 448),
             borderRadius: radius,
@@ -815,7 +815,7 @@ Future<T?> showCommandDialog<T>({
           scrollable: false,
           // The palette's own fill and filter: glass in a glass style.
 
-          child: Command(
+          child: UnaCommand(
             groups: groups,
             placeholder: placeholder,
             filter: filter,

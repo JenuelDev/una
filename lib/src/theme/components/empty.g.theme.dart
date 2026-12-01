@@ -9,10 +9,10 @@ part of 'empty.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$EmptyTheme {
+mixin _$UnaEmptyTheme {
   bool get canMerge => true;
 
-  static EmptyTheme? lerp(EmptyTheme? a, EmptyTheme? b, double t) {
+  static UnaEmptyTheme? lerp(UnaEmptyTheme? a, UnaEmptyTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$EmptyTheme {
       return t == 0.0 ? a : null;
     }
 
-    return EmptyTheme(
+    return UnaEmptyTheme(
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       gap: lerpDouble$(a.gap, b.gap, t),
       iconSize: lerpDouble$(a.iconSize, b.iconSize, t),
@@ -41,7 +41,7 @@ mixin _$EmptyTheme {
     );
   }
 
-  EmptyTheme copyWith({
+  UnaEmptyTheme copyWith({
     EdgeInsetsGeometry? padding,
     double? gap,
     double? iconSize,
@@ -51,9 +51,9 @@ mixin _$EmptyTheme {
     CrossAxisAlignment? crossAxisAlignment,
     MainAxisAlignment? mainAxisAlignment,
   }) {
-    final _this = (this as EmptyTheme);
+    final _this = (this as UnaEmptyTheme);
 
-    return EmptyTheme(
+    return UnaEmptyTheme(
       padding: padding ?? _this.padding,
       gap: gap ?? _this.gap,
       iconSize: iconSize ?? _this.iconSize,
@@ -65,8 +65,8 @@ mixin _$EmptyTheme {
     );
   }
 
-  EmptyTheme merge(EmptyTheme? other) {
-    final _this = (this as EmptyTheme);
+  UnaEmptyTheme merge(UnaEmptyTheme? other) {
+    final _this = (this as UnaEmptyTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -100,8 +100,8 @@ mixin _$EmptyTheme {
       return false;
     }
 
-    final _this = (this as EmptyTheme);
-    final _other = (other as EmptyTheme);
+    final _this = (this as UnaEmptyTheme);
+    final _other = (other as UnaEmptyTheme);
 
     return _other.padding == _this.padding &&
         _other.gap == _this.gap &&
@@ -115,7 +115,7 @@ mixin _$EmptyTheme {
 
   @override
   int get hashCode {
-    final _this = (this as EmptyTheme);
+    final _this = (this as UnaEmptyTheme);
 
     return Object.hash(
       runtimeType,

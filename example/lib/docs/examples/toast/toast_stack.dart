@@ -13,29 +13,29 @@ class _ToastStackExampleState extends State<ToastStackExample> {
 
   @override
   Widget build(BuildContext context) {
-    final toaster = Toaster.of(context);
+    final toaster = UnaToaster.of(context);
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       alignment: WrapAlignment.center,
       children: [
-        Button.outline(
+        UnaButton.outline(
           child: const Text('Show a toast'),
           onPressed: () {
             _count++;
             toaster.show(
-              Toast(
+              UnaToast(
                 title: Text('Message $_count'),
                 description: const Text('Point at the stack to open it.'),
               ),
             );
           },
         ),
-        Button.outline(
+        UnaButton.outline(
           child: const Text('One that stays'),
           onPressed: () => toaster.show(
-            const Toast(
-              variant: ToastVariant.warning,
+            const UnaToast(
+              variant: UnaToastVariant.warning,
               title: Text('You are offline'),
               description: Text('Changes are kept on this device.'),
               // No clock: it stays until it is dismissed.
@@ -43,7 +43,7 @@ class _ToastStackExampleState extends State<ToastStackExample> {
             ),
           ),
         ),
-        Button.ghost(
+        UnaButton.ghost(
           onPressed: toaster.dismissAll,
           child: const Text('Dismiss all'),
         ),

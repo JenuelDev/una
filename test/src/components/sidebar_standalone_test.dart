@@ -8,27 +8,27 @@ void main() {
   final taps = <String>[];
   setUp(taps.clear);
 
-  Sidebar sidebar({bool trigger = false}) => Sidebar(
+  UnaSidebar sidebar({bool trigger = false}) => UnaSidebar(
     header: Row(
       children: [
         const Expanded(child: Text('Acme')),
-        if (trigger) const SidebarTrigger(),
+        if (trigger) const UnaSidebarTrigger(),
       ],
     ),
     footer: const Text('Signed in'),
     children: [
-      SidebarGroup(
+      UnaSidebarGroup(
         label: const Text('Workspace'),
         children: [
-          SidebarMenu(
+          UnaSidebarMenu(
             children: [
-              SidebarMenuButton(
+              UnaSidebarMenuButton(
                 selected: true,
                 leading: const PhosphorIcon(PhosphorIconsRegular.house),
                 onPressed: () => taps.add('home'),
                 child: const Text('Home'),
               ),
-              SidebarMenuButton(
+              UnaSidebarMenuButton(
                 leading: const PhosphorIcon(PhosphorIconsRegular.gear),
                 onPressed: () => taps.add('settings'),
                 child: const Text('Settings'),
@@ -40,13 +40,13 @@ void main() {
     ],
   );
 
-  group('a Sidebar without a SidebarScaffold', () {
+  group('a Sidebar without a UnaSidebarScaffold', () {
     for (final direction in TextDirection.values) {
       testWidgets('is a Scaffold drawer, ${direction.name}', (tester) async {
-        final scaffold = GlobalKey<ScaffoldState>();
+        final scaffold = GlobalKey<UnaScaffoldState>();
         await pumpUna(
           tester,
-          Scaffold(
+          UnaScaffold(
             key: scaffold,
             drawer: sidebar(trigger: true),
             body: const Center(child: Text('Page')),
@@ -62,7 +62,7 @@ void main() {
         expect(scaffold.currentState!.isDrawerOpen, isTrue);
 
         // Expanded, with its header, items and footer, top to bottom.
-        final panel = tester.getRect(find.byType(Sidebar));
+        final panel = tester.getRect(find.byType(UnaSidebar));
         expect(panel.height, 844);
         expect(panel.width, greaterThan(200));
         expect(panel.width, lessThan(390));
@@ -76,7 +76,7 @@ void main() {
         );
         // A menu button is a full row, not the icon rail's square.
         expect(
-          tester.getSize(find.byType(SidebarMenuButton).first).width,
+          tester.getSize(find.byType(UnaSidebarMenuButton).first).width,
           greaterThan(150),
         );
 
@@ -87,7 +87,7 @@ void main() {
         expect(scaffold.currentState!.isDrawerOpen, isTrue);
 
         // The sidebar's own trigger closes the panel it is in.
-        await tester.tap(find.byType(SidebarTrigger));
+        await tester.tap(find.byType(UnaSidebarTrigger));
         await tester.pumpAndSettle();
         expect(scaffold.currentState!.isDrawerOpen, isFalse);
         expect(find.text('Home'), findsNothing);
@@ -114,12 +114,12 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(find.byType(Sidebar)), const Size(260, 800));
+      expect(tester.getSize(find.byType(UnaSidebar)), const Size(260, 800));
       await tester.tap(find.text('Home'));
       await tester.pump();
       expect(taps, ['home']);
 
-      await tester.tap(find.byType(SidebarTrigger));
+      await tester.tap(find.byType(UnaSidebarTrigger));
       await tester.pumpAndSettle();
       expect(find.text('Page'), findsOneWidget);
       expect(find.text('Home'), findsOneWidget);
@@ -130,12 +130,12 @@ void main() {
         tester,
         Builder(
           builder: (context) => Center(
-            child: Button(
-              onPressed: () => showSheet<void>(
+            child: UnaButton(
+              onPressed: () => showUnaSheet<void>(
                 context: context,
-                side: SheetSide.start,
-                builder: (context) => Sheet(
-                  style: const SheetTheme(
+                side: UnaSheetSide.start,
+                builder: (context) => UnaSheet(
+                  style: const UnaSheetTheme(
                     padding: EdgeInsets.zero,
                     constraints: BoxConstraints.tightFor(width: 280),
                   ),
@@ -154,17 +154,17 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text('Home'), findsOneWidget);
-      await tester.tap(find.byType(SidebarTrigger));
+      await tester.tap(find.byType(UnaSidebarTrigger));
       await tester.pumpAndSettle();
       expect(find.text('Home'), findsNothing);
     });
 
-    testWidgets('inside a SidebarScaffold nothing changes', (tester) async {
+    testWidgets('inside a UnaSidebarScaffold nothing changes', (tester) async {
       await pumpUna(
         tester,
-        SidebarScaffold(sidebar: sidebar(), body: const Text('Page')),
+        UnaSidebarScaffold(sidebar: sidebar(), body: const Text('Page')),
       );
-      final scope = SidebarScope.of(tester.element(find.text('Home')));
+      final scope = UnaSidebarScope.of(tester.element(find.text('Home')));
       expect(scope.inSheet, isFalse);
       expect(scope.isMobile, isFalse);
     });

@@ -4,27 +4,27 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 
-/// {@template Empty}
+/// {@template UnaEmpty}
 /// An empty-state placeholder.
 ///
 /// Mirrors shadcn/ui's `Empty`: an icon, a title, a description and optional
 /// actions, centred in the space where content would otherwise be.
 ///
 /// ```dart
-/// Empty(
+/// UnaEmpty(
 ///   icon: const PhosphorIcon(PhosphorIconsRegular.tray),
 ///   title: const Text('No messages'),
 ///   description: const Text('Messages you receive will show up here.'),
-///   actions: [Button(onPressed: refresh, child: const Text('Refresh'))],
+///   actions: [UnaButton(onPressed: refresh, child: const Text('Refresh'))],
 /// )
 /// ```
 ///
 /// [title] falls back to a localized "No results" so the widget is never
 /// silently blank.
 /// {@endtemplate}
-class Empty extends StatelessWidget {
-  /// {@macro Empty}
-  const Empty({
+class UnaEmpty extends StatelessWidget {
+  /// {@macro UnaEmpty}
+  const UnaEmpty({
     super.key,
     this.icon,
     this.title,
@@ -53,7 +53,7 @@ class Empty extends StatelessWidget {
   /// Actions offered to the user, laid out in a row below the description.
   final List<Widget> actions;
 
-  /// {@template Empty.padding}
+  /// {@template UnaEmpty.padding}
   /// The padding around the content.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
@@ -61,30 +61,30 @@ class Empty extends StatelessWidget {
   /// The vertical gap between the icon, title, description and actions.
   final double? gap;
 
-  /// {@template Empty.iconSize}
-  /// The size of [Empty.icon].
+  /// {@template UnaEmpty.iconSize}
+  /// The size of [UnaEmpty.icon].
   /// {@endtemplate}
   final double? iconSize;
 
   /// The color applied to [icon].
   final Color? iconColor;
 
-  /// {@template Empty.titleStyle}
-  /// The style of [Empty.title].
+  /// {@template UnaEmpty.titleStyle}
+  /// The style of [UnaEmpty.title].
   /// {@endtemplate}
   final TextStyle? titleStyle;
 
-  /// {@template Empty.descriptionStyle}
-  /// The style of [Empty.description].
+  /// {@template UnaEmpty.descriptionStyle}
+  /// The style of [UnaEmpty.description].
   /// {@endtemplate}
   final TextStyle? descriptionStyle;
 
-  /// {@template Empty.crossAxisAlignment}
+  /// {@template UnaEmpty.crossAxisAlignment}
   /// The horizontal alignment of the content.
   /// {@endtemplate}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@template Empty.mainAxisAlignment}
+  /// {@template UnaEmpty.mainAxisAlignment}
   /// The vertical alignment of the content.
   /// {@endtemplate}
   final MainAxisAlignment? mainAxisAlignment;
@@ -96,7 +96,7 @@ class Empty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final emptyTheme = theme.emptyTheme;
     final localizations = UnaLocalizations.of(context);
 

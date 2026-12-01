@@ -317,7 +317,7 @@ void main() {
     ) async {
       await pumpPanel(tester);
       final scroll = tester.element(inPanel(find.byType(Scrollable)).first);
-      final chrome = Theme.of(scroll);
+      final chrome = UnaTheme.of(scroll);
       expect(chrome.brightness, Brightness.dark);
       expect(chrome.colorScheme, const GraphiteColorScheme.dark());
       expect(chrome.style, StyleTokens.crisp);
@@ -327,7 +327,7 @@ void main() {
       await tapInPanel(tester, inPanel(find.text('Sharp')));
       expect(config.style, StylePreset.sharp);
       expect(
-        Theme.of(tester.element(inPanel(find.byType(Scrollable)).first)),
+        UnaTheme.of(tester.element(inPanel(find.byType(Scrollable)).first)),
         chrome,
       );
     });
@@ -347,12 +347,12 @@ void main() {
       expect(close, findsOneWidget);
       final button = find.ancestor(
         of: close,
-        matching: find.byType(IconButton),
+        matching: find.byType(UnaIconButton),
       );
       expect(tester.getSize(button).shortestSide, greaterThanOrEqualTo(44));
       // A section header is a full touch target too.
       expect(
-        Theme.of(tester.element(find.text('GLASS'))).formFactor,
+        UnaTheme.of(tester.element(find.text('GLASS'))).formFactor,
         FormFactor.mobile,
       );
 
@@ -456,7 +456,7 @@ void main() {
         expect(row, findsOneWidget, reason: label);
         final control = find.descendant(
           of: row,
-          matching: find.byWidgetPredicate((w) => w is SegmentedControl),
+          matching: find.byWidgetPredicate((w) => w is UnaSegmentedControl),
         );
         expect(control, findsOneWidget, reason: label);
         for (final option in options) {
@@ -483,10 +483,12 @@ void main() {
           of: find.text('Menu Accent'),
           matching: find.byWidgetPredicate((w) => w is ThemeSegments),
         ),
-        matching: find.byWidgetPredicate((w) => w is SegmentedControl),
+        matching: find.byWidgetPredicate((w) => w is UnaSegmentedControl),
       );
       expect(
-        (tester.widget(accent) as SegmentedControl<EditorMenuAccent>).enabled,
+        (tester.widget(
+          accent,
+        ) as UnaSegmentedControl<EditorMenuAccent>).enabled,
         isFalse,
       );
       expect(tester.takeException(), isNull);
@@ -500,11 +502,11 @@ void main() {
           of: find.text('Text Scale'),
           matching: find.byType(ThemeSlider),
         ),
-        matching: find.byType(Slider),
+        matching: find.byType(UnaSlider),
       );
       expect(slider, findsOneWidget);
-      final widget = tester.widget<Slider>(slider);
-      expect(widget.valueIndicator, SliderValueIndicator.whileDragging);
+      final widget = tester.widget<UnaSlider>(slider);
+      expect(widget.valueIndicator, UnaSliderValueIndicator.whileDragging);
       expect(widget.valueLabel!(1.2), '120%');
       // One division per step, so a drag lands on a value the code can
       // write back out.
@@ -579,10 +581,10 @@ void main() {
       // Still Geist while Inter loads; the row says what is coming.
       expect(config.fontTitle, 'Geist');
       expect(inPanel(find.text('Inter')), findsOneWidget);
-      expect(inPanel(find.byType(Spinner)), findsOneWidget);
+      expect(inPanel(find.byType(UnaSpinner)), findsOneWidget);
       await waitForFonts(tester);
       expect(config.fontTitle, 'Inter');
-      expect(inPanel(find.byType(Spinner)), findsNothing);
+      expect(inPanel(find.byType(UnaSpinner)), findsNothing);
 
       await choose(tester, 'Heading', 'Noto Sans');
       await waitForFonts(tester);
@@ -653,7 +655,7 @@ void main() {
       await tapInPanel(tester, inPanel(find.text('All colors')));
       await tapInPanel(tester, inPanel(find.text('Brand')));
       expect(find.text('Primary foreground'), findsOneWidget);
-      expect(inPanel(find.byType(ColorPickerButton)), findsWidgets);
+      expect(inPanel(find.byType(UnaColorPickerButton)), findsWidgets);
 
       // Picked by hand (as the picker would report it), the row shows its
       // hex and a reset button.
@@ -694,7 +696,7 @@ void main() {
               matching: find.byType(Row),
             )
             .first,
-        matching: find.byType(Switch),
+        matching: find.byType(UnaSwitch),
       );
       final before = config.styleTokens.concentricTabs;
       await tapInPanel(tester, toggle);

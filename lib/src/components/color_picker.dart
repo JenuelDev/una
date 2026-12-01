@@ -42,8 +42,8 @@ Color? colorFromHex(String text) {
   );
 }
 
-/// How a [ColorPicker] offers its colours, as iOS's colour picker does.
-enum ColorPickerMode {
+/// How a [UnaColorPicker] offers its colours, as iOS's colour picker does.
+enum UnaColorPickerMode {
   /// An area for saturation and brightness over a track for the hue.
   spectrum,
 
@@ -54,14 +54,14 @@ enum ColorPickerMode {
   sliders,
 }
 
-/// A colour chosen by eye, by number or from a list: a [ColorPickerMode]
+/// A colour chosen by eye, by number or from a list: a [UnaColorPickerMode]
 /// for the colour itself (a spectrum, a grid or red, green and blue
 /// sliders, switched between by a segmented control when there are more
 /// than one), a track for the opacity with [showAlpha], a hex field, and
 /// [swatches].
 ///
 /// ```dart
-/// ColorPicker(
+/// UnaColorPicker(
 ///   value: _accent,
 ///   onChanged: (color) => setState(() => _accent = color),
 ///   swatches: const [Color(0xFF0F766E), Color(0xFFB45309)],
@@ -71,17 +71,17 @@ enum ColorPickerMode {
 /// It is controlled and reports as the colour changes; a null [onChanged]
 /// disables it. Every track is a slider to the keyboard and to assistive
 /// technology: the arrow keys move a thumb, with Shift in larger steps,
-/// and in the grid they move from cell to cell. `ColorPickerButton` puts
+/// and in the grid they move from cell to cell. `UnaColorPickerButton` puts
 /// the picker behind a swatch.
-class ColorPicker extends StatefulWidget {
+class UnaColorPicker extends StatefulWidget {
   /// Creates a colour picker.
-  const ColorPicker({
+  const UnaColorPicker({
     required this.value,
     required this.onChanged,
     this.swatches,
     this.showAlpha = false,
     this.showHex = true,
-    this.modes = ColorPickerMode.values,
+    this.modes = UnaColorPickerMode.values,
     this.initialMode,
     super.key,
   });
@@ -94,10 +94,10 @@ class ColorPicker extends StatefulWidget {
 
   /// The ways the colour can be chosen, in the order the segmented control
   /// lists them; with one there is no control. Defaults to all three.
-  final List<ColorPickerMode> modes;
+  final List<UnaColorPickerMode> modes;
 
   /// The mode shown first. Defaults to the first of [modes].
-  final ColorPickerMode? initialMode;
+  final UnaColorPickerMode? initialMode;
 
   /// Colours offered under the picker, one tap each.
   final List<Color>? swatches;
@@ -109,15 +109,15 @@ class ColorPicker extends StatefulWidget {
   final bool showHex;
 
   @override
-  State<ColorPicker> createState() => _ColorPickerState();
+  State<UnaColorPicker> createState() => _ColorPickerState();
 }
 
-class _ColorPickerState extends State<ColorPicker> {
+class _ColorPickerState extends State<UnaColorPicker> {
   /// The colour as hue, saturation and brightness. Kept here because a
   /// [Color] forgets its hue at black, white and grey, and the thumbs
   /// would jump.
   late HSVColor _hsv = HSVColor.fromColor(widget.value);
-  late ColorPickerMode _mode = widget.modes.contains(widget.initialMode)
+  late UnaColorPickerMode _mode = widget.modes.contains(widget.initialMode)
       ? widget.initialMode!
       : widget.modes.first;
   late final _hex = TextEditingController(text: _hexOf(widget.value));
@@ -125,7 +125,7 @@ class _ColorPickerState extends State<ColorPicker> {
   String _hexOf(Color color) => colorToHex(color, alpha: widget.showAlpha);
 
   @override
-  void didUpdateWidget(ColorPicker oldWidget) {
+  void didUpdateWidget(UnaColorPicker oldWidget) {
     super.didUpdateWidget(oldWidget);
     // A colour from outside, not the one this picker just reported.
     if (widget.value != _hsv.toColor()) {
@@ -202,7 +202,7 @@ class _ColorPickerState extends State<ColorPicker> {
   }
 
   Widget _sliders(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final l = UnaLocalizations.of(context);
     final color = _hsv.withAlpha(1).toColor();
     int byte(double channel) => (channel * 255).round().clamp(0, 255);
@@ -282,7 +282,7 @@ class _ColorPickerState extends State<ColorPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final l = UnaLocalizations.of(context);
     final swatches = widget.swatches;
     final opaque = _hsv.withAlpha(1).toColor();
@@ -299,7 +299,7 @@ class _ColorPickerState extends State<ColorPicker> {
           if (widget.modes.length > 1)
             Center(
               widthFactor: mobile ? null : 1,
-              child: SegmentedControl<ColorPickerMode>(
+              child: UnaSegmentedControl<UnaColorPickerMode>(
                 // Across the picker on a phone, as iOS has it; centred at
                 // its own width on a desktop, where equal thirds of a
                 // popover would cut the labels short.
@@ -308,25 +308,25 @@ class _ColorPickerState extends State<ColorPicker> {
                 onChanged: (mode) => setState(() => _mode = mode),
                 segments: [
                   for (final mode in widget.modes)
-                    Segment(
+                    UnaSegment(
                       value: mode,
                       label: Text(switch (mode) {
-                        ColorPickerMode.spectrum => l.colorPicker.spectrum,
-                        ColorPickerMode.grid => l.colorPicker.grid,
-                        ColorPickerMode.sliders => l.colorPicker.sliders,
+                        UnaColorPickerMode.spectrum => l.colorPicker.spectrum,
+                        UnaColorPickerMode.grid => l.colorPicker.grid,
+                        UnaColorPickerMode.sliders => l.colorPicker.sliders,
                       }),
                     ),
                 ],
               ),
             ),
           switch (_mode) {
-            ColorPickerMode.spectrum => _spectrum(context),
-            ColorPickerMode.grid => _ColorGrid(
+            UnaColorPickerMode.spectrum => _spectrum(context),
+            UnaColorPickerMode.grid => _ColorGrid(
               selected: opaque,
               semanticLabel: l.colorPicker.grid,
               onSelected: _setOpaque,
             ),
-            ColorPickerMode.sliders => _sliders(context),
+            UnaColorPickerMode.sliders => _sliders(context),
           },
           if (widget.showAlpha)
             _ColorTrack(
@@ -341,7 +341,7 @@ class _ColorPickerState extends State<ColorPicker> {
               onChanged: (t) => _set(_hsv.withAlpha(t)),
             ),
           if (widget.showHex)
-            TextField(
+            UnaTextField(
               controller: _hex,
               leading: Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
@@ -494,7 +494,7 @@ class _ColorGridState extends State<_ColorGrid> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final cell = _ColorGrid.cellOf(widget.selected);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     // To assistive technology the cells are one list, in reading order:
@@ -630,7 +630,7 @@ class _ColorThumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final radius = theme.sliderTheme.thumbRadius ?? 10;
     return FocusRing(
       visible: focused,
@@ -729,7 +729,7 @@ class _ColorAreaState extends State<_ColorArea> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final hsv = widget.hsv;
     final radius = theme.radii.md;
     final thumb = theme.sliderTheme.thumbRadius ?? 10;
@@ -938,7 +938,7 @@ class _ColorTrackState extends State<_ColorTrack> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final thumb = theme.sliderTheme.thumbRadius ?? 10;
     final trackHeight = math.max<double>(
@@ -1097,7 +1097,7 @@ class _Swatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return SizedBox.square(
       dimension: size,
       child: DecoratedBox(
@@ -1154,7 +1154,7 @@ class _SwatchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // The ring is the swatch's own shape grown by the gap and its width,
     // so the two stay concentric at every radius, round where the swatch
     // is round. A ring with corners of its own met the swatch's corners
@@ -1196,11 +1196,11 @@ class _SwatchButton extends StatelessWidget {
   }
 }
 
-/// A swatch that shows a colour and opens a [ColorPicker] to change it: in
+/// A swatch that shows a colour and opens a [UnaColorPicker] to change it: in
 /// a popover on a desktop, in a bottom sheet on a phone.
 ///
 /// ```dart
-/// ColorPickerButton(
+/// UnaColorPickerButton(
 ///   value: _accent,
 ///   onChanged: (color) => setState(() => _accent = color),
 /// )
@@ -1208,9 +1208,9 @@ class _SwatchButton extends StatelessWidget {
 ///
 /// In the popover the colour is taken as it changes. In the sheet the
 /// picker turns a draft that Done reports and Cancel drops.
-class ColorPickerButton extends StatefulWidget {
+class UnaColorPickerButton extends StatefulWidget {
   /// Creates a colour picker button.
-  const ColorPickerButton({
+  const UnaColorPickerButton({
     required this.value,
     required this.onChanged,
     this.swatches,
@@ -1254,19 +1254,19 @@ class ColorPickerButton extends StatefulWidget {
   final FocusNode? focusNode;
 
   /// Opens and closes the picker from outside.
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
   /// What the colour is for, for assistive technology.
   final String? semanticLabel;
 
   @override
-  State<ColorPickerButton> createState() => _ColorPickerButtonState();
+  State<UnaColorPickerButton> createState() => _ColorPickerButtonState();
 }
 
-class _ColorPickerButtonState extends State<ColorPickerButton> {
+class _ColorPickerButtonState extends State<UnaColorPickerButton> {
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final l = UnaLocalizations.of(context);
     final enabled = widget.enabled && widget.onChanged != null;
     final size = widget.size ?? theme.style.inputHeight;
@@ -1293,7 +1293,7 @@ class _ColorPickerButtonState extends State<ColorPickerButton> {
       ),
       popoverBuilder: (context, close) => SizedBox(
         width: 248,
-        child: ColorPicker(
+        child: UnaColorPicker(
           value: widget.value,
           swatches: widget.swatches,
           showAlpha: widget.showAlpha,
@@ -1345,7 +1345,7 @@ class _ColorSheetState extends State<_ColorSheet> {
       title: widget.title,
       onDone: () => widget.onDone(_draft),
       onCancel: widget.onCancel,
-      child: ColorPicker(
+      child: UnaColorPicker(
         value: _draft,
         swatches: widget.swatches,
         showAlpha: widget.showAlpha,

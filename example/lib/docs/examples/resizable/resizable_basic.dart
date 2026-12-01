@@ -6,7 +6,7 @@ class ResizableBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 300,
       height: 200,
@@ -17,28 +17,28 @@ class ResizableBasicExample extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: theme.radius,
-          child: ResizablePanelGroup(
+          child: UnaResizablePanelGroup(
             showHandle: true,
             children: [
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 0,
                 defaultSize: .5,
                 minSize: .2,
                 child: const Center(child: Text('One')),
               ),
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 1,
                 defaultSize: .5,
-                child: ResizablePanelGroup(
+                child: UnaResizablePanelGroup(
                   axis: Axis.vertical,
                   showHandle: true,
                   children: [
-                    ResizablePanel(
+                    UnaResizablePanel(
                       id: 0,
                       defaultSize: .5,
                       child: const Center(child: Text('Two')),
                     ),
-                    ResizablePanel(
+                    UnaResizablePanel(
                       id: 1,
                       defaultSize: .5,
                       child: const Center(child: Text('Three')),

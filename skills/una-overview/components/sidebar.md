@@ -4,7 +4,7 @@ A composable, collapsible side navigation panel. It collapses to an icon rail or
 
 ## Icon rail
 
-With `collapsible: SidebarCollapsible.icon` the sidebar shrinks to a rail of icons whose menu buttons show their label as a tooltip. With `rail: true` the inner edge toggles the sidebar when clicked. This docs app runs on `SidebarScaffold`.
+With `collapsible: UnaSidebarCollapsible.icon` the sidebar shrinks to a rail of icons whose menu buttons show their label as a tooltip. With `rail: true` the inner edge toggles the sidebar when clicked. This docs app runs on `UnaSidebarScaffold`.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -20,8 +20,8 @@ class SidebarBasicExample extends StatefulWidget {
 class _SidebarBasicExampleState extends State<SidebarBasicExample> {
   String selected = 'Home';
 
-  SidebarMenuButton item(String label, IconData icon) {
-    return SidebarMenuButton(
+  UnaSidebarMenuButton item(String label, IconData icon) {
+    return UnaSidebarMenuButton(
       leading: PhosphorIcon(icon),
       selected: selected == label,
       tooltip: label,
@@ -32,7 +32,7 @@ class _SidebarBasicExampleState extends State<SidebarBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 700,
       height: 420,
@@ -41,10 +41,10 @@ class _SidebarBasicExampleState extends State<SidebarBasicExample> {
           border: Border.all(color: theme.colorScheme.border),
           borderRadius: theme.radii.lg,
         ),
-        child: SidebarScaffold(
+        child: UnaSidebarScaffold(
           borderRadius: theme.radii.lg,
-          sidebar: Sidebar(
-            collapsible: SidebarCollapsible.icon,
+          sidebar: UnaSidebar(
+            collapsible: UnaSidebarCollapsible.icon,
             // The inner edge highlights under the pointer and toggles the
             // sidebar on click.
             rail: true,
@@ -75,7 +75,7 @@ class _SidebarBasicExampleState extends State<SidebarBasicExample> {
                 ),
               ],
             ),
-            footer: SidebarMenuButton(
+            footer: UnaSidebarMenuButton(
               leading: const PhosphorIcon(PhosphorIconsRegular.userCircle),
               trailing: const PhosphorIcon(PhosphorIconsRegular.caretUpDown),
               tooltip: 'Account',
@@ -83,10 +83,10 @@ class _SidebarBasicExampleState extends State<SidebarBasicExample> {
               child: const Text('Noor Haddad'),
             ),
             children: [
-              SidebarGroup(
+              UnaSidebarGroup(
                 label: const Text('Platform'),
                 children: [
-                  SidebarMenu(
+                  UnaSidebarMenu(
                     children: [
                       item('Home', PhosphorIconsRegular.house),
                       item('Inbox', PhosphorIconsRegular.tray),
@@ -95,10 +95,10 @@ class _SidebarBasicExampleState extends State<SidebarBasicExample> {
                   ),
                 ],
               ),
-              SidebarGroup(
+              UnaSidebarGroup(
                 label: const Text('Settings'),
                 children: [
-                  SidebarMenu(
+                  UnaSidebarMenu(
                     children: [
                       item('Profile', PhosphorIconsRegular.user),
                       item('Billing', PhosphorIconsRegular.creditCard),
@@ -115,7 +115,7 @@ class _SidebarBasicExampleState extends State<SidebarBasicExample> {
                 padding: const EdgeInsets.all(8),
                 child: Row(
                   children: [
-                    const SidebarTrigger(),
+                    const UnaSidebarTrigger(),
                     const SizedBox(width: 8),
                     Text(selected, style: theme.textTheme.small),
                   ],
@@ -156,7 +156,7 @@ class _SidebarSubmenuExampleState extends State<SidebarSubmenuExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 700,
       height: 420,
@@ -165,28 +165,28 @@ class _SidebarSubmenuExampleState extends State<SidebarSubmenuExample> {
           border: Border.all(color: theme.colorScheme.border),
           borderRadius: theme.radii.lg,
         ),
-        child: SidebarScaffold(
+        child: UnaSidebarScaffold(
           borderRadius: theme.radii.lg,
-          sidebar: Sidebar(
-            variant: SidebarVariant.floating,
+          sidebar: UnaSidebar(
+            variant: UnaSidebarVariant.floating,
             children: [
-              SidebarGroup(
+              UnaSidebarGroup(
                 label: const Text('Documentation'),
                 children: [
-                  SidebarMenu(
+                  UnaSidebarMenu(
                     children: [
                       for (final entry in _sections.entries) ...[
-                        SidebarMenuButton(
+                        UnaSidebarMenuButton(
                           leading: const PhosphorIcon(
                             PhosphorIconsRegular.bookOpen,
                           ),
                           onPressed: () {},
                           child: Text(entry.key),
                         ),
-                        SidebarMenuSub(
+                        UnaSidebarMenuSub(
                           children: [
                             for (final page in entry.value)
-                              SidebarMenuSubButton(
+                              UnaSidebarMenuSubButton(
                                 selected: selected == page,
                                 onPressed: () =>
                                     setState(() => selected = page),

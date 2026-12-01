@@ -5,8 +5,8 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/pop_in.dart';
 
-/// Variants available for the [Badge] widget.
-enum BadgeVariant {
+/// Variants available for the [UnaBadge] widget.
+enum UnaBadgeVariant {
   /// Filled with the primary colour. The default.
   primary,
 
@@ -23,22 +23,22 @@ enum BadgeVariant {
 /// A small pill that states something: a status, a category, a count.
 ///
 /// ```dart
-/// Badge.secondary(child: const Text('Draft'))
+/// UnaBadge.secondary(child: const Text('Draft'))
 /// ```
 ///
 /// A badge is read, not pressed: it has no hover, no cursor and no
 /// callback. A pill that does something when pressed — a filter, a tag that
-/// can be removed, a choice — is a `Chip`; the count on the corner of an
-/// icon is an `IndicatorBadge`.
+/// can be removed, a choice — is a `UnaChip`; the count on the corner of an
+/// icon is a `UnaIndicatorBadge`.
 ///
 /// It comes in four variants (primary, secondary, outline, destructive):
 /// pass `variant:` or use the named constructors, which are shortcuts for
 /// it. A badge whose text changes pops once, so the change is noticed.
-class Badge extends StatelessWidget {
+class UnaBadge extends StatelessWidget {
   /// Creates a badge: the primary variant unless [variant] says otherwise.
-  const Badge({
+  const UnaBadge({
     super.key,
-    this.variant = BadgeVariant.primary,
+    this.variant = UnaBadgeVariant.primary,
     required this.child,
     this.borderRadius,
     this.backgroundColor,
@@ -49,7 +49,7 @@ class Badge extends StatelessWidget {
 
   /// Creates a secondary variant badge widget, typically for less prominent
   /// information.
-  const Badge.secondary({
+  const UnaBadge.secondary({
     super.key,
     required this.child,
     this.borderRadius,
@@ -57,11 +57,11 @@ class Badge extends StatelessWidget {
     this.foregroundColor,
     this.padding,
     this.textStyle,
-  }) : variant = BadgeVariant.secondary;
+  }) : variant = UnaBadgeVariant.secondary;
 
   /// Creates an outline variant badge widget, typically with a bordered
   /// appearance.
-  const Badge.outline({
+  const UnaBadge.outline({
     super.key,
     required this.child,
     this.borderRadius,
@@ -69,11 +69,11 @@ class Badge extends StatelessWidget {
     this.foregroundColor,
     this.padding,
     this.textStyle,
-  }) : variant = BadgeVariant.outline;
+  }) : variant = UnaBadgeVariant.outline;
 
   /// Creates a destructive variant badge widget, typically for error or warning
   /// states.
-  const Badge.destructive({
+  const UnaBadge.destructive({
     super.key,
     required this.child,
     this.borderRadius,
@@ -81,58 +81,58 @@ class Badge extends StatelessWidget {
     this.foregroundColor,
     this.padding,
     this.textStyle,
-  }) : variant = BadgeVariant.destructive;
+  }) : variant = UnaBadgeVariant.destructive;
 
-  /// {@template Badge.variant}
-  /// The variant of the badge, one of [BadgeVariant] options (primary,
+  /// {@template UnaBadge.variant}
+  /// The variant of the badge, one of [UnaBadgeVariant] options (primary,
   /// secondary, outline, destructive).
-  /// Determines the visual style applied through the [Theme].
+  /// Determines the visual style applied through the [UnaTheme].
   /// {@endtemplate}
-  final BadgeVariant variant;
+  final UnaBadgeVariant variant;
 
-  /// {@template Badge.child}
+  /// {@template UnaBadge.child}
   /// The content widget displayed within the badge, typically a [Text] widget.
   /// Styled with the foreground color and theme text styles.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@template Badge.borderRadius}
+  /// {@template UnaBadge.borderRadius}
   /// The corners of the badge. Defaults to the theme's; null there makes
   /// it a pill.
   /// {@endtemplate}
   final BorderRadius? borderRadius;
 
-  /// {@template Badge.backgroundColor}
+  /// {@template UnaBadge.backgroundColor}
   /// The background color of the badge, overriding the theme default if
   /// provided.
   /// {@endtemplate}
   final Color? backgroundColor;
 
-  /// {@template Badge.foregroundColor}
+  /// {@template UnaBadge.foregroundColor}
   /// The color of the badge's content (e.g., text), overriding the theme
   /// default if provided.
   /// Ensures readability against the background.
   /// {@endtemplate}
   final Color? foregroundColor;
 
-  /// {@template Badge.padding}
+  /// {@template UnaBadge.padding}
   /// Padding around the badge's content, overriding the theme default if
   /// specified.
   /// Controls the internal spacing of the badge.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Badge.textStyle}
+  /// {@template UnaBadge.textStyle}
   /// The text style of the badge's label.
   /// {@endtemplate}
   final TextStyle? textStyle;
 
-  BadgeTheme _badgeTheme(ThemeData theme) {
+  UnaBadgeTheme _badgeTheme(UnaThemeData theme) {
     return switch (variant) {
-      BadgeVariant.primary => theme.primaryBadgeTheme,
-      BadgeVariant.secondary => theme.secondaryBadgeTheme,
-      BadgeVariant.destructive => theme.destructiveBadgeTheme,
-      BadgeVariant.outline => theme.outlineBadgeTheme,
+      UnaBadgeVariant.primary => theme.primaryBadgeTheme,
+      UnaBadgeVariant.secondary => theme.secondaryBadgeTheme,
+      UnaBadgeVariant.destructive => theme.destructiveBadgeTheme,
+      UnaBadgeVariant.outline => theme.outlineBadgeTheme,
     };
   }
 
@@ -144,7 +144,7 @@ class Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final badgeTheme = _badgeTheme(theme);
     final label = child;
     final foreground = foregroundColor ?? badgeTheme.foregroundColor;

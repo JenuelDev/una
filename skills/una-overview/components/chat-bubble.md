@@ -1,6 +1,6 @@
 # Chat Bubble
 
-One message in a conversation. A `ChatBubble` aligns itself to its side, wraps at a fraction of the available width (or `maxWidth`) and squares off the corner nearest the sender into a tail. `TypingIndicator` is the three pulsing dots that go in one.
+One message in a conversation. A `UnaChatBubble` aligns itself to its side, wraps at a fraction of the available width (or `maxWidth`) and squares off the corner nearest the sender into a tail. `UnaTypingIndicator` is the three pulsing dots that go in one.
 
 ## Incoming and outgoing
 
@@ -23,21 +23,21 @@ class ChatBubbleConversationExample extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ChatBubble(
+          UnaChatBubble(
             showTail: false,
             child: Text('Morning! Did the research summary come through?'),
           ),
           Gap.xs(),
-          ChatBubble(child: Text('I sent it late last night.')),
+          UnaChatBubble(child: Text('I sent it late last night.')),
           Gap.md(),
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             showTail: false,
             child: Text('It did, thank you.'),
           ),
           Gap.xs(),
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: Text(
               'The part about onboarding drop-off is exactly what we '
               'needed for Thursday. Can I quote it in the deck?',
@@ -58,7 +58,7 @@ The dots stop while animations are disabled or their route is covered. Name who 
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `TypingIndicator` in an incoming bubble, beside the sender's avatar.
+/// `UnaTypingIndicator` in an incoming bubble, beside the sender's avatar.
 class ChatBubbleTypingExample extends StatelessWidget {
   const ChatBubbleTypingExample({super.key});
 
@@ -71,24 +71,24 @@ class ChatBubbleTypingExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         gap: GapSize.md,
         children: [
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: Text('Can I quote it in the deck?'),
           ),
           UnaRow(
             crossAxisAlignment: CrossAxisAlignment.end,
             gap: GapSize.sm,
             children: [
-              Avatar(
+              UnaAvatar(
                 'assets/images/avatar_omar_rahimi.jpg',
                 size: Size.square(28),
                 fallback: Text('O'),
               ),
               // The bubble sizes itself against the width it is given.
               Expanded(
-                child: ChatBubble(
+                child: UnaChatBubble(
                   padding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                  child: TypingIndicator(),
+                  child: UnaTypingIndicator(),
                 ),
               ),
             ],
@@ -115,7 +115,7 @@ class ChatBubbleAttachmentExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
       child: UnaColumn(
@@ -123,11 +123,11 @@ class ChatBubbleAttachmentExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         gap: GapSize.xs,
         children: [
-          const ChatBubble(
+          const UnaChatBubble(
             showTail: false,
             child: Text('Here is the map from the workshop.'),
           ),
-          ChatBubble(
+          UnaChatBubble(
             color: theme.colorScheme.card,
             foregroundColor: theme.colorScheme.foreground,
             border: Border.all(color: theme.colorScheme.border),
@@ -136,7 +136,9 @@ class ChatBubbleAttachmentExample extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               gap: GapSize.sm,
               children: [
-                const IconTile(icon: PhosphorIcon(PhosphorIconsRegular.image)),
+                const UnaIconTile(
+                  icon: PhosphorIcon(PhosphorIconsRegular.image),
+                ),
                 Flexible(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

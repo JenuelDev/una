@@ -24,12 +24,12 @@ class AutocompleteAsyncExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     const padding = EdgeInsets.all(8);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: Autocomplete<String>(
+      child: UnaAutocomplete<String>(
         placeholder: const Text('Search packages'),
         leading: PhosphorIcon(
           PhosphorIconsRegular.package,
@@ -43,7 +43,7 @@ class AutocompleteAsyncExample extends StatelessWidget {
         loadingBuilder: (context) => Padding(
           padding: padding,
           child: const Row(
-            children: [Spinner(size: 14), Gap.sm(), Text('Searching…')],
+            children: [UnaSpinner(size: 14), Gap.sm(), Text('Searching…')],
           ),
         ),
         emptyBuilder: (context) => Padding(

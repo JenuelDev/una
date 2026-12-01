@@ -34,7 +34,7 @@ class _SelectSearchExampleState extends State<SelectSearchExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 180),
-      child: Select<String>.withSearch(
+      child: UnaSelect<String>.withSearch(
         minWidth: 180,
         placeholder: const Text('Select framework...'),
         onSearchChanged: (value) => setState(() => searchValue = value),
@@ -48,7 +48,10 @@ class _SelectSearchExampleState extends State<SelectSearchExample> {
           for (final entry in _dartFrameworks.entries)
             Offstage(
               offstage: !filtered.containsKey(entry.key),
-              child: SelectOption(value: entry.key, child: Text(entry.value)),
+              child: UnaSelectOption(
+                value: entry.key,
+                child: Text(entry.value),
+              ),
             ),
         ],
         selectedOptionBuilder: (context, value) =>

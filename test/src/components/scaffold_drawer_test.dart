@@ -10,7 +10,7 @@ const _endPanel = Key('end-panel');
 const _phone = Size(390, 844);
 
 void main() {
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final scaffoldKey = GlobalKey<UnaScaffoldState>();
   final log = <String>[];
 
   setUp(log.clear);
@@ -25,7 +25,7 @@ void main() {
     bool endDrawer = false,
     bool edgeDrag = true,
     String label = 'Menu',
-  }) => Scaffold(
+  }) => UnaScaffold(
     key: scaffoldKey,
     drawer: drawer ? panel(_panel, label) : null,
     endDrawer: endDrawer ? panel(_endPanel, 'End') : null,
@@ -41,7 +41,7 @@ void main() {
     Size size = _phone,
     TextDirection direction = TextDirection.ltr,
     bool reduce = false,
-    ThemeData? theme,
+    UnaThemeData? theme,
     GlobalKey<NavigatorState>? navigatorKey,
   }) async {
     tester.view.devicePixelRatio = 1;
@@ -62,7 +62,7 @@ void main() {
     await tester.pump();
   }
 
-  ScaffoldState state() => scaffoldKey.currentState!;
+  UnaScaffoldState state() => scaffoldKey.currentState!;
   Rect panelRect(WidgetTester tester, [Key key = _panel]) =>
       tester.getRect(find.byKey(key));
 
@@ -259,7 +259,11 @@ void main() {
       expect(find.byKey(_panel), findsNothing);
 
       await tester.pumpWidget(const SizedBox.shrink());
-      await pumpApp(tester, scaffold(), theme: ThemeData(motion: Motion.none));
+      await pumpApp(
+        tester,
+        scaffold(),
+        theme: UnaThemeData(motion: Motion.none),
+      );
       state().openDrawer();
       await tester.pump();
       await tester.pump();
@@ -272,15 +276,15 @@ void main() {
     });
   });
 
-  group('Scaffold.of', () {
+  group('UnaScaffold.of', () {
     testWidgets('finds the scaffold from below, and its dependents follow '
         'the drawers', (tester) async {
       final seen = <String>[];
-      Widget home({required bool drawer}) => Scaffold(
+      Widget home({required bool drawer}) => UnaScaffold(
         drawer: drawer ? panel(_panel) : null,
         body: Builder(
           builder: (context) {
-            final scaffold = Scaffold.of(context);
+            final scaffold = UnaScaffold.of(context);
             seen.add('${scaffold.hasDrawer} ${scaffold.isDrawerOpen}');
             return GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -305,18 +309,18 @@ void main() {
     testWidgets('the drawer finds its scaffold, so an item can close it', (
       tester,
     ) async {
-      ScaffoldState? found;
+      UnaScaffoldState? found;
       await pumpApp(
         tester,
-        Scaffold(
+        UnaScaffold(
           key: scaffoldKey,
           drawer: Builder(
             builder: (context) {
-              found = Scaffold.maybeOf(context);
+              found = UnaScaffold.maybeOf(context);
               return GestureDetector(
                 key: _panel,
                 behavior: HitTestBehavior.opaque,
-                onTap: () => Scaffold.of(context).closeDrawer(),
+                onTap: () => UnaScaffold.of(context).closeDrawer(),
               );
             },
           ),
@@ -346,8 +350,8 @@ void main() {
           },
         ),
       );
-      expect(Scaffold.maybeOf(outside), isNull);
-      expect(() => Scaffold.of(outside), throwsAssertionError);
+      expect(UnaScaffold.maybeOf(outside), isNull);
+      expect(() => UnaScaffold.of(outside), throwsAssertionError);
     });
   });
 
@@ -362,7 +366,7 @@ void main() {
       addTearDown(outside.dispose);
       await pumpApp(
         tester,
-        Scaffold(
+        UnaScaffold(
           key: scaffoldKey,
           drawer: Focus(focusNode: inside, child: const Text('Menu')),
           body: Focus(
@@ -440,8 +444,8 @@ void main() {
           .whereType<BoxDecoration>()
           .firstWhere((decoration) => decoration.color != null)
           .color!;
-      final light = ThemeData();
-      final dark = ThemeData(brightness: Brightness.dark);
+      final light = UnaThemeData();
+      final dark = UnaThemeData(brightness: Brightness.dark);
       expect(fill(), light.colorScheme.background);
       await pumpApp(tester, scaffold(), theme: dark);
       await tester.pump(const Duration(milliseconds: 400));
@@ -463,7 +467,7 @@ void main() {
             ),
             child: child!,
           ),
-          home: Scaffold(
+          home: UnaScaffold(
             key: scaffoldKey,
             drawer: Builder(
               builder: (context) {
@@ -616,7 +620,7 @@ void main() {
       var dragged = 0.0;
       await pumpApp(
         tester,
-        Scaffold(
+        UnaScaffold(
           key: scaffoldKey,
           drawer: SizedBox.expand(
             key: _panel,
@@ -643,7 +647,7 @@ void main() {
       var taps = 0;
       await pumpApp(
         tester,
-        Scaffold(
+        UnaScaffold(
           key: scaffoldKey,
           drawer: SizedBox.expand(
             key: _panel,
@@ -872,7 +876,7 @@ void main() {
       final navigator = GlobalKey<NavigatorState>();
       await pumpApp(
         tester,
-        const Scaffold(body: Text('Home')),
+        const UnaScaffold(body: Text('Home')),
         navigatorKey: navigator,
       );
       navigator.currentState!.push(
@@ -895,7 +899,7 @@ void main() {
       addTearDown(controller.dispose);
       await pumpApp(
         tester,
-        Scaffold(
+        UnaScaffold(
           key: scaffoldKey,
           drawer: panel(_panel),
           body: ListView(

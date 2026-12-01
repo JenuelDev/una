@@ -32,14 +32,14 @@ final numberFieldDoc = ComponentDoc(
       id: 'number_field_stepper',
       title: 'Stepper',
       description:
-          '`NumberField.stepper` for a small count that is never typed.',
+          '`UnaNumberField.stepper` for a small count that is never typed.',
       builder: (_) => const NumberFieldStepperExample(),
     ),
     ComponentExample(
       id: 'number_field_form',
       title: 'In a form',
       description:
-          '`NumberFormField` adds a label, a description and '
+          '`UnaNumberFormField` adds a label, a description and '
           'validation.',
       minPreviewHeight: 280,
       builder: (_) => const NumberFieldFormExample(),

@@ -3,7 +3,7 @@ import 'package:una/una.dart';
 
 enum SortOrder { recent, name, size }
 
-/// `ActionSheet` is the list on its own: put it in a card, a popover or a
+/// `UnaActionSheet` is the list on its own: put it in a card, a popover or a
 /// route of yours, and decide in `onSelected` what a choice does there.
 class ActionSheetInlineExample extends StatefulWidget {
   const ActionSheetInlineExample({super.key});
@@ -20,9 +20,9 @@ class _ActionSheetInlineExampleState extends State<ActionSheetInlineExample> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 300,
-      child: Card(
-        style: CardTheme(padding: EdgeInsets.zero),
-        child: ActionSheet<SortOrder>(
+      child: UnaCard(
+        style: UnaCardTheme(padding: EdgeInsets.zero),
+        child: UnaActionSheet<SortOrder>(
           title: const Text('Sort files by'),
           showCancel: false,
           // Nothing opens here, so nothing should take the focus.
@@ -30,7 +30,7 @@ class _ActionSheetInlineExampleState extends State<ActionSheetInlineExample> {
           onSelected: (action) => setState(() => _order = action.value!),
           actions: [
             for (final order in SortOrder.values)
-              ActionSheetAction(
+              UnaActionSheetAction(
                 value: order,
                 isDefault: order == _order,
                 icon: PhosphorIcon(

@@ -9,10 +9,14 @@ part of 'popover.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$PopoverTheme {
+mixin _$UnaPopoverTheme {
   bool get canMerge => true;
 
-  static PopoverTheme? lerp(PopoverTheme? a, PopoverTheme? b, double t) {
+  static UnaPopoverTheme? lerp(
+    UnaPopoverTheme? a,
+    UnaPopoverTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$PopoverTheme {
       return t == 0.0 ? a : null;
     }
 
-    return PopoverTheme(
+    return UnaPopoverTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       shadows: t < 0.5 ? a.shadows : b.shadows,
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
@@ -39,7 +43,7 @@ mixin _$PopoverTheme {
     );
   }
 
-  PopoverTheme copyWith({
+  UnaPopoverTheme copyWith({
     LiquidGlassMode? liquidGlass,
     List<BoxShadow>? shadows,
     EdgeInsetsGeometry? padding,
@@ -51,9 +55,9 @@ mixin _$PopoverTheme {
     double? arrowSize,
     double? arrowRadius,
   }) {
-    final _this = (this as PopoverTheme);
+    final _this = (this as UnaPopoverTheme);
 
-    return PopoverTheme(
+    return UnaPopoverTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       shadows: shadows ?? _this.shadows,
       padding: padding ?? _this.padding,
@@ -67,8 +71,8 @@ mixin _$PopoverTheme {
     );
   }
 
-  PopoverTheme merge(PopoverTheme? other) {
-    final _this = (this as PopoverTheme);
+  UnaPopoverTheme merge(UnaPopoverTheme? other) {
+    final _this = (this as UnaPopoverTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -102,8 +106,8 @@ mixin _$PopoverTheme {
       return false;
     }
 
-    final _this = (this as PopoverTheme);
-    final _other = (other as PopoverTheme);
+    final _this = (this as UnaPopoverTheme);
+    final _other = (other as UnaPopoverTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.shadows == _this.shadows &&
@@ -119,7 +123,7 @@ mixin _$PopoverTheme {
 
   @override
   int get hashCode {
-    final _this = (this as PopoverTheme);
+    final _this = (this as UnaPopoverTheme);
 
     return Object.hash(
       runtimeType,

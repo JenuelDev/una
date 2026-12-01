@@ -15,30 +15,30 @@ class IconsSizingExample extends StatelessWidget {
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Button(
-          size: ButtonSize.sm,
+        UnaButton(
+          size: UnaButtonSize.sm,
           leading: const PhosphorIcon(PhosphorIconsRegular.plus),
           onPressed: () {},
           child: const Text('Small'),
         ),
-        Button(
+        UnaButton(
           leading: const PhosphorIcon(PhosphorIconsRegular.plus),
           onPressed: () {},
           child: const Text('Regular'),
         ),
-        Button(
-          size: ButtonSize.lg,
+        UnaButton(
+          size: UnaButtonSize.lg,
           leading: const PhosphorIcon(PhosphorIconsRegular.plus),
           onPressed: () {},
           child: const Text('Large'),
         ),
-        IconButton.outline(
+        UnaIconButton.outline(
           icon: const PhosphorIcon(PhosphorIconsRegular.gear),
           semanticLabel: 'Settings',
           onPressed: () {},
         ),
         // Opting out of the token for one icon.
-        Button.outline(
+        UnaButton.outline(
           leading: const PhosphorIcon(PhosphorIconsRegular.sparkle, size: 22),
           onPressed: () {},
           child: const Text('Explicit size'),

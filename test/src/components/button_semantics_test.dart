@@ -44,7 +44,7 @@ void main() {
       var presses = 0;
       await pump(
         tester,
-        Button(
+        UnaButton(
           onPressed: () => presses++,
           leading: const PhosphorIcon(PhosphorIconsRegular.floppyDisk),
           child: const Text('Save'),
@@ -85,8 +85,8 @@ void main() {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text('Billing address'),
-              Button.outline(onPressed: () {}, child: const Text('Edit')),
-              Button.ghost(onPressed: () {}, child: const Text('Remove')),
+              UnaButton.outline(onPressed: () {}, child: const Text('Edit')),
+              UnaButton.ghost(onPressed: () {}, child: const Text('Remove')),
             ],
           ),
         ),
@@ -107,7 +107,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        Button(enabled: false, onPressed: () {}, child: const Text('Save')),
+        UnaButton(enabled: false, onPressed: () {}, child: const Text('Save')),
       );
 
       expect(
@@ -125,7 +125,7 @@ void main() {
       tester,
     ) async {
       final handle = tester.ensureSemantics();
-      await pump(tester, const Button(child: Text('Later')));
+      await pump(tester, const UnaButton(child: Text('Later')));
 
       final data = dataOf(tester, 'Later');
       expect(data.flagsCollection.isButton, isTrue);
@@ -144,7 +144,7 @@ void main() {
         StatefulBuilder(
           builder: (context, setState) {
             setOuter = setState;
-            return Button(
+            return UnaButton(
               loading: loading,
               onPressed: () {},
               child: const Text('Save'),
@@ -185,7 +185,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        Button(
+        UnaButton(
           semanticLabel: 'Save the draft',
           onPressed: () {},
           child: const Text('Save'),
@@ -212,7 +212,7 @@ void main() {
       var held = 0;
       await pump(
         tester,
-        Button(
+        UnaButton(
           onPressed: () {},
           onLongPress: () => held++,
           child: const Text('Send'),
@@ -229,14 +229,14 @@ void main() {
     });
   });
 
-  group('IconButton semantics', () {
+  group('UnaIconButton semantics', () {
     testWidgets('is one node named by its label, with no node for the icon', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        IconButton.ghost(
+        UnaIconButton.ghost(
           semanticLabel: 'Archive',
           onPressed: () {},
           icon: const PhosphorIcon(
@@ -270,7 +270,7 @@ void main() {
       await pump(
         tester,
         StatefulBuilder(
-          builder: (context, setState) => Toggle(
+          builder: (context, setState) => UnaToggle(
             value: on,
             semanticLabel: 'Bold',
             onChanged: (value) => setState(() => on = value),

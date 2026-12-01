@@ -10,11 +10,11 @@ import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/clipboard/clipboard_service.dart';
 
-/// A [TextField] that takes part in a `UnaForm`, with a label, a
+/// A [UnaTextField] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
-class TextFormField extends UnaFormField<String> {
+class UnaTextFormField extends UnaFormField<String> {
   /// Creates a text input form field.
-  TextFormField({
+  UnaTextFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -34,250 +34,250 @@ class TextFormField extends UnaFormField<String> {
     super.onReset,
     super.focusNode,
 
-    /// {@macro TextField.decoration}
+    /// {@macro UnaTextField.decoration}
     UnaDecoration? decoration,
 
-    /// {@macro TextField.placeholder}
+    /// {@macro UnaTextField.placeholder}
     Widget? placeholder,
 
-    /// {@macro TextField.magnifierConfiguration}
+    /// {@macro UnaTextField.magnifierConfiguration}
     TextMagnifierConfiguration? magnifierConfiguration,
 
-    /// {@macro TextField.keyboardType}
+    /// {@macro UnaTextField.keyboardType}
     TextInputType? keyboardType,
 
-    /// {@macro TextField.textInputAction}
+    /// {@macro UnaTextField.textInputAction}
     TextInputAction? textInputAction,
 
-    /// {@macro TextField.textCapitalization}
+    /// {@macro UnaTextField.textCapitalization}
     TextCapitalization textCapitalization = TextCapitalization.none,
 
-    /// {@macro TextField.style}
+    /// {@macro UnaTextField.style}
     TextStyle? style,
 
-    /// {@macro TextField.strutStyle}
+    /// {@macro UnaTextField.strutStyle}
     StrutStyle? strutStyle,
 
-    /// {@macro TextField.textAlign}
+    /// {@macro UnaTextField.textAlign}
     TextAlign textAlign = TextAlign.start,
 
-    /// {@macro TextField.textDirection}
+    /// {@macro UnaTextField.textDirection}
     TextDirection? textDirection,
 
-    /// {@macro TextField.autofocus}
+    /// {@macro UnaTextField.autofocus}
     bool autofocus = false,
 
-    /// {@macro TextField.obscuringCharacter}
+    /// {@macro UnaTextField.obscuringCharacter}
     String obscuringCharacter = '•',
 
-    /// {@macro TextField.obscureText}
+    /// {@macro UnaTextField.obscureText}
     bool obscureText = false,
 
-    /// {@macro TextField.autocorrect}
+    /// {@macro UnaTextField.autocorrect}
     bool autocorrect = true,
 
-    /// {@macro TextField.smartDashesType}
+    /// {@macro UnaTextField.smartDashesType}
     SmartDashesType? smartDashesType,
 
-    /// {@macro TextField.smartQuotesType}
+    /// {@macro UnaTextField.smartQuotesType}
     SmartQuotesType? smartQuotesType,
 
-    /// {@macro TextField.enableSuggestions}
+    /// {@macro UnaTextField.enableSuggestions}
     bool enableSuggestions = true,
 
-    /// {@macro TextField.maxLines}
+    /// {@macro UnaTextField.maxLines}
     int? maxLines = 1,
 
-    /// {@macro TextField.minLines}
+    /// {@macro UnaTextField.minLines}
     int? minLines,
 
-    /// {@macro TextField.expands}
+    /// {@macro UnaTextField.expands}
     bool expands = false,
 
     /// {@macro UnaFormField.readOnly}
     super.readOnly,
 
-    /// {@macro TextField.showCursor}
+    /// {@macro UnaTextField.showCursor}
     bool? showCursor,
 
-    /// {@macro TextField.maxLength}
+    /// {@macro UnaTextField.maxLength}
     int? maxLength,
 
-    /// {@macro TextField.maxLengthEnforcement}
+    /// {@macro UnaTextField.maxLengthEnforcement}
     MaxLengthEnforcement? maxLengthEnforcement,
 
-    /// {@macro TextField.onEditingComplete}
+    /// {@macro UnaTextField.onEditingComplete}
     VoidCallback? onEditingComplete,
 
-    /// {@macro TextField.onSubmitted}
+    /// {@macro UnaTextField.onSubmitted}
     ValueChanged<String>? onSubmitted,
 
-    /// {@macro TextField.onAppPrivateCommand}
+    /// {@macro UnaTextField.onAppPrivateCommand}
     AppPrivateCommandCallback? onAppPrivateCommand,
 
-    /// {@macro TextField.inputFormatters}
+    /// {@macro UnaTextField.inputFormatters}
     List<TextInputFormatter>? inputFormatters,
 
-    /// {@macro TextField.cursorWidth}
+    /// {@macro UnaTextField.cursorWidth}
     double? cursorWidth,
 
-    /// {@macro TextField.cursorHeight}
+    /// {@macro UnaTextField.cursorHeight}
     double? cursorHeight,
 
-    /// {@macro TextField.cursorRadius}
+    /// {@macro UnaTextField.cursorRadius}
     Radius? cursorRadius,
 
-    /// {@macro TextField.cursorOpacityAnimates}
+    /// {@macro UnaTextField.cursorOpacityAnimates}
     bool? cursorOpacityAnimates,
 
-    /// {@macro TextField.cursorColor}
+    /// {@macro UnaTextField.cursorColor}
     Color? cursorColor,
 
-    /// {@macro TextField.selectionHeightStyle}
+    /// {@macro UnaTextField.selectionHeightStyle}
     ui.BoxHeightStyle selectionHeightStyle = ui.BoxHeightStyle.tight,
 
-    /// {@macro TextField.selectionWidthStyle}
+    /// {@macro UnaTextField.selectionWidthStyle}
     ui.BoxWidthStyle selectionWidthStyle = ui.BoxWidthStyle.tight,
 
-    /// {@macro TextField.keyboardAppearance}
+    /// {@macro UnaTextField.keyboardAppearance}
     Brightness? keyboardAppearance,
 
-    /// {@macro TextField.scrollPadding}
+    /// {@macro UnaTextField.scrollPadding}
     EdgeInsets? scrollPadding,
 
-    /// {@macro TextField.enableInteractiveSelection}
+    /// {@macro UnaTextField.enableInteractiveSelection}
     bool? enableInteractiveSelection,
 
-    /// {@macro TextField.selectionControls}
+    /// {@macro UnaTextField.selectionControls}
     TextSelectionControls? selectionControls,
 
-    /// {@macro TextField.dragStartBehavior}
+    /// {@macro UnaTextField.dragStartBehavior}
     DragStartBehavior dragStartBehavior = DragStartBehavior.start,
 
-    /// {@macro TextField.onTap}
+    /// {@macro UnaTextField.onTap}
     GestureTapCallback? onTap,
 
-    /// {@macro TextField.onTapAlwaysCalled}
+    /// {@macro UnaTextField.onTapAlwaysCalled}
     bool onTapAlwaysCalled = false,
 
-    /// {@macro TextField.onTapOutside}
+    /// {@macro UnaTextField.onTapOutside}
     TapRegionCallback? onTapOutside,
 
-    /// {@macro TextField.mouseCursor}
+    /// {@macro UnaTextField.mouseCursor}
     MouseCursor? mouseCursor,
 
-    /// {@macro TextField.scrollPhysics}
+    /// {@macro UnaTextField.scrollPhysics}
     ScrollPhysics? scrollPhysics,
 
-    /// {@macro TextField.scrollController}
+    /// {@macro UnaTextField.scrollController}
     ScrollController? scrollController,
 
-    /// {@macro TextField.autofillHints}
+    /// {@macro UnaTextField.autofillHints}
     Iterable<String>? autofillHints,
 
-    /// {@macro TextField.clipBehavior}
+    /// {@macro UnaTextField.clipBehavior}
     Clip clipBehavior = Clip.hardEdge,
 
-    /// {@macro TextField.scribbleEnabled}
+    /// {@macro UnaTextField.scribbleEnabled}
     bool scribbleEnabled = true,
 
-    /// {@macro TextField.enableIMEPersonalizedLearning}
+    /// {@macro UnaTextField.enableIMEPersonalizedLearning}
     bool enableIMEPersonalizedLearning = true,
 
-    /// {@macro TextField.contentInsertionConfiguration}
+    /// {@macro UnaTextField.contentInsertionConfiguration}
     ContentInsertionConfiguration? contentInsertionConfiguration,
 
-    /// {@macro TextField.contextMenuBuilder}
+    /// {@macro UnaTextField.contextMenuBuilder}
     EditableTextContextMenuBuilder? contextMenuBuilder,
 
-    /// {@macro TextField.undoController}
+    /// {@macro UnaTextField.undoController}
     UndoHistoryController? undoController,
 
-    /// {@macro TextField.spellCheckConfiguration}
+    /// {@macro UnaTextField.spellCheckConfiguration}
     SpellCheckConfiguration? spellCheckConfiguration,
 
-    /// {@macro TextField.selectionColor}
+    /// {@macro UnaTextField.selectionColor}
     Color? selectionColor,
 
-    /// {@macro TextField.padding}
+    /// {@macro UnaTextField.padding}
     EdgeInsetsGeometry? padding,
 
-    /// {@macro TextField.leading}
+    /// {@macro UnaTextField.leading}
     Widget? leading,
 
-    /// {@macro TextField.trailing}
+    /// {@macro UnaTextField.trailing}
     Widget? trailing,
 
-    /// {@macro TextField.mainAxisAlignment}
+    /// {@macro UnaTextField.mainAxisAlignment}
     MainAxisAlignment? mainAxisAlignment,
 
-    /// {@macro TextField.crossAxisAlignment}
+    /// {@macro UnaTextField.crossAxisAlignment}
     CrossAxisAlignment? crossAxisAlignment,
 
-    /// {@macro TextField.placeholderStyle}
+    /// {@macro UnaTextField.placeholderStyle}
     TextStyle? placeholderStyle,
 
-    /// {@macro TextField.alignment}
+    /// {@macro UnaTextField.alignment}
     AlignmentGeometry? alignment,
 
-    /// {@macro TextField.placeholderAlignment}
+    /// {@macro UnaTextField.placeholderAlignment}
     AlignmentGeometry? placeholderAlignment,
 
-    /// {@macro TextField.inputPadding}
+    /// {@macro UnaTextField.inputPadding}
     EdgeInsetsGeometry? inputPadding,
 
-    /// {@macro TextField.gap}
+    /// {@macro UnaTextField.gap}
     double? gap,
 
-    /// {@macro TextField.constraints}
+    /// {@macro UnaTextField.constraints}
     BoxConstraints? constraints,
 
-    /// {@macro TextField.groupId}
+    /// {@macro UnaTextField.groupId}
     Object? groupId,
 
-    /// {@macro KeyboardToolbar.toolbarBuilder}
+    /// {@macro UnaKeyboardToolbar.toolbarBuilder}
     WidgetBuilder? keyboardToolbarBuilder,
 
-    /// {@macro TextField.top}
+    /// {@macro UnaTextField.top}
     Widget? top,
 
-    /// {@macro TextField.bottom}
+    /// {@macro UnaTextField.bottom}
     Widget? bottom,
 
-    /// {@macro TextField.onLineCountChanged}
+    /// {@macro UnaTextField.onLineCountChanged}
     ValueChanged<int>? onLineCountChanged,
 
-    /// {@macro TextField.editableTextSize}
+    /// {@macro UnaTextField.editableTextSize}
     Size? editableTextSize,
 
-    /// {@macro TextField.useBrowserContextMenu}
+    /// {@macro UnaTextField.useBrowserContextMenu}
     bool? useBrowserContextMenu,
 
-    /// {@macro TextField.onPasteFiles}
+    /// {@macro UnaTextField.onPasteFiles}
     ValueChanged<List<ClipboardItem>>? onPasteFiles,
 
-    /// {@macro TextField.onPasteFilesError}
+    /// {@macro UnaTextField.onPasteFilesError}
     ValueChanged<Object>? onPasteFilesError,
 
-    /// {@macro TextField.clearable}
+    /// {@macro UnaTextField.clearable}
     bool clearable = false,
 
-    /// {@macro TextField.revealable}
+    /// {@macro UnaTextField.revealable}
     bool revealable = false,
 
-    /// {@macro TextField.showCounter}
+    /// {@macro UnaTextField.showCounter}
     bool showCounter = false,
   }) : super(
          initialValue: controller != null ? controller.text : initialValue,
          validator: validator == null ? null : (v) => validator(v ?? ''),
          onChanged: onChanged == null ? null : (v) => onChanged(v ?? ''),
          decorationBuilder: (context) =>
-             (Theme.of(context).textFieldTheme.decoration ??
+             (UnaTheme.of(context).textFieldTheme.decoration ??
                      const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _TextFormFieldState;
-           return TextField(
+           return UnaTextField(
              key: state.inputKey,
              controller: state.controller,
              restorationId: restorationId,
@@ -367,16 +367,16 @@ class TextFormField extends UnaFormField<String> {
 
   /// Creates a form field for a password: its text is obscured, a trailing
   /// button shows and hides it, and autocorrect and suggestions are off.
-  /// See [TextField.password].
+  /// See [UnaTextField.password].
   ///
   /// ```dart
-  /// TextFormField.password(
+  /// UnaTextFormField.password(
   ///   label: const Text('Password'),
   ///   validator: (value) =>
   ///       value.length < 8 ? 'At least 8 characters' : null,
   /// )
   /// ```
-  TextFormField.password({
+  UnaTextFormField.password({
     String? id,
     Key? key,
     void Function(String?)? onSaved,
@@ -449,17 +449,17 @@ class TextFormField extends UnaFormField<String> {
   final TextEditingController? controller;
 
   @override
-  UnaFormFieldState<TextFormField, String> createState() =>
+  UnaFormFieldState<UnaTextFormField, String> createState() =>
       _TextFormFieldState();
 }
 
-/// The state of a [TextFormField].
-class _TextFormFieldState extends UnaFormFieldState<TextFormField, String>
-    with TextControllerFieldState<TextFormField> {
-  /// The key of the inner [TextField], for reaching its [TextFieldState].
-  final GlobalKey<TextFieldState> inputKey = GlobalKey<TextFieldState>();
+/// The state of a [UnaTextFormField].
+class _TextFormFieldState extends UnaFormFieldState<UnaTextFormField, String>
+    with TextControllerFieldState<UnaTextFormField> {
+  /// The key of the inner [UnaTextField], for reaching its [UnaTextFieldState].
+  final GlobalKey<UnaTextFieldState> inputKey = GlobalKey<UnaTextFieldState>();
 
   @override
-  TextEditingController? controllerOf(TextFormField widget) =>
+  TextEditingController? controllerOf(UnaTextFormField widget) =>
       widget.controller;
 }

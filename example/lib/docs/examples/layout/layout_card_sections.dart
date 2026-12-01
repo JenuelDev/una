@@ -18,7 +18,7 @@ class _LayoutCardSectionsExampleState extends State<LayoutCardSectionsExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: Card(
+      child: UnaCard(
         title: const Text('Notifications'),
         description: const Text('Choose what you want to be notified about'),
         child: UnaColumn(
@@ -26,20 +26,20 @@ class _LayoutCardSectionsExampleState extends State<LayoutCardSectionsExample> {
           mainAxisSize: MainAxisSize.min,
           spacing: 4,
           children: [
-            Checkbox(
+            UnaCheckbox(
               value: email,
               onChanged: (v) => setState(() => email = v),
               label: const Text('Email'),
             ),
-            Checkbox(
+            UnaCheckbox(
               value: push,
               onChanged: (v) => setState(() => push = v),
               label: const Text('Push'),
             ),
-            const Divider(
+            const UnaDivider(
               margin: EdgeInsets.symmetric(vertical: 4),
             ),
-            Button(onPressed: () {}, child: const Text('Save preferences')),
+            UnaButton(onPressed: () {}, child: const Text('Save preferences')),
           ],
         ),
       ),

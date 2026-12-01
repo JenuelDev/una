@@ -26,7 +26,7 @@ class _Probe extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     builds.add(theme.brightness);
     return ColoredBox(
       color: theme.colorScheme.background,
@@ -36,18 +36,18 @@ class _Probe extends StatelessWidget {
 }
 
 void main() {
-  final light = ThemeData(brightness: Brightness.light);
-  final dark = ThemeData(brightness: Brightness.dark);
+  final light = UnaThemeData(brightness: Brightness.light);
+  final dark = UnaThemeData(brightness: Brightness.dark);
 
   Widget app(
-    ThemeData theme,
+    UnaThemeData theme,
     List<Brightness> builds, {
     bool reduceMotion = false,
   }) => MediaQuery(
     data: MediaQueryData(disableAnimations: reduceMotion),
     child: Directionality(
       textDirection: TextDirection.ltr,
-      child: CrossFadeTheme(data: theme, child: _Probe(builds)),
+      child: UnaCrossFadeTheme(data: theme, child: _Probe(builds)),
     ),
   );
 
@@ -61,7 +61,7 @@ void main() {
     await tester.pumpWidget(app(dark, builds));
     // The whole of the new theme at once: nothing in between.
     expect(builds, [Brightness.light, Brightness.dark]);
-    expect(Theme.of(tester.element(find.byType(_Probe))), dark);
+    expect(UnaTheme.of(tester.element(find.byType(_Probe))), dark);
     // …under a picture of the frame before, which starts out covering it.
     expect(_overlayOpacity(tester), 1);
 
@@ -113,7 +113,7 @@ void main() {
     final builds = <Brightness>[];
     await tester.pumpWidget(app(light, builds));
     await tester.pumpWidget(
-      app(ThemeData(brightness: Brightness.light), builds),
+      app(UnaThemeData(brightness: Brightness.light), builds),
     );
     expect(_overlayOpacity(tester), isNull);
     expect(tester.binding.hasScheduledFrame, isFalse);
@@ -142,7 +142,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pumpWidget(
         app(
-          ThemeData(
+          UnaThemeData(
             brightness: Brightness.dark,
             radius: BorderRadius.circular(i.toDouble()),
           ),
@@ -183,14 +183,14 @@ void main() {
 
   testWidgets('UnaApp changes theme this way', (tester) async {
     final builds = <Brightness>[];
-    Widget unaApp(ThemeMode mode) => UnaApp(
+    Widget unaApp(UnaThemeMode mode) => UnaApp(
       themeMode: mode,
       theme: light,
       darkTheme: dark,
       home: _Probe(builds),
     );
-    await tester.pumpWidget(unaApp(ThemeMode.light));
-    await tester.pumpWidget(unaApp(ThemeMode.dark));
+    await tester.pumpWidget(unaApp(UnaThemeMode.light));
+    await tester.pumpWidget(unaApp(UnaThemeMode.dark));
     expect(builds, [Brightness.light, Brightness.dark]);
     expect(_overlayOpacity(tester), 1);
     await tester.pump();
@@ -202,13 +202,13 @@ void main() {
   });
 
   group('a fill follows a change of theme at once', () {
-    Widget fills(ThemeData theme, {required bool on}) => Directionality(
+    Widget fills(UnaThemeData theme, {required bool on}) => Directionality(
       textDirection: TextDirection.ltr,
-      child: Theme(
+      child: UnaTheme(
         data: theme,
         child: Builder(
           builder: (context) {
-            final scheme = Theme.of(context).colorScheme;
+            final scheme = UnaTheme.of(context).colorScheme;
             final color = on ? scheme.primary : scheme.muted;
             return Column(
               children: [
@@ -273,11 +273,11 @@ void main() {
     });
 
     testWidgets('an equal theme built again is not a change', (tester) async {
-      // An app that builds its `ThemeData` inline has a new instance on
+      // An app that builds its `UnaThemeData` inline has a new instance on
       // every rebuild; a fill must not take that for a change of theme.
       await tester.pumpWidget(fills(light, on: false));
       await tester.pumpWidget(
-        fills(ThemeData(brightness: Brightness.light), on: true),
+        fills(UnaThemeData(brightness: Brightness.light), on: true),
       );
       await tester.pump(const Duration(milliseconds: 60));
       for (final color in [builderColor(tester), fillColor(tester)]) {

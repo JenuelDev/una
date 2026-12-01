@@ -7,11 +7,11 @@ class LayoutGapExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: Card(
+      child: UnaCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -23,7 +23,7 @@ class LayoutGapExample extends StatelessWidget {
               style: theme.textTheme.muted,
             ),
             const Gap(4),
-            Button.outline(
+            UnaButton.outline(
               onPressed: () {},
               child: const Text('Open settings'),
             ),

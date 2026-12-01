@@ -16,25 +16,25 @@ class _NavigationBarBottomExampleState
     extends State<NavigationBarBottomExample> {
   int index = 0;
   int posts = 0;
-  var placement = NavigationActionPlacement.between;
+  var placement = UnaNavigationActionPlacement.between;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 16,
       children: [
-        SegmentedControl<NavigationActionPlacement>(
+        UnaSegmentedControl<UnaNavigationActionPlacement>(
           value: placement,
           onChanged: (value) => setState(() => placement = value),
           segments: const [
-            Segment(
-              value: NavigationActionPlacement.between,
+            UnaSegment(
+              value: UnaNavigationActionPlacement.between,
               label: Text('Between'),
             ),
-            Segment(
-              value: NavigationActionPlacement.detached,
+            UnaSegment(
+              value: UnaNavigationActionPlacement.detached,
               label: Text('Detached'),
             ),
           ],
@@ -43,34 +43,34 @@ class _NavigationBarBottomExampleState
           posts == 0 ? 'Tap + to post' : 'Posts created: $posts',
           style: theme.textTheme.muted,
         ),
-        BottomNavigationBar(
+        UnaBottomNavigationBar(
           floating: true,
           actionPlacement: placement,
           selectedIndex: index,
           onDestinationSelected: (i) => setState(() => index = i),
-          action: NavigationAction(
+          action: UnaNavigationAction(
             icon: const PhosphorIcon(PhosphorIconsBold.plus),
             label: 'Create post',
             onPressed: () => setState(() => posts++),
           ),
           destinations: const [
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.house),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
               label: 'Home',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.usersThree),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.usersThree),
               label: 'Network',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.chatCircleDots),
               label: 'Messages',
               badgeCount: 3,
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.briefcase),
               selectedIcon: PhosphorIcon(PhosphorIconsFill.briefcase),
               label: 'Jobs',

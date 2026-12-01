@@ -13,20 +13,20 @@ class _ButtonGroupTextExampleState extends State<ButtonGroupTextExample> {
 
   @override
   Widget build(BuildContext context) {
-    return ButtonGroup(
+    return UnaButtonGroup(
       semanticLabel: 'Guests',
       children: [
-        IconButton.outline(
+        UnaIconButton.outline(
           tooltip: 'One fewer',
           enabled: _guests > 1,
           onPressed: () => setState(() => _guests--),
           icon: const PhosphorIcon(PhosphorIconsRegular.minus),
         ),
         // A label that sits in the group like a button.
-        ButtonGroupText(
+        UnaButtonGroupText(
           child: Text('$_guests ${_guests == 1 ? 'guest' : 'guests'}'),
         ),
-        IconButton.outline(
+        UnaIconButton.outline(
           tooltip: 'One more',
           onPressed: () => setState(() => _guests++),
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),

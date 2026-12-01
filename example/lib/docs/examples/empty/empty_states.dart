@@ -4,7 +4,7 @@ import 'package:una/una.dart';
 enum _State { loading, failed, empty }
 
 /// The three states a page shows instead of its content — loading, failed
-/// and empty — as one `Empty` each, faded from one to the next by a
+/// and empty — as one `UnaEmpty` each, faded from one to the next by a
 /// `ContentSwitch`.
 class EmptyStatesExample extends StatefulWidget {
   const EmptyStatesExample({super.key});
@@ -24,13 +24,13 @@ class _EmptyStatesExampleState extends State<EmptyStatesExample> {
         mainAxisSize: MainAxisSize.min,
         gap: GapSize.lg,
         children: [
-          SegmentedControl<_State>(
+          UnaSegmentedControl<_State>(
             value: _state,
             onChanged: (state) => setState(() => _state = state),
             segments: const [
-              Segment(value: _State.loading, label: Text('Loading')),
-              Segment(value: _State.failed, label: Text('Failed')),
-              Segment(value: _State.empty, label: Text('Empty')),
+              UnaSegment(value: _State.loading, label: Text('Loading')),
+              UnaSegment(value: _State.failed, label: Text('Failed')),
+              UnaSegment(value: _State.empty, label: Text('Empty')),
             ],
           ),
           SizedBox(
@@ -39,12 +39,12 @@ class _EmptyStatesExampleState extends State<EmptyStatesExample> {
               value: _state,
               direction: 0,
               child: switch (_state) {
-                _State.loading => const Empty(
+                _State.loading => const UnaEmpty(
                   key: ValueKey(_State.loading),
-                  icon: Spinner(),
+                  icon: UnaSpinner(),
                   title: Text('Loading your saved jobs'),
                 ),
-                _State.failed => Empty(
+                _State.failed => UnaEmpty(
                   key: const ValueKey(_State.failed),
                   icon: const PhosphorIcon(PhosphorIconsRegular.cloudX),
                   title: const Text('Could not load your saved jobs'),
@@ -52,13 +52,13 @@ class _EmptyStatesExampleState extends State<EmptyStatesExample> {
                     'Check your connection and try again.',
                   ),
                   actions: [
-                    Button.outline(
+                    UnaButton.outline(
                       onPressed: () => setState(() => _state = _State.loading),
                       child: const Text('Try again'),
                     ),
                   ],
                 ),
-                _State.empty => Empty(
+                _State.empty => UnaEmpty(
                   key: const ValueKey(_State.empty),
                   icon: const PhosphorIcon(PhosphorIconsRegular.bookmarkSimple),
                   title: const Text('No saved jobs'),
@@ -66,7 +66,10 @@ class _EmptyStatesExampleState extends State<EmptyStatesExample> {
                     'Save a job to find it here later.',
                   ),
                   actions: [
-                    Button(onPressed: () {}, child: const Text('Browse jobs')),
+                    UnaButton(
+                      onPressed: () {},
+                      child: const Text('Browse jobs'),
+                    ),
                   ],
                 ),
               },

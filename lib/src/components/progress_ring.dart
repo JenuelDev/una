@@ -9,10 +9,10 @@ import 'package:una/src/utils/progress_semantics.dart';
 import 'package:una/src/utils/spring.dart';
 
 /// A ring that fills as something progresses: an upload, a quota, a goal —
-/// the circular counterpart of `ProgressBar`.
+/// the circular counterpart of `UnaProgressBar`.
 ///
 /// ```dart
-/// ProgressRing(
+/// UnaProgressRing(
 ///   value: uploaded / total,
 ///   semanticLabel: 'Uploading',
 ///   child: Text('${(uploaded / total * 100).round()}%'),
@@ -24,14 +24,14 @@ import 'package:una/src/utils/spring.dart';
 /// at any size and with a [child] in the middle. The arc turns while it
 /// grows and shrinks, head and tail on offset curves, as Material's
 /// indeterminate indicator does; under reduced motion it holds still and
-/// breathes. (`Spinner` stays the small inline indicator for a button or a
+/// breathes. (`UnaSpinner` stays the small inline indicator for a button or a
 /// line of text, and its default look is this ring.)
 ///
 /// With a [sweepAngle] of less than a full turn the ring is a gauge: an
 /// open arc, its gap at the bottom.
 ///
 /// ```dart
-/// ProgressRing(
+/// UnaProgressRing(
 ///   value: .72,
 ///   sweepAngle: math.pi * 1.5,
 ///   size: 96,
@@ -41,9 +41,9 @@ import 'package:una/src/utils/spring.dart';
 ///
 /// The arc takes the progress bar's colour, the track its track colour and
 /// a new value its spring, so the two read as one family.
-class ProgressRing extends StatefulWidget {
+class UnaProgressRing extends StatefulWidget {
   /// Creates a progress ring.
-  const ProgressRing({
+  const UnaProgressRing({
     required this.value,
     this.size,
     this.strokeWidth,
@@ -67,7 +67,7 @@ class ProgressRing extends StatefulWidget {
 
   /// The thickness of the ring. Defaults to a tenth of [size] on a large
   /// ring, at most 6; below 30 points the line keeps its weight — 3 points
-  /// — and only a very small ring thins with it, as a `Spinner` does.
+  /// — and only a very small ring thins with it, as a `UnaSpinner` does.
   final double? strokeWidth;
 
   /// The colour of the arc. Defaults to the progress bar theme's.
@@ -92,10 +92,10 @@ class ProgressRing extends StatefulWidget {
   final String? semanticValue;
 
   @override
-  State<ProgressRing> createState() => _ProgressRingState();
+  State<UnaProgressRing> createState() => _ProgressRingState();
 }
 
-class _ProgressRingState extends State<ProgressRing>
+class _ProgressRingState extends State<UnaProgressRing>
     with TickerProviderStateMixin {
   // One clock over the arc's whole loop (see `indeterminateArcLoop`): the
   // painter reads the time off it, so nothing is rebuilt while it turns.
@@ -124,7 +124,7 @@ class _ProgressRingState extends State<ProgressRing>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final cycle = Theme.of(context).spinnerTheme.duration;
+    final cycle = UnaTheme.of(context).spinnerTheme.duration;
     _speed = cycle == null || cycle <= Duration.zero
         ? 1
         : indeterminateArcCycle.inMicroseconds / cycle.inMicroseconds;
@@ -133,7 +133,7 @@ class _ProgressRingState extends State<ProgressRing>
   }
 
   @override
-  void didUpdateWidget(ProgressRing oldWidget) {
+  void didUpdateWidget(UnaProgressRing oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.value != oldWidget.value) {
       final value = widget.value;
@@ -148,7 +148,7 @@ class _ProgressRingState extends State<ProgressRing>
         _value.animateTo(
           _clamped(value),
           spring:
-              Theme.of(context).progressBarTheme.spring ??
+              UnaTheme.of(context).progressBarTheme.spring ??
               Motion.of(context).smooth,
         );
       }
@@ -206,7 +206,7 @@ class _ProgressRingState extends State<ProgressRing>
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bar = theme.progressBarTheme;
     final size = widget.size ?? 40.0;
     // The spinner's rule — a line that keeps its weight on a small ring —

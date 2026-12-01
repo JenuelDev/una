@@ -14,21 +14,21 @@ class _ToggleGroupBasicExampleState extends State<ToggleGroupBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    return ToggleGroup<String>(
+    return UnaToggleGroup<String>(
       value: alignment,
       onChanged: (value) => setState(() => alignment = value),
       items: const [
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'left',
           semanticLabel: 'Align left',
           child: PhosphorIcon(PhosphorIconsRegular.textAlignLeft),
         ),
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'center',
           semanticLabel: 'Align center',
           child: PhosphorIcon(PhosphorIconsRegular.textAlignCenter),
         ),
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'right',
           semanticLabel: 'Align right',
           child: PhosphorIcon(PhosphorIconsRegular.textAlignRight),

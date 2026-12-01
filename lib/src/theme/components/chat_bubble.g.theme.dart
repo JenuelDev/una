@@ -9,12 +9,12 @@ part of 'chat_bubble.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ChatBubbleTheme {
+mixin _$UnaChatBubbleTheme {
   bool get canMerge => true;
 
-  static ChatBubbleTheme? lerp(
-    ChatBubbleTheme? a,
-    ChatBubbleTheme? b,
+  static UnaChatBubbleTheme? lerp(
+    UnaChatBubbleTheme? a,
+    UnaChatBubbleTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$ChatBubbleTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ChatBubbleTheme(
+    return UnaChatBubbleTheme(
       radius: lerpDouble$(a.radius, b.radius, t),
       tailRadius: lerpDouble$(a.tailRadius, b.tailRadius, t),
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
@@ -51,7 +51,7 @@ mixin _$ChatBubbleTheme {
     );
   }
 
-  ChatBubbleTheme copyWith({
+  UnaChatBubbleTheme copyWith({
     double? radius,
     double? tailRadius,
     EdgeInsetsGeometry? padding,
@@ -63,9 +63,9 @@ mixin _$ChatBubbleTheme {
     double? maxWidthFactor,
     MotionSpring? sizeSpring,
   }) {
-    final _this = (this as ChatBubbleTheme);
+    final _this = (this as UnaChatBubbleTheme);
 
-    return ChatBubbleTheme(
+    return UnaChatBubbleTheme(
       radius: radius ?? _this.radius,
       tailRadius: tailRadius ?? _this.tailRadius,
       padding: padding ?? _this.padding,
@@ -81,8 +81,8 @@ mixin _$ChatBubbleTheme {
     );
   }
 
-  ChatBubbleTheme merge(ChatBubbleTheme? other) {
-    final _this = (this as ChatBubbleTheme);
+  UnaChatBubbleTheme merge(UnaChatBubbleTheme? other) {
+    final _this = (this as UnaChatBubbleTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -116,8 +116,8 @@ mixin _$ChatBubbleTheme {
       return false;
     }
 
-    final _this = (this as ChatBubbleTheme);
-    final _other = (other as ChatBubbleTheme);
+    final _this = (this as UnaChatBubbleTheme);
+    final _other = (other as UnaChatBubbleTheme);
 
     return _other.radius == _this.radius &&
         _other.tailRadius == _this.tailRadius &&
@@ -133,7 +133,7 @@ mixin _$ChatBubbleTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ChatBubbleTheme);
+    final _this = (this as UnaChatBubbleTheme);
 
     return Object.hash(
       runtimeType,

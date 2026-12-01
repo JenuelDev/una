@@ -8,7 +8,7 @@ import 'package:una/una.dart';
 /// whatever the motion, and never sit there invisible in front of the page.
 ///
 /// Both ways it failed were found in review, in the two toast hosts the
-/// `Toaster` has since replaced. One awaited a controller future that was
+/// `UnaToaster` has since replaced. One awaited a controller future that was
 /// cancelled as soon as the exit was a different length from the entrance —
 /// in every shipped style — so the toast stayed mounted at opacity 0 for
 /// ever, taking taps. And with `Motion.none` a zero-length entrance met a
@@ -26,7 +26,7 @@ void main() {
         late BuildContext ctx;
         await tester.pumpWidget(
           UnaApp(
-            theme: ThemeData(motion: motion),
+            theme: UnaThemeData(motion: motion),
             home: Builder(
               builder: (context) {
                 ctx = context;
@@ -35,8 +35,8 @@ void main() {
             ),
           ),
         );
-        final toaster = Toaster.of(ctx);
-        final id = toaster.show(const Toast(title: Text('Saved')));
+        final toaster = UnaToaster.of(ctx);
+        final id = toaster.show(const UnaToast(title: Text('Saved')));
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));
         expect(find.text('Saved'), findsOneWidget);
@@ -57,7 +57,7 @@ void main() {
         late BuildContext ctx;
         await tester.pumpWidget(
           UnaApp(
-            theme: ThemeData(motion: motion),
+            theme: UnaThemeData(motion: motion),
             home: Builder(
               builder: (context) {
                 ctx = context;
@@ -66,8 +66,8 @@ void main() {
             ),
           ),
         );
-        Toaster.of(ctx).show(
-          const Toast(
+        UnaToaster.of(ctx).show(
+          const UnaToast(
             title: Text('Saved'),
             duration: Duration(seconds: 1),
           ),
@@ -102,12 +102,15 @@ void main() {
           ),
         ),
       );
-      Toaster.of(ctx).show(
-        Toast(
+      UnaToaster.of(ctx).show(
+        UnaToast(
           title: const Text('Saved'),
           description: const Text('Your changes have been saved.'),
           duration: const Duration(seconds: 1),
-          action: Button.outline(onPressed: () {}, child: const Text('Undo')),
+          action: UnaButton.outline(
+            onPressed: () {},
+            child: const Text('Undo'),
+          ),
         ),
       );
       await tester.pump();
@@ -137,7 +140,7 @@ void main() {
         late BuildContext ctx;
         await tester.pumpWidget(
           UnaApp(
-            theme: ThemeData(motion: motion),
+            theme: UnaThemeData(motion: motion),
             home: Builder(
               builder: (context) => MediaQuery(
                 data: MediaQuery.of(
@@ -153,8 +156,8 @@ void main() {
             ),
           ),
         );
-        final toaster = Toaster.of(ctx);
-        final id = toaster.show(const Toast(title: Text('Saved')));
+        final toaster = UnaToaster.of(ctx);
+        final id = toaster.show(const UnaToast(title: Text('Saved')));
         final errors = <Object>[];
         for (var i = 0; i < 40; i++) {
           await tester.pump(const Duration(milliseconds: 16));

@@ -9,12 +9,12 @@ part of 'indicator_badge.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$IndicatorBadgeTheme {
+mixin _$UnaIndicatorBadgeTheme {
   bool get canMerge => true;
 
-  static IndicatorBadgeTheme? lerp(
-    IndicatorBadgeTheme? a,
-    IndicatorBadgeTheme? b,
+  static UnaIndicatorBadgeTheme? lerp(
+    UnaIndicatorBadgeTheme? a,
+    UnaIndicatorBadgeTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$IndicatorBadgeTheme {
       return t == 0.0 ? a : null;
     }
 
-    return IndicatorBadgeTheme(
+    return UnaIndicatorBadgeTheme(
       size: lerpDouble$(a.size, b.size, t),
       dotSize: lerpDouble$(a.dotSize, b.dotSize, t),
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
@@ -41,7 +41,7 @@ mixin _$IndicatorBadgeTheme {
     );
   }
 
-  IndicatorBadgeTheme copyWith({
+  UnaIndicatorBadgeTheme copyWith({
     double? size,
     double? dotSize,
     EdgeInsetsGeometry? padding,
@@ -51,9 +51,9 @@ mixin _$IndicatorBadgeTheme {
     Color? ringColor,
     double? ringWidth,
   }) {
-    final _this = (this as IndicatorBadgeTheme);
+    final _this = (this as UnaIndicatorBadgeTheme);
 
-    return IndicatorBadgeTheme(
+    return UnaIndicatorBadgeTheme(
       size: size ?? _this.size,
       dotSize: dotSize ?? _this.dotSize,
       padding: padding ?? _this.padding,
@@ -65,8 +65,8 @@ mixin _$IndicatorBadgeTheme {
     );
   }
 
-  IndicatorBadgeTheme merge(IndicatorBadgeTheme? other) {
-    final _this = (this as IndicatorBadgeTheme);
+  UnaIndicatorBadgeTheme merge(UnaIndicatorBadgeTheme? other) {
+    final _this = (this as UnaIndicatorBadgeTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -98,8 +98,8 @@ mixin _$IndicatorBadgeTheme {
       return false;
     }
 
-    final _this = (this as IndicatorBadgeTheme);
-    final _other = (other as IndicatorBadgeTheme);
+    final _this = (this as UnaIndicatorBadgeTheme);
+    final _other = (other as UnaIndicatorBadgeTheme);
 
     return _other.size == _this.size &&
         _other.dotSize == _this.dotSize &&
@@ -113,7 +113,7 @@ mixin _$IndicatorBadgeTheme {
 
   @override
   int get hashCode {
-    final _this = (this as IndicatorBadgeTheme);
+    final _this = (this as UnaIndicatorBadgeTheme);
 
     return Object.hash(
       runtimeType,

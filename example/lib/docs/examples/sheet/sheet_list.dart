@@ -25,19 +25,19 @@ class SheetListExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
-      onPressed: () => showSheet<void>(
+    return UnaButton.outline(
+      onPressed: () => showUnaSheet<void>(
         context: context,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           title: const Text('Liked by'),
-          detents: const [SheetDetent.medium, SheetDetent.large],
+          detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
           builder: (context, controller) => ListView.builder(
             controller: controller,
             itemCount: _names.length,
             itemBuilder: (context, index) {
               final name = _names[index];
-              return ListTile(
-                leading: Avatar(null, fallback: Text(name[0])),
+              return UnaListTile(
+                leading: UnaAvatar(null, fallback: Text(name[0])),
                 title: Text(name),
                 onTap: () => Navigator.of(context).pop(),
               );

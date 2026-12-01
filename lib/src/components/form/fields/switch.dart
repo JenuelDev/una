@@ -5,11 +5,11 @@ import 'package:una/src/components/switch.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// A [Switch] that takes part in a `UnaForm`, with a label, a
+/// A [UnaSwitch] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
-class SwitchFormField extends UnaFormField<bool> {
+class UnaSwitchFormField extends UnaFormField<bool> {
   /// Creates a switch form field.
-  SwitchFormField({
+  UnaSwitchFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -28,38 +28,38 @@ class SwitchFormField extends UnaFormField<bool> {
     /// Whether the switch starts on.
     required bool initialValue,
 
-    /// {@macro Switch.decoration}
+    /// {@macro UnaSwitch.decoration}
     UnaDecoration? decoration,
     super.focusNode,
 
     /// Returns an error message for the value, or null when it is valid.
     String? Function(bool)? validator,
 
-    /// {@macro Switch.thumbColor}
+    /// {@macro UnaSwitch.thumbColor}
     Color? thumbColor,
 
-    /// {@macro Switch.uncheckedTrackColor}
+    /// {@macro UnaSwitch.uncheckedTrackColor}
     Color? uncheckedTrackColor,
 
-    /// {@macro Switch.checkedTrackColor}
+    /// {@macro UnaSwitch.checkedTrackColor}
     Color? checkedTrackColor,
 
-    /// {@macro Switch.width}
+    /// {@macro UnaSwitch.width}
     double? width,
 
-    /// {@macro Switch.margin}
+    /// {@macro UnaSwitch.margin}
     double? margin,
 
-    /// {@macro Switch.label}
+    /// {@macro UnaSwitch.label}
     Widget? inputLabel,
 
-    /// {@macro Switch.description}
+    /// {@macro UnaSwitch.description}
     Widget? inputDescription,
 
-    /// {@macro Switch.padding}
+    /// {@macro UnaSwitch.padding}
     EdgeInsetsGeometry? padding,
 
-    /// {@macro Switch.controlAffinity}
+    /// {@macro UnaSwitch.controlAffinity}
     ControlAffinity controlAffinity = ControlAffinity.leading,
   }) : super(
          initialValue: initialValue,
@@ -72,12 +72,13 @@ class SwitchFormField extends UnaFormField<bool> {
                  return validator(v ?? false);
                },
          decorationBuilder: (context) =>
-             (Theme.of(context).switchTheme.decoration ?? const UnaDecoration())
+             (UnaTheme.of(context).switchTheme.decoration ??
+                     const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _SwitchFormFieldState;
 
-           return Switch(
+           return UnaSwitch(
              value: state.value!,
              onChanged: state.didChange,
              enabled: state.enabled,
@@ -97,9 +98,10 @@ class SwitchFormField extends UnaFormField<bool> {
        );
 
   @override
-  UnaFormFieldState<SwitchFormField, bool> createState() =>
+  UnaFormFieldState<UnaSwitchFormField, bool> createState() =>
       _SwitchFormFieldState();
 }
 
-/// The state of a [SwitchFormField].
-class _SwitchFormFieldState extends UnaFormFieldState<SwitchFormField, bool> {}
+/// The state of a [UnaSwitchFormField].
+class _SwitchFormFieldState
+    extends UnaFormFieldState<UnaSwitchFormField, bool> {}

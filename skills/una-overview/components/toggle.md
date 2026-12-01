@@ -25,13 +25,13 @@ class _ToggleBasicExampleState extends State<ToggleBasicExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 8,
       children: [
-        Toggle(
+        UnaToggle(
           value: bold,
           semanticLabel: 'Bold',
           onChanged: (value) => setState(() => bold = value),
           child: const PhosphorIcon(PhosphorIconsRegular.textB),
         ),
-        Toggle(
+        UnaToggle(
           value: underline,
           leading: const PhosphorIcon(PhosphorIconsRegular.textUnderline),
           onChanged: (value) => setState(() => underline = value),
@@ -68,13 +68,13 @@ class _ToggleOutlineExampleState extends State<ToggleOutlineExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 8,
       children: [
-        Toggle.outline(
+        UnaToggle.outline(
           value: bold,
           semanticLabel: 'Bold',
           onChanged: (value) => setState(() => bold = value),
           child: const PhosphorIcon(PhosphorIconsRegular.textB),
         ),
-        Toggle.outline(
+        UnaToggle.outline(
           value: italic,
           semanticLabel: 'Italic',
           onChanged: (value) => setState(() => italic = value),
@@ -88,7 +88,7 @@ class _ToggleOutlineExampleState extends State<ToggleOutlineExample> {
 
 ## Restyling one toggle
 
-`style` takes a `ToggleTheme` that is merged over the variant's theme, so it only says what is different, which here is what the toggle looks like when it is on.
+`style` takes a `UnaToggleTheme` that is merged over the variant's theme, so it only says what is different, which here is what the toggle looks like when it is on.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -106,11 +106,11 @@ class _ToggleStyleExampleState extends State<ToggleStyleExample> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Toggle.outline(
+    final scheme = UnaTheme.of(context).colorScheme;
+    return UnaToggle.outline(
       value: pinned,
       // Only what is on changes: off, hovered and focused are the theme's.
-      style: ToggleTheme(
+      style: UnaToggleTheme(
         selectedBackgroundColor: scheme.primary,
         selectedHoverBackgroundColor: scheme.primary.withValues(alpha: .85),
         selectedForegroundColor: scheme.primaryForeground,

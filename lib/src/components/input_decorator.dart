@@ -8,10 +8,10 @@ import 'package:una/src/utils/extensions/text_style.dart';
 /// [error] below it.
 ///
 /// Styles and paddings come from [decoration] merged over
-/// `ThemeData.decoration`.
+/// `UnaThemeData.decoration`.
 ///
 /// The control inside reads what the decorator says about it through
-/// [InputDecoratorScope.maybeOf] — a `TextField` does — and puts the label,
+/// [InputDecoratorScope.maybeOf] — a `UnaTextField` does — and puts the label,
 /// description and error in its own semantics node, so a screen reader
 /// hears them on the control rather than as text beside it. The painted
 /// copies are then left out of the semantics tree. A label, description or
@@ -100,7 +100,7 @@ class _InputDecoratorState extends State<InputDecorator> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveDecoration = theme.decoration.merge(widget.decoration);
     final hasError = effectiveDecoration.hasError ?? false;
 
@@ -212,8 +212,8 @@ class _InputDecoratorState extends State<InputDecorator> {
 /// ([hint]), and an error as `SemanticsValidationResult.invalid` — so a
 /// screen reader hears them on the control. Reading it is taking it: the
 /// decorator then leaves its painted copies out of the semantics tree,
-/// which would otherwise read them a second time. `TextField` (and every
-/// field built on it), `OtpField` and `TimeField` do this.
+/// which would otherwise read them a second time. `UnaTextField` (and every
+/// field built on it), `UnaOtpField` and `UnaTimeField` do this.
 ///
 /// The content of an overlay opened from inside the control (a popover, a
 /// menu, a select's list) is not the control: the portal that builds it

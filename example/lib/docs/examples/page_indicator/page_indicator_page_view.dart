@@ -38,7 +38,7 @@ class _PageIndicatorPageViewExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
       child: UnaColumn(
@@ -69,11 +69,11 @@ class _PageIndicatorPageViewExampleState
                     right: 0,
                     bottom: theme.layoutTheme.gap(GapSize.sm),
                     child: Center(
-                      child: PageIndicator(
+                      child: UnaPageIndicator(
                         count: _count,
                         index: page,
                         controller: controller,
-                        variant: PageIndicatorVariant.overlay,
+                        variant: UnaPageIndicatorVariant.overlay,
                       ),
                     ),
                   ),
@@ -81,7 +81,7 @@ class _PageIndicatorPageViewExampleState
               ),
             ),
           ),
-          PageIndicator(
+          UnaPageIndicator(
             count: _count,
             index: page,
             controller: controller,

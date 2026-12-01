@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -26,7 +26,7 @@ void main() {
     // red), a `text-muted-foreground` description that destructive tints at
     // 90% (`text-destructive/90`), and sera's accent bar on the left edge.
     test('both variants sit on bg-card inside a plain border', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       for (final alert in [
         theme.primaryAlertTheme,
         theme.destructiveAlertTheme,
@@ -45,7 +45,7 @@ void main() {
     });
 
     test('sera draws its accent bar as a thick left side', () {
-      final theme = ThemeData(style: FixtureStyles.sera);
+      final theme = UnaThemeData(style: FixtureStyles.sera);
       final primary = theme.primaryAlertTheme.decoration?.border;
       final destructive = theme.destructiveAlertTheme.decoration?.border;
       expect(primary?.left?.width, 2);
@@ -57,16 +57,19 @@ void main() {
     });
 
     for (final direction in TextDirection.values) {
-      for (final variant in [AlertVariant.primary, AlertVariant.success]) {
+      for (final variant in [
+        UnaAlertVariant.primary,
+        UnaAlertVariant.success,
+      ]) {
         testWidgets('sera draws its accent bar on the start edge '
             '(${direction.name}, ${variant.name})', (tester) async {
           await tester.pumpWidget(
             UnaApp(
-              theme: ThemeData(style: FixtureStyles.sera),
+              theme: UnaThemeData(style: FixtureStyles.sera),
               home: Directionality(
                 textDirection: direction,
                 child: Center(
-                  child: Alert(
+                  child: UnaAlert(
                     variant: variant,
                     title: const Text('Saved'),
                   ),
@@ -78,7 +81,7 @@ void main() {
               .widget<Decorator>(
                 find
                     .descendant(
-                      of: find.byType(Alert),
+                      of: find.byType(UnaAlert),
                       matching: find.byType(Decorator),
                     )
                     .first,
@@ -100,13 +103,13 @@ void main() {
     test('mira compacts the icon, the shipped styles keep size-4', () {
       for (final style in StyleTokens.all) {
         expect(
-          ThemeData(style: style).primaryAlertTheme.iconSize,
+          UnaThemeData(style: style).primaryAlertTheme.iconSize,
           16,
           reason: style.name,
         );
       }
       expect(
-        ThemeData(
+        UnaThemeData(
           style: FixtureStyles.mira,
         ).primaryAlertTheme.iconSize,
         14,
@@ -120,7 +123,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Alert(
+          const UnaAlert(
             title: Text('Primary Alert'),
             description: Text('This is a primary alert'),
             icon: Icon(Icons.info),
@@ -143,7 +146,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Alert.destructive(
+          const UnaAlert.destructive(
             title: Text('Error Alert'),
             description: Text('This is a destructive alert'),
             icon: Icon(Icons.error),
@@ -162,7 +165,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Alert(
+          const UnaAlert(
             title: Text('No Icon Alert'),
             description: Text('This alert has no icon'),
           ),
@@ -183,7 +186,7 @@ void main() {
 
       await tester.pumpWidget(
         createTestWidget(
-          const Alert(
+          const UnaAlert(
             title: Text('Styled Alert'),
             icon: Icon(Icons.info),
             iconColor: customColor,
@@ -196,7 +199,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Find the specific Alert widget
-      final alertFinder = find.byType(Alert);
+      final alertFinder = find.byType(UnaAlert);
       expect(alertFinder, findsOneWidget);
 
       // Find the IconTheme within the Alert and check its color
@@ -237,7 +240,7 @@ void main() {
         createTestWidget(
           const Directionality(
             textDirection: TextDirection.rtl,
-            child: Alert(
+            child: UnaAlert(
               icon: Icon(Icons.info),
               title: Text('RTL Alert'),
             ),
@@ -256,7 +259,7 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
-        createTestWidget(const Alert(icon: Icon(Icons.info))),
+        createTestWidget(const UnaAlert(icon: Icon(Icons.info))),
       );
 
       // Check icon renders
@@ -269,7 +272,7 @@ void main() {
     testWidgets('ShardAlert matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Alert(
+          const UnaAlert(
             icon: Icon(PhosphorIconsRegular.envelopeSimple),
             title: Text('Title'),
             description: Text('Description'),
@@ -278,7 +281,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Alert),
+        find.byType(UnaAlert),
         matchesGoldenFile('goldens/alert.png'),
       );
     });
@@ -286,7 +289,7 @@ void main() {
     testWidgets('ShardAlert.destructive matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Alert.destructive(
+          const UnaAlert.destructive(
             icon: Icon(PhosphorIconsRegular.envelopeSimple),
             title: Text('Title'),
             description: Text('Description'),
@@ -295,7 +298,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Alert),
+        find.byType(UnaAlert),
         matchesGoldenFile('goldens/alert_destructive.png'),
       );
     });

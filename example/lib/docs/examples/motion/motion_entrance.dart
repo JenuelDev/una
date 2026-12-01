@@ -17,7 +17,7 @@ class _MotionEntranceExampleState extends State<MotionEntranceExample> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
 
     return SizedBox(
       width: 320,
@@ -31,13 +31,13 @@ class _MotionEntranceExampleState extends State<MotionEntranceExample> {
             appear: false,
             // It grows out of the edge nearest the button that caused it.
             origin: Alignment.bottomCenter,
-            child: const Alert(
+            child: const UnaAlert(
               icon: PhosphorIcon(PhosphorIconsRegular.checkCircle),
               title: Text('Saved'),
               description: Text('Your changes are stored.'),
             ),
           ),
-          Button(
+          UnaButton(
             onPressed: () => setState(() => saved = !saved),
             trailing: PopIn(
               visible: saved,

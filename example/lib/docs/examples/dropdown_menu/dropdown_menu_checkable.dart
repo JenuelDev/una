@@ -20,43 +20,43 @@ class _DropdownMenuCheckableExampleState
 
   @override
   Widget build(BuildContext context) {
-    return DropdownMenu(
+    return UnaDropdownMenu(
       constraints: const BoxConstraints(minWidth: 224),
       // The rows are controlled: each reports a change, and the rebuild
       // shows it while the menu is still open.
       items: [
-        const MenuLabel(child: Text('Appearance')),
-        MenuCheckboxItem(
+        const UnaMenuLabel(child: Text('Appearance')),
+        UnaMenuCheckboxItem(
           value: statusBar,
           onChanged: (value) => setState(() => statusBar = value),
           child: const Text('Status bar'),
         ),
-        MenuCheckboxItem(
+        UnaMenuCheckboxItem(
           value: minimap,
           // No callback: the row is shown, and cannot be toggled.
           onChanged: null,
           child: const Text('Minimap'),
         ),
-        MenuCheckboxItem(
+        UnaMenuCheckboxItem(
           value: panel,
           onChanged: (value) => setState(() => panel = value),
           child: const Text('Panel'),
         ),
-        const MenuDivider(),
-        const MenuLabel(child: Text('Panel position')),
-        MenuRadioGroup<_PanelSide>(
+        const UnaMenuDivider(),
+        const UnaMenuLabel(child: Text('Panel position')),
+        UnaMenuRadioGroup<_PanelSide>(
           value: side,
           onChanged: (value) => setState(() => side = value),
           children: const [
-            MenuRadioItem(value: _PanelSide.top, child: Text('Top')),
-            MenuRadioItem(value: _PanelSide.bottom, child: Text('Bottom')),
-            MenuRadioItem(value: _PanelSide.end, child: Text('Right')),
+            UnaMenuRadioItem(value: _PanelSide.top, child: Text('Top')),
+            UnaMenuRadioItem(value: _PanelSide.bottom, child: Text('Bottom')),
+            UnaMenuRadioItem(value: _PanelSide.end, child: Text('Right')),
           ],
         ),
-        const MenuDivider(),
+        const UnaMenuDivider(),
         // A plain row keeps the column of the check marks free, so its
         // label lines up with the ones above.
-        MenuItem(
+        UnaMenuItem(
           onPressed: () => setState(() {
             statusBar = true;
             panel = true;
@@ -65,7 +65,7 @@ class _DropdownMenuCheckableExampleState
           child: const Text('Reset layout'),
         ),
       ],
-      builder: (context, controller, _) => Button.outline(
+      builder: (context, controller, _) => UnaButton.outline(
         onPressed: controller.toggle,
         leading: const PhosphorIcon(PhosphorIconsRegular.layout),
         child: const Text('View'),

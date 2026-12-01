@@ -8,8 +8,8 @@ final sheetDoc = ComponentDoc(
   slug: 'sheet',
   title: 'Sheet',
   description:
-      'A panel attached to an edge of the page. `showSheet` presents one over '
-      'a barrier; a `Sheet` placed in the tree stays beside the content. It '
+      'A panel attached to an edge of the page. `showUnaSheet` presents one over '
+      'a barrier; a `UnaSheet` placed in the tree stays beside the content. It '
       'rests at detents, follows a finger, and takes its drag from the list '
       'inside it.',
   examples: [
@@ -29,9 +29,9 @@ final sheetDoc = ComponentDoc(
       id: 'sheet_detents',
       title: 'Detents',
       description:
-          '`SheetDetent.content` (the default), `medium`, `large`, `full`, '
+          '`UnaSheetDetent.content` (the default), `medium`, `large`, `full`, '
           '`fraction(…)` and `height(…)`. The handle resizes it with a mouse, '
-          'the arrow keys and a screen reader; a `SheetController` sends it '
+          'the arrow keys and a screen reader; a `UnaSheetController` sends it '
           'to a detent or closes it.',
       builder: (_) => const SheetDetentsExample(),
     ),

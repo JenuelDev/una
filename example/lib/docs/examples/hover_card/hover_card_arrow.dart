@@ -15,13 +15,13 @@ class HoverCardArrowExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final textTheme = UnaTheme.of(context).textTheme;
     return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: 8,
       children: [
         for (final person in _people)
-          HoverCard(
+          UnaHoverCard(
             showArrow: true,
             // Quick to open: these are small targets in a row, and the
             // next card should not keep the reader waiting.
@@ -41,8 +41,8 @@ class HoverCardArrowExample extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Button.outline(
-                    size: ButtonSize.sm,
+                  UnaButton.outline(
+                    size: UnaButtonSize.sm,
                     onPressed: () {},
                     child: const Text('Follow'),
                   ),
@@ -55,7 +55,7 @@ class HoverCardArrowExample extends StatelessWidget {
               builder: (context, states) => FocusRing(
                 visible: states.contains(WidgetState.focused),
                 borderRadius: BorderRadius.circular(999),
-                child: Avatar(null, fallback: Text(person.initials)),
+                child: UnaAvatar(null, fallback: Text(person.initials)),
               ),
             ),
           ),

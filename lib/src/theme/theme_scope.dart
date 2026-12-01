@@ -2,11 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// {@template ThemeScope}
-/// Applies a [ThemeData] to a subtree, including the ambient text and icon
+/// {@template UnaThemeScope}
+/// Applies a [UnaThemeData] to a subtree, including the ambient text and icon
 /// styling that comes with it.
 ///
-/// [Theme] alone only publishes the Una theme: `Theme.of` picks it up,
+/// [UnaTheme] alone only publishes the Una theme: `UnaTheme.of` picks it up,
 /// but a plain [Text] keeps whatever [DefaultTextStyle] it inherited from
 /// further up, so a light-on-dark panel inside a light app renders dark text on
 /// a dark surface. This widget also sets the text style, icon theme and
@@ -20,8 +20,8 @@ import 'package:una/src/theme/theme.dart';
 /// app — a dark settings panel, a themed preview pane, an embedded editor:
 ///
 /// ```dart
-/// ThemeScope(
-///   data: ThemeData(
+/// UnaThemeScope(
+///   data: UnaThemeData(
 ///     brightness: Brightness.dark,
 ///     colorScheme: const GraphiteColorScheme.dark(),
 ///   ),
@@ -31,26 +31,26 @@ import 'package:una/src/theme/theme.dart';
 ///
 /// Overlays opened from inside the scope — popovers, tooltips, selects — stay
 /// within it, because they are built through `OverlayPortal` from this position
-/// in the tree. Routes do not: `showDialog` re-publishes the ambient theme
+/// in the tree. Routes do not: `showUnaDialog` re-publishes the ambient theme
 /// itself for that reason.
 /// {@endtemplate}
-class ThemeScope extends StatelessWidget {
-  /// {@macro ThemeScope}
-  const ThemeScope({
+class UnaThemeScope extends StatelessWidget {
+  /// {@macro UnaThemeScope}
+  const UnaThemeScope({
     super.key,
     required this.data,
     required this.child,
   });
 
   /// The theme to apply to [child].
-  final ThemeData data;
+  final UnaThemeData data;
 
   /// The widget below this widget in the tree.
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Theme(
+    return UnaTheme(
       data: data,
       child: DefaultTextStyle(
         style: data.textTheme.p.copyWith(color: data.colorScheme.foreground),
@@ -60,17 +60,17 @@ class ThemeScope extends StatelessWidget {
   }
 }
 
-/// Sets the icon theme and the text selection colours that a [ThemeData]
+/// Sets the icon theme and the text selection colours that a [UnaThemeData]
 /// implies for [child].
 ///
-/// `UnaApp` puts one at the root and [ThemeScope] one in each re-themed
+/// `UnaApp` puts one at the root and [UnaThemeScope] one in each re-themed
 /// subtree.
 class DefaultStyles extends StatelessWidget {
   /// Creates the default icon and selection styles for [data].
   const DefaultStyles({super.key, required this.data, required this.child});
 
   /// The theme the styles come from.
-  final ThemeData data;
+  final UnaThemeData data;
 
   /// The widget below this widget in the tree.
   final Widget child;

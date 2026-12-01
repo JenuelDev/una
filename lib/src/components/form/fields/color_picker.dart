@@ -3,11 +3,11 @@ import 'package:una/src/components/color_picker.dart';
 import 'package:una/src/components/form/field.dart';
 import 'package:una/src/components/picker.dart';
 
-/// A [ColorPickerButton] that takes part in a `UnaForm`, with a label,
+/// A [UnaColorPickerButton] that takes part in a `UnaForm`, with a label,
 /// a description and validation.
 ///
 /// ```dart
-/// ColorPickerFormField(
+/// UnaColorPickerFormField(
 ///   id: 'accent',
 ///   label: const Text('Accent colour'),
 ///   initialValue: const Color(0xFF0F766E),
@@ -16,9 +16,9 @@ import 'package:una/src/components/picker.dart';
 /// ```
 ///
 /// A failed validation moves the focus to the swatch.
-class ColorPickerFormField extends UnaFormField<Color> {
+class UnaColorPickerFormField extends UnaFormField<Color> {
   /// Creates a colour picker form field.
-  ColorPickerFormField({
+  UnaColorPickerFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -75,7 +75,7 @@ class ColorPickerFormField extends UnaFormField<Color> {
              alignment: AlignmentDirectional.centerStart,
              widthFactor: 1,
              heightFactor: 1,
-             child: ColorPickerButton(
+             child: UnaColorPickerButton(
                value: state.value ?? initialValue,
                onChanged: state.enabled ? state.didChange : null,
                enabled: state.enabled,
@@ -92,10 +92,10 @@ class ColorPickerFormField extends UnaFormField<Color> {
        );
 
   @override
-  UnaFormFieldState<ColorPickerFormField, Color> createState() =>
+  UnaFormFieldState<UnaColorPickerFormField, Color> createState() =>
       _ColorPickerFormFieldState();
 }
 
-/// The state of a [ColorPickerFormField].
+/// The state of a [UnaColorPickerFormField].
 class _ColorPickerFormFieldState
-    extends UnaFormFieldState<ColorPickerFormField, Color> {}
+    extends UnaFormFieldState<UnaColorPickerFormField, Color> {}

@@ -9,10 +9,10 @@ part of 'chart.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ChartTheme {
+mixin _$UnaChartTheme {
   bool get canMerge => true;
 
-  static ChartTheme? lerp(ChartTheme? a, ChartTheme? b, double t) {
+  static UnaChartTheme? lerp(UnaChartTheme? a, UnaChartTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$ChartTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ChartTheme(
+    return UnaChartTheme(
       palette: t < 0.5 ? a.palette : b.palette,
       gridColor: Color.lerp(a.gridColor, b.gridColor, t),
       gridWidth: lerpDouble$(a.gridWidth, b.gridWidth, t),
@@ -91,7 +91,7 @@ mixin _$ChartTheme {
     );
   }
 
-  ChartTheme copyWith({
+  UnaChartTheme copyWith({
     List<Color>? palette,
     Color? gridColor,
     double? gridWidth,
@@ -127,9 +127,9 @@ mixin _$ChartTheme {
     double? sparklineLineWidth,
     Size? sparklineSize,
   }) {
-    final _this = (this as ChartTheme);
+    final _this = (this as UnaChartTheme);
 
-    return ChartTheme(
+    return UnaChartTheme(
       palette: palette ?? _this.palette,
       gridColor: gridColor ?? _this.gridColor,
       gridWidth: gridWidth ?? _this.gridWidth,
@@ -167,8 +167,8 @@ mixin _$ChartTheme {
     );
   }
 
-  ChartTheme merge(ChartTheme? other) {
-    final _this = (this as ChartTheme);
+  UnaChartTheme merge(UnaChartTheme? other) {
+    final _this = (this as UnaChartTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -238,8 +238,8 @@ mixin _$ChartTheme {
       return false;
     }
 
-    final _this = (this as ChartTheme);
-    final _other = (other as ChartTheme);
+    final _this = (this as UnaChartTheme);
+    final _other = (other as UnaChartTheme);
 
     return _other.palette == _this.palette &&
         _other.gridColor == _this.gridColor &&
@@ -279,7 +279,7 @@ mixin _$ChartTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ChartTheme);
+    final _this = (this as UnaChartTheme);
 
     return Object.hashAll([
       runtimeType,

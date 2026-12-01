@@ -10,7 +10,7 @@ import '../../una_harness.dart';
 void main() {
   for (final formFactor in FormFactor.values) {
     group('small, $formFactor', () {
-      double smHeight(WidgetTester tester) => Theme.of(
+      double smHeight(WidgetTester tester) => UnaTheme.of(
         tester.element(find.byType(Center).first),
       ).buttonSizesTheme.sm!.height;
 
@@ -21,7 +21,7 @@ void main() {
           Center(
             child: SizedBox(
               width: 120,
-              child: NumberField(
+              child: UnaNumberField(
                 value: 36,
                 size: ControlSize.sm,
                 onChanged: (_) {},
@@ -30,7 +30,7 @@ void main() {
           ),
           formFactor: formFactor,
         );
-        final field = find.byType(NumberField);
+        final field = find.byType(UnaNumberField);
         expect(tester.getSize(field).height, smHeight(tester));
         // The value has room: its editable box is wider than a few digits.
         final text = find.byType(EditableText);
@@ -55,23 +55,23 @@ void main() {
               children: [
                 SizedBox(
                   width: 140,
-                  child: Select<int>(
+                  child: UnaSelect<int>(
                     value: 1,
                     size: ControlSize.sm,
                     onChanged: (_) {},
                     options: const [
-                      SelectOption(value: 1, label: 'One'),
-                      SelectOption(value: 2, label: 'Two'),
+                      UnaSelectOption(value: 1, label: 'One'),
+                      UnaSelectOption(value: 2, label: 'Two'),
                     ],
                   ),
                 ),
-                SegmentedControl<int>(
+                UnaSegmentedControl<int>(
                   value: 1,
                   size: ControlSize.sm,
                   onChanged: (_) {},
                   segments: const [
-                    Segment(value: 1, label: Text('A')),
-                    Segment(value: 2, label: Text('B')),
+                    UnaSegment(value: 1, label: Text('A')),
+                    UnaSegment(value: 2, label: Text('B')),
                   ],
                 ),
               ],
@@ -80,9 +80,9 @@ void main() {
           formFactor: formFactor,
         );
         final h = smHeight(tester);
-        expect(tester.getSize(find.byType(Select<int>)).height, h);
+        expect(tester.getSize(find.byType(UnaSelect<int>)).height, h);
         expect(
-          tester.getSize(find.byType(SegmentedControl<int>)).height,
+          tester.getSize(find.byType(UnaSegmentedControl<int>)).height,
           closeTo(h, 1),
         );
         expect(tester.takeException(), isNull);

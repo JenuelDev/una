@@ -4,7 +4,7 @@ Line, bar and donut charts and sparklines in the theme's chart colours, with rou
 
 ## Line chart
 
-`LineChart` draws a `ChartSeries` per line over `labels`. Each series takes the next of the scheme's `chart1`…`chart5` unless it names a `color`; the built-in schemes chart in shades of green, and `ThemeData(chartPalette:)` picks another palette. `area` fills under the line, fading to the baseline, and `ChartLegend` takes the same list. The chart needs a bounded width and is 240 high unless its parent sets a height. Hover, touch or Tab into it. The tooltip follows the pointer, and the arrow keys step from point to point.
+`UnaLineChart` draws a `UnaChartSeries` per line over `labels`. Each series takes the next of the scheme's `chart1`…`chart5` unless it names a `color`; the built-in schemes chart in shades of green, and `UnaThemeData(chartPalette:)` picks another palette. `area` fills under the line, fading to the baseline, and `UnaChartLegend` takes the same list. The chart needs a bounded width and is 240 high unless its parent sets a height. Hover, touch or Tab into it. The tooltip follows the pointer, and the arrow keys step from point to point.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -17,27 +17,27 @@ class ChartsLineExample extends StatelessWidget {
 
   static const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
   static const series = [
-    ChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-    ChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
+    UnaChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+    UnaChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
   ];
 
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 560),
-      child: const Card(
+      child: const UnaCard(
         title: Text('Visitors'),
         description: Text('January – June 2026'),
         child: UnaColumn(
           gap: GapSize.md,
           children: [
-            LineChart(
+            UnaLineChart(
               labels: months,
               series: series,
               area: true,
               semanticLabel: 'Visitors by month',
             ),
-            ChartLegend(entries: series),
+            UnaChartLegend(entries: series),
           ],
         ),
       ),
@@ -65,7 +65,7 @@ class ChartsLineStylesExample extends StatefulWidget {
 }
 
 class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
-  LineInterpolation interpolation = LineInterpolation.monotone;
+  UnaLineInterpolation interpolation = UnaLineInterpolation.monotone;
   bool dots = true;
 
   @override
@@ -81,22 +81,25 @@ class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
             runSpacing: 12,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              SegmentedControl<LineInterpolation>(
+              UnaSegmentedControl<UnaLineInterpolation>(
                 value: interpolation,
                 onChanged: (value) => setState(() => interpolation = value),
                 segments: const [
-                  Segment(
-                    value: LineInterpolation.monotone,
+                  UnaSegment(
+                    value: UnaLineInterpolation.monotone,
                     label: Text('Curve'),
                   ),
-                  Segment(
-                    value: LineInterpolation.linear,
+                  UnaSegment(
+                    value: UnaLineInterpolation.linear,
                     label: Text('Straight'),
                   ),
-                  Segment(value: LineInterpolation.step, label: Text('Step')),
+                  UnaSegment(
+                    value: UnaLineInterpolation.step,
+                    label: Text('Step'),
+                  ),
                 ],
               ),
-              Switch(
+              UnaSwitch(
                 value: dots,
                 onChanged: (value) => setState(() => dots = value),
                 label: const Text('Dots'),
@@ -105,7 +108,7 @@ class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
           ),
           SizedBox(
             height: 220,
-            child: LineChart(
+            child: UnaLineChart(
               // Response time against load.
               xValues: const [10, 20, 40, 80, 120, 160, 200],
               xFormatter: (rps) => '${rps.round()} rps',
@@ -113,11 +116,11 @@ class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
               interpolation: interpolation,
               dots: dots,
               series: const [
-                ChartSeries(
+                UnaChartSeries(
                   label: 'p50',
                   values: [42, 44, 47, 55, 68, 90, 131],
                 ),
-                ChartSeries(
+                UnaChartSeries(
                   label: 'p95',
                   values: [88, 91, 102, 130, 176, 248, 362],
                 ),
@@ -134,7 +137,7 @@ class _ChartsLineStylesExampleState extends State<ChartsLineStylesExample> {
 
 ## Bar chart
 
-`BarChart` stands the series side by side per category, the ends rounded to the style's row radius. Give it new data and every bar moves from where it was, the axis with it.
+`UnaBarChart` stands the series side by side per category, the ends rounded to the style's row radius. Give it new data and every bar moves from where it was, the axis with it.
 
 ```dart
 import 'dart:math' as math;
@@ -154,16 +157,16 @@ class ChartsBarExample extends StatefulWidget {
 class _ChartsBarExampleState extends State<ChartsBarExample> {
   static const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
   final random = math.Random(7);
-  List<ChartSeries> series = const [
-    ChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-    ChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
+  List<UnaChartSeries> series = const [
+    UnaChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+    UnaChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
   ];
 
   void shuffle() {
     setState(() {
       series = [
         for (final s in series)
-          ChartSeries(
+          UnaChartSeries(
             label: s.label,
             values: [
               for (var i = 0; i < months.length; i++)
@@ -178,10 +181,10 @@ class _ChartsBarExampleState extends State<ChartsBarExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 560),
-      child: Card(
+      child: UnaCard(
         title: const Text('Sessions'),
         description: const Text('By device, January – June'),
-        action: Button.outline(
+        action: UnaButton.outline(
           onPressed: shuffle,
           leading: const PhosphorIcon(PhosphorIconsRegular.shuffle),
           child: const Text('New data'),
@@ -189,12 +192,12 @@ class _ChartsBarExampleState extends State<ChartsBarExample> {
         child: UnaColumn(
           gap: GapSize.md,
           children: [
-            BarChart(
+            UnaBarChart(
               labels: months,
               series: series,
               semanticLabel: 'Sessions by month',
             ),
-            ChartLegend(entries: series),
+            UnaChartLegend(entries: series),
           ],
         ),
       ),
@@ -218,15 +221,15 @@ class ChartsBarStackedExample extends StatelessWidget {
 
   static const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
   static const revenue = [
-    ChartSeries(label: 'Subscriptions', values: [42, 51, 58, 66]),
-    ChartSeries(label: 'Services', values: [18, 22, 19, 27]),
-    ChartSeries(label: 'Hardware', values: [9, 12, 15, 11]),
+    UnaChartSeries(label: 'Subscriptions', values: [42, 51, 58, 66]),
+    UnaChartSeries(label: 'Services', values: [18, 22, 19, 27]),
+    UnaChartSeries(label: 'Hardware', values: [9, 12, 15, 11]),
   ];
 
   @override
   Widget build(BuildContext context) {
     final cards = [
-      Card(
+      UnaCard(
         title: const Text('Revenue'),
         description: const Text('2026, in millions'),
         child: UnaColumn(
@@ -234,7 +237,7 @@ class ChartsBarStackedExample extends StatelessWidget {
           children: [
             SizedBox(
               height: 220,
-              child: BarChart(
+              child: UnaBarChart(
                 labels: quarters,
                 series: revenue,
                 stacked: true,
@@ -242,21 +245,21 @@ class ChartsBarStackedExample extends StatelessWidget {
                 semanticLabel: 'Revenue by quarter',
               ),
             ),
-            const ChartLegend(entries: revenue),
+            const UnaChartLegend(entries: revenue),
           ],
         ),
       ),
-      const Card(
+      const UnaCard(
         title: Text('Top pages'),
         description: Text('Views this week'),
         child: SizedBox(
           height: 220,
-          child: BarChart(
+          child: UnaBarChart(
             direction: Axis.horizontal,
             showGrid: false,
             labels: ['/pricing', '/docs/install', '/blog', '/careers'],
             series: [
-              ChartSeries(label: 'Views', values: [4820, 3960, 2410, 1280]),
+              UnaChartSeries(label: 'Views', values: [4820, 3960, 2410, 1280]),
             ],
             semanticLabel: 'Views by page',
           ),
@@ -264,7 +267,7 @@ class ChartsBarStackedExample extends StatelessWidget {
       ),
     ];
     // Side by side on a desktop, one above the other on a phone.
-    final mobile = Theme.of(context).formFactor == FormFactor.mobile;
+    final mobile = UnaTheme.of(context).formFactor == FormFactor.mobile;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 760),
       child: mobile
@@ -281,7 +284,7 @@ class ChartsBarStackedExample extends StatelessWidget {
 
 ## Donut chart
 
-`DonutChart` shares out its `ChartSegment`s clockwise from the top, parted by small gaps. `center` puts a widget in the hole; `holeRatio` (0.6 by default) sizes the hole, and 0 makes a pie. The segment under the pointer comes out of the ring.
+`UnaDonutChart` shares out its `UnaChartSegment`s clockwise from the top, parted by small gaps. `center` puts a widget in the hole; `holeRatio` (0.6 by default) sizes the hole, and 0 makes a pie. The segment under the pointer comes out of the ring.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -293,23 +296,23 @@ class ChartsDonutExample extends StatelessWidget {
   const ChartsDonutExample({super.key});
 
   static const browsers = [
-    ChartSegment(label: 'Chrome', value: 275),
-    ChartSegment(label: 'Safari', value: 200),
-    ChartSegment(label: 'Firefox', value: 187),
-    ChartSegment(label: 'Edge', value: 173),
-    ChartSegment(label: 'Other', value: 90),
+    UnaChartSegment(label: 'Chrome', value: 275),
+    UnaChartSegment(label: 'Safari', value: 200),
+    UnaChartSegment(label: 'Firefox', value: 187),
+    UnaChartSegment(label: 'Edge', value: 173),
+    UnaChartSegment(label: 'Other', value: 90),
   ];
 
   static const storage = [
-    ChartSegment(label: 'Photos', value: 28),
-    ChartSegment(label: 'Apps', value: 19),
-    ChartSegment(label: 'Messages', value: 11),
-    ChartSegment(label: 'System', value: 6),
+    UnaChartSegment(label: 'Photos', value: 28),
+    UnaChartSegment(label: 'Apps', value: 19),
+    UnaChartSegment(label: 'Messages', value: 11),
+    UnaChartSegment(label: 'System', value: 6),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final total = browsers.fold<double>(0, (sum, s) => sum + s.value);
     return Wrap(
       spacing: 24,
@@ -318,7 +321,7 @@ class ChartsDonutExample extends StatelessWidget {
       children: [
         SizedBox(
           width: 280,
-          child: Card(
+          child: UnaCard(
             title: const Text('Browsers'),
             description: const Text('Visitors this month'),
             child: UnaColumn(
@@ -326,7 +329,7 @@ class ChartsDonutExample extends StatelessWidget {
               children: [
                 SizedBox(
                   height: 200,
-                  child: DonutChart(
+                  child: UnaDonutChart(
                     segments: browsers,
                     semanticLabel: 'Visitors by browser',
                     center: Column(
@@ -341,14 +344,14 @@ class ChartsDonutExample extends StatelessWidget {
                     ),
                   ),
                 ),
-                const ChartLegend(entries: browsers),
+                const UnaChartLegend(entries: browsers),
               ],
             ),
           ),
         ),
         const SizedBox(
           width: 280,
-          child: Card(
+          child: UnaCard(
             title: Text('Storage'),
             description: Text('64 GB used'),
             child: UnaColumn(
@@ -356,13 +359,13 @@ class ChartsDonutExample extends StatelessWidget {
               children: [
                 SizedBox(
                   height: 200,
-                  child: DonutChart(
+                  child: UnaDonutChart(
                     holeRatio: 0,
                     segments: storage,
                     semanticLabel: 'Storage by kind',
                   ),
                 ),
-                ChartLegend(entries: storage),
+                UnaChartLegend(entries: storage),
               ],
             ),
           ),
@@ -388,20 +391,20 @@ class ChartsSparklineExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tiles = [
-      const StatTile(
+      const UnaStatTile(
         value: Text('2,350'),
         label: Text('Visitors'),
-        trailing: Sparkline(
+        trailing: UnaSparkline(
           values: [12, 18, 15, 22, 19, 28, 31],
           semanticLabel: 'Visitors this week',
         ),
       ),
-      StatTile(
+      UnaStatTile(
         value: const Text('38%'),
         label: const Text('Bounce rate'),
-        trailing: Sparkline(
+        trailing: UnaSparkline(
           values: const [46, 44, 45, 41, 42, 39, 38],
           color: theme.colorScheme.success,
           semanticLabel: 'Bounce rate this week',

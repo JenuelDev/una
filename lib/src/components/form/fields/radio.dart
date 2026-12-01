@@ -6,9 +6,9 @@ import 'package:una/src/theme/theme.dart';
 
 /// A [UnaRadioGroup] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
-class RadioGroupFormField<T> extends UnaFormField<T> {
+class UnaRadioGroupFormField<T> extends UnaFormField<T> {
   /// Creates a radio group form field.
-  RadioGroupFormField({
+  UnaRadioGroupFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -55,7 +55,8 @@ class RadioGroupFormField<T> extends UnaFormField<T> {
        ),
        super(
          decorationBuilder: (context) =>
-             Theme.of(context).radioTheme.decoration ?? const UnaDecoration(),
+             UnaTheme.of(context).radioTheme.decoration ??
+             const UnaDecoration(),
          builder: (state) {
            state as _RadioGroupFormFieldState<T>;
            return UnaRadioGroup<T>(
@@ -78,13 +79,13 @@ class RadioGroupFormField<T> extends UnaFormField<T> {
        );
 
   @override
-  UnaFormFieldState<RadioGroupFormField<T>, T> createState() =>
+  UnaFormFieldState<UnaRadioGroupFormField<T>, T> createState() =>
       _RadioGroupFormFieldState<T>();
 }
 
-/// The state of a [RadioGroupFormField].
+/// The state of a [UnaRadioGroupFormField].
 class _RadioGroupFormFieldState<T>
-    extends UnaFormFieldState<RadioGroupFormField<T>, T> {
+    extends UnaFormFieldState<UnaRadioGroupFormField<T>, T> {
   int _generation = 0;
 
   @override

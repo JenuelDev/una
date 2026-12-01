@@ -13,13 +13,13 @@ import '../../una_harness.dart';
 
 const _labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 const _series = [
-  ChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-  ChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
+  UnaChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+  UnaChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
 ];
 const _segments = [
-  ChartSegment(label: 'Chrome', value: 275),
-  ChartSegment(label: 'Safari', value: 200),
-  ChartSegment(label: 'Firefox', value: 125),
+  UnaChartSegment(label: 'Chrome', value: 275),
+  UnaChartSegment(label: 'Safari', value: 200),
+  UnaChartSegment(label: 'Firefox', value: 125),
 ];
 
 Widget _sized(Widget chart, {double width = 600, double? height = 300}) {
@@ -101,7 +101,7 @@ void main() {
         Offset(150, 90),
         Offset(200, 10),
       ];
-      final path = chartLinePath(points, LineInterpolation.monotone);
+      final path = chartLinePath(points, UnaLineInterpolation.monotone);
       final bounds = path.getBounds();
       // The control points of the cubics stay inside the data's own box,
       // so the curve does too.
@@ -116,10 +116,10 @@ void main() {
     });
   });
 
-  group('ChartTheme', () {
+  group('UnaChartTheme', () {
     test('draws with the scheme', () {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
+        final theme = UnaThemeData(brightness: brightness);
         final chart = theme.chartTheme;
         expect(chart.gridColor, theme.colorScheme.border);
         expect(chart.palette, isNull);
@@ -130,16 +130,16 @@ void main() {
     });
 
     test('square styles draw square bars', () {
-      expect(ThemeData(style: StyleTokens.sharp).chartTheme.barRadius, 0);
+      expect(UnaThemeData(style: StyleTokens.sharp).chartTheme.barRadius, 0);
       expect(
-        ThemeData(style: StyleTokens.fluid).chartTheme.barRadius,
+        UnaThemeData(style: StyleTokens.fluid).chartTheme.barRadius,
         greaterThan(0),
       );
     });
 
     test('two builds of a theme are equal, palette and all', () {
-      expect(ThemeData().chartTheme, ThemeData().chartTheme);
-      ChartTheme build() => ChartTheme(
+      expect(UnaThemeData().chartTheme, UnaThemeData().chartTheme);
+      UnaChartTheme build() => UnaChartTheme(
         palette: [
           for (final c in [0xff112233]) Color(c),
         ],
@@ -147,16 +147,16 @@ void main() {
       expect(build(), build());
       expect(build().hashCode, build().hashCode);
       expect(
-        ThemeData(chartTheme: build()),
-        ThemeData(chartTheme: build()),
+        UnaThemeData(chartTheme: build()),
+        UnaThemeData(chartTheme: build()),
       );
     });
 
     test('a palette colours the series in order', () {
       const red = Color(0xffff0000);
       const blue = Color(0xff0000ff);
-      final theme = ThemeData(
-        chartTheme: const ChartTheme(palette: [red, blue]),
+      final theme = UnaThemeData(
+        chartTheme: const UnaChartTheme(palette: [red, blue]),
       );
       expect(chartColor(theme, _series[0], 0), red);
       expect(chartColor(theme, _series[1], 1), blue);
@@ -164,14 +164,14 @@ void main() {
       expect(
         chartColor(
           theme,
-          const ChartSeries(label: 'x', values: [], color: blue),
+          const UnaChartSeries(label: 'x', values: [], color: blue),
           0,
         ),
         blue,
       );
       expect(
-        chartColor(ThemeData(), _series[1], 1),
-        ThemeData().colorScheme.chart2,
+        chartColor(UnaThemeData(), _series[1], 1),
+        UnaThemeData().colorScheme.chart2,
       );
     });
   });
@@ -186,31 +186,34 @@ void main() {
           alignment: Alignment.topLeft,
           child: SizedBox(
             width: 420,
-            child: LineChart(labels: _labels, series: _series),
+            child: UnaLineChart(labels: _labels, series: _series),
           ),
         ),
       );
-      expect(tester.getSize(find.byType(LineChart)), const Size(420, 240));
+      expect(tester.getSize(find.byType(UnaLineChart)), const Size(420, 240));
     });
 
     testWidgets('fills a bounded height', (tester) async {
       await pumpUna(
         tester,
-        _sized(const BarChart(labels: _labels, series: _series), height: 180),
+        _sized(
+          const UnaBarChart(labels: _labels, series: _series),
+          height: 180,
+        ),
       );
-      expect(tester.getSize(find.byType(BarChart)), const Size(600, 180));
+      expect(tester.getSize(find.byType(UnaBarChart)), const Size(600, 180));
     });
 
     testWidgets('a donut is square', (tester) async {
       await pumpUna(
         tester,
-        _sized(const DonutChart(segments: _segments), height: 200),
+        _sized(const UnaDonutChart(segments: _segments), height: 200),
       );
       expect(
         tester.getSize(
           find
               .descendant(
-                of: find.byType(DonutChart),
+                of: find.byType(UnaDonutChart),
                 matching: find.byType(SizedBox),
               )
               .first,
@@ -227,14 +230,14 @@ void main() {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Sparkline(values: [1, 3, 2, 5]),
+              UnaSparkline(values: [1, 3, 2, 5]),
             ],
           ),
         ),
       );
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       expect(
-        tester.getSize(find.byType(Sparkline)),
+        tester.getSize(find.byType(UnaSparkline)),
         theme.chartTheme.sparklineSize,
       );
     });
@@ -250,15 +253,19 @@ void main() {
                 width: width,
                 child: const Column(
                   children: [
-                    LineChart(labels: _labels, series: _series, area: true),
-                    BarChart(labels: _labels, series: _series, stacked: true),
-                    BarChart(
+                    UnaLineChart(labels: _labels, series: _series, area: true),
+                    UnaBarChart(
+                      labels: _labels,
+                      series: _series,
+                      stacked: true,
+                    ),
+                    UnaBarChart(
                       labels: _labels,
                       series: _series,
                       direction: Axis.horizontal,
                     ),
-                    DonutChart(segments: _segments, center: Text('600')),
-                    ChartLegend(entries: _series),
+                    UnaDonutChart(segments: _segments, center: Text('600')),
+                    UnaChartLegend(entries: _series),
                   ],
                 ),
               ),
@@ -275,14 +282,14 @@ void main() {
           children: [
             SizedBox(
               width: 300,
-              child: LineChart(labels: [], series: []),
+              child: UnaLineChart(labels: [], series: []),
             ),
             SizedBox(
               width: 300,
-              child: BarChart(labels: [], series: []),
+              child: UnaBarChart(labels: [], series: []),
             ),
-            SizedBox(width: 120, child: DonutChart(segments: [])),
-            Sparkline(values: []),
+            SizedBox(width: 120, child: UnaDonutChart(segments: [])),
+            UnaSparkline(values: []),
           ],
         ),
       );
@@ -294,12 +301,12 @@ void main() {
     testWidgets('follows the pointer from point to point', (tester) async {
       await pumpUna(
         tester,
-        _sized(const LineChart(labels: _labels, series: _series)),
+        _sized(const UnaLineChart(labels: _labels, series: _series)),
       );
       await _settleChart(tester);
       expect(find.text('305'), findsNothing);
 
-      final rect = tester.getRect(find.byType(LineChart));
+      final rect = tester.getRect(find.byType(UnaLineChart));
       final mouse = await _mouse(tester);
       // The second of six points, along a plot that starts after the
       // y labels.
@@ -323,7 +330,7 @@ void main() {
       await pumpUna(
         tester,
         _sized(
-          BarChart(
+          UnaBarChart(
             labels: _labels,
             series: _series,
             valueFormatter: (v) => '\$${v.round()}',
@@ -331,7 +338,7 @@ void main() {
         ),
       );
       await _settleChart(tester);
-      final rect = tester.getRect(find.byType(BarChart));
+      final rect = tester.getRect(find.byType(UnaBarChart));
       final mouse = await _mouse(tester);
       await mouse.moveTo(Offset(rect.right - 10, rect.center.dy));
       await tester.pump();
@@ -344,13 +351,13 @@ void main() {
         tester,
         Column(
           children: [
-            _sized(const BarChart(labels: _labels, series: _series)),
+            _sized(const UnaBarChart(labels: _labels, series: _series)),
             const SizedBox(width: 50, height: 50),
           ],
         ),
       );
       await _settleChart(tester);
-      final rect = tester.getRect(find.byType(BarChart));
+      final rect = tester.getRect(find.byType(UnaBarChart));
       await tester.tapAt(Offset(rect.right - 10, rect.center.dy));
       await tester.pump();
       expect(find.text('214'), findsOneWidget);
@@ -364,10 +371,14 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        _sized(const DonutChart(segments: _segments), width: 300, height: 300),
+        _sized(
+          const UnaDonutChart(segments: _segments),
+          width: 300,
+          height: 300,
+        ),
       );
       await _settleChart(tester);
-      final rect = tester.getRect(find.byType(DonutChart));
+      final rect = tester.getRect(find.byType(UnaDonutChart));
       final side = math.min(rect.width, rect.height);
       final mouse = await _mouse(tester);
       // Chrome is the first 46% of the ring, clockwise from the top: a
@@ -399,7 +410,7 @@ void main() {
     testWidgets('Tab shows the first point; the arrows step', (tester) async {
       await pumpUna(
         tester,
-        _sized(const LineChart(labels: _labels, series: _series)),
+        _sized(const UnaLineChart(labels: _labels, series: _series)),
       );
       await _settleChart(tester);
       await focusChart(tester);
@@ -428,7 +439,7 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        _sized(const BarChart(labels: _labels, series: _series)),
+        _sized(const UnaBarChart(labels: _labels, series: _series)),
         textDirection: TextDirection.rtl,
       );
       await _settleChart(tester);
@@ -446,7 +457,7 @@ void main() {
       await pumpUna(
         tester,
         _sized(
-          const BarChart(
+          const UnaBarChart(
             labels: _labels,
             series: _series,
             direction: Axis.horizontal,
@@ -479,7 +490,7 @@ void main() {
             }
             return KeyEventResult.ignored;
           },
-          child: _sized(const LineChart(labels: _labels, series: _series)),
+          child: _sized(const UnaLineChart(labels: _labels, series: _series)),
         ),
       );
       await focusChart(tester);
@@ -496,7 +507,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpUna(
         tester,
-        _sized(const LineChart(labels: _labels, series: _series)),
+        _sized(const UnaLineChart(labels: _labels, series: _series)),
       );
       final node = tester.getSemantics(find.bySemanticsLabel('Line chart'));
       expect(node.label, 'Line chart');
@@ -525,7 +536,7 @@ void main() {
       await pumpUna(
         tester,
         _sized(
-          const DonutChart(segments: _segments, semanticLabel: 'Browsers'),
+          const UnaDonutChart(segments: _segments, semanticLabel: 'Browsers'),
           height: 200,
         ),
       );
@@ -540,7 +551,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Sparkline(values: [12, 18, 31], semanticLabel: 'Visitors'),
+          child: UnaSparkline(values: [12, 18, 31], semanticLabel: 'Visitors'),
         ),
       );
       final node = tester.getSemantics(find.bySemanticsLabel('Visitors'));
@@ -562,10 +573,10 @@ void main() {
             const Column(
               children: [
                 Expanded(
-                  child: LineChart(labels: _labels, series: _series),
+                  child: UnaLineChart(labels: _labels, series: _series),
                 ),
                 Expanded(
-                  child: BarChart(labels: _labels, series: _series),
+                  child: UnaBarChart(labels: _labels, series: _series),
                 ),
               ],
             ),
@@ -598,7 +609,7 @@ void main() {
     testWidgets('values grow from the baseline and settle', (tester) async {
       await pumpUna(
         tester,
-        _sized(const BarChart(labels: _labels, series: _series)),
+        _sized(const UnaBarChart(labels: _labels, series: _series)),
         // pumpUna settles for 500 ms; start the clock again.
       );
       // A new chart: rebuild with another key.
@@ -606,7 +617,7 @@ void main() {
         UnaApp(
           formFactor: FormFactor.desktop,
           home: _sized(
-            const BarChart(
+            const UnaBarChart(
               key: Key('again'),
               labels: _labels,
               series: _series,
@@ -627,9 +638,9 @@ void main() {
       Widget chart(List<double> values) => UnaApp(
         formFactor: FormFactor.desktop,
         home: _sized(
-          LineChart(
+          UnaLineChart(
             labels: _labels,
-            series: [ChartSeries(label: 'A', values: values)],
+            series: [UnaChartSeries(label: 'A', values: values)],
           ),
         ),
       );
@@ -659,10 +670,10 @@ void main() {
               const Column(
                 children: [
                   Expanded(
-                    child: LineChart(labels: _labels, series: _series),
+                    child: UnaLineChart(labels: _labels, series: _series),
                   ),
-                  Expanded(child: DonutChart(segments: _segments)),
-                  Sparkline(values: [1, 2, 3]),
+                  Expanded(child: UnaDonutChart(segments: _segments)),
+                  UnaSparkline(values: [1, 2, 3]),
                 ],
               ),
             ),
@@ -678,11 +689,11 @@ void main() {
     testWidgets('the first category is on the right', (tester) async {
       await pumpUna(
         tester,
-        _sized(const BarChart(labels: _labels, series: _series)),
+        _sized(const UnaBarChart(labels: _labels, series: _series)),
         textDirection: TextDirection.rtl,
       );
       await _settleChart(tester);
-      final rect = tester.getRect(find.byType(BarChart));
+      final rect = tester.getRect(find.byType(UnaBarChart));
       final mouse = await _mouse(tester);
       // The value labels are on the right now, so a little way in.
       await mouse.moveTo(Offset(rect.right - 60, rect.center.dy));
@@ -750,7 +761,7 @@ void main() {
       await tester.pumpWidget(
         const UnaApp(
           home: Row(
-            children: [LineChart(labels: _labels, series: _series)],
+            children: [UnaLineChart(labels: _labels, series: _series)],
           ),
         ),
       );
@@ -761,7 +772,10 @@ void main() {
   });
 
   testWidgets('the legend names every entry', (tester) async {
-    await pumpUna(tester, const Center(child: ChartLegend(entries: _series)));
+    await pumpUna(
+      tester,
+      const Center(child: UnaChartLegend(entries: _series)),
+    );
     expect(find.text('Desktop'), findsOneWidget);
     expect(find.text('Mobile'), findsOneWidget);
   });

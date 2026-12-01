@@ -7,7 +7,7 @@ import 'package:flutter/widgets.dart';
 /// held still by reduced motion breathes).
 typedef SpinnerFrame = ({Duration time, double opacity});
 
-/// The painter of a `Spinner` variant other than the ring: one colour, a
+/// The painter of a `UnaSpinner` variant other than the ring: one colour, a
 /// square box, everything drawn from [frame] at paint time so the painter
 /// follows its clock without being rebuilt.
 ///
@@ -25,7 +25,7 @@ abstract class SpinnerPainter extends CustomPainter {
   /// The frame to paint now.
   final SpinnerFrame Function() frame;
 
-  /// One cycle of this variant: what a `Spinner`'s `duration` replaces.
+  /// One cycle of this variant: what a `UnaSpinner`'s `duration` replaces.
   Duration get cycle;
 
   /// The moment a spinner held still by reduced motion shows.

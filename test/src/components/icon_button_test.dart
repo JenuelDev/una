@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide ButtonTheme, IconButton, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -14,7 +14,7 @@ import '../../fixture_styles.dart';
 
 void main() {
   // Helper method to create a test widget wrapped in UnaApp and Scaffold
-  Widget createTestWidget(Widget child, {ThemeData? theme}) {
+  Widget createTestWidget(Widget child, {UnaThemeData? theme}) {
     return UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
       theme: theme,
@@ -23,13 +23,13 @@ void main() {
   }
 
   // The `.cn-button-size-icon*` values quoted below are shadcn's nova.
-  final nova = ThemeData(style: StyleTokens.crisp);
+  final nova = UnaThemeData(style: StyleTokens.crisp);
 
-  group('IconButton', () {
-    testWidgets('IconButton matches goldens', (tester) async {
+  group('UnaIconButton', () {
+    testWidgets('UnaIconButton matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton(
+          const UnaIconButton(
             onPressed: _noop,
             icon: Icon(Icons.add),
           ),
@@ -37,15 +37,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(IconButton),
+        find.byType(UnaIconButton),
         matchesGoldenFile('goldens/icon_button.png'),
       );
     });
 
-    testWidgets('IconButton.destructive matches goldens', (tester) async {
+    testWidgets('UnaIconButton.destructive matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton.destructive(
+          const UnaIconButton.destructive(
             onPressed: _noop,
             icon: Icon(Icons.add),
           ),
@@ -53,15 +53,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(IconButton),
+        find.byType(UnaIconButton),
         matchesGoldenFile('goldens/icon_button_destructive.png'),
       );
     });
 
-    testWidgets('IconButton.outline matches goldens', (tester) async {
+    testWidgets('UnaIconButton.outline matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton.outline(
+          const UnaIconButton.outline(
             onPressed: _noop,
             icon: Icon(Icons.add),
           ),
@@ -69,14 +69,14 @@ void main() {
       );
 
       await expectLater(
-        find.byType(IconButton),
+        find.byType(UnaIconButton),
         matchesGoldenFile('goldens/icon_button_outline.png'),
       );
     });
-    testWidgets('IconButton.secondary matches goldens', (tester) async {
+    testWidgets('UnaIconButton.secondary matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton.secondary(
+          const UnaIconButton.secondary(
             onPressed: _noop,
             icon: Icon(Icons.add),
           ),
@@ -84,15 +84,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(IconButton),
+        find.byType(UnaIconButton),
         matchesGoldenFile('goldens/icon_button_secondary.png'),
       );
     });
 
-    testWidgets('IconButton.ghost matches goldens', (tester) async {
+    testWidgets('UnaIconButton.ghost matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton.ghost(
+          const UnaIconButton.ghost(
             onPressed: _noop,
             icon: Icon(Icons.add),
           ),
@@ -100,7 +100,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(IconButton),
+        find.byType(UnaIconButton),
         matchesGoldenFile('goldens/icon_button_ghost.png'),
       );
     });
@@ -109,9 +109,9 @@ void main() {
       const customIconSize = 10.0;
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton(
+          const UnaIconButton(
             icon: Icon(Icons.add),
-            style: ButtonTheme(iconSize: customIconSize),
+            style: UnaButtonTheme(iconSize: customIconSize),
           ),
         ),
       );
@@ -127,7 +127,7 @@ void main() {
       // size the IconTheme fallback used to render every icon at 24.
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton(icon: Icon(Icons.add)),
+          const UnaIconButton(icon: Icon(Icons.add)),
           theme: nova,
         ),
       );
@@ -135,7 +135,7 @@ void main() {
       expect(tester.getSize(find.byType(Icon)), const Size.square(16));
       // nova's `.cn-button-size-icon` is `size-8`.
       expect(
-        tester.getSize(find.byType(IconButton)),
+        tester.getSize(find.byType(UnaIconButton)),
         const Size.square(32),
       );
     });
@@ -144,7 +144,7 @@ void main() {
       // The reference's `:not([class*='size-'])`.
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton(icon: Icon(Icons.add, size: 20)),
+          const UnaIconButton(icon: Icon(Icons.add, size: 20)),
         ),
       );
 
@@ -157,9 +157,9 @@ void main() {
       // independently of text buttons at the same step.
       await tester.pumpWidget(
         createTestWidget(
-          const IconButton(
+          const UnaIconButton(
             icon: Icon(Icons.add),
-            size: ButtonSize.sm,
+            size: UnaButtonSize.sm,
           ),
           theme: nova,
         ),
@@ -167,7 +167,7 @@ void main() {
 
       expect(tester.getSize(find.byType(Icon)), const Size.square(16));
       expect(
-        tester.getSize(find.byType(IconButton)),
+        tester.getSize(find.byType(UnaIconButton)),
         const Size.square(28),
       );
     });
@@ -179,21 +179,21 @@ void main() {
           const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              IconButton(onPressed: _noop, icon: Icon(Icons.add)),
-              IconButton(
+              UnaIconButton(onPressed: _noop, icon: Icon(Icons.add)),
+              UnaIconButton(
                 onPressed: _noop,
-                size: ButtonSize.lg,
+                size: UnaButtonSize.lg,
                 icon: Icon(Icons.add),
               ),
             ],
           ),
-          theme: ThemeData(
+          theme: UnaThemeData(
             style: StyleTokens.crisp,
-            primaryButtonTheme: const ButtonTheme(size: ButtonSize.sm),
+            primaryButtonTheme: const UnaButtonTheme(size: UnaButtonSize.sm),
           ),
         ),
       );
-      final buttons = find.byType(IconButton);
+      final buttons = find.byType(UnaIconButton);
       // nova's `.cn-button-size-icon-sm` is `size-7`, `icon-lg` `size-9`.
       expect(tester.getSize(buttons.first), const Size.square(28));
       expect(tester.getSize(buttons.last), const Size.square(36));
@@ -220,7 +220,7 @@ void main() {
 
     test('text buttons', () {
       for (final entry in expected.entries) {
-        final sizes = ThemeData(
+        final sizes = UnaThemeData(
           brightness: Brightness.light,
           colorScheme: const IrisColorScheme.light(),
           style: entry.key,
@@ -246,7 +246,7 @@ void main() {
       };
 
       for (final entry in iconExpected.entries) {
-        final sizes = ThemeData(
+        final sizes = UnaThemeData(
           brightness: Brightness.light,
           colorScheme: const IrisColorScheme.light(),
           style: entry.key,
@@ -267,7 +267,7 @@ void main() {
     test('the spacing unit scales them', () {
       // `size-4` is `calc(var(--spacing) * 4)`, so a wider unit widens the
       // glyph with everything else.
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         brightness: Brightness.light,
         colorScheme: const IrisColorScheme.light(),
         style: StyleTokens.crisp,

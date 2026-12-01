@@ -2,11 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/form/field.dart';
 import 'package:una/src/components/rating.dart';
 
-/// A [Rating] that takes part in a `UnaForm`, with a label, a
+/// A [UnaRating] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
 ///
 /// ```dart
-/// RatingFormField(
+/// UnaRatingFormField(
 ///   id: 'stars',
 ///   label: const Text('How was your stay?'),
 ///   validator: (stars) => stars == 0 ? 'Give it a rating' : null,
@@ -14,9 +14,9 @@ import 'package:una/src/components/rating.dart';
 /// ```
 ///
 /// A failed validation moves the focus to the stars.
-class RatingFormField extends UnaFormField<double> {
+class UnaRatingFormField extends UnaFormField<double> {
   /// Creates a rating form field.
-  RatingFormField({
+  UnaRatingFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -71,7 +71,7 @@ class RatingFormField extends UnaFormField<double> {
              alignment: AlignmentDirectional.centerStart,
              widthFactor: 1,
              heightFactor: 1,
-             child: Rating(
+             child: UnaRating(
                value: state.value ?? 0,
                onChanged: state.enabled ? state.didChange : null,
                focusNode: state.focusNode,
@@ -88,10 +88,10 @@ class RatingFormField extends UnaFormField<double> {
        );
 
   @override
-  UnaFormFieldState<RatingFormField, double> createState() =>
+  UnaFormFieldState<UnaRatingFormField, double> createState() =>
       _RatingFormFieldState();
 }
 
-/// The state of a [RatingFormField].
+/// The state of a [UnaRatingFormField].
 class _RatingFormFieldState
-    extends UnaFormFieldState<RatingFormField, double> {}
+    extends UnaFormFieldState<UnaRatingFormField, double> {}

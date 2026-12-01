@@ -3,26 +3,26 @@ import 'package:una/src/components/chip.dart';
 import 'package:una/src/components/chip_group.dart';
 import 'package:una/src/components/form/field.dart';
 
-/// A [ChipGroup] that takes part in a `UnaForm`, with a label, a
+/// A [UnaChipGroup] that takes part in a `UnaForm`, with a label, a
 /// description and validation. Its value is the chosen value, or null. For
-/// a set of values, use [ChipGroupMultipleFormField].
+/// a set of values, use [UnaChipGroupMultipleFormField].
 ///
 /// ```dart
-/// ChipGroupFormField<String>(
+/// UnaChipGroupFormField<String>(
 ///   id: 'level',
 ///   label: const Text('Level'),
 ///   items: const [
-///     ChipGroupItem(value: 'junior', label: Text('Junior')),
-///     ChipGroupItem(value: 'senior', label: Text('Senior')),
+///     UnaChipGroupItem(value: 'junior', label: Text('Junior')),
+///     UnaChipGroupItem(value: 'senior', label: Text('Senior')),
 ///   ],
 ///   validator: (level) => level == null ? 'Pick a level' : null,
 /// )
 /// ```
 ///
 /// A failed validation moves the focus to the group's first chip.
-class ChipGroupFormField<T> extends UnaFormField<T> {
+class UnaChipGroupFormField<T> extends UnaFormField<T> {
   /// Creates a chip group form field that holds one value.
-  ChipGroupFormField({
+  UnaChipGroupFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -41,7 +41,7 @@ class ChipGroupFormField<T> extends UnaFormField<T> {
     super.onChanged,
 
     /// The chips, in order.
-    required List<ChipGroupItem<T>> items,
+    required List<UnaChipGroupItem<T>> items,
 
     /// Whether the chosen chip can be unchosen.
     bool allowDeselection = true,
@@ -54,7 +54,7 @@ class ChipGroupFormField<T> extends UnaFormField<T> {
     bool? showCheckmark,
 
     /// How the chips are outlined.
-    ChipVariant variant = ChipVariant.outline,
+    UnaChipVariant variant = UnaChipVariant.outline,
 
     /// How the chips of a row are placed in a group that wraps.
     WrapAlignment alignment = WrapAlignment.start,
@@ -64,7 +64,7 @@ class ChipGroupFormField<T> extends UnaFormField<T> {
   }) : super(
          builder: (field) {
            final state = field as _ChipGroupFormFieldState<T>;
-           return ChipGroup<T>(
+           return UnaChipGroup<T>(
              items: items,
              value: state.value,
              onChanged: state.enabled ? state.didChange : null,
@@ -79,35 +79,35 @@ class ChipGroupFormField<T> extends UnaFormField<T> {
        );
 
   @override
-  UnaFormFieldState<ChipGroupFormField<T>, T> createState() =>
+  UnaFormFieldState<UnaChipGroupFormField<T>, T> createState() =>
       _ChipGroupFormFieldState<T>();
 }
 
-/// The state of a [ChipGroupFormField].
+/// The state of a [UnaChipGroupFormField].
 class _ChipGroupFormFieldState<T>
-    extends UnaFormFieldState<ChipGroupFormField<T>, T> {}
+    extends UnaFormFieldState<UnaChipGroupFormField<T>, T> {}
 
-/// A [ChipGroup.multiple] that takes part in a `UnaForm`, with a
+/// A [UnaChipGroup.multiple] that takes part in a `UnaForm`, with a
 /// label, a description and validation. Its value is the set of chosen
 /// values.
 ///
 /// ```dart
-/// ChipGroupMultipleFormField<String>(
+/// UnaChipGroupMultipleFormField<String>(
 ///   id: 'interests',
 ///   label: const Text('Interests'),
 ///   items: const [
-///     ChipGroupItem(value: 'design', label: Text('Design')),
-///     ChipGroupItem(value: 'data', label: Text('Data')),
-///     ChipGroupItem(value: 'mobile', label: Text('Mobile')),
+///     UnaChipGroupItem(value: 'design', label: Text('Design')),
+///     UnaChipGroupItem(value: 'data', label: Text('Data')),
+///     UnaChipGroupItem(value: 'mobile', label: Text('Mobile')),
 ///   ],
 ///   validator: (chosen) => chosen.isEmpty ? 'Pick at least one' : null,
 /// )
 /// ```
 ///
 /// A failed validation moves the focus to the group's first chip.
-class ChipGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
+class UnaChipGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
   /// Creates a chip group form field that holds a set of values.
-  ChipGroupMultipleFormField({
+  UnaChipGroupMultipleFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -123,7 +123,7 @@ class ChipGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
     super.restorationId,
 
     /// The chips, in order.
-    required List<ChipGroupItem<T>> items,
+    required List<UnaChipGroupItem<T>> items,
 
     /// The values chosen at first. Defaults to none.
     Set<T> initialValue = const {},
@@ -146,7 +146,7 @@ class ChipGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
     bool? showCheckmark,
 
     /// How the chips are outlined.
-    ChipVariant variant = ChipVariant.outline,
+    UnaChipVariant variant = UnaChipVariant.outline,
 
     /// How the chips of a row are placed in a group that wraps.
     WrapAlignment alignment = WrapAlignment.start,
@@ -163,7 +163,7 @@ class ChipGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
              : (values) => onChanged(values ?? const {}),
          builder: (field) {
            final state = field as _ChipGroupMultipleFormFieldState<T>;
-           return ChipGroup<T>.multiple(
+           return UnaChipGroup<T>.multiple(
              items: items,
              values: state.value ?? <T>{},
              onValuesChanged: state.enabled ? state.didChange : null,
@@ -178,10 +178,10 @@ class ChipGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
        );
 
   @override
-  UnaFormFieldState<ChipGroupMultipleFormField<T>, Set<T>> createState() =>
+  UnaFormFieldState<UnaChipGroupMultipleFormField<T>, Set<T>> createState() =>
       _ChipGroupMultipleFormFieldState<T>();
 }
 
-/// The state of a [ChipGroupMultipleFormField].
+/// The state of a [UnaChipGroupMultipleFormField].
 class _ChipGroupMultipleFormFieldState<T>
-    extends UnaFormFieldState<ChipGroupMultipleFormField<T>, Set<T>> {}
+    extends UnaFormFieldState<UnaChipGroupMultipleFormField<T>, Set<T>> {}

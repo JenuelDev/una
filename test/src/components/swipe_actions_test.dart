@@ -19,11 +19,11 @@ void main() {
 
   setUp(() => log = []);
 
-  SwipeAction action(
+  UnaSwipeAction action(
     String label, {
     bool destructive = false,
     FutureOr<bool> Function()? onPressed,
-  }) => SwipeAction(
+  }) => UnaSwipeAction(
     icon: const SizedBox(width: 20, height: 20),
     label: label,
     destructive: destructive,
@@ -36,8 +36,8 @@ void main() {
   );
 
   Widget row({
-    List<SwipeAction>? leading,
-    List<SwipeAction>? trailing,
+    List<UnaSwipeAction>? leading,
+    List<UnaSwipeAction>? trailing,
     bool fullSwipe = true,
     bool enabled = true,
     bool contextMenu = true,
@@ -45,7 +45,7 @@ void main() {
     VoidCallback? onTap,
     Key key = const Key('row'),
     String title = 'Message',
-  }) => SwipeActions(
+  }) => UnaSwipeActions(
     key: key,
     leading: leading ?? [action('Pin')],
     trailing:
@@ -56,7 +56,7 @@ void main() {
     onOpened: () => log.add('opened'),
     onClosed: () => log.add('closed'),
     onRemoved: onRemoved,
-    child: ListTile(
+    child: UnaListTile(
       title: Text(title),
       onTap: onTap ?? () => log.add('tap'),
     ),
@@ -123,7 +123,7 @@ void main() {
     return calls;
   }
 
-  group('SwipeActions at rest', () {
+  group('UnaSwipeActions at rest', () {
     testWidgets('builds no actions, clips nothing and schedules nothing', (
       tester,
     ) async {
@@ -162,7 +162,7 @@ void main() {
     });
   });
 
-  group('SwipeActions touch', () {
+  group('UnaSwipeActions touch', () {
     testWidgets('the row follows the finger and uncovers the trailing '
         'actions', (tester) async {
       await pumpUna(tester, host(row()));
@@ -276,7 +276,7 @@ void main() {
     });
   });
 
-  group('SwipeActions full swipe', () {
+  group('UnaSwipeActions full swipe', () {
     testWidgets('past the threshold the first action spreads, with a '
         'haptic, and runs on release', (tester) async {
       final calls = hapticCalls(tester);
@@ -318,7 +318,7 @@ void main() {
     });
   });
 
-  group('SwipeActions removal', () {
+  group('UnaSwipeActions removal', () {
     testWidgets('an action that returns true slides the row out, closes '
         'the gap, then reports', (tester) async {
       var removed = 0;
@@ -388,7 +388,7 @@ void main() {
             onRemoved: () => removed++,
           ),
         ),
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
       );
       await swipe(tester, -80);
       await tester.tap(find.text('Delete'));
@@ -412,10 +412,10 @@ void main() {
                   final message = messages[index];
                   // No key: the State of the removed row is given the next
                   // one's widget.
-                  return SwipeActions(
+                  return UnaSwipeActions(
                     trailing: [action('Delete', onPressed: () => true)],
                     onRemoved: () => setState(() => messages.remove(message)),
-                    child: ListTile(title: Text(message)),
+                    child: UnaListTile(title: Text(message)),
                   );
                 },
               ),
@@ -427,7 +427,7 @@ void main() {
       await tester.tap(find.text('Delete'));
       await tester.pumpAndSettle();
       expect(messages, ['M1', 'M2']);
-      final first = find.byType(SwipeActions, skipOffstage: false).first;
+      final first = find.byType(UnaSwipeActions, skipOffstage: false).first;
       expect(tester.getSize(first).height, greaterThan(0));
       expect(find.text('M1'), findsOneWidget);
       expect(
@@ -441,7 +441,7 @@ void main() {
     });
   });
 
-  group('SwipeActions and other gestures', () {
+  group('UnaSwipeActions and other gestures', () {
     testWidgets('a vertical drag scrolls the list and moves no row', (
       tester,
     ) async {
@@ -518,7 +518,7 @@ void main() {
           tester,
           Builder(
             builder: (context) => Center(
-              child: Button(
+              child: UnaButton(
                 onPressed: () => Navigator.of(context).push(
                   UnaPageRoute<void>(
                     builder: (context) => Directionality(
@@ -587,7 +587,7 @@ void main() {
     });
   });
 
-  group('SwipeActions right to left', () {
+  group('UnaSwipeActions right to left', () {
     testWidgets('leading is the start side: uncovered by a swipe to the '
         'left', (tester) async {
       await pumpUna(
@@ -610,7 +610,7 @@ void main() {
     });
   });
 
-  group('SwipeActions mouse and keyboard', () {
+  group('UnaSwipeActions mouse and keyboard', () {
     testWidgets('a mouse drag moves the row', (tester) async {
       await pumpUna(tester, host(row()));
       await swipe(tester, -120, kind: PointerDeviceKind.mouse, release: false);
@@ -632,9 +632,9 @@ void main() {
       expect(taps, 1);
     });
 
-    testWidgets('inside a SelectionArea a mouse drag moves the row and '
+    testWidgets('inside a UnaSelectionArea a mouse drag moves the row and '
         'selects nothing', (tester) async {
-      await pumpUna(tester, SelectionArea(child: host(row())));
+      await pumpUna(tester, UnaSelectionArea(child: host(row())));
       await swipe(tester, -120, kind: PointerDeviceKind.mouse, release: false);
       expect(shiftOf(tester), lessThan(-50));
     });
@@ -741,7 +741,7 @@ void main() {
     });
   });
 
-  group('SwipeActions semantics', () {
+  group('UnaSwipeActions semantics', () {
     testWidgets('every action is a custom action of the row', (tester) async {
       final handle = tester.ensureSemantics();
       await pumpUna(tester, host(row()));
@@ -765,11 +765,11 @@ void main() {
     });
   });
 
-  group('SwipeActionsScope', () {
+  group('UnaSwipeActionsScope', () {
     testWidgets('opening a second row closes the first', (tester) async {
       await pumpUna(
         tester,
-        SwipeActionsScope(
+        UnaSwipeActionsScope(
           child: ListView(
             children: [
               for (var i = 0; i < 5; i++)
@@ -803,7 +803,7 @@ void main() {
     });
   });
 
-  group('SwipeActions closing', () {
+  group('UnaSwipeActions closing', () {
     // Each side in a colour of its own, over a page of a third, so a frame
     // can tell which side's actions it shows.
     const pin = Color(0xFFFF00FF);
@@ -811,7 +811,7 @@ void main() {
     const page = Color(0xFF0000FF);
     const row = Color(0xFFFFFFFF);
 
-    SwipeAction coloured(String label, Color color) => SwipeAction(
+    UnaSwipeAction coloured(String label, Color color) => UnaSwipeAction(
       icon: const SizedBox(width: 20, height: 20),
       label: label,
       backgroundColor: color,
@@ -826,7 +826,7 @@ void main() {
           ColoredBox(
             color: page,
             child: host(
-              SwipeActions(
+              UnaSwipeActions(
                 key: const Key('row'),
                 leading: [coloured('Pin', pin)],
                 trailing: [coloured('Archive', archive)],
@@ -839,8 +839,8 @@ void main() {
           ),
         ),
         // No edge shadow: the samples are the actions' own colours.
-        theme: ThemeData(
-          swipeActionsTheme: const SwipeActionsTheme(edgeShadowWidth: 0),
+        theme: UnaThemeData(
+          swipeActionsTheme: const UnaSwipeActionsTheme(edgeShadowWidth: 0),
         ),
       );
       return sampler;
@@ -955,22 +955,22 @@ void main() {
     });
   });
 
-  group('SwipeActions edge shadow', () {
+  group('UnaSwipeActions edge shadow', () {
     const fill = Color(0xFF00FF00);
 
     Future<FrameSampler> pumpOpen(
       WidgetTester tester, {
-      ThemeData? theme,
+      UnaThemeData? theme,
     }) async {
       final sampler = FrameSampler();
       await pumpUna(
         tester,
         sampler.wrap(
           host(
-            SwipeActions(
+            UnaSwipeActions(
               key: const Key('row'),
               trailing: [
-                SwipeAction(
+                UnaSwipeAction(
                   icon: const SizedBox.shrink(),
                   label: 'Archive',
                   backgroundColor: fill,
@@ -1020,15 +1020,15 @@ void main() {
 
     testWidgets('it is a theme value, darker in a dark theme, and zero '
         'width draws none', (tester) async {
-      final light = ThemeData().swipeActionsTheme;
-      final dark = ThemeData(brightness: Brightness.dark).swipeActionsTheme;
+      final light = UnaThemeData().swipeActionsTheme;
+      final dark = UnaThemeData(brightness: Brightness.dark).swipeActionsTheme;
       expect(light.edgeShadowWidth, greaterThan(0));
       expect(dark.edgeShadowColor!.a, greaterThan(light.edgeShadowColor!.a));
 
       final sampler = await pumpOpen(
         tester,
-        theme: ThemeData(
-          swipeActionsTheme: const SwipeActionsTheme(edgeShadowWidth: 0),
+        theme: UnaThemeData(
+          swipeActionsTheme: const UnaSwipeActionsTheme(edgeShadowWidth: 0),
         ),
       );
       final (atEdge, clear) = await samples(tester, sampler);
@@ -1044,10 +1044,10 @@ void main() {
         tester,
         sampler.wrap(
           host(
-            SwipeActions(
+            UnaSwipeActions(
               key: const Key('row'),
               trailing: [
-                SwipeAction(
+                UnaSwipeAction(
                   icon: const SizedBox.shrink(),
                   label: 'Archive',
                   backgroundColor: fill,
@@ -1089,22 +1089,22 @@ void main() {
     });
   });
 
-  group('SwipeActions in a ListSection', () {
+  group('UnaSwipeActions in a UnaListSection', () {
     testWidgets('the card clips the uncovered actions', (tester) async {
       await pumpUna(
         tester,
         host(
-          ListSection(
+          UnaListSection(
             children: [
               row(),
-              const ListTile(title: Text('Another')),
+              const UnaListTile(title: Text('Another')),
             ],
           ),
         ),
       );
       await swipe(tester, -120);
       expect(tester.takeException(), isNull);
-      final card = tester.getRect(find.byType(Card));
+      final card = tester.getRect(find.byType(UnaCard));
       final delete = tester.getRect(
         find.ancestor(
           of: find.text('Delete'),
@@ -1113,7 +1113,7 @@ void main() {
       );
       expect(delete.right, lessThanOrEqualTo(card.right));
       expect(
-        tester.widget<Card>(find.byType(Card)).style?.clipBehavior,
+        tester.widget<UnaCard>(find.byType(UnaCard)).style?.clipBehavior,
         isNull,
       );
     });

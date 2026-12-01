@@ -12,11 +12,11 @@ import 'package:una/src/utils/debug_check.dart';
 /// stepper's minus and plus around its value.
 ///
 /// ```dart
-/// ButtonGroup(
+/// UnaButtonGroup(
 ///   children: [
-///     Button.outline(onPressed: _archive, child: const Text('Archive')),
-///     Button.outline(onPressed: _report, child: const Text('Report')),
-///     IconButton.outline(
+///     UnaButton.outline(onPressed: _archive, child: const Text('Archive')),
+///     UnaButton.outline(onPressed: _report, child: const Text('Report')),
+///     UnaIconButton.outline(
 ///       tooltip: 'More',
 ///       onPressed: _more,
 ///       icon: const PhosphorIcon(PhosphorIconsRegular.dotsThree),
@@ -28,24 +28,24 @@ import 'package:una/src/utils/debug_check.dart';
 /// The children keep their own variant and size. What the group changes is
 /// where they meet: the corners between two children are squared, and two
 /// outlined children share one hairline instead of drawing one each.
-/// `Button`, `IconButton` and `Toggle` do that by themselves inside a
-/// group; a control of your own reads its place from [ButtonGroupScope].
+/// `UnaButton`, `UnaIconButton` and `UnaToggle` do that by themselves inside a
+/// group; a control of your own reads its place from [UnaButtonGroupScope].
 ///
 /// Children that have no outline — primary, secondary — run into each
-/// other; put a [ButtonGroupSeparator] between them. A [ButtonGroupText]
+/// other; put a [UnaButtonGroupSeparator] between them. A [UnaButtonGroupText]
 /// is a label that sits in the group like a button: a unit, a prefix.
 ///
 /// A child can be a button wrapped in something that is not one — a
-/// `DropdownMenu` around the trigger of a split button, a `Tooltip` — and
+/// `UnaDropdownMenu` around the trigger of a split button, a `UnaTooltip` — and
 /// still takes its place; each child should hold one such control.
 ///
 /// Every child is as tall as the tallest (as wide as the widest, on a
 /// vertical [axis]), and the one that has the keyboard focus is painted
 /// last, so its focus ring lies over its neighbours rather than under the
 /// next one.
-class ButtonGroup extends StatefulWidget {
+class UnaButtonGroup extends StatefulWidget {
   /// Creates a group of joined buttons.
-  const ButtonGroup({
+  const UnaButtonGroup({
     required this.children,
     this.axis = Axis.horizontal,
     this.semanticLabel,
@@ -62,10 +62,10 @@ class ButtonGroup extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<ButtonGroup> createState() => _ButtonGroupState();
+  State<UnaButtonGroup> createState() => _ButtonGroupState();
 }
 
-class _ButtonGroupState extends State<ButtonGroup> {
+class _ButtonGroupState extends State<UnaButtonGroup> {
   int? _focused;
 
   void _setFocused(int index, bool focused) {
@@ -151,7 +151,7 @@ class _ButtonGroupSlotState extends State<_ButtonGroupSlot> {
       canRequestFocus: false,
       skipTraversal: true,
       onFocusChange: widget.onFocusChange,
-      child: ButtonGroupScope._(
+      child: UnaButtonGroupScope._(
         axis: widget.axis,
         isFirst: widget.isFirst,
         isLast: widget.isLast,
@@ -162,14 +162,14 @@ class _ButtonGroupSlotState extends State<_ButtonGroupSlot> {
   }
 }
 
-/// The place of a control in a [ButtonGroup].
+/// The place of a control in a [UnaButtonGroup].
 ///
-/// `Button`, `IconButton`, `Toggle`, [ButtonGroupText] and
-/// [ButtonGroupSeparator] read it to join their neighbours. A control of
+/// `UnaButton`, `UnaIconButton`, `UnaToggle`, [UnaButtonGroupText] and
+/// [UnaButtonGroupSeparator] read it to join their neighbours. A control of
 /// your own does the same:
 ///
 /// ```dart
-/// final group = ButtonGroupScope.maybeOf(context);
+/// final group = UnaButtonGroupScope.maybeOf(context);
 /// final decoration = group == null
 ///     ? myDecoration
 ///     : group.join(myDecoration, Directionality.of(context));
@@ -178,8 +178,8 @@ class _ButtonGroupSlotState extends State<_ButtonGroupSlot> {
 /// Each child of a group has one place, and the first control built under
 /// it takes it: [maybeOf] returns null to anything built under the same
 /// child afterwards — the rows of a menu the control opens, for one.
-class ButtonGroupScope extends InheritedWidget {
-  const ButtonGroupScope._({
+class UnaButtonGroupScope extends InheritedWidget {
+  const UnaButtonGroupScope._({
     required this.axis,
     required this.isFirst,
     required this.isLast,
@@ -203,21 +203,21 @@ class ButtonGroupScope extends InheritedWidget {
   @override
   InheritedElement createElement() => _ButtonGroupScopeElement(this);
 
-  /// The place of the control at [context] in the nearest [ButtonGroup], or
+  /// The place of the control at [context] in the nearest [UnaButtonGroup], or
   /// null when it is not in one, or its place is already taken.
-  static ButtonGroupScope? maybeOf(BuildContext context) {
+  static UnaButtonGroupScope? maybeOf(BuildContext context) {
     final scope = context
-        .dependOnInheritedWidgetOfExactType<ButtonGroupScope>();
+        .dependOnInheritedWidgetOfExactType<UnaButtonGroupScope>();
     if (scope == null) return null;
     return scope._slot._claim(context as Element) ? scope : null;
   }
 
   /// The place of whatever is at [context], without taking it: for a part
   /// of the group that is not a control, like a separator.
-  static ButtonGroupScope? _peek(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<ButtonGroupScope>();
+  static UnaButtonGroupScope? _peek(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<UnaButtonGroupScope>();
 
-  /// Whether [context] is somewhere under a child of a [ButtonGroup]. It
+  /// Whether [context] is somewhere under a child of a [UnaButtonGroup]. It
   /// takes no place: for a wrapper that only needs to know.
   static bool isWithin(BuildContext context) => _peek(context) != null;
 
@@ -321,7 +321,7 @@ class ButtonGroupScope extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(ButtonGroupScope oldWidget) =>
+  bool updateShouldNotify(UnaButtonGroupScope oldWidget) =>
       axis != oldWidget.axis ||
       isFirst != oldWidget.isFirst ||
       isLast != oldWidget.isLast;
@@ -330,23 +330,23 @@ class ButtonGroupScope extends InheritedWidget {
 /// Hears of each control under a group's child being deactivated, which is
 /// when the control's place is free again.
 class _ButtonGroupScopeElement extends InheritedElement {
-  _ButtonGroupScopeElement(ButtonGroupScope super.widget);
+  _ButtonGroupScopeElement(UnaButtonGroupScope super.widget);
 
   @override
   void removeDependent(Element dependent) {
-    (widget as ButtonGroupScope)._slot._release(dependent);
+    (widget as UnaButtonGroupScope)._slot._release(dependent);
     super.removeDependent(dependent);
   }
 }
 
-/// A hairline between two children of a [ButtonGroup] that have no outline
+/// A hairline between two children of a [UnaButtonGroup] that have no outline
 /// of their own: between the two halves of a secondary split button.
 ///
 /// It runs across the group — vertical in a horizontal group — and is as
 /// long as the group is tall.
-class ButtonGroupSeparator extends StatelessWidget {
+class UnaButtonGroupSeparator extends StatelessWidget {
   /// Creates a separator.
-  const ButtonGroupSeparator({this.color, this.thickness = 1, super.key});
+  const UnaButtonGroupSeparator({this.color, this.thickness = 1, super.key});
 
   /// The colour of the line. Defaults to the scheme's `input`, the colour
   /// of an outlined control's edge.
@@ -358,10 +358,10 @@ class ButtonGroupSeparator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final axis = ButtonGroupScope._peek(context)?.axis ?? Axis.horizontal;
+    final axis = UnaButtonGroupScope._peek(context)?.axis ?? Axis.horizontal;
     return ExcludeSemantics(
       child: ColoredBox(
-        color: color ?? Theme.of(context).colorScheme.input,
+        color: color ?? UnaTheme.of(context).colorScheme.input,
         child: axis == Axis.horizontal
             ? SizedBox(width: thickness)
             : SizedBox(height: thickness),
@@ -370,14 +370,14 @@ class ButtonGroupSeparator extends StatelessWidget {
   }
 }
 
-/// A label that sits in a [ButtonGroup] like a button: "https://" before a
+/// A label that sits in a [UnaButtonGroup] like a button: "https://" before a
 /// field's worth of buttons, a count between a minus and a plus.
 ///
 /// It has the outline of an outline button on a muted fill, and joins its
 /// neighbours as they do.
-class ButtonGroupText extends StatelessWidget {
+class UnaButtonGroupText extends StatelessWidget {
   /// Creates a label for a button group.
-  const ButtonGroupText({required this.child, this.padding, super.key});
+  const UnaButtonGroupText({required this.child, this.padding, super.key});
 
   /// The label: usually a `Text`, or a row of an icon and one.
   final Widget child;
@@ -389,11 +389,11 @@ class ButtonGroupText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final outline = theme.outlineButtonTheme;
     final size = theme.buttonSizesTheme.regular!;
     final direction = Directionality.of(context);
-    final group = ButtonGroupScope.maybeOf(context);
+    final group = UnaButtonGroupScope.maybeOf(context);
 
     var decoration = (outline.decoration ?? const UnaDecoration()).copyWith(
       color: theme.colorScheme.muted,
@@ -475,7 +475,7 @@ class _ButtonGroupLayout extends MultiChildRenderObjectWidget {
 
 class _ButtonGroupParentData extends ContainerBoxParentData<RenderBox> {}
 
-/// Lays the children of a `ButtonGroup` out edge to edge, each as large
+/// Lays the children of a `UnaButtonGroup` out edge to edge, each as large
 /// across the group as the largest, and paints the focused one last.
 ///
 /// Public for tests.

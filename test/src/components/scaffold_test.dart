@@ -4,14 +4,14 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-List<NavigationDestination> _destinations({
+List<UnaNavigationDestination> _destinations({
   Set<int> topOnly = const {},
   Set<int> bottomOnly = const {},
 }) {
   const names = ['Home', 'Jobs', 'Chat', 'Alerts', 'Me'];
   return [
     for (var i = 0; i < names.length; i++)
-      NavigationDestination(
+      UnaNavigationDestination(
         icon: Icon(PhosphorIconsRegular.house, key: Key('${names[i]}-icon')),
         label: names[i],
         showInTopBar: !bottomOnly.contains(i),
@@ -47,7 +47,7 @@ void main() {
     FormFactor formFactor = FormFactor.desktop,
     TextDirection textDirection = TextDirection.ltr,
     EdgeInsets padding = const EdgeInsets.only(top: 44, bottom: 34),
-    ThemeData? theme,
+    UnaThemeData? theme,
     Size? surfaceSize,
   }) {
     return pumpUna(
@@ -71,7 +71,7 @@ void main() {
     },
   );
 
-  BottomNavigationBar bottomBar() => BottomNavigationBar(
+  UnaBottomNavigationBar bottomBar() => UnaBottomNavigationBar(
     destinations: _destinations().sublist(0, 4),
     selectedIndex: 0,
   );
@@ -83,12 +83,12 @@ void main() {
       for (final layout in kLayouts) {
         await pump(
           tester,
-          Scaffold(
-            appBar: const AppBar(title: Text('Messages')),
+          UnaScaffold(
+            appBar: const UnaAppBar(title: Text('Messages')),
             bottomNavigationBar: bottomBar(),
             body: ListView(
               children: [
-                for (var i = 0; i < 30; i++) ListTile(title: Text('Row $i')),
+                for (var i = 0; i < 30; i++) UnaListTile(title: Text('Row $i')),
               ],
             ),
           ),
@@ -102,17 +102,17 @@ void main() {
     testWidgets('the body fills the scaffold, under both bars', (tester) async {
       await pump(
         tester,
-        Scaffold(
-          appBar: const AppBar(title: Text('Messages')),
+        UnaScaffold(
+          appBar: const UnaAppBar(title: Text('Messages')),
           bottomNavigationBar: bottomBar(),
           body: const SizedBox.expand(key: Key('body')),
         ),
         formFactor: FormFactor.mobile,
       );
-      final scaffold = tester.getRect(find.byType(Scaffold));
+      final scaffold = tester.getRect(find.byType(UnaScaffold));
       final body = tester.getRect(find.byKey(const Key('body')));
-      final appBar = tester.getRect(find.byType(AppBar));
-      final bar = tester.getRect(find.byType(BottomNavigationBar));
+      final appBar = tester.getRect(find.byType(UnaAppBar));
+      final bar = tester.getRect(find.byType(UnaBottomNavigationBar));
 
       expect(scaffold.size, const Size(390, 844));
       // Laid over the page, not above and below it: a translucent bar shows
@@ -130,14 +130,14 @@ void main() {
       for (final brightness in Brightness.values) {
         await pump(
           tester,
-          const Scaffold(body: SizedBox.expand()),
-          theme: ThemeData(brightness: brightness),
+          const UnaScaffold(body: SizedBox.expand()),
+          theme: UnaThemeData(brightness: brightness),
         );
-        final theme = themeOf(tester, find.byType(Scaffold));
+        final theme = themeOf(tester, find.byType(UnaScaffold));
         final box = tester.widget<ColoredBox>(
           find
               .descendant(
-                of: find.byType(Scaffold),
+                of: find.byType(UnaScaffold),
                 matching: find.byType(ColoredBox),
               )
               .first,
@@ -148,14 +148,14 @@ void main() {
       const colour = Color(0xff123456);
       await pump(
         tester,
-        const Scaffold(backgroundColor: colour, body: SizedBox.expand()),
+        const UnaScaffold(backgroundColor: colour, body: SizedBox.expand()),
       );
       expect(
         tester
             .widget<ColoredBox>(
               find
                   .descendant(
-                    of: find.byType(Scaffold),
+                    of: find.byType(UnaScaffold),
                     matching: find.byType(ColoredBox),
                   )
                   .first,
@@ -172,15 +172,15 @@ void main() {
         late EdgeInsets seen;
         await pump(
           tester,
-          Scaffold(
-            appBar: const AppBar(title: Text('Messages')),
+          UnaScaffold(
+            appBar: const UnaAppBar(title: Text('Messages')),
             bottomNavigationBar: bottomBar(),
             body: probe((p) => seen = p),
           ),
           formFactor: formFactor,
         );
-        final appBar = tester.getRect(find.byType(AppBar));
-        final bar = tester.getRect(find.byType(BottomNavigationBar));
+        final appBar = tester.getRect(find.byType(UnaAppBar));
+        final bar = tester.getRect(find.byType(UnaBottomNavigationBar));
 
         // The app bar's height including the 44 of status bar it extends
         // under; the bottom bar's including its margin and the 34 of home
@@ -201,7 +201,7 @@ void main() {
       late EdgeInsets seen;
       await pump(
         tester,
-        Scaffold(body: probe((p) => seen = p)),
+        UnaScaffold(body: probe((p) => seen = p)),
         padding: const EdgeInsets.fromLTRB(10, 44, 12, 34),
       );
       expect(seen, const EdgeInsets.fromLTRB(10, 44, 12, 34));
@@ -211,8 +211,8 @@ void main() {
       late EdgeInsets seen;
       await pump(
         tester,
-        Scaffold(
-          appBar: const AppBar(title: Text('Messages')),
+        UnaScaffold(
+          appBar: const UnaAppBar(title: Text('Messages')),
           body: probe((p) => seen = p),
         ),
         padding: const EdgeInsets.fromLTRB(10, 44, 12, 34),
@@ -221,7 +221,7 @@ void main() {
 
       await pump(
         tester,
-        Scaffold(
+        UnaScaffold(
           bottomNavigationBar: bottomBar(),
           body: probe((p) => seen = p),
         ),
@@ -236,7 +236,7 @@ void main() {
       late EdgeInsets seen;
       await pump(
         tester,
-        Scaffold(
+        UnaScaffold(
           appBar: const SizedBox(height: 30),
           appBarHeight: 30,
           bottomNavigationBar: const SizedBox(height: 50),
@@ -253,8 +253,8 @@ void main() {
       final seen = <EdgeInsets>[];
       await pump(
         tester,
-        Scaffold(
-          appBar: const AppBar(height: 80, title: Text('Messages')),
+        UnaScaffold(
+          appBar: const UnaAppBar(height: 80, title: Text('Messages')),
           appBarHeight: 20,
           bottomNavigationBar: bottomBar(),
           bottomNavigationBarHeight: 0,
@@ -263,8 +263,11 @@ void main() {
         formFactor: FormFactor.mobile,
       );
       // The bars really are another size…
-      expect(tester.getSize(find.byType(AppBar)).height, 80 + 1 + 44);
-      expect(tester.getSize(find.byType(BottomNavigationBar)).height, 88 + 34);
+      expect(tester.getSize(find.byType(UnaAppBar)).height, 80 + 1 + 44);
+      expect(
+        tester.getSize(find.byType(UnaBottomNavigationBar)).height,
+        88 + 34,
+      );
       // …and the body never saw it.
       expect(seen, isNotEmpty);
       for (final padding in seen) {
@@ -273,32 +276,35 @@ void main() {
       }
     });
 
-    testWidgets('an AppBar and a BottomNavigationBar are inset exactly on the '
-        'first frame: the measurement changes nothing', (tester) async {
-      for (final formFactor in FormFactor.values) {
-        final seen = <EdgeInsets>[];
-        // A fresh app each time: a form factor changing under a mounted
-        // scaffold is a theme animation, and a different test.
-        await tester.pumpWidget(const SizedBox.shrink());
-        await pump(
-          tester,
-          Scaffold(
-            appBar: const AppBar(title: Text('Messages')),
-            bottomNavigationBar: bottomBar(),
-            body: probe(seen.add),
-          ),
-          formFactor: formFactor,
-        );
-        await tester.pump();
-        expect(seen, isNotEmpty);
-        expect(seen.toSet(), hasLength(1), reason: formFactor.name);
-        expect(seen.first.top, tester.getSize(find.byType(AppBar)).height);
-        expect(
-          seen.first.bottom,
-          tester.getSize(find.byType(BottomNavigationBar)).height,
-        );
-      }
-    });
+    testWidgets(
+      'a UnaAppBar and a UnaBottomNavigationBar are inset exactly on the '
+      'first frame: the measurement changes nothing',
+      (tester) async {
+        for (final formFactor in FormFactor.values) {
+          final seen = <EdgeInsets>[];
+          // A fresh app each time: a form factor changing under a mounted
+          // scaffold is a theme animation, and a different test.
+          await tester.pumpWidget(const SizedBox.shrink());
+          await pump(
+            tester,
+            UnaScaffold(
+              appBar: const UnaAppBar(title: Text('Messages')),
+              bottomNavigationBar: bottomBar(),
+              body: probe(seen.add),
+            ),
+            formFactor: formFactor,
+          );
+          await tester.pump();
+          expect(seen, isNotEmpty);
+          expect(seen.toSet(), hasLength(1), reason: formFactor.name);
+          expect(seen.first.top, tester.getSize(find.byType(UnaAppBar)).height);
+          expect(
+            seen.first.bottom,
+            tester.getSize(find.byType(UnaBottomNavigationBar)).height,
+          );
+        }
+      },
+    );
 
     testWidgets('measures an app bar of its own height: the inset is right '
         'on the first frame', (tester) async {
@@ -319,9 +325,9 @@ void main() {
               ),
               child: Builder(
                 builder: (context) {
-                  themed = AppBar.heightOf(context);
-                  return Scaffold(
-                    appBar: AppBar(
+                  themed = UnaAppBar.heightOf(context);
+                  return UnaScaffold(
+                    appBar: UnaAppBar(
                       height: 96,
                       showBorder: showBorder,
                       title: const Text('Messages'),
@@ -339,7 +345,7 @@ void main() {
         expect(seen.last.top, 96 + 44 + (showBorder ? 1 : 0));
 
         await tester.pump();
-        final bar = tester.getSize(find.byType(AppBar)).height;
+        final bar = tester.getSize(find.byType(UnaAppBar)).height;
         expect(bar, 96 + 44 + (showBorder ? 1 : 0));
         expect(seen.last.top, bar, reason: 'showBorder: $showBorder');
         // No bottom bar: the home indicator is all there is.
@@ -355,15 +361,15 @@ void main() {
       final seen = <EdgeInsets>[];
       await pump(
         tester,
-        Scaffold(
-          // A two-row header and a message composer: neither is an AppBar
-          // or a BottomNavigationBar, so neither height is in the theme.
+        UnaScaffold(
+          // A two-row header and a message composer: neither is a UnaAppBar
+          // or a UnaBottomNavigationBar, so neither height is in the theme.
           appBar: const Column(
             key: Key('header'),
             mainAxisSize: MainAxisSize.min,
             children: [SizedBox(height: 40), SizedBox(height: 33)],
           ),
-          bottomNavigationBar: const Glass(
+          bottomNavigationBar: const UnaGlass(
             key: Key('composer'),
             height: 57,
             child: SizedBox.expand(),
@@ -403,8 +409,8 @@ void main() {
             ),
             child: Builder(
               builder: (context) {
-                themed = BottomNavigationBar.heightOf(context);
-                return Scaffold(
+                themed = UnaBottomNavigationBar.heightOf(context);
+                return UnaScaffold(
                   bottomNavigationBar: const SizedBox(
                     key: Key('composer'),
                     height: 50,
@@ -417,7 +423,7 @@ void main() {
         ),
       );
       // Measured in the frame it is laid out in: the theme's height for a
-      // `BottomNavigationBar` is never used as a guess.
+      // `UnaBottomNavigationBar` is never used as a guess.
       expect(themed, 88 + 34);
       expect(seen.last.bottom, 50);
       // No app bar: the status bar is all there is.
@@ -436,7 +442,7 @@ void main() {
       final seen = <EdgeInsets>[];
       await pump(
         tester,
-        Scaffold(
+        UnaScaffold(
           bottomNavigationBar: ValueListenableBuilder<double>(
             valueListenable: height,
             builder: (context, value, _) => SizedBox(height: value),
@@ -463,7 +469,7 @@ void main() {
         'measured afresh', (tester) async {
       final seen = <EdgeInsets>[];
       Widget scaffold(Widget? appBar) =>
-          Scaffold(appBar: appBar, body: probe(seen.add));
+          UnaScaffold(appBar: appBar, body: probe(seen.add));
 
       await pump(tester, scaffold(const SizedBox(height: 30)));
       expect(seen.last.top, 30);
@@ -480,7 +486,7 @@ void main() {
     ) async {
       await pump(
         tester,
-        const Scaffold(appBar: SizedBox(height: 30), body: _Counter()),
+        const UnaScaffold(appBar: SizedBox(height: 30), body: _Counter()),
       );
       await tester.tap(find.text('count 0'));
       await tester.pump();
@@ -488,7 +494,7 @@ void main() {
 
       await pump(
         tester,
-        const Scaffold(appBar: SizedBox(height: 90), body: _Counter()),
+        const UnaScaffold(appBar: SizedBox(height: 90), body: _Counter()),
       );
       expect(find.text('count 1'), findsOneWidget);
     });
@@ -497,8 +503,8 @@ void main() {
         'beneath it', (tester) async {
       await pump(
         tester,
-        Scaffold(
-          appBar: const AppBar(title: Text('Messages')),
+        UnaScaffold(
+          appBar: const UnaAppBar(title: Text('Messages')),
           bottomNavigationBar: bottomBar(),
           body: ListView(
             children: [
@@ -509,7 +515,7 @@ void main() {
         ),
         formFactor: FormFactor.mobile,
       );
-      final appBar = tester.getRect(find.byType(AppBar));
+      final appBar = tester.getRect(find.byType(UnaAppBar));
       // The list pads itself by the MediaQuery padding.
       expect(tester.getRect(find.byKey(const Key('row0'))).top, appBar.bottom);
 
@@ -526,23 +532,26 @@ void main() {
       // Past the end the list stretches for a moment, as it does on
       // Android.
       await tester.pumpAndSettle();
-      final bar = tester.getRect(find.byType(BottomNavigationBar));
+      final bar = tester.getRect(find.byType(UnaBottomNavigationBar));
       expect(tester.getRect(find.byKey(const Key('row39'))).bottom, bar.top);
     });
 
     testWidgets('a SafeArea in the body clears the bars', (tester) async {
       await pump(
         tester,
-        Scaffold(
-          appBar: const AppBar(title: Text('Messages')),
+        UnaScaffold(
+          appBar: const UnaAppBar(title: Text('Messages')),
           bottomNavigationBar: bottomBar(),
           body: const SafeArea(child: SizedBox.expand(key: Key('safe'))),
         ),
         formFactor: FormFactor.mobile,
       );
       final safe = tester.getRect(find.byKey(const Key('safe')));
-      expect(safe.top, tester.getRect(find.byType(AppBar)).bottom);
-      expect(safe.bottom, tester.getRect(find.byType(BottomNavigationBar)).top);
+      expect(safe.top, tester.getRect(find.byType(UnaAppBar)).bottom);
+      expect(
+        safe.bottom,
+        tester.getRect(find.byType(UnaBottomNavigationBar)).top,
+      );
     });
 
     testWidgets('the page beside a floating bar still takes taps', (
@@ -551,7 +560,7 @@ void main() {
       var taps = 0;
       await pump(
         tester,
-        Scaffold(
+        UnaScaffold(
           bottomNavigationBar: bottomBar(),
           body: GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -561,7 +570,7 @@ void main() {
         ),
         formFactor: FormFactor.mobile,
       );
-      final bar = tester.getRect(find.byType(BottomNavigationBar));
+      final bar = tester.getRect(find.byType(UnaBottomNavigationBar));
       // In the bar's row, but to the side of the pill.
       await tester.tapAt(Offset(6, bar.top + 30));
       // And in the margin under the pill.
@@ -574,8 +583,8 @@ void main() {
       var barTaps = 0;
       await pump(
         tester,
-        Scaffold(
-          appBar: AppBar(
+        UnaScaffold(
+          appBar: UnaAppBar(
             title: const Text('Messages'),
             actions: [
               // The key on what takes the tap: a SizedBox with no child
@@ -601,19 +610,19 @@ void main() {
     });
   });
 
-  group('NavigationScaffold', () {
+  group('UnaNavigationScaffold', () {
     Widget scaffold({
       int? selectedIndex = 0,
       ValueChanged<int>? onDestinationSelected,
-      List<NavigationDestination>? destinations,
-      NavigationAction? action,
+      List<UnaNavigationDestination>? destinations,
+      UnaNavigationAction? action,
       List<Widget>? mobileActions,
       Widget? mobileAppBar,
       bool showMobileAppBar = true,
       bool showBottomBar = true,
       Widget body = const SizedBox.expand(key: Key('body')),
     }) {
-      return NavigationScaffold(
+      return UnaNavigationScaffold(
         destinations: destinations ?? _destinations(),
         selectedIndex: selectedIndex,
         onDestinationSelected: onDestinationSelected,
@@ -637,7 +646,7 @@ void main() {
           tester,
           scaffold(
             onDestinationSelected: (_) {},
-            action: NavigationAction(
+            action: UnaNavigationAction(
               icon: const Icon(PhosphorIconsRegular.plus),
               label: 'Create',
               onPressed: () {},
@@ -655,22 +664,22 @@ void main() {
     ) async {
       await pump(tester, scaffold());
 
-      expect(find.byType(AppBar), findsOneWidget);
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.byType(UnaAppBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsOneWidget);
+      expect(find.byType(UnaBottomNavigationBar), findsNothing);
       // Leading, title and actions are all there, around a centred bar.
       expect(find.byKey(const Key('logo')), findsOneWidget);
       expect(find.byKey(const Key('search')), findsOneWidget);
       expect(find.byKey(const Key('bell')), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byType(AppBar),
-          matching: find.byType(NavigationBar),
+          of: find.byType(UnaAppBar),
+          matching: find.byType(UnaNavigationBar),
         ),
         findsOneWidget,
       );
       expect(
-        tester.getCenter(find.byType(NavigationBar)).dx,
+        tester.getCenter(find.byType(UnaNavigationBar)).dx,
         closeTo(640, .5),
       );
       for (final label in ['Home', 'Jobs', 'Chat', 'Alerts', 'Me']) {
@@ -683,7 +692,7 @@ void main() {
       await pump(
         tester,
         scaffold(
-          action: NavigationAction(
+          action: UnaNavigationAction(
             icon: const Icon(PhosphorIconsRegular.plus, key: Key('plus')),
             label: 'Create',
             onPressed: () {},
@@ -692,9 +701,9 @@ void main() {
         formFactor: FormFactor.mobile,
       );
 
-      expect(find.byType(AppBar), findsOneWidget);
-      expect(find.byType(BottomNavigationBar), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(UnaAppBar), findsOneWidget);
+      expect(find.byType(UnaBottomNavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsNothing);
       // The app bar keeps the logo and the actions; the title is a desktop
       // thing.
       expect(find.byKey(const Key('logo')), findsOneWidget);
@@ -710,7 +719,7 @@ void main() {
       await pump(
         tester,
         scaffold(
-          action: NavigationAction(
+          action: UnaNavigationAction(
             icon: const Icon(PhosphorIconsRegular.plus, key: Key('plus')),
             label: 'Create',
             onPressed: () {},
@@ -728,7 +737,7 @@ void main() {
       await tester.tap(find.text('count 1'));
       await tester.pump();
       expect(find.text('count 2'), findsOneWidget);
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsOneWidget);
 
       await pump(
         tester,
@@ -736,14 +745,14 @@ void main() {
         formFactor: FormFactor.mobile,
       );
       expect(tester.takeException(), isNull);
-      expect(find.byType(NavigationBar), findsNothing);
-      expect(find.byType(BottomNavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsNothing);
+      expect(find.byType(UnaBottomNavigationBar), findsOneWidget);
       // The page was not thrown away with the bars.
       expect(find.text('count 2'), findsOneWidget);
 
       await pump(tester, scaffold(body: const _Counter()));
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.byType(UnaNavigationBar), findsOneWidget);
+      expect(find.byType(UnaBottomNavigationBar), findsNothing);
       expect(find.text('count 2'), findsOneWidget);
     });
 
@@ -758,13 +767,13 @@ void main() {
       );
 
       await pumpAt(const Size(1280, 800));
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsOneWidget);
       await pumpAt(const Size(390, 844));
       expect(tester.takeException(), isNull);
-      expect(find.byType(BottomNavigationBar), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(find.byType(UnaBottomNavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsNothing);
       await pumpAt(const Size(1280, 800));
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsOneWidget);
     });
 
     testWidgets('insets the body for whichever bars it shows', (tester) async {
@@ -845,7 +854,9 @@ void main() {
       // Index 4 ("Me") is the fourth of the four shown in the top bar.
       await pump(tester, scaffold(destinations: all, selectedIndex: 4));
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester
+            .widget<UnaNavigationBar>(find.byType(UnaNavigationBar))
+            .selectedIndex,
         3,
       );
       // And the fourth of four in the bottom bar too, by a different route.
@@ -856,7 +867,7 @@ void main() {
       );
       expect(
         tester
-            .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))
+            .widget<UnaBottomNavigationBar>(find.byType(UnaBottomNavigationBar))
             .selectedIndex,
         3,
       );
@@ -869,7 +880,9 @@ void main() {
       // "Jobs" is not in the top bar.
       await pump(tester, scaffold(destinations: all, selectedIndex: 1));
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester
+            .widget<UnaNavigationBar>(find.byType(UnaNavigationBar))
+            .selectedIndex,
         isNull,
       );
       // "Alerts" is not in the bottom bar.
@@ -880,7 +893,7 @@ void main() {
       );
       expect(
         tester
-            .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))
+            .widget<UnaBottomNavigationBar>(find.byType(UnaBottomNavigationBar))
             .selectedIndex,
         isNull,
       );
@@ -903,10 +916,12 @@ void main() {
         await pump(tester, scaffold(), formFactor: formFactor);
         final callback = formFactor == FormFactor.desktop
             ? tester
-                  .widget<NavigationBar>(find.byType(NavigationBar))
+                  .widget<UnaNavigationBar>(find.byType(UnaNavigationBar))
                   .onDestinationSelected
             : tester
-                  .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))
+                  .widget<UnaBottomNavigationBar>(
+                    find.byType(UnaBottomNavigationBar),
+                  )
                   .onDestinationSelected;
         expect(callback, isNull);
       }
@@ -932,7 +947,7 @@ void main() {
     testWidgets('mobileAppBar replaces the app bar on a phone only', (
       tester,
     ) async {
-      const header = AppBar(key: Key('conversation'), title: Text('Omar'));
+      const header = UnaAppBar(key: Key('conversation'), title: Text('Omar'));
       await pump(tester, scaffold(mobileAppBar: header));
       expect(find.text('Omar'), findsNothing);
       expect(find.byKey(const Key('logo')), findsOneWidget);
@@ -944,7 +959,7 @@ void main() {
       );
       expect(find.text('Omar'), findsOneWidget);
       expect(find.byKey(const Key('logo')), findsNothing);
-      expect(find.byType(BottomNavigationBar), findsOneWidget);
+      expect(find.byType(UnaBottomNavigationBar), findsOneWidget);
     });
 
     testWidgets('a mobileAppBar of any height insets the body by what it '
@@ -972,13 +987,13 @@ void main() {
         scaffold(showMobileAppBar: false, body: probe((p) => seen = p)),
         formFactor: FormFactor.mobile,
       );
-      expect(find.byType(AppBar), findsNothing);
+      expect(find.byType(UnaAppBar), findsNothing);
       expect(seen.top, 44);
       expect(seen.bottom, 88 + 34);
 
       // A desktop always has its app bar: that is where navigation lives.
       await pump(tester, scaffold(showMobileAppBar: false));
-      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byType(UnaAppBar), findsOneWidget);
     });
 
     testWidgets('showBottomBar: false gives a phone screen the '
@@ -989,22 +1004,22 @@ void main() {
         scaffold(showBottomBar: false, body: probe((p) => seen = p)),
         formFactor: FormFactor.mobile,
       );
-      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.byType(UnaBottomNavigationBar), findsNothing);
       expect(seen.bottom, 34);
       expect(seen.top, 60 + 1 + 44);
     });
 
     for (final layout in [
-      NavigationLayout.topBar,
-      NavigationLayout.bottomBar,
-      NavigationLayout.rail,
+      UnaNavigationLayout.topBar,
+      UnaNavigationLayout.bottomBar,
+      UnaNavigationLayout.rail,
     ]) {
       testWidgets("the $layout layout carries the scaffold's own slots", (
         tester,
       ) async {
         await pump(
           tester,
-          NavigationScaffold(
+          UnaNavigationScaffold(
             layout: layout,
             destinations: _destinations(),
             selectedIndex: 0,
@@ -1023,7 +1038,7 @@ void main() {
         for (final slot in ['banner', 'footer', 'sheet', 'fab']) {
           expect(find.byKey(Key(slot)), findsOneWidget, reason: slot);
         }
-        final state = tester.state<ScaffoldState>(find.byType(Scaffold));
+        final state = tester.state<UnaScaffoldState>(find.byType(UnaScaffold));
         expect(state.hasDrawer, isTrue);
         expect(state.hasEndDrawer, isTrue);
         state.openEndDrawer();
@@ -1035,12 +1050,12 @@ void main() {
 
     testWidgets('bottomBarBuilder wraps the bar, which keeps its state when '
         'only the wrapper changes', (tester) async {
-      final dark = ThemeData(brightness: Brightness.dark);
-      Widget screen({required bool onPhoto}) => NavigationScaffold(
+      final dark = UnaThemeData(brightness: Brightness.dark);
+      Widget screen({required bool onPhoto}) => UnaNavigationScaffold(
         destinations: _destinations(),
         selectedIndex: 0,
-        bottomBarBuilder: (context, bar) => Theme(
-          data: onPhoto ? dark : Theme.of(context),
+        bottomBarBuilder: (context, bar) => UnaTheme(
+          data: onPhoto ? dark : UnaTheme.of(context),
           child: bar,
         ),
         body: const SizedBox.expand(),
@@ -1050,9 +1065,9 @@ void main() {
         screen(onPhoto: true),
         formFactor: FormFactor.mobile,
       );
-      final bar = find.byType(BottomNavigationBar);
+      final bar = find.byType(UnaBottomNavigationBar);
       expect(bar, findsOneWidget);
-      expect(Theme.of(tester.element(bar)).brightness, Brightness.dark);
+      expect(UnaTheme.of(tester.element(bar)).brightness, Brightness.dark);
       final element = tester.element(bar);
 
       await pumpUna(
@@ -1060,7 +1075,7 @@ void main() {
         screen(onPhoto: false),
         formFactor: FormFactor.mobile,
       );
-      expect(Theme.of(tester.element(bar)).brightness, Brightness.light);
+      expect(UnaTheme.of(tester.element(bar)).brightness, Brightness.light);
       expect(identical(tester.element(bar), element), isTrue);
       expect(tester.takeException(), isNull);
     });
@@ -1069,7 +1084,7 @@ void main() {
         'fit the narrowest desktop window', (tester) async {
       await pumpUna(
         tester,
-        NavigationScaffold(
+        UnaNavigationScaffold(
           destinations: _destinations(),
           selectedIndex: 0,
           leading: const SizedBox(width: 32, height: 32),
@@ -1084,7 +1099,7 @@ void main() {
         surfaceSize: const Size(768, 600),
         pinFormFactor: false,
       );
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

@@ -13,7 +13,7 @@ class _CheckboxBasicExampleState extends State<CheckboxBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Checkbox(
+    return UnaCheckbox(
       value: value,
       onChanged: (v) => setState(() => value = v),
       label: const Text('Accept terms and conditions'),

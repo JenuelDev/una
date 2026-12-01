@@ -9,10 +9,14 @@ part of 'command.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$CommandTheme {
+mixin _$UnaCommandTheme {
   bool get canMerge => true;
 
-  static CommandTheme? lerp(CommandTheme? a, CommandTheme? b, double t) {
+  static UnaCommandTheme? lerp(
+    UnaCommandTheme? a,
+    UnaCommandTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$CommandTheme {
       return t == 0.0 ? a : null;
     }
 
-    return CommandTheme(
+    return UnaCommandTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       decoration: UnaDecoration.lerp(a.decoration, b.decoration, t),
@@ -103,7 +107,7 @@ mixin _$CommandTheme {
     );
   }
 
-  CommandTheme copyWith({
+  UnaCommandTheme copyWith({
     LiquidGlassMode? liquidGlass,
     Color? backgroundColor,
     UnaDecoration? decoration,
@@ -135,9 +139,9 @@ mixin _$CommandTheme {
     double? itemIconSize,
     ImageFilter? surfaceFilter,
   }) {
-    final _this = (this as CommandTheme);
+    final _this = (this as UnaCommandTheme);
 
-    return CommandTheme(
+    return UnaCommandTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       decoration: decoration ?? _this.decoration,
@@ -174,8 +178,8 @@ mixin _$CommandTheme {
     );
   }
 
-  CommandTheme merge(CommandTheme? other) {
-    final _this = (this as CommandTheme);
+  UnaCommandTheme merge(UnaCommandTheme? other) {
+    final _this = (this as UnaCommandTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -237,8 +241,8 @@ mixin _$CommandTheme {
       return false;
     }
 
-    final _this = (this as CommandTheme);
-    final _other = (other as CommandTheme);
+    final _this = (this as UnaCommandTheme);
+    final _other = (other as UnaCommandTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.backgroundColor == _this.backgroundColor &&
@@ -276,7 +280,7 @@ mixin _$CommandTheme {
 
   @override
   int get hashCode {
-    final _this = (this as CommandTheme);
+    final _this = (this as UnaCommandTheme);
 
     return Object.hashAll([
       runtimeType,

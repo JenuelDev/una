@@ -17,7 +17,7 @@ class _MotionSpringExampleState extends State<MotionSpringExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final motion = Motion.of(context);
     const track = 240.0;
     const dot = 28.0;
@@ -70,7 +70,7 @@ class _MotionSpringExampleState extends State<MotionSpringExample> {
             ),
           ),
         ),
-        Switch(
+        UnaSwitch(
           value: bouncy,
           onChanged: (value) => setState(() => bouncy = value),
           label: const Text('Bouncy'),

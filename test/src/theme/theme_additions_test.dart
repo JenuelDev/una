@@ -6,8 +6,8 @@ import '../../fixture_styles.dart';
 import '../../una_harness.dart';
 
 /// What the theme gained when the Demo screens were folded back in:
-/// `textTheme.muted`'s colour, seven style tokens, `ThemeData.baseStyle`,
-/// `ThemeData.buttonDecoration` and the variant's wider equality.
+/// `textTheme.muted`'s colour, seven style tokens, `UnaThemeData.baseStyle`,
+/// `UnaThemeData.buttonDecoration` and the variant's wider equality.
 void main() {
   const styles = [
     StyleTokens.fluid,
@@ -23,7 +23,7 @@ void main() {
         for (final brightness in Brightness.values) {
           for (final formFactor in FormFactor.values) {
             for (final disableSecondaryBorder in [false, true]) {
-              final theme = ThemeData(
+              final theme = UnaThemeData(
                 style: style,
                 brightness: brightness,
                 formFactor: formFactor,
@@ -45,8 +45,8 @@ void main() {
     test('the colour differs between the brightnesses, so it is really the '
         "scheme's", () {
       for (final style in styles) {
-        final light = ThemeData(style: style);
-        final dark = ThemeData(style: style, brightness: Brightness.dark);
+        final light = UnaThemeData(style: style);
+        final dark = UnaThemeData(style: style, brightness: Brightness.dark);
         expect(
           light.textTheme.muted.color,
           isNot(dark.textTheme.muted.color),
@@ -56,7 +56,7 @@ void main() {
     });
 
     test('follows the scheme of each base palette', () {
-      for (final scheme in const <ColorScheme>[
+      for (final scheme in const <UnaColorScheme>[
         OceanColorScheme.light(),
         OceanColorScheme.dark(),
         GraphiteColorScheme.light(),
@@ -68,7 +68,10 @@ void main() {
       ]) {
         for (final style in styles) {
           expect(
-            ThemeData(colorScheme: scheme, style: style).textTheme.muted.color,
+            UnaThemeData(
+              colorScheme: scheme,
+              style: style,
+            ).textTheme.muted.color,
             scheme.mutedForeground,
             reason: style.name,
           );
@@ -77,7 +80,7 @@ void main() {
     });
 
     test('a copy with another scheme recolours it', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       final copy = theme.copyWith(colorScheme: const IrisColorScheme.dark());
       expect(
         copy.textTheme.muted.color,
@@ -90,7 +93,7 @@ void main() {
       // Every shipped style sets `muted` in its small role: 13/18, or 12/16
       // in lyra. The role names no weight, so the text theme's own stays.
       for (final style in styles) {
-        final theme = ThemeData(style: style);
+        final theme = UnaThemeData(style: style);
         final raw = theme.variant.effectiveTextTheme.muted;
         final role = style.small!;
         expect(
@@ -115,7 +118,7 @@ void main() {
         FixtureStyles.vega,
         StyleTokens(name: 'bare'),
       ]) {
-        final theme = ThemeData(style: style);
+        final theme = UnaThemeData(style: style);
         final raw = theme.variant.effectiveTextTheme.muted;
         expect(theme.textTheme.muted.fontSize, 14, reason: style.name);
         expect(
@@ -134,7 +137,7 @@ void main() {
 
     test('the other roles are not coloured along with it', () {
       for (final style in styles) {
-        final theme = ThemeData(style: style);
+        final theme = UnaThemeData(style: style);
         final raw = theme.variant.effectiveTextTheme;
         expect(
           theme.textTheme.small.color,
@@ -152,8 +155,8 @@ void main() {
 
     test('the raw text theme components build on is left alone', () {
       for (final style in styles) {
-        final theme = ThemeData(style: style);
-        // The variant's input: what `Card`, `ListTile` and the rest read
+        final theme = UnaThemeData(style: style);
+        // The variant's input: what `UnaCard`, `UnaListTile` and the rest read
         // and colour themselves.
         expect(
           theme.variant.effectiveTextTheme.muted.color,
@@ -167,9 +170,9 @@ void main() {
         "scheme's is a default", () {
       const own = Color(0xff8844aa);
       for (final style in styles) {
-        final theme = ThemeData(
+        final theme = UnaThemeData(
           style: style,
-          textTheme: TextTheme(muted: const TextStyle(color: own)),
+          textTheme: UnaTextTheme(muted: const TextStyle(color: own)),
         );
         expect(theme.textTheme.muted.color, own, reason: style.name);
         // Components read the same colour from the raw text theme, so the
@@ -183,23 +186,23 @@ void main() {
       // A text theme that changes something else about `muted` still gets
       // the scheme's colour. (vega: a style with a small role would set the
       // size itself.)
-      final sized = ThemeData(
+      final sized = UnaThemeData(
         style: FixtureStyles.vega,
-        textTheme: TextTheme(muted: const TextStyle(fontSize: 11)),
+        textTheme: UnaTextTheme(muted: const TextStyle(fontSize: 11)),
       );
       expect(sized.textTheme.muted.fontSize, 11);
       expect(sized.textTheme.muted.color, sized.colorScheme.mutedForeground);
     });
 
     test('two themes still compare equal', () {
-      expect(ThemeData().textTheme, ThemeData().textTheme);
+      expect(UnaThemeData().textTheme, UnaThemeData().textTheme);
       expect(
-        ThemeData(style: StyleTokens.crisp).textTheme.muted,
-        ThemeData(style: StyleTokens.crisp).textTheme.muted,
+        UnaThemeData(style: StyleTokens.crisp).textTheme.muted,
+        UnaThemeData(style: StyleTokens.crisp).textTheme.muted,
       );
     });
 
-    testWidgets('app code reading Theme.of(context).textTheme.muted gets '
+    testWidgets('app code reading UnaTheme.of(context).textTheme.muted gets '
         'muted text', (tester) async {
       for (final brightness in Brightness.values) {
         late TextStyle seen;
@@ -207,11 +210,11 @@ void main() {
           tester,
           Builder(
             builder: (context) {
-              seen = Theme.of(context).textTheme.muted;
+              seen = UnaTheme.of(context).textTheme.muted;
               return Text('Supporting text', style: seen);
             },
           ),
-          theme: ThemeData(brightness: brightness),
+          theme: UnaThemeData(brightness: brightness),
         );
         final theme = themeOf(tester, find.text('Supporting text'));
         expect(seen.color, theme.colorScheme.mutedForeground);
@@ -229,10 +232,10 @@ void main() {
   group('the new style tokens', () {
     test('default to the shadcn values and are set by una', () {
       const defaults = StyleTokens.crisp;
-      expect(defaults.secondaryButtonFill, SurfaceFill.secondary);
-      expect(defaults.secondaryBadgeFill, SurfaceFill.secondary);
+      expect(defaults.secondaryButtonFill, UnaSurfaceFill.secondary);
+      expect(defaults.secondaryBadgeFill, UnaSurfaceFill.secondary);
       expect(defaults.secondaryBadgeSubtle, isFalse);
-      expect(defaults.progressTrackFill, SurfaceFill.muted);
+      expect(defaults.progressTrackFill, UnaSurfaceFill.muted);
       expect(defaults.progressTinted, isFalse);
       expect(defaults.dividerMargin, 16);
       expect(defaults.timelineLineGap, 6);
@@ -249,14 +252,18 @@ void main() {
       for (final style in [StyleTokens.fluid, StyleTokens.fluidMobile]) {
         expect(
           style.secondaryButtonFill,
-          SurfaceFill.muted,
+          UnaSurfaceFill.muted,
           reason: style.name,
         );
-        expect(style.secondaryBadgeFill, SurfaceFill.muted, reason: style.name);
+        expect(
+          style.secondaryBadgeFill,
+          UnaSurfaceFill.muted,
+          reason: style.name,
+        );
         expect(style.secondaryBadgeSubtle, isTrue, reason: style.name);
         expect(
           style.progressTrackFill,
-          SurfaceFill.secondary,
+          UnaSurfaceFill.secondary,
           reason: style.name,
         );
         expect(style.progressTinted, isTrue, reason: style.name);
@@ -268,10 +275,10 @@ void main() {
     test("are part of a style's value", () {
       const base = StyleTokens.crisp;
       for (final changed in [
-        base.copyWith(secondaryButtonFill: SurfaceFill.muted),
-        base.copyWith(secondaryBadgeFill: SurfaceFill.muted),
+        base.copyWith(secondaryButtonFill: UnaSurfaceFill.muted),
+        base.copyWith(secondaryBadgeFill: UnaSurfaceFill.muted),
         base.copyWith(secondaryBadgeSubtle: true),
-        base.copyWith(progressTrackFill: SurfaceFill.secondary),
+        base.copyWith(progressTrackFill: UnaSurfaceFill.secondary),
         base.copyWith(progressTinted: true),
         base.copyWith(dividerMargin: 0),
         base.copyWith(timelineLineGap: 8),
@@ -287,11 +294,11 @@ void main() {
         final label = '${brightness.name}, ${formFactor.name}';
 
         test('secondaryButtonFill reaches secondaryButtonTheme ($label)', () {
-          final una = ThemeData(
+          final una = UnaThemeData(
             brightness: brightness,
             formFactor: formFactor,
           );
-          final nova = ThemeData(
+          final nova = UnaThemeData(
             style: StyleTokens.crisp,
             brightness: brightness,
             formFactor: formFactor,
@@ -325,11 +332,11 @@ void main() {
 
         test('secondaryBadgeFill and secondaryBadgeSubtle reach '
             'secondaryBadgeTheme ($label)', () {
-          final una = ThemeData(
+          final una = UnaThemeData(
             brightness: brightness,
             formFactor: formFactor,
           );
-          final nova = ThemeData(
+          final nova = UnaThemeData(
             style: StyleTokens.crisp,
             brightness: brightness,
             formFactor: formFactor,
@@ -355,11 +362,11 @@ void main() {
 
         test('progressTrackFill and progressTinted reach progressBarTheme '
             '($label)', () {
-          final una = ThemeData(
+          final una = UnaThemeData(
             brightness: brightness,
             formFactor: formFactor,
           );
-          final nova = ThemeData(
+          final nova = UnaThemeData(
             style: StyleTokens.crisp,
             brightness: brightness,
             formFactor: formFactor,
@@ -378,11 +385,11 @@ void main() {
         });
 
         test('dividerMargin reaches dividerTheme ($label)', () {
-          final una = ThemeData(
+          final una = UnaThemeData(
             brightness: brightness,
             formFactor: formFactor,
           );
-          final nova = ThemeData(
+          final nova = UnaThemeData(
             style: StyleTokens.crisp,
             brightness: brightness,
             formFactor: formFactor,
@@ -400,11 +407,11 @@ void main() {
         });
 
         test('timelineLineGap reaches timelineTheme ($label)', () {
-          final una = ThemeData(
+          final una = UnaThemeData(
             brightness: brightness,
             formFactor: formFactor,
           );
-          final nova = ThemeData(
+          final nova = UnaThemeData(
             style: StyleTokens.crisp,
             brightness: brightness,
             formFactor: formFactor,
@@ -416,18 +423,18 @@ void main() {
     }
 
     test('each token moves its component theme on its own', () {
-      final nova = ThemeData(style: StyleTokens.crisp);
+      final nova = UnaThemeData(style: StyleTokens.crisp);
       final scheme = nova.colorScheme;
-      ThemeData withStyle(StyleTokens style) => ThemeData(style: style);
+      UnaThemeData withStyle(StyleTokens style) => UnaThemeData(style: style);
 
       expect(
         withStyle(
-          StyleTokens.crisp.copyWith(secondaryButtonFill: SurfaceFill.muted),
+          StyleTokens.crisp.copyWith(secondaryButtonFill: UnaSurfaceFill.muted),
         ).secondaryButtonTheme.backgroundColor,
         scheme.muted,
       );
       final badgeFill = withStyle(
-        StyleTokens.crisp.copyWith(secondaryBadgeFill: SurfaceFill.muted),
+        StyleTokens.crisp.copyWith(secondaryBadgeFill: UnaSurfaceFill.muted),
       ).secondaryBadgeTheme;
       expect(badgeFill.backgroundColor, scheme.muted);
       // The fill alone does not change the text colour…
@@ -440,7 +447,7 @@ void main() {
       expect(badgeSubtle.backgroundColor, scheme.secondary);
 
       final track = withStyle(
-        StyleTokens.crisp.copyWith(progressTrackFill: SurfaceFill.secondary),
+        StyleTokens.crisp.copyWith(progressTrackFill: UnaSurfaceFill.secondary),
       ).progressBarTheme;
       expect(track.trackColor, scheme.secondary);
       expect(track.color, scheme.primary);
@@ -466,21 +473,21 @@ void main() {
 
     test('the two unit-based tokens follow the spacing step', () {
       const spacing = Spacing(step: 6);
-      final nova = ThemeData(style: StyleTokens.crisp, spacing: spacing);
+      final nova = UnaThemeData(style: StyleTokens.crisp, spacing: spacing);
       expect(
         nova.dividerTheme.horizontalMargin,
         const EdgeInsets.symmetric(vertical: 24),
       );
       expect(nova.timelineTheme.lineGap, 9);
-      final una = ThemeData(spacing: spacing);
+      final una = UnaThemeData(spacing: spacing);
       expect(una.dividerTheme.horizontalMargin, EdgeInsets.zero);
       expect(una.timelineTheme.lineGap, 12);
     });
 
     test('the other variant derives the same five themes', () {
       for (final style in [StyleTokens.fluid, StyleTokens.crisp]) {
-        final a = ThemeData(style: style);
-        final b = ThemeData(style: style, disableSecondaryBorder: true);
+        final a = UnaThemeData(style: style);
+        final b = UnaThemeData(style: style, disableSecondaryBorder: true);
         expect(
           b.secondaryButtonTheme.backgroundColor,
           a.secondaryButtonTheme.backgroundColor,
@@ -500,29 +507,29 @@ void main() {
     testWidgets('a una Divider takes no room beyond its line; a nova one '
         'keeps 16 either side', (tester) async {
       Widget rule() => const Center(
-        child: SizedBox(width: 200, child: Divider()),
+        child: SizedBox(width: 200, child: UnaDivider()),
       );
       await pumpUna(tester, rule());
-      expect(tester.getSize(find.byType(Divider)).height, 1);
+      expect(tester.getSize(find.byType(UnaDivider)).height, 1);
 
       await pumpUna(
         tester,
         rule(),
-        theme: ThemeData(style: StyleTokens.crisp),
+        theme: UnaThemeData(style: StyleTokens.crisp),
       );
-      expect(tester.getSize(find.byType(Divider)).height, 1 + 16 * 2);
+      expect(tester.getSize(find.byType(UnaDivider)).height, 1 + 16 * 2);
 
       Widget upright() => const Center(
-        child: SizedBox(height: 100, child: Divider.vertical()),
+        child: SizedBox(height: 100, child: UnaDivider.vertical()),
       );
       await pumpUna(tester, upright());
-      expect(tester.getSize(find.byType(Divider)).width, 1);
+      expect(tester.getSize(find.byType(UnaDivider)).width, 1);
       await pumpUna(
         tester,
         upright(),
-        theme: ThemeData(style: StyleTokens.crisp),
+        theme: UnaThemeData(style: StyleTokens.crisp),
       );
-      expect(tester.getSize(find.byType(Divider)).width, 1 + 16 * 2);
+      expect(tester.getSize(find.byType(UnaDivider)).width, 1 + 16 * 2);
     });
 
     testWidgets('the tokens reach the widgets: secondary button and badge '
@@ -535,13 +542,13 @@ void main() {
               key: const Key('column'),
               mainAxisSize: MainAxisSize.min,
               children: [
-                Button.secondary(onPressed: () {}, child: const Text('Go')),
-                const Badge.secondary(child: Text('Tag')),
-                const SizedBox(width: 200, child: ProgressBar(value: .5)),
+                UnaButton.secondary(onPressed: () {}, child: const Text('Go')),
+                const UnaBadge.secondary(child: Text('Tag')),
+                const SizedBox(width: 200, child: UnaProgressBar(value: .5)),
               ],
             ),
           ),
-          theme: ThemeData(style: style),
+          theme: UnaThemeData(style: style),
         );
         expect(tester.takeException(), isNull, reason: style.name);
         final theme = themeOf(tester, find.byKey(const Key('column')));
@@ -573,7 +580,7 @@ void main() {
 
         expect(
           paintsFill(
-            find.byType(Button),
+            find.byType(UnaButton),
             una ? scheme.muted : scheme.secondary,
           ),
           isTrue,
@@ -581,7 +588,7 @@ void main() {
         );
         expect(
           paintsFill(
-            find.byType(Badge),
+            find.byType(UnaBadge),
             una ? scheme.muted : scheme.secondary,
           ),
           isTrue,
@@ -596,7 +603,7 @@ void main() {
         // that is handed the colour.
         expect(
           paintsFill(
-            find.byType(ProgressBar),
+            find.byType(UnaProgressBar),
             una ? scheme.secondary : scheme.muted,
           ),
           isTrue,
@@ -607,7 +614,7 @@ void main() {
                       .widget<DecoratedBox>(
                         find.descendant(
                           of: find.descendant(
-                            of: find.byType(ProgressBar),
+                            of: find.byType(UnaProgressBar),
                             matching: find.byType(FractionallySizedBox),
                           ),
                           matching: find.byType(DecoratedBox),
@@ -623,10 +630,10 @@ void main() {
     });
   });
 
-  group('ThemeData.baseStyle', () {
+  group('UnaThemeData.baseStyle', () {
     test('on a desktop theme it is the style, and so is style', () {
       for (final style in styles) {
-        final theme = ThemeData(style: style);
+        final theme = UnaThemeData(style: style);
         expect(theme.baseStyle, style, reason: style.name);
         expect(theme.style, style, reason: style.name);
       }
@@ -635,7 +642,7 @@ void main() {
     test('on a phone it is still the style the theme was created with, '
         'while style is the phone metrics', () {
       for (final style in styles) {
-        final theme = ThemeData(style: style, formFactor: FormFactor.mobile);
+        final theme = UnaThemeData(style: style, formFactor: FormFactor.mobile);
         expect(theme.baseStyle, style, reason: style.name);
         expect(theme.baseStyle, theme.variant.baseStyle, reason: style.name);
         expect(
@@ -649,14 +656,14 @@ void main() {
         expect(theme.baseStyle.buttonHeight, style.buttonHeight);
       }
       expect(
-        ThemeData(formFactor: FormFactor.mobile).style,
+        UnaThemeData(formFactor: FormFactor.mobile).style,
         StyleTokens.fluidMobile,
       );
     });
 
     test('survives withFormFactor in both directions', () {
       for (final style in styles) {
-        final desktop = ThemeData(style: style);
+        final desktop = UnaThemeData(style: style);
         final mobile = desktop.withFormFactor(FormFactor.mobile);
         expect(mobile.baseStyle, style, reason: style.name);
         expect(
@@ -672,7 +679,7 @@ void main() {
       for (final style in styles) {
         for (final formFactor in FormFactor.values) {
           for (final brightness in Brightness.values) {
-            final theme = ThemeData(
+            final theme = UnaThemeData(
               style: style,
               formFactor: formFactor,
               brightness: brightness,
@@ -694,18 +701,18 @@ void main() {
       }
     });
 
-    test("ThemeData(style: other.baseStyle) reproduces a phone theme's "
+    test("UnaThemeData(style: other.baseStyle) reproduces a phone theme's "
         'style on either form factor', () {
       for (final style in styles) {
-        final phone = ThemeData(style: style, formFactor: FormFactor.mobile);
+        final phone = UnaThemeData(style: style, formFactor: FormFactor.mobile);
         expect(
-          ThemeData(style: phone.baseStyle, formFactor: FormFactor.mobile),
+          UnaThemeData(style: phone.baseStyle, formFactor: FormFactor.mobile),
           phone,
           reason: style.name,
         );
         expect(
-          ThemeData(style: phone.baseStyle),
-          ThemeData(style: style),
+          UnaThemeData(style: phone.baseStyle),
+          UnaThemeData(style: style),
           reason: style.name,
         );
       }
@@ -713,9 +720,9 @@ void main() {
 
     test("carrying a phone theme's style, not its baseStyle, bakes the "
         'phone metrics in as the desktop ones', () {
-      final phone = ThemeData(formFactor: FormFactor.mobile);
-      final wrong = ThemeData(style: phone.style);
-      final right = ThemeData(style: phone.baseStyle);
+      final phone = UnaThemeData(formFactor: FormFactor.mobile);
+      final wrong = UnaThemeData(style: phone.style);
+      final right = UnaThemeData(style: phone.baseStyle);
       // A desktop theme with 44-point buttons: the mistake `baseStyle`
       // exists to avoid.
       expect(wrong.style.buttonHeight, 44);
@@ -724,7 +731,7 @@ void main() {
     });
 
     test('a style changed on a phone theme keeps the phone', () {
-      final phone = ThemeData(formFactor: FormFactor.mobile);
+      final phone = UnaThemeData(formFactor: FormFactor.mobile);
       final copy = phone.copyWith(style: StyleTokens.crisp);
       expect(copy.baseStyle, StyleTokens.crisp);
       expect(copy.formFactor, FormFactor.mobile);
@@ -737,7 +744,7 @@ void main() {
       await pumpUna(
         tester,
         const SizedBox.expand(key: Key('page')),
-        theme: ThemeData(style: StyleTokens.pebble),
+        theme: UnaThemeData(style: StyleTokens.pebble),
         formFactor: FormFactor.mobile,
       );
       final theme = themeOf(tester, find.byKey(const Key('page')));
@@ -747,13 +754,13 @@ void main() {
     });
   });
 
-  group('ThemeData.buttonDecoration', () {
+  group('UnaThemeData.buttonDecoration', () {
     const pill = BorderRadius.all(Radius.circular(999));
     const eight = BorderRadius.all(Radius.circular(8));
 
     test('applies the radius to the border', () {
       for (final style in styles) {
-        final theme = ThemeData(style: style);
+        final theme = UnaThemeData(style: style);
         for (final radius in [pill, eight, BorderRadius.zero]) {
           final decoration = theme.buttonDecoration(radius: radius);
           expect(decoration.border!.borderRadius, radius, reason: style.name);
@@ -770,7 +777,7 @@ void main() {
         'curves are concentric', () {
       for (final style in styles) {
         for (final brightness in Brightness.values) {
-          final theme = ThemeData(style: style, brightness: brightness);
+          final theme = UnaThemeData(style: style, brightness: brightness);
           final ringWidth = theme.style.ringWidth;
           final ring = theme
               .buttonDecoration(radius: eight)
@@ -797,7 +804,7 @@ void main() {
 
     test('each corner is inflated on its own, and a square corner stays '
         'square', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       final ringWidth = theme.style.ringWidth;
       const radius = BorderRadius.only(
         topLeft: Radius.circular(4),
@@ -829,7 +836,7 @@ void main() {
     test('there is no ring under disableSecondaryBorder: true', () {
       for (final style in styles) {
         for (final formFactor in FormFactor.values) {
-          final theme = ThemeData(
+          final theme = UnaThemeData(
             style: style,
             formFactor: formFactor,
             disableSecondaryBorder: true,
@@ -844,7 +851,7 @@ void main() {
     });
 
     test('it sets the shape and the ring and nothing else', () {
-      final decoration = ThemeData().buttonDecoration(radius: pill);
+      final decoration = UnaThemeData().buttonDecoration(radius: pill);
       expect(decoration.color, isNull);
       expect(decoration.shadows, isNull);
       expect(decoration.focusedBorder, isNull);
@@ -855,7 +862,7 @@ void main() {
     });
 
     test('it is a value: two calls compare equal', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       expect(
         theme.buttonDecoration(radius: pill),
         theme.buttonDecoration(radius: pill),
@@ -870,15 +877,15 @@ void main() {
       tester,
     ) async {
       useTraditionalHighlights();
-      late ThemeData theme;
+      late UnaThemeData theme;
       await pumpUna(
         tester,
         Center(
           child: Builder(
             builder: (context) {
-              theme = Theme.of(context);
-              return Button.outline(
-                style: ButtonTheme(
+              theme = UnaTheme.of(context);
+              return UnaButton.outline(
+                style: UnaButtonTheme(
                   decoration: theme.buttonDecoration(
                     radius: theme.radii.full,
                   ),
@@ -893,7 +900,7 @@ void main() {
       expect(tester.takeException(), isNull);
       final decorator = tester.widget<Decorator>(
         find.descendant(
-          of: find.byType(Button),
+          of: find.byType(UnaButton),
           matching: find.byType(Decorator),
         ),
       );
@@ -906,23 +913,23 @@ void main() {
             .borderRadius,
       );
       // An outline button keeps its outline: only the corners changed.
-      final size = tester.getSize(find.byType(Button));
+      final size = tester.getSize(find.byType(UnaButton));
       expect(size.height, 36);
     });
 
-    testWidgets('IconButton builds its shape through it', (tester) async {
+    testWidgets('UnaIconButton builds its shape through it', (tester) async {
       for (final disableSecondaryBorder in [false, true]) {
         await pumpUna(
           tester,
           Center(
-            child: IconButton.secondary(
+            child: UnaIconButton.secondary(
               icon: const Icon(PhosphorIconsRegular.plus),
               onPressed: () {},
             ),
           ),
-          theme: ThemeData(disableSecondaryBorder: disableSecondaryBorder),
+          theme: UnaThemeData(disableSecondaryBorder: disableSecondaryBorder),
         );
-        final theme = themeOf(tester, find.byType(IconButton));
+        final theme = themeOf(tester, find.byType(UnaIconButton));
         // una rounds its icon buttons through a style token.
         final token = theme.style.iconButtonRadius;
         expect(token, isNotNull);
@@ -931,7 +938,7 @@ void main() {
         );
         final decorator = tester.widget<Decorator>(
           find.descendant(
-            of: find.byType(IconButton),
+            of: find.byType(UnaIconButton),
             matching: find.byType(Decorator),
           ),
         );
@@ -957,14 +964,14 @@ void main() {
     DefaultThemeVariant variant({
       StyleTokens style = StyleTokens.fluid,
       FormFactor formFactor = FormFactor.desktop,
-      ColorScheme? menuColorScheme,
+      UnaColorScheme? menuColorScheme,
       bool menuTranslucent = false,
-      ColorScheme colorScheme = const OceanColorScheme.light(),
+      UnaColorScheme colorScheme = const OceanColorScheme.light(),
     }) {
       return DefaultThemeVariant(
         colorScheme: colorScheme,
         radius: const BorderRadius.all(Radius.circular(8)),
-        effectiveTextTheme: TextTheme(),
+        effectiveTextTheme: UnaTextTheme(),
         style: style,
         formFactor: formFactor,
         menuColorScheme: menuColorScheme,
@@ -1077,7 +1084,7 @@ void main() {
       final none = DefaultThemeNoSecondaryBorderVariant(
         colorScheme: const OceanColorScheme.light(),
         radius: const BorderRadius.all(Radius.circular(8)),
-        effectiveTextTheme: TextTheme(),
+        effectiveTextTheme: UnaTextTheme(),
       );
       expect(none, isNot(secondary));
       expect(secondary, isNot(none));
@@ -1086,25 +1093,25 @@ void main() {
         DefaultThemeNoSecondaryBorderVariant(
           colorScheme: const OceanColorScheme.light(),
           radius: const BorderRadius.all(Radius.circular(8)),
-          effectiveTextTheme: TextTheme(),
+          effectiveTextTheme: UnaTextTheme(),
         ),
       );
     });
 
     test('themes that differ only in a menu setting are different themes', () {
-      final plain = ThemeData();
-      expect(ThemeData(menuTranslucent: true), isNot(plain));
+      final plain = UnaThemeData();
+      expect(UnaThemeData(menuTranslucent: true), isNot(plain));
       expect(
-        ThemeData(menuColorScheme: const OceanColorScheme.dark()),
+        UnaThemeData(menuColorScheme: const OceanColorScheme.dark()),
         isNot(plain),
       );
       expect(
-        ThemeData(menuTranslucent: true),
-        ThemeData(menuTranslucent: true),
+        UnaThemeData(menuTranslucent: true),
+        UnaThemeData(menuTranslucent: true),
       );
       expect(
-        ThemeData(menuColorScheme: const OceanColorScheme.dark()),
-        ThemeData(menuColorScheme: const OceanColorScheme.dark()),
+        UnaThemeData(menuColorScheme: const OceanColorScheme.dark()),
+        UnaThemeData(menuColorScheme: const OceanColorScheme.dark()),
       );
     });
   });

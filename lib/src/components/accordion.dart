@@ -14,22 +14,22 @@ import 'package:una/src/utils/gesture_detector.dart';
 import 'package:una/src/utils/provider.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// {@template AccordionController}
-/// A controller for managing the state of a [Accordion] widget.
+/// {@template UnaAccordionController}
+/// A controller for managing the state of a [UnaAccordion] widget.
 ///
-/// Supports both single `AccordionController` and multiple item expansion
-/// modes `AccordionController.multiple`.
+/// Supports both single `UnaAccordionController` and multiple item expansion
+/// modes `UnaAccordionController.multiple`.
 /// {@endtemplate}
-class AccordionController<T> extends ValueNotifier<List<T>> {
-  /// {@macro AccordionController}
-  AccordionController([T? value])
-    : _variant = AccordionVariant.single,
+class UnaAccordionController<T> extends ValueNotifier<List<T>> {
+  /// {@macro UnaAccordionController}
+  UnaAccordionController([T? value])
+    : _variant = UnaAccordionVariant.single,
       super(List<T>.unmodifiable([?value]));
 
-  /// Creates a controller for [Accordion.multiple], where any number of
+  /// Creates a controller for [UnaAccordion.multiple], where any number of
   /// items can be open at once. [value] lists the items open at the start.
-  AccordionController.multiple([List<T>? value])
-    : _variant = AccordionVariant.multiple,
+  UnaAccordionController.multiple([List<T>? value])
+    : _variant = UnaAccordionVariant.multiple,
       super(List<T>.unmodifiable(value ?? <T>[]));
 
   @override
@@ -37,7 +37,7 @@ class AccordionController<T> extends ValueNotifier<List<T>> {
     super.value = List<T>.unmodifiable(newValue);
   }
 
-  final AccordionVariant _variant;
+  final UnaAccordionVariant _variant;
 
   /// Toggles the expansion state of the item with the given value [v].
   ///
@@ -46,13 +46,13 @@ class AccordionController<T> extends ValueNotifier<List<T>> {
   /// list of expanded items.
   void toggle(T v) {
     switch (_variant) {
-      case AccordionVariant.single:
+      case UnaAccordionVariant.single:
         if (value.contains(v)) {
           value = <T>[];
         } else {
           value = <T>[v];
         }
-      case AccordionVariant.multiple:
+      case UnaAccordionVariant.multiple:
         if (value.contains(v)) {
           value = value.toList()..remove(v);
         } else {
@@ -62,8 +62,8 @@ class AccordionController<T> extends ValueNotifier<List<T>> {
   }
 }
 
-/// Variants available for the [Accordion] widget.
-enum AccordionVariant {
+/// Variants available for the [UnaAccordion] widget.
+enum UnaAccordionVariant {
   /// Only one item can be open at a time. Opening an item closes the others.
   single,
 
@@ -73,94 +73,96 @@ enum AccordionVariant {
 
 /// A customizable accordion widget that manages collapsible items.
 ///
-/// The [Accordion] widget allows users to expand and collapse items,
+/// The [UnaAccordion] widget allows users to expand and collapse items,
 /// supporting either single or multiple open items at a time. Use
-/// [Accordion.multiple] for multiple open items or the default constructor
-/// for single-item behavior. Items are defined using [AccordionItem].
-class Accordion<T> extends StatefulWidget {
+/// [UnaAccordion.multiple] for multiple open items or the default constructor
+/// for single-item behavior. Items are defined using [UnaAccordionItem].
+class UnaAccordion<T> extends StatefulWidget {
   /// Creates a single-type accordion where only one item can be expanded at a
   /// time.
-  Accordion({
+  UnaAccordion({
     super.key,
     required this.children,
     T? initialValue,
     this.maintainState,
     this.controller,
-  }) : variant = AccordionVariant.single,
+  }) : variant = UnaAccordionVariant.single,
        initialValues = <T>[?initialValue],
        assert(
-         controller == null || controller._variant == AccordionVariant.single,
-         'Pass a single-mode AccordionController to Accordion(...)',
+         controller == null ||
+             controller._variant == UnaAccordionVariant.single,
+         'Pass a single-mode UnaAccordionController to UnaAccordion(...)',
        );
 
   /// Creates a multiple-type accordion where multiple items can be expanded
   /// simultaneously.
-  Accordion.multiple({
+  UnaAccordion.multiple({
     super.key,
     required this.children,
     this.initialValues,
     this.maintainState,
     this.controller,
-  }) : variant = AccordionVariant.multiple,
+  }) : variant = UnaAccordionVariant.multiple,
        assert(
-         controller == null || controller._variant == AccordionVariant.multiple,
-         'Pass a multiple-mode AccordionController to '
-         'Accordion.multiple(...)',
+         controller == null ||
+             controller._variant == UnaAccordionVariant.multiple,
+         'Pass a multiple-mode UnaAccordionController to '
+         'UnaAccordion.multiple(...)',
        );
 
-  /// {@template Accordion.variant}
-  /// The type of accordion, either [AccordionVariant.single] or
-  /// [AccordionVariant.multiple].
+  /// {@template UnaAccordion.variant}
+  /// The type of accordion, either [UnaAccordionVariant.single] or
+  /// [UnaAccordionVariant.multiple].
   /// Determines whether only one or multiple items can be expanded at once.
   /// {@endtemplate}
-  final AccordionVariant variant;
+  final UnaAccordionVariant variant;
 
-  /// {@template Accordion.children}
-  /// The list of [AccordionItem] widgets that make up the accordion's
+  /// {@template UnaAccordion.children}
+  /// The list of [UnaAccordionItem] widgets that make up the accordion's
   /// content. Each item can be expanded or collapsed independently based on
   /// [variant].
   /// {@endtemplate}
   final Iterable<Widget> children;
 
-  /// {@template Accordion.initialValues}
-  /// The values of the items expanded at first: the `initialValue` of an
-  /// [Accordion], or every value of an [Accordion.multiple].
+  /// {@template UnaAccordion.initialValues}
+  /// The values of the items expanded at first: the `initialValue` of a
+  /// [UnaAccordion], or every value of a [UnaAccordion.multiple].
   /// {@endtemplate}
   final List<T>? initialValues;
 
-  /// {@template Accordion.maintainState}
+  /// {@template UnaAccordion.maintainState}
   /// Whether to maintain the state of closed items in the widget tree.
   /// If true, closed items remain built but hidden; if false, they are removed.
   /// {@endtemplate}
   final bool? maintainState;
 
-  /// {@macro AccordionController}
-  final AccordionController<T>? controller;
+  /// {@macro UnaAccordionController}
+  final UnaAccordionController<T>? controller;
 
   @override
-  State<Accordion<T>> createState() => _AccordionState<T>();
+  State<UnaAccordion<T>> createState() => _AccordionState<T>();
 }
 
-/// The state of a [Accordion].
+/// The state of a [UnaAccordion].
 ///
 /// Its items find it in the widget tree to read the controller and
 /// [maintainState].
-class _AccordionState<T> extends State<Accordion<T>> {
-  AccordionController<T>? _controller;
+class _AccordionState<T> extends State<UnaAccordion<T>> {
+  UnaAccordionController<T>? _controller;
 
-  /// The controller in use: [Accordion.controller] when given, otherwise
-  /// an internal one created from [Accordion.initialValues].
-  AccordionController<T> get effectiveController {
+  /// The controller in use: [UnaAccordion.controller] when given, otherwise
+  /// an internal one created from [UnaAccordion.initialValues].
+  UnaAccordionController<T> get effectiveController {
     if (widget.controller != null) return widget.controller!;
     if (_controller != null) return _controller!;
     return switch (widget.variant) {
-      AccordionVariant.single => _controller ??= AccordionController<T>(
+      UnaAccordionVariant.single => _controller ??= UnaAccordionController<T>(
         widget.initialValues != null && widget.initialValues!.isNotEmpty
             ? widget.initialValues!.first
             : null,
       ),
-      AccordionVariant.multiple =>
-        _controller ??= AccordionController<T>.multiple(
+      UnaAccordionVariant.multiple =>
+        _controller ??= UnaAccordionController<T>.multiple(
           widget.initialValues,
         ),
     };
@@ -173,7 +175,7 @@ class _AccordionState<T> extends State<Accordion<T>> {
   }
 
   @override
-  void didUpdateWidget(covariant Accordion<T> oldWidget) {
+  void didUpdateWidget(covariant UnaAccordion<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Switched from internal to external controller: dispose internal.
     if (oldWidget.controller == null && widget.controller != null) {
@@ -190,10 +192,10 @@ class _AccordionState<T> extends State<Accordion<T>> {
 
   /// Whether closed items stay in the tree.
   ///
-  /// Resolves [Accordion.maintainState], then the theme, then false.
+  /// Resolves [UnaAccordion.maintainState], then the theme, then false.
   bool get maintainState {
     return widget.maintainState ??
-        Theme.of(context, listen: false).accordionTheme.maintainState ??
+        UnaTheme.of(context, listen: false).accordionTheme.maintainState ??
         false;
   }
 
@@ -213,14 +215,14 @@ class _AccordionState<T> extends State<Accordion<T>> {
   }
 }
 
-/// An individual item within a [Accordion], capable of being expanded or
+/// An individual item within a [UnaAccordion], capable of being expanded or
 /// collapsed.
 ///
 /// Each item has a title and content, with customizable appearance and
 /// animations.
-class AccordionItem<T> extends StatefulWidget {
+class UnaAccordionItem<T> extends StatefulWidget {
   /// Creates an accordion item with a specific value, title, and content.
-  const AccordionItem({
+  const UnaAccordionItem({
     super.key,
     required this.value,
     required this.title,
@@ -234,77 +236,77 @@ class AccordionItem<T> extends StatefulWidget {
     this.trailing,
   });
 
-  /// {@template AccordionItem.value}
+  /// {@template UnaAccordionItem.value}
   /// The unique value identifying this item within the accordion.
   /// Used to track its expansion state in the [_AccordionState].
   /// {@endtemplate}
   final T value;
 
-  /// {@template AccordionItem.title}
+  /// {@template UnaAccordionItem.title}
   /// The title widget of the item, typically a [Text] widget, displayed in the
   /// header.
   /// Styled by [titleStyle] or theme defaults.
   /// {@endtemplate}
   final Widget title;
 
-  /// {@template AccordionItem.child}
+  /// {@template UnaAccordionItem.child}
   /// The content widget displayed when the item is expanded. It opens and
   /// closes on the theme's `Motion.smooth` spring, which keeps its velocity
   /// when interrupted.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@template AccordionItem.separator}
+  /// {@template UnaAccordionItem.separator}
   /// The widget displayed below the item as a separator, defaults to a
-  /// Divider if null.
+  /// `UnaDivider` if null.
   /// {@endtemplate}
   final Widget? separator;
 
-  /// {@template AccordionItem.icon}
+  /// {@template UnaAccordionItem.icon}
   /// The item's icon, a caret pointing down by default. It is shown in the
   /// header and turns half a turn as the item opens.
   /// {@endtemplate}
   final Widget? icon;
 
-  /// {@template AccordionItem.padding}
+  /// {@template UnaAccordionItem.padding}
   /// Padding around the header content, defaults to vertical padding of 16 if
   /// not specified.
   /// Controls the spacing within the item's header.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template AccordionItem.underlineTitleOnHover}
+  /// {@template UnaAccordionItem.underlineTitleOnHover}
   /// Whether to underline the title when hovered, defaults to true if not
   /// specified.
   /// Enhances visual feedback on mouse hover.
   /// {@endtemplate}
   final bool? underlineTitleOnHover;
 
-  /// {@template AccordionItem.titleStyle}
+  /// {@template UnaAccordionItem.titleStyle}
   /// Style for the title text, overrides theme default if provided.
   /// Controls font size, weight, and other text properties of the
-  /// [AccordionItem.title].
+  /// [UnaAccordionItem.title].
   /// {@endtemplate}
   final TextStyle? titleStyle;
 
-  /// {@template AccordionItem.focusNode}
+  /// {@template UnaAccordionItem.focusNode}
   /// The focus node for keyboard navigation, created internally if not
   /// provided.
   /// Enables focus handling and shortcuts like Enter key toggling.
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template AccordionItem.trailing}
+  /// {@template UnaAccordionItem.trailing}
   /// An action in the header, between the title and the chevron: a
   /// "Reset" link or a count badge. Taps on it do not toggle the item.
   /// {@endtemplate}
   final Widget? trailing;
 
   @override
-  State<AccordionItem<T>> createState() => _AccordionItemState<T>();
+  State<UnaAccordionItem<T>> createState() => _AccordionItemState<T>();
 }
 
-class _AccordionItemState<T> extends State<AccordionItem<T>>
+class _AccordionItemState<T> extends State<UnaAccordionItem<T>>
     with SingleTickerProviderStateMixin {
   final hovered = ValueNotifier(false);
 
@@ -324,7 +326,7 @@ class _AccordionItemState<T> extends State<AccordionItem<T>>
   }
 
   @override
-  void didUpdateWidget(covariant AccordionItem<T> oldWidget) {
+  void didUpdateWidget(covariant UnaAccordionItem<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Internal -> external: detach from internal, attach to external.
     if (oldWidget.focusNode == null && widget.focusNode != null) {
@@ -374,8 +376,8 @@ class _AccordionItemState<T> extends State<AccordionItem<T>>
       valueListenable: inherited.effectiveController,
       builder: (context, value, child) {
         final expanded = value.contains(widget.value);
-        final theme = Theme.of(context);
-        final effectiveSeparator = widget.separator ?? const Divider();
+        final theme = UnaTheme.of(context);
+        final effectiveSeparator = widget.separator ?? const UnaDivider();
 
         // The content opens and the chevron turns on one spring.
         final motion = Motion.of(context);

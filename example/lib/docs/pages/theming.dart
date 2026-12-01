@@ -4,7 +4,7 @@ final themingDoc = ComponentDoc(
   slug: 'theming',
   title: 'Theming',
   description:
-      'One `ThemeData` drives every component through its colour scheme, '
+      'One `UnaThemeData` drives every component through its colour scheme, '
       'radius, typography, and per-component overrides.',
   body: (context) => const DocProse(
     children: [
@@ -13,11 +13,11 @@ final themingDoc = ComponentDoc(
         children: [
           DocParagraph(
             'Every component resolves its appearance from the nearest '
-            '`Theme`. Your own widgets read it the same way.',
+            '`UnaTheme`. Your own widgets read it the same way.',
           ),
           CodeBlock(
             code: '''
-final theme = Theme.of(context);
+final theme = UnaTheme.of(context);
 
 theme.colorScheme.primary;   // the palette
 theme.textTheme.p;           // the type scale
@@ -42,10 +42,10 @@ theme.formFactor;            // desktop or mobile''',
           CodeBlock(
             code: '''
 UnaApp(
-  theme: ThemeData(
+  theme: UnaThemeData(
     colorScheme: const IrisColorScheme.light(),
   ),
-  darkTheme: ThemeData(
+  darkTheme: UnaThemeData(
     brightness: Brightness.dark,
     colorScheme: const IrisColorScheme.dark(),
   ),
@@ -61,7 +61,7 @@ for (final scheme in ColorSchemes.values) {
   scheme.label;              // 'Slate', 'Ocean', …
   scheme.of(Brightness.dark); // its dark palette
 }
-ColorScheme.fromName('forest', brightness: Brightness.dark);''',
+UnaColorScheme.fromName('forest', brightness: Brightness.dark);''',
           ),
         ],
       ),
@@ -70,20 +70,20 @@ ColorScheme.fromName('forest', brightness: Brightness.dark);''',
         children: [
           DocParagraph(
             'Charts draw their series in the scheme\'s `chart1`…`chart5`, '
-            'which every built-in scheme sets to `ChartPalette.green`. That '
+            'which every built-in scheme sets to `UnaChartPalette.green`. That '
             'is five shades of one green, a darker one first on a light '
             'page and a lighter one on a dark page. '
-            '`ThemeData(chartPalette:)` swaps in another. The presets are '
-            'shadcn/ui\'s chart themes — `ChartPalette.multicolor`, '
+            '`UnaThemeData(chartPalette:)` swaps in another. The presets are '
+            'shadcn/ui\'s chart themes — `UnaChartPalette.multicolor`, '
             '`slate`, and one per colour from `red` around to `rose` — and '
             'a palette of your own is any colours, light and dark.',
           ),
           CodeBlock(
             code: '''
-ThemeData(chartPalette: ChartPalette.blue)
+UnaThemeData(chartPalette: UnaChartPalette.blue)
 
-ThemeData(
-  chartPalette: const ChartPalette(
+UnaThemeData(
+  chartPalette: const UnaChartPalette(
     light: [Color(0xFF0F766E), Color(0xFFF59E0B), Color(0xFF6366F1)],
     dark: [Color(0xFF2DD4BF), Color(0xFFFBBF24), Color(0xFF818CF8)],
   ),
@@ -91,7 +91,7 @@ ThemeData(
           ),
           DocParagraph(
             'For one chart, or a chart with more series than five, '
-            '`ChartTheme(palette:)` sets the colours of the charts below it.',
+            '`UnaChartTheme(palette:)` sets the colours of the charts below it.',
           ),
         ],
       ),
@@ -110,7 +110,7 @@ ThemeData(
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   colorScheme: const GraphiteColorScheme.light()
       .applyAccent(const Color(0xFF6D28D9)),
 )''',
@@ -128,7 +128,7 @@ ThemeData(
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   colorScheme: const OceanColorScheme.light(
     primary: Color(0xFF16A34A),
     custom: {
@@ -138,7 +138,7 @@ ThemeData(
 )
 
 // Read it back anywhere:
-Theme.of(context).colorScheme.custom['highlight'];''',
+UnaTheme.of(context).colorScheme.custom['highlight'];''',
           ),
           DocParagraph(
             'An extension keeps custom colours as convenient as the '
@@ -146,7 +146,7 @@ Theme.of(context).colorScheme.custom['highlight'];''',
           ),
           CodeBlock(
             code: '''
-extension AppColors on ColorScheme {
+extension AppColors on UnaColorScheme {
   Color get highlight => custom['highlight']!;
 }''',
           ),
@@ -156,15 +156,15 @@ extension AppColors on ColorScheme {
         title: 'Component themes',
         children: [
           DocParagraph(
-            'Every component has a theme slot on `ThemeData`, such as '
+            'Every component has a theme slot on `UnaThemeData`, such as '
             '`primaryButtonTheme`, `cardTheme` and `textFieldTheme`. '
             'Values you pass are merged over what the style derives, so an '
             'override touches exactly the property you name.',
           ),
           CodeBlock(
             code: '''
-ThemeData(
-  primaryButtonTheme: const ButtonTheme(
+UnaThemeData(
+  primaryButtonTheme: const UnaButtonTheme(
     backgroundColor: Color(0xFF16A34A),
   ),
 )''',
@@ -184,7 +184,7 @@ ThemeData(
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   radius: const BorderRadius.all(Radius.circular(14)),
 )''',
           ),
@@ -206,10 +206,10 @@ ThemeData(
           ),
           CodeBlock(
             code: '''
-ThemeData(
+UnaThemeData(
   menuColorScheme: const OceanColorScheme.dark(),
   menuTranslucent: true,
-  menuAccent: MenuAccent.bold,
+  menuAccent: UnaMenuAccent.bold,
 )''',
           ),
         ],

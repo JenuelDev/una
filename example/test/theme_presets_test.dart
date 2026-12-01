@@ -50,7 +50,7 @@ void main() {
       expect(bloom.colors, ColorSchemes.rose);
       expect(
         bloom.build().radius.topLeft.x,
-        greaterThan(ThemeData(style: StyleTokens.pebble).radius.topLeft.x),
+        greaterThan(UnaThemeData(style: StyleTokens.pebble).radius.topLeft.x),
       );
 
       // The sharp one: Sharp, square all the way out, serif and mono.
@@ -279,7 +279,7 @@ void main() {
 
   group('theme equality', () {
     test('the same configuration built twice is the same theme', () {
-      // `AnimatedTheme` restarts a 200 ms lerp across every component theme
+      // `UnaAnimatedTheme` restarts a 200 ms lerp across every component theme
       // whenever the theme is not `==` to the last one, so this is what keeps
       // an unrelated rebuild of `App` from re-animating the whole app.
       final configs = [
@@ -299,7 +299,7 @@ void main() {
       ];
       for (final config in configs) {
         for (final brightness in Brightness.values) {
-          ThemeData build() => config
+          UnaThemeData build() => config
               .copyWith(brightness: brightness)
               .build(customTextStyles: const {'x': TextStyle(fontSize: 16)});
           final a = build();
@@ -349,7 +349,7 @@ void main() {
             .build();
         expect(
           theme,
-          ThemeData(
+          UnaThemeData(
             brightness: brightness,
             textTheme: EditorFont.byTitle('Geist').textTheme(),
           ),
@@ -360,25 +360,25 @@ void main() {
   });
 
   group('the exported code', () {
-    test('for the default configuration is ThemeData with its font', () {
+    test('for the default configuration is UnaThemeData with its font', () {
       expect(const ThemeEditorConfig().toDartSnippet(), '''
-ThemeData(
-  textTheme: TextTheme.fromGoogleFont(GoogleFonts.geist),
+UnaThemeData(
+  textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.geist),
 )''');
       // Dark differs only in saying so: the package picks the teal scheme
       // for the brightness itself.
       expect(
         const ThemeEditorConfig(brightness: Brightness.dark).toDartSnippet(),
         '''
-ThemeData(
+UnaThemeData(
   brightness: Brightness.dark,
-  textTheme: TextTheme.fromGoogleFont(GoogleFonts.geist),
+  textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.geist),
 )''',
       );
       // …and it is true: that code is this theme, the font aside (a font
       // builder compares by identity, and the editor caches its own).
-      final exported = ThemeData(
-        textTheme: TextTheme.fromGoogleFont(GoogleFonts.geist),
+      final exported = UnaThemeData(
+        textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.geist),
       );
       final built = const ThemeEditorConfig().build();
       expect(built.style, exported.style);
@@ -392,12 +392,12 @@ ThemeData(
       expect(const ThemeEditorConfig().toAppSnippet(), '''
 // flutter pub add google_fonts
 UnaApp(
-  theme: ThemeData(
-    textTheme: TextTheme.fromGoogleFont(GoogleFonts.geist),
+  theme: UnaThemeData(
+    textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.geist),
   ),
-  darkTheme: ThemeData(
+  darkTheme: UnaThemeData(
     brightness: Brightness.dark,
-    textTheme: TextTheme.fromGoogleFont(GoogleFonts.geist),
+    textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.geist),
   ),
   // home, routes and the rest of your app.
 )''');
@@ -433,9 +433,9 @@ UnaApp(
         snippet,
         copyWithReachesPhone
             ? '''
-ThemeData(
+UnaThemeData(
   colorScheme: const IrisColorScheme.light(),
-  textTheme: TextTheme.fromGoogleFont(GoogleFonts.manrope),
+  textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.manrope),
   style: StyleTokens.fluid.copyWith(
     cardOpacity: 0.7,
     cardOpacityDark: 0.7,
@@ -447,9 +447,9 @@ ThemeData(
   menuTranslucent: true,
 )'''
             : '''
-ThemeData(
+UnaThemeData(
   colorScheme: const IrisColorScheme.light(),
-  textTheme: TextTheme.fromGoogleFont(GoogleFonts.manrope),
+  textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.manrope),
   style: StyleTokens.fluid.copyWith(
     cardOpacity: 0.7,
     cardOpacityDark: 0.7,
@@ -499,9 +499,9 @@ ThemeData(
                     glassBlur: 32,
                   ),
             );
-      final exported = ThemeData(
+      final exported = UnaThemeData(
         colorScheme: const IrisColorScheme.light(),
-        textTheme: TextTheme.fromGoogleFont(GoogleFonts.manrope),
+        textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.manrope),
         style: style,
         menuTranslucent: true,
       );
@@ -531,8 +531,8 @@ ThemeData(
       // it.
       final config = const ThemeEditorConfig().copyWith(pageMarginScale: 1.5);
       expect(config.toDartSnippet(), '''
-ThemeData(
-  textTheme: TextTheme.fromGoogleFont(GoogleFonts.geist),
+UnaThemeData(
+  textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.geist),
   style: StyleTokens.fluid.copyWith(
     pagePaddingX: 36,
     pagePaddingY: 36,
@@ -543,8 +543,8 @@ ThemeData(
   ),
 )''');
 
-      final exported = ThemeData(
-        textTheme: TextTheme.fromGoogleFont(GoogleFonts.geist),
+      final exported = UnaThemeData(
+        textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.geist),
         style: StyleTokens.fluid.copyWith(
           pagePaddingX: 36,
           pagePaddingY: 36,
@@ -575,40 +575,41 @@ ThemeData(
       // Sharp derives its phone metrics from itself, so the docked bottom
       // bar reaches them without being repeated.
       expect(snippet, '''
-ThemeData(
+UnaThemeData(
   colorScheme: const ForestColorScheme.light(),
   radius: BorderRadius.circular(0),
-  textTheme: TextTheme.fromGoogleFont(GoogleFonts.jetBrainsMono).copyWith(
-    h1Large: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h1Large,
-    h1: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h1,
-    h2: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h2,
-    h3: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h3,
-    h4: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h4,
+  textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.jetBrainsMono).copyWith(
+    h1Large: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h1Large,
+    h1: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h1,
+    h2: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h2,
+    h3: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h3,
+    h4: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h4,
   ),
   style: StyleTokens.sharp.copyWith(
     bottomNavigationFloating: false,
   ),
   disableSecondaryBorder: true,
   menuColorScheme: const ForestColorScheme.dark(),
-  menuAccent: MenuAccent.bold,
+  menuAccent: UnaMenuAccent.bold,
 )''');
 
-      final exported = ThemeData(
+      final exported = UnaThemeData(
         colorScheme: const ForestColorScheme.light(),
         radius: BorderRadius.circular(0),
-        textTheme: TextTheme.fromGoogleFont(GoogleFonts.jetBrainsMono).copyWith(
-          h1Large: TextTheme.fromGoogleFont(
-            GoogleFonts.playfairDisplay,
-          ).h1Large,
-          h1: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h1,
-          h2: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h2,
-          h3: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h3,
-          h4: TextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h4,
-        ),
+        textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.jetBrainsMono)
+            .copyWith(
+              h1Large: UnaTextTheme.fromGoogleFont(
+                GoogleFonts.playfairDisplay,
+              ).h1Large,
+              h1: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h1,
+              h2: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h2,
+              h3: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h3,
+              h4: UnaTextTheme.fromGoogleFont(GoogleFonts.playfairDisplay).h4,
+            ),
         style: StyleTokens.sharp.copyWith(bottomNavigationFloating: false),
         disableSecondaryBorder: true,
         menuColorScheme: const ForestColorScheme.dark(),
-        menuAccent: MenuAccent.bold,
+        menuAccent: UnaMenuAccent.bold,
       );
       final built = ThemePreset.press.config.build();
       for (final formFactor in FormFactor.values) {
@@ -701,7 +702,7 @@ ThemeData(
         expect(
           ThemeEditorConfig(fontTitle: font.title).toDartSnippet(),
           contains(
-            'TextTheme.fromGoogleFont(GoogleFonts.${names[font.title]}),',
+            'UnaTextTheme.fromGoogleFont(GoogleFonts.${names[font.title]}),',
           ),
           reason: font.title,
         );
@@ -719,7 +720,7 @@ ThemeData(
         final snippet = preset.config.toAppSnippet();
         expect(snippet, isNot(contains('Shad')), reason: preset.label);
         expect(snippet, contains('UnaApp('));
-        expect(snippet, contains('darkTheme: ThemeData('));
+        expect(snippet, contains('darkTheme: UnaThemeData('));
         // The dark half names the dark scheme.
         if (preset.config.colors != ColorSchemes.slate) {
           expect(snippet, contains('ColorScheme.light()'));

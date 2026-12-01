@@ -43,7 +43,7 @@ import 'package:una/src/utils/provider.dart';
 part 'menu_items.dart';
 part 'show_menu.dart';
 
-/// {@template ContextMenuRegion}
+/// {@template UnaContextMenuRegion}
 /// A widget that shows the context menu when the user right clicks the [child]
 /// or long presses it (only on android and ios), unless a value to
 /// [longPressEnabled] is provided.
@@ -51,9 +51,9 @@ part 'show_menu.dart';
 /// On Android and iOS, tapping the [child] also shows the context menu by
 /// default. This can be overridden using [tapEnabled].
 /// {@endtemplate}
-class ContextMenuRegion extends StatefulWidget {
-  /// {@macro ContextMenuRegion}
-  const ContextMenuRegion({
+class UnaContextMenuRegion extends StatefulWidget {
+  /// {@macro UnaContextMenuRegion}
+  const UnaContextMenuRegion({
     super.key,
     required this.child,
     this.items = const [],
@@ -72,42 +72,42 @@ class ContextMenuRegion extends StatefulWidget {
     this.requestFocus = true,
   });
 
-  /// {@macro ContextMenu.requestFocus}
+  /// {@macro UnaContextMenu.requestFocus}
   final bool requestFocus;
 
-  /// {@template ContextMenuRegion.child}
+  /// {@template UnaContextMenuRegion.child}
   /// The child that triggers the visibility of the context menu.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@macro ContextMenu.items}
+  /// {@macro UnaContextMenu.items}
   final List<Widget> items;
 
-  /// {@macro ContextMenu.itemsBuilder}
+  /// {@macro UnaContextMenu.itemsBuilder}
   final List<Widget> Function(BuildContext context)? itemsBuilder;
 
-  /// {@macro ContextMenu.open}
+  /// {@macro UnaContextMenu.open}
   final bool? open;
 
-  /// {@macro ContextMenu.constraints}
+  /// {@macro UnaContextMenu.constraints}
   final BoxConstraints? constraints;
 
-  /// {@macro ContextMenu.padding}
+  /// {@macro UnaContextMenu.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Popover.shadows}
+  /// {@macro UnaPopover.shadows}
   final List<BoxShadow>? shadows;
 
-  /// {@macro Popover.decoration}
+  /// {@macro UnaPopover.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Popover.filter}
+  /// {@macro UnaPopover.filter}
   final ImageFilter? filter;
 
-  /// {@macro ContextMenu.controller}
-  final PopoverController? controller;
+  /// {@macro UnaContextMenu.controller}
+  final UnaPopoverController? controller;
 
-  /// {@template ContextMenuRegion.hitTestBehavior}
+  /// {@template UnaContextMenuRegion.hitTestBehavior}
   /// How this gesture detector should behave during hit testing.
   ///
   /// This defaults to [HitTestBehavior.opaque].
@@ -120,13 +120,13 @@ class ContextMenuRegion extends StatefulWidget {
   /// to null.
   final Set<PointerDeviceKind>? supportedDevices;
 
-  /// {@template ContextMenuRegion.longPressEnabled}
+  /// {@template UnaContextMenuRegion.longPressEnabled}
   /// Whether the context menu should be shown when the user long presses the
   /// child, defaults to true only on Android and iOS.
   /// {@endtemplate}
   final bool? longPressEnabled;
 
-  /// {@template ContextMenuRegion.tapEnabled}
+  /// {@template UnaContextMenuRegion.tapEnabled}
   /// Whether the context menu should be shown when the user taps/left-clicks
   /// the child.
   ///
@@ -135,18 +135,18 @@ class ContextMenuRegion extends StatefulWidget {
   final bool? tapEnabled;
 
   @override
-  State<ContextMenuRegion> createState() => _ContextMenuRegionState();
+  State<UnaContextMenuRegion> createState() => _ContextMenuRegionState();
 }
 
-class _ContextMenuRegionState extends State<ContextMenuRegion> {
-  PopoverController? _controller;
-  PopoverController get controller =>
+class _ContextMenuRegionState extends State<UnaContextMenuRegion> {
+  UnaPopoverController? _controller;
+  UnaPopoverController get controller =>
       widget.controller ??
-      (_controller ??= PopoverController(isOpen: widget.open ?? false));
+      (_controller ??= UnaPopoverController(isOpen: widget.open ?? false));
   Offset? offset;
 
   @override
-  void didUpdateWidget(covariant ContextMenuRegion oldWidget) {
+  void didUpdateWidget(covariant UnaContextMenuRegion oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.open != null) {
       controller.setOpen(widget.open!);
@@ -217,7 +217,7 @@ class _ContextMenuRegionState extends State<ContextMenuRegion> {
 
     final isWindows = defaultTargetPlatform == TargetPlatform.windows;
 
-    return ContextMenu.internal(
+    return UnaContextMenu.internal(
       // Radix opens a context menu with its corner at the pointer, not
       // centred on it.
       anchor: offset == null
@@ -250,7 +250,7 @@ class _ContextMenuRegionState extends State<ContextMenuRegion> {
           }
         },
         // The browser's native menu is cancelled per event, never by
-        // flipping `BrowserContextMenu`'s global flag: `SelectionArea`
+        // flipping `BrowserContextMenu`'s global flag: `UnaSelectionArea`
         // changes its tree shape on that flag, and remounting its selection
         // container mid-flight trips `SelectableRegion`'s
         // `assert(_selectable == null)`. See suppressBrowserContextMenu.
@@ -285,17 +285,17 @@ class _ContextMenuRegionState extends State<ContextMenuRegion> {
   }
 }
 
-/// A menu of [MenuItem]s shown in a popover next to [child].
+/// A menu of [UnaMenuItem]s shown in a popover next to [child].
 ///
 /// This is the menu surface behind shadcn's `DropdownMenuContent` and
 /// `ContextMenuContent`. It opens when [open] or [controller] says so —
 /// `controller.openAt(point)` opens it with its corner at a point, as a
-/// context menu opens at the pointer — and [ContextMenuRegion] opens it on a
+/// context menu opens at the pointer — and [UnaContextMenuRegion] opens it on a
 /// right click or long press. With no [items] and no [itemsBuilder], it
 /// builds only [child].
-class ContextMenu extends StatefulWidget {
+class UnaContextMenu extends StatefulWidget {
   /// Creates a context menu anchored to [child].
-  const ContextMenu({
+  const UnaContextMenu({
     super.key,
     required this.child,
     this.items = const [],
@@ -323,7 +323,7 @@ class ContextMenu extends StatefulWidget {
   /// the hover group and tap callbacks that tie a submenu to its row and a
   /// menubar's menu to its trigger, and an entrance of its own.
   @internal
-  const ContextMenu.internal({
+  const UnaContextMenu.internal({
     super.key,
     required this.child,
     this.items = const [],
@@ -355,19 +355,19 @@ class ContextMenu extends StatefulWidget {
   final ValueChanged<int>? onMoveAcross;
 
   /// Whether the trigger tells a screen reader whether the menu is open
-  /// (`expanded`). A [ContextMenuRegion], which opens at the pointer, and a
+  /// (`expanded`). A [UnaContextMenuRegion], which opens at the pointer, and a
   /// submenu's row, which says it itself, do not.
   @internal
   final bool announcesOpen;
 
   /// Whether the menu may morph out of [child] on Liquid Glass (see
   /// `LiquidGlassMorphPopover`): on a phone or a tablet, for a root menu
-  /// opened at its own anchor. A `ContextMenuRegion`'s menu, which opens
+  /// opened at its own anchor. A `UnaContextMenuRegion`'s menu, which opens
   /// at the pointer, never does.
   @internal
   final bool liquidGlassMorph;
 
-  /// {@template ContextMenu.requestFocus}
+  /// {@template UnaContextMenu.requestFocus}
   /// Whether the menu takes the keyboard focus when it opens, defaults to
   /// true: the arrow keys, Home, End and type-ahead then work straight
   /// away, and the focus goes back to where it was when the menu closes.
@@ -375,21 +375,21 @@ class ContextMenu extends StatefulWidget {
   /// Set it to false for a menu that assists what it is anchored to — the
   /// completions under a text field — so the caret stays put. Tab then
   /// moves from the anchor into the menu, where the arrow keys take over,
-  /// and Escape closes the menu from either. See `Popover.requestFocus`.
+  /// and Escape closes the menu from either. See `UnaPopover.requestFocus`.
   /// {@endtemplate}
   final bool requestFocus;
 
-  /// {@template ContextMenu.child}
+  /// {@template UnaContextMenu.child}
   /// The child of the context menu.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@template ContextMenu.items}
+  /// {@template UnaContextMenu.items}
   /// The items of the context menu.
   /// {@endtemplate}
   final List<Widget> items;
 
-  /// {@template ContextMenu.itemsBuilder}
+  /// {@template UnaContextMenu.itemsBuilder}
   /// Builds the items each time the menu opens, instead of [items].
   ///
   /// The items are not built while the menu is closed, which matters for a
@@ -398,18 +398,18 @@ class ContextMenu extends StatefulWidget {
   /// {@endtemplate}
   final List<Widget> Function(BuildContext context)? itemsBuilder;
 
-  /// {@template ContextMenu.anchor}
+  /// {@template UnaContextMenu.anchor}
   /// The anchor of the context menu.
   /// {@endtemplate}
   final AnchorBase? anchor;
 
-  /// {@template ContextMenu.open}
+  /// {@template UnaContextMenu.open}
   /// Whether the context menu is open. Null, the default, leaves that to
   /// the controller.
   /// {@endtemplate}
   final bool? open;
 
-  /// {@template ContextMenu.constraints}
+  /// {@template UnaContextMenu.constraints}
   /// The constraints of the context menu, defaults to
   /// `BoxConstraints(minWidth: 128)`.
   /// {@endtemplate}
@@ -420,7 +420,7 @@ class ContextMenu extends StatefulWidget {
   @internal
   final ValueChanged<bool>? onHoverArea;
 
-  /// {@template ContextMenu.padding}
+  /// {@template UnaContextMenu.padding}
   /// The padding of the context menu, defaults to
   /// `EdgeInsets.symmetric(vertical: 4)`.
   /// {@endtemplate}
@@ -436,20 +436,20 @@ class ContextMenu extends StatefulWidget {
   @internal
   final EntranceSpec? entrance;
 
-  /// {@macro Popover.shadows}
+  /// {@macro UnaPopover.shadows}
   final List<BoxShadow>? shadows;
 
-  /// {@macro Popover.decoration}
+  /// {@macro UnaPopover.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Popover.filter}
+  /// {@macro UnaPopover.filter}
   final ImageFilter? filter;
 
-  /// {@template ContextMenu.controller}
+  /// {@template UnaContextMenu.controller}
   /// Opens and closes the menu. `openAt` opens it with its corner at a
   /// point in global coordinates instead of at its own anchor.
   /// {@endtemplate}
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
   /// Called when a tap down lands outside the menu tree.
   @internal
@@ -465,14 +465,14 @@ class ContextMenu extends StatefulWidget {
   final VoidCallback? onDismissed;
 
   @override
-  State<ContextMenu> createState() => _ContextMenuState();
+  State<UnaContextMenu> createState() => _ContextMenuState();
 }
 
-/// The state of a [ContextMenu].
+/// The state of a [UnaContextMenu].
 ///
 /// Its items and submenus find it in the widget tree.
-class _ContextMenuState extends State<ContextMenu> {
-  PopoverController? _controller;
+class _ContextMenuState extends State<UnaContextMenu> {
+  UnaPopoverController? _controller;
 
   /// How wide a menu that morphs out of its trigger is, at most: an iOS
   /// menu's width.
@@ -494,7 +494,7 @@ class _ContextMenuState extends State<ContextMenu> {
 
   /// The menu's content, which takes focus when a root menu opens so that
   /// arrow keys, Home/End and type-ahead work straight away, as in Radix.
-  final _contentFocusNode = FocusNode(debugLabel: 'ContextMenu content');
+  final _contentFocusNode = FocusNode(debugLabel: 'UnaContextMenu content');
 
   /// The row of this menu level the pointer was last over.
   _MenuItemState? _hoveredItem;
@@ -545,18 +545,18 @@ class _ContextMenuState extends State<ContextMenu> {
   /// level reserves the indicator column and the labels line up.
   static bool _anyCheckable(List<Widget> items) => items.any(
     (item) =>
-        item is MenuCheckboxItem ||
-        item is MenuRadioGroup ||
-        item is MenuRadioItem,
+        item is UnaMenuCheckboxItem ||
+        item is UnaMenuRadioGroup ||
+        item is UnaMenuRadioItem,
   );
 
   /// The characters typed in quick succession, for type-ahead.
   String _typeAhead = '';
   Timer? _typeAheadReset;
 
-  PopoverController? _listened;
+  UnaPopoverController? _listened;
 
-  void _listenTo(PopoverController controller) {
+  void _listenTo(UnaPopoverController controller) {
     if (identical(controller, _listened)) return;
     _listened?.removeListener(_onOpenChanged);
     _listened = controller..addListener(_onOpenChanged);
@@ -786,18 +786,18 @@ class _ContextMenuState extends State<ContextMenu> {
   Object get tapRegionGroupId =>
       _root?.tapRegionGroupId ?? _ownTapRegionGroupId;
 
-  /// The controller in use: [ContextMenu.controller] when given, otherwise
-  /// an internal one that starts open when [ContextMenu.open] is true.
-  PopoverController get controller =>
+  /// The controller in use: [UnaContextMenu.controller] when given, otherwise
+  /// an internal one that starts open when [UnaContextMenu.open] is true.
+  UnaPopoverController get controller =>
       widget.controller ??
-      (_controller ??= PopoverController(isOpen: widget.open ?? false));
+      (_controller ??= UnaPopoverController(isOpen: widget.open ?? false));
 
   @override
   void initState() {
     super.initState();
     _listenTo(controller);
     // A menu that is open from the start — `visible: true`, or the route of
-    // `showMenu` — gets no change to hear of, and takes the focus like one
+    // `showUnaMenu` — gets no change to hear of, and takes the focus like one
     // that was opened later. After the frame: whether it is a submenu is
     // only known once it has been built.
     if (controller.isOpen) {
@@ -808,7 +808,7 @@ class _ContextMenuState extends State<ContextMenu> {
   }
 
   @override
-  void didUpdateWidget(covariant ContextMenu oldWidget) {
+  void didUpdateWidget(covariant UnaContextMenu oldWidget) {
     super.didUpdateWidget(oldWidget);
     _listenTo(controller);
     if (widget.open != null) {
@@ -841,7 +841,7 @@ class _ContextMenuState extends State<ContextMenu> {
       return widget.child;
     }
 
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveConstraints =
         widget.constraints ??
@@ -895,7 +895,7 @@ class _ContextMenuState extends State<ContextMenu> {
               policy: OrderedTraversalPolicy(),
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxHeight: maxHeight),
-                child: ScrollArea(
+                child: UnaScrollArea(
                   child: _MenuLevel(
                     menu: this,
                     indicatorColumn: indicatorColumn,
@@ -981,7 +981,7 @@ class _ContextMenuState extends State<ContextMenu> {
       return Provider(data: this, child: child);
     }
 
-    Widget child = Popover.internal(
+    Widget child = UnaPopover.internal(
       controller: controller,
       padding: effectivePadding,
       areaGroupId: widget.areaGroupId,
@@ -1012,7 +1012,7 @@ class _ContextMenuState extends State<ContextMenu> {
   }
 }
 
-/// Tracks whether a [MenuItem] is hovered or focused, and the same
+/// Tracks whether a [UnaMenuItem] is hovered or focused, and the same
 /// for the items in its submenu.
 ///
 /// Used internally. It is not exported from `package:una/una.dart`.
@@ -1080,7 +1080,7 @@ class _MenuItemController extends ChangeNotifier {
 }
 
 /// The variant of the context menu item.
-enum MenuItemVariant {
+enum UnaMenuItemVariant {
   /// A regular row.
   primary,
 
@@ -1089,14 +1089,14 @@ enum MenuItemVariant {
   inset,
 }
 
-/// A row in a [ContextMenu], shadcn's `DropdownMenuItem`.
+/// A row in a [UnaContextMenu], shadcn's `DropdownMenuItem`.
 ///
 /// When [items] is not empty, the row opens a submenu with them on hover.
-class MenuItem extends StatefulWidget {
+class UnaMenuItem extends StatefulWidget {
   /// Creates a menu item: a regular row unless [variant] says otherwise.
-  const MenuItem({
+  const UnaMenuItem({
     super.key,
-    this.variant = MenuItemVariant.primary,
+    this.variant = UnaMenuItemVariant.primary,
     required this.child,
     this.items = const [],
     this.enabled = true,
@@ -1113,7 +1113,7 @@ class MenuItem extends StatefulWidget {
 
   /// Creates an inset menu item, whose label lines up with items that have a
   /// leading icon.
-  const MenuItem.inset({
+  const UnaMenuItem.inset({
     super.key,
     required this.child,
     this.items = const [],
@@ -1127,91 +1127,91 @@ class MenuItem extends StatefulWidget {
     this.destructive = false,
     this.shortcut,
     this.value,
-  }) : variant = MenuItemVariant.inset;
+  }) : variant = UnaMenuItemVariant.inset;
 
-  /// {@template MenuItem.variant}
+  /// {@template UnaMenuItem.variant}
   /// The variant of the context menu item, defaults to
-  /// [MenuItemVariant.primary].
+  /// [UnaMenuItemVariant.primary].
   /// {@endtemplate}
-  final MenuItemVariant variant;
+  final UnaMenuItemVariant variant;
 
-  /// {@template MenuItem.child}
+  /// {@template UnaMenuItem.child}
   /// The child of the context menu item.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@template MenuItem.enabled}
+  /// {@template UnaMenuItem.enabled}
   /// Whether the context menu item is enabled, defaults to true.
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template MenuItem.leading}
+  /// {@template UnaMenuItem.leading}
   /// The leading widget of the context menu item.
   /// {@endtemplate}
   final Widget? leading;
 
-  /// {@template MenuItem.trailing}
+  /// {@template UnaMenuItem.trailing}
   /// The trailing widget of the context menu item.
   /// {@endtemplate}
   final Widget? trailing;
 
-  /// {@template MenuItem.onPressed}
+  /// {@template UnaMenuItem.onPressed}
   /// The callback called when the context menu item is pressed.
   /// {@endtemplate}
   final VoidCallback? onPressed;
 
-  /// {@template MenuItem.onTapDown}
+  /// {@template UnaMenuItem.onTapDown}
   /// The callback called when a pointer down event is detected on the context
   /// menu item. Useful when the action must fire immediately before the
   /// overlay is dismissed (e.g. text selection context menus).
   /// {@endtemplate}
   final ValueChanged<TapDownDetails>? onTapDown;
 
-  /// Overrides of the theme's `ContextMenuTheme` for this row: its
+  /// Overrides of the theme's `UnaContextMenuTheme` for this row: its
   /// padding, height, decoration, colours, text styles and the anchor and
   /// delay of its submenu. It is merged over the theme, so only the fields
   /// that are set change anything; the fields about the menu itself
   /// (`constraints`, `subMenuPadding`) apply to this row's submenu.
-  final ContextMenuTheme? style;
+  final UnaContextMenuTheme? style;
 
-  /// {@template MenuItem.closeOnTap}
+  /// {@template UnaMenuItem.closeOnTap}
   /// Whether the context menu should be closed when the item is tapped,
-  /// defaults to `true` when [MenuItem.items] is empty, otherwise `false`.
+  /// defaults to `true` when [UnaMenuItem.items] is empty, otherwise `false`.
   /// {@endtemplate}
   final bool? closeOnTap;
 
-  /// {@template MenuItem.items}
+  /// {@template UnaMenuItem.items}
   /// The submenu items of the context menu item.
   /// {@endtemplate}
   final List<Widget> items;
 
-  /// {@template MenuItem.destructive}
+  /// {@template UnaMenuItem.destructive}
   /// Whether this is a destructive action, shadcn's
   /// `data-[variant=destructive]`: the label and icons take the destructive
   /// colour and the hover highlight becomes a destructive wash.
   /// {@endtemplate}
   final bool destructive;
 
-  /// {@template MenuItem.shortcut}
+  /// {@template UnaMenuItem.shortcut}
   /// The keyboard shortcut shown at the end of the row, before [trailing].
   ///
   /// It is only displayed: binding the keys is the app's job.
   /// {@endtemplate}
-  final MenuShortcut? shortcut;
+  final UnaMenuShortcut? shortcut;
 
-  /// {@template MenuItem.value}
-  /// What [showMenu] completes with when this item is chosen.
+  /// {@template UnaMenuItem.value}
+  /// What [showUnaMenu] completes with when this item is chosen.
   ///
   /// It is read when the item closes its menu (see [closeOnTap]). A menu
-  /// that was not shown with [showMenu] ignores it.
+  /// that was not shown with [showUnaMenu] ignores it.
   /// {@endtemplate}
   final Object? value;
 
   @override
-  State<MenuItem> createState() => _MenuItemState();
+  State<UnaMenuItem> createState() => _MenuItemState();
 }
 
-class _MenuItemState extends State<MenuItem> {
+class _MenuItemState extends State<UnaMenuItem> {
   final itemKey = UniqueKey();
   late final controller = _MenuItemController(itemKey: itemKey);
 
@@ -1380,7 +1380,7 @@ class _MenuItemState extends State<MenuItem> {
   }
 
   /// Closes the whole menu after this row was chosen, handing its value to
-  /// [showMenu] when that is what opened the menu.
+  /// [showUnaMenu] when that is what opened the menu.
   void _close(_ContextMenuState contextMenu) {
     context.getInheritedWidgetOfExactType<_MenuResult>()?.holder.value =
         widget.value;
@@ -1416,12 +1416,12 @@ class _MenuItemState extends State<MenuItem> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final menuTheme = theme.contextMenuTheme.merge(widget.style);
 
     final contextMenu = context.read<_ContextMenuState>();
 
-    // Set by `MenuCheckboxItem` and `MenuRadioItem` around their row.
+    // Set by `UnaMenuCheckboxItem` and `UnaMenuRadioItem` around their row.
     final checkable = context
         .dependOnInheritedWidgetOfExactType<_MenuCheckable>();
     final indicatorColumn =
@@ -1440,10 +1440,10 @@ class _MenuItemState extends State<MenuItem> {
     // `pl-8`-style gutter: the base padding plus a 24px icon column.
     final itemPaddingX = theme.style.itemPaddingX * theme.spacing.step / 4;
     final defaultInsetPadding = switch (widget.variant) {
-      MenuItemVariant.primary => EdgeInsets.symmetric(
+      UnaMenuItemVariant.primary => EdgeInsets.symmetric(
         horizontal: itemPaddingX,
       ),
-      MenuItemVariant.inset => EdgeInsetsDirectional.only(
+      UnaMenuItemVariant.inset => EdgeInsetsDirectional.only(
         start: itemPaddingX + 24,
         end: itemPaddingX,
       ),
@@ -1479,7 +1479,7 @@ class _MenuItemState extends State<MenuItem> {
         menuTheme.showDelay ?? const Duration(milliseconds: 100);
 
     final effectiveButtonVariant =
-        menuTheme.buttonVariant ?? ButtonVariant.ghost;
+        menuTheme.buttonVariant ?? UnaButtonVariant.ghost;
 
     final effectiveDecoration = MenuEdge.round(
       context,
@@ -1569,7 +1569,7 @@ class _MenuItemState extends State<MenuItem> {
         // in the button's own states — selection alone cannot see it.
         final highlighted = selected || hovered;
 
-        return ContextMenu.internal(
+        return UnaContextMenu.internal(
           open: controller.selected && !_submenuDismissed,
           onDismissed: _onSubmenuDismissed,
           anchor: effectiveAnchor,
@@ -1586,11 +1586,11 @@ class _MenuItemState extends State<MenuItem> {
               expanded: widget.items.isEmpty
                   ? null
                   : controller.selected && !_submenuDismissed,
-              child: Button(
+              child: UnaButton(
                 enabled: widget.enabled,
                 variant: effectiveButtonVariant,
                 statesController: statesController,
-                style: ButtonTheme(
+                style: UnaButtonTheme(
                   pressScale: 1,
                   height: effectiveHeight,
                   decoration: effectiveDecoration,
@@ -1799,7 +1799,7 @@ class MenuEdge extends InheritedWidget {
 
   /// [items] with the first and the last marked, and every other one
   /// marked as at neither edge, so a row inside a group among them (a
-  /// [MenuRadioGroup]) does not take the edge of the group's own mark.
+  /// [UnaMenuRadioGroup]) does not take the edge of the group's own mark.
   ///
   /// [top] and [bottom] say whether the list itself is at that edge of its
   /// menu: a group marks its rows with its own place, from [of].

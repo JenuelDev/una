@@ -14,11 +14,11 @@ final scaffoldDoc = ComponentDoc(
   slug: 'scaffold',
   title: 'Scaffold',
   description:
-      'The frame of a screen. `Scaffold` lays an app bar, a banner, a '
+      'The frame of a screen. `UnaScaffold` lays an app bar, a banner, a '
       'bottom bar, a footer and a persistent sheet over the page and tells '
       'the page how far to inset itself; floats an action button over its '
       'corner; slides drawers in from its edges; keeps everything clear of '
-      'the keyboard; and styles the status bar. `NavigationScaffold` '
+      'the keyboard; and styles the status bar. `UnaNavigationScaffold` '
       'builds the navigation from one list of destinations and moves it '
       'with the form factor; `DestinationStack` keeps each destination\'s '
       'page alive.',
@@ -30,7 +30,7 @@ final scaffoldDoc = ComponentDoc(
           'The bars sit over `body`, not above and below it, so a '
           'translucent bar shows the page scrolling beneath. The '
           '`MediaQuery` padding of the body includes their heights, so a '
-          '`ListView`, a `SafeArea` or a `PageContainer` clears them '
+          '`ListView`, a `SafeArea` or a `UnaPageContainer` clears them '
           'without being told. Every slot is measured in the frame it is '
           'laid out in, so a bar of any height works and nothing jumps on '
           'the first frame.',
@@ -59,10 +59,10 @@ final scaffoldDoc = ComponentDoc(
       title: 'Drawer',
       description:
           '`drawer` and `endDrawer` take any widget and open as modal '
-          'panels from the start and end edges, at most 360 wide. An '
-          '`AppBar` in the scaffold shows the menu button by itself; '
-          'elsewhere call `Scaffold.of(context).openDrawer()` or use a '
-          '`GlobalKey<ScaffoldState>`. On a touch screen a drag from the '
+          'panels from the start and end edges, at most 360 wide. A '
+          '`UnaAppBar` in the scaffold shows the menu button by itself; '
+          'elsewhere call `UnaScaffold.of(context).openDrawer()` or use a '
+          '`GlobalKey<UnaScaffoldState>`. On a touch screen a drag from the '
           'edge pulls the drawer out, but only while the page cannot be '
           'popped, since that edge is otherwise the way back. A tap on the '
           'scrim, Escape, the system back gesture and a swipe back to its '
@@ -102,7 +102,7 @@ final scaffoldDoc = ComponentDoc(
       id: 'scaffold_sheet',
       title: 'An inline sheet',
       description:
-          'A `Sheet` in `bottomSheet` is an inline sheet. It rests at its '
+          'A `UnaSheet` in `bottomSheet` is an inline sheet. It rests at its '
           'smallest detent and is pulled up to the next, with no route and '
           'no barrier, so the page behind it stays in use.',
       minPreviewHeight: 620,
@@ -125,7 +125,7 @@ final scaffoldDoc = ComponentDoc(
       id: 'scaffold_banner_alert',
       title: 'An alert as the banner',
       description:
-          'An `Alert` with `onDismissed` has a close button; it folds '
+          'A `UnaAlert` with `onDismissed` has a close button; it folds '
           'away, and the callback takes it out of the scaffold once it '
           'has.',
       minPreviewHeight: 620,
@@ -134,19 +134,19 @@ final scaffoldDoc = ComponentDoc(
     ),
     ComponentExample(
       id: 'scaffold_navigation',
-      title: 'NavigationScaffold',
+      title: 'UnaNavigationScaffold',
       description:
           'On a desktop the destinations sit in the middle of the app '
           'bar. On a phone they move to a bottom bar with the `action` in '
           'its middle, and the app bar keeps `leading` and '
           '`mobileActions`. `layout` overrides the choice, or asks for '
-          'the third. `NavigationLayout.rail` puts the destinations down '
+          'the third. `UnaNavigationLayout.rail` puts the destinations down '
           'the start edge under the app bar, an icon over a small label, '
           'for a tablet (the Tablet frame here). A destination can opt out '
           'of a bar. Notifications is `showInBottomBar: false` here, and '
           'is reached from the bell instead. The body is a '
           '`DestinationStack`, so scroll a page, visit another, and come '
-          'back to where you were. It is the app\'s `Scaffold`, so it '
+          'back to where you were. It is the app\'s `UnaScaffold`, so it '
           'takes the same `drawer`, `endDrawer`, `floatingActionButton`, '
           '`banner`, `footer` and `bottomSheet`.',
       minPreviewHeight: 560,

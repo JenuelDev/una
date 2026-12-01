@@ -8,10 +8,10 @@ class LayoutNamedGapsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 340),
-      child: Card(
+      child: UnaCard(
         child: UnaColumn(
           gap: GapSize.lg,
           mainAxisSize: MainAxisSize.min,
@@ -37,14 +37,17 @@ class LayoutNamedGapsExample extends StatelessWidget {
                 ),
               ],
             ),
-            const Divider(margin: EdgeInsets.zero),
+            const UnaDivider(margin: EdgeInsets.zero),
             UnaRow(
               gap: GapSize.sm,
               children: [
                 Expanded(
-                  child: Button(onPressed: () {}, child: const Text('Apply')),
+                  child: UnaButton(
+                    onPressed: () {},
+                    child: const Text('Apply'),
+                  ),
                 ),
-                Button.outline(onPressed: () {}, child: const Text('Save')),
+                UnaButton.outline(onPressed: () {}, child: const Text('Save')),
               ],
             ),
           ],

@@ -6,7 +6,7 @@ import '../../fixture_styles.dart';
 
 void main() {
   test('toggle and badge icon sizes follow the style', () {
-    ThemeData of(StyleTokens style) => ThemeData(style: style);
+    UnaThemeData of(StyleTokens style) => UnaThemeData(style: style);
     // `.cn-toggle` `size-4`, sera `size-3.5`.
     expect(of(FixtureStyles.vega).toggleTheme.iconSize, 16);
     expect(of(FixtureStyles.sera).toggleTheme.iconSize, 14);
@@ -32,9 +32,9 @@ void main() {
   testWidgets('a badge hands its icon size down', (tester) async {
     await tester.pumpWidget(
       UnaApp(
-        theme: ThemeData(style: FixtureStyles.mira),
+        theme: UnaThemeData(style: FixtureStyles.mira),
         home: const Center(
-          child: Badge(child: Icon(IconData(0x41))),
+          child: UnaBadge(child: Icon(IconData(0x41))),
         ),
       ),
     );

@@ -15,12 +15,12 @@ import 'package:una/src/utils/motion_color.dart';
 import 'package:una/src/utils/moving_indicator.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// One place a [NavigationBar], a [BottomNavigationBar] or a
-/// rail of a `NavigationScaffold` can take the user.
+/// One place a [UnaNavigationBar], a [UnaBottomNavigationBar] or a
+/// rail of a `UnaNavigationScaffold` can take the user.
 @immutable
-class NavigationDestination {
+class UnaNavigationDestination {
   /// Creates a destination.
-  const NavigationDestination({
+  const UnaNavigationDestination({
     required this.icon,
     required this.label,
     this.selectedIcon,
@@ -49,24 +49,24 @@ class NavigationDestination {
   /// Whether to show a dot badge when there is no [badgeCount].
   final bool showBadge;
 
-  /// Whether a `NavigationScaffold` lists the destination in its top bar.
+  /// Whether a `UnaNavigationScaffold` lists the destination in its top bar.
   final bool showInTopBar;
 
-  /// Whether a `NavigationScaffold` lists the destination in its bottom bar.
+  /// Whether a `UnaNavigationScaffold` lists the destination in its bottom bar.
   final bool showInBottomBar;
 
-  /// Whether a `NavigationScaffold` lists the destination in its rail.
+  /// Whether a `UnaNavigationScaffold` lists the destination in its rail.
   /// Defaults to [showInTopBar]: a rail is the top bar's destinations down
   /// the side.
   final bool? showInRail;
 }
 
-/// The primary action in the middle of a [BottomNavigationBar] or at the
-/// top of a `NavigationScaffold`'s rail: compose, create, scan.
+/// The primary action in the middle of a [UnaBottomNavigationBar] or at the
+/// top of a `UnaNavigationScaffold`'s rail: compose, create, scan.
 @immutable
-class NavigationAction {
+class UnaNavigationAction {
   /// Creates an action.
-  const NavigationAction({
+  const UnaNavigationAction({
     required this.icon,
     required this.label,
     required this.onPressed,
@@ -85,14 +85,14 @@ class NavigationAction {
 /// [icon] with [destination]'s badge on its corner. Shared by the
 /// navigation bars and the rail; not exported.
 Widget badgedDestinationIcon(
-  NavigationDestination destination,
+  UnaNavigationDestination destination,
   Widget icon,
   Offset offset,
 ) {
   final count = destination.badgeCount ?? 0;
   // The badge stays in the tree while it has nothing to show, so it pops
   // in when the first notification arrives and out when the last is read.
-  return IndicatorBadge(
+  return UnaIndicatorBadge(
     count: count > 0 || !destination.showBadge ? count : null,
     visible: count > 0 || destination.showBadge,
     offset: offset,
@@ -195,16 +195,16 @@ class DestinationIcon extends StatelessWidget {
 /// with a bar under the selected one.
 ///
 /// ```dart
-/// NavigationBar(
+/// UnaNavigationBar(
 ///   selectedIndex: index,
 ///   onDestinationSelected: (i) => setState(() => index = i),
 ///   destinations: const [
-///     NavigationDestination(
+///     UnaNavigationDestination(
 ///       icon: PhosphorIcon(PhosphorIconsRegular.house),
 ///       selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
 ///       label: 'Home',
 ///     ),
-///     NavigationDestination(
+///     UnaNavigationDestination(
 ///       icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
 ///       label: 'Messages',
 ///       badgeCount: 3,
@@ -213,12 +213,13 @@ class DestinationIcon extends StatelessWidget {
 /// )
 /// ```
 ///
-/// It is meant for an `AppBar`'s `middle` and fills the bar's height, so the
+/// It is meant for a `UnaAppBar`'s `middle` and fills the bar's height, so the
 /// selection indicator sits on the bar's bottom edge. On a phone use a
-/// [BottomNavigationBar]; a `NavigationScaffold` switches between the two.
-class NavigationBar extends StatelessWidget {
+/// [UnaBottomNavigationBar]; a `UnaNavigationScaffold` switches between the
+/// two.
+class UnaNavigationBar extends StatelessWidget {
   /// Creates a top navigation bar.
-  const NavigationBar({
+  const UnaNavigationBar({
     required this.destinations,
     required this.selectedIndex,
     this.onDestinationSelected,
@@ -228,7 +229,7 @@ class NavigationBar extends StatelessWidget {
   });
 
   /// The destinations, in order.
-  final List<NavigationDestination> destinations;
+  final List<UnaNavigationDestination> destinations;
 
   /// The index of the selected destination, or null or out of range for
   /// none.
@@ -240,7 +241,7 @@ class NavigationBar extends StatelessWidget {
   /// The bar's height. Defaults to the app bar's.
   final double? height;
 
-  /// {@template NavigationBar.semanticLabel}
+  /// {@template UnaNavigationBar.semanticLabel}
   /// The name assistive technology gives the bar's navigation landmark.
   /// Defaults to the localised "Main navigation"; pass another when a
   /// screen has more than one.
@@ -249,7 +250,7 @@ class NavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final nav = theme.navigationBarTheme;
     final motion = Motion.of(context);
     final barHeight = height ?? theme.appBarTheme.height ?? 64;
@@ -260,7 +261,7 @@ class NavigationBar extends StatelessWidget {
       borderRadius: BorderRadius.circular(indicatorHeight),
     );
 
-    Widget item(int index, NavigationDestination destination) {
+    Widget item(int index, UnaNavigationDestination destination) {
       final selected = index == selectedIndex;
       return SizedBox(
         width: nav.itemWidth ?? 88,
@@ -379,10 +380,10 @@ class NavigationBar extends StatelessWidget {
 /// primary [action] in the middle.
 ///
 /// ```dart
-/// BottomNavigationBar(
+/// UnaBottomNavigationBar(
 ///   selectedIndex: index,
 ///   onDestinationSelected: (i) => setState(() => index = i),
-///   action: NavigationAction(
+///   action: UnaNavigationAction(
 ///     icon: const PhosphorIcon(PhosphorIconsRegular.plus),
 ///     label: 'Create post',
 ///     onPressed: _compose,
@@ -394,11 +395,11 @@ class NavigationBar extends StatelessWidget {
 /// In a style whose bottom bar floats — Una's default — it is a glass
 /// pill hovering above the page, as wide as its destinations; otherwise it
 /// spans the bottom edge and shares the width between them. Either way it
-/// respects the bottom safe area. Put it in a `Scaffold` so the page scrolls
+/// respects the bottom safe area. Put it in a `UnaScaffold` so the page scrolls
 /// beneath it.
-class BottomNavigationBar extends StatelessWidget {
+class UnaBottomNavigationBar extends StatelessWidget {
   /// Creates a bottom navigation bar.
-  const BottomNavigationBar({
+  const UnaBottomNavigationBar({
     required this.destinations,
     required this.selectedIndex,
     this.onDestinationSelected,
@@ -411,7 +412,7 @@ class BottomNavigationBar extends StatelessWidget {
   });
 
   /// The destinations, in order.
-  final List<NavigationDestination> destinations;
+  final List<UnaNavigationDestination> destinations;
 
   /// The index of the selected destination, or null or out of range for
   /// none.
@@ -422,12 +423,12 @@ class BottomNavigationBar extends StatelessWidget {
 
   /// A primary action shown between the two halves of [destinations], or
   /// beside the bar (see [actionPlacement]).
-  final NavigationAction? action;
+  final UnaNavigationAction? action;
 
   /// Where [action] goes: between the destinations, or on a disc of its own
   /// at the end of a floating bar, as on Liquid Glass. Defaults to the
   /// theme's, which is between. On Liquid Glass it is always detached.
-  final NavigationActionPlacement? actionPlacement;
+  final UnaNavigationActionPlacement? actionPlacement;
 
   /// Whether the bar floats as a pill. Defaults to the theme's.
   final bool? floating;
@@ -438,14 +439,14 @@ class BottomNavigationBar extends StatelessWidget {
   /// bar's destinations are as wide as the longest label needs.
   final bool? showLabels;
 
-  /// {@macro NavigationBar.semanticLabel}
+  /// {@macro UnaNavigationBar.semanticLabel}
   final String? semanticLabel;
 
   /// The height of one destination in [context]: the theme's, or — with
   /// labels, once the text is scaled up — what the icon and a line of the
   /// label need.
   static double _itemHeight(BuildContext context, {required bool labeled}) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bar = theme.bottomNavigationBarTheme;
     final height = bar.itemHeight ?? 48;
     if (!labeled) return height;
@@ -466,10 +467,11 @@ class BottomNavigationBar extends StatelessWidget {
   /// that shows both.
   static const _labelInset = 4.0;
 
-  /// The height a [BottomNavigationBar] takes in [context], including its
-  /// margin and the bottom safe area. A `Scaffold` uses it to inset its body.
+  /// The height a [UnaBottomNavigationBar] takes in [context], including its
+  /// margin and the bottom safe area. A `UnaScaffold` uses it to inset its
+  /// body.
   static double heightOf(BuildContext context) {
-    final bar = Theme.of(context).bottomNavigationBarTheme;
+    final bar = UnaTheme.of(context).bottomNavigationBarTheme;
     return _itemHeight(context, labeled: bar.showLabels ?? false) +
         BottomBarSurface.extentAround(
           context,
@@ -490,7 +492,7 @@ class BottomNavigationBar extends StatelessWidget {
   );
 
   Widget _build(BuildContext context, double maxWidth) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bar = theme.bottomNavigationBarTheme;
     final isFloating = floating ?? bar.floating ?? true;
     final barPadding = (bar.padding ?? const EdgeInsets.all(6)).resolve(
@@ -512,7 +514,7 @@ class BottomNavigationBar extends StatelessWidget {
         isFloating &&
         action != null &&
         (actionPlacement ?? bar.actionPlacement) ==
-            NavigationActionPlacement.detached;
+            UnaNavigationActionPlacement.detached;
     // A detached action is as wide as it is tall, on a disc of its own.
     final itemHeight = bar.itemHeight ?? 48;
     final discWidth = itemHeight + barPadding.horizontal + 2;
@@ -750,7 +752,7 @@ class BottomNavigationBar extends StatelessWidget {
   }
 }
 
-extension on BottomNavigationBar {
+extension on UnaBottomNavigationBar {
   /// The bar on Liquid Glass: the package's tab bar, its lens travelling
   /// between the destinations, and the [action] on a capsule of its own
   /// beside them rather than between them.
@@ -759,7 +761,7 @@ extension on BottomNavigationBar {
     int? selected,
     EdgeInsets barPadding,
   ) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bar = theme.bottomNavigationBarTheme;
     final selectedColor = bar.selectedForegroundColor ?? theme.colorScheme.tint;
     final color = bar.foregroundColor ?? theme.colorScheme.foregroundSubtle;
@@ -767,7 +769,7 @@ extension on BottomNavigationBar {
     final margin = (bar.margin ?? const EdgeInsets.only(bottom: 22)).resolve(
       Directionality.of(context),
     );
-    Widget icon(NavigationDestination destination, {required bool active}) =>
+    Widget icon(UnaNavigationDestination destination, {required bool active}) =>
         badgedDestinationIcon(
           destination,
           DestinationIcon(

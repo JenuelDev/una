@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// `ThemeData.menuAccent` is a *menu* option.
+/// `UnaThemeData.menuAccent` is a *menu* option.
 ///
 /// It used to be applied as shadcn applies it — the scheme's accent pair
 /// rewritten with its primary pair before anything was derived — and in
@@ -25,7 +25,7 @@ void main() {
 
   Color over(Color color, Color backdrop) => Color.alphaBlend(color, backdrop);
 
-  const palettes = <String, (ColorScheme light, ColorScheme dark)>{
+  const palettes = <String, (UnaColorScheme light, UnaColorScheme dark)>{
     'blue': (OceanColorScheme.light(), OceanColorScheme.dark()),
     'neutral': (GraphiteColorScheme.light(), GraphiteColorScheme.dark()),
     'zinc': (IrisColorScheme.light(), IrisColorScheme.dark()),
@@ -42,10 +42,10 @@ void main() {
   void forEveryMode(
     void Function(
       String where, {
-      required ThemeData theme,
-      required ThemeData subtle,
-      required ColorScheme menuScheme,
-      required MenuAccent accent,
+      required UnaThemeData theme,
+      required UnaThemeData subtle,
+      required UnaColorScheme menuScheme,
+      required UnaMenuAccent accent,
       required bool? translucent,
       required bool inverted,
     })
@@ -59,19 +59,21 @@ void main() {
           final other = dark ? pair.$1 : pair.$2;
           for (final translucent in [null, true, false]) {
             for (final inverted in [false, true]) {
-              ThemeData build(MenuAccent accent) => ThemeData(
+              UnaThemeData build(UnaMenuAccent accent) => UnaThemeData(
                 colorScheme: scheme,
                 style: style,
                 menuAccent: accent,
                 menuTranslucent: translucent,
                 menuColorScheme: inverted ? other : null,
               );
-              final subtle = build(MenuAccent.subtle);
-              for (final accent in MenuAccent.values) {
+              final subtle = build(UnaMenuAccent.subtle);
+              for (final accent in UnaMenuAccent.values) {
                 body(
                   '${style.name} $name ${brightness.name} ${accent.name} '
                   'translucent=$translucent inverted=$inverted',
-                  theme: accent == MenuAccent.subtle ? subtle : build(accent),
+                  theme: accent == UnaMenuAccent.subtle
+                      ? subtle
+                      : build(accent),
                   subtle: subtle,
                   menuScheme: inverted ? other : scheme,
                   accent: accent,
@@ -125,14 +127,14 @@ void main() {
       final washed = fill.a < 1;
       expect(
         contrast(highlight, surface),
-        greaterThan(washed || accent == MenuAccent.subtle ? 1.08 : 1.4),
+        greaterThan(washed || accent == UnaMenuAccent.subtle ? 1.08 : 1.4),
         reason: 'highlight invisible: $where',
       );
 
       // Bold is a filled row in the *menu* palette's primary pair — except
       // under shadcn's translucent finish, which washes whatever the
       // accent.
-      if (accent == MenuAccent.bold && translucent != true) {
+      if (accent == UnaMenuAccent.bold && translucent != true) {
         expect(fill, menuScheme.primary, reason: where);
         expect(ink, menuScheme.primaryForeground, reason: where);
         expect(ink, isNot(menu.textStyle!.color), reason: where);
@@ -245,11 +247,11 @@ void main() {
       'washes, muted otherwise and under a bold accent', () {
     for (final style in styles) {
       for (final brightness in Brightness.values) {
-        final subtle = ThemeData(brightness: brightness, style: style);
-        final bold = ThemeData(
+        final subtle = UnaThemeData(brightness: brightness, style: style);
+        final bold = UnaThemeData(
           brightness: brightness,
           style: style,
-          menuAccent: MenuAccent.bold,
+          menuAccent: UnaMenuAccent.bold,
         );
         final scheme = subtle.colorScheme;
         final wash = brightness == Brightness.dark
@@ -275,34 +277,34 @@ void main() {
     test('by value: equal when equal, different when not, and nothing but '
         'the menus differs', () {
       for (final secondary in [false, true]) {
-        ThemeData build(MenuAccent? accent) => ThemeData(
+        UnaThemeData build(UnaMenuAccent? accent) => UnaThemeData(
           menuAccent: accent,
           style: StyleTokens.crisp,
           disableSecondaryBorder: secondary,
         );
-        final bold = build(MenuAccent.bold);
-        expect(bold, build(MenuAccent.bold));
-        expect(bold.hashCode, build(MenuAccent.bold).hashCode);
-        expect(bold, isNot(build(MenuAccent.subtle)));
+        final bold = build(UnaMenuAccent.bold);
+        expect(bold, build(UnaMenuAccent.bold));
+        expect(bold.hashCode, build(UnaMenuAccent.bold).hashCode);
+        expect(bold, isNot(build(UnaMenuAccent.subtle)));
         // Null is subtle.
-        expect(build(null), build(MenuAccent.subtle));
+        expect(build(null), build(UnaMenuAccent.subtle));
         expect(bold.colorScheme, build(null).colorScheme);
         expect(
           (bold.variant as DefaultThemeVariant).menuAccent,
-          MenuAccent.bold,
+          UnaMenuAccent.bold,
         );
         expect(
           bold.variant,
-          isNot(build(MenuAccent.subtle).variant),
+          isNot(build(UnaMenuAccent.subtle).variant),
         );
       }
     });
 
     test('copyWith sets it, and keeps it through an unrelated copy', () {
-      final subtle = ThemeData(style: StyleTokens.crisp);
-      final bold = subtle.copyWith(menuAccent: MenuAccent.bold);
+      final subtle = UnaThemeData(style: StyleTokens.crisp);
+      final bold = subtle.copyWith(menuAccent: UnaMenuAccent.bold);
       final primary = subtle.colorScheme.primary;
-      expect(bold, ThemeData(style: StyleTokens.crisp, menuAccent: .bold));
+      expect(bold, UnaThemeData(style: StyleTokens.crisp, menuAccent: .bold));
       expect(bold.contextMenuTheme.selectedBackgroundColor, primary);
 
       // Through a copy that rebuilds the variant, one that does not, a
@@ -327,7 +329,7 @@ void main() {
       expect(recoloured.colorScheme, zinc);
 
       // And back.
-      final back = bold.copyWith(menuAccent: MenuAccent.subtle);
+      final back = bold.copyWith(menuAccent: UnaMenuAccent.subtle);
       expect(back, subtle);
       expect(
         back.contextMenuTheme.selectedBackgroundColor,
@@ -343,14 +345,14 @@ void main() {
           radius: BorderRadius.circular(8),
           effectiveTextTheme: DefaultThemeVariant.defaultTextTheme,
           style: StyleTokens.crisp,
-          menuAccent: MenuAccent.bold,
+          menuAccent: UnaMenuAccent.bold,
         ),
         DefaultThemeNoSecondaryBorderVariant(
           colorScheme: const GraphiteColorScheme.light(),
           radius: BorderRadius.circular(8),
           effectiveTextTheme: DefaultThemeVariant.defaultTextTheme,
           style: StyleTokens.crisp,
-          menuAccent: MenuAccent.bold,
+          menuAccent: UnaMenuAccent.bold,
         ),
       ]) {
         const primary = GraphiteColorScheme.light();
@@ -359,28 +361,28 @@ void main() {
 
         final rebuilt = variant.rebuild(radius: BorderRadius.circular(2));
         expect(rebuilt.runtimeType, variant.runtimeType);
-        expect(rebuilt.menuAccent, MenuAccent.bold);
+        expect(rebuilt.menuAccent, UnaMenuAccent.bold);
         expect(
-          variant.rebuild(menuAccent: MenuAccent.subtle).menuItemHighlight,
+          variant.rebuild(menuAccent: UnaMenuAccent.subtle).menuItemHighlight,
           primary.accent,
         );
         expect(variant.rebuild(), variant);
         expect(
-          variant.rebuild(menuAccent: MenuAccent.subtle),
+          variant.rebuild(menuAccent: UnaMenuAccent.subtle),
           isNot(variant),
         );
 
         // A theme built around the variant keeps its choice, unless it is
         // given another.
-        final theme = ThemeData(variant: variant);
+        final theme = UnaThemeData(variant: variant);
         expect(theme.variant, same(variant));
         expect(
           theme.contextMenuTheme.selectedBackgroundColor,
           primary.primary,
         );
-        final other = ThemeData(
+        final other = UnaThemeData(
           variant: variant,
-          menuAccent: MenuAccent.subtle,
+          menuAccent: UnaMenuAccent.subtle,
         );
         expect(
           other.contextMenuTheme.selectedBackgroundColor,
@@ -391,29 +393,29 @@ void main() {
     });
 
     test('a lerp carries it with the variant, and never mixes a scheme', () {
-      final subtle = ThemeData(style: StyleTokens.crisp);
-      final bold = ThemeData(style: StyleTokens.crisp, menuAccent: .bold);
+      final subtle = UnaThemeData(style: StyleTokens.crisp);
+      final bold = UnaThemeData(style: StyleTokens.crisp, menuAccent: .bold);
       final scheme = subtle.colorScheme;
       for (final t in [0.0, .25, .75, 1.0]) {
-        final mixed = ThemeData.lerp(subtle, bold, t)!;
+        final mixed = UnaThemeData.lerp(subtle, bold, t)!;
         // Not part-way to the primary: the two schemes are the same one.
         expect(mixed.colorScheme.accent, scheme.accent, reason: 't=$t');
         expect(mixed.chatBubbleTheme, subtle.chatBubbleTheme, reason: 't=$t');
         expect(
           (mixed.variant as DefaultThemeVariant).menuAccent,
-          t < .5 ? MenuAccent.subtle : MenuAccent.bold,
+          t < .5 ? UnaMenuAccent.subtle : UnaMenuAccent.bold,
         );
       }
-      expect(ThemeData.lerp(subtle, bold, 0), subtle);
-      expect(ThemeData.lerp(subtle, bold, 1), bold);
+      expect(UnaThemeData.lerp(subtle, bold, 0), subtle);
+      expect(UnaThemeData.lerp(subtle, bold, 1), bold);
       // Between two schemes, a bold theme's menus follow the scheme being
       // mixed.
-      final dark = ThemeData(
+      final dark = UnaThemeData(
         style: StyleTokens.crisp,
         brightness: Brightness.dark,
-        menuAccent: MenuAccent.bold,
+        menuAccent: UnaMenuAccent.bold,
       );
-      final half = ThemeData.lerp(bold, dark, .5)!;
+      final half = UnaThemeData.lerp(bold, dark, .5)!;
       expect(
         half.contextMenuTheme.selectedBackgroundColor,
         half.colorScheme.primary,
@@ -432,7 +434,7 @@ void main() {
     addTearDown(() => debugDisableShadows = true);
     final boundary = GlobalKey();
 
-    Future<Uint8List> paint(ThemeData theme) async {
+    Future<Uint8List> paint(UnaThemeData theme) async {
       await tester.pumpWidget(
         UnaApp(
           theme: theme,
@@ -444,20 +446,20 @@ void main() {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 12,
                 children: [
-                  const ChatBubble(child: Text('Incoming')),
-                  const Card(
+                  const UnaChatBubble(child: Text('Incoming')),
+                  const UnaCard(
                     selected: true,
                     child: SizedBox(width: 200, child: Text('Selected card')),
                   ),
-                  const IconTile(icon: Icon(PhosphorIconsRegular.star)),
-                  Chip(
+                  const UnaIconTile(icon: Icon(PhosphorIconsRegular.star)),
+                  UnaChip(
                     label: const Text('Chip'),
                     selected: true,
                     onSelected: (_) {},
                   ),
                   SizedBox(
                     width: 240,
-                    child: ListTile(
+                    child: UnaListTile(
                       title: const Text('List tile'),
                       selected: true,
                       onTap: () {},
@@ -496,11 +498,11 @@ void main() {
     }
 
     for (final brightness in Brightness.values) {
-      final subtleTheme = ThemeData(brightness: brightness);
+      final subtleTheme = UnaThemeData(brightness: brightness);
       final scheme = subtleTheme.colorScheme;
       final subtle = await paint(subtleTheme);
       final bold = await paint(
-        ThemeData(brightness: brightness, menuAccent: MenuAccent.bold),
+        UnaThemeData(brightness: brightness, menuAccent: UnaMenuAccent.bold),
       );
       // The sample does draw with the accent — an opaque one in the light
       // scheme, where it can be counted —

@@ -6,16 +6,16 @@ class TooltipKeyboardExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text('Save Changes'),
           SizedBox(width: 6),
-          Kbd('S'),
+          UnaKbd('S'),
         ],
       ),
-      child: IconButton.outline(
+      child: UnaIconButton.outline(
         icon: const PhosphorIcon(PhosphorIconsRegular.floppyDisk),
         onPressed: () {},
       ),

@@ -8,14 +8,14 @@ import 'package:una/src/utils/position.dart';
 
 part 'dialog.g.theme.dart';
 
-/// {@template DialogTheme}
-/// Theme for the `Dialog` widget.
+/// {@template UnaDialogTheme}
+/// Theme for the `UnaDialog` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class DialogTheme with _$DialogTheme {
-  /// {@macro DialogTheme}
-  const DialogTheme({
+class UnaDialogTheme with _$UnaDialogTheme {
+  /// {@macro UnaDialogTheme}
+  const UnaDialogTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.showCloseButton,
@@ -58,13 +58,13 @@ class DialogTheme with _$DialogTheme {
   bool get canMerge => _canMerge;
 
   /// Whether dialogs draw with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
-  /// {@macro Dialog.showCloseButton}
+  /// {@macro UnaDialog.showCloseButton}
   final bool? showCloseButton;
 
-  /// {@macro Dialog.closeIcon}
+  /// {@macro UnaDialog.closeIcon}
   ///
   /// A theme is compared on every rebuild, so a widget given here has to be
   /// a constant.
@@ -151,7 +151,7 @@ class DialogTheme with _$DialogTheme {
   /// Defaults to [CrossAxisAlignment.start] if not specified.
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@macro Dialog.scrollable}
+  /// {@macro UnaDialog.scrollable}
   final bool? scrollable;
 
   /// The padding applied when the dialog content is scrollable.
@@ -165,39 +165,39 @@ class DialogTheme with _$DialogTheme {
   /// Defaults to 8 if not specified.
   final double? actionsGap;
 
-  /// {@macro Dialog.useSafeArea}
+  /// {@macro UnaDialog.useSafeArea}
   final bool? useSafeArea;
 
-  /// {@macro Dialog.titlePinned}
+  /// {@macro UnaDialog.titlePinned}
   final bool? titlePinned;
 
-  /// {@macro Dialog.descriptionPinned}
+  /// {@macro UnaDialog.descriptionPinned}
   final bool? descriptionPinned;
 
-  /// {@macro Dialog.actionsPinned}
+  /// {@macro UnaDialog.actionsPinned}
   final bool? actionsPinned;
 
   /// The colour of the barrier behind the dialog. Defaults to shadcn's
   /// `bg-black/10`, which reads because the barrier is also blurred.
   final Color? barrierColor;
 
-  /// {@macro Dialog.barrierBlurSigma}
+  /// {@macro UnaDialog.barrierBlurSigma}
   final double? barrierBlurSigma;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static DialogTheme? lerp(
-    DialogTheme? a,
-    DialogTheme? b,
+  static UnaDialogTheme? lerp(
+    UnaDialogTheme? a,
+    UnaDialogTheme? b,
     double t,
-  ) => _$DialogTheme.lerp(a, b, t);
+  ) => _$UnaDialogTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is DialogTheme &&
+      other is UnaDialogTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 

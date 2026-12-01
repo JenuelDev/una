@@ -17,16 +17,16 @@ part of 'board.dart';
 /// priorities, the fields of a form.
 ///
 /// ```dart
-/// ReorderableListView(
+/// UnaReorderableListView(
 ///   onReorder: (from, to) => setState(() {
 ///     tracks.insert(to, tracks.removeAt(from));
 ///   }),
 ///   children: [
 ///     for (final track in tracks)
-///       ListTile(
+///       UnaListTile(
 ///         key: ValueKey(track.id),
 ///         title: Text(track.title),
-///         trailing: const ReorderableDragHandle(),
+///         trailing: const UnaReorderableDragHandle(),
 ///       ),
 ///   ],
 /// )
@@ -40,16 +40,16 @@ part of 'board.dart';
 /// own reorderable list.
 ///
 /// A finger picks a row up by pressing and holding anywhere on it
-/// ([longPressToDrag]), or at once by its [ReorderableDragHandle]. A mouse
+/// ([longPressToDrag]), or at once by its [UnaReorderableDragHandle]. A mouse
 /// drags a row by its handle, which shows while the pointer is over its
 /// row; a row with no handle it drags from anywhere, as it drags a card on
-/// a [Board]: a click is still a click, and a press that moves picks the
+/// a [UnaBoard]: a click is still a click, and a press that moves picks the
 /// row up. A list needs no handles at all. The
-/// row lifts off the list as a card does on a [Board] — a little larger,
+/// row lifts off the list as a card does on a [UnaBoard] — a little larger,
 /// leaning into the movement, under the board's shadow — the others make
 /// way on springs, the list scrolls when the row is held near an edge, and
 /// on release the row flies to its place and lands. The look and the
-/// springs are the board's: `BoardTheme.dragScale`, `dragTilt`,
+/// springs are the board's: `UnaBoardTheme.dragScale`, `dragTilt`,
 /// `landScale`, `dragShadows`, `itemColor`, `itemBorderRadius` and its
 /// springs.
 ///
@@ -69,13 +69,13 @@ part of 'board.dart';
 ///
 /// See also:
 ///
-///  * [ReorderableListView.builder], which builds rows as they scroll into
+///  * [UnaReorderableListView.builder], which builds rows as they scroll into
 ///    view.
-///  * [SliverReorderableListView], the same list as a sliver.
-///  * [Board], for moving items between several lists.
-class ReorderableListView extends StatelessWidget {
+///  * [UnaSliverReorderableListView], the same list as a sliver.
+///  * [UnaBoard], for moving items between several lists.
+class UnaReorderableListView extends StatelessWidget {
   /// Creates a reorderable list of [children], each with a key.
-  ReorderableListView({
+  UnaReorderableListView({
     required List<Widget> children,
     required this.onReorder,
     this.onReorderStart,
@@ -91,7 +91,7 @@ class ReorderableListView extends StatelessWidget {
     super.key,
   }) : assert(
          children.every((child) => child.key != null),
-         'Every row of a ReorderableListView needs a key.',
+         'Every row of a UnaReorderableListView needs a key.',
        ),
        itemCount = children.length,
        itemId = ((index) => children[index].key!),
@@ -104,19 +104,19 @@ class ReorderableListView extends StatelessWidget {
   /// the rows themselves need no key:
   ///
   /// ```dart
-  /// ReorderableListView.builder(
+  /// UnaReorderableListView.builder(
   ///   itemCount: tracks.length,
   ///   itemId: (index) => tracks[index].id,
-  ///   itemBuilder: (context, index) => ListTile(
+  ///   itemBuilder: (context, index) => UnaListTile(
   ///     title: Text(tracks[index].title),
-  ///     trailing: const ReorderableDragHandle(),
+  ///     trailing: const UnaReorderableDragHandle(),
   ///   ),
   ///   onReorder: (from, to) => setState(() {
   ///     tracks.insert(to, tracks.removeAt(from));
   ///   }),
   /// )
   /// ```
-  const ReorderableListView.builder({
+  const UnaReorderableListView.builder({
     required this.itemCount,
     required this.itemId,
     required this.itemBuilder,
@@ -163,7 +163,7 @@ class ReorderableListView extends StatelessWidget {
   final ValueChanged<int>? onReorderEnd;
 
   /// Whether a row can be picked up by the row itself: by a touch that is
-  /// held on it, and, for a row with no [ReorderableDragHandle], by a mouse
+  /// held on it, and, for a row with no [UnaReorderableDragHandle], by a mouse
   /// that presses and moves. Turn it off for rows that have a long press or
   /// a drag of their own; they are then dragged by their handle alone.
   final bool longPressToDrag;
@@ -203,7 +203,7 @@ class ReorderableListView extends StatelessWidget {
       slivers: [
         SliverPadding(
           padding: padding ?? EdgeInsets.zero,
-          sliver: SliverReorderableListView(
+          sliver: UnaSliverReorderableListView(
             itemCount: itemCount,
             itemId: itemId,
             itemBuilder: itemBuilder,
@@ -220,19 +220,19 @@ class ReorderableListView extends StatelessWidget {
   }
 }
 
-/// A [ReorderableListView] as a sliver: rows that can be dragged into a new
+/// A [UnaReorderableListView] as a sliver: rows that can be dragged into a new
 /// order, among the other slivers of a `CustomScrollView`.
 ///
 /// ```dart
 /// CustomScrollView(
 ///   slivers: [
-///     const SliverAppBar.large(title: Text('Queue')),
-///     SliverReorderableListView(
+///     const UnaSliverAppBar.large(title: Text('Queue')),
+///     UnaSliverReorderableListView(
 ///       itemCount: tracks.length,
 ///       itemId: (index) => tracks[index].id,
-///       itemBuilder: (context, index) => ListTile(
+///       itemBuilder: (context, index) => UnaListTile(
 ///         title: Text(tracks[index].title),
-///         trailing: const ReorderableDragHandle(),
+///         trailing: const UnaReorderableDragHandle(),
 ///       ),
 ///       onReorder: (from, to) => setState(() {
 ///         tracks.insert(to, tracks.removeAt(from));
@@ -245,10 +245,10 @@ class ReorderableListView extends StatelessWidget {
 /// Rows are built as they scroll into view. While a row is held near an
 /// edge, the nearest scroll view that has somewhere to scroll does. (The
 /// widgets layer has a `SliverReorderableList` of its own, with a fixed
-/// slide and no lift; this is the one that moves like a [Board].)
-class SliverReorderableListView extends StatelessWidget {
+/// slide and no lift; this is the one that moves like a [UnaBoard].)
+class UnaSliverReorderableListView extends StatelessWidget {
   /// Creates a reorderable sliver list.
-  const SliverReorderableListView({
+  const UnaSliverReorderableListView({
     required this.itemCount,
     required this.itemId,
     required this.itemBuilder,
@@ -265,14 +265,14 @@ class SliverReorderableListView extends StatelessWidget {
   final int itemCount;
 
   /// What identifies the item at an index; see
-  /// [ReorderableListView.itemId].
+  /// [UnaReorderableListView.itemId].
   final Object Function(int index) itemId;
 
   /// Builds the row at an index. It is also called for the copy that
   /// follows the pointer.
   final IndexedWidgetBuilder itemBuilder;
 
-  /// Called when a row has been moved; see [ReorderableListView.onReorder].
+  /// Called when a row has been moved; see [UnaReorderableListView.onReorder].
   final void Function(int from, int to) onReorder;
 
   /// Called with a row's index when it is picked up.
@@ -283,7 +283,7 @@ class SliverReorderableListView extends StatelessWidget {
   final ValueChanged<int>? onReorderEnd;
 
   /// Whether a row can be picked up by the row itself; see
-  /// [ReorderableListView.longPressToDrag].
+  /// [UnaReorderableListView.longPressToDrag].
   final bool longPressToDrag;
 
   /// Whether rows can be moved at all.
@@ -300,7 +300,7 @@ class SliverReorderableListView extends StatelessWidget {
       list: this,
       enabled: enabled,
       columns: [
-        BoardColumn<Object>(id: _ListColumn.only, label: '', items: ids),
+        UnaBoardColumn<Object>(id: _ListColumn.only, label: '', items: ids),
       ],
       itemBuilder: (context, id, details) {
         final index = details.index;
@@ -322,8 +322,8 @@ class SliverReorderableListView extends StatelessWidget {
 /// The id of a list's one column.
 enum _ListColumn { only }
 
-/// A [Board] that is one bare column, built as a sliver.
-class _ListBoard extends Board<Object> {
+/// A [UnaBoard] that is one bare column, built as a sliver.
+class _ListBoard extends UnaBoard<Object> {
   const _ListBoard({
     required this.list,
     required super.columns,
@@ -332,14 +332,14 @@ class _ListBoard extends Board<Object> {
     super.enabled,
   });
 
-  final SliverReorderableListView list;
+  final UnaSliverReorderableListView list;
 
   @override
-  State<Board<Object>> createState() => _ListBoardState();
+  State<UnaBoard<Object>> createState() => _ListBoardState();
 }
 
 class _ListBoardState extends _BoardState<Object> {
-  SliverReorderableListView get _list => (widget as _ListBoard).list;
+  UnaSliverReorderableListView get _list => (widget as _ListBoard).list;
 
   /// How many drag handles the row of each item holds. A row that has one
   /// is not a Tab stop itself: its handle is.
@@ -580,11 +580,11 @@ class _ListBoardState extends _BoardState<Object> {
   // --- Build ---------------------------------------------------------------
 
   @override
-  _BoardStyle _resolveStyle(BuildContext context, {ThemeData? itemTheme}) {
+  _BoardStyle _resolveStyle(BuildContext context, {UnaThemeData? itemTheme}) {
     // A row is whatever the caller built, not a board's card.
     final style = super._resolveStyle(
       context,
-      itemTheme: itemTheme ?? Theme.of(context),
+      itemTheme: itemTheme ?? UnaTheme.of(context),
     );
     return _BoardStyle(
       // Rows touch, and the list has no surface of its own.
@@ -862,7 +862,7 @@ class _ReorderableRowState extends State<_ReorderableRow> {
     if (lifted) {
       // In the air a row needs a ground of its own: rows are usually
       // transparent, and what is under the copy would show through.
-      final theme = Theme.of(context);
+      final theme = UnaTheme.of(context);
       final board = theme.boardTheme;
       final proxy = list._proxies[id];
       return proxy == null
@@ -1010,13 +1010,13 @@ class _RenderLiftFill extends RenderProxyBox {
   }
 }
 
-/// The grip a row of a [ReorderableListView] is dragged by.
+/// The grip a row of a [UnaReorderableListView] is dragged by.
 ///
 /// ```dart
-/// ListTile(
+/// UnaListTile(
 ///   key: ValueKey(track.id),
 ///   title: Text(track.title),
-///   trailing: const ReorderableDragHandle(),
+///   trailing: const UnaReorderableDragHandle(),
 /// )
 /// ```
 ///
@@ -1031,19 +1031,20 @@ class _RenderLiftFill extends RenderProxyBox {
 /// By default it draws six dots; [child] replaces them. Outside a
 /// reorderable list, and in the copy of a row that is being dragged, it is
 /// only a picture.
-class ReorderableDragHandle extends StatefulWidget {
+class UnaReorderableDragHandle extends StatefulWidget {
   /// Creates a drag handle.
-  const ReorderableDragHandle({this.child, super.key});
+  const UnaReorderableDragHandle({this.child, super.key});
 
   /// The grip's picture. Defaults to six dots in the muted colour.
   final Widget? child;
 
   @override
-  State<ReorderableDragHandle> createState() => _ReorderableDragHandleState();
+  State<UnaReorderableDragHandle> createState() =>
+      _ReorderableDragHandleState();
 }
 
-class _ReorderableDragHandleState extends State<ReorderableDragHandle> {
-  final _focusNode = FocusNode(debugLabel: 'ReorderableDragHandle');
+class _ReorderableDragHandleState extends State<UnaReorderableDragHandle> {
+  final _focusNode = FocusNode(debugLabel: 'UnaReorderableDragHandle');
   bool _focused = false;
   bool _mouse = false;
 
@@ -1110,7 +1111,7 @@ class _ReorderableDragHandleState extends State<ReorderableDragHandle> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scope = _RowScope.maybeOf(context);
     final active = scope != null && scope.enabled && !scope.lifted;
     final strings = UnaLocalizations.of(context).reorder;

@@ -1,6 +1,6 @@
 # Slider
 
-An input where the user selects a value from within a given range. Give `value` to hold it yourself or `initialValue` to let the slider keep it; `RangeSlider` has a thumb per value. `SliderFormField` puts a slider in a form.
+An input where the user selects a value from within a given range. Give `value` to hold it yourself or `initialValue` to let the slider keep it; `UnaRangeSlider` has a thumb per value. `UnaSliderFormField` puts a slider in a form.
 
 ## Default
 
@@ -15,7 +15,7 @@ class SliderBasicExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return const SizedBox(
       width: 300,
-      child: Slider(
+      child: UnaSlider(
         initialValue: 33,
         max: 100,
       ),
@@ -26,7 +26,7 @@ class SliderBasicExample extends StatelessWidget {
 
 ## Range
 
-`RangeSlider` takes one value per thumb. The values stay in ascending order — a thumb stops where its neighbour is rather than crossing it.
+`UnaRangeSlider` takes one value per thumb. The values stay in ascending order — a thumb stops where its neighbour is rather than crossing it.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -44,7 +44,7 @@ class _SliderRangeExampleState extends State<SliderRangeExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 300,
       child: Column(
@@ -58,7 +58,7 @@ class _SliderRangeExampleState extends State<SliderRangeExample> {
             '\$${values.first.round()} – \$${values.last.round()}',
             style: theme.textTheme.small,
           ),
-          RangeSlider(
+          UnaRangeSlider(
             initialValues: values,
             max: 100,
             onChanged: (next) => setState(() => values = next),
@@ -90,8 +90,8 @@ class SliderStepsExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 24,
         children: [
-          Slider(initialValue: 50, max: 100, divisions: 10),
-          Slider(
+          UnaSlider(initialValue: 50, max: 100, divisions: 10),
+          UnaSlider(
             initialValue: 50,
             max: 100,
             divisions: 10,
@@ -136,21 +136,21 @@ class _SliderValueIndicatorExampleState
         gap: GapSize.xl,
         children: [
           const Gap.lg(),
-          Slider(
+          UnaSlider(
             semanticLabel: 'Volume',
             value: volume,
             max: 100,
-            valueIndicator: SliderValueIndicator.whileDragging,
+            valueIndicator: UnaSliderValueIndicator.whileDragging,
             valueLabel: (value) => '${value.round()}%',
             onChanged: (value) => setState(() => volume = value),
           ),
-          RangeSlider(
+          UnaRangeSlider(
             semanticLabel: 'Price',
             values: price,
             max: 1000,
             divisions: 20,
             showDivisionMarks: false,
-            valueIndicator: SliderValueIndicator.always,
+            valueIndicator: UnaSliderValueIndicator.always,
             valueLabel: (value) => '\$${value.round()}',
             onChanged: (values) => setState(() => price = values),
           ),
@@ -192,20 +192,20 @@ class _SliderControlledExampleState extends State<SliderControlledExample> {
       child: UnaRow(
         gap: GapSize.sm,
         children: [
-          IconButton.ghost(
+          UnaIconButton.ghost(
             semanticLabel: 'Dimmer',
             icon: const PhosphorIcon(PhosphorIconsRegular.sunDim),
             onPressed: () => _set(brightness - 10),
           ),
           Expanded(
-            child: Slider(
+            child: UnaSlider(
               semanticLabel: 'Brightness',
               value: brightness,
               max: 100,
               onChanged: _set,
             ),
           ),
-          IconButton.ghost(
+          UnaIconButton.ghost(
             semanticLabel: 'Brighter',
             icon: const PhosphorIcon(PhosphorIconsRegular.sun),
             onPressed: () => _set(brightness + 10),

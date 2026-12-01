@@ -96,8 +96,8 @@ class CalendarModel {
   }
 }
 
-/// Variants available for the [Calendar] widget.
-enum CalendarVariant {
+/// Variants available for the [UnaCalendar] widget.
+enum UnaCalendarVariant {
   /// Selects one date.
   single,
 
@@ -108,8 +108,8 @@ enum CalendarVariant {
   range,
 }
 
-/// Caption layout options for the [Calendar] widget.
-enum CalendarCaptionLayout {
+/// Caption layout options for the [UnaCalendar] widget.
+enum UnaCalendarCaptionLayout {
   /// Displays the month and year as a label. Default value.
   label,
 
@@ -126,26 +126,26 @@ enum CalendarCaptionLayout {
 /// A month calendar that selects a day, several days or a range of days.
 ///
 /// ```dart
-/// Calendar(
+/// UnaCalendar(
 ///   value: _day,
 ///   onChanged: (day) => setState(() => _day = day),
 ///   min: DateTime.now(),
 /// )
 /// ```
 ///
-/// The unnamed constructor selects one day, [Calendar.multiple] any number
-/// and [Calendar.range] a first and a last day. What the calendar *does* is
+/// The unnamed constructor selects one day, [UnaCalendar.multiple] any number
+/// and [UnaCalendar.range] a first and a last day. What the calendar *does* is
 /// set here — its bounds, how many months show, where the week starts, how
 /// the caption is laid out. How it *looks* — cell size, text styles, button
 /// variants, paddings, the formats of its labels — is the theme's
-/// `CalendarTheme`; pass [calendarTheme] to override part of it for one
+/// `UnaCalendarTheme`; pass [calendarTheme] to override part of it for one
 /// calendar.
 ///
 /// A day cell is as large as the theme says and grows with the text scale;
 /// on a phone the theme's cells are touch targets.
-class Calendar extends StatefulWidget {
+class UnaCalendar extends StatefulWidget {
   /// Creates a calendar that selects one day.
-  const Calendar({
+  const UnaCalendar({
     super.key,
     this.value,
     this.onChanged,
@@ -166,7 +166,7 @@ class Calendar extends StatefulWidget {
     this.onMonthChanged,
     this.autofocus = false,
     this.calendarTheme,
-  }) : variant = CalendarVariant.single,
+  }) : variant = UnaCalendarVariant.single,
        values = null,
        onValuesChanged = null,
        minSelected = null,
@@ -177,7 +177,7 @@ class Calendar extends StatefulWidget {
        maxDays = null;
 
   /// Creates a calendar that selects any number of days.
-  const Calendar.multiple({
+  const UnaCalendar.multiple({
     super.key,
     this.values,
     this.onValuesChanged,
@@ -199,7 +199,7 @@ class Calendar extends StatefulWidget {
     this.onMonthChanged,
     this.autofocus = false,
     this.calendarTheme,
-  }) : variant = CalendarVariant.multiple,
+  }) : variant = UnaCalendarVariant.multiple,
        value = null,
        onChanged = null,
        allowDeselection = null,
@@ -214,7 +214,7 @@ class Calendar extends StatefulWidget {
   /// or, on an earlier day, moves the first day to it. Once the range has
   /// both its days, the next tap starts a new range, anywhere: [minDays]
   /// and [maxDays] bound only the end of a range that is waiting for one.
-  const Calendar.range({
+  const UnaCalendar.range({
     super.key,
     this.range,
     this.onRangeChanged,
@@ -237,7 +237,7 @@ class Calendar extends StatefulWidget {
     this.onMonthChanged,
     this.autofocus = false,
     this.calendarTheme,
-  }) : variant = CalendarVariant.range,
+  }) : variant = UnaCalendarVariant.range,
        value = null,
        onChanged = null,
        values = null,
@@ -247,7 +247,7 @@ class Calendar extends StatefulWidget {
 
   /// Whether the calendar selects one day, several or a range. Set by the
   /// constructor.
-  final CalendarVariant variant;
+  final UnaCalendarVariant variant;
 
   /// The selected day of a single-day calendar.
   final DateTime? value;
@@ -256,32 +256,32 @@ class Calendar extends StatefulWidget {
   /// day was tapped again and [allowDeselection] is true.
   final ValueChanged<DateTime?>? onChanged;
 
-  /// The selected days of a [Calendar.multiple].
+  /// The selected days of a [UnaCalendar.multiple].
   final List<DateTime>? values;
 
   /// Called with all the selected days when one is added or removed.
   final ValueChanged<List<DateTime>>? onValuesChanged;
 
-  /// The fewest days a [Calendar.multiple] keeps selected: a tap that would
+  /// The fewest days a [UnaCalendar.multiple] keeps selected: a tap that would
   /// leave fewer is ignored.
   final int? minSelected;
 
-  /// The most days a [Calendar.multiple] selects: once reached, the other
+  /// The most days a [UnaCalendar.multiple] selects: once reached, the other
   /// days are disabled.
   final int? maxSelected;
 
-  /// The selected range of a [Calendar.range]. Its end is null while only
+  /// The selected range of a [UnaCalendar.range]. Its end is null while only
   /// the first day has been chosen.
   final DateTimeRange? range;
 
   /// Called with the range whenever a tap changes it.
   final ValueChanged<DateTimeRange?>? onRangeChanged;
 
-  /// The shortest range a [Calendar.range] accepts, in days after its
+  /// The shortest range a [UnaCalendar.range] accepts, in days after its
   /// first day.
   final int? minDays;
 
-  /// The longest range a [Calendar.range] accepts, in days after its first
+  /// The longest range a [UnaCalendar.range] accepts, in days after its first
   /// day.
   final int? maxDays;
 
@@ -326,7 +326,7 @@ class Calendar extends StatefulWidget {
 
   /// How the caption names the month: as a label, or with dropdowns for the
   /// month, the year or both.
-  final CalendarCaptionLayout? captionLayout;
+  final UnaCalendarCaptionLayout? captionLayout;
 
   /// Whether the previous and next buttons show. Defaults to true.
   final bool? showNavigation;
@@ -347,15 +347,15 @@ class Calendar extends StatefulWidget {
   /// month when the focus leaves it.
   final bool autofocus;
 
-  /// Values that replace the theme's `CalendarTheme` for this calendar:
+  /// Values that replace the theme's `UnaCalendarTheme` for this calendar:
   /// cell size, text styles, button variants, paddings and label formats.
-  final CalendarTheme? calendarTheme;
+  final UnaCalendarTheme? calendarTheme;
 
   @override
-  State<Calendar> createState() => _CalendarState();
+  State<UnaCalendar> createState() => _CalendarState();
 }
 
-class _CalendarState extends State<Calendar> {
+class _CalendarState extends State<UnaCalendar> {
   final today = DateTime.now().startOfDay;
   late DateTime currentMonth = widget.initialMonth ?? today.startOfMonth;
   List<CalendarModel> datesModels = [];
@@ -371,7 +371,7 @@ class _CalendarState extends State<Calendar> {
   late DateTime? startRange = widget.range?.start;
   late DateTime? endRange = widget.range?.end;
 
-  /// Whether the view still follows [Calendar.initialMonth]: until the
+  /// Whether the view still follows [UnaCalendar.initialMonth]: until the
   /// month is changed by hand.
   bool _followsInitialMonth = true;
 
@@ -435,7 +435,7 @@ class _CalendarState extends State<Calendar> {
     final focused = _focusedDay;
     if (usable(focused)) return focused;
     final selected = switch (widget.variant) {
-      CalendarVariant.range => [?startRange, ?endRange],
+      UnaCalendarVariant.range => [?startRange, ?endRange],
       _ => selectedDays.toList()..sort(),
     };
     for (final day in selected) {
@@ -575,7 +575,7 @@ class _CalendarState extends State<Calendar> {
   }
 
   /// The theme's calendar values under the widget's own.
-  CalendarTheme get _calendarTheme => Theme.of(
+  UnaCalendarTheme get _calendarTheme => UnaTheme.of(
     context,
     listen: false,
   ).calendarTheme.merge(widget.calendarTheme);
@@ -616,7 +616,7 @@ class _CalendarState extends State<Calendar> {
 
     // A range bounds the days its end may be only while it waits for one:
     // once it has both, the next tap starts a new range anywhere.
-    if (widget.variant == CalendarVariant.range && endRange == null) {
+    if (widget.variant == UnaCalendarVariant.range && endRange == null) {
       bool satifiesMin() {
         if (widget.minDays != null && startRange != null) {
           // only the dates after min are enabled
@@ -659,7 +659,7 @@ class _CalendarState extends State<Calendar> {
   }
 
   @override
-  void didUpdateWidget(covariant Calendar oldWidget) {
+  void didUpdateWidget(covariant UnaCalendar oldWidget) {
     super.didUpdateWidget(oldWidget);
     // The view goes to a new initial month — the day a picker was given,
     // the first day of a range — only where that month is not on screen
@@ -876,7 +876,7 @@ class _CalendarState extends State<Calendar> {
       'When fixedWeeks is true, showOutsideDays must be true',
     );
 
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final calendar = theme.calendarTheme.merge(widget.calendarTheme);
     final locale = Localizations.localeOf(context);
     final strings = UnaLocalizations.of(context);
@@ -890,7 +890,7 @@ class _CalendarState extends State<Calendar> {
     final effectiveCaptionLayout =
         widget.captionLayout ??
         calendar.captionLayout ??
-        CalendarCaptionLayout.label;
+        UnaCalendarCaptionLayout.label;
 
     final effectiveFormatMonth =
         calendar.formatMonth ?? (date) => defaultFormatMonth(date, locale);
@@ -1085,23 +1085,23 @@ class _CalendarState extends State<Calendar> {
         calendar.dayButtonPadding ?? EdgeInsets.zero;
 
     final effectiveDayButtonVariant =
-        calendar.dayButtonVariant ?? ButtonVariant.ghost;
+        calendar.dayButtonVariant ?? UnaButtonVariant.ghost;
 
     final effectiveSelectedDayButtonVariant =
-        calendar.selectedDayButtonVariant ?? ButtonVariant.primary;
+        calendar.selectedDayButtonVariant ?? UnaButtonVariant.primary;
 
     final effectiveInsideRangeDayButtonVariant =
-        calendar.insideRangeDayButtonVariant ?? ButtonVariant.secondary;
+        calendar.insideRangeDayButtonVariant ?? UnaButtonVariant.secondary;
 
     final effectiveDayButtonOutsideMonthVariant =
-        calendar.dayButtonOutsideMonthVariant ?? ButtonVariant.ghost;
+        calendar.dayButtonOutsideMonthVariant ?? UnaButtonVariant.ghost;
 
     final effectiveSelectedOutsideMonthVariant =
         calendar.selectedDayButtonOutsideMonthVariant ??
-        ButtonVariant.secondary;
+        UnaButtonVariant.secondary;
 
     final effectiveTodayButtonVariant =
-        calendar.todayButtonVariant ?? ButtonVariant.secondary;
+        calendar.todayButtonVariant ?? UnaButtonVariant.secondary;
 
     final effectiveAllowDeselection =
         widget.allowDeselection ?? calendar.allowDeselection ?? false;
@@ -1113,7 +1113,7 @@ class _CalendarState extends State<Calendar> {
       color: theme.colorScheme.foreground,
     );
 
-    final yearSelector = Select<int>(
+    final yearSelector = UnaSelect<int>(
       initialValue: currentMonth.year,
       padding: effectiveYearSelectorPadding,
       minHeight: effectiveSelectorMinHeight,
@@ -1137,7 +1137,7 @@ class _CalendarState extends State<Calendar> {
       },
       options: availableYears.map((year) {
         final label = effectiveFormatYear(DateTime(year));
-        return SelectOption(value: year, label: label, child: Text(label));
+        return UnaSelectOption(value: year, label: label, child: Text(label));
       }),
       onChanged: (year) {
         if (year != null) {
@@ -1146,7 +1146,7 @@ class _CalendarState extends State<Calendar> {
       },
     );
 
-    final monthSelector = Select<int>(
+    final monthSelector = UnaSelect<int>(
       initialValue: currentMonth.month,
       minHeight: effectiveSelectorMinHeight,
       decoration: UnaDecoration(
@@ -1172,7 +1172,7 @@ class _CalendarState extends State<Calendar> {
           final label = effectiveFormatMonth(
             DateTime(currentMonth.year, index + 1),
           );
-          return SelectOption(
+          return UnaSelectOption(
             value: index + 1,
             label: label,
             child: Text(label),
@@ -1191,8 +1191,8 @@ class _CalendarState extends State<Calendar> {
       builder: (context, isHovered, _) {
         return Opacity(
           opacity: isHovered ? 1 : effectiveNavigationButtonDisabledOpacity,
-          child: IconButton.outline(
-            style: ButtonTheme(
+          child: UnaIconButton.outline(
+            style: UnaButtonTheme(
               width: effectiveNavigationButtonSize,
               height: effectiveNavigationButtonSize,
               padding: effectiveNavigationButtonPadding,
@@ -1212,8 +1212,8 @@ class _CalendarState extends State<Calendar> {
       builder: (context, isHovered, _) {
         return Opacity(
           opacity: isHovered ? 1 : effectiveNavigationButtonDisabledOpacity,
-          child: IconButton.outline(
-            style: ButtonTheme(
+          child: UnaIconButton.outline(
+            style: UnaButtonTheme(
               width: effectiveNavigationButtonSize,
               height: effectiveNavigationButtonSize,
               padding: effectiveNavigationButtonPadding,
@@ -1274,7 +1274,7 @@ class _CalendarState extends State<Calendar> {
                       child:
                           !isFirstMonth &&
                               effectiveCaptionLayout !=
-                                  CalendarCaptionLayout.label
+                                  UnaCalendarCaptionLayout.label
                           ? Center(
                               child: Text(
                                 effectiveFormatMonthYear(dateModel.month),
@@ -1282,8 +1282,8 @@ class _CalendarState extends State<Calendar> {
                               ),
                             )
                           : switch (effectiveCaptionLayout) {
-                              CalendarCaptionLayout.label => labelNavigation,
-                              CalendarCaptionLayout.dropdown => Row(
+                              UnaCalendarCaptionLayout.label => labelNavigation,
+                              UnaCalendarCaptionLayout.dropdown => Row(
                                 children: [
                                   if (effectiveShowNavigation) backButton,
                                   Expanded(
@@ -1303,7 +1303,7 @@ class _CalendarState extends State<Calendar> {
                                   if (effectiveShowNavigation) forwardButton,
                                 ],
                               ),
-                              CalendarCaptionLayout.dropdownMonths => Row(
+                              UnaCalendarCaptionLayout.dropdownMonths => Row(
                                 children: [
                                   if (effectiveShowNavigation) backButton,
                                   Expanded(
@@ -1328,7 +1328,7 @@ class _CalendarState extends State<Calendar> {
                                   if (effectiveShowNavigation) forwardButton,
                                 ],
                               ),
-                              CalendarCaptionLayout.dropdownYears => Row(
+                              UnaCalendarCaptionLayout.dropdownYears => Row(
                                 children: [
                                   if (effectiveShowNavigation) backButton,
                                   Expanded(
@@ -1399,21 +1399,21 @@ class _CalendarState extends State<Calendar> {
                     children: dateModel.dates.mapIndexed((index, date) {
                       if (date == null) return const SizedBox.shrink();
                       final selected = switch (widget.variant) {
-                        CalendarVariant.range => false,
-                        CalendarVariant.single ||
-                        CalendarVariant.multiple => selectedDays.any(
+                        UnaCalendarVariant.range => false,
+                        UnaCalendarVariant.single ||
+                        UnaCalendarVariant.multiple => selectedDays.any(
                           (selectedDate) => selectedDate.isSameDay(date),
                         ),
                       };
 
                       final isInRange = switch (widget.variant) {
-                        CalendarVariant.range =>
+                        UnaCalendarVariant.range =>
                           (startRange != null &&
                                   date.isSameDayOrGreater(startRange!)) &&
                               (endRange != null &&
                                   date.isSameDayOrLower(endRange!)),
-                        CalendarVariant.single ||
-                        CalendarVariant.multiple => false,
+                        UnaCalendarVariant.single ||
+                        UnaCalendarVariant.multiple => false,
                       };
 
                       final isFirstDateInRange =
@@ -1424,7 +1424,7 @@ class _CalendarState extends State<Calendar> {
                       final isToday = date.isSameDay(today);
                       final isInMonth = date.month == dateModel.month.month;
                       final textStyle = switch (widget.variant) {
-                        CalendarVariant.range => () {
+                        UnaCalendarVariant.range => () {
                           if (isFirstDateInRange || isLastDateInRange) {
                             return effectiveSelectedDayButtonTextStyle;
                           }
@@ -1435,7 +1435,8 @@ class _CalendarState extends State<Calendar> {
 
                           return effectiveDayButtonTextStyle;
                         }(),
-                        CalendarVariant.single || CalendarVariant.multiple =>
+                        UnaCalendarVariant.single ||
+                        UnaCalendarVariant.multiple =>
                           isInMonth
                               ? selected
                                     ? effectiveSelectedDayButtonTextStyle
@@ -1444,7 +1445,7 @@ class _CalendarState extends State<Calendar> {
                       };
 
                       final variant = switch (widget.variant) {
-                        CalendarVariant.range => () {
+                        UnaCalendarVariant.range => () {
                           if (isFirstDateInRange || isLastDateInRange) {
                             return effectiveSelectedDayButtonVariant;
                           }
@@ -1454,8 +1455,8 @@ class _CalendarState extends State<Calendar> {
                           if (isToday) return effectiveTodayButtonVariant;
                           return effectiveDayButtonVariant;
                         }(),
-                        CalendarVariant.single ||
-                        CalendarVariant.multiple => switch (isInMonth) {
+                        UnaCalendarVariant.single ||
+                        UnaCalendarVariant.multiple => switch (isInMonth) {
                           true =>
                             selected
                                 ? effectiveSelectedDayButtonVariant
@@ -1543,7 +1544,7 @@ class _CalendarState extends State<Calendar> {
                           opacity: isInMonth
                               ? 1
                               : effectiveDayButtonOutsideMonthOpacity,
-                          child: Button(
+                          child: UnaButton(
                             variant: variant,
                             focusNode: dayNode,
                             onFocusChange: (focused) {
@@ -1553,7 +1554,7 @@ class _CalendarState extends State<Calendar> {
                               }
                               setState(() => _focusedDay = date);
                             },
-                            style: ButtonTheme(
+                            style: UnaButtonTheme(
                               // The hover follows the pointer from day
                               // to day at once, as a menu's highlight
                               // does: a fade trails behind it.
@@ -1592,7 +1593,7 @@ class _CalendarState extends State<Calendar> {
                                 return;
                               }
 
-                              if (widget.variant == CalendarVariant.single) {
+                              if (widget.variant == UnaCalendarVariant.single) {
                                 final selectedDate = selectedDays.firstOrNull;
                                 selectedDays.clear();
                                 if (effectiveAllowDeselection &&
@@ -1614,7 +1615,7 @@ class _CalendarState extends State<Calendar> {
                               // Skip the operation on the range if a single
                               // date is selected and allowDeselection is
                               // false
-                              if (widget.variant == CalendarVariant.range) {
+                              if (widget.variant == UnaCalendarVariant.range) {
                                 if (singleDateSelectedInRange &&
                                     !effectiveAllowDeselection) {
                                   return;
@@ -1622,7 +1623,8 @@ class _CalendarState extends State<Calendar> {
                               }
 
                               setState(() {
-                                if (widget.variant == CalendarVariant.range) {
+                                if (widget.variant ==
+                                    UnaCalendarVariant.range) {
                                   // deselect the range
                                   if (singleDateSelectedInRange) {
                                     startRange = null;
@@ -1658,13 +1660,13 @@ class _CalendarState extends State<Calendar> {
                               });
 
                               switch (widget.variant) {
-                                case CalendarVariant.single:
+                                case UnaCalendarVariant.single:
                                   widget.onChanged?.call(date);
-                                case CalendarVariant.multiple:
+                                case UnaCalendarVariant.multiple:
                                   widget.onValuesChanged?.call(
                                     selectedDays.toList(),
                                   );
-                                case CalendarVariant.range:
+                                case UnaCalendarVariant.range:
                                   widget.onRangeChanged?.call(
                                     DateTimeRange(
                                       start: startRange,

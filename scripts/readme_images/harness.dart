@@ -80,12 +80,12 @@ Future<Map<String, ui.Image>> loadCaptures(
 }
 
 /// A theme for an image: [style] on [colorScheme], set in Geist.
-ThemeData imageTheme({
+UnaThemeData imageTheme({
   StyleTokens? style,
-  ColorScheme? colorScheme,
+  UnaColorScheme? colorScheme,
   Brightness brightness = Brightness.light,
 }) {
-  return ThemeData(
+  return UnaThemeData(
     style: style,
     brightness: brightness,
     colorScheme:
@@ -93,7 +93,7 @@ ThemeData imageTheme({
         (brightness == Brightness.light
             ? const SlateColorScheme.light()
             : const SlateColorScheme.dark()),
-    textTheme: TextTheme(family: fontFamily),
+    textTheme: UnaTextTheme(family: fontFamily),
   );
 }
 
@@ -192,7 +192,7 @@ class Panel extends StatelessWidget {
   });
 
   /// The theme of the subtree.
-  final ThemeData theme;
+  final UnaThemeData theme;
 
   /// The form factor the theme is resolved for.
   final FormFactor formFactor;
@@ -220,7 +220,7 @@ class Panel extends StatelessWidget {
       style: data.textTheme.p.copyWith(color: data.colorScheme.foreground),
       child: result,
     );
-    result = Theme(
+    result = UnaTheme(
       data: data,
       child: DefaultStyles(data: data, child: result),
     );

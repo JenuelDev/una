@@ -6,13 +6,13 @@ class SelectionAreaBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       // One selection runs from the heading through the paragraph: drag
       // with a mouse, or long-press a word on a touch screen.
-      child: SelectionArea(
+      child: UnaSelectionArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

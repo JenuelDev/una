@@ -9,12 +9,12 @@ part of 'select_option.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SelectOptionTheme {
+mixin _$UnaSelectOptionTheme {
   bool get canMerge => true;
 
-  static SelectOptionTheme? lerp(
-    SelectOptionTheme? a,
-    SelectOptionTheme? b,
+  static UnaSelectOptionTheme? lerp(
+    UnaSelectOptionTheme? a,
+    UnaSelectOptionTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$SelectOptionTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SelectOptionTheme(
+    return UnaSelectOptionTheme(
       hoveredBackgroundColor: Color.lerp(
         a.hoveredBackgroundColor,
         b.hoveredBackgroundColor,
@@ -62,7 +62,7 @@ mixin _$SelectOptionTheme {
     );
   }
 
-  SelectOptionTheme copyWith({
+  UnaSelectOptionTheme copyWith({
     Color? hoveredBackgroundColor,
     EdgeInsetsGeometry? padding,
     BorderRadius? borderRadius,
@@ -73,9 +73,9 @@ mixin _$SelectOptionTheme {
     Color? selectedIconColor,
     Color? selectedHoveredIconColor,
   }) {
-    final _this = (this as SelectOptionTheme);
+    final _this = (this as UnaSelectOptionTheme);
 
-    return SelectOptionTheme(
+    return UnaSelectOptionTheme(
       hoveredBackgroundColor:
           hoveredBackgroundColor ?? _this.hoveredBackgroundColor,
       padding: padding ?? _this.padding,
@@ -91,8 +91,8 @@ mixin _$SelectOptionTheme {
     );
   }
 
-  SelectOptionTheme merge(SelectOptionTheme? other) {
-    final _this = (this as SelectOptionTheme);
+  UnaSelectOptionTheme merge(UnaSelectOptionTheme? other) {
+    final _this = (this as UnaSelectOptionTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -127,8 +127,8 @@ mixin _$SelectOptionTheme {
       return false;
     }
 
-    final _this = (this as SelectOptionTheme);
-    final _other = (other as SelectOptionTheme);
+    final _this = (this as UnaSelectOptionTheme);
+    final _other = (other as UnaSelectOptionTheme);
 
     return _other.hoveredBackgroundColor == _this.hoveredBackgroundColor &&
         _other.padding == _this.padding &&
@@ -143,7 +143,7 @@ mixin _$SelectOptionTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SelectOptionTheme);
+    final _this = (this as UnaSelectOptionTheme);
 
     return Object.hash(
       runtimeType,

@@ -1,10 +1,10 @@
 # Icon Button
 
-A square button holding a single icon. It is a `Button` in the square sizes, with the name an icon-only control needs.
+A square button holding a single icon. It is a `UnaButton` in the square sizes, with the name an icon-only control needs.
 
 ## Variants
 
-The button variants except the link. Over a photograph, `IconButton.glass` puts the icon on a disc of glass, which is Liquid Glass on iOS and macOS and frosted elsewhere (see Button, Over a picture).
+The button variants except the link. Over a photograph, `UnaIconButton.glass` puts the icon on a disc of glass, which is Liquid Glass on iOS and macOS and frosted elsewhere (see Button, Over a picture).
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -19,27 +19,27 @@ class IconButtonVariantsExample extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        IconButton(
+        UnaIconButton(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
         ),
-        IconButton.secondary(
+        UnaIconButton.secondary(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
         ),
-        IconButton.destructive(
+        UnaIconButton.destructive(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
         ),
-        IconButton.outline(
+        UnaIconButton.outline(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
         ),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           semanticLabel: 'Launch',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.rocket),
@@ -52,7 +52,7 @@ class IconButtonVariantsExample extends StatelessWidget {
 
 ## With a tooltip
 
-An icon alone says little. `tooltip` names the button on hover, on keyboard focus and on a long press, and is what a screen reader calls it unless `semanticLabel` says otherwise. `loading` swaps the icon for a spinner, as on `Button`.
+An icon alone says little. `tooltip` names the button on hover, on keyboard focus and on a long press, and is what a screen reader calls it unless `semanticLabel` says otherwise. `loading` swaps the icon for a spinner, as on `UnaButton`.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -69,17 +69,17 @@ class IconButtonTooltipExample extends StatelessWidget {
       gap: GapSize.xs,
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton.ghost(
+        UnaIconButton.ghost(
           tooltip: 'Reply',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.arrowBendUpLeft),
         ),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           tooltip: 'Archive',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.archive),
         ),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           tooltip: 'Move to trash',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.trash),
@@ -92,7 +92,7 @@ class IconButtonTooltipExample extends StatelessWidget {
 
 ## Sizes and style
 
-`size` takes the three button sizes and reads them as the theme's square ones, which size the glyph on their own. Anything else is the `style`, the same `ButtonTheme` a `Button` takes, whose width, height, padding and icon size replace the size's.
+`size` takes the three button sizes and reads them as the theme's square ones, which size the glyph on their own. Anything else is the `style`, the same `UnaButtonTheme` a `UnaButton` takes, whose width, height, padding and icon size replace the size's.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -103,32 +103,32 @@ class IconButtonSizesExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        IconButton.outline(
-          size: ButtonSize.sm,
+        UnaIconButton.outline(
+          size: UnaButtonSize.sm,
           tooltip: 'Add',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
         ),
-        IconButton.outline(
+        UnaIconButton.outline(
           tooltip: 'Add',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
         ),
-        IconButton.outline(
-          size: ButtonSize.lg,
+        UnaIconButton.outline(
+          size: UnaButtonSize.lg,
           tooltip: 'Add',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
         ),
         // Anything else is the style: a small, quiet close button.
-        IconButton.ghost(
-          style: ButtonTheme(
+        UnaIconButton.ghost(
+          style: UnaButtonTheme(
             width: 24,
             height: 24,
             iconSize: 14,

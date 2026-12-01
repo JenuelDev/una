@@ -9,7 +9,7 @@ class TimeFieldSecondsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TimeField(
+    return UnaTimeField(
       initialValue: const TimeOfDay(hour: 0, minute: 1, second: 30),
       showHours: false,
       showSeconds: true,

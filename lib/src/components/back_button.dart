@@ -12,22 +12,22 @@ import 'package:una/src/theme/theme.dart';
 /// The button that goes back: a caret pointing at the start of the line.
 ///
 /// ```dart
-/// AppBar(
-///   leading: const BackButton(),
+/// UnaAppBar(
+///   leading: const UnaBackButton(),
 ///   title: const Text('Settings'),
 /// )
 /// ```
 ///
-/// An `AppBar` on a page that can be popped shows one by itself. Pressed, it
+/// A `UnaAppBar` on a page that can be popped shows one by itself. Pressed, it
 /// pops the page — `Navigator.maybePop`, so the page gets its say through a
 /// `PopScope` — unless [onPressed] says otherwise.
 ///
 /// The caret points left in a left-to-right language and right in a
 /// right-to-left one. The button is announced as "Back" in the app's
 /// language, and on a desktop the same word is its tooltip.
-class BackButton extends StatelessWidget {
+class UnaBackButton extends StatelessWidget {
   /// Creates a back button.
-  const BackButton({
+  const UnaBackButton({
     this.onPressed,
     this.icon,
     this.semanticLabel,
@@ -69,19 +69,19 @@ class BackButton extends StatelessWidget {
 /// The button that closes what it is on: a cross.
 ///
 /// ```dart
-/// AppBar(
-///   leading: const CloseButton(),
+/// UnaAppBar(
+///   leading: const UnaCloseButton(),
 ///   title: const Text('New message'),
 /// )
 /// ```
 ///
-/// An `AppBar` on a full-screen dialog shows one by itself. Pressed, it pops
+/// A `UnaAppBar` on a full-screen dialog shows one by itself. Pressed, it pops
 /// the page — `Navigator.maybePop` — unless [onPressed] says otherwise. It
 /// is announced as "Close" in the app's language, and on a desktop the same
 /// word is its tooltip.
-class CloseButton extends StatelessWidget {
+class UnaCloseButton extends StatelessWidget {
   /// Creates a close button.
-  const CloseButton({
+  const UnaCloseButton({
     this.onPressed,
     this.icon,
     this.semanticLabel,
@@ -131,11 +131,11 @@ class _DismissButton extends StatelessWidget {
   Widget build(BuildContext context) {
     // Ghost, or what the bar it is in gives its buttons (an outline disc
     // over a picture).
-    final button = IconButton(
+    final button = UnaIconButton(
       variant: BarButtonScope.variantOf(
         context,
         null,
-        fallback: ButtonVariant.ghost,
+        fallback: UnaButtonVariant.ghost,
       ),
       icon: icon,
       semanticLabel: label,
@@ -143,7 +143,7 @@ class _DismissButton extends StatelessWidget {
       onPressed: onPressed ?? () => Navigator.maybePop(context),
     );
     // A pointer can ask what the button does; a finger would only cover it.
-    if (Theme.of(context).formFactor != FormFactor.desktop) return button;
-    return Tooltip(builder: (context) => Text(label), child: button);
+    if (UnaTheme.of(context).formFactor != FormFactor.desktop) return button;
+    return UnaTooltip(builder: (context) => Text(label), child: button);
   }
 }

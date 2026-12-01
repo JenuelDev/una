@@ -8,15 +8,15 @@ class ChartsBarStackedExample extends StatelessWidget {
 
   static const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
   static const revenue = [
-    ChartSeries(label: 'Subscriptions', values: [42, 51, 58, 66]),
-    ChartSeries(label: 'Services', values: [18, 22, 19, 27]),
-    ChartSeries(label: 'Hardware', values: [9, 12, 15, 11]),
+    UnaChartSeries(label: 'Subscriptions', values: [42, 51, 58, 66]),
+    UnaChartSeries(label: 'Services', values: [18, 22, 19, 27]),
+    UnaChartSeries(label: 'Hardware', values: [9, 12, 15, 11]),
   ];
 
   @override
   Widget build(BuildContext context) {
     final cards = [
-      Card(
+      UnaCard(
         title: const Text('Revenue'),
         description: const Text('2026, in millions'),
         child: UnaColumn(
@@ -24,7 +24,7 @@ class ChartsBarStackedExample extends StatelessWidget {
           children: [
             SizedBox(
               height: 220,
-              child: BarChart(
+              child: UnaBarChart(
                 labels: quarters,
                 series: revenue,
                 stacked: true,
@@ -32,21 +32,21 @@ class ChartsBarStackedExample extends StatelessWidget {
                 semanticLabel: 'Revenue by quarter',
               ),
             ),
-            const ChartLegend(entries: revenue),
+            const UnaChartLegend(entries: revenue),
           ],
         ),
       ),
-      const Card(
+      const UnaCard(
         title: Text('Top pages'),
         description: Text('Views this week'),
         child: SizedBox(
           height: 220,
-          child: BarChart(
+          child: UnaBarChart(
             direction: Axis.horizontal,
             showGrid: false,
             labels: ['/pricing', '/docs/install', '/blog', '/careers'],
             series: [
-              ChartSeries(label: 'Views', values: [4820, 3960, 2410, 1280]),
+              UnaChartSeries(label: 'Views', values: [4820, 3960, 2410, 1280]),
             ],
             semanticLabel: 'Views by page',
           ),
@@ -54,7 +54,7 @@ class ChartsBarStackedExample extends StatelessWidget {
       ),
     ];
     // Side by side on a desktop, one above the other on a phone.
-    final mobile = Theme.of(context).formFactor == FormFactor.mobile;
+    final mobile = UnaTheme.of(context).formFactor == FormFactor.mobile;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 760),
       child: mobile

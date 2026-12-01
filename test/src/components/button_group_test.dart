@@ -7,7 +7,7 @@ import 'package:una/una.dart';
 
 import '../../frame_sampler.dart';
 
-/// `ButtonGroup` joins its children: squared corners where two meet, one
+/// `UnaButtonGroup` joins its children: squared corners where two meet, one
 /// hairline between two outlines, and nothing moved by the joining.
 void main() {
   const styles = [
@@ -17,11 +17,11 @@ void main() {
     StyleTokens.sharp,
   ];
 
-  ThemeData themeOf(
+  UnaThemeData themeOf(
     StyleTokens style, {
     Brightness brightness = Brightness.light,
     bool insideRing = false,
-  }) => ThemeData(
+  }) => UnaThemeData(
     style: style,
     brightness: brightness,
     disableSecondaryBorder: insideRing,
@@ -30,7 +30,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester,
     Widget child, {
-    ThemeData? theme,
+    UnaThemeData? theme,
     TextDirection direction = TextDirection.ltr,
     double textScale = 1,
     FrameSampler? sampler,
@@ -54,7 +54,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   }
 
-  Widget outline(String label, {VoidCallback? onPressed}) => Button.outline(
+  Widget outline(String label, {VoidCallback? onPressed}) => UnaButton.outline(
     onPressed: onPressed ?? () {},
     child: Text(label),
   );
@@ -69,7 +69,7 @@ void main() {
   BorderRadius radiusOf(WidgetTester tester, Finder button) =>
       decorationOf(tester, button).border!.borderRadius! as BorderRadius;
 
-  Finder buttonOf(String label) => find.widgetWithText(Button, label);
+  Finder buttonOf(String label) => find.widgetWithText(UnaButton, label);
 
   group('layout', () {
     testWidgets('the children lie edge to edge, each exactly as wide as it '
@@ -94,12 +94,12 @@ void main() {
         };
         await pump(
           tester,
-          ButtonGroup(
+          UnaButtonGroup(
             children: [outline('Aa'), outline('Bbbb'), outline('C')],
           ),
           theme: theme,
         );
-        var edge = tester.getRect(find.byType(ButtonGroup)).left;
+        var edge = tester.getRect(find.byType(UnaButtonGroup)).left;
         for (final label in ['Aa', 'Bbbb', 'C']) {
           final rect = tester.getRect(buttonOf(label));
           final where = '$label, inside ring: $insideRing';
@@ -112,7 +112,7 @@ void main() {
           );
           edge = rect.right;
         }
-        expect(edge, tester.getRect(find.byType(ButtonGroup)).right);
+        expect(edge, tester.getRect(find.byType(UnaButtonGroup)).right);
       }
     });
 
@@ -121,7 +121,7 @@ void main() {
     ) async {
       await pump(
         tester,
-        ButtonGroup(children: [outline('First'), outline('Last')]),
+        UnaButtonGroup(children: [outline('First'), outline('Last')]),
         direction: TextDirection.rtl,
       );
       expect(
@@ -144,7 +144,7 @@ void main() {
         'widest', (tester) async {
       await pump(
         tester,
-        ButtonGroup(
+        UnaButtonGroup(
           axis: Axis.vertical,
           children: [outline('A'), outline('A longer one'), outline('C')],
         ),
@@ -168,29 +168,29 @@ void main() {
         'separator and a small button beside a large one', (tester) async {
       await pump(
         tester,
-        ButtonGroup(
+        UnaButtonGroup(
           children: [
-            const ButtonGroupText(child: Text('https://')),
-            Button.secondary(
-              size: ButtonSize.sm,
+            const UnaButtonGroupText(child: Text('https://')),
+            UnaButton.secondary(
+              size: UnaButtonSize.sm,
               onPressed: () {},
               child: const Text('Small'),
             ),
-            const ButtonGroupSeparator(),
-            Button.secondary(
-              size: ButtonSize.lg,
+            const UnaButtonGroupSeparator(),
+            UnaButton.secondary(
+              size: UnaButtonSize.lg,
               onPressed: () {},
               child: const Text('Large'),
             ),
           ],
         ),
       );
-      final height = tester.getSize(find.byType(ButtonGroup)).height;
-      final theme = Theme.of(tester.element(find.byType(ButtonGroup)));
+      final height = tester.getSize(find.byType(UnaButtonGroup)).height;
+      final theme = UnaTheme.of(tester.element(find.byType(UnaButtonGroup)));
       expect(height, theme.buttonSizesTheme.lg!.height);
-      expect(tester.getSize(find.byType(ButtonGroupText)).height, height);
+      expect(tester.getSize(find.byType(UnaButtonGroupText)).height, height);
       expect(tester.getSize(buttonOf('Small')).height, height);
-      final separator = tester.getSize(find.byType(ButtonGroupSeparator));
+      final separator = tester.getSize(find.byType(UnaButtonGroupSeparator));
       expect(separator, Size(1, height));
     });
 
@@ -199,9 +199,9 @@ void main() {
     ) async {
       await pump(
         tester,
-        ButtonGroup(
+        UnaButtonGroup(
           children: [
-            const ButtonGroupText(child: Text('A')),
+            const UnaButtonGroupText(child: Text('A')),
             outline('B'),
             outline('C'),
           ],
@@ -209,9 +209,9 @@ void main() {
         textScale: 2,
       );
       expect(tester.takeException(), isNull);
-      final theme = Theme.of(tester.element(find.byType(ButtonGroup)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaButtonGroup)));
       expect(
-        tester.getSize(find.byType(ButtonGroup)).height,
+        tester.getSize(find.byType(UnaButtonGroup)).height,
         greaterThanOrEqualTo(theme.buttonSizesTheme.regular!.height),
       );
       // The label is whole.
@@ -222,7 +222,7 @@ void main() {
     });
 
     testWidgets('one child keeps all its corners', (tester) async {
-      await pump(tester, ButtonGroup(children: [outline('Only')]));
+      await pump(tester, UnaButtonGroup(children: [outline('Only')]));
       final radius = radiusOf(tester, buttonOf('Only'));
       expect(radius.topLeft, isNot(Radius.zero));
       expect(radius.topRight, radius.topLeft);
@@ -247,7 +247,7 @@ void main() {
             );
             await pump(
               tester,
-              ButtonGroup(children: [outline('A'), outline('B')]),
+              UnaButtonGroup(children: [outline('A'), outline('B')]),
               theme: theme,
               sampler: sampler,
             );
@@ -287,11 +287,11 @@ void main() {
       final sampler = FrameSampler();
       await pump(
         tester,
-        ButtonGroup(
+        UnaButtonGroup(
           children: [
-            Button.secondary(onPressed: () {}, child: const Text('Save')),
-            const ButtonGroupSeparator(),
-            IconButton.secondary(
+            UnaButton.secondary(onPressed: () {}, child: const Text('Save')),
+            const UnaButtonGroupSeparator(),
+            UnaIconButton.secondary(
               tooltip: 'More',
               onPressed: () {},
               icon: const PhosphorIcon(PhosphorIconsRegular.caretDown),
@@ -301,7 +301,7 @@ void main() {
         sampler: sampler,
       );
       final save = tester.getRect(buttonOf('Save'));
-      final separator = tester.getRect(find.byType(ButtonGroupSeparator));
+      final separator = tester.getRect(find.byType(UnaButtonGroupSeparator));
       expect(separator.left, save.right);
       final line = await sampler.pixel(tester, separator.center);
       final fill = await sampler.pixel(
@@ -310,7 +310,7 @@ void main() {
       );
       expect(line, isNot(fill));
       // In a group an icon button is a segment of the bar, not a circle.
-      final icon = radiusOf(tester, find.byType(IconButton));
+      final icon = radiusOf(tester, find.byType(UnaIconButton));
       expect(icon.topLeft, Radius.zero);
       expect(icon.topRight.x, lessThan(20));
     });
@@ -323,7 +323,7 @@ void main() {
         final theme = themeOf(StyleTokens.fluid, insideRing: insideRing);
         await pump(
           tester,
-          ButtonGroup(
+          UnaButtonGroup(
             children: [outline('A'), outline('B'), outline('C')],
           ),
           theme: theme,
@@ -381,7 +381,7 @@ void main() {
       final pressed = <String>[];
       await pump(
         tester,
-        ButtonGroup(
+        UnaButtonGroup(
           children: [
             for (final label in ['A', 'B'])
               outline(label, onPressed: () => pressed.add(label)),
@@ -402,15 +402,15 @@ void main() {
         'it: its rows keep their own shape', (tester) async {
       await pump(
         tester,
-        ButtonGroup(
+        UnaButtonGroup(
           children: [
             outline('Save'),
-            DropdownMenu(
+            UnaDropdownMenu(
               items: [
-                MenuItem(onPressed: () {}, child: const Text('Draft')),
-                MenuItem(onPressed: () {}, child: const Text('Copy')),
+                UnaMenuItem(onPressed: () {}, child: const Text('Draft')),
+                UnaMenuItem(onPressed: () {}, child: const Text('Copy')),
               ],
-              builder: (context, controller, _) => IconButton.outline(
+              builder: (context, controller, _) => UnaIconButton.outline(
                 tooltip: 'More',
                 onPressed: controller.toggle,
                 icon: const PhosphorIcon(PhosphorIconsRegular.caretDown),
@@ -420,19 +420,19 @@ void main() {
         ),
       );
       // The trigger is the last of the group.
-      final trigger = radiusOf(tester, find.byType(IconButton));
+      final trigger = radiusOf(tester, find.byType(UnaIconButton));
       expect(trigger.topLeft, Radius.zero);
       expect(trigger.topRight, isNot(Radius.zero));
 
-      await tester.tap(find.byType(IconButton));
+      await tester.tap(find.byType(UnaIconButton));
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
       expect(find.text('Draft'), findsOneWidget);
-      final theme = Theme.of(tester.element(find.byType(ButtonGroup)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaButtonGroup)));
       final row = radiusOf(
         tester,
-        find.ancestor(of: find.text('Draft'), matching: find.byType(Button)),
+        find.ancestor(of: find.text('Draft'), matching: find.byType(UnaButton)),
       );
       final expected = theme.radii.resolve(theme.style.itemRadius);
       expect(row, expected);
@@ -448,11 +448,11 @@ void main() {
         tester,
         ValueListenableBuilder<bool>(
           valueListenable: icon,
-          builder: (context, value, _) => ButtonGroup(
+          builder: (context, value, _) => UnaButtonGroup(
             children: [
               outline('A'),
               if (value)
-                IconButton.outline(
+                UnaIconButton.outline(
                   onPressed: () {},
                   icon: const PhosphorIcon(PhosphorIconsRegular.plus),
                 )
@@ -465,7 +465,7 @@ void main() {
       expect(radiusOf(tester, buttonOf('B')).topLeft, Radius.zero);
       icon.value = true;
       await tester.pump();
-      final last = radiusOf(tester, find.byType(IconButton));
+      final last = radiusOf(tester, find.byType(UnaIconButton));
       expect(last.topLeft, Radius.zero);
       expect(last.topRight, isNot(Radius.zero));
       // And back.
@@ -481,12 +481,12 @@ void main() {
         tester,
         ValueListenableBuilder<bool>(
           valueListenable: toggle,
-          builder: (context, value, _) => ButtonGroup(
+          builder: (context, value, _) => UnaButtonGroup(
             children: [
               outline('A'),
               if (value)
-                Toggle(
-                  variant: ToggleVariant.outline,
+                UnaToggle(
+                  variant: UnaToggleVariant.outline,
                   value: false,
                   onChanged: (_) {},
                   child: const Text('B'),
@@ -502,7 +502,7 @@ void main() {
       final decorator = tester.widget<Decorator>(
         find
             .descendant(
-              of: find.byType(Toggle),
+              of: find.byType(UnaToggle),
               matching: find.byType(Decorator),
             )
             .first,
@@ -515,19 +515,19 @@ void main() {
     testWidgets('a toggle group with no gap is one bar', (tester) async {
       await pump(
         tester,
-        ToggleGroup<String>.multiple(
+        UnaToggleGroup<String>.multiple(
           gap: 0,
-          variant: ToggleVariant.outline,
+          variant: UnaToggleVariant.outline,
           values: const {'b'},
           onValuesChanged: (_) {},
           items: const [
-            ToggleGroupItem(value: 'a', child: Text('A')),
-            ToggleGroupItem(value: 'b', child: Text('B')),
-            ToggleGroupItem(value: 'c', child: Text('C')),
+            UnaToggleGroupItem(value: 'a', child: Text('A')),
+            UnaToggleGroupItem(value: 'b', child: Text('B')),
+            UnaToggleGroupItem(value: 'c', child: Text('C')),
           ],
         ),
       );
-      final toggles = find.byType(Toggle);
+      final toggles = find.byType(UnaToggle);
       expect(toggles, findsNWidgets(3));
       expect(
         tester.getRect(toggles.at(1)).left,
@@ -539,21 +539,24 @@ void main() {
       // With a gap they are separate again.
       await pump(
         tester,
-        ToggleGroup<String>.multiple(
-          variant: ToggleVariant.outline,
+        UnaToggleGroup<String>.multiple(
+          variant: UnaToggleVariant.outline,
           onValuesChanged: (_) {},
           items: const [
-            ToggleGroupItem(value: 'a', child: Text('A')),
-            ToggleGroupItem(value: 'b', child: Text('B')),
+            UnaToggleGroupItem(value: 'a', child: Text('A')),
+            UnaToggleGroupItem(value: 'b', child: Text('B')),
           ],
         ),
       );
       expect(
-        tester.getRect(find.byType(Toggle).at(1)).left,
-        tester.getRect(find.byType(Toggle).at(0)).right + 4,
+        tester.getRect(find.byType(UnaToggle).at(1)).left,
+        tester.getRect(find.byType(UnaToggle).at(0)).right + 4,
       );
       expect(
-        (decorationOf(tester, find.byType(Toggle).at(1)).border!.borderRadius!
+        (decorationOf(
+                  tester,
+                  find.byType(UnaToggle).at(1),
+                ).border!.borderRadius!
                 as BorderRadius)
             .topLeft,
         isNot(Radius.zero),
@@ -571,8 +574,8 @@ void main() {
           },
         ),
       );
-      expect(ButtonGroupScope.maybeOf(context), isNull);
-      expect(ButtonGroupScope.isWithin(context), isFalse);
+      expect(UnaButtonGroupScope.maybeOf(context), isNull);
+      expect(UnaButtonGroupScope.isWithin(context), isFalse);
     });
 
     testWidgets('the group is one node for assistive technology, with its '
@@ -580,7 +583,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        ButtonGroup(
+        UnaButtonGroup(
           semanticLabel: 'Message actions',
           children: [outline('Archive'), outline('Report')],
         ),
@@ -625,10 +628,10 @@ void main() {
         for (final brightness in Brightness.values) {
           await pump(
             tester,
-            ButtonGroup(
+            UnaButtonGroup(
               children: [
                 outline('On'),
-                const Button.outline(child: Text('Off')),
+                const UnaButton.outline(child: Text('Off')),
               ],
             ),
             theme: themeOf(style, brightness: brightness),
@@ -645,7 +648,10 @@ void main() {
             find.ancestor(of: find.text('Off'), matching: find.byType(Opacity)),
           );
           final dim = label.fold<double>(1, (a, o) => a * o.opacity);
-          expect(dim, closeTo(ThemeData(style: style).disabledOpacity, 1e-9));
+          expect(
+            dim,
+            closeTo(UnaThemeData(style: style).disabledOpacity, 1e-9),
+          );
         }
       }
     });
@@ -653,7 +659,7 @@ void main() {
     testWidgets('a standalone disabled button still dims as a whole', (
       tester,
     ) async {
-      await pump(tester, const Button.outline(child: Text('Off')));
+      await pump(tester, const UnaButton.outline(child: Text('Off')));
       final decorator = find
           .descendant(of: buttonOf('Off'), matching: find.byType(Decorator))
           .first;
@@ -665,14 +671,14 @@ void main() {
     ) async {
       await pump(
         tester,
-        ToggleGroup<int>.multiple(
-          variant: ToggleVariant.outline,
+        UnaToggleGroup<int>.multiple(
+          variant: UnaToggleVariant.outline,
           gap: 0,
           values: const {},
           onValuesChanged: (_) {},
           items: const [
-            ToggleGroupItem(value: 0, child: Text('A')),
-            ToggleGroupItem(value: 1, enabled: false, child: Text('B')),
+            UnaToggleGroupItem(value: 0, child: Text('A')),
+            UnaToggleGroupItem(value: 1, enabled: false, child: Text('B')),
           ],
         ),
       );
@@ -683,7 +689,11 @@ void main() {
       final b = tester.widget<Decorator>(decoratorOf('B')).decoration!;
       expect(b.border!.top?.color, a.border!.top?.color);
       expect(
-        opacityAbove(tester, decoratorOf('B'), find.byType(ToggleGroup<int>)),
+        opacityAbove(
+          tester,
+          decoratorOf('B'),
+          find.byType(UnaToggleGroup<int>),
+        ),
         1,
       );
       final dim = tester

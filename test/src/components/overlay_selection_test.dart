@@ -9,7 +9,7 @@ import '../../una_harness.dart';
 
 /// An overlay is not part of the text selection of the page it opens from.
 ///
-/// A popover's content is built under its anchor, so a `SelectionArea`
+/// A popover's content is built under its anchor, so a `UnaSelectionArea`
 /// around the page — every docs page has one — took the text of an open
 /// menu, hover card or tooltip into its selection: the right click that
 /// opened a context menu, or the long press that opened a hover card,
@@ -20,28 +20,28 @@ void main() {
     tester,
   ) async {
     SelectedContent? selected;
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     final focus = FocusNode();
     addTearDown(focus.dispose);
     await pumpUna(
       tester,
-      SelectionArea(
+      UnaSelectionArea(
         focusNode: focus,
         onSelectionChanged: (content) => selected = content,
         child: Column(
           children: [
             const Text('Page'),
-            ContextMenu(
+            UnaContextMenu(
               controller: controller,
               requestFocus: false,
               items: const [
-                MenuItem(child: Text('Back')),
-                MenuItem(child: Text('Reload')),
+                UnaMenuItem(child: Text('Back')),
+                UnaMenuItem(child: Text('Reload')),
               ],
               child: const Text('Anchor'),
             ),
-            Popover(
+            UnaPopover(
               controller: controller,
               requestFocus: false,
               builder: (context) => const Text('Card text'),
@@ -80,15 +80,15 @@ void main() {
     tester,
   ) async {
     SelectedContent? selected;
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     await pumpUna(
       tester,
-      SelectionArea(
+      UnaSelectionArea(
         onSelectionChanged: (content) => selected = content,
-        child: ContextMenu(
+        child: UnaContextMenu(
           controller: controller,
-          items: const [MenuItem(child: Text('Back'))],
+          items: const [UnaMenuItem(child: Text('Back'))],
           child: const Text('Anchor'),
         ),
       ),

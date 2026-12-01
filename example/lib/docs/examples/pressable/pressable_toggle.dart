@@ -23,7 +23,7 @@ class _PressableToggleExampleState extends State<PressableToggleExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final radius = theme.radii.lg;
 

@@ -19,7 +19,7 @@ class _NumberFieldFormatExampleState extends State<NumberFieldFormatExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 200),
-      child: NumberField(
+      child: UnaNumberField(
         value: price,
         min: 0,
         step: .5,

@@ -226,15 +226,15 @@ class BuilderTextStyle extends TextStyle {
 ///
 /// Components read these styles, and the theme variant applies its style's text
 /// roles to [small], [muted], [caption], [p], [list] and [large]. Use
-/// [TextTheme.fromGoogleFont] to set every style in one font.
+/// [UnaTextTheme.fromGoogleFont] to set every style in one font.
 @immutable
-class TextTheme {
+class UnaTextTheme {
   /// Creates a text theme.
   ///
   /// A null style takes the [TextDefaultTheme] value in [family]. [package]
   /// prefixes [family] as `packages/<package>/<family>`. [family] defaults to
   /// null, which uses the platform font.
-  factory TextTheme({
+  factory UnaTextTheme({
     TextStyle? h1Large,
     TextStyle? h1,
     TextStyle? h2,
@@ -261,7 +261,7 @@ class TextTheme {
       effectiveFamily = 'packages/$package/$effectiveFamily';
     }
 
-    return TextTheme.custom(
+    return UnaTextTheme.custom(
       h1Large: h1Large ?? TextDefaultTheme.h1Large(family: effectiveFamily),
       h1: h1 ?? TextDefaultTheme.h1(family: effectiveFamily),
       h2: h2 ?? TextDefaultTheme.h2(family: effectiveFamily),
@@ -287,7 +287,7 @@ class TextTheme {
   ///
   /// Set [canMerge] to false so that merging this theme into another one
   /// returns it unchanged.
-  const TextTheme.custom({
+  const UnaTextTheme.custom({
     this.canMerge = true,
     required this.h1Large,
     required this.h1,
@@ -312,9 +312,9 @@ class TextTheme {
   ///
   /// The sizes and weights come from [textTheme], or from the default text
   /// theme when it is null. [custom] styles are added to the result.
-  factory TextTheme.fromGoogleFont(
+  factory UnaTextTheme.fromGoogleFont(
     FontBuilder fontBuilder, {
-    TextTheme? textTheme,
+    UnaTextTheme? textTheme,
     Map<String, TextStyle> custom = const {},
   }) {
     final effectiveTextTheme =
@@ -325,7 +325,7 @@ class TextTheme {
       builder: fontBuilder,
     );
 
-    return TextTheme(
+    return UnaTextTheme(
       h1Large: BuilderTextStyle(
         effectiveTextTheme.h1Large.omitFamilyAndPackage,
         builder: fontBuilder,
@@ -453,7 +453,7 @@ class TextTheme {
   ///
   /// Null means the platform font. una bundles no fonts: set this to a
   /// family your app declares under `flutter: fonts:`, or build the theme
-  /// with [TextTheme.fromGoogleFont].
+  /// with [UnaTextTheme.fromGoogleFont].
   final String? family;
 
   /// Whether this theme combines with the one it is merged into.
@@ -461,14 +461,14 @@ class TextTheme {
   /// When false, `other.merge(this)` returns this theme unchanged.
   final bool canMerge;
 
-  /// The builder that [TextTheme.fromGoogleFont] used, or null.
+  /// The builder that [UnaTextTheme.fromGoogleFont] used, or null.
   final FontBuilder? googleFontBuilder;
 
   /// Creates a copy of this theme with the given fields replaced.
   ///
   /// [package] prefixes the family as `packages/<package>/<family>`, unless it
   /// is prefixed already.
-  TextTheme copyWith({
+  UnaTextTheme copyWith({
     TextStyle? h1Large,
     TextStyle? h1,
     TextStyle? h2,
@@ -500,7 +500,7 @@ class TextTheme {
       effectiveFamily = baseFamily;
     }
 
-    return TextTheme.custom(
+    return UnaTextTheme.custom(
       canMerge: canMerge,
       h1Large: h1Large ?? this.h1Large,
       h1: h1 ?? this.h1,
@@ -526,7 +526,7 @@ class TextTheme {
   ///
   /// Returns this theme when [other] is null, and [other] when its [canMerge]
   /// is false. [other]'s family and custom styles take precedence.
-  TextTheme merge(TextTheme? other) {
+  UnaTextTheme merge(UnaTextTheme? other) {
     if (other == null) return this;
     if (!other.canMerge) return other;
     return copyWith(
@@ -555,12 +555,12 @@ class TextTheme {
   ///
   /// `TextStyle.merge` returns a plain `TextStyle` whenever the receiver is
   /// one, so merging a builder-made theme into the default one — which is
-  /// what `ThemeData` does with every text theme it is given — dropped the
+  /// what `UnaThemeData` does with every text theme it is given — dropped the
   /// builder from each style. From then on a change of weight (a text role,
   /// a `copyWith` in app code) kept the old weight's family, and a font that
   /// ships one file per weight drew the wrong face: a 700 heading in the 800
   /// file, 400 text in the 500 file.
-  TextTheme _boundToBuilder() {
+  UnaTextTheme _boundToBuilder() {
     final builder = googleFontBuilder;
     if (builder == null) return this;
     TextStyle bind(TextStyle style) => style is BuilderTextStyle
@@ -588,7 +588,7 @@ class TextTheme {
   ///
   /// [displayColor] colours the headings, from [h1Large] to [h4]. [bodyColor]
   /// colours every other style and the custom styles.
-  TextTheme apply({
+  UnaTextTheme apply({
     String? family,
     List<String>? fontFamilyFallback,
     String? package,
@@ -601,7 +601,7 @@ class TextTheme {
     TextDecorationStyle? decorationStyle,
   }) {
     final effectiveFamily = family ?? this.family;
-    return TextTheme.custom(
+    return UnaTextTheme.custom(
       canMerge: canMerge,
       family: effectiveFamily,
       h1Large: h1Large.apply(
@@ -777,9 +777,9 @@ class TextTheme {
   }
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static TextTheme? lerp(
-    TextTheme? a,
-    TextTheme? b,
+  static UnaTextTheme? lerp(
+    UnaTextTheme? a,
+    UnaTextTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -788,7 +788,7 @@ class TextTheme {
     if (a == null || b == null) {
       return t < 0.5 ? a : b;
     }
-    return TextTheme.custom(
+    return UnaTextTheme.custom(
       canMerge: t < 0.5 ? a.canMerge : b.canMerge,
       h1Large: TextStyle.lerp(a.h1Large, b.h1Large, t)!,
       h1: TextStyle.lerp(a.h1, b.h1, t)!,
@@ -821,7 +821,7 @@ class TextTheme {
     if (other.runtimeType != runtimeType) {
       return false;
     }
-    return other is TextTheme &&
+    return other is UnaTextTheme &&
         other.h1Large == h1Large &&
         other.h1 == h1 &&
         other.h2 == h2 &&

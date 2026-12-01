@@ -10,7 +10,7 @@ final buttonGroupDoc = ComponentDoc(
   description:
       'Joins buttons into one control. The children keep their own variant '
       'and size; where two meet, the corners are squared and two outlines '
-      'share one hairline. `Button`, `IconButton` and `Toggle` do that by '
+      'share one hairline. `UnaButton`, `UnaIconButton` and `UnaToggle` do that by '
       'themselves inside a group.',
   examples: [
     ComponentExample(
@@ -28,8 +28,8 @@ final buttonGroupDoc = ComponentDoc(
       description:
           'A split button is a group of an action and a menu. Children '
           'with no outline run into each other, so a '
-          '`ButtonGroupSeparator` draws the line between them. A child may '
-          'be a button inside something else, like the `DropdownMenu` '
+          '`UnaButtonGroupSeparator` draws the line between them. A child may '
+          'be a button inside something else, like the `UnaDropdownMenu` '
           'here; the rows of the menu it opens are not part of the group.',
       builder: (_) => const ButtonGroupSplitExample(),
     ),
@@ -37,7 +37,7 @@ final buttonGroupDoc = ComponentDoc(
       id: 'button_group_text',
       title: 'With a label',
       description:
-          '`ButtonGroupText` is a label with the outline of a button on a '
+          '`UnaButtonGroupText` is a label with the outline of a button on a '
           'muted fill, for a unit, a prefix or a value between a minus and '
           'a plus. Every child is as tall as the tallest.',
       builder: (_) => const ButtonGroupTextExample(),
@@ -47,8 +47,8 @@ final buttonGroupDoc = ComponentDoc(
       title: 'Vertical, and toggles',
       description:
           '`axis: Axis.vertical` stacks the children, each as wide as the '
-          'widest. A `ToggleGroup` with `gap: 0` is joined through the same '
-          '`ButtonGroupScope`, which a control of your own can read too.',
+          'widest. A `UnaToggleGroup` with `gap: 0` is joined through the same '
+          '`UnaButtonGroupScope`, which a control of your own can read too.',
       builder: (_) => const ButtonGroupVerticalExample(),
     ),
   ],

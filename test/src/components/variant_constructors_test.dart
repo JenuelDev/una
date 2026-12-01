@@ -8,96 +8,106 @@ void main() {
   Widget app(Widget child) => UnaApp(home: Center(child: child));
 
   test('a named constructor is the unnamed one with its variant', () {
-    expect(const Divider().variant, DividerVariant.horizontal);
-    expect(const Divider.vertical().variant, DividerVariant.vertical);
+    expect(const UnaDivider().variant, UnaDividerVariant.horizontal);
+    expect(const UnaDivider.vertical().variant, UnaDividerVariant.vertical);
     expect(
-      const Divider(variant: DividerVariant.vertical).variant,
-      const Divider.vertical().variant,
+      const UnaDivider(variant: UnaDividerVariant.vertical).variant,
+      const UnaDivider.vertical().variant,
     );
 
     const label = Text('x');
     // None named: primary, or the look a bar gives its buttons.
-    expect(const Button(child: label).variant, isNull);
+    expect(const UnaButton(child: label).variant, isNull);
     expect(
-      const Button(variant: ButtonVariant.ghost, child: label).variant,
-      const Button.ghost(child: label).variant,
+      const UnaButton(variant: UnaButtonVariant.ghost, child: label).variant,
+      const UnaButton.ghost(child: label).variant,
     );
     expect(
-      const IconButton(variant: ButtonVariant.outline, icon: label).variant,
-      const IconButton.outline(icon: label).variant,
+      const UnaIconButton(
+        variant: UnaButtonVariant.outline,
+        icon: label,
+      ).variant,
+      const UnaIconButton.outline(icon: label).variant,
     );
     expect(
-      const Badge(variant: BadgeVariant.outline, child: label).variant,
-      const Badge.outline(child: label).variant,
+      const UnaBadge(variant: UnaBadgeVariant.outline, child: label).variant,
+      const UnaBadge.outline(child: label).variant,
     );
     expect(
-      const Toggle(
-        variant: ToggleVariant.outline,
+      const UnaToggle(
+        variant: UnaToggleVariant.outline,
         value: false,
         child: label,
       ).variant,
-      const Toggle.outline(value: false, child: label).variant,
+      const UnaToggle.outline(value: false, child: label).variant,
     );
     expect(
-      const Dialog(variant: DialogVariant.alert).variant,
-      const Dialog.alert().variant,
+      const UnaDialog(variant: UnaDialogVariant.alert).variant,
+      const UnaDialog.alert().variant,
     );
     expect(
       const UnaTableCell(
-        variant: TableCellVariant.header,
+        variant: UnaTableCellVariant.header,
         child: label,
       ).variant,
       const UnaTableCell.header(child: label).variant,
     );
   });
 
-  test('IconButton has no link variant', () {
+  test('UnaIconButton has no link variant', () {
     expect(
-      () => IconButton(variant: ButtonVariant.link, icon: const Text('x')),
+      () =>
+          UnaIconButton(variant: UnaButtonVariant.link, icon: const Text('x')),
       throwsAssertionError,
     );
   });
 
   group('Select', () {
-    const options = [SelectOption(value: 'a', child: Text('a'))];
+    const options = [UnaSelectOption(value: 'a', child: Text('a'))];
 
     test('each value shape takes its own two variants', () {
       expect(
-        Select<String>(
-          variant: SelectVariant.search,
+        UnaSelect<String>(
+          variant: UnaSelectVariant.search,
           options: options,
           onSearchChanged: (_) {},
         ).variant,
-        SelectVariant.search,
+        UnaSelectVariant.search,
       );
       expect(
-        Select<String>.multiple(
-          variant: SelectVariant.multipleWithSearch,
+        UnaSelect<String>.multiple(
+          variant: UnaSelectVariant.multipleWithSearch,
           options: options,
           onSearchChanged: (_) {},
         ).variant,
-        SelectVariant.multipleWithSearch,
+        UnaSelectVariant.multipleWithSearch,
       );
       expect(
-        () => Select<String>(variant: SelectVariant.multiple, options: options),
+        () => UnaSelect<String>(
+          variant: UnaSelectVariant.multiple,
+          options: options,
+        ),
         throwsAssertionError,
       );
       expect(
-        () => Select<String>.multiple(
-          variant: SelectVariant.search,
+        () => UnaSelect<String>.multiple(
+          variant: UnaSelectVariant.search,
           options: options,
         ),
         throwsAssertionError,
       );
       // A search variant needs a way to hear the query.
       expect(
-        () => Select<String>(variant: SelectVariant.search, options: options),
+        () => UnaSelect<String>(
+          variant: UnaSelectVariant.search,
+          options: options,
+        ),
         throwsAssertionError,
       );
       // The multiple variant does not.
       expect(
-        const Select<String>.multiple(options: options).variant,
-        SelectVariant.multiple,
+        const UnaSelect<String>.multiple(options: options).variant,
+        UnaSelectVariant.multiple,
       );
     });
 
@@ -107,27 +117,27 @@ void main() {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SelectFormField<String>(
-                variant: SelectVariant.search,
+              UnaSelectFormField<String>(
+                variant: UnaSelectVariant.search,
                 options: options,
                 placeholder: const Text('one'),
                 onSearchChanged: (_) {},
                 selectedOptionBuilder: (context, value) => Text(value),
               ),
-              SelectFormField<String>(
+              UnaSelectFormField<String>(
                 options: options,
                 placeholder: const Text('one'),
                 selectedOptionBuilder: (context, value) => Text(value),
               ),
-              SelectMultipleFormField<String>(
-                variant: SelectVariant.multipleWithSearch,
+              UnaSelectMultipleFormField<String>(
+                variant: UnaSelectVariant.multipleWithSearch,
                 options: options,
                 placeholder: const Text('many'),
                 onSearchChanged: (_) {},
                 selectedOptionsBuilder: (context, values) =>
                     Text(values.join()),
               ),
-              SelectMultipleFormField<String>(
+              UnaSelectMultipleFormField<String>(
                 options: options,
                 placeholder: const Text('many'),
                 selectedOptionsBuilder: (context, values) =>
@@ -138,14 +148,14 @@ void main() {
         ),
       );
       final variants = tester
-          .widgetList<Select<String>>(find.byType(Select<String>))
+          .widgetList<UnaSelect<String>>(find.byType(UnaSelect<String>))
           .map((select) => select.variant)
           .toList();
       expect(variants, [
-        SelectVariant.search,
-        SelectVariant.primary,
-        SelectVariant.multipleWithSearch,
-        SelectVariant.multiple,
+        UnaSelectVariant.search,
+        UnaSelectVariant.primary,
+        UnaSelectVariant.multipleWithSearch,
+        UnaSelectVariant.multiple,
       ]);
     });
   });

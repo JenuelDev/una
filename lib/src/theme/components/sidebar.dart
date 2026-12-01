@@ -4,14 +4,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'sidebar.g.theme.dart';
 
-/// {@template SidebarTheme}
-/// Theme for the `Sidebar` widget.
+/// {@template UnaSidebarTheme}
+/// Theme for the `UnaSidebar` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class SidebarTheme with _$SidebarTheme {
-  /// {@macro SidebarTheme}
-  const SidebarTheme({
+class UnaSidebarTheme with _$UnaSidebarTheme {
+  /// {@macro UnaSidebarTheme}
+  const UnaSidebarTheme({
     bool canMerge = true,
     this.width,
     this.collapsedWidth,
@@ -62,23 +62,23 @@ class SidebarTheme with _$SidebarTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Sidebar.width}
+  /// {@macro UnaSidebar.width}
   final double? width;
 
-  /// {@macro Sidebar.collapsedWidth}
+  /// {@macro UnaSidebar.collapsedWidth}
   final double? collapsedWidth;
 
-  /// {@macro Sidebar.mobileWidth}
+  /// {@macro UnaSidebar.mobileWidth}
   final double? mobileWidth;
 
-  /// {@macro Sidebar.backgroundColor}
+  /// {@macro UnaSidebar.backgroundColor}
   final Color? backgroundColor;
 
   /// The text and icon colour of the sidebar. Defaults to the colour
   /// scheme's `sidebarForeground`.
   final Color? foregroundColor;
 
-  /// {@macro Sidebar.borderColor}
+  /// {@macro UnaSidebar.borderColor}
   final Color? borderColor;
 
   /// The hover/active fill of menu buttons, shadcn's `bg-sidebar-accent`.
@@ -118,7 +118,7 @@ class SidebarTheme with _$SidebarTheme {
   /// `text-xs font-medium text-sidebar-foreground/70`.
   final TextStyle? groupLabelTextStyle;
 
-  /// {@macro SidebarMenuButton.height}
+  /// {@macro UnaSidebarMenuButton.height}
   final double? menuButtonHeight;
 
   /// Height of a small menu button, shadcn's `h-7`.
@@ -189,19 +189,19 @@ class SidebarTheme with _$SidebarTheme {
   final List<BoxShadow>? insetShadows;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SidebarTheme? lerp(
-    SidebarTheme? a,
-    SidebarTheme? b,
+  static UnaSidebarTheme? lerp(
+    UnaSidebarTheme? a,
+    UnaSidebarTheme? b,
     double t,
-  ) => _$SidebarTheme.lerp(a, b, t);
+  ) => _$UnaSidebarTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is SidebarTheme &&
+      other is UnaSidebarTheme &&
       listEquals(floatingShadows, other.floatingShadows) &&
       listEquals(insetShadows, other.insetShadows) &&
       super ==

@@ -21,7 +21,7 @@ class RadioGroupBasicExample extends StatelessWidget {
       onChanged: (value) {},
       items: [
         for (final option in NotifyAbout.values)
-          Radio(value: option, label: Text(option.message)),
+          UnaRadio(value: option, label: Text(option.message)),
       ],
     );
   }

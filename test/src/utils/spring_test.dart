@@ -7,7 +7,7 @@ const _frame = Duration(milliseconds: 16);
 
 Widget _app(Widget child, {bool reduceMotion = false, Motion? motion}) {
   return UnaApp(
-    theme: motion == null ? null : ThemeData(motion: motion),
+    theme: motion == null ? null : UnaThemeData(motion: motion),
     home: Builder(
       builder: (context) => MediaQuery(
         data: MediaQuery.of(context).copyWith(

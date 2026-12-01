@@ -9,7 +9,7 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-/// [SegmentedControl] picks one value of a few: the tab list's strip and
+/// [UnaSegmentedControl] picks one value of a few: the tab list's strip and
 /// travelling thumb, announced as radio buttons.
 const _frame = Duration(milliseconds: 16);
 
@@ -26,19 +26,19 @@ Widget _control({
     alignment: Alignment.topLeft,
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: SegmentedControl<_Size>(
+      child: UnaSegmentedControl<_Size>(
         value: value,
         onChanged: onChanged,
         expands: expand,
         enabled: enabled,
         segments: [
-          const Segment(value: _Size.small, label: Text('S')),
-          Segment(
+          const UnaSegment(value: _Size.small, label: Text('S')),
+          UnaSegment(
             value: _Size.medium,
             label: const Text('M'),
             enabled: mediumEnabled,
           ),
-          const Segment(value: _Size.large, label: Text('L')),
+          const UnaSegment(value: _Size.large, label: Text('L')),
         ],
       ),
     ),
@@ -72,7 +72,7 @@ Finder _segments() => find.byType(MovingIndicatorTarget);
 
 RenderMovingIndicator _indicator(WidgetTester tester) => tester.renderObject(
   find.descendant(
-    of: find.byType(SegmentedControl<_Size>),
+    of: find.byType(UnaSegmentedControl<_Size>),
     matching: find.byWidgetPredicate(
       (w) => '${w.runtimeType}' == '_MovingIndicatorRenderWidget',
     ),
@@ -95,7 +95,7 @@ void main() {
           _control(onChanged: (_) {}),
           formFactor: layout.formFactor,
           textDirection: layout.textDirection,
-          theme: ThemeData(style: style),
+          theme: UnaThemeData(style: style),
         );
         expect(tester.takeException(), isNull);
         expect(_segments(), findsNWidgets(3));
@@ -108,7 +108,7 @@ void main() {
     tester,
   ) async {
     await pumpUna(tester, _control(onChanged: (_) {}));
-    final hugging = tester.getSize(find.byType(SegmentedControl<_Size>));
+    final hugging = tester.getSize(find.byType(UnaSegmentedControl<_Size>));
     expect(hugging.width, lessThan(200));
     final widths = [
       for (var i = 0; i < 3; i++) tester.getSize(_segments().at(i)).width,
@@ -116,7 +116,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
 
     await pumpUna(tester, _control(onChanged: (_) {}, expand: true));
-    expect(tester.getSize(find.byType(SegmentedControl<_Size>)).width, 400);
+    expect(tester.getSize(find.byType(UnaSegmentedControl<_Size>)).width, 400);
     final shared = [
       for (var i = 0; i < 3; i++) tester.getSize(_segments().at(i)).width,
     ];
@@ -132,13 +132,13 @@ void main() {
         _control(onChanged: (_) {}),
         formFactor: formFactor,
       );
-      final theme = Theme.of(tester.element(_segments().first));
+      final theme = UnaTheme.of(tester.element(_segments().first));
       final height = theme.tabsTheme.tabHeight ?? 32;
       expect(tester.getSize(_segments().first).height, height);
       if (formFactor == FormFactor.mobile) {
         // A touch target.
         expect(
-          tester.getSize(find.byType(SegmentedControl<_Size>)).height,
+          tester.getSize(find.byType(UnaSegmentedControl<_Size>)).height,
           greaterThanOrEqualTo(44),
         );
       }
@@ -176,7 +176,7 @@ void main() {
       tester,
       const _Held(),
       // Without the spring's little bounce, which is an overshoot.
-      theme: ThemeData(
+      theme: UnaThemeData(
         motion: Motion.lively.copyWith(snappy: const MotionSpring()),
       ),
     );
@@ -223,7 +223,7 @@ void main() {
           data: MediaQueryData(disableAnimations: reduce),
           child: const _Held(),
         ),
-        theme: reduce ? null : ThemeData(motion: Motion.none),
+        theme: reduce ? null : UnaThemeData(motion: Motion.none),
       );
       await tester.pump(const Duration(milliseconds: 300));
       final indicator = _indicator(tester);
@@ -282,7 +282,7 @@ void main() {
       await tester.pump();
       expect(
         find.descendant(
-          of: find.byType(SegmentedControl<_Size>),
+          of: find.byType(UnaSegmentedControl<_Size>),
           matching: find.byWidgetPredicate(
             (w) => w is Focus && (w.focusNode?.hasPrimaryFocus ?? false),
           ),
@@ -355,12 +355,12 @@ void main() {
           alignment: Alignment.topLeft,
           child: SizedBox(
             width: 160,
-            child: SegmentedControl<int>(
+            child: UnaSegmentedControl<int>(
               value: value,
               onChanged: (next) => setState(() => value = next),
               segments: [
                 for (var i = 0; i < 8; i++)
-                  Segment(value: i, label: Text('Item $i')),
+                  UnaSegment(value: i, label: Text('Item $i')),
               ],
             ),
           ),
@@ -368,7 +368,7 @@ void main() {
       ),
     );
     expect(tester.takeException(), isNull);
-    expect(tester.getSize(find.byType(SegmentedControl<int>)).width, 160);
+    expect(tester.getSize(find.byType(UnaSegmentedControl<int>)).width, 160);
     expect(tester.getRect(find.text('Item 7')).left, greaterThan(160));
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
@@ -461,17 +461,17 @@ void main() {
       tester,
       StatefulBuilder(
         builder: (context, setState) => Align(
-          child: SegmentedControl<String>(
+          child: UnaSegmentedControl<String>(
             value: value,
             onChanged: (next) => setState(() => value = next),
             segments: const [
-              Segment(
+              UnaSegment(
                 value: 'list',
                 icon: PhosphorIcon(PhosphorIconsRegular.list),
                 semanticLabel: 'List',
                 tooltip: 'List',
               ),
-              Segment(
+              UnaSegment(
                 value: 'grid',
                 icon: PhosphorIcon(PhosphorIconsRegular.squaresFour),
                 semanticLabel: 'Grid',
@@ -498,8 +498,8 @@ void main() {
     await pumpUna(
       tester,
       _control(onChanged: (_) {}),
-      theme: ThemeData(
-        tabsTheme: const TabsTheme(
+      theme: UnaThemeData(
+        tabsTheme: const UnaTabsTheme(
           tabHeight: 50,
           tabSelectedBackgroundColor: fill,
         ),
@@ -510,7 +510,7 @@ void main() {
     final decoration = target.decoration as ShadowDecoration;
     expect((decoration.decoration as BoxDecoration).color, fill);
   });
-  group('SegmentedControlFormField', () {
+  group('UnaSegmentedControlFormField', () {
     testWidgets('holds its value, validates, saves and resets with the '
         'form, and Tab reaches it', (tester) async {
       final form = GlobalKey<UnaFormState>();
@@ -523,16 +523,16 @@ void main() {
             alignment: Alignment.topLeft,
             child: SizedBox(
               width: 360,
-              child: SegmentedControlFormField<_Size>(
+              child: UnaSegmentedControlFormField<_Size>(
                 id: 'size',
                 label: const Text('Size'),
                 description: const Text('How big'),
                 onChanged: changes.add,
                 validator: (value) => value == null ? 'Choose a size' : null,
                 segments: const [
-                  Segment(value: _Size.small, label: Text('S')),
-                  Segment(value: _Size.medium, label: Text('M')),
-                  Segment(value: _Size.large, label: Text('L')),
+                  UnaSegment(value: _Size.small, label: Text('S')),
+                  UnaSegment(value: _Size.medium, label: Text('M')),
+                  UnaSegment(value: _Size.large, label: Text('L')),
                 ],
               ),
             ),
@@ -569,14 +569,14 @@ void main() {
       await pumpUna(
         tester,
         UnaForm(
-          child: SegmentedControlFormField<_Size>(
+          child: UnaSegmentedControlFormField<_Size>(
             id: 'size',
             enabled: false,
             initialValue: _Size.small,
             onChanged: changes.add,
             segments: const [
-              Segment(value: _Size.small, label: Text('S')),
-              Segment(value: _Size.large, label: Text('L')),
+              UnaSegment(value: _Size.small, label: Text('S')),
+              UnaSegment(value: _Size.large, label: Text('L')),
             ],
           ),
         ),
@@ -592,21 +592,21 @@ void main() {
         tester,
         UnaForm(
           enabled: false,
-          child: SegmentedControlFormField<_Size>(
+          child: UnaSegmentedControlFormField<_Size>(
             id: 'size',
             initialValue: _Size.small,
             onChanged: changes.add,
             segments: const [
-              Segment(value: _Size.small, label: Text('S')),
-              Segment(value: _Size.large, label: Text('L')),
+              UnaSegment(value: _Size.small, label: Text('S')),
+              UnaSegment(value: _Size.large, label: Text('L')),
             ],
           ),
         ),
       );
       expect(
         tester
-            .widget<SegmentedControl<_Size>>(
-              find.byType(SegmentedControl<_Size>),
+            .widget<UnaSegmentedControl<_Size>>(
+              find.byType(UnaSegmentedControl<_Size>),
             )
             .enabled,
         isFalse,
@@ -624,12 +624,12 @@ void main() {
         tester,
         UnaForm(
           key: form,
-          child: SegmentedControlFormField<_Size>(
+          child: UnaSegmentedControlFormField<_Size>(
             id: 'size',
             validator: (value) => value == null ? 'Choose a size' : null,
             segments: const [
-              Segment(value: _Size.small, label: Text('S')),
-              Segment(value: _Size.large, label: Text('L')),
+              UnaSegment(value: _Size.small, label: Text('S')),
+              UnaSegment(value: _Size.large, label: Text('L')),
             ],
           ),
         ),
@@ -641,7 +641,7 @@ void main() {
         find
             .ancestor(
               of: find.byElementPredicate((e) => e == focus),
-              matching: find.byType(SegmentedControl<_Size>),
+              matching: find.byType(UnaSegmentedControl<_Size>),
             )
             .evaluate(),
         isNotEmpty,

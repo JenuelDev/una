@@ -5,7 +5,7 @@ import 'package:una/una.dart';
 /// `copyWith` re-derives the component themes from the theme's inputs, so a
 /// copy is indistinguishable from a theme built with those inputs directly.
 void main() {
-  final base = ThemeData(
+  final base = UnaThemeData(
     colorScheme: const IrisColorScheme.light(),
     brightness: Brightness.light,
   );
@@ -13,7 +13,7 @@ void main() {
   test('copyWith(radius:) moves the component themes too', () {
     const radius = BorderRadius.all(Radius.circular(2));
     final copy = base.copyWith(radius: radius);
-    final direct = ThemeData(
+    final direct = UnaThemeData(
       colorScheme: const IrisColorScheme.light(),
       brightness: Brightness.light,
       radius: radius,
@@ -27,7 +27,7 @@ void main() {
 
   test('copyWith(colorScheme:) recolours the component themes', () {
     final copy = base.copyWith(colorScheme: const EmberColorScheme.light());
-    final direct = ThemeData(
+    final direct = UnaThemeData(
       colorScheme: const EmberColorScheme.light(),
       brightness: Brightness.light,
     );
@@ -40,7 +40,7 @@ void main() {
       style: StyleTokens.sharp,
       spacing: const Spacing(step: 3),
     );
-    final direct = ThemeData(
+    final direct = UnaThemeData(
       colorScheme: const IrisColorScheme.light(),
       brightness: Brightness.light,
       style: StyleTokens.sharp,
@@ -53,7 +53,7 @@ void main() {
 
   test('copyWith(formFactor:) re-derives the metrics', () {
     final copy = base.copyWith(formFactor: FormFactor.mobile);
-    final direct = ThemeData(
+    final direct = UnaThemeData(
       colorScheme: const IrisColorScheme.light(),
       brightness: Brightness.light,
       formFactor: FormFactor.mobile,
@@ -73,9 +73,9 @@ void main() {
   });
 
   test('copyWith(style:) re-derives from the new style', () {
-    final una = ThemeData();
+    final una = UnaThemeData();
     final copy = una.copyWith(style: StyleTokens.crisp);
-    final direct = ThemeData(style: StyleTokens.crisp);
+    final direct = UnaThemeData(style: StyleTokens.crisp);
 
     expect(copy.style, StyleTokens.crisp);
     expect(copy.variant.baseStyle, StyleTokens.crisp);
@@ -88,7 +88,7 @@ void main() {
     expect(copy.cardTheme.blur, 0);
     expect(copy.cardTheme.backgroundColor, copy.colorScheme.card);
     // A style that does, loses it with the style.
-    final glass = ThemeData(
+    final glass = UnaThemeData(
       style: StyleTokens.fluid.copyWith(cardBlur: true),
     );
     expect(glass.cardTheme.blur, StyleTokens.fluid.glassBlur);
@@ -108,7 +108,7 @@ void main() {
 
   test("copyWith(style:) takes the style's own radius and scale when the "
       'theme stated none', () {
-    final una = ThemeData();
+    final una = UnaThemeData();
     expect(una.radius, const BorderRadius.all(Radius.circular(10)));
     expect(una.radii.scale, StyleTokens.fluid.radiusScale);
 
@@ -126,12 +126,13 @@ void main() {
 
     // A radius the caller stated is theirs and survives the style change.
     const stated = BorderRadius.all(Radius.circular(4));
-    final pinned = ThemeData(radius: stated).copyWith(style: StyleTokens.crisp);
+    final pinned = UnaThemeData(radius: stated)
+        .copyWith(style: StyleTokens.crisp);
     expect(pinned.radius, stated);
   });
 
   test('copyWith(style:) keeps the form factor', () {
-    final mobile = ThemeData(formFactor: FormFactor.mobile);
+    final mobile = UnaThemeData(formFactor: FormFactor.mobile);
     final copy = mobile.copyWith(style: StyleTokens.crisp);
 
     expect(copy.formFactor, FormFactor.mobile);
@@ -140,12 +141,12 @@ void main() {
     expect(copy.buttonSizesTheme.regular!.height, 44);
     expect(
       copy,
-      ThemeData(style: StyleTokens.crisp, formFactor: FormFactor.mobile),
+      UnaThemeData(style: StyleTokens.crisp, formFactor: FormFactor.mobile),
     );
   });
 
   test('copyWith of something unrelated keeps style and form factor', () {
-    final mobile = ThemeData(
+    final mobile = UnaThemeData(
       style: StyleTokens.pebble,
       formFactor: FormFactor.mobile,
     );
@@ -158,7 +159,7 @@ void main() {
   });
 
   test('copyWith(colorScheme:) recolours the una component themes', () {
-    final copy = ThemeData().copyWith(
+    final copy = UnaThemeData().copyWith(
       colorScheme: const OceanColorScheme.dark(),
     );
     const dark = OceanColorScheme.dark();
@@ -170,7 +171,7 @@ void main() {
     // The dark-only opacities are picked up with the scheme.
     expect(copy.glassTheme.opacity, .66);
     expect(copy.cardTheme.backgroundColor, dark.card.withValues(alpha: .82));
-    expect(copy, ThemeData(colorScheme: const OceanColorScheme.dark()));
+    expect(copy, UnaThemeData(colorScheme: const OceanColorScheme.dark()));
   });
 
   test('copyWith(disableSecondaryBorder: true) switches the variant', () {
@@ -179,10 +180,10 @@ void main() {
   });
 
   test('component overrides survive a copy', () {
-    final themed = ThemeData(
+    final themed = UnaThemeData(
       colorScheme: const IrisColorScheme.light(),
       brightness: Brightness.light,
-      cardTheme: const CardTheme(padding: EdgeInsets.all(3)),
+      cardTheme: const UnaCardTheme(padding: EdgeInsets.all(3)),
     );
     final copy = themed.copyWith(radius: BorderRadius.circular(1));
     expect(copy.cardTheme.padding, const EdgeInsets.all(3));
@@ -190,9 +191,9 @@ void main() {
 
   test('the floating action button and app bar themes survive a copy, and '
       'can be the copy', () {
-    final themed = ThemeData(
-      floatingActionButtonTheme: const FloatingActionButtonTheme(size: 60),
-      appBarTheme: const AppBarTheme(centerTitle: true),
+    final themed = UnaThemeData(
+      floatingActionButtonTheme: const UnaFloatingActionButtonTheme(size: 60),
+      appBarTheme: const UnaAppBarTheme(centerTitle: true),
     );
     final copy = themed.copyWith(radius: BorderRadius.circular(1));
     expect(copy.floatingActionButtonTheme.size, 60);
@@ -204,7 +205,7 @@ void main() {
     );
 
     final changed = base.copyWith(
-      floatingActionButtonTheme: const FloatingActionButtonTheme(gap: 3),
+      floatingActionButtonTheme: const UnaFloatingActionButtonTheme(gap: 3),
     );
     expect(changed.floatingActionButtonTheme.gap, 3);
     expect(
@@ -233,21 +234,21 @@ void main() {
 
   group('brightness', () {
     test('follows a dark scheme when not given', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         colorScheme: const IrisColorScheme.dark(),
       );
       expect(theme.brightness, Brightness.dark);
     });
 
     test('follows a light scheme when not given', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         colorScheme: const IrisColorScheme.light(),
       );
       expect(theme.brightness, Brightness.light);
     });
 
     test('an explicit brightness wins', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         colorScheme: const IrisColorScheme.dark(),
         brightness: Brightness.light,
       );
@@ -256,8 +257,8 @@ void main() {
   });
 
   test('copyWith keeps and replaces a navigation rail theme', () {
-    const rail = NavigationRailTheme(width: 96);
-    final theme = ThemeData(navigationRailTheme: rail);
+    const rail = UnaNavigationRailTheme(width: 96);
+    final theme = UnaThemeData(navigationRailTheme: rail);
     expect(theme.navigationRailTheme.width, 96);
     // An input that is not named in the copy survives it.
     expect(
@@ -266,7 +267,9 @@ void main() {
     );
     expect(
       theme
-          .copyWith(navigationRailTheme: const NavigationRailTheme(width: 80))
+          .copyWith(
+            navigationRailTheme: const UnaNavigationRailTheme(width: 80),
+          )
           .navigationRailTheme
           .width,
       80,

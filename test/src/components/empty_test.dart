@@ -7,7 +7,7 @@ void main() {
     Widget wrap(Widget child) => UnaApp(home: Center(child: child));
 
     testWidgets('falls back to a localized title', (tester) async {
-      await tester.pumpWidget(wrap(const Empty()));
+      await tester.pumpWidget(wrap(const UnaEmpty()));
       expect(find.text('No results'), findsOneWidget);
     });
 
@@ -16,12 +16,12 @@ void main() {
     ) async {
       await tester.pumpWidget(
         wrap(
-          Empty(
+          UnaEmpty(
             icon: const Icon(PhosphorIconsRegular.tray),
             title: const Text('Nothing here'),
             description: const Text('Try again later.'),
             actions: [
-              Button(onPressed: () {}, child: const Text('Refresh')),
+              UnaButton(onPressed: () {}, child: const Text('Refresh')),
             ],
           ),
         ),

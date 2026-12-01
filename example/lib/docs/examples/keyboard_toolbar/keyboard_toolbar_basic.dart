@@ -8,10 +8,10 @@ class KeyboardToolbarBasicExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: TextField(
+      child: UnaTextField(
         placeholder: const Text('Focus on mobile to show the toolbar'),
         keyboardType: TextInputType.emailAddress,
-        keyboardToolbarBuilder: (context) => const DefaultKeyboardToolbar(),
+        keyboardToolbarBuilder: (context) => const UnaDefaultKeyboardToolbar(),
       ),
     );
   }

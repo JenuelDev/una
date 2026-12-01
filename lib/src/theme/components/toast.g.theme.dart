@@ -9,10 +9,10 @@ part of 'toast.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ToastTheme {
+mixin _$UnaToastTheme {
   bool get canMerge => true;
 
-  static ToastTheme? lerp(ToastTheme? a, ToastTheme? b, double t) {
+  static UnaToastTheme? lerp(UnaToastTheme? a, UnaToastTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$ToastTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ToastTheme(
+    return UnaToastTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       filter: t < 0.5 ? a.filter : b.filter,
@@ -54,7 +54,7 @@ mixin _$ToastTheme {
     );
   }
 
-  ToastTheme copyWith({
+  UnaToastTheme copyWith({
     LiquidGlassMode? liquidGlass,
     Color? backgroundColor,
     ImageFilter? filter,
@@ -73,9 +73,9 @@ mixin _$ToastTheme {
     double? statusTintOpacity,
     Duration? duration,
   }) {
-    final _this = (this as ToastTheme);
+    final _this = (this as UnaToastTheme);
 
-    return ToastTheme(
+    return UnaToastTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       filter: filter ?? _this.filter,
@@ -96,8 +96,8 @@ mixin _$ToastTheme {
     );
   }
 
-  ToastTheme merge(ToastTheme? other) {
-    final _this = (this as ToastTheme);
+  UnaToastTheme merge(UnaToastTheme? other) {
+    final _this = (this as UnaToastTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -140,8 +140,8 @@ mixin _$ToastTheme {
       return false;
     }
 
-    final _this = (this as ToastTheme);
-    final _other = (other as ToastTheme);
+    final _this = (this as UnaToastTheme);
+    final _other = (other as UnaToastTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.backgroundColor == _this.backgroundColor &&
@@ -164,7 +164,7 @@ mixin _$ToastTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ToastTheme);
+    final _this = (this as UnaToastTheme);
 
     return Object.hash(
       runtimeType,
@@ -189,10 +189,14 @@ mixin _$ToastTheme {
   }
 }
 
-mixin _$ToasterTheme {
+mixin _$UnaToasterTheme {
   bool get canMerge => true;
 
-  static ToasterTheme? lerp(ToasterTheme? a, ToasterTheme? b, double t) {
+  static UnaToasterTheme? lerp(
+    UnaToasterTheme? a,
+    UnaToasterTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -205,7 +209,7 @@ mixin _$ToasterTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ToasterTheme(
+    return UnaToasterTheme(
       alignment: AlignmentGeometry.lerp(a.alignment, b.alignment, t),
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       width: lerpDouble$(a.width, b.width, t),
@@ -216,7 +220,7 @@ mixin _$ToasterTheme {
     );
   }
 
-  ToasterTheme copyWith({
+  UnaToasterTheme copyWith({
     AlignmentGeometry? alignment,
     EdgeInsetsGeometry? padding,
     double? width,
@@ -225,9 +229,9 @@ mixin _$ToasterTheme {
     double? stackOffset,
     double? stackScale,
   }) {
-    final _this = (this as ToasterTheme);
+    final _this = (this as UnaToasterTheme);
 
-    return ToasterTheme(
+    return UnaToasterTheme(
       alignment: alignment ?? _this.alignment,
       padding: padding ?? _this.padding,
       width: width ?? _this.width,
@@ -238,8 +242,8 @@ mixin _$ToasterTheme {
     );
   }
 
-  ToasterTheme merge(ToasterTheme? other) {
-    final _this = (this as ToasterTheme);
+  UnaToasterTheme merge(UnaToasterTheme? other) {
+    final _this = (this as UnaToasterTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -270,8 +274,8 @@ mixin _$ToasterTheme {
       return false;
     }
 
-    final _this = (this as ToasterTheme);
-    final _other = (other as ToasterTheme);
+    final _this = (this as UnaToasterTheme);
+    final _other = (other as UnaToasterTheme);
 
     return _other.alignment == _this.alignment &&
         _other.padding == _this.padding &&
@@ -284,7 +288,7 @@ mixin _$ToasterTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ToasterTheme);
+    final _this = (this as UnaToasterTheme);
 
     return Object.hash(
       runtimeType,

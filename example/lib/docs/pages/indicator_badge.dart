@@ -9,7 +9,7 @@ final indicatorBadgeDoc = ComponentDoc(
   description:
       'A small count or dot pinned to the corner of another widget, such '
       'as unread messages on an icon or presence on an avatar. For a label '
-      'that stands in the flow of text, use `Badge`.',
+      'that stands in the flow of text, use `UnaBadge`.',
   examples: [
     ComponentExample(
       id: 'indicator_badge_count',

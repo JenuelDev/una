@@ -8,8 +8,8 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/shadow.dart';
 
-/// How a [ListSection] presents its rows.
-enum ListSectionVariant {
+/// How a [UnaListSection] presents its rows.
+enum UnaListSectionVariant {
   /// The rows sit on a card: the style's card fill, outline, corners and
   /// shadow, which clips them. The grouped, inset list of a settings page.
   card,
@@ -18,8 +18,8 @@ enum ListSectionVariant {
   plain,
 }
 
-/// Where a row sits in its [ListSection].
-enum ListSectionPosition {
+/// Where a row sits in its [UnaListSection].
+enum UnaListSectionPosition {
   /// The first of several rows.
   first,
 
@@ -43,16 +43,16 @@ enum ListSectionPosition {
 /// the sections of a form, a menu of destinations.
 ///
 /// ```dart
-/// ListSection(
+/// UnaListSection(
 ///   header: const Text('Notifications'),
 ///   footer: const Text('Mentions are always delivered.'),
 ///   children: [
-///     SwitchListTile(
+///     UnaSwitchListTile(
 ///       title: const Text('Push notifications'),
 ///       value: push,
 ///       onChanged: (value) => setState(() => push = value),
 ///     ),
-///     ListTile(
+///     UnaListTile(
 ///       title: const Text('Sound'),
 ///       value: const Text('Chime'),
 ///       showChevron: true,
@@ -62,31 +62,32 @@ enum ListSectionPosition {
 /// )
 /// ```
 ///
-/// The rows are usually `ListTile`s (or `SwitchListTile`,
-/// `CheckboxListTile`, `RadioListTile`), which read the [ListSectionScope]
-/// around them: inside a section a tile takes the section's padding, is at
-/// least a touch target tall, highlights edge to edge and draws its focus
-/// ring along the card's corners. Any other widget works as a row too.
+/// The rows are usually `UnaListTile`s (or `UnaSwitchListTile`,
+/// `UnaCheckboxListTile`, `UnaRadioListTile`), which read the
+/// [UnaListSectionScope] around them: inside a section a tile takes the
+/// section's padding, is at least a touch target tall, highlights edge to edge
+/// and draws its focus ring along the card's corners. Any other widget works as
+/// a row too.
 ///
 /// A hairline separates two rows. It starts where the row's text does — a
-/// `ListTile` marks the spot with a [ListDividerAnchor] — unless
+/// `UnaListTile` marks the spot with a [UnaListDividerAnchor] — unless
 /// [dividerIndent] says otherwise, and runs to the end edge.
 ///
-/// A form row is a `ListTile` with a control as its `trailing`: a
-/// `TextField`, a `Select`, a `Switch`.
+/// A form row is a `UnaListTile` with a control as its `trailing`: a
+/// `UnaTextField`, a `UnaSelect`, a `UnaSwitch`.
 ///
 /// The section is as wide as it is allowed to be and as tall as its rows;
 /// put several in a scrolling column. It builds all of its children: a very
-/// long list of rows is a [SliverListSection], which builds them as they
+/// long list of rows is a [UnaSliverListSection], which builds them as they
 /// scroll into view.
-class ListSection extends StatelessWidget {
+class UnaListSection extends StatelessWidget {
   /// Creates a section of [children].
-  const ListSection({
+  const UnaListSection({
     required this.children,
     this.header,
     this.headerTrailing,
     this.footer,
-    this.variant = ListSectionVariant.card,
+    this.variant = UnaListSectionVariant.card,
     this.dividers = true,
     this.dividerIndent,
     this.margin,
@@ -108,7 +109,7 @@ class ListSection extends StatelessWidget {
   final Widget? footer;
 
   /// How the rows are presented.
-  final ListSectionVariant variant;
+  final UnaListSectionVariant variant;
 
   /// Whether a hairline is drawn between two rows.
   final bool dividers;
@@ -141,8 +142,8 @@ class ListSection extends StatelessWidget {
     );
 
     if (look.isCard) {
-      body = Card(
-        style: CardTheme(
+      body = UnaCard(
+        style: UnaCardTheme(
           padding: EdgeInsets.zero,
           backgroundColor: section.backgroundColor,
           borderRadius: section.borderRadius,
@@ -173,17 +174,17 @@ class ListSection extends StatelessWidget {
   }
 }
 
-/// A [ListSection] as a sliver, whose rows are built as they scroll into
+/// A [UnaListSection] as a sliver, whose rows are built as they scroll into
 /// view: a long grouped list — every contact, every package, every setting
 /// a search found — among the other slivers of a `CustomScrollView`.
 ///
 /// ```dart
 /// CustomScrollView(
 ///   slivers: [
-///     SliverListSection.builder(
+///     UnaSliverListSection.builder(
 ///       header: const Text('Packages'),
 ///       itemCount: packages.length,
-///       itemBuilder: (context, index) => ListTile(
+///       itemBuilder: (context, index) => UnaListTile(
 ///         title: Text(packages[index].name),
 ///         showChevron: true,
 ///         onTap: () => open(packages[index]),
@@ -193,27 +194,27 @@ class ListSection extends StatelessWidget {
 /// )
 /// ```
 ///
-/// It looks as a [ListSection] does — the header, the rows on the card or
+/// It looks as a [UnaListSection] does — the header, the rows on the card or
 /// edge to edge, the hairlines inset to the text, the footer — and its rows
-/// read the same [ListSectionScope]. The card is painted once behind all
+/// read the same [UnaListSectionScope]. The card is painted once behind all
 /// the rows; nothing is clipped or composited per row, so a row that fills
-/// its own background rounds the section's corners itself, as `ListTile`
-/// does, with [ListSectionScope.rowBorderRadius]. Unlike a [ListSection]'s
-/// card, the sliver's never blurs what is behind it.
+/// its own background rounds the section's corners itself, as `UnaListTile`
+/// does, with [UnaListSectionScope.rowBorderRadius]. Unlike a
+/// [UnaListSection]'s card, the sliver's never blurs what is behind it.
 ///
 /// See also:
 ///
-///  * [ListSection], which builds all of its rows and can sit anywhere.
-class SliverListSection extends StatelessWidget {
+///  * [UnaListSection], which builds all of its rows and can sit anywhere.
+class UnaSliverListSection extends StatelessWidget {
   /// Creates a section of [children] as a sliver. The children are laid out
   /// as they scroll into view; to build them lazily too, use
-  /// [SliverListSection.builder].
-  SliverListSection({
+  /// [UnaSliverListSection.builder].
+  UnaSliverListSection({
     required List<Widget> children,
     this.header,
     this.headerTrailing,
     this.footer,
-    this.variant = ListSectionVariant.card,
+    this.variant = UnaListSectionVariant.card,
     this.dividers = true,
     this.dividerIndent,
     this.margin,
@@ -223,14 +224,14 @@ class SliverListSection extends StatelessWidget {
        findChildIndexCallback = null;
 
   /// Creates a section whose rows are built as they scroll into view.
-  const SliverListSection.builder({
+  const UnaSliverListSection.builder({
     required this.itemCount,
     required this.itemBuilder,
     this.findChildIndexCallback,
     this.header,
     this.headerTrailing,
     this.footer,
-    this.variant = ListSectionVariant.card,
+    this.variant = UnaListSectionVariant.card,
     this.dividers = true,
     this.dividerIndent,
     this.margin,
@@ -248,7 +249,7 @@ class SliverListSection extends StatelessWidget {
   /// reordered. See `SliverChildBuilderDelegate.findChildIndexCallback`.
   final ChildIndexGetter? findChildIndexCallback;
 
-  /// The heading above the rows; see [ListSection.header].
+  /// The heading above the rows; see [UnaListSection.header].
   final Widget? header;
 
   /// A widget at the end of the header's line.
@@ -258,7 +259,7 @@ class SliverListSection extends StatelessWidget {
   final Widget? footer;
 
   /// How the rows are presented.
-  final ListSectionVariant variant;
+  final UnaListSectionVariant variant;
 
   /// Whether a hairline is drawn between two rows.
   final bool dividers;
@@ -354,8 +355,8 @@ class SliverListSection extends StatelessWidget {
   }
 }
 
-/// What [ListSection] and [SliverListSection] share: the metrics a section
-/// resolves from the theme once, and the widgets it makes of them.
+/// What [UnaListSection] and [UnaSliverListSection] share: the metrics a
+/// section resolves from the theme once, and the widgets it makes of them.
 class _SectionLook {
   _SectionLook._({
     required this.theme,
@@ -369,13 +370,13 @@ class _SectionLook {
 
   factory _SectionLook.of(
     BuildContext context,
-    ListSectionVariant variant,
+    UnaListSectionVariant variant,
     double? dividerIndent,
   ) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final section = theme.listSectionTheme;
     final direction = Directionality.of(context);
-    final isCard = variant == ListSectionVariant.card;
+    final isCard = variant == UnaListSectionVariant.card;
     final cardRadius =
         section.borderRadius ?? theme.cardTheme.borderRadius ?? theme.radius;
     final borderWidth = isCard
@@ -400,17 +401,17 @@ class _SectionLook {
     );
   }
 
-  final ThemeData theme;
-  final ListSectionVariant variant;
+  final UnaThemeData theme;
+  final UnaListSectionVariant variant;
   final BorderRadius cardRadius;
   final BorderRadius innerRadius;
   final double fallbackIndent;
   final double? indent;
   final TextDirection direction;
 
-  ListSectionTheme get section => theme.listSectionTheme;
+  UnaListSectionTheme get section => theme.listSectionTheme;
 
-  bool get isCard => variant == ListSectionVariant.card;
+  bool get isCard => variant == UnaListSectionVariant.card;
 
   /// The row at [index] of [count]: its hairline, its place in the
   /// semantics list and the scope its tile reads.
@@ -433,14 +434,14 @@ class _SectionLook {
       child: Semantics(
         role: SemanticsRole.listItem,
         container: true,
-        child: ListSectionScope(
+        child: UnaListSectionScope(
           position: count == 1
-              ? ListSectionPosition.only
+              ? UnaListSectionPosition.only
               : index == 0
-              ? ListSectionPosition.first
+              ? UnaListSectionPosition.first
               : index == count - 1
-              ? ListSectionPosition.last
-              : ListSectionPosition.middle,
+              ? UnaListSectionPosition.last
+              : UnaListSectionPosition.middle,
           variant: variant,
           borderRadius: innerRadius,
           tilePadding: section.tilePadding,
@@ -508,18 +509,18 @@ class _SectionLook {
   }
 }
 
-/// What a [ListSection] tells each of its rows: where the row sits and the
+/// What a [UnaListSection] tells each of its rows: where the row sits and the
 /// metrics the section's rows share.
 ///
-/// `ListTile` reads it; a custom row can too.
+/// `UnaListTile` reads it; a custom row can too.
 ///
 /// ```dart
-/// final scope = ListSectionScope.maybeOf(context);
+/// final scope = UnaListSectionScope.maybeOf(context);
 /// final padding = scope?.tilePadding ?? const EdgeInsets.all(12);
 /// ```
-class ListSectionScope extends InheritedWidget {
+class UnaListSectionScope extends InheritedWidget {
   /// Creates a scope around one row.
-  const ListSectionScope({
+  const UnaListSectionScope({
     required this.position,
     required this.variant,
     required this.borderRadius,
@@ -531,10 +532,10 @@ class ListSectionScope extends InheritedWidget {
   });
 
   /// Where the row sits in its section.
-  final ListSectionPosition position;
+  final UnaListSectionPosition position;
 
   /// How the section presents its rows.
-  final ListSectionVariant variant;
+  final UnaListSectionVariant variant;
 
   /// The corners of the area the section's rows fill: the card's, less its
   /// outline, or square for a plain section.
@@ -559,11 +560,11 @@ class ListSectionScope extends InheritedWidget {
   );
 
   /// The scope of the nearest enclosing section row, or null outside one.
-  static ListSectionScope? maybeOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<ListSectionScope>();
+  static UnaListSectionScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<UnaListSectionScope>();
 
   @override
-  bool updateShouldNotify(ListSectionScope oldWidget) =>
+  bool updateShouldNotify(UnaListSectionScope oldWidget) =>
       position != oldWidget.position ||
       variant != oldWidget.variant ||
       borderRadius != oldWidget.borderRadius ||
@@ -572,18 +573,18 @@ class ListSectionScope extends InheritedWidget {
       pressedColor != oldWidget.pressedColor;
 }
 
-/// Marks where the hairline under a row of a [ListSection] starts: the
+/// Marks where the hairline under a row of a [UnaListSection] starts: the
 /// start edge of [child].
 ///
-/// `ListTile` wraps its text in one, so the hairline lines up with the
+/// `UnaListTile` wraps its text in one, so the hairline lines up with the
 /// titles whatever the rows lead with. A custom row does the same:
 ///
 /// ```dart
 /// Row(
 ///   children: [
-///     const Avatar('assets/omar.jpg'),
+///     const UnaAvatar('assets/omar.jpg'),
 ///     const Gap.md(),
-///     Expanded(child: ListDividerAnchor(child: Text(name))),
+///     Expanded(child: UnaListDividerAnchor(child: Text(name))),
 ///   ],
 /// )
 /// ```
@@ -591,9 +592,9 @@ class ListSectionScope extends InheritedWidget {
 /// Outside a section it does nothing. The position is the child's place in
 /// layout, so a row that is slid or scaled in paint keeps its hairline
 /// still.
-class ListDividerAnchor extends SingleChildRenderObjectWidget {
+class UnaListDividerAnchor extends SingleChildRenderObjectWidget {
   /// Creates an anchor at the start edge of [child].
-  const ListDividerAnchor({required Widget super.child, super.key});
+  const UnaListDividerAnchor({required Widget super.child, super.key});
 
   @override
   RenderObject createRenderObject(BuildContext context) =>

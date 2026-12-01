@@ -13,7 +13,7 @@ class _SliderRangeExampleState extends State<SliderRangeExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 300,
       child: Column(
@@ -27,7 +27,7 @@ class _SliderRangeExampleState extends State<SliderRangeExample> {
             '\$${values.first.round()} – \$${values.last.round()}',
             style: theme.textTheme.small,
           ),
-          RangeSlider(
+          UnaRangeSlider(
             initialValues: values,
             max: 100,
             onChanged: (next) => setState(() => values = next),

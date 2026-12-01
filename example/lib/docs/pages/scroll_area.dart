@@ -6,8 +6,8 @@ final scrollAreaDoc = ComponentDoc(
   slug: 'scroll_area',
   title: 'Scroll Area',
   description:
-      '`ScrollArea` scrolls its content with a thin themed scrollbar; '
-      '`Scrollbar` puts '
+      '`UnaScrollArea` scrolls its content with a thin themed scrollbar; '
+      '`UnaScrollbar` puts '
       'the same scrollbar on any scrollable.',
   examples: [
     ComponentExample(
@@ -21,7 +21,7 @@ final scrollAreaDoc = ComponentDoc(
       title: 'Any scrollable',
       description:
           'Wrap a `ListView`, `GridView` or `CustomScrollView` in a '
-          '`Scrollbar`.',
+          '`UnaScrollbar`.',
       minPreviewHeight: 300,
       builder: (_) => const ScrollAreaListExample(),
     ),

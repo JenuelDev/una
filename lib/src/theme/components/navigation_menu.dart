@@ -3,7 +3,7 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'navigation_menu.g.theme.dart';
 
-/// The look of a `NavigationMenu`: a row of links and triggers, and the
+/// The look of a `UnaNavigationMenu`: a row of links and triggers, and the
 /// panel that opens under it.
 ///
 /// The triggers are ghost buttons and the panel is a popover, so their
@@ -11,10 +11,10 @@ part 'navigation_menu.g.theme.dart';
 /// themes; this theme holds what is the menu's own.
 @themeGen
 @immutable
-class NavigationMenuTheme with _$NavigationMenuTheme {
+class UnaNavigationMenuTheme with _$UnaNavigationMenuTheme {
   /// Creates a navigation menu theme; a null field falls back to the app
   /// theme's.
-  const NavigationMenuTheme({
+  const UnaNavigationMenuTheme({
     bool canMerge = true,
     this.gap,
     this.selectedColor,
@@ -55,19 +55,19 @@ class NavigationMenuTheme with _$NavigationMenuTheme {
   /// How far the panel keeps from the edges of the screen.
   final double? panelMargin;
 
-  /// The padding of a `NavigationMenuLink`.
+  /// The padding of a `UnaNavigationMenuLink`.
   final EdgeInsetsGeometry? linkPadding;
 
-  /// The corners of a `NavigationMenuLink`'s highlight.
+  /// The corners of a `UnaNavigationMenuLink`'s highlight.
   final BorderRadius? linkBorderRadius;
 
   /// The space between a link's title and its description.
   final double? linkGap;
 
-  /// The fill of a `NavigationMenuLink` under the pointer or the focus.
+  /// The fill of a `UnaNavigationMenuLink` under the pointer or the focus.
   final Color? linkHoverColor;
 
-  /// The fill of a `NavigationMenuLink` that is marked selected.
+  /// The fill of a `UnaNavigationMenuLink` that is marked selected.
   final Color? linkSelectedColor;
 
   /// The style of a link's title.
@@ -89,9 +89,9 @@ class NavigationMenuTheme with _$NavigationMenuTheme {
   final Duration? closeDelay;
 
   /// Linearly interpolates between two themes.
-  static NavigationMenuTheme? lerp(
-    NavigationMenuTheme? a,
-    NavigationMenuTheme? b,
+  static UnaNavigationMenuTheme? lerp(
+    UnaNavigationMenuTheme? a,
+    UnaNavigationMenuTheme? b,
     double t,
-  ) => _$NavigationMenuTheme.lerp(a, b, t);
+  ) => _$UnaNavigationMenuTheme.lerp(a, b, t);
 }

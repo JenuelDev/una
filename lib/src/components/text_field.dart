@@ -48,7 +48,7 @@ EdgeInsets _defaultScrollPadding(BuildContext context) {
         .getElementForInheritedWidgetOfExactType<MediaQuery>();
     if (outer != null && !identical(outer, own)) {
       // The aspects of a `MediaQuery` are its own to name: this follows
-      // every change of the outer one. Under a `Scaffold` that is the
+      // every change of the outer one. Under a `UnaScaffold` that is the
       // page's insets and little else.
       final media = context.dependOnInheritedElement(outer) as MediaQuery;
       covered = media.data.padding;
@@ -59,13 +59,13 @@ EdgeInsets _defaultScrollPadding(BuildContext context) {
 
 /// A customizable text input field with optional leading and trailing widgets.
 ///
-/// The [TextField] widget provides a styled text field with support for
+/// The [UnaTextField] widget provides a styled text field with support for
 /// placeholders, leading/trailing decorations, and extensive text editing features. It integrates
-/// with [Theme] for consistent styling and supports advanced interactions
+/// with [UnaTheme] for consistent styling and supports advanced interactions
 /// like selection, context menus, and autofill.
-class TextField extends StatefulWidget {
+class UnaTextField extends StatefulWidget {
   /// Creates a text input widget with customizable properties.
-  const TextField({
+  const UnaTextField({
     super.key,
     this.initialValue,
     this.placeholder,
@@ -181,12 +181,12 @@ class TextField extends StatefulWidget {
   /// [AutofillHints.newPassword] in a sign-up form).
   ///
   /// ```dart
-  /// TextField.password(
+  /// UnaTextField.password(
   ///   placeholder: const Text('Password'),
   ///   onSubmitted: signIn,
   /// )
   /// ```
-  const TextField.password({
+  const UnaTextField.password({
     Key? key,
     String? initialValue,
     Widget? placeholder,
@@ -245,280 +245,280 @@ class TextField extends StatefulWidget {
          keyboardType: TextInputType.visiblePassword,
        );
 
-  /// {@template TextField.initialValue}
+  /// {@template UnaTextField.initialValue}
   /// The initial text value of the input.
   /// Used if [controller] is null; cannot be used with [controller].
   /// {@endtemplate}
   final String? initialValue;
 
-  /// {@template TextField.placeholder}
+  /// {@template UnaTextField.placeholder}
   /// The widget displayed when the input is empty.
   /// Typically a [Text] widget, styled with [placeholderStyle].
   /// {@endtemplate}
   final Widget? placeholder;
 
-  /// {@template TextField.controller}
+  /// {@template UnaTextField.controller}
   /// The controller for managing the text input’s value and selection.
   /// If null, an internal controller is created with [initialValue].
   /// {@endtemplate}
   final TextEditingController? controller;
 
-  /// {@template TextField.focusNode}
+  /// {@template UnaTextField.focusNode}
   /// The focus node for controlling focus behavior.
   /// If null, an internal focus node is created.
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template TextField.decoration}
+  /// {@template UnaTextField.decoration}
   /// The decoration applied to the input field.
   /// Merged with the theme’s default decoration if provided.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template TextField.undoController}
+  /// {@template UnaTextField.undoController}
   /// The controller for managing undo/redo history.
   /// If null, undo functionality is not provided.
   /// {@endtemplate}
   final UndoHistoryController? undoController;
 
-  /// {@template TextField.keyboardType}
+  /// {@template UnaTextField.keyboardType}
   /// The type of keyboard to display for the input.
   /// Defaults to [TextInputType.text] for single-line,
   /// [TextInputType.multiline] otherwise.
   /// {@endtemplate}
   final TextInputType keyboardType;
 
-  /// {@template TextField.textInputAction}
+  /// {@template UnaTextField.textInputAction}
   /// The action to perform when the user submits the input.
   /// Defaults to null, relying on platform behavior.
   /// {@endtemplate}
   final TextInputAction? textInputAction;
 
-  /// {@template TextField.textCapitalization}
+  /// {@template UnaTextField.textCapitalization}
   /// The capitalization behavior for the input text.
   /// Defaults to [TextCapitalization.none].
   /// {@endtemplate}
   final TextCapitalization textCapitalization;
 
-  /// {@template TextField.style}
+  /// {@template UnaTextField.style}
   /// The text style for the input content.
   /// Defaults to the theme’s muted style with foreground color if not
   /// specified.
   /// {@endtemplate}
   final TextStyle? style;
 
-  /// {@template TextField.strutStyle}
+  /// {@template UnaTextField.strutStyle}
   /// The strut style for controlling line spacing.
   /// Defaults to null, relying on the text style.
   /// {@endtemplate}
   final StrutStyle? strutStyle;
 
-  /// {@template TextField.textAlign}
+  /// {@template UnaTextField.textAlign}
   /// The horizontal alignment of the text within the input.
   /// Defaults to [TextAlign.start].
   /// {@endtemplate}
   final TextAlign textAlign;
 
-  /// {@template TextField.textDirection}
+  /// {@template UnaTextField.textDirection}
   /// The directionality of the text (e.g., LTR or RTL).
   /// Defaults to null, inheriting from the context.
   /// {@endtemplate}
   final TextDirection? textDirection;
 
-  /// {@template TextField.readOnly}
+  /// {@template UnaTextField.readOnly}
   /// Whether the input is read-only.
   /// Defaults to false; if true, editing is disabled but selection may still be
   /// enabled.
   /// {@endtemplate}
   final bool readOnly;
 
-  /// {@template TextField.showCursor}
+  /// {@template UnaTextField.showCursor}
   /// Whether to display the cursor in the input.
   /// Defaults to null, relying on Flutter’s default behavior.
   /// {@endtemplate}
   final bool? showCursor;
 
-  /// {@template TextField.autofocus}
+  /// {@template UnaTextField.autofocus}
   /// Whether the input automatically receives focus when built.
   /// Defaults to false.
   /// {@endtemplate}
   final bool autofocus;
 
-  /// {@template TextField.obscuringCharacter}
+  /// {@template UnaTextField.obscuringCharacter}
   /// The character used to obscure text when [obscureText] is true.
   /// Defaults to '•'.
   /// {@endtemplate}
   final String obscuringCharacter;
 
-  /// {@template TextField.obscureText}
+  /// {@template UnaTextField.obscureText}
   /// Whether the input text is obscured (e.g., for passwords).
   /// Defaults to false; affects [smartDashesType] and [smartQuotesType].
   /// {@endtemplate}
   final bool obscureText;
 
-  /// {@template TextField.autocorrect}
+  /// {@template UnaTextField.autocorrect}
   /// Whether autocorrect is enabled for the input.
   /// Defaults to true.
   /// {@endtemplate}
   final bool autocorrect;
 
-  /// {@template TextField.smartDashesType}
+  /// {@template UnaTextField.smartDashesType}
   /// The smart dashes behavior for the input.
   /// Defaults to enabled if not obscured, disabled if obscured.
   /// {@endtemplate}
   final SmartDashesType smartDashesType;
 
-  /// {@template TextField.smartQuotesType}
+  /// {@template UnaTextField.smartQuotesType}
   /// The smart quotes behavior for the input.
   /// Defaults to enabled if not obscured, disabled if obscured.
   /// {@endtemplate}
   final SmartQuotesType smartQuotesType;
 
-  /// {@template TextField.enableSuggestions}
+  /// {@template UnaTextField.enableSuggestions}
   /// Whether text suggestions are enabled for the input.
   /// Defaults to true.
   /// {@endtemplate}
   final bool enableSuggestions;
 
-  /// {@template TextField.maxLines}
+  /// {@template UnaTextField.maxLines}
   /// The maximum number of lines the input can span.
   /// Defaults to 1; affects [keyboardType].
   /// {@endtemplate}
   final int? maxLines;
 
-  /// {@template TextField.minLines}
+  /// {@template UnaTextField.minLines}
   /// The minimum number of lines the input should display.
   /// Defaults to null; must be less than or equal to [maxLines].
   /// {@endtemplate}
   final int? minLines;
 
-  /// {@template TextField.expands}
+  /// {@template UnaTextField.expands}
   /// Whether the input expands to fill available vertical space.
   /// Defaults to false; requires [maxLines] and [minLines] to be null.
   /// {@endtemplate}
   final bool expands;
 
-  /// {@template TextField.maxLength}
+  /// {@template UnaTextField.maxLength}
   /// The maximum length of the input text.
   /// Defaults to null (no limit); enforced by [maxLengthEnforcement].
   /// {@endtemplate}
   final int? maxLength;
 
-  /// {@template TextField.maxLengthEnforcement}
+  /// {@template UnaTextField.maxLengthEnforcement}
   /// How the [maxLength] is enforced.
   /// Defaults to platform-specific behavior if not specified.
   /// {@endtemplate}
   final MaxLengthEnforcement? maxLengthEnforcement;
 
-  /// {@template TextField.onChanged}
+  /// {@template UnaTextField.onChanged}
   /// Callback invoked when the input text changes.
   /// Provides the new text value.
   /// {@endtemplate}
   final ValueChanged<String>? onChanged;
 
-  /// {@template TextField.onEditingComplete}
+  /// {@template UnaTextField.onEditingComplete}
   /// Callback invoked when editing is completed (e.g., via keyboard action).
   /// Does not provide the text value.
   /// {@endtemplate}
   final VoidCallback? onEditingComplete;
 
-  /// {@template TextField.onSubmitted}
+  /// {@template UnaTextField.onSubmitted}
   /// Callback invoked when the user submits the input (e.g., pressing Enter).
   /// Provides the submitted text value.
   /// {@endtemplate}
   final ValueChanged<String>? onSubmitted;
 
-  /// {@template TextField.onAppPrivateCommand}
+  /// {@template UnaTextField.onAppPrivateCommand}
   /// Callback for handling private app commands.
   /// Provides action and data for platform-specific features.
   /// {@endtemplate}
   final AppPrivateCommandCallback? onAppPrivateCommand;
 
-  /// {@template TextField.inputFormatters}
+  /// {@template UnaTextField.inputFormatters}
   /// The list of formatters to apply to the input text.
   /// Controls text transformation (e.g., masking, filtering).
   /// {@endtemplate}
   final List<TextInputFormatter>? inputFormatters;
 
-  /// {@template TextField.enabled}
+  /// {@template UnaTextField.enabled}
   /// Whether the input is interactive.
   /// Defaults to true; if false, the input is disabled and visually dimmed.
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template TextField.cursorWidth}
+  /// {@template UnaTextField.cursorWidth}
   /// The width of the cursor.
   /// Defaults to 2.0 pixels.
   /// {@endtemplate}
   final double? cursorWidth;
 
-  /// {@template TextField.cursorHeight}
+  /// {@template UnaTextField.cursorHeight}
   /// The height of the cursor.
   /// Defaults to null, matching the text height.
   /// {@endtemplate}
   final double? cursorHeight;
 
-  /// {@template TextField.cursorRadius}
+  /// {@template UnaTextField.cursorRadius}
   /// The radius of the cursor’s corners.
   /// Defaults to null (sharp edges).
   /// {@endtemplate}
   final Radius? cursorRadius;
 
-  /// {@template TextField.cursorOpacityAnimates}
+  /// {@template UnaTextField.cursorOpacityAnimates}
   /// Whether the cursor opacity animates when blinking.
   /// Defaults to false, relying on EditableText default value.
   /// {@endtemplate}
   final bool? cursorOpacityAnimates;
 
-  /// {@template TextField.cursorColor}
+  /// {@template UnaTextField.cursorColor}
   /// The color of the cursor.
   /// Defaults to the theme’s primary color if not specified.
   /// {@endtemplate}
   final Color? cursorColor;
 
-  /// {@template TextField.selectionHeightStyle}
+  /// {@template UnaTextField.selectionHeightStyle}
   /// The height style of the selection highlight.
   /// Defaults to [ui.BoxHeightStyle.tight].
   /// {@endtemplate}
   final ui.BoxHeightStyle selectionHeightStyle;
 
-  /// {@template TextField.selectionWidthStyle}
+  /// {@template UnaTextField.selectionWidthStyle}
   /// The width style of the selection highlight.
   /// Defaults to [ui.BoxWidthStyle.tight].
   /// {@endtemplate}
   final ui.BoxWidthStyle selectionWidthStyle;
 
-  /// {@template TextField.keyboardAppearance}
+  /// {@template UnaTextField.keyboardAppearance}
   /// The appearance (brightness) of the keyboard.
   /// Defaults to the theme’s brightness if not specified.
   /// {@endtemplate}
   final Brightness? keyboardAppearance;
 
-  /// {@template TextField.scrollPadding}
+  /// {@template UnaTextField.scrollPadding}
   /// The space kept around the input when a scroll view brings it into
   /// view, as it does when the input takes the focus.
   ///
   /// Defaults to 20 on every side, and at the top and the bottom what
   /// lies over the scroll view there as well — its `MediaQuery` padding,
-  /// which under a `Scaffold` is the app bar, the bottom bar and the
+  /// which under a `UnaScaffold` is the app bar, the bottom bar and the
   /// footer — so a focused input comes to rest clear of the bars, not
   /// under them.
   /// {@endtemplate}
   final EdgeInsets? scrollPadding;
 
-  /// {@template TextField.dragStartBehavior}
+  /// {@template UnaTextField.dragStartBehavior}
   /// The behavior for starting a drag gesture.
   /// Defaults to [DragStartBehavior.start].
   /// {@endtemplate}
   final DragStartBehavior dragStartBehavior;
 
-  /// {@template TextField.enableInteractiveSelection}
+  /// {@template UnaTextField.enableInteractiveSelection}
   /// Whether interactive text selection is enabled.
   /// Defaults to true unless [readOnly] or [obscureText] is true.
   /// {@endtemplate}
   final bool enableInteractiveSelection;
 
-  /// {@template TextField.selectionControls}
+  /// {@template UnaTextField.selectionControls}
   /// Builds the drag handles at the ends of a selection.
   ///
   /// Defaults to `UnaTextSelectionControls.adaptive`: this system's
@@ -527,195 +527,195 @@ class TextField extends StatefulWidget {
   /// {@endtemplate}
   final TextSelectionControls? selectionControls;
 
-  /// {@template TextField.onTap}
+  /// {@template UnaTextField.onTap}
   /// Callback invoked when the input field is tapped.
   /// Useful for custom tap handling, e.g., in read-only mode.
   /// {@endtemplate}
   final GestureTapCallback? onTap;
 
-  /// {@template TextField.onTapAlwaysCalled}
+  /// {@template UnaTextField.onTapAlwaysCalled}
   /// Whether [onTap] is called even when selection is active.
   /// Defaults to false; if true, always triggers on tap.
   /// {@endtemplate}
   final bool onTapAlwaysCalled;
 
-  /// {@template TextField.onTapOutside}
+  /// {@template UnaTextField.onTapOutside}
   /// Callback invoked when tapping outside the input field.
   /// Useful for handling focus dismissal or other actions.
   /// {@endtemplate}
   final TapRegionCallback? onTapOutside;
 
-  /// {@template TextField.mouseCursor}
+  /// {@template UnaTextField.mouseCursor}
   /// The cursor displayed when hovering over the input.
   /// Defaults to [WidgetStateMouseCursor.textable].
   /// {@endtemplate}
   final MouseCursor? mouseCursor;
 
-  /// {@template TextField.scrollController}
+  /// {@template UnaTextField.scrollController}
   /// The controller for managing scrolling within the input.
   /// Defaults to null (no custom scrolling).
   /// {@endtemplate}
   final ScrollController? scrollController;
 
-  /// {@template TextField.scrollPhysics}
+  /// {@template UnaTextField.scrollPhysics}
   /// The physics applied to scrolling within the input.
   /// Defaults to null, relying on platform defaults.
   /// {@endtemplate}
   final ScrollPhysics? scrollPhysics;
 
-  /// {@template TextField.autofillHints}
+  /// {@template UnaTextField.autofillHints}
   /// Hints for autofill services to suggest values.
   /// Defaults to an empty list.
   /// {@endtemplate}
   final Iterable<String>? autofillHints;
 
-  /// {@template TextField.contentInsertionConfiguration}
+  /// {@template UnaTextField.contentInsertionConfiguration}
   /// Configuration for content insertion (e.g., paste handling).
   /// Defaults to null, using default behavior.
   /// {@endtemplate}
   final ContentInsertionConfiguration? contentInsertionConfiguration;
 
-  /// {@template TextField.clipBehavior}
+  /// {@template UnaTextField.clipBehavior}
   /// The clip behavior for the input’s content.
   /// Defaults to [Clip.hardEdge].
   /// {@endtemplate}
   final Clip clipBehavior;
 
-  /// {@template TextField.restorationId}
+  /// {@template UnaTextField.restorationId}
   /// The ID for restoring the input’s state across sessions.
   /// Defaults to null (no restoration).
   /// {@endtemplate}
   final String? restorationId;
 
-  /// {@template TextField.scribbleEnabled}
+  /// {@template UnaTextField.scribbleEnabled}
   /// Whether scribble (handwriting) input is enabled.
   /// Defaults to true.
   /// {@endtemplate}
   final bool scribbleEnabled;
 
-  /// {@template TextField.stylusHandwritingEnabled}
+  /// {@template UnaTextField.stylusHandwritingEnabled}
   /// Whether a stylus can write text into the field on platforms that
   /// support it. Defaults to [EditableText.defaultStylusHandwritingEnabled].
   /// {@endtemplate}
   final bool stylusHandwritingEnabled;
 
-  /// {@template TextField.enableIMEPersonalizedLearning}
+  /// {@template UnaTextField.enableIMEPersonalizedLearning}
   /// Whether the IME can use personalized learning data.
   /// Defaults to true.
   /// {@endtemplate}
   final bool enableIMEPersonalizedLearning;
 
-  /// {@template TextField.contextMenuBuilder}
+  /// {@template UnaTextField.contextMenuBuilder}
   /// Builds the menu of a selection: cut, copy, paste and so on.
   ///
-  /// Defaults to `TextFieldState.defaultContextMenuBuilder`, which follows
-  /// the platform: a horizontal `TextSelectionToolbar` over the selection
-  /// on iOS and Android, a `ContextMenu` at the pointer on a desktop. On
+  /// Defaults to `UnaTextFieldState.defaultContextMenuBuilder`, which follows
+  /// the platform: a horizontal `UnaTextSelectionToolbar` over the selection
+  /// on iOS and Android, a `UnaContextMenu` at the pointer on a desktop. On
   /// the web the browser's own menu is used instead (see
-  /// `TextField.useBrowserContextMenu`).
+  /// `UnaTextField.useBrowserContextMenu`).
   /// {@endtemplate}
   final EditableTextContextMenuBuilder? contextMenuBuilder;
 
-  /// {@template TextField.spellCheckConfiguration}
+  /// {@template UnaTextField.spellCheckConfiguration}
   /// Configuration for spell checking in the input.
   /// Defaults to null (no spell checking).
   /// {@endtemplate}
   final SpellCheckConfiguration? spellCheckConfiguration;
 
-  /// {@template TextField.magnifierConfiguration}
+  /// {@template UnaTextField.magnifierConfiguration}
   /// The magnifier shown above the finger while the caret or a selection
   /// handle is dragged.
   ///
-  /// Defaults to `TextMagnifier.adaptiveConfiguration`: this system's loupe
+  /// Defaults to `UnaTextMagnifier.adaptiveConfiguration`: this system's loupe
   /// on iOS and Android, none on a desktop. Pass
   /// [TextMagnifierConfiguration.disabled] for no magnifier at all.
   /// {@endtemplate}
   final TextMagnifierConfiguration? magnifierConfiguration;
 
-  /// {@template TextField.selectionColor}
+  /// {@template UnaTextField.selectionColor}
   /// The color of the text selection highlight.
   /// Defaults to the theme’s selection color when focused.
   /// {@endtemplate}
   final Color? selectionColor;
 
-  /// {@template TextField.padding}
+  /// {@template UnaTextField.padding}
   /// The padding around the entire input, including decorations.
   /// Defaults to theme’s input padding if not specified.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template TextField.leading}
+  /// {@template UnaTextField.leading}
   /// The widget displayed before the input field.
   /// Typically an icon or small graphic.
   /// {@endtemplate}
   final Widget? leading;
 
-  /// {@template TextField.trailing}
+  /// {@template UnaTextField.trailing}
   /// The widget displayed after the input field.
   /// Typically an icon or small graphic.
   /// {@endtemplate}
   final Widget? trailing;
 
-  /// {@template TextField.top}
+  /// {@template UnaTextField.top}
   /// The widget displayed above the input field.
   /// {@endtemplate}
   final Widget? top;
 
-  /// {@template TextField.bottom}
+  /// {@template UnaTextField.bottom}
   /// The widget displayed below the input field.
   /// {@endtemplate}
   final Widget? bottom;
 
-  /// {@template TextField.mainAxisAlignment}
+  /// {@template UnaTextField.mainAxisAlignment}
   /// The main axis alignment of the input’s row (horizontal).
   /// Defaults to [MainAxisAlignment.start] if not specified.
   /// {@endtemplate}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@template TextField.crossAxisAlignment}
+  /// {@template UnaTextField.crossAxisAlignment}
   /// The cross axis alignment of the input’s row (vertical).
   /// Defaults to [CrossAxisAlignment.center] if not specified.
   /// {@endtemplate}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@template TextField.placeholderStyle}
+  /// {@template UnaTextField.placeholderStyle}
   /// The text style for the placeholder when the input is empty.
   /// Defaults to the theme’s muted style if not specified.
   /// {@endtemplate}
   final TextStyle? placeholderStyle;
 
-  /// {@template TextField.placeholderAlignment}
+  /// {@template UnaTextField.placeholderAlignment}
   /// The alignment of the placeholder within the input field.
   /// Defaults to [Alignment.topLeft] if not specified.
   /// {@endtemplate}
   final AlignmentGeometry? placeholderAlignment;
 
-  /// {@template TextField.alignment}
+  /// {@template UnaTextField.alignment}
   /// The alignment of the input field.
   /// Defaults to [Alignment.topLeft] if not specified.
   /// {@endtemplate}
   final AlignmentGeometry? alignment;
 
-  /// {@template TextField.inputPadding}
+  /// {@template UnaTextField.inputPadding}
   /// The padding around the editable text within the input field.
   /// Defaults to [EdgeInsets.zero] if not specified.
   /// {@endtemplate}
   final EdgeInsetsGeometry? inputPadding;
 
-  /// {@template TextField.gap}
+  /// {@template UnaTextField.gap}
   /// The gap between the input field and its leading/trailing widgets.
   /// Defaults to 8 if not specified.
   /// {@endtemplate}
   final double? gap;
 
-  /// {@template TextField.verticalGap}
+  /// {@template UnaTextField.verticalGap}
   /// The gap between the input field and its top/bottom widgets.
   ///
   /// Defaults to 0 if not specified.
   /// {@endtemplate}
   final double? verticalGap;
 
-  /// {@template TextField.constraints}
+  /// {@template UnaTextField.constraints}
   /// The constraints of the input field.
   ///
   /// By default only minHeight is set, based on the [style] and
@@ -723,7 +723,7 @@ class TextField extends StatefulWidget {
   /// {@endtemplate}
   final BoxConstraints? constraints;
 
-  /// {@template TextField.onLineCountChanged}
+  /// {@template UnaTextField.onLineCountChanged}
   /// Called with the number of lines the text takes at the field's width
   /// whenever that number changes, as the text changes or the field is
   /// resized. The count stops at the most lines the field shows, so it does
@@ -731,35 +731,35 @@ class TextField extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<int>? onLineCountChanged;
 
-  /// {@template TextField.groupId}
+  /// {@template UnaTextField.groupId}
   /// The tap-region group of the field. A tap inside any region of the same
   /// group does not count as a tap outside the field. Defaults to a group of
   /// the field's own.
   /// {@endtemplate}
   final Object? groupId;
 
-  /// {@template TextField.scrollbarPadding}
+  /// {@template UnaTextField.scrollbarPadding}
   /// The padding around the scrollbar.
   ///
   /// Defaults to null if not specified.
   /// {@endtemplate}
   final EdgeInsetsGeometry? scrollbarPadding;
 
-  /// {@template TextField.editableTextSize}
+  /// {@template UnaTextField.editableTextSize}
   /// The size of the EditableText widget.
   ///
   /// Defaults to null if not specified.
   /// {@endtemplate}
   final Size? editableTextSize;
 
-  /// {@macro KeyboardToolbar.toolbarBuilder}
+  /// {@macro UnaKeyboardToolbar.toolbarBuilder}
   final WidgetBuilder? keyboardToolbarBuilder;
 
-  /// {@template TextField.useBrowserContextMenu}
+  /// {@template UnaTextField.useBrowserContextMenu}
   /// Whether to use the browser's native context menu on web.
   ///
   /// When `true` on web, the native browser context menu is shown instead of
-  /// the custom [ContextMenu]. This enables native paste (including file
+  /// the custom [UnaContextMenu]. This enables native paste (including file
   /// paste), spellcheck, and browser accessibility features.
   ///
   /// Has no effect on non-web platforms.
@@ -768,7 +768,7 @@ class TextField extends StatefulWidget {
   /// {@endtemplate}
   final bool? useBrowserContextMenu;
 
-  /// {@template TextField.onPasteFiles}
+  /// {@template UnaTextField.onPasteFiles}
   /// Called when files are pasted from the clipboard on web.
   ///
   /// Invoked on Ctrl+V / Cmd+V when the input is focused and the clipboard
@@ -778,14 +778,14 @@ class TextField extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<List<ClipboardItem>>? onPasteFiles;
 
-  /// {@template TextField.onPasteFilesError}
+  /// {@template UnaTextField.onPasteFilesError}
   /// Called when an error occurs while extracting files from the clipboard.
   ///
   /// Only works on web. On other platforms, this callback is never invoked.
   /// {@endtemplate}
   final ValueChanged<Object>? onPasteFilesError;
 
-  /// {@template TextField.clearable}
+  /// {@template UnaTextField.clearable}
   /// Whether a clear button shows at the end of the field while it has
   /// text. Defaults to false.
   ///
@@ -795,21 +795,21 @@ class TextField extends StatefulWidget {
   /// {@endtemplate}
   final bool clearable;
 
-  /// {@template TextField.onCleared}
+  /// {@template UnaTextField.onCleared}
   /// Called after the clear button of a [clearable] field emptied it.
   /// [onChanged] is called first, with an empty string.
   /// {@endtemplate}
   final VoidCallback? onCleared;
 
-  /// {@template TextField.revealable}
+  /// {@template UnaTextField.revealable}
   /// Whether an obscured field has a button at its end that shows the text
-  /// and hides it again. Defaults to false; [TextField.password] sets it.
+  /// and hides it again. Defaults to false; [UnaTextField.password] sets it.
   ///
   /// Has no effect unless [obscureText] is true.
   /// {@endtemplate}
   final bool revealable;
 
-  /// {@template TextField.showCounter}
+  /// {@template UnaTextField.showCounter}
   /// Whether the number of characters typed is shown under the text, out of
   /// [maxLength] when there is one: `12/80`. Defaults to false.
   ///
@@ -818,7 +818,7 @@ class TextField extends StatefulWidget {
   /// {@endtemplate}
   final bool showCounter;
 
-  /// {@template TextField.semanticLabel}
+  /// {@template UnaTextField.semanticLabel}
   /// The field's name for assistive technology, in place of the label of
   /// the `InputDecorator` around it.
   ///
@@ -838,19 +838,19 @@ class TextField extends StatefulWidget {
   bool get selectionEnabled => enableInteractiveSelection;
 
   @override
-  State<TextField> createState() => TextFieldState();
+  State<UnaTextField> createState() => UnaTextFieldState();
 }
 
-/// The state of a [TextField].
+/// The state of a [UnaTextField].
 ///
-/// Reach it with a `GlobalKey<TextFieldState>` to read the controllers and
+/// Reach it with a `GlobalKey<UnaTextFieldState>` to read the controllers and
 /// focus node in use.
-class TextFieldState extends State<TextField>
+class UnaTextFieldState extends State<UnaTextField>
     with RestorationMixin
     implements TextSelectionGestureDetectorBuilderDelegate {
   FocusNode? _focusNode;
 
-  /// The focus node in use: [TextField.focusNode] when given, otherwise an
+  /// The focus node in use: [UnaTextField.focusNode] when given, otherwise an
   /// internal one.
   FocusNode get effectiveFocusNode =>
       widget.focusNode ??
@@ -872,18 +872,18 @@ class TextFieldState extends State<TextField>
 
   RestorableTextEditingController? _controller;
 
-  /// The text controller in use: [TextField.controller] when given, otherwise
+  /// The text controller in use: [UnaTextField.controller] when given, otherwise
   /// an internal one that supports state restoration.
   TextEditingController get effectiveController =>
       widget.controller ?? _controller!.value;
   bool _showSelectionHandles = false;
   final _groupId = UniqueKey();
 
-  /// Whether a [TextField.revealable] field hides its text at the moment.
+  /// Whether a [UnaTextField.revealable] field hides its text at the moment.
   bool _obscured = true;
 
   /// Empties the field as the user would: through the formatters, into the
-  /// undo history, and reported by [TextField.onChanged].
+  /// undo history, and reported by [UnaTextField.onChanged].
   void clear() {
     final editable = _editableText;
     if (editable != null) {
@@ -901,7 +901,7 @@ class TextFieldState extends State<TextField>
 
   ScrollController? _scrollController;
 
-  /// The scroll controller in use: [TextField.scrollController] when given,
+  /// The scroll controller in use: [UnaTextField.scrollController] when given,
   /// otherwise an internal one.
   ScrollController get effectiveScrollController =>
       widget.scrollController ?? _scrollController!;
@@ -951,7 +951,7 @@ class TextFieldState extends State<TextField>
   }
 
   @override
-  void didUpdateWidget(TextField oldWidget) {
+  void didUpdateWidget(UnaTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.focusNode != oldWidget.focusNode) {
       oldWidget.focusNode?.removeListener(onFocusChange);
@@ -1054,7 +1054,7 @@ class TextFieldState extends State<TextField>
 
   EditableTextState? get _editableText => editableTextKey.currentState;
 
-  /// Whether [TextField.maxLines] is anything other than 1.
+  /// Whether [UnaTextField.maxLines] is anything other than 1.
   bool get isMultiline => widget.maxLines != 1;
 
   @override
@@ -1161,7 +1161,7 @@ class TextFieldState extends State<TextField>
   int? _previousLineCount;
 
   /// Measures [text] at the field's width and calls
-  /// [TextField.onLineCountChanged] when the line count differs from the last
+  /// [UnaTextField.onLineCountChanged] when the line count differs from the last
   /// call.
   void fireOnLineCountChange(
     String text, {
@@ -1192,7 +1192,7 @@ class TextFieldState extends State<TextField>
     );
     // The default caret gap is 1 pixel, so we need to account for that
     const caretGap = 1;
-    // default of TextField constructor
+    // default of UnaTextField constructor
     tp.layout(
       maxWidth: constraints.maxWidth - caretGap - effectiveCursorWidth,
     );
@@ -1208,15 +1208,15 @@ class TextFieldState extends State<TextField>
 
   /// The default text selection menu, which follows the platform.
   ///
-  /// On iOS and Android it is a [TextSelectionToolbar]: a horizontal pill
+  /// On iOS and Android it is a [UnaTextSelectionToolbar]: a horizontal pill
   /// over the selection with whatever the platform offers for it. When
-  /// `TextFieldTheme.useSystemContextMenu` is true and the platform can draw
+  /// `UnaTextFieldTheme.useSystemContextMenu` is true and the platform can draw
   /// the menu itself (iOS 16 and later), the system's own menu is shown
   /// instead — pasting from it does not raise iOS's paste-permission
   /// dialog.
   ///
-  /// On a desktop it is a [ContextMenu] at the pointer with the same items,
-  /// labelled as the toolbar labels them ([TextSelectionToolbar.labelFor]):
+  /// On a desktop it is a [UnaContextMenu] at the pointer with the same items,
+  /// labelled as the toolbar labels them ([UnaTextSelectionToolbar.labelFor]):
   /// localized cut, copy, paste and select all, and delete, look up, search,
   /// share and the rest where the platform offers them. Items that would do
   /// nothing, such as copy with no selection, are left out.
@@ -1226,14 +1226,14 @@ class TextFieldState extends State<TextField>
   ) {
     if (UnaTextSelectionControls.usesTouchSelection) {
       final useSystemMenu =
-          Theme.of(context).textFieldTheme.useSystemContextMenu ?? false;
+          UnaTheme.of(context).textFieldTheme.useSystemContextMenu ?? false;
       if (useSystemMenu &&
           SystemContextMenu.isSupportedByField(editableTextState)) {
         return SystemContextMenu.editableText(
           editableTextState: editableTextState,
         );
       }
-      return TextSelectionToolbar.editableText(
+      return UnaTextSelectionToolbar.editableText(
         editableTextState: editableTextState,
       );
     }
@@ -1267,7 +1267,7 @@ class TextFieldState extends State<TextField>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveTextStyle = theme.textTheme.muted
         .copyWith(
           color: theme.colorScheme.foreground,
@@ -1405,7 +1405,7 @@ class TextFieldState extends State<TextField>
         enabled: widget.enabled,
         child: _selectionGestureDetectorBuilder.buildGestureDetector(
           behavior: HitTestBehavior.translucent,
-          child: KeyboardToolbar(
+          child: UnaKeyboardToolbar(
             focusNode: effectiveFocusNode,
             toolbarBuilder: widget.keyboardToolbarBuilder,
             child: ValueListenableBuilder(
@@ -1466,7 +1466,7 @@ class TextFieldState extends State<TextField>
                         autocorrect: widget.autocorrect,
                         magnifierConfiguration:
                             widget.magnifierConfiguration ??
-                            TextMagnifier.adaptiveConfiguration,
+                            UnaTextMagnifier.adaptiveConfiguration,
                         smartDashesType: widget.smartDashesType,
                         smartQuotesType: widget.smartQuotesType,
                         enableSuggestions: widget.enableSuggestions,
@@ -1751,11 +1751,11 @@ class TextFieldState extends State<TextField>
 class _InputSelectionGestureDetectorBuilder
     extends TextSelectionGestureDetectorBuilder {
   _InputSelectionGestureDetectorBuilder({
-    required TextFieldState state,
+    required UnaTextFieldState state,
   }) : _state = state,
        super(delegate: state);
 
-  final TextFieldState _state;
+  final UnaTextFieldState _state;
 
   @override
   void onForcePressStart(ForcePressDetails details) {
@@ -1824,7 +1824,7 @@ class _AdornmentButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final colors = theme.colorScheme;
     const radius = BorderRadius.all(Radius.circular(9999));
     return HitSlop(
@@ -1864,7 +1864,7 @@ class _AdornmentButton extends StatelessWidget {
   }
 }
 
-/// The row under the text of a field with [TextField.showCounter]: the
+/// The row under the text of a field with [UnaTextField.showCounter]: the
 /// field's own `bottom` widget, then the character count at the end.
 class _CounterRow extends StatelessWidget {
   const _CounterRow({
@@ -1881,7 +1881,7 @@ class _CounterRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final l = UnaLocalizations.of(context);
     final resolved = padding.resolve(Directionality.of(context));
     final max = maxLength != null && maxLength! > 0 ? maxLength : null;

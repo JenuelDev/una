@@ -42,19 +42,19 @@ class _ButtonLoadingExampleState extends State<ButtonLoadingExample> {
       children: [
         // With no leading widget the spinner lies over the label, which
         // keeps its room: the button does not change size.
-        Button(
+        UnaButton(
           loading: _busy.contains('save'),
           onPressed: () => _run('save'),
           child: const Text('Save changes'),
         ),
         // With one, the spinner takes its place and the label stays.
-        Button.outline(
+        UnaButton.outline(
           loading: _busy.contains('export'),
           leading: const PhosphorIcon(PhosphorIconsRegular.downloadSimple),
           onPressed: () => _run('export'),
           child: const Text('Export'),
         ),
-        IconButton.outline(
+        UnaIconButton.outline(
           tooltip: 'Refresh',
           loading: _busy.contains('refresh'),
           onPressed: () => _run('refresh'),

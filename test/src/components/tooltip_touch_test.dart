@@ -16,19 +16,19 @@ void main() {
   testWidgets('the child of a tooltip sees the ambient theme itself', (
     tester,
   ) async {
-    late ThemeData outside;
-    late ThemeData inside;
+    late UnaThemeData outside;
+    late UnaThemeData inside;
     await tester.pumpWidget(
       UnaApp(
         home: Builder(
           builder: (context) {
-            outside = Theme.of(context);
+            outside = UnaTheme.of(context);
             return Center(
-              child: Tooltip(
+              child: UnaTooltip(
                 builder: (context) => const Text('Tip'),
                 child: Builder(
                   builder: (context) {
-                    inside = Theme.of(context);
+                    inside = UnaTheme.of(context);
                     return const Text('Trigger');
                   },
                 ),
@@ -39,12 +39,12 @@ void main() {
       ),
     );
     // Not a copy: a copy is a run of the theme factory per tooltip, and a
-    // `Theme` whose dependents compare every component theme.
+    // `UnaTheme` whose dependents compare every component theme.
     expect(inside, same(outside));
     expect(
       find.descendant(
-        of: find.byType(Tooltip),
-        matching: find.byType(Theme),
+        of: find.byType(UnaTooltip),
+        matching: find.byType(UnaTheme),
       ),
       findsNothing,
     );
@@ -55,7 +55,7 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         home: Center(
-          child: Tooltip(
+          child: UnaTooltip(
             builder: (context) => const Text('Tip'),
             // Nothing that listens for gestures.
             child: const Text('Trigger'),
@@ -82,9 +82,9 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         home: Center(
-          child: Tooltip(
+          child: UnaTooltip(
             builder: (context) => const Text('Tip'),
-            child: Button(
+            child: UnaButton(
               onPressed: () => pressed++,
               child: const Text('Go'),
             ),
@@ -104,9 +104,9 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         home: Center(
-          child: Tooltip(
+          child: UnaTooltip(
             builder: (context) => const Text('Tip'),
-            child: Button(
+            child: UnaButton(
               onPressed: () => pressed++,
               child: const Text('Go'),
             ),
@@ -130,7 +130,7 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         home: Center(
-          child: Tooltip(
+          child: UnaTooltip(
             // Long after the press would have counted.
             waitDuration: const Duration(seconds: 5),
             builder: (context) => const Text('Tip'),
@@ -158,7 +158,7 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         home: Center(
-          child: Tooltip(
+          child: UnaTooltip(
             longPressDuration: const Duration(milliseconds: 100),
             builder: (context) => const Text('Tip'),
             child: const Text('Trigger'),

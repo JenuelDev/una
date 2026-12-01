@@ -2,36 +2,36 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/icons/phosphor_font_anchor.dart';
 import 'package:una/src/theme/data.dart';
 
-/// Provides a [ThemeData] to its descendants.
+/// Provides a [UnaThemeData] to its descendants.
 ///
-/// `UnaApp` inserts one. Use [Theme.merge] to override part of the theme
+/// `UnaApp` inserts one. Use [UnaTheme.merge] to override part of the theme
 /// for a subtree.
-class Theme extends StatelessWidget {
+class UnaTheme extends StatelessWidget {
   /// Creates a widget that applies [data] to [child].
-  const Theme({
+  const UnaTheme({
     super.key,
     required this.data,
     required this.child,
   });
 
   /// The theme for descendant widgets.
-  final ThemeData data;
+  final UnaThemeData data;
 
   /// The widget below this widget in the tree.
   final Widget child;
 
-  /// Returns the nearest [ThemeData].
+  /// Returns the nearest [UnaThemeData].
   ///
-  /// Throws a [FlutterError] when there is no [Theme] ancestor. When
+  /// Throws a [FlutterError] when there is no [UnaTheme] ancestor. When
   /// [listen] is true, [context] rebuilds when the theme changes.
-  static ThemeData of(BuildContext context, {bool listen = true}) {
+  static UnaThemeData of(BuildContext context, {bool listen = true}) {
     final provider = maybeOf(context, listen: listen);
     if (provider == null) {
       throw FlutterError(
         '''
-        Theme.of() called with a context that does not contain a Theme.\n
-        No Theme ancestor could be found starting from the context that was passed to Theme.of(). 
-        This can happen because you do not have a UnaApp widget (which introduces a Theme), 
+        UnaTheme.of() called with a context that does not contain a UnaTheme.\n
+        No UnaTheme ancestor could be found starting from the context that was passed to UnaTheme.of(). 
+        This can happen because you do not have a UnaApp widget (which introduces a UnaTheme), 
         or it can happen if the context you use comes from a widget above this widget.\n
         The context used was: $context''',
       );
@@ -39,30 +39,30 @@ class Theme extends StatelessWidget {
     return provider;
   }
 
-  /// Creates a [ThemeData] that overrides the [ThemeData] in
+  /// Creates a [UnaThemeData] that overrides the [UnaThemeData] in
   /// scope at this point in the widget tree.
   ///
-  /// The given [data] is merged with the [data] from the default [Theme]
+  /// The given [data] is merged with the [data] from the default [UnaTheme]
   /// for the [BuildContext] where the widget is inserted.
   static Widget merge({
     Key? key,
-    ThemeData? data,
+    UnaThemeData? data,
     required Widget child,
   }) {
     return Builder(
       key: key,
       builder: (BuildContext context) {
-        final parent = Theme.of(context);
-        return Theme(data: parent.merge(data), child: child);
+        final parent = UnaTheme.of(context);
+        return UnaTheme(data: parent.merge(data), child: child);
       },
     );
   }
 
-  /// Returns the nearest [ThemeData], or null when there is no [Theme]
+  /// Returns the nearest [UnaThemeData], or null when there is no [UnaTheme]
   /// ancestor.
   ///
   /// When [listen] is true, [context] rebuilds when the theme changes.
-  static ThemeData? maybeOf(
+  static UnaThemeData? maybeOf(
     BuildContext context, {
     bool listen = true,
   }) {
@@ -90,7 +90,7 @@ class Theme extends StatelessWidget {
   }
 }
 
-/// The inherited widget that [Theme] inserts.
+/// The inherited widget that [UnaTheme] inserts.
 ///
 /// It lets [InheritedTheme.capture] carry the theme into routes and overlays.
 class UnaInheritedTheme extends InheritedTheme {
@@ -101,12 +101,12 @@ class UnaInheritedTheme extends InheritedTheme {
     required super.child,
   });
 
-  /// The [Theme] that inserted this widget.
-  final Theme theme;
+  /// The [UnaTheme] that inserted this widget.
+  final UnaTheme theme;
 
   @override
   Widget wrap(BuildContext context, Widget child) {
-    return Theme(data: theme.data, child: child);
+    return UnaTheme(data: theme.data, child: child);
   }
 
   @override
@@ -114,19 +114,19 @@ class UnaInheritedTheme extends InheritedTheme {
       theme.data != oldWidget.theme.data;
 }
 
-/// An interpolation between two [ThemeData]s.
+/// An interpolation between two [UnaThemeData]s.
 ///
-/// This class specializes the interpolation of [Tween<ThemeData>] to call
-/// the [ThemeData.lerp] method.
+/// This class specializes the interpolation of [Tween<UnaThemeData>] to call
+/// the [UnaThemeData.lerp] method.
 ///
 /// See [Tween] for a discussion on how to use interpolation objects.
-class ThemeDataTween extends Tween<ThemeData> {
-  /// Creates a [ThemeData] tween.
+class UnaThemeDataTween extends Tween<UnaThemeData> {
+  /// Creates a [UnaThemeData] tween.
   ///
   /// The [begin] and [end] properties must be non-null before the tween is
   /// first used, but the arguments can be null if the values are going to be
   /// filled in later.
-  ThemeDataTween({super.begin, super.end});
+  UnaThemeDataTween({super.begin, super.end});
 
   /// Whether [begin] and [end] are laid out for different form factors.
   bool get _changesFormFactor {
@@ -142,30 +142,30 @@ class ThemeDataTween extends Tween<ThemeData> {
   // new size, which is exactly the frame a desktop app bar overflows a
   // phone-width window on.
   @override
-  ThemeData transform(double t) {
+  UnaThemeData transform(double t) {
     if (_changesFormFactor) return end!;
     return super.transform(t);
   }
 
   @override
-  ThemeData lerp(double t) {
+  UnaThemeData lerp(double t) {
     // Two form factors are two layouts, not the ends of a range: 40-point
     // buttons on the way from 36 to 44 belong to neither. Interpolating would
     // also keep the old layout's metrics on screen for half the transition
     // while the window is already the new size, which is when things
     // overflow. So a change of form factor takes effect at once.
     if (_changesFormFactor) return end!;
-    return ThemeData.lerp(begin, end, t)!;
+    return UnaThemeData.lerp(begin, end, t)!;
   }
 }
 
-/// Animated version of [Theme] which automatically transitions the colors
+/// Animated version of [UnaTheme] which automatically transitions the colors
 /// etc, over a given duration whenever the given theme changes.
-class AnimatedTheme extends ImplicitlyAnimatedWidget {
+class UnaAnimatedTheme extends ImplicitlyAnimatedWidget {
   /// Creates an animated theme.
   ///
   /// By default, the theme transition uses a linear curve.
-  const AnimatedTheme({
+  const UnaAnimatedTheme({
     super.key,
     required this.data,
     required this.child,
@@ -175,17 +175,18 @@ class AnimatedTheme extends ImplicitlyAnimatedWidget {
   });
 
   /// Specifies the color and typography values for descendant widgets.
-  final ThemeData data;
+  final UnaThemeData data;
 
   /// The widget below this widget in the tree.
   final Widget child;
 
   @override
-  AnimatedWidgetBaseState<AnimatedTheme> createState() => _AnimatedThemeState();
+  AnimatedWidgetBaseState<UnaAnimatedTheme> createState() =>
+      _AnimatedThemeState();
 }
 
-class _AnimatedThemeState extends AnimatedWidgetBaseState<AnimatedTheme> {
-  ThemeDataTween? _data;
+class _AnimatedThemeState extends AnimatedWidgetBaseState<UnaAnimatedTheme> {
+  UnaThemeDataTween? _data;
 
   @override
   void forEachTween(TweenVisitor<dynamic> visitor) {
@@ -193,14 +194,15 @@ class _AnimatedThemeState extends AnimatedWidgetBaseState<AnimatedTheme> {
         visitor(
               _data,
               widget.data,
-              (dynamic value) => ThemeDataTween(begin: value as ThemeData),
+              (dynamic value) =>
+                  UnaThemeDataTween(begin: value as UnaThemeData),
             )!
-            as ThemeDataTween;
+            as UnaThemeDataTween;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Theme(
+    return UnaTheme(
       data: _data!.evaluate(animation),
       child: widget.child,
     );

@@ -21,16 +21,16 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      wrap(const TextField(placeholder: Text('Email'))),
+      wrap(const UnaTextField(placeholder: Text('Email'))),
     );
 
     expect(find.text('Email'), shown);
 
-    await tester.enterText(find.byType(TextField), 'a');
+    await tester.enterText(find.byType(UnaTextField), 'a');
     await tester.pump();
     expect(find.text('Email'), isNot(shown));
 
-    await tester.enterText(find.byType(TextField), '');
+    await tester.enterText(find.byType(UnaTextField), '');
     await tester.pump();
     expect(find.text('Email'), shown);
   });
@@ -40,7 +40,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       wrap(
-        const TextField(initialValue: 'hello', placeholder: Text('Email')),
+        const UnaTextField(initialValue: 'hello', placeholder: Text('Email')),
       ),
     );
 
@@ -53,7 +53,7 @@ void main() {
 
     await tester.pumpWidget(
       wrap(
-        TextField(controller: controller, placeholder: const Text('Email')),
+        UnaTextField(controller: controller, placeholder: const Text('Email')),
       ),
     );
     expect(find.text('Email'), shown);
@@ -74,12 +74,12 @@ void main() {
     addTearDown(second.dispose);
 
     await tester.pumpWidget(
-      wrap(TextField(controller: first, placeholder: const Text('Email'))),
+      wrap(UnaTextField(controller: first, placeholder: const Text('Email'))),
     );
     expect(find.text('Email'), isNot(shown));
 
     await tester.pumpWidget(
-      wrap(TextField(controller: second, placeholder: const Text('Email'))),
+      wrap(UnaTextField(controller: second, placeholder: const Text('Email'))),
     );
     expect(find.text('Email'), shown);
 
@@ -97,7 +97,7 @@ void main() {
 
     await tester.pumpWidget(
       wrap(
-        TextField(controller: controller, placeholder: const Text('Email')),
+        UnaTextField(controller: controller, placeholder: const Text('Email')),
       ),
     );
     expect(find.text('Email'), isNot(shown));

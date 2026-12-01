@@ -12,17 +12,17 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/shadow.dart';
 
-/// Drives a [Carousel] from outside: go to a page, step forward or back.
+/// Drives a [UnaCarousel] from outside: go to a page, step forward or back.
 ///
 /// It is also a [Listenable] that reports each change of [page], so
 /// something beside the carousel can follow it:
 ///
 /// ```dart
-/// final controller = CarouselController();
+/// final controller = UnaCarouselController();
 ///
 /// ListenableBuilder(
 ///   listenable: controller,
-///   builder: (context, _) => PageIndicator(
+///   builder: (context, _) => UnaPageIndicator(
 ///     count: controller.pageCount,
 ///     index: controller.page,
 ///     onSelected: controller.animateToPage,
@@ -31,7 +31,7 @@ import 'package:una/src/utils/shadow.dart';
 /// ```
 ///
 /// Dispose it with the state that created it.
-class CarouselController extends ChangeNotifier {
+class UnaCarouselController extends ChangeNotifier {
   _CarouselState? _state;
 
   /// The current page, or 0 before the carousel is built.
@@ -69,7 +69,7 @@ class CarouselController extends ChangeNotifier {
 /// row of cards, an onboarding flow.
 ///
 /// ```dart
-/// Carousel(
+/// UnaCarousel(
 ///   height: 220,
 ///   showIndicator: true,
 ///   borderRadius: theme.radii.xl,
@@ -100,9 +100,9 @@ class CarouselController extends ChangeNotifier {
 /// it too unless [height] or [aspectRatio] says how tall (or, for a
 /// vertical carousel, how wide) it is — one of the two is needed inside a
 /// scrolling column.
-class Carousel extends StatefulWidget {
+class UnaCarousel extends StatefulWidget {
   /// Creates a carousel of [children].
-  Carousel({
+  UnaCarousel({
     required List<Widget> children,
     this.controller,
     this.initialPage = 0,
@@ -128,7 +128,7 @@ class Carousel extends StatefulWidget {
        );
 
   /// Creates a carousel whose pages are built as they come into view.
-  const Carousel.builder({
+  const UnaCarousel.builder({
     required this.itemCount,
     required this.itemBuilder,
     this.controller,
@@ -159,7 +159,7 @@ class Carousel extends StatefulWidget {
   final IndexedWidgetBuilder itemBuilder;
 
   /// Drives the carousel from outside.
-  final CarouselController? controller;
+  final UnaCarouselController? controller;
 
   /// The page shown first.
   final int initialPage;
@@ -190,7 +190,7 @@ class Carousel extends StatefulWidget {
   /// carousel or the focus is in it; true shows them always.
   final bool? showArrows;
 
-  /// Whether the carousel lays a [PageIndicator] over its bottom edge.
+  /// Whether the carousel lays a [UnaPageIndicator] over its bottom edge.
   final bool showIndicator;
 
   /// Rounds and clips the carousel's corners.
@@ -208,10 +208,10 @@ class Carousel extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<Carousel> createState() => _CarouselState();
+  State<UnaCarousel> createState() => _CarouselState();
 }
 
-class _CarouselState extends State<Carousel> {
+class _CarouselState extends State<UnaCarousel> {
   /// Where an endless carousel starts counting, so that there is as far to
   /// go back as anyone will go.
   static const _loopBase = 10000;
@@ -259,7 +259,7 @@ class _CarouselState extends State<Carousel> {
   }
 
   @override
-  void didUpdateWidget(Carousel oldWidget) {
+  void didUpdateWidget(UnaCarousel oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(widget.controller, oldWidget.controller)) {
       oldWidget.controller?._detach(this);
@@ -463,7 +463,7 @@ class _CarouselState extends State<Carousel> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final carousel = theme.carouselTheme;
     final strings = UnaLocalizations.of(context).carousel;
     final count = widget.itemCount;
@@ -542,12 +542,12 @@ class _CarouselState extends State<Carousel> {
             top: horizontal ? null : 0,
             bottom: horizontal ? carousel.indicatorInset ?? 8 : 0,
             child: Center(
-              child: PageIndicator(
+              child: UnaPageIndicator(
                 count: count,
                 index: _page,
                 controller: _pages,
                 axis: widget.axis,
-                variant: PageIndicatorVariant.overlay,
+                variant: UnaPageIndicatorVariant.overlay,
                 // Read with the carousel, which already says the page.
                 semanticLabel: '',
               ),
@@ -632,7 +632,7 @@ class _ArrowSlot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final carousel = theme.carouselTheme;
     final motion = Motion.of(context);
     final inset = carousel.arrowInset ?? 8;
@@ -698,7 +698,7 @@ class _OverlayButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final carousel = theme.carouselTheme;
     return Pressable(
       onPressed: onPressed,

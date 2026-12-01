@@ -133,7 +133,7 @@ void main() {
             children: [a, Gap.lg(), b],
           ),
         ),
-        theme: ThemeData(layoutTheme: const LayoutTheme(gapLg: 30)),
+        theme: UnaThemeData(layoutTheme: const LayoutTheme(gapLg: 30)),
       );
       expect(distance(tester, Axis.vertical), 30);
     });
@@ -147,7 +147,7 @@ void main() {
             children: [a, Gap.lg(), b],
           ),
         ),
-        theme: ThemeData(spacing: const Spacing(step: 5)),
+        theme: UnaThemeData(spacing: const Spacing(step: 5)),
       );
       expect(distance(tester, Axis.vertical), 20);
     });
@@ -277,7 +277,7 @@ void main() {
     ) async {
       await expectBuildsInEveryLayout(
         tester,
-        (layout) => const PageContainer(
+        (layout) => const UnaPageContainer(
           child: UnaColumn(
             gap: GapSize.lg,
             crossAxisAlignment: CrossAxisAlignment.start,

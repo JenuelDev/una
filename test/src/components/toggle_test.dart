@@ -12,7 +12,7 @@ void main() {
       final changes = <bool>[];
       await tester.pumpWidget(
         wrap(
-          Toggle(
+          UnaToggle(
             value: false,
             onChanged: changes.add,
             child: const Text('Bold'),
@@ -20,7 +20,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byType(Toggle));
+      await tester.tap(find.byType(UnaToggle));
       await tester.pumpAndSettle();
       expect(changes, [true]);
     });
@@ -29,7 +29,7 @@ void main() {
       final changes = <bool>[];
       await tester.pumpWidget(
         wrap(
-          Toggle(
+          UnaToggle(
             value: false,
             enabled: false,
             onChanged: changes.add,
@@ -38,7 +38,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byType(Toggle), warnIfMissed: false);
+      await tester.tap(find.byType(UnaToggle), warnIfMissed: false);
       await tester.pumpAndSettle();
       expect(changes, isEmpty);
     });
@@ -46,7 +46,7 @@ void main() {
     testWidgets('outline uses the outline toggle theme', (tester) async {
       await tester.pumpWidget(
         wrap(
-          Toggle.outline(
+          UnaToggle.outline(
             value: false,
             onChanged: (_) {},
             child: const Text('Bold'),
@@ -54,8 +54,8 @@ void main() {
         ),
       );
 
-      final theme = Theme.of(
-        tester.element(find.byType(Toggle)),
+      final theme = UnaTheme.of(
+        tester.element(find.byType(UnaToggle)),
       );
       expect(theme.outlineToggleTheme.decoration?.border?.top?.width, 1);
       expect(theme.toggleTheme.decoration?.border?.top?.width, 0);
@@ -65,7 +65,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
         wrap(
-          Toggle(
+          UnaToggle(
             value: true,
             onChanged: (_) {},
             semanticLabel: 'Bold',
@@ -73,7 +73,7 @@ void main() {
           ),
         ),
       );
-      final node = tester.getSemantics(find.byType(Toggle));
+      final node = tester.getSemantics(find.byType(UnaToggle));
       // The explicit label replaces the child's text rather than merging.
       expect(node.label, 'Bold');
       expect(node.flagsCollection.isButton, isTrue);

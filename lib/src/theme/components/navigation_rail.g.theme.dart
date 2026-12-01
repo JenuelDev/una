@@ -9,12 +9,12 @@ part of 'navigation_rail.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$NavigationRailTheme {
+mixin _$UnaNavigationRailTheme {
   bool get canMerge => true;
 
-  static NavigationRailTheme? lerp(
-    NavigationRailTheme? a,
-    NavigationRailTheme? b,
+  static UnaNavigationRailTheme? lerp(
+    UnaNavigationRailTheme? a,
+    UnaNavigationRailTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$NavigationRailTheme {
       return t == 0.0 ? a : null;
     }
 
-    return NavigationRailTheme(
+    return UnaNavigationRailTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       width: lerpDouble$(a.width, b.width, t),
       extendedWidth: lerpDouble$(a.extendedWidth, b.extendedWidth, t),
@@ -81,7 +81,7 @@ mixin _$NavigationRailTheme {
     );
   }
 
-  NavigationRailTheme copyWith({
+  UnaNavigationRailTheme copyWith({
     LiquidGlassMode? liquidGlass,
     double? width,
     double? extendedWidth,
@@ -107,9 +107,9 @@ mixin _$NavigationRailTheme {
     Color? actionBackgroundColor,
     Color? actionForegroundColor,
   }) {
-    final _this = (this as NavigationRailTheme);
+    final _this = (this as UnaNavigationRailTheme);
 
-    return NavigationRailTheme(
+    return UnaNavigationRailTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       width: width ?? _this.width,
       extendedWidth: extendedWidth ?? _this.extendedWidth,
@@ -139,8 +139,8 @@ mixin _$NavigationRailTheme {
     );
   }
 
-  NavigationRailTheme merge(NavigationRailTheme? other) {
-    final _this = (this as NavigationRailTheme);
+  UnaNavigationRailTheme merge(UnaNavigationRailTheme? other) {
+    final _this = (this as UnaNavigationRailTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -190,8 +190,8 @@ mixin _$NavigationRailTheme {
       return false;
     }
 
-    final _this = (this as NavigationRailTheme);
-    final _other = (other as NavigationRailTheme);
+    final _this = (this as UnaNavigationRailTheme);
+    final _other = (other as UnaNavigationRailTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.width == _this.width &&
@@ -221,7 +221,7 @@ mixin _$NavigationRailTheme {
 
   @override
   int get hashCode {
-    final _this = (this as NavigationRailTheme);
+    final _this = (this as UnaNavigationRailTheme);
 
     return Object.hashAll([
       runtimeType,

@@ -12,8 +12,8 @@ class FloatingActionButtonSizesExample extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.lg,
       children: [
-        for (final size in FloatingActionButtonSize.values)
-          FloatingActionButton(
+        for (final size in UnaFloatingActionButtonSize.values)
+          UnaFloatingActionButton(
             icon: const PhosphorIcon(PhosphorIconsRegular.plus),
             semanticLabel: 'Add',
             size: size,

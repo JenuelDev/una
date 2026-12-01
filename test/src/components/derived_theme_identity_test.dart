@@ -5,16 +5,16 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-/// `ThemeData.copyWith` runs the theme factory again: every component theme
+/// `UnaThemeData.copyWith` runs the theme factory again: every component theme
 /// is derived anew. A widget that re-themes its subtree therefore derives
-/// that theme once per ambient theme, never once per build — and a `Theme`
+/// that theme once per ambient theme, never once per build — and a `UnaTheme`
 /// handed the identical data does not make its dependents compare fifty
 /// component themes to find out nothing changed.
 void main() {
-  /// The data of the nearest [Theme] above [finder].
-  ThemeData themeAbove(WidgetTester tester, Finder finder) => tester
-      .widget<Theme>(
-        find.ancestor(of: finder, matching: find.byType(Theme)).first,
+  /// The data of the nearest [UnaTheme] above [finder].
+  UnaThemeData themeAbove(WidgetTester tester, Finder finder) => tester
+      .widget<UnaTheme>(
+        find.ancestor(of: finder, matching: find.byType(UnaTheme)).first,
       )
       .data;
 
@@ -30,11 +30,14 @@ void main() {
           builds++;
           return Center(
             // A new widget each time, so the dialog itself is built again.
-            child: Dialog(
+            child: UnaDialog(
               title: Text('Build $builds'),
               actions: [
-                Button.outline(onPressed: () {}, child: const Text('Cancel')),
-                Button(onPressed: () {}, child: const Text('Save')),
+                UnaButton.outline(
+                  onPressed: () {},
+                  child: const Text('Cancel'),
+                ),
+                UnaButton(onPressed: () {}, child: const Text('Save')),
               ],
             ),
           );
@@ -42,18 +45,18 @@ void main() {
       ),
       formFactor: FormFactor.mobile,
     );
-    final ambient = Theme.of(tester.element(find.byType(Dialog)));
+    final ambient = UnaTheme.of(tester.element(find.byType(UnaDialog)));
     final first = themeAbove(tester, find.text('Save'));
     // It is the re-themed subtree: below the `sm` breakpoint the actions
     // are stacked and each is as wide as the dialog's content.
     expect(first, isNot(same(ambient)));
     expect(first.primaryButtonTheme.expands, isTrue);
     expect(
-      tester.getSize(find.byType(Button).first).width,
-      tester.getSize(find.byType(Button).last).width,
+      tester.getSize(find.byType(UnaButton).first).width,
+      tester.getSize(find.byType(UnaButton).last).width,
     );
     expect(
-      tester.getSize(find.byType(Button).first).width,
+      tester.getSize(find.byType(UnaButton).first).width,
       greaterThan(250),
     );
 
@@ -73,13 +76,13 @@ void main() {
     await pumpUna(
       tester,
       Center(
-        child: Dialog(
+        child: UnaDialog(
           title: const Text('Title'),
-          actions: [Button(onPressed: () {}, child: const Text('Save'))],
+          actions: [UnaButton(onPressed: () {}, child: const Text('Save'))],
         ),
       ),
       formFactor: FormFactor.mobile,
-      theme: ThemeData(radius: const BorderRadius.all(Radius.circular(2))),
+      theme: UnaThemeData(radius: const BorderRadius.all(Radius.circular(2))),
     );
     final other = themeAbove(tester, find.text('Save'));
     expect(other, isNot(same(first)));
@@ -93,15 +96,15 @@ void main() {
     await pumpUna(
       tester,
       Center(
-        child: Dialog(
+        child: UnaDialog(
           title: const Text('Title'),
-          actions: [Button(onPressed: () {}, child: const Text('Save'))],
+          actions: [UnaButton(onPressed: () {}, child: const Text('Save'))],
         ),
       ),
     );
     expect(
       themeAbove(tester, find.text('Save')),
-      same(Theme.of(tester.element(find.byType(Dialog)))),
+      same(UnaTheme.of(tester.element(find.byType(UnaDialog)))),
     );
   });
 
@@ -117,11 +120,11 @@ void main() {
             child: UnaRow(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Tooltip(
+                UnaTooltip(
                   builder: (context) => const Text('first tip'),
                   child: const Text('first'),
                 ),
-                Tooltip(
+                UnaTooltip(
                   builder: (context) => const Text('second tip'),
                   child: const Text('second'),
                 ),
@@ -135,7 +138,7 @@ void main() {
     await gesture.addPointer(location: const Offset(1, 1));
     addTearDown(gesture.removePointer);
 
-    Future<ThemeData> show(String trigger) async {
+    Future<UnaThemeData> show(String trigger) async {
       await gesture.moveTo(tester.getCenter(find.text(trigger)));
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));
@@ -169,11 +172,11 @@ void main() {
       formFactor: FormFactor.desktop,
       home: Text(label, textDirection: TextDirection.ltr),
     );
-    // What the app hands its `CrossFadeTheme`: the `Theme` below it does
+    // What the app hands its `UnaCrossFadeTheme`: the `UnaTheme` below it does
     // not notify for an equal theme, so what a dependant reads says nothing
     // about what each build cost.
-    ThemeData handed() =>
-        tester.widget<CrossFadeTheme>(find.byType(CrossFadeTheme)).data;
+    UnaThemeData handed() =>
+        tester.widget<UnaCrossFadeTheme>(find.byType(UnaCrossFadeTheme)).data;
     await tester.pumpWidget(app('one'));
     final first = handed();
     await tester.pumpWidget(app('two'));

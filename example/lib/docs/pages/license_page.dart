@@ -13,10 +13,10 @@ final licensePageDoc = ComponentDoc(
       id: 'license_page_basic',
       title: 'Default',
       description:
-          '`showLicensePage` pushes the page on the nearest navigator '
+          '`showUnaLicensePage` pushes the page on the nearest navigator '
           '(`useRootNavigator` for the root one). The app\'s name, version, '
           'icon and legalese show above the list, each only when given; the '
-          'name falls back to the app\'s title. `LicensePage` is the page '
+          'name falls back to the app\'s title. `UnaLicensePage` is the page '
           'itself, for a destination of your own.',
 
       builder: (_) => const LicensePageBasicExample(),

@@ -9,12 +9,12 @@ part of 'breadcrumb.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$BreadcrumbTheme {
+mixin _$UnaBreadcrumbTheme {
   bool get canMerge => true;
 
-  static BreadcrumbTheme? lerp(
-    BreadcrumbTheme? a,
-    BreadcrumbTheme? b,
+  static UnaBreadcrumbTheme? lerp(
+    UnaBreadcrumbTheme? a,
+    UnaBreadcrumbTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$BreadcrumbTheme {
       return t == 0.0 ? a : null;
     }
 
-    return BreadcrumbTheme(
+    return UnaBreadcrumbTheme(
       separator: t < 0.5 ? a.separator : b.separator,
       ellipsis: t < 0.5 ? a.ellipsis : b.ellipsis,
       separatorSize: lerpDouble$(a.separatorSize, b.separatorSize, t),
@@ -81,7 +81,7 @@ mixin _$BreadcrumbTheme {
     );
   }
 
-  BreadcrumbTheme copyWith({
+  UnaBreadcrumbTheme copyWith({
     Widget? separator,
     Widget? ellipsis,
     double? separatorSize,
@@ -103,9 +103,9 @@ mixin _$BreadcrumbTheme {
     Color? lastItemTextColor,
     bool? showDropdownArrow,
   }) {
-    final _this = (this as BreadcrumbTheme);
+    final _this = (this as UnaBreadcrumbTheme);
 
-    return BreadcrumbTheme(
+    return UnaBreadcrumbTheme(
       separator: separator ?? _this.separator,
       ellipsis: ellipsis ?? _this.ellipsis,
       separatorSize: separatorSize ?? _this.separatorSize,
@@ -130,8 +130,8 @@ mixin _$BreadcrumbTheme {
     );
   }
 
-  BreadcrumbTheme merge(BreadcrumbTheme? other) {
-    final _this = (this as BreadcrumbTheme);
+  UnaBreadcrumbTheme merge(UnaBreadcrumbTheme? other) {
+    final _this = (this as UnaBreadcrumbTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -181,8 +181,8 @@ mixin _$BreadcrumbTheme {
       return false;
     }
 
-    final _this = (this as BreadcrumbTheme);
-    final _other = (other as BreadcrumbTheme);
+    final _this = (this as UnaBreadcrumbTheme);
+    final _other = (other as UnaBreadcrumbTheme);
 
     return _other.separator == _this.separator &&
         _other.ellipsis == _this.ellipsis &&
@@ -209,7 +209,7 @@ mixin _$BreadcrumbTheme {
 
   @override
   int get hashCode {
-    final _this = (this as BreadcrumbTheme);
+    final _this = (this as UnaBreadcrumbTheme);
 
     return Object.hashAll([
       runtimeType,

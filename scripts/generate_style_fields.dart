@@ -149,7 +149,7 @@ String? _kindOf(String type, String name) {
     'double' => 'number',
     'bool' => 'toggle',
     'RadiusToken' => 'radius',
-    'SurfaceFill' => 'fill',
+    'UnaSurfaceFill' => 'fill',
     'List<BoxShadow>' => 'shadow',
     'TextRole' => 'textRole',
     'Motion' => 'motion',

@@ -6,15 +6,15 @@ class BreadcrumbEllipsisExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Breadcrumb(
+    return UnaBreadcrumb(
       children: [
-        BreadcrumbLink(
+        UnaBreadcrumbLink(
           onPressed: () {},
           child: const Text('Home'),
         ),
         // Collapses the middle of a deep hierarchy.
-        const BreadcrumbEllipsis(),
-        BreadcrumbLink(
+        const UnaBreadcrumbEllipsis(),
+        UnaBreadcrumbLink(
           onPressed: () {},
           child: const Text('Components'),
         ),

@@ -21,15 +21,15 @@ class _BoardManyExampleState extends State<BoardManyExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       height: 440,
-      child: Board<int>(
+      child: UnaBoard<int>(
         columns: [
           for (final MapEntry(key: name, value: cards) in columns.entries)
-            BoardColumn(id: name, label: name, items: cards),
+            UnaBoardColumn(id: name, label: name, items: cards),
         ],
-        itemBuilder: (context, number, details) => Card(
+        itemBuilder: (context, number, details) => UnaCard(
           child: Row(
             spacing: 8,
             children: [

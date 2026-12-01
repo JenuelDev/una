@@ -7,7 +7,7 @@ final otpFieldDoc = ComponentDoc(
   slug: 'otp_field',
   title: 'OTP Field',
   description:
-      'An `OtpField` takes a one-time password a character per slot. A '
+      'A `UnaOtpField` takes a one-time password a character per slot. A '
       'pasted code, or one the platform offers from a text message, is spread '
       'over the slots. Like the other fields it takes `value` and '
       '`onChanged`, or `initialValue` to hold its own state; the value has '

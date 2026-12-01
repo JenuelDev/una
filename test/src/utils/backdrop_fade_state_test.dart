@@ -25,13 +25,13 @@ void main() {
               formFactor: formFactor,
               home: Builder(
                 builder: (context) => Center(
-                  child: Button(
-                    onPressed: () => showDialog<void>(
+                  child: UnaButton(
+                    onPressed: () => showUnaDialog<void>(
                       context: context,
                       // Glass either way: a frosted dialog is glass when
                       // its style has a filter, as the search palette's does.
-                      builder: (context) => Dialog(
-                        style: DialogTheme(
+                      builder: (context) => UnaDialog(
+                        style: UnaDialogTheme(
                           filter: ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8),
                         ),
                         child: const _Probe(),
@@ -66,13 +66,13 @@ void main() {
       debugDefaultTargetPlatformOverride = platform;
       try {
         _Probe.created = 0;
-        final controller = PopoverController();
+        final controller = UnaPopoverController();
         addTearDown(controller.dispose);
         await tester.pumpWidget(
           UnaApp(
             formFactor: FormFactor.desktop,
             home: Center(
-              child: Popover(
+              child: UnaPopover(
                 controller: controller,
                 builder: (context) => const _Probe(),
                 child: const SizedBox(width: 40, height: 20),

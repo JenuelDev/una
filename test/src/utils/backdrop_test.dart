@@ -9,7 +9,7 @@ import '../../una_harness.dart';
 
 /// A backdrop filter is a compositing layer, so the rule these lock is that
 /// nothing pays for one unless it lets the backdrop through: `Backdrop`
-/// builds none without a blur or a saturation, and `Card` builds one only
+/// builds none without a blur or a saturation, and `UnaCard` builds one only
 /// while its fill is translucent.
 void main() {
   const marker = SizedBox(key: Key('child'), width: 40, height: 40);
@@ -211,14 +211,14 @@ void main() {
       // backdrop filter per card is paid on every frame.
       for (final brightness in Brightness.values) {
         for (final formFactor in FormFactor.values) {
-          final theme = ThemeData(brightness: brightness);
+          final theme = UnaThemeData(brightness: brightness);
           await pumpUna(
             tester,
-            const Center(child: Card(child: Text('Hi'))),
+            const Center(child: UnaCard(child: Text('Hi'))),
             theme: theme,
             formFactor: formFactor,
           );
-          final seen = themeOf(tester, find.byType(Card));
+          final seen = themeOf(tester, find.byType(UnaCard));
           expect(seen.formFactor, formFactor);
           expect(seen.cardTheme.backgroundColor!.a, lessThan(1));
           expect(seen.cardTheme.blur, 0);
@@ -236,14 +236,14 @@ void main() {
       tester,
     ) async {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness, style: glassCards);
+        final theme = UnaThemeData(brightness: brightness, style: glassCards);
         await pumpUna(
           tester,
-          const Center(child: Card(child: Text('Hi'))),
+          const Center(child: UnaCard(child: Text('Hi'))),
           theme: theme,
         );
 
-        final card = find.byType(Card);
+        final card = find.byType(UnaCard);
         expect(theme.cardTheme.backgroundColor!.a, lessThan(1));
         expect(theme.cardTheme.blur, 24);
         expect(theme.cardTheme.saturation, 1.6);
@@ -263,20 +263,20 @@ void main() {
 
     testWidgets('the nova card is opaque, so it does not', (tester) async {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(
+        final theme = UnaThemeData(
           style: StyleTokens.crisp,
           brightness: brightness,
         );
         await pumpUna(
           tester,
-          const Center(child: Card(child: Text('Hi'))),
+          const Center(child: UnaCard(child: Text('Hi'))),
           theme: theme,
         );
 
         expect(theme.cardTheme.blur, 0);
         expect(theme.cardTheme.backgroundColor, theme.colorScheme.card);
         expect(
-          filterIn(find.byType(Card)),
+          filterIn(find.byType(UnaCard)),
           findsNothing,
           reason: '$brightness',
         );
@@ -291,8 +291,8 @@ void main() {
       ]) {
         await pumpUna(
           tester,
-          const Center(child: Card(child: Text('Hi'))),
-          theme: ThemeData(
+          const Center(child: UnaCard(child: Text('Hi'))),
+          theme: UnaThemeData(
             style: style,
             colorScheme: const GraphiteColorScheme.light(),
           ),
@@ -308,37 +308,37 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Card(
-            style: CardTheme(backgroundColor: Color(0xff336699)),
+          child: UnaCard(
+            style: UnaCardTheme(backgroundColor: Color(0xff336699)),
             child: Text('Hi'),
           ),
         ),
-        theme: ThemeData(style: glassCards),
+        theme: UnaThemeData(style: glassCards),
       );
-      expect(filterIn(find.byType(Card)), findsNothing);
+      expect(filterIn(find.byType(UnaCard)), findsNothing);
     });
 
     testWidgets('a theme with the blur turned off does not blur a '
         'translucent card', (tester) async {
       await pumpUna(
         tester,
-        const Center(child: Card(child: Text('Hi'))),
-        theme: ThemeData(
+        const Center(child: UnaCard(child: Text('Hi'))),
+        theme: UnaThemeData(
           style: glassCards,
-          cardTheme: const CardTheme(blur: 0),
+          cardTheme: const UnaCardTheme(blur: 0),
         ),
       );
-      expect(filterIn(find.byType(Card)), findsNothing);
+      expect(filterIn(find.byType(UnaCard)), findsNothing);
     });
 
     testWidgets('the card theme alone can turn the blur on', (tester) async {
       await pumpUna(
         tester,
-        const Center(child: Card(child: Text('Hi'))),
-        theme: ThemeData(cardTheme: const CardTheme(blur: 12)),
+        const Center(child: UnaCard(child: Text('Hi'))),
+        theme: UnaThemeData(cardTheme: const UnaCardTheme(blur: 12)),
       );
-      expect(themeOf(tester, find.byType(Card)).cardTheme.blur, 12);
-      expect(filterIn(find.byType(Card)), findsOneWidget);
+      expect(themeOf(tester, find.byType(UnaCard)).cardTheme.blur, 12);
+      expect(filterIn(find.byType(UnaCard)), findsOneWidget);
     });
 
     testWidgets('the blurred card keeps its shadow, outside the clip', (
@@ -346,11 +346,11 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        const Center(child: Card(child: Text('Hi'))),
-        theme: ThemeData(style: glassCards),
+        const Center(child: UnaCard(child: Text('Hi'))),
+        theme: UnaThemeData(style: glassCards),
       );
-      final theme = themeOf(tester, find.byType(Card));
-      final card = find.byType(Card);
+      final theme = themeOf(tester, find.byType(UnaCard));
+      final card = find.byType(UnaCard);
 
       // A clip would cut an outward shadow off, so the shadow is carried by
       // a box around the filter rather than by the clipped surface.
@@ -364,7 +364,7 @@ void main() {
       );
       var insideClip = false;
       shadowElement.visitAncestorElements((ancestor) {
-        if (ancestor.widget is Card) return false;
+        if (ancestor.widget is UnaCard) return false;
         if (ancestor.widget is ClipRRect) insideClip = true;
         return true;
       });
@@ -384,13 +384,13 @@ void main() {
     });
 
     testWidgets('blurred or not, a card is the same size', (tester) async {
-      Future<Size> sizeWith(ThemeData theme) async {
+      Future<Size> sizeWith(UnaThemeData theme) async {
         await pumpUna(
           tester,
           const Center(
             child: SizedBox(
               width: 300,
-              child: Card(
+              child: UnaCard(
                 title: Text('Title'),
                 description: Text('Description'),
                 child: Text('Hi'),
@@ -399,12 +399,12 @@ void main() {
           ),
           theme: theme,
         );
-        return tester.getSize(find.byType(Card));
+        return tester.getSize(find.byType(UnaCard));
       }
 
-      final blurred = await sizeWith(ThemeData());
+      final blurred = await sizeWith(UnaThemeData());
       final flat = await sizeWith(
-        ThemeData(cardTheme: const CardTheme(blur: 0)),
+        UnaThemeData(cardTheme: const UnaCardTheme(blur: 0)),
       );
       expect(blurred, flat);
     });

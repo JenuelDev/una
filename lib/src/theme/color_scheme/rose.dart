@@ -11,7 +11,7 @@ import 'package:una/src/theme/color_scheme/base.dart';
 /// fills, borders and muted surfaces are translucent washes of the
 /// foreground, so they sit correctly on glass.
 @immutable
-class RoseColorScheme extends ColorScheme {
+class RoseColorScheme extends UnaColorScheme {
   /// Creates a scheme from explicit colours.
   const RoseColorScheme({
     required super.background,

@@ -13,8 +13,8 @@ import '../../una_harness.dart';
 
 // What a top bar stands on: the three kinds (a title, only buttons, a
 // surface of the app's own) against the two settings (Liquid Glass, and
-// whether the bar is translucent), on `AppBar` and `SliverAppBar`, at rest
-// and scrolled.
+// whether the bar is translucent), on `UnaAppBar` and `UnaSliverAppBar`, at
+// rest and scrolled.
 
 const _page = Color(0xffffffff);
 const _dark = Color(0xff000000);
@@ -61,7 +61,7 @@ void main() {
   Future<void> pumpHome(
     WidgetTester tester,
     Widget home, {
-    ThemeData? theme,
+    UnaThemeData? theme,
     EdgeInsets padding = EdgeInsets.zero,
     FormFactor formFactor = FormFactor.mobile,
   }) async {
@@ -109,15 +109,15 @@ void main() {
   }
 
   final actions = [
-    IconButton(
+    UnaIconButton(
       icon: const Icon(PhosphorIconsRegular.bell),
       onPressed: () {},
     ),
   ];
 
   /// A white page whose content, a black slab, starts under the bar.
-  Widget screen(AppBar bar) => sampler.wrap(
-    Scaffold(
+  Widget screen(UnaAppBar bar) => sampler.wrap(
+    UnaScaffold(
       backgroundColor: _page,
       appBar: bar,
       body: ListView(
@@ -131,7 +131,7 @@ void main() {
   );
 
   Widget sliverScreen(Widget bar) => sampler.wrap(
-    Scaffold(
+    UnaScaffold(
       backgroundColor: _page,
       body: CustomScrollView(
         controller: controller,
@@ -148,16 +148,16 @@ void main() {
     ),
   );
 
-  ThemeData themed({
+  UnaThemeData themed({
     required bool glass,
     Brightness brightness = Brightness.light,
     bool? translucent,
-  }) => ThemeData(
+  }) => UnaThemeData(
     brightness: brightness,
     liquidGlass: LiquidGlassTheme(
       mode: glass ? LiquidGlassMode.always : LiquidGlassMode.never,
     ),
-    appBarTheme: AppBarTheme(translucent: translucent),
+    appBarTheme: UnaAppBarTheme(translucent: translucent),
   );
 
   /// What a panel is in each cell: its fill, blur and hairline.
@@ -170,7 +170,7 @@ void main() {
     required bool translucent,
     required String reason,
   }) {
-    final theme = themeOf(tester, find.byType(Scaffold));
+    final theme = themeOf(tester, find.byType(UnaScaffold));
     final themeFill = theme.appBarTheme.backgroundColor!;
     if (!translucent) {
       // The bar colour, opaque: not the style's bar opacity.
@@ -200,7 +200,7 @@ void main() {
     );
   }
 
-  group('AppBar', () {
+  group('UnaAppBar', () {
     testWidgets('with or without a title, on Liquid Glass or not, '
         'translucent or not, light and dark: what the bar stands on, at '
         'rest and scrolled', (tester) async {
@@ -215,7 +215,7 @@ void main() {
                 await pumpHome(
                   tester,
                   screen(
-                    AppBar(
+                    UnaAppBar(
                       title: titled ? const Text('Trips') : null,
                       actions: actions,
                       translucent: translucent,
@@ -223,7 +223,7 @@ void main() {
                   ),
                   theme: themed(glass: glass, brightness: brightness),
                 );
-                final bar = find.byType(AppBar);
+                final bar = find.byType(UnaAppBar);
                 Finder inBar(Type type) =>
                     find.descendant(of: bar, matching: find.byType(type));
 
@@ -309,13 +309,13 @@ void main() {
       }) async {
         await pumpHome(
           tester,
-          screen(AppBar(title: const Text('Trips'), translucent: own)),
-          theme: ThemeData(
+          screen(UnaAppBar(title: const Text('Trips'), translucent: own)),
+          theme: UnaThemeData(
             style: style,
             liquidGlass: LiquidGlassTheme(
               mode: glass ? LiquidGlassMode.always : LiquidGlassMode.never,
             ),
-            appBarTheme: AppBarTheme(translucent: theme),
+            appBarTheme: UnaAppBarTheme(translucent: theme),
           ),
         );
         final spec = tester.widget<AppBarPanel>(find.byType(AppBarPanel)).spec;
@@ -368,20 +368,20 @@ void main() {
             await pumpHome(
               tester,
               screen(
-                AppBar(
+                UnaAppBar(
                   title: const Text('Trips'),
                   surfaceBehavior: fromTheme
                       ? null
-                      : AppBarSurfaceBehavior.whenScrolled,
+                      : UnaAppBarSurfaceBehavior.whenScrolled,
                 ),
               ),
-              theme: ThemeData(
+              theme: UnaThemeData(
                 liquidGlass: LiquidGlassTheme(
                   mode: glass ? LiquidGlassMode.always : LiquidGlassMode.never,
                 ),
-                appBarTheme: AppBarTheme(
+                appBarTheme: UnaAppBarTheme(
                   surfaceBehavior: fromTheme
-                      ? AppBarSurfaceBehavior.whenScrolled
+                      ? UnaAppBarSurfaceBehavior.whenScrolled
                       : null,
                 ),
               ),
@@ -430,7 +430,7 @@ void main() {
           await pumpHome(
             tester,
             screen(
-              AppBar(
+              UnaAppBar(
                 actions: actions,
                 bottom: bottom
                     ? const SizedBox(key: Key('row'), height: 48)
@@ -438,9 +438,9 @@ void main() {
               ),
             ),
             // The theme's answer (always) is for a panel.
-            theme: ThemeData(
-              appBarTheme: const AppBarTheme(
-                surfaceBehavior: AppBarSurfaceBehavior.always,
+            theme: UnaThemeData(
+              appBarTheme: const UnaAppBarTheme(
+                surfaceBehavior: UnaAppBarSurfaceBehavior.always,
               ),
             ),
           );
@@ -453,7 +453,7 @@ void main() {
           controller.jumpTo(120);
           await settle(tester);
           expect(visibility.value, 1);
-          final box = tester.getRect(find.byType(AppBar));
+          final box = tester.getRect(find.byType(UnaAppBar));
           expect(tester.getRect(find.byType(LiquidGlassScrollEdge)), box);
           final blur = tester.getRect(find.byType(ScrollEdgeBlur));
           expect(blur.top, box.top);
@@ -465,9 +465,9 @@ void main() {
         await pumpHome(
           tester,
           screen(
-            AppBar(
+            UnaAppBar(
               actions: actions,
-              surfaceBehavior: AppBarSurfaceBehavior.always,
+              surfaceBehavior: UnaAppBarSurfaceBehavior.always,
             ),
           ),
         );
@@ -488,18 +488,18 @@ void main() {
           // Asked above the scaffold, whose body is told of the bar.
           Builder(
             builder: (context) {
-              asked = AppBar.heightOf(context);
-              return Scaffold(
-                appBar: AppBar(title: const Text('Trips'), actions: actions),
+              asked = UnaAppBar.heightOf(context);
+              return UnaScaffold(
+                appBar: UnaAppBar(title: const Text('Trips'), actions: actions),
                 body: const SizedBox.expand(),
               );
             },
           ),
           padding: const EdgeInsets.only(top: 59),
         );
-        final theme = themeOf(tester, find.byType(Scaffold));
+        final theme = themeOf(tester, find.byType(UnaScaffold));
         final gap = theme.layoutTheme.gap(GapSize.sm);
-        final bar = tester.getRect(find.byType(AppBar));
+        final bar = tester.getRect(find.byType(UnaAppBar));
         expect(bar.height, 59 + theme.appBarTheme.height! + gap + 1);
         expect(asked, bar.height);
         final capsule = tester.getRect(find.byType(LiquidGlassBarGroup));
@@ -508,24 +508,24 @@ void main() {
     });
   });
 
-  group('AppBar.surfaceBuilder', () {
+  group('UnaAppBar.surfaceBuilder', () {
     testWidgets("replaces the bar's own surface on every material: the "
         "app's widget behind the title and the buttons, filling the bar, "
         'taking no touches, told the bar and the scroll; nothing where it '
         'builds nothing', (tester) async {
       await onIos(() async {
         for (final glass in [true, false]) {
-          final states = <AppBarSurfaceState>[];
+          final states = <UnaAppBarSurfaceState>[];
           var taps = 0;
-          Widget home(AppBarSurfaceBuilder builder) => sampler.wrap(
-            Scaffold(
+          Widget home(UnaAppBarSurfaceBuilder builder) => sampler.wrap(
+            UnaScaffold(
               backgroundColor: _page,
-              appBar: AppBar(
+              appBar: UnaAppBar(
                 title: const Text('Trips'),
                 actions: actions,
                 // Neither says anything about a surface of the app's own.
                 translucent: false,
-                surfaceBehavior: AppBarSurfaceBehavior.whenScrolled,
+                surfaceBehavior: UnaAppBarSurfaceBehavior.whenScrolled,
                 surfaceBuilder: builder,
               ),
               body: GestureDetector(
@@ -554,7 +554,7 @@ void main() {
             theme: themed(glass: glass),
             padding: const EdgeInsets.only(top: 40),
           );
-          final bar = find.byType(AppBar);
+          final bar = find.byType(UnaAppBar);
           final box = tester.getRect(bar);
           expect(find.byType(AppBarPanel), findsNothing);
           expect(find.byType(LiquidGlassScrollEdge), findsNothing);
@@ -619,8 +619,8 @@ void main() {
       Size? size;
       await pumpHome(
         tester,
-        Scaffold(
-          appBar: AppBar(
+        UnaScaffold(
+          appBar: UnaAppBar(
             title: const Text('Trips'),
             surfaceBuilder: (context, state) {
               size = state.size;
@@ -631,7 +631,7 @@ void main() {
           body: const SizedBox.expand(),
         ),
       );
-      final bar = tester.getRect(find.byType(AppBar));
+      final bar = tester.getRect(find.byType(UnaAppBar));
       final banner = tester.getRect(find.byKey(const Key('banner')));
       expect(banner.top, bar.bottom);
       expect(
@@ -642,9 +642,9 @@ void main() {
     });
   });
 
-  group('SliverAppBar', () {
+  group('UnaSliverAppBar', () {
     testWidgets('with or without a title, on Liquid Glass or not, '
-        'translucent or not: what the plain bar stands on, as an AppBar', (
+        'translucent or not: what the plain bar stands on, as a UnaAppBar', (
       tester,
     ) async {
       await onIos(() async {
@@ -656,7 +656,7 @@ void main() {
               await pumpHome(
                 tester,
                 sliverScreen(
-                  SliverAppBar(
+                  UnaSliverAppBar(
                     title: titled ? const Text('Trips') : null,
                     actions: actions,
                     translucent: translucent,
@@ -664,7 +664,7 @@ void main() {
                 ),
                 theme: themed(glass: glass),
               );
-              final bar = find.byType(SliverAppBar);
+              final bar = find.byType(UnaSliverAppBar);
               Finder inBar(Type type) =>
                   find.descendant(of: bar, matching: find.byType(type));
               expect(
@@ -698,9 +698,9 @@ void main() {
                 final bare = !glass && !titled;
                 expect(
                   BarButtonScope.maybeOf(
-                    tester.element(inBar(IconButton)),
+                    tester.element(inBar(UnaIconButton)),
                   )!.variant,
-                  bare ? ButtonVariant.outline : ButtonVariant.ghost,
+                  bare ? UnaButtonVariant.outline : UnaButtonVariant.ghost,
                   reason: reason,
                 );
                 if (bare) {
@@ -728,9 +728,9 @@ void main() {
                   // Discs still, on the bar's surface.
                   expect(
                     BarButtonScope.maybeOf(
-                      tester.element(inBar(IconButton)),
+                      tester.element(inBar(UnaIconButton)),
                     )!.variant,
-                    ButtonVariant.outline,
+                    UnaButtonVariant.outline,
                     reason: reason,
                   );
                   await scrollTo(tester, 0);
@@ -776,10 +776,10 @@ void main() {
         await pumpHome(
           tester,
           sliverScreen(
-            SliverAppBar(
+            UnaSliverAppBar(
               actions: actions,
               translucent: translucent,
-              surfaceBehavior: AppBarSurfaceBehavior.always,
+              surfaceBehavior: UnaAppBarSurfaceBehavior.always,
             ),
           ),
         );
@@ -788,21 +788,23 @@ void main() {
           BarButtonScope.maybeOf(
             tester.element(
               find.descendant(
-                of: find.byType(SliverAppBar),
-                matching: find.byType(IconButton),
+                of: find.byType(UnaSliverAppBar),
+                matching: find.byType(UnaIconButton),
               ),
             ),
           )!.variant,
-          ButtonVariant.ghost,
+          UnaButtonVariant.ghost,
         );
         await tester.pumpWidget(const SizedBox.shrink());
       }
       // A theme that says always does not put the header back…
-      const always = AppBarTheme(surfaceBehavior: AppBarSurfaceBehavior.always);
+      const always = UnaAppBarTheme(
+        surfaceBehavior: UnaAppBarSurfaceBehavior.always,
+      );
       await pumpHome(
         tester,
-        sliverScreen(SliverAppBar(actions: actions)),
-        theme: ThemeData(appBarTheme: always),
+        sliverScreen(UnaSliverAppBar(actions: actions)),
+        theme: UnaThemeData(appBarTheme: always),
       );
       expect(_fillOf(tester)!.visibility!.value, 0);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -810,7 +812,7 @@ void main() {
       await pumpHome(
         tester,
         sliverScreen(
-          SliverAppBar(middle: const Text('Search'), actions: actions),
+          UnaSliverAppBar(middle: const Text('Search'), actions: actions),
         ),
       );
       expect(_fillOf(tester)!.visibility, isNull);
@@ -831,7 +833,7 @@ void main() {
               await pumpHome(
                 tester,
                 sliverScreen(
-                  SliverAppBar.large(
+                  UnaSliverAppBar.large(
                     title: const Text('Trips'),
                     actions: actions,
                     translucent: translucent,
@@ -843,7 +845,7 @@ void main() {
                 ),
                 theme: themed(glass: glass),
               );
-              final bar = find.byType(SliverAppBar);
+              final bar = find.byType(UnaSliverAppBar);
               Finder inBar(Type type) =>
                   find.descendant(of: bar, matching: find.byType(type));
               expect(
@@ -936,7 +938,7 @@ void main() {
       await pumpHome(
         tester,
         sliverScreen(
-          const SliverAppBar.large(
+          const UnaSliverAppBar.large(
             title: Text('Trips'),
             subtitle: Text('8 coming up', style: TextStyle(color: white)),
             largeTitleStyle: TextStyle(color: white),
@@ -944,7 +946,7 @@ void main() {
           ),
         ),
       );
-      final theme = themeOf(tester, find.byType(Scaffold));
+      final theme = themeOf(tester, find.byType(UnaScaffold));
       TextStyle styleOf(Finder text) =>
           DefaultTextStyle.of(tester.element(text)).style;
       final large = styleOf(find.text('Trips').first);
@@ -968,7 +970,7 @@ void main() {
           await pumpHome(
             tester,
             sampler.wrap(
-              Scaffold(
+              UnaScaffold(
                 backgroundColor: _page,
                 body: CustomScrollView(
                   controller: controller,
@@ -976,7 +978,7 @@ void main() {
                     parent: AlwaysScrollableScrollPhysics(),
                   ),
                   slivers: const [
-                    SliverAppBar.large(
+                    UnaSliverAppBar.large(
                       title: Text('Trips'),
                       expandedHeight: 200,
                       background: ColoredBox(
@@ -1030,7 +1032,7 @@ void main() {
     });
   });
 
-  group('AppBar.usesLiquidGlass, and what a bar is where there are no '
+  group('UnaAppBar.usesLiquidGlass, and what a bar is where there are no '
       'shader filters', () {
     Future<bool> ask(
       WidgetTester tester, {
@@ -1042,16 +1044,16 @@ void main() {
       await tester.pumpWidget(
         UnaApp(
           formFactor: formFactor,
-          theme: ThemeData(liquidGlass: glass),
-          home: Scaffold(
-            appBar: AppBar(
+          theme: UnaThemeData(liquidGlass: glass),
+          home: UnaScaffold(
+            appBar: UnaAppBar(
               title: const Text('Bar'),
               actions: actions,
               liquidGlass: bar,
             ),
             body: Builder(
               builder: (context) {
-                answer = AppBar.usesLiquidGlass(context, liquidGlass: bar);
+                answer = UnaAppBar.usesLiquidGlass(context, liquidGlass: bar);
                 return const SizedBox.expand();
               },
             ),
@@ -1130,14 +1132,14 @@ void main() {
           await pumpHome(
             tester,
             screen(
-              AppBar(
+              UnaAppBar(
                 title: const Text('Trips'),
                 actions: actions,
                 translucent: translucent,
               ),
             ),
           );
-          final theme = themeOf(tester, find.byType(Scaffold));
+          final theme = themeOf(tester, find.byType(UnaScaffold));
           final spec = tester
               .widget<AppBarPanel>(find.byType(AppBarPanel))
               .spec;
@@ -1166,23 +1168,23 @@ void swipeBackOverUnlaidPageTests() {
     try {
       for (final kind in ['titled', 'untitled', 'custom', 'opaque', 'sliver']) {
         Widget page(String name) => kind == 'sliver'
-            ? Scaffold(
+            ? UnaScaffold(
                 body: CustomScrollView(
                   slivers: [
-                    SliverAppBar(title: Text(name)),
+                    UnaSliverAppBar(title: Text(name)),
                     const SliverToBoxAdapter(child: SizedBox(height: 2000)),
                   ],
                 ),
               )
-            : Scaffold(
-                appBar: AppBar(
+            : UnaScaffold(
+                appBar: UnaAppBar(
                   title: kind == 'untitled' ? null : Text(name),
                   translucent: kind == 'opaque' ? false : null,
                   surfaceBuilder: kind == 'custom'
                       ? (context, state) => null
                       : null,
                   actions: [
-                    IconButton(
+                    UnaIconButton(
                       icon: const Icon(PhosphorIconsRegular.bell),
                       onPressed: () {},
                     ),

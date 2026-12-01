@@ -37,28 +37,28 @@ void main() {
       UnaApp(
         home: Align(
           alignment: const Alignment(-.6, -.6),
-          child: DropdownMenu(
+          child: UnaDropdownMenu(
             items: [
-              const MenuItem(child: Text('Rename')),
-              MenuCheckboxItem(
+              const UnaMenuItem(child: Text('Rename')),
+              UnaMenuCheckboxItem(
                 value: true,
                 onChanged: (_) {},
                 child: const Text('Show hidden'),
               ),
-              MenuRadioGroup<String>(
+              UnaMenuRadioGroup<String>(
                 value: 'name',
                 onChanged: (_) {},
                 children: const [
-                  MenuRadioItem(value: 'name', child: Text('By name')),
-                  MenuRadioItem(value: 'date', child: Text('By date')),
+                  UnaMenuRadioItem(value: 'name', child: Text('By name')),
+                  UnaMenuRadioItem(value: 'date', child: Text('By date')),
                 ],
               ),
-              const MenuItem(
-                items: [MenuItem(child: Text('Email'))],
+              const UnaMenuItem(
+                items: [UnaMenuItem(child: Text('Email'))],
                 child: Text('Share'),
               ),
             ],
-            builder: (context, controller, _) => Button.outline(
+            builder: (context, controller, _) => UnaButton.outline(
               onPressed: controller.toggle,
               child: const Text('More'),
             ),
@@ -107,14 +107,14 @@ void main() {
       const UnaApp(
         home: Align(
           alignment: Alignment.topLeft,
-          child: Menubar(
+          child: UnaMenubar(
             items: [
-              MenubarItem(
-                items: [MenuItem(child: Text('New file'))],
+              UnaMenubarItem(
+                items: [UnaMenuItem(child: Text('New file'))],
                 child: Text('File'),
               ),
-              MenubarItem(
-                items: [MenuItem(child: Text('Undo'))],
+              UnaMenubarItem(
+                items: [UnaMenuItem(child: Text('Undo'))],
                 child: Text('Edit'),
               ),
             ],

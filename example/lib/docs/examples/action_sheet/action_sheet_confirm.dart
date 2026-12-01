@@ -16,18 +16,18 @@ class _ActionSheetConfirmExampleState extends State<ActionSheetConfirmExample> {
   String _status = 'Draft kept';
 
   Future<void> _close() async {
-    final discard = await showActionSheet<bool>(
+    final discard = await showUnaActionSheet<bool>(
       context: context,
       title: const Text('Discard this draft?'),
       message: const Text('You have written 240 words.'),
       cancelLabel: const Text('Keep writing'),
       actions: const [
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: false,
           isDefault: true,
           label: Text('Save as draft'),
         ),
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: true,
           destructive: true,
           label: Text('Discard'),
@@ -44,11 +44,11 @@ class _ActionSheetConfirmExampleState extends State<ActionSheetConfirmExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
       children: [
-        Button.outline(
+        UnaButton.outline(
           onPressed: _close,
           child: const Text('Close the editor'),
         ),
-        Text(_status, style: Theme.of(context).textTheme.muted),
+        Text(_status, style: UnaTheme.of(context).textTheme.muted),
       ],
     );
   }

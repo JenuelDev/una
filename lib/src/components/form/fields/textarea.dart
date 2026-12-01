@@ -9,11 +9,11 @@ import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/clipboard/clipboard_service.dart';
 
-/// A [Textarea] that takes part in a `UnaForm`, with a label, a
+/// A [UnaTextarea] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
-class TextareaFormField extends UnaFormField<String> {
+class UnaTextareaFormField extends UnaFormField<String> {
   /// Creates a textarea form field.
-  TextareaFormField({
+  UnaTextareaFormField({
     super.key,
     super.id,
     super.onSaved,
@@ -33,208 +33,208 @@ class TextareaFormField extends UnaFormField<String> {
     super.focusNode,
     void Function(String)? onChanged,
 
-    /// {@macro Textarea.decoration}
+    /// {@macro UnaTextarea.decoration}
     UnaDecoration? decoration,
 
-    /// {@macro Textarea.placeholder}
+    /// {@macro UnaTextarea.placeholder}
     Widget? placeholder,
 
-    /// {@macro Textarea.placeholderStyle}
+    /// {@macro UnaTextarea.placeholderStyle}
     TextStyle? placeholderStyle,
 
-    /// {@macro Textarea.alignment}
+    /// {@macro UnaTextarea.alignment}
     AlignmentGeometry? alignment,
 
-    /// {@macro Textarea.placeholderAlignment}
+    /// {@macro UnaTextarea.placeholderAlignment}
     AlignmentGeometry? placeholderAlignment,
 
-    /// {@macro Textarea.padding}
+    /// {@macro UnaTextarea.padding}
     EdgeInsetsGeometry? padding,
 
-    /// {@macro Textarea.inputPadding}
+    /// {@macro UnaTextarea.inputPadding}
     EdgeInsetsGeometry? inputPadding,
 
-    /// {@macro Textarea.gap}
+    /// {@macro UnaTextarea.gap}
     double? gap,
 
-    /// {@macro Textarea.constraints}
+    /// {@macro UnaTextarea.constraints}
     BoxConstraints? constraints,
 
-    /// {@macro Textarea.mainAxisAlignment}
+    /// {@macro UnaTextarea.mainAxisAlignment}
     MainAxisAlignment? mainAxisAlignment,
 
-    /// {@macro Textarea.crossAxisAlignment}
+    /// {@macro UnaTextarea.crossAxisAlignment}
     CrossAxisAlignment? crossAxisAlignment,
 
-    /// {@macro Textarea.readOnly}
+    /// {@macro UnaTextarea.readOnly}
     bool readOnly = false,
 
-    /// {@macro Textarea.autofocus}
+    /// {@macro UnaTextarea.autofocus}
     bool autofocus = false,
 
-    /// {@macro Textarea.showCursor}
+    /// {@macro UnaTextarea.showCursor}
     bool? showCursor,
 
-    /// {@macro Textarea.onTapAlwaysCalled}
+    /// {@macro UnaTextarea.onTapAlwaysCalled}
     bool onTapAlwaysCalled = false,
 
-    /// {@macro Textarea.onTapOutside}
+    /// {@macro UnaTextarea.onTapOutside}
     TapRegionCallback? onTapOutside,
 
-    /// {@macro Textarea.onTap}
+    /// {@macro UnaTextarea.onTap}
     GestureTapCallback? onTap,
 
-    /// {@macro Textarea.scrollController}
+    /// {@macro UnaTextarea.scrollController}
     ScrollController? scrollController,
 
-    /// {@macro Textarea.scrollPhysics}
+    /// {@macro UnaTextarea.scrollPhysics}
     ScrollPhysics? scrollPhysics,
 
-    /// {@macro Textarea.mouseCursor}
+    /// {@macro UnaTextarea.mouseCursor}
     MouseCursor? mouseCursor,
 
-    /// {@macro Textarea.magnifierConfiguration}
+    /// {@macro UnaTextarea.magnifierConfiguration}
     TextMagnifierConfiguration? magnifierConfiguration,
 
-    /// {@macro Textarea.cursorWidth}
+    /// {@macro UnaTextarea.cursorWidth}
     double? cursorWidth,
 
-    /// {@macro Textarea.cursorHeight}
+    /// {@macro UnaTextarea.cursorHeight}
     double? cursorHeight,
 
-    /// {@macro Textarea.cursorRadius}
+    /// {@macro UnaTextarea.cursorRadius}
     Radius? cursorRadius,
 
-    /// {@macro Textarea.cursorOpacityAnimates}
+    /// {@macro UnaTextarea.cursorOpacityAnimates}
     bool? cursorOpacityAnimates,
 
-    /// {@macro Textarea.cursorColor}
+    /// {@macro UnaTextarea.cursorColor}
     Color? cursorColor,
 
-    /// {@macro Textarea.selectionColor}
+    /// {@macro UnaTextarea.selectionColor}
     Color? selectionColor,
 
-    /// {@macro Textarea.keyboardAppearance}
+    /// {@macro UnaTextarea.keyboardAppearance}
     Brightness? keyboardAppearance,
 
-    /// {@macro Textarea.textDirection}
+    /// {@macro UnaTextarea.textDirection}
     TextDirection? textDirection,
 
-    /// {@macro Textarea.textAlign}
+    /// {@macro UnaTextarea.textAlign}
     TextAlign textAlign = TextAlign.start,
 
-    /// {@macro Textarea.onEditingComplete}
+    /// {@macro UnaTextarea.onEditingComplete}
     VoidCallback? onEditingComplete,
 
-    /// {@macro Textarea.onSubmitted}
+    /// {@macro UnaTextarea.onSubmitted}
     ValueChanged<String>? onSubmitted,
 
-    /// {@macro Textarea.onAppPrivateCommand}
+    /// {@macro UnaTextarea.onAppPrivateCommand}
     AppPrivateCommandCallback? onAppPrivateCommand,
 
-    /// {@macro Textarea.style}
+    /// {@macro UnaTextarea.style}
     TextStyle? style,
 
-    /// {@macro Textarea.strutStyle}
+    /// {@macro UnaTextarea.strutStyle}
     StrutStyle? strutStyle,
 
-    /// {@macro Textarea.scribbleEnabled}
+    /// {@macro UnaTextarea.scribbleEnabled}
     bool scribbleEnabled = true,
 
-    /// {@macro Textarea.stylusHandwritingEnabled}
+    /// {@macro UnaTextarea.stylusHandwritingEnabled}
     bool stylusHandwritingEnabled = true,
 
-    /// {@macro Textarea.enableIMEPersonalizedLearning}
+    /// {@macro UnaTextarea.enableIMEPersonalizedLearning}
     bool enableIMEPersonalizedLearning = true,
 
-    /// {@macro Textarea.contextMenuBuilder}
+    /// {@macro UnaTextarea.contextMenuBuilder}
     EditableTextContextMenuBuilder? contextMenuBuilder,
 
-    /// {@macro Textarea.spellCheckConfiguration}
+    /// {@macro UnaTextarea.spellCheckConfiguration}
     SpellCheckConfiguration? spellCheckConfiguration,
 
-    /// {@macro Textarea.contentInsertionConfiguration}
+    /// {@macro UnaTextarea.contentInsertionConfiguration}
     ContentInsertionConfiguration? contentInsertionConfiguration,
 
-    /// {@macro Textarea.selectionControls}
+    /// {@macro UnaTextarea.selectionControls}
     TextSelectionControls? selectionControls,
 
-    /// {@macro Textarea.enableInteractiveSelection}
+    /// {@macro UnaTextarea.enableInteractiveSelection}
     bool? enableInteractiveSelection,
 
-    /// {@macro Textarea.selectionHeightStyle}
+    /// {@macro UnaTextarea.selectionHeightStyle}
     ui.BoxHeightStyle selectionHeightStyle = ui.BoxHeightStyle.tight,
 
-    /// {@macro Textarea.selectionWidthStyle}
+    /// {@macro UnaTextarea.selectionWidthStyle}
     ui.BoxWidthStyle selectionWidthStyle = ui.BoxWidthStyle.tight,
 
-    /// {@macro Textarea.clipBehavior}
+    /// {@macro UnaTextarea.clipBehavior}
     Clip clipBehavior = Clip.hardEdge,
 
-    /// {@macro Textarea.dragStartBehavior}
+    /// {@macro UnaTextarea.dragStartBehavior}
     DragStartBehavior dragStartBehavior = DragStartBehavior.start,
 
-    /// {@macro Textarea.minHeight}
+    /// {@macro UnaTextarea.minHeight}
     double minHeight = 80,
 
-    /// {@macro Textarea.maxHeight}
+    /// {@macro UnaTextarea.maxHeight}
     double maxHeight = 500,
 
-    /// {@macro Textarea.resizable}
+    /// {@macro UnaTextarea.resizable}
     bool resizable = true,
 
-    /// {@macro Textarea.onHeightChanged}
+    /// {@macro UnaTextarea.onHeightChanged}
     ValueChanged<double>? onHeightChanged,
 
-    /// {@macro Textarea.resizeHandleBuilder}
+    /// {@macro UnaTextarea.resizeHandleBuilder}
     WidgetBuilder? resizeHandleBuilder,
 
-    /// {@macro Textarea.groupId}
+    /// {@macro UnaTextarea.groupId}
     Object? groupId,
 
-    /// {@macro KeyboardToolbar.toolbarBuilder}
+    /// {@macro UnaKeyboardToolbar.toolbarBuilder}
     WidgetBuilder? keyboardToolbarBuilder,
 
-    /// {@macro TextField.leading}
+    /// {@macro UnaTextField.leading}
     Widget? leading,
 
-    /// {@macro TextField.trailing}
+    /// {@macro UnaTextField.trailing}
     Widget? trailing,
 
-    /// {@macro TextField.top}
+    /// {@macro UnaTextField.top}
     Widget? top,
 
-    /// {@macro TextField.bottom}
+    /// {@macro UnaTextField.bottom}
     Widget? bottom,
 
-    /// {@macro TextField.onLineCountChanged}
+    /// {@macro UnaTextField.onLineCountChanged}
     ValueChanged<int>? onLineCountChanged,
 
-    /// {@macro TextField.verticalGap}
+    /// {@macro UnaTextField.verticalGap}
     double? verticalGap,
 
-    /// {@macro TextField.useBrowserContextMenu}
+    /// {@macro UnaTextField.useBrowserContextMenu}
     bool? useBrowserContextMenu,
 
-    /// {@macro TextField.onPasteFiles}
+    /// {@macro UnaTextField.onPasteFiles}
     ValueChanged<List<ClipboardItem>>? onPasteFiles,
 
-    /// {@macro TextField.onPasteFilesError}
+    /// {@macro UnaTextField.onPasteFilesError}
     ValueChanged<Object>? onPasteFilesError,
 
-    /// {@macro TextField.showCounter}
+    /// {@macro UnaTextField.showCounter}
     bool showCounter = false,
   }) : super(
          initialValue: controller != null ? controller.text : initialValue,
          validator: validator == null ? null : (v) => validator(v ?? ''),
          onChanged: onChanged == null ? null : (v) => onChanged(v ?? ''),
          decorationBuilder: (context) =>
-             (Theme.of(context).textFieldTheme.decoration ??
+             (UnaTheme.of(context).textFieldTheme.decoration ??
                      const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _TextareaFormFieldState;
-           return Textarea(
+           return UnaTextarea(
              key: state.textareaKey,
              controller: state.controller,
              restorationId: restorationId,
@@ -312,18 +312,18 @@ class TextareaFormField extends UnaFormField<String> {
   final TextEditingController? controller;
 
   @override
-  UnaFormFieldState<TextareaFormField, String> createState() =>
+  UnaFormFieldState<UnaTextareaFormField, String> createState() =>
       _TextareaFormFieldState();
 }
 
-/// The state of a [TextareaFormField].
+/// The state of a [UnaTextareaFormField].
 class _TextareaFormFieldState
-    extends UnaFormFieldState<TextareaFormField, String>
-    with TextControllerFieldState<TextareaFormField> {
-  /// The key of the inner [Textarea].
+    extends UnaFormFieldState<UnaTextareaFormField, String>
+    with TextControllerFieldState<UnaTextareaFormField> {
+  /// The key of the inner [UnaTextarea].
   final GlobalKey<State<StatefulWidget>> textareaKey = GlobalKey();
 
   @override
-  TextEditingController? controllerOf(TextareaFormField widget) =>
+  TextEditingController? controllerOf(UnaTextareaFormField widget) =>
       widget.controller;
 }

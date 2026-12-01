@@ -23,7 +23,7 @@ class _HostState extends State<_Host> {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Rating(
+      child: UnaRating(
         value: value,
         allowHalf: widget.allowHalf,
         semanticLabel: 'Your rating',
@@ -45,9 +45,9 @@ void main() {
 
   /// A point [stars] stars along the rating, in reading order.
   Offset at(WidgetTester tester, double stars, {int count = 5}) {
-    final rect = tester.getRect(find.byType(Rating));
+    final rect = tester.getRect(find.byType(UnaRating));
     final rtl =
-        Directionality.of(tester.element(find.byType(Rating))) ==
+        Directionality.of(tester.element(find.byType(UnaRating))) ==
         TextDirection.rtl;
     final along = rect.width * stars / count;
     return Offset(rtl ? rect.right - along : rect.left + along, rect.center.dy);
@@ -63,7 +63,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpUna(
         tester,
-        const Center(child: Rating(value: 3.5, semanticLabel: 'Average')),
+        const Center(child: UnaRating(value: 3.5, semanticLabel: 'Average')),
       );
       // Three full stars and the filled half of the fourth.
       expect(filled(tester), 4);
@@ -180,7 +180,7 @@ void main() {
         textDirection: TextDirection.rtl,
       );
       // Near the right edge is the first star there.
-      final rect = tester.getRect(find.byType(Rating));
+      final rect = tester.getRect(find.byType(UnaRating));
       await tester.tapAt(Offset(rect.right - 4, rect.center.dy));
       await tester.pumpAndSettle();
       expect(host(tester).value, 1);
@@ -241,7 +241,7 @@ void main() {
 
     testWidgets('on a phone the stars are a touch target', (tester) async {
       await pumpUna(tester, const _Host(), formFactor: FormFactor.mobile);
-      final size = tester.getSize(find.byType(Rating));
+      final size = tester.getSize(find.byType(UnaRating));
       expect(size.height, greaterThanOrEqualTo(44));
       expect(size.width / 5, greaterThanOrEqualTo(36));
     });
@@ -252,7 +252,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Rating(
+          child: UnaRating(
             value: 2,
             count: 3,
             size: 30,

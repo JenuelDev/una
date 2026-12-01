@@ -17,7 +17,7 @@ void main() {
     testWidgets('Popover matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Popover(
+          UnaPopover(
             open: true,
             builder: (context) {
               return const Text('Popover');
@@ -28,7 +28,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Popover),
+        find.byType(UnaPopover),
         matchesGoldenFile('goldens/popover.png'),
       );
     });
@@ -40,7 +40,7 @@ void main() {
       // centred every select option, menu item and form label inside it.
       await tester.pumpWidget(
         createTestWidget(
-          Popover(
+          UnaPopover(
             open: true,
             builder: (context) => const SizedBox(
               width: 200,
@@ -60,14 +60,14 @@ void main() {
 
     testWidgets('handed from a controller to open: and back, it follows '
         'whichever it has', (tester) async {
-      final first = PopoverController();
+      final first = UnaPopoverController();
       addTearDown(first.dispose);
-      final second = PopoverController();
+      final second = UnaPopoverController();
       addTearDown(second.dispose);
-      Widget app({PopoverController? controller, bool? open}) =>
+      Widget app({UnaPopoverController? controller, bool? open}) =>
           createTestWidget(
             Center(
-              child: Popover(
+              child: UnaPopover(
                 controller: controller,
                 open: open,
                 builder: (_) => const Text('panel'),

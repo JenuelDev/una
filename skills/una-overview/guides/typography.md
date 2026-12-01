@@ -1,12 +1,12 @@
 # Typography
 
-`Theme.of(context).textTheme` carries the type scale. Read a role and
+`UnaTheme.of(context).textTheme` carries the type scale. Read a role and
 hand it to a `Text`:
 
 ```dart
 Text(
   'Senior product designer',
-  style: Theme.of(context).textTheme.h3,
+  style: UnaTheme.of(context).textTheme.h3,
 )
 ```
 
@@ -38,7 +38,7 @@ Copy a theme style; never write a bare `TextStyle(fontWeight: ...)` for a
 span or an override.
 
 ```dart
-final theme = Theme.of(context);
+final theme = UnaTheme.of(context);
 final bold = theme.textTheme.p.copyWith(fontWeight: FontWeight.w600);
 final link = theme.textTheme.small.copyWith(color: theme.colorScheme.tint);
 ```
@@ -52,7 +52,7 @@ platform's text scale.
 ## Fonts
 
 `una` bundles no text fonts. Text uses the platform font until a
-`TextTheme` names one.
+`UnaTextTheme` names one.
 
 ### Your own font files
 
@@ -69,7 +69,7 @@ flutter:
 Then name the family:
 
 ```dart
-final theme = ThemeData(textTheme: TextTheme(family: 'Inter'));
+final theme = UnaThemeData(textTheme: UnaTextTheme(family: 'Inter'));
 ```
 
 ### Google Fonts
@@ -81,8 +81,8 @@ build the text theme from one of its fonts:
 import 'package:una/una.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-final theme = ThemeData(
-  textTheme: TextTheme.fromGoogleFont(GoogleFonts.inter),
+final theme = UnaThemeData(
+  textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.inter),
 );
 ```
 
@@ -96,11 +96,11 @@ final theme = ThemeData(
 
 ## Your own text styles
 
-Add named styles with `custom`, as `ColorScheme` does for colours:
+Add named styles with `custom`, as `UnaColorScheme` does for colours:
 
 ```dart
-final theme = ThemeData(
-  textTheme: TextTheme(
+final theme = UnaThemeData(
+  textTheme: UnaTextTheme(
     custom: {
       'price': const TextStyle(fontSize: 20, fontFeatures: [
         FontFeature.tabularFigures(),
@@ -110,13 +110,13 @@ final theme = ThemeData(
 );
 ```
 
-`TextTheme.fromGoogleFont(GoogleFonts.inter, custom: {...})` sets custom
-styles in the Google font; `TextTheme(family:)` does not, so give each its
+`UnaTextTheme.fromGoogleFont(GoogleFonts.inter, custom: {...})` sets custom
+styles in the Google font; `UnaTextTheme(family:)` does not, so give each its
 `fontFamily` there. Read one back with
-`Theme.of(context).textTheme.custom['price']!`, or add an extension:
+`UnaTheme.of(context).textTheme.custom['price']!`, or add an extension:
 
 ```dart
-extension AppTextStyles on TextTheme {
+extension AppTextStyles on UnaTextTheme {
   TextStyle get price => custom['price']!;
 }
 ```

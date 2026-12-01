@@ -9,10 +9,14 @@ part of 'sidebar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SidebarTheme {
+mixin _$UnaSidebarTheme {
   bool get canMerge => true;
 
-  static SidebarTheme? lerp(SidebarTheme? a, SidebarTheme? b, double t) {
+  static UnaSidebarTheme? lerp(
+    UnaSidebarTheme? a,
+    UnaSidebarTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$SidebarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SidebarTheme(
+    return UnaSidebarTheme(
       width: lerpDouble$(a.width, b.width, t),
       collapsedWidth: lerpDouble$(a.collapsedWidth, b.collapsedWidth, t),
       mobileWidth: lerpDouble$(a.mobileWidth, b.mobileWidth, t),
@@ -142,7 +146,7 @@ mixin _$SidebarTheme {
     );
   }
 
-  SidebarTheme copyWith({
+  UnaSidebarTheme copyWith({
     double? width,
     double? collapsedWidth,
     double? mobileWidth,
@@ -185,9 +189,9 @@ mixin _$SidebarTheme {
     BorderRadius? insetBorderRadius,
     List<BoxShadow>? insetShadows,
   }) {
-    final _this = (this as SidebarTheme);
+    final _this = (this as UnaSidebarTheme);
 
-    return SidebarTheme(
+    return UnaSidebarTheme(
       width: width ?? _this.width,
       collapsedWidth: collapsedWidth ?? _this.collapsedWidth,
       mobileWidth: mobileWidth ?? _this.mobileWidth,
@@ -235,8 +239,8 @@ mixin _$SidebarTheme {
     );
   }
 
-  SidebarTheme merge(SidebarTheme? other) {
-    final _this = (this as SidebarTheme);
+  UnaSidebarTheme merge(UnaSidebarTheme? other) {
+    final _this = (this as UnaSidebarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -311,8 +315,8 @@ mixin _$SidebarTheme {
       return false;
     }
 
-    final _this = (this as SidebarTheme);
-    final _other = (other as SidebarTheme);
+    final _this = (this as UnaSidebarTheme);
+    final _other = (other as UnaSidebarTheme);
 
     return _other.width == _this.width &&
         _other.collapsedWidth == _this.collapsedWidth &&
@@ -359,7 +363,7 @@ mixin _$SidebarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SidebarTheme);
+    final _this = (this as UnaSidebarTheme);
 
     return Object.hashAll([
       runtimeType,

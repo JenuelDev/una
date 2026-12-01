@@ -10,14 +10,14 @@ import 'package:una/src/utils/border.dart';
 
 part 'menubar.g.theme.dart';
 
-/// {@template MenubarTheme}
-/// Theme for the `Menubar` widget.
+/// {@template UnaMenubarTheme}
+/// Theme for the `UnaMenubar` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class MenubarTheme with _$MenubarTheme {
-  /// {@macro MenubarTheme}
-  const MenubarTheme({
+class UnaMenubarTheme with _$UnaMenubarTheme {
+  /// {@macro UnaMenubarTheme}
+  const UnaMenubarTheme({
     bool canMerge = true,
     this.borderRadius,
     this.padding,
@@ -61,56 +61,56 @@ class MenubarTheme with _$MenubarTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Menubar.borderRadius}
+  /// {@macro UnaMenubar.borderRadius}
   final BorderRadiusGeometry? borderRadius;
 
-  /// {@macro Menubar.padding}
+  /// {@macro UnaMenubar.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Menubar.backgroundColor}
+  /// {@macro UnaMenubar.backgroundColor}
   final Color? backgroundColor;
 
-  /// {@macro Menubar.border}
+  /// {@macro UnaMenubar.border}
   final UnaBorder? border;
 
-  /// {@macro ContextMenu.constraints}
+  /// {@macro UnaContextMenu.constraints}
   final BoxConstraints? constraints;
 
-  /// {@macro ContextMenu.padding}
+  /// {@macro UnaContextMenu.padding}
   final EdgeInsetsGeometry? contextMenuPadding;
 
-  /// {@macro Popover.shadows}
+  /// {@macro UnaPopover.shadows}
   final List<BoxShadow>? shadows;
 
-  /// {@macro Popover.decoration}
+  /// {@macro UnaPopover.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Popover.filter}
+  /// {@macro UnaPopover.filter}
   final ImageFilter? filter;
 
   /// Where a menu opens against its trigger. Defaults to below the trigger,
   /// aligned to its start edge.
   final AnchorBase? anchor;
 
-  /// {@macro Button.variant}
-  final ButtonVariant? buttonVariant;
+  /// {@macro UnaButton.variant}
+  final UnaButtonVariant? buttonVariant;
 
-  /// {@macro Button.size}
-  final ButtonSize? buttonSize;
+  /// {@macro UnaButton.size}
+  final UnaButtonSize? buttonSize;
 
-  /// {@macro Button.mouseCursor}
+  /// {@macro UnaButton.mouseCursor}
   final MouseCursor? buttonMouseCursor;
 
-  /// {@macro Button.width}
+  /// {@macro UnaButton.width}
   final double? buttonWidth;
 
   /// The height of a trigger, 32 by default.
   final double? buttonHeight;
 
-  /// {@macro Button.padding}
+  /// {@macro UnaButton.padding}
   final EdgeInsetsGeometry? buttonPadding;
 
-  /// {@macro Button.backgroundColor}
+  /// {@macro UnaButton.backgroundColor}
   final Color? buttonBackgroundColor;
 
   /// The fill behind the trigger whose menu is open, the scheme's accent
@@ -118,68 +118,68 @@ class MenubarTheme with _$MenubarTheme {
   /// changes.
   final Color? buttonSelectedBackgroundColor;
 
-  /// {@macro Button.hoverBackgroundColor}
+  /// {@macro UnaButton.hoverBackgroundColor}
   final Color? buttonHoverBackgroundColor;
 
-  /// {@macro Button.foregroundColor}
+  /// {@macro UnaButton.foregroundColor}
   final Color? buttonForegroundColor;
 
-  /// {@macro Button.hoverForegroundColor}
+  /// {@macro UnaButton.hoverForegroundColor}
   final Color? buttonHoverForegroundColor;
 
-  /// {@macro Button.pressedBackgroundColor}
+  /// {@macro UnaButton.pressedBackgroundColor}
   final Color? buttonPressedBackgroundColor;
 
-  /// {@macro Button.pressedForegroundColor}
+  /// {@macro UnaButton.pressedForegroundColor}
   final Color? buttonPressedForegroundColor;
 
-  /// {@macro Button.shadows}
+  /// {@macro UnaButton.shadows}
   final List<BoxShadow>? buttonShadows;
 
-  /// {@macro Menubar.stripShadows}
+  /// {@macro UnaMenubar.stripShadows}
   final List<BoxShadow>? stripShadows;
 
-  /// {@macro Button.gradient}
+  /// {@macro UnaButton.gradient}
   final Gradient? buttonGradient;
 
-  /// {@macro Button.textDecoration}
+  /// {@macro UnaButton.textDecoration}
   final TextDecoration? buttonTextDecoration;
 
-  /// {@macro Button.hoverTextDecoration}
+  /// {@macro UnaButton.hoverTextDecoration}
   final TextDecoration? buttonHoverTextDecoration;
 
-  /// {@macro Button.decoration}
+  /// {@macro UnaButton.decoration}
   final UnaDecoration? buttonDecoration;
 
-  /// {@macro Button.gap}
+  /// {@macro UnaButton.gap}
   final double? buttonGap;
 
-  /// {@macro Button.mainAxisAlignment}
+  /// {@macro UnaButton.mainAxisAlignment}
   final MainAxisAlignment? buttonMainAxisAlignment;
 
-  /// {@macro Button.crossAxisAlignment}
+  /// {@macro UnaButton.crossAxisAlignment}
   final CrossAxisAlignment? buttonCrossAxisAlignment;
 
-  /// {@macro Button.expands}
+  /// {@macro UnaButton.expands}
   final bool? buttonExpands;
 
-  /// {@macro Menubar.selectOnHover}
+  /// {@macro UnaMenubar.selectOnHover}
   final bool? selectOnHover;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static MenubarTheme? lerp(
-    MenubarTheme? a,
-    MenubarTheme? b,
+  static UnaMenubarTheme? lerp(
+    UnaMenubarTheme? a,
+    UnaMenubarTheme? b,
     double t,
-  ) => _$MenubarTheme.lerp(a, b, t);
+  ) => _$UnaMenubarTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is MenubarTheme &&
+      other is UnaMenubarTheme &&
       listEquals(shadows, other.shadows) &&
       listEquals(buttonShadows, other.buttonShadows) &&
       listEquals(stripShadows, other.stripShadows) &&

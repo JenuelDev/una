@@ -24,7 +24,7 @@ class _Segments extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UnaApp(
-      theme: ThemeData(
+      theme: UnaThemeData(
         motion: motion ?? Motion.lively.copyWith(snappy: const MotionSpring()),
       ),
       home: Builder(

@@ -7,7 +7,7 @@ import 'package:una/src/theme/theme.dart';
 /// and its own navigation are there when the user comes back.
 ///
 /// ```dart
-/// NavigationScaffold(
+/// UnaNavigationScaffold(
 ///   destinations: destinations,
 ///   selectedIndex: index,
 ///   onDestinationSelected: (i) => setState(() => index = i),
@@ -96,7 +96,7 @@ class _DestinationStackState extends State<DestinationStack>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final motion = Motion.of(context);
     final distance = motion.reduced ? 0.0 : motion.overlayTravel * 2;
     final rtl = Directionality.maybeOf(context) == TextDirection.rtl;

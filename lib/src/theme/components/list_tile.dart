@@ -3,12 +3,12 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'list_tile.g.theme.dart';
 
-/// The theme of `ListTile`: every value the widget does not set itself.
+/// The theme of `UnaListTile`: every value the widget does not set itself.
 @themeGen
 @immutable
-class ListTileTheme with _$ListTileTheme {
+class UnaListTileTheme with _$UnaListTileTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const ListTileTheme({
+  const UnaListTileTheme({
     bool canMerge = true,
     this.padding,
     this.gap,
@@ -65,16 +65,19 @@ class ListTileTheme with _$ListTileTheme {
   /// widget.
   final TextStyle? valueStyle;
 
-  /// The colour of a `ListTileChevron`.
+  /// The colour of a `UnaListTileChevron`.
   final Color? chevronColor;
 
-  /// The size of a `ListTileChevron`.
+  /// The size of a `UnaListTileChevron`.
   final double? chevronSize;
 
   /// The colour of a destructive tile's title and leading icon.
   final Color? destructiveColor;
 
   /// Linearly interpolates between two themes.
-  static ListTileTheme? lerp(ListTileTheme? a, ListTileTheme? b, double t) =>
-      _$ListTileTheme.lerp(a, b, t);
+  static UnaListTileTheme? lerp(
+    UnaListTileTheme? a,
+    UnaListTileTheme? b,
+    double t,
+  ) => _$UnaListTileTheme.lerp(a, b, t);
 }

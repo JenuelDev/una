@@ -29,7 +29,7 @@ class DataTablePaymentsExample extends StatefulWidget {
 }
 
 class _DataTablePaymentsExampleState extends State<DataTablePaymentsExample> {
-  final controller = DataTableController<Payment>(
+  final controller = UnaDataTableController<Payment>(
     rows: _payments,
     pageSize: 5,
   );
@@ -53,7 +53,7 @@ class _DataTablePaymentsExampleState extends State<DataTablePaymentsExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final total = controller.filteredRows.length;
     final rowHeight = theme.tableTheme.cellHeight ?? 48;
     final visibleRowCount = controller.visibleRows.length;
@@ -71,12 +71,12 @@ class _DataTablePaymentsExampleState extends State<DataTablePaymentsExample> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Card(
-              style: CardTheme(
+            UnaCard(
+              style: UnaCardTheme(
                 padding: EdgeInsets.zero,
                 clipBehavior: Clip.antiAlias,
               ),
-              child: DataTable<Payment>(
+              child: UnaDataTable<Payment>(
                 controller: controller,
                 selectable: true,
                 keyOf: (payment) => payment.id,
@@ -84,28 +84,28 @@ class _DataTablePaymentsExampleState extends State<DataTablePaymentsExample> {
                 showPagination: false,
                 showSelectionCount: false,
                 columns: [
-                  DataTableColumn(
+                  UnaDataTableColumn(
                     id: 'status',
                     header: 'Status',
                     extent: const FixedTableSpanExtent(140),
                     compare: (a, b) => a.status.compareTo(b.status),
-                    cellBuilder: (context, payment) => Badge(
+                    cellBuilder: (context, payment) => UnaBadge(
                       variant: switch (payment.status) {
-                        'success' => BadgeVariant.primary,
-                        'failed' => BadgeVariant.destructive,
-                        _ => BadgeVariant.secondary,
+                        'success' => UnaBadgeVariant.primary,
+                        'failed' => UnaBadgeVariant.destructive,
+                        _ => UnaBadgeVariant.secondary,
                       },
                       child: Text(payment.status),
                     ),
                   ),
-                  DataTableColumn(
+                  UnaDataTableColumn(
                     id: 'email',
                     header: 'Email',
                     compare: (a, b) => a.email.compareTo(b.email),
                     cellBuilder: (context, payment) =>
                         Text(payment.email, overflow: TextOverflow.ellipsis),
                   ),
-                  DataTableColumn(
+                  UnaDataTableColumn(
                     id: 'amount',
                     header: 'Amount',
                     extent: const FixedTableSpanExtent(120),
@@ -131,7 +131,7 @@ class _DataTablePaymentsExampleState extends State<DataTablePaymentsExample> {
                     style: theme.textTheme.muted,
                   ),
                 ),
-                PaginationCompact(
+                UnaPaginationCompact(
                   page: controller.page,
                   pageCount: controller.pageCount,
                   onPageChanged: (page) => controller.page = page,

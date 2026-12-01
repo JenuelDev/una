@@ -8,8 +8,8 @@ final selectionAreaDoc = ComponentDoc(
   description:
       'Makes the text under it selectable as one selection across widgets. '
       'A mouse drags and right-clicks for Copy; a touch screen long-presses '
-      'and gets the handles, the `TextSelectionToolbar` and the '
-      '`TextMagnifier` that text fields use.',
+      'and gets the handles, the `UnaTextSelectionToolbar` and the '
+      '`UnaTextMagnifier` that text fields use.',
   examples: [
     ComponentExample(
       id: 'selection_area_basic',

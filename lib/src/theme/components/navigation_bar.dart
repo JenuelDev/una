@@ -3,12 +3,12 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'navigation_bar.g.theme.dart';
 
-/// The theme of `NavigationBar`: every value the widget does not set itself.
+/// The theme of `UnaNavigationBar`: every value the widget does not set itself.
 @themeGen
 @immutable
-class NavigationBarTheme with _$NavigationBarTheme {
+class UnaNavigationBarTheme with _$UnaNavigationBarTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const NavigationBarTheme({
+  const UnaNavigationBarTheme({
     bool canMerge = true,
     this.itemWidth,
     this.iconSize,
@@ -63,9 +63,9 @@ class NavigationBarTheme with _$NavigationBarTheme {
   final double? indicatorInset;
 
   /// Linearly interpolates between two themes.
-  static NavigationBarTheme? lerp(
-    NavigationBarTheme? a,
-    NavigationBarTheme? b,
+  static UnaNavigationBarTheme? lerp(
+    UnaNavigationBarTheme? a,
+    UnaNavigationBarTheme? b,
     double t,
-  ) => _$NavigationBarTheme.lerp(a, b, t);
+  ) => _$UnaNavigationBarTheme.lerp(a, b, t);
 }

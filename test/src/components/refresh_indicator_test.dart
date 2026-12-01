@@ -15,7 +15,7 @@ void main() {
   tearDown(() => Haptics.debugEnabledInTests = false);
 
   late List<Completer<void>> refreshes;
-  final key = GlobalKey<RefreshIndicatorState>();
+  final key = GlobalKey<UnaRefreshIndicatorState>();
 
   setUp(() => refreshes = []);
 
@@ -33,7 +33,7 @@ void main() {
     bool reverse = false,
     Axis axis = Axis.vertical,
     ScrollController? controller,
-  }) => RefreshIndicator(
+  }) => UnaRefreshIndicator(
     key: key,
     onRefresh: onRefresh,
     edgeOffset: edgeOffset,
@@ -51,7 +51,7 @@ void main() {
 
   /// The circle, when the indicator is showing.
   final circle = find.descendant(
-    of: find.byType(RefreshIndicator),
+    of: find.byType(UnaRefreshIndicator),
     matching: find.byType(PopOnChange),
   );
 
@@ -107,16 +107,16 @@ void main() {
     return calls;
   }
 
-  group('RefreshIndicatorTheme', () {
+  group('UnaRefreshIndicatorTheme', () {
     test('is fed by the scheme and survives copyWith', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       final refresh = theme.refreshIndicatorTheme;
       expect(refresh.size, 40);
       expect(refresh.color, theme.colorScheme.tint);
       expect(refresh.backgroundColor, theme.colorScheme.popover);
       expect(refresh.triggerDistance, 80);
-      final custom = ThemeData(
-        refreshIndicatorTheme: const RefreshIndicatorTheme(
+      final custom = UnaThemeData(
+        refreshIndicatorTheme: const UnaRefreshIndicatorTheme(
           triggerDistance: 120,
         ),
       );
@@ -128,11 +128,11 @@ void main() {
             .triggerDistance,
         120,
       );
-      expect(ThemeData(), ThemeData());
+      expect(UnaThemeData(), UnaThemeData());
     });
   });
 
-  group('RefreshIndicator at rest', () {
+  group('UnaRefreshIndicator at rest', () {
     testWidgets('builds nothing and schedules nothing', (tester) async {
       await pumpUna(tester, list());
       expect(circle, findsNothing);
@@ -156,7 +156,7 @@ void main() {
     ('clamping', const ClampingScrollPhysics() as ScrollPhysics),
     ('bouncing', const BouncingScrollPhysics() as ScrollPhysics),
   ]) {
-    group('RefreshIndicator with $name physics', () {
+    group('UnaRefreshIndicator with $name physics', () {
       testWidgets('a pull past the trigger and a release refreshes; the '
           'circle rests, spins, and leaves when the future completes', (
         tester,
@@ -176,7 +176,7 @@ void main() {
 
         // It settles under the top edge and spins there.
         await tester.pump(const Duration(milliseconds: 600));
-        final theme = themeOf(tester, find.byType(RefreshIndicator));
+        final theme = themeOf(tester, find.byType(UnaRefreshIndicator));
         final rect = tester.getRect(circle);
         expect(
           rect.top,
@@ -246,7 +246,7 @@ void main() {
     });
   }
 
-  group('RefreshIndicator', () {
+  group('UnaRefreshIndicator', () {
     testWidgets('arming pops with a haptic on touch, and not for a '
         'trackpad', (tester) async {
       final calls = hapticCalls(tester);
@@ -402,7 +402,7 @@ void main() {
       unawaited(key.currentState!.show());
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      final theme = themeOf(tester, find.byType(RefreshIndicator));
+      final theme = themeOf(tester, find.byType(UnaRefreshIndicator));
       expect(
         tester.getRect(circle).top,
         moreOrLessEquals(
@@ -464,7 +464,7 @@ void main() {
     testWidgets('under Motion.none a refresh still shows and leaves', (
       tester,
     ) async {
-      await pumpUna(tester, list(), theme: ThemeData(motion: Motion.none));
+      await pumpUna(tester, list(), theme: UnaThemeData(motion: Motion.none));
       final gesture = await pull(tester, 140);
       await gesture.up();
       await tester.pump();
@@ -495,7 +495,7 @@ void main() {
     testWidgets('the circle is the popover colour with the tint ring, in '
         'every style and brightness', (tester) async {
       for (final style in [StyleTokens.fluid, StyleTokens.crisp]) {
-        for (final scheme in <ColorScheme>[
+        for (final scheme in <UnaColorScheme>[
           const OceanColorScheme.light(),
           const OceanColorScheme.dark(),
         ]) {
@@ -503,7 +503,7 @@ void main() {
           await pumpUna(
             tester,
             list(),
-            theme: ThemeData(style: style, colorScheme: scheme),
+            theme: UnaThemeData(style: style, colorScheme: scheme),
           );
           unawaited(key.currentState!.show());
           await tester.pump();

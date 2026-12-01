@@ -18,13 +18,13 @@ class _ToggleOutlineExampleState extends State<ToggleOutlineExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 8,
       children: [
-        Toggle.outline(
+        UnaToggle.outline(
           value: bold,
           semanticLabel: 'Bold',
           onChanged: (value) => setState(() => bold = value),
           child: const PhosphorIcon(PhosphorIconsRegular.textB),
         ),
-        Toggle.outline(
+        UnaToggle.outline(
           value: italic,
           semanticLabel: 'Italic',
           onChanged: (value) => setState(() => italic = value),

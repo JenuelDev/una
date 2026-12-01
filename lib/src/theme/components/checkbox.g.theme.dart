@@ -9,10 +9,14 @@ part of 'checkbox.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$CheckboxTheme {
+mixin _$UnaCheckboxTheme {
   bool get canMerge => true;
 
-  static CheckboxTheme? lerp(CheckboxTheme? a, CheckboxTheme? b, double t) {
+  static UnaCheckboxTheme? lerp(
+    UnaCheckboxTheme? a,
+    UnaCheckboxTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$CheckboxTheme {
       return t == 0.0 ? a : null;
     }
 
-    return CheckboxTheme(
+    return UnaCheckboxTheme(
       color: Color.lerp(a.color, b.color, t),
       uncheckedColor: Color.lerp(a.uncheckedColor, b.uncheckedColor, t),
       size: lerpDouble$(a.size, b.size, t),
@@ -45,7 +49,7 @@ mixin _$CheckboxTheme {
     );
   }
 
-  CheckboxTheme copyWith({
+  UnaCheckboxTheme copyWith({
     Color? color,
     Color? uncheckedColor,
     double? size,
@@ -55,9 +59,9 @@ mixin _$CheckboxTheme {
     CrossAxisAlignment? crossAxisAlignment,
     EdgeInsetsGeometry? checkboxPadding,
   }) {
-    final _this = (this as CheckboxTheme);
+    final _this = (this as UnaCheckboxTheme);
 
-    return CheckboxTheme(
+    return UnaCheckboxTheme(
       color: color ?? _this.color,
       uncheckedColor: uncheckedColor ?? _this.uncheckedColor,
       size: size ?? _this.size,
@@ -69,8 +73,8 @@ mixin _$CheckboxTheme {
     );
   }
 
-  CheckboxTheme merge(CheckboxTheme? other) {
-    final _this = (this as CheckboxTheme);
+  UnaCheckboxTheme merge(UnaCheckboxTheme? other) {
+    final _this = (this as UnaCheckboxTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -104,8 +108,8 @@ mixin _$CheckboxTheme {
       return false;
     }
 
-    final _this = (this as CheckboxTheme);
-    final _other = (other as CheckboxTheme);
+    final _this = (this as UnaCheckboxTheme);
+    final _other = (other as UnaCheckboxTheme);
 
     return _other.color == _this.color &&
         _other.uncheckedColor == _this.uncheckedColor &&
@@ -119,7 +123,7 @@ mixin _$CheckboxTheme {
 
   @override
   int get hashCode {
-    final _this = (this as CheckboxTheme);
+    final _this = (this as UnaCheckboxTheme);
 
     return Object.hash(
       runtimeType,

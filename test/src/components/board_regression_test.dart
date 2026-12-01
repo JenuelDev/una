@@ -45,7 +45,7 @@ class _Host extends StatefulWidget {
     this.controller,
     this.onMoveExtra,
     this.onItemPressed,
-    this.dragTrigger = BoardDragTrigger.item,
+    this.dragTrigger = UnaBoardDragTrigger.item,
     this.canMove,
     super.key,
   });
@@ -53,12 +53,12 @@ class _Host extends StatefulWidget {
   final Map<String, List<String>> lists;
   final Map<String, int> limits;
   final bool applyMoves;
-  final BoardController<String>? controller;
-  final void Function(BuildContext context, BoardMove<String> move)?
+  final UnaBoardController<String>? controller;
+  final void Function(BuildContext context, UnaBoardMove<String> move)?
   onMoveExtra;
   final void Function(BuildContext context, String item)? onItemPressed;
-  final BoardDragTrigger dragTrigger;
-  final bool Function(BoardMove<String> move)? canMove;
+  final UnaBoardDragTrigger dragTrigger;
+  final bool Function(UnaBoardMove<String> move)? canMove;
 
   @override
   State<_Host> createState() => _HostState();
@@ -68,7 +68,7 @@ class _HostState extends State<_Host> {
   late final lists = {
     for (final entry in widget.lists.entries) entry.key: [...entry.value],
   };
-  final moves = <BoardMove<String>>[];
+  final moves = <UnaBoardMove<String>>[];
   final ended = <String>[];
   bool enabled = true;
 
@@ -81,7 +81,7 @@ class _HostState extends State<_Host> {
       child: SizedBox(
         width: 960,
         height: 500,
-        child: Board<String>(
+        child: UnaBoard<String>(
           controller: widget.controller,
           enabled: enabled,
           expandColumns: false,
@@ -90,7 +90,7 @@ class _HostState extends State<_Host> {
           onDragEnd: ended.add,
           columns: [
             for (final entry in lists.entries)
-              BoardColumn(
+              UnaBoardColumn(
                 id: entry.key,
                 label: 'Column ${entry.key}',
                 items: entry.value,
@@ -100,8 +100,8 @@ class _HostState extends State<_Host> {
           itemBuilder: (context, item, details) {
             final name = '${details.dragging ? 'lifted' : 'item'}-$item';
             _builds[name] = (_builds[name] ?? 0) + 1;
-            return Card(
-              style: const CardTheme(padding: EdgeInsets.zero),
+            return UnaCard(
+              style: const UnaCardTheme(padding: EdgeInsets.zero),
               onTap: widget.onItemPressed == null
                   ? null
                   : () => widget.onItemPressed!(context, item),
@@ -112,8 +112,8 @@ class _HostState extends State<_Host> {
                   height: 56,
                   child: Row(
                     children: [
-                      if (widget.dragTrigger == BoardDragTrigger.handle)
-                        BoardDragHandle(
+                      if (widget.dragTrigger == UnaBoardDragTrigger.handle)
+                        UnaBoardDragHandle(
                           child: _Probe(
                             'handle-$name',
                             child: const SizedBox.square(dimension: 24),
@@ -263,7 +263,7 @@ void main() {
       // The card: the centre of the item's own box is the empty middle of
       // its row, which nothing in the item answers.
       await tester.tap(
-        find.ancestor(of: _item('b1'), matching: find.byType(Card)),
+        find.ancestor(of: _item('b1'), matching: find.byType(UnaCard)),
       );
       await tester.pump();
       await tester.pumpAndSettle();
@@ -322,9 +322,9 @@ void main() {
         tester,
         _Host(
           lists: _abc,
-          onMoveExtra: (context, move) => showDialog<void>(
+          onMoveExtra: (context, move) => showUnaDialog<void>(
             context: context,
-            builder: (context) => const Dialog(title: Text('Moved')),
+            builder: (context) => const UnaDialog(title: Text('Moved')),
           ),
         ),
       );
@@ -602,7 +602,7 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        const _Host(lists: _abc, dragTrigger: BoardDragTrigger.handle),
+        const _Host(lists: _abc, dragTrigger: UnaBoardDragTrigger.handle),
       );
       expect(_inits['handle-item-a1'], 1);
       _host(tester).change(() => _host(tester).enabled = false);
@@ -626,7 +626,7 @@ void main() {
     testWidgets('an item keeps its state when it moves to another column', (
       tester,
     ) async {
-      final controller = BoardController<String>();
+      final controller = UnaBoardController<String>();
       addTearDown(controller.dispose);
       await pumpUna(tester, _Host(controller: controller, lists: _abc));
       expect(_inits['item-a1'], 1);
@@ -800,7 +800,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(1280, 800);
       addTearDown(tester.view.reset);
-      final moves = <BoardMove<String>>[];
+      final moves = <UnaBoardMove<String>>[];
       final lists = {
         'a': ['a1', 'a2'],
         'b': ['b1'],
@@ -808,15 +808,15 @@ void main() {
       await tester.pumpWidget(
         UnaApp(
           navigatorKey: nav,
-          home: Board<String>(
+          home: UnaBoard<String>(
             expandColumns: false,
             canMove: (move) => allowed,
             columns: [
               for (final e in lists.entries)
-                BoardColumn(id: e.key, label: e.key, items: e.value),
+                UnaBoardColumn(id: e.key, label: e.key, items: e.value),
             ],
-            itemBuilder: (context, item, details) => Card(
-              style: const CardTheme(padding: EdgeInsets.zero),
+            itemBuilder: (context, item, details) => UnaCard(
+              style: const UnaCardTheme(padding: EdgeInsets.zero),
               child: SizedBox(
                 key: ValueKey('${details.dragging ? 'lifted' : 'item'}-$item'),
                 height: 56,
@@ -890,7 +890,7 @@ void main() {
 
     testWidgets('canMove is asked when the target changes and at the '
         'drop, not for every pointer event', (tester) async {
-      final asked = <BoardMove<String>>[];
+      final asked = <UnaBoardMove<String>>[];
       await pumpUna(
         tester,
         _Host(

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:una/src/components/surface.dart';
 import 'package:una/una.dart';
 
-/// `showPopover(showArrow: true)`: the arrow is on the edge that faces the
+/// `showUnaPopover(showArrow: true)`: the arrow is on the edge that faces the
 /// rectangle and points at its middle, wherever the popover had to go to
 /// stay on screen.
 void main() {
@@ -20,10 +20,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       UnaApp(
-        theme: ThemeData(motion: motion),
+        theme: UnaThemeData(motion: motion),
         home: Builder(
-          builder: (context) => Button(
-            onPressed: () => showPopover<void>(
+          builder: (context) => UnaButton(
+            onPressed: () => showUnaPopover<void>(
               context: context,
               anchorRect: anchor,
               showArrow: showArrow,
@@ -112,10 +112,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       UnaApp(
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
         home: Builder(
-          builder: (context) => Button(
-            onPressed: () => showPopover<void>(
+          builder: (context) => UnaButton(
+            onPressed: () => showUnaPopover<void>(
               context: context,
               anchorRect: anchor,
               showArrow: true,

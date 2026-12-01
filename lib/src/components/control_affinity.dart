@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 
-/// Which side of its label a `Checkbox`, a `Radio` or a `Switch` sits on,
-/// and which side of its row the control of a `SwitchListTile`, a
-/// `CheckboxListTile` or a `RadioListTile`.
+/// Which side of its label a `UnaCheckbox`, a `UnaRadio` or a `UnaSwitch` sits
+/// on, and which side of its row the control of a `UnaSwitchListTile`, a
+/// `UnaCheckboxListTile` or a `UnaRadioListTile`.
 enum ControlAffinity {
   /// The control comes first and the label follows it: on the left where
   /// text runs left to right.
@@ -17,7 +17,8 @@ enum ControlAffinity {
 /// Lays out a control beside its label and description, on the side
 /// [affinity] names.
 ///
-/// Internal to the package: the row `Checkbox`, `Radio` and `Switch` share.
+/// Internal to the package: the row `UnaCheckbox`, `UnaRadio` and `UnaSwitch`
+/// share.
 class ControlLabelRow extends StatelessWidget {
   /// Creates the row of a labelled control.
   const ControlLabelRow({
@@ -69,9 +70,9 @@ class ControlLabelRow extends StatelessWidget {
   }
 }
 
-/// The label and description beside a `Checkbox`, a `Radio` or a `Switch`,
-/// one above the other, in the styles the three share: the label in the
-/// foreground at medium weight, the description muted.
+/// The label and description beside a `UnaCheckbox`, a `UnaRadio` or a
+/// `UnaSwitch`, one above the other, in the styles the three share: the label
+/// in the foreground at medium weight, the description muted.
 ///
 /// Either may be missing; with neither there is nothing to show, and the
 /// callers pass no label to [ControlLabelRow] at all.
@@ -102,7 +103,7 @@ class ControlLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final label = this.label;
     final description = this.description;
     Widget column = Column(

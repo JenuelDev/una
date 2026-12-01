@@ -1,26 +1,25 @@
-import 'package:flutter/material.dart'
-    hide Dialog, Theme, ThemeData, showDialog;
+import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' as m;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/una.dart';
 
 void main() {
-  final darkTheme = ThemeData(
+  final darkTheme = UnaThemeData(
     brightness: Brightness.dark,
     colorScheme: const GraphiteColorScheme.dark(),
   );
 
-  group('ThemeScope', () {
+  group('UnaThemeScope', () {
     testWidgets('publishes the Una theme to its subtree', (tester) async {
-      late ThemeData seen;
+      late UnaThemeData seen;
       await tester.pumpWidget(
         UnaApp(
-          home: ThemeScope(
+          home: UnaThemeScope(
             data: darkTheme,
             child: Builder(
               builder: (context) {
-                seen = Theme.of(context);
+                seen = UnaTheme.of(context);
                 return const SizedBox.shrink();
               },
             ),
@@ -36,11 +35,11 @@ void main() {
       late TextStyle style;
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(
+          theme: UnaThemeData(
             brightness: Brightness.light,
             colorScheme: const GraphiteColorScheme.light(),
           ),
-          home: ThemeScope(
+          home: UnaThemeScope(
             data: darkTheme,
             child: Builder(
               builder: (context) {
@@ -58,7 +57,7 @@ void main() {
       late IconThemeData icons;
       await tester.pumpWidget(
         UnaApp(
-          home: ThemeScope(
+          home: UnaThemeScope(
             data: darkTheme,
             child: Builder(
               builder: (context) {
@@ -76,7 +75,7 @@ void main() {
       late DefaultSelectionStyle selection;
       await tester.pumpWidget(
         UnaApp(
-          home: ThemeScope(
+          home: UnaThemeScope(
             data: darkTheme,
             child: Builder(
               builder: (context) {
@@ -97,7 +96,7 @@ void main() {
       late m.ThemeData material;
       await tester.pumpWidget(
         UnaApp(
-          home: ThemeScope(
+          home: UnaThemeScope(
             data: darkTheme,
             child: UnaMaterial(
               child: Builder(
@@ -115,29 +114,29 @@ void main() {
     });
   });
 
-  group('showDialog theme inheritance', () {
+  group('showUnaDialog theme inheritance', () {
     testWidgets("a dialog opened from a scope keeps that scope's theme", (
       tester,
     ) async {
       // A route is built under the Navigator, so without the fix the dialog
       // would pick up the app theme and clash with the panel it came from.
-      late ThemeData insideDialog;
+      late UnaThemeData insideDialog;
 
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(
+          theme: UnaThemeData(
             brightness: Brightness.light,
             colorScheme: const GraphiteColorScheme.light(),
           ),
-          home: ThemeScope(
+          home: UnaThemeScope(
             data: darkTheme,
             child: Builder(
-              builder: (context) => Button(
-                onPressed: () => showDialog<void>(
+              builder: (context) => UnaButton(
+                onPressed: () => showUnaDialog<void>(
                   context: context,
                   builder: (context) {
-                    insideDialog = Theme.of(context);
-                    return const Dialog(child: Text('hi'));
+                    insideDialog = UnaTheme.of(context);
+                    return const UnaDialog(child: Text('hi'));
                   },
                 ),
                 child: const Text('open'),

@@ -2,14 +2,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// Pins the una palette and the tokens it added to [ColorScheme].
+/// Pins the una palette and the tokens it added to [UnaColorScheme].
 ///
 /// The blue scheme sets every optional token; every other
 /// scheme — and any scheme an app wrote by hand — leaves them unset and gets
 /// the fallbacks, which is why both halves are locked here.
 void main() {
   // A scheme that states only the required tokens.
-  const bare = ColorScheme(
+  const bare = UnaColorScheme(
     background: Color(0xffffffff),
     foreground: Color(0xff101010),
     card: Color(0xfffefefe),
@@ -34,22 +34,22 @@ void main() {
 
   group('OceanColorScheme', () {
     test('Slate is the default scheme of a theme, per brightness', () {
-      expect(ThemeData().colorScheme, const SlateColorScheme.light());
-      expect(ThemeData().brightness, Brightness.light);
+      expect(UnaThemeData().colorScheme, const SlateColorScheme.light());
+      expect(UnaThemeData().brightness, Brightness.light);
       expect(
-        ThemeData(brightness: Brightness.dark).colorScheme,
+        UnaThemeData(brightness: Brightness.dark).colorScheme,
         const SlateColorScheme.dark(),
       );
-      // Made the way `ColorScheme.fromSeed` makes one from Tailwind's
+      // Made the way `UnaColorScheme.fromSeed` makes one from Tailwind's
       // slate-500: the same primary, to the rounding of a channel.
-      final seeded = ColorScheme.fromSeed(const Color(0xFF64748B)).primary;
+      final seeded = UnaColorScheme.fromSeed(const Color(0xFF64748B)).primary;
       const slate = SlateColorScheme.light();
       expect((seeded.r - slate.primary.r).abs(), lessThan(1.5 / 255));
       expect((seeded.g - slate.primary.g).abs(), lessThan(1.5 / 255));
       expect((seeded.b - slate.primary.b).abs(), lessThan(1.5 / 255));
       // And a theme given only the dark scheme reads its brightness off it.
       expect(
-        ThemeData(colorScheme: const OceanColorScheme.dark()).brightness,
+        UnaThemeData(colorScheme: const OceanColorScheme.dark()).brightness,
         Brightness.dark,
       );
     });
@@ -273,7 +273,7 @@ void main() {
     });
 
     test('a scheme that names no optional token relies on the fallbacks', () {
-      for (final s in const <ColorScheme>[bare]) {
+      for (final s in const <UnaColorScheme>[bare]) {
         expect(s.tint, s.primary);
         expect(s.tintForeground, s.primaryForeground);
         expect(s.borderStrong, s.input);
@@ -383,7 +383,7 @@ void main() {
     test('lerp interpolates explicit tokens', () {
       final a = bare.copyWith(tint: const Color(0xff000000));
       final b = bare.copyWith(tint: const Color(0xffffffff));
-      final mid = ColorScheme.lerp(a, b, .5);
+      final mid = UnaColorScheme.lerp(a, b, .5);
       expect(mid.tint.r, closeTo(.5, .01));
       expect(mid.tint.a, 1);
     });
@@ -392,14 +392,14 @@ void main() {
       const light = OceanColorScheme.light();
       const dark = OceanColorScheme.dark();
       for (final t in [0.0, .25, .5, .75, 1.0]) {
-        final mid = ColorScheme.lerp(light, dark, t);
+        final mid = UnaColorScheme.lerp(light, dark, t);
         expect(mid.tint.a, 1, reason: 't=$t');
         expect(mid.foregroundSubtle.a, 1, reason: 't=$t');
         expect(mid.bar.a, 1, reason: 't=$t');
         expect(mid.success.a, 1, reason: 't=$t');
       }
-      expect(ColorScheme.lerp(light, dark, 0), light);
-      expect(ColorScheme.lerp(light, dark, 1), dark);
+      expect(UnaColorScheme.lerp(light, dark, 0), light);
+      expect(UnaColorScheme.lerp(light, dark, 1), dark);
     });
 
     test('lerp from a scheme that relies on a fallback starts at the '
@@ -410,7 +410,7 @@ void main() {
       // nothing, which shows as every tinted icon flashing translucent
       // during a theme change.
       const blue = OceanColorScheme.light();
-      final mid = ColorScheme.lerp(bare, blue, .5);
+      final mid = UnaColorScheme.lerp(bare, blue, .5);
 
       expect(mid.tint, Color.lerp(bare.tint, blue.tint, .5));
       expect(mid.tint.a, 1);
@@ -422,7 +422,7 @@ void main() {
       expect(mid.success, Color.lerp(bare.success, blue.success, .5));
       expect(mid.warning, Color.lerp(bare.warning, blue.warning, .5));
       // The same holds in the other direction…
-      final back = ColorScheme.lerp(blue, bare, .5);
+      final back = UnaColorScheme.lerp(blue, bare, .5);
       expect(back.tint, Color.lerp(blue.tint, bare.tint, .5));
       // …and for the chart and sidebar tokens, which work the same way.
       expect(mid.chart1, Color.lerp(bare.chart1, blue.chart1, .5));
@@ -432,24 +432,24 @@ void main() {
     test('lerp between two schemes that both rely on a fallback keeps '
         'relying on it', () {
       final other = bare.copyWith(primary: const Color(0xff00ff00));
-      final mid = ColorScheme.lerp(bare, other, .5);
+      final mid = UnaColorScheme.lerp(bare, other, .5);
       // Still unset, so it follows the interpolated primary.
       expect(mid.tint, mid.primary);
       expect(mid.bar, mid.card);
-      expect(ColorScheme.lerp(bare, other, 0), bare);
-      expect(ColorScheme.lerp(bare, other, 1), other);
+      expect(UnaColorScheme.lerp(bare, other, 0), bare);
+      expect(UnaColorScheme.lerp(bare, other, 1), other);
     });
   });
 
   group('the tokens reach the component themes', () {
     test('una outline buttons take the strong border', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       expect(
         theme.outlineButtonTheme.decoration!.border!.top!.color,
         theme.colorScheme.borderStrong,
       );
       // nova keeps shadcn's `--border`.
-      final nova = ThemeData(
+      final nova = UnaThemeData(
         style: StyleTokens.crisp,
         colorScheme: const GraphiteColorScheme.light(),
       );
@@ -461,7 +461,7 @@ void main() {
 
     test('bars, navigation and chips read tint, bar and accentBorder', () {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
+        final theme = UnaThemeData(brightness: brightness);
         final s = theme.colorScheme;
         final barOpacity = brightness == Brightness.dark ? .95 : .94;
 
@@ -500,7 +500,7 @@ void main() {
 
     test('a scheme of required tokens only themes the new widgets through '
         'the fallbacks', () {
-      final theme = ThemeData(colorScheme: bare, style: StyleTokens.crisp);
+      final theme = UnaThemeData(colorScheme: bare, style: StyleTokens.crisp);
       final s = theme.colorScheme;
       expect(theme.navigationBarTheme.selectedIconColor, s.primary);
       expect(theme.chatBubbleTheme.outgoingColor, s.primary);

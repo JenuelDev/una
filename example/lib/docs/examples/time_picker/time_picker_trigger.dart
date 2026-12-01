@@ -21,10 +21,10 @@ class _TimePickerTriggerExampleState extends State<TimePickerTriggerExample> {
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        TimePicker(
+        UnaTimePicker(
           value: reminder,
           onChanged: (value) => setState(() => reminder = value),
-          triggerBuilder: (context, value, toggle) => Chip(
+          triggerBuilder: (context, value, toggle) => UnaChip(
             leading: const PhosphorIcon(PhosphorIconsRegular.bell),
             label: Text(
               value == null ? 'Remind me' : formatTimeOfDay(context, value),
@@ -33,7 +33,7 @@ class _TimePickerTriggerExampleState extends State<TimePickerTriggerExample> {
             onPressed: toggle,
           ),
         ),
-        TimePicker(
+        UnaTimePicker(
           value: bedtime,
           onChanged: (value) => setState(() => bedtime = value),
           leading: const PhosphorIcon(PhosphorIconsRegular.moon),

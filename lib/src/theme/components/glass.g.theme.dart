@@ -9,10 +9,10 @@ part of 'glass.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$GlassTheme {
+mixin _$UnaGlassTheme {
   bool get canMerge => true;
 
-  static GlassTheme? lerp(GlassTheme? a, GlassTheme? b, double t) {
+  static UnaGlassTheme? lerp(UnaGlassTheme? a, UnaGlassTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$GlassTheme {
       return t == 0.0 ? a : null;
     }
 
-    return GlassTheme(
+    return UnaGlassTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       blur: lerpDouble$(a.blur, b.blur, t),
       saturation: lerpDouble$(a.saturation, b.saturation, t),
@@ -38,7 +38,7 @@ mixin _$GlassTheme {
     );
   }
 
-  GlassTheme copyWith({
+  UnaGlassTheme copyWith({
     LiquidGlassMode? liquidGlass,
     double? blur,
     double? saturation,
@@ -49,9 +49,9 @@ mixin _$GlassTheme {
     double? borderWidth,
     BorderRadius? borderRadius,
   }) {
-    final _this = (this as GlassTheme);
+    final _this = (this as UnaGlassTheme);
 
-    return GlassTheme(
+    return UnaGlassTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       blur: blur ?? _this.blur,
       saturation: saturation ?? _this.saturation,
@@ -64,8 +64,8 @@ mixin _$GlassTheme {
     );
   }
 
-  GlassTheme merge(GlassTheme? other) {
-    final _this = (this as GlassTheme);
+  UnaGlassTheme merge(UnaGlassTheme? other) {
+    final _this = (this as UnaGlassTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -98,8 +98,8 @@ mixin _$GlassTheme {
       return false;
     }
 
-    final _this = (this as GlassTheme);
-    final _other = (other as GlassTheme);
+    final _this = (this as UnaGlassTheme);
+    final _other = (other as UnaGlassTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.blur == _this.blur &&
@@ -114,7 +114,7 @@ mixin _$GlassTheme {
 
   @override
   int get hashCode {
-    final _this = (this as GlassTheme);
+    final _this = (this as UnaGlassTheme);
 
     return Object.hash(
       runtimeType,

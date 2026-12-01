@@ -90,20 +90,20 @@ const PhosphorIcon(PhosphorIconsRegular.house)''',
             '`iconOpticalStrength` is how much of the difference a smaller '
             'icon makes up, from 0 (nothing, which switches it off) to 1 '
             '(every icon below 24 has the 1.5 pixel line of one at 24). '
-            'The theme resolves them into `ThemeData.phosphorIconTheme`, '
+            'The theme resolves them into `UnaThemeData.phosphorIconTheme`, '
             'which can also be set directly, for the app or for a '
             'subtree.',
           ),
           CodeBlock(
             code: '''
 // For the app: a stronger correction.
-ThemeData(
+UnaThemeData(
   style: StyleTokens.fluid.copyWith(iconOpticalStrength: .8),
 )
 
 // Off, here only.
-Theme(
-  data: Theme.of(context).copyWith(
+UnaTheme(
+  data: UnaTheme.of(context).copyWith(
     phosphorIconTheme: const PhosphorIconTheme(strength: 0),
   ),
   child: toolbar,
@@ -131,7 +131,7 @@ Theme(
           description:
               'The convention throughout Una kit is the regular weight at '
               'rest and the fill weight of the same icon when selected. It '
-              'is what `NavigationDestination.selectedIcon` is for.',
+              'is what `UnaNavigationDestination.selectedIcon` is for.',
           builder: (_) => const IconsSelectedExample(),
         ),
       ),

@@ -27,7 +27,7 @@ Future<void> _loadFont() async {
 }
 
 /// Pumps the Board page as the component library shows it: inside the
-/// docs' `SelectionArea`, which wants every mouse drag for itself.
+/// docs' `UnaSelectionArea`, which wants every mouse drag for itself.
 Future<void> _pumpPage(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1280, 2400);
   tester.view.devicePixelRatio = 1;
@@ -35,9 +35,9 @@ Future<void> _pumpPage(WidgetTester tester) async {
   addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(
     UnaApp(
-      theme: ThemeData(textTheme: TextTheme(family: _font)),
+      theme: UnaThemeData(textTheme: UnaTextTheme(family: _font)),
       builder: (context, child) => UnaMaterial(child: child!),
-      home: Scaffold(body: ComponentDocPage(doc: boardDoc)),
+      home: UnaScaffold(body: ComponentDocPage(doc: boardDoc)),
     ),
   );
   await tester.pump(const Duration(milliseconds: 300));
@@ -97,10 +97,10 @@ void main() {
       of: find
           .ancestor(
             of: inExample('Export a board as CSV'),
-            matching: find.byType(Card),
+            matching: find.byType(UnaCard),
           )
           .first,
-      matching: find.byType(BoardDragHandle),
+      matching: find.byType(UnaBoardDragHandle),
     );
     final home = tester.getCenter(inExample('Export a board as CSV'));
     await _drag(
@@ -130,7 +130,7 @@ void main() {
     await _pumpPage(tester);
     final cards = find.descendant(
       of: find.byType(BoardManyExample),
-      matching: find.byType(Card),
+      matching: find.byType(UnaCard),
     );
     expect(cards, findsWidgets);
     expect(cards.evaluate().length, lessThan(90));

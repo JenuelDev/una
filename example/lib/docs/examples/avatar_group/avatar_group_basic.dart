@@ -15,15 +15,15 @@ class AvatarGroupBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
+    final theme = UnaTheme.of(context);
+    return UnaCard(
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          AvatarGroup(
+          UnaAvatarGroup(
             size: 28,
-            children: [for (final photo in _photos) Avatar(photo)],
+            children: [for (final photo in _photos) UnaAvatar(photo)],
           ),
           Flexible(
             child: Text(

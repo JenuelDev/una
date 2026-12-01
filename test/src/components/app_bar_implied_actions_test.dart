@@ -13,11 +13,11 @@ void main() {
     bool imply = true,
     Widget? endDrawer,
     bool sliver = false,
-  }) => Scaffold(
+  }) => UnaScaffold(
     endDrawer: endDrawer,
     appBar: sliver
         ? null
-        : AppBar(
+        : UnaAppBar(
             title: const Text('Page'),
             actions: actions,
             automaticallyImplyActions: imply,
@@ -25,7 +25,7 @@ void main() {
     body: sliver
         ? CustomScrollView(
             slivers: [
-              SliverAppBar(
+              UnaSliverAppBar(
                 title: const Text('Page'),
                 actions: actions,
                 automaticallyImplyActions: imply,
@@ -38,7 +38,7 @@ void main() {
 
   group('the action a bar shows by itself', () {
     for (final sliver in [false, true]) {
-      final bar = sliver ? 'SliverAppBar' : 'AppBar';
+      final bar = sliver ? 'UnaSliverAppBar' : 'UnaAppBar';
 
       testWidgets('$bar: a menu button at the end over a scaffold with an '
           'end drawer, and it opens the drawer', (tester) async {
@@ -88,7 +88,7 @@ void main() {
 
       testWidgets('$bar: none without an end drawer', (tester) async {
         await pump(tester, page(sliver: sliver));
-        expect(find.byType(IconButton), findsNothing);
+        expect(find.byType(UnaIconButton), findsNothing);
       });
     }
   });

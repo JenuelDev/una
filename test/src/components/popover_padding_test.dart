@@ -7,20 +7,20 @@ import '../../una_harness.dart';
 void main() {
   testWidgets('a popover opened under a bar does not pad its content by the '
       'bar', (tester) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     final list = GlobalKey();
     await pumpUna(
       tester,
-      Scaffold(
-        appBar: const AppBar(title: Text('Page')),
+      UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Page')),
         // The overlay a popover opens in is the navigator's, and the
         // navigator is in the scaffold's body, which the bar pads.
         body: Navigator(
           onGenerateRoute: (settings) => UnaPageRoute<void>(
             settings: settings,
             builder: (context) => Center(
-              child: Popover(
+              child: UnaPopover(
                 controller: controller,
                 builder: (context) => SizedBox(
                   width: 120,
@@ -40,7 +40,7 @@ void main() {
       ),
     );
     expect(
-      MediaQuery.paddingOf(tester.element(find.byType(Popover))).top,
+      MediaQuery.paddingOf(tester.element(find.byType(UnaPopover))).top,
       greaterThan(0),
       reason: 'the page under the bar is padded by it',
     );

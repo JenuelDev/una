@@ -16,10 +16,10 @@ class CarouselPhotosExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Carousel(
+      child: UnaCarousel(
         height: 240,
         loop: true,
         showIndicator: true,

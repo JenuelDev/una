@@ -20,8 +20,8 @@ import 'package:una/src/utils/entrance.dart';
 import 'package:una/src/utils/fade_in_by.dart';
 import 'package:una/src/utils/mouse_area.dart';
 
-/// Opens and closes an overlay anchored to a widget: a [Popover], a
-/// `Tooltip`, a `HoverCard`, a `ContextMenu`, a `DropdownMenu`.
+/// Opens and closes an overlay anchored to a widget: a [UnaPopover], a
+/// `UnaTooltip`, a `UnaHoverCard`, a `UnaContextMenu`, a `UnaDropdownMenu`.
 ///
 /// [open] shows the overlay where its widget anchors it. [openAt] shows it
 /// with its corner at a point instead, as a context menu opens at the
@@ -30,13 +30,13 @@ import 'package:una/src/utils/mouse_area.dart';
 /// ```dart
 /// GestureDetector(
 ///   onSecondaryTapDown: (details) => menu.openAt(details.globalPosition),
-///   child: ContextMenu(controller: menu, items: items, child: canvas),
+///   child: UnaContextMenu(controller: menu, items: items, child: canvas),
 /// )
 /// ```
-class PopoverController extends ChangeNotifier {
+class UnaPopoverController extends ChangeNotifier {
   /// Creates a controller. The overlay starts closed unless [isOpen] is
   /// true.
-  PopoverController({bool isOpen = false}) : _isOpen = isOpen;
+  UnaPopoverController({bool isOpen = false}) : _isOpen = isOpen;
 
   bool _isOpen = false;
 
@@ -93,7 +93,7 @@ class PopoverController extends ChangeNotifier {
 
 /// Shows a floating panel next to its [child], shadcn/ui's `Popover`.
 ///
-/// Open and close it with a [PopoverController] or with [open].
+/// Open and close it with a [UnaPopoverController] or with [open].
 ///
 /// By default the popover takes the keyboard focus when it opens and keeps
 /// it until it closes, as a menu or a small form should. A popover that
@@ -101,19 +101,19 @@ class PopoverController extends ChangeNotifier {
 /// [requestFocus] to false and leaves the caret where it is:
 ///
 /// ```dart
-/// Popover(
+/// UnaPopover(
 ///   controller: suggestions,
 ///   requestFocus: false,
 ///   // The same group for the field: a click on the panel is then not a
 ///   // click outside the field, which would take its focus on a desktop.
 ///   groupId: group,
 ///   builder: (context) => const SuggestionList(),
-///   child: TextField(groupId: group, onChanged: search),
+///   child: UnaTextField(groupId: group, onChanged: search),
 /// )
 /// ```
-class Popover extends StatefulWidget {
+class UnaPopover extends StatefulWidget {
   /// Creates a popover that shows [builder] next to [child].
-  const Popover({
+  const UnaPopover({
     super.key,
     required this.child,
     required this.builder,
@@ -142,7 +142,7 @@ class Popover extends StatefulWidget {
   /// a hover group, a tap region that leaves the child out, an entrance and
   /// an exit of their own.
   @internal
-  const Popover.internal({
+  const UnaPopover.internal({
     super.key,
     required this.child,
     required this.builder,
@@ -167,34 +167,34 @@ class Popover extends StatefulWidget {
          'Either controller or open must be provided',
        );
 
-  /// {@template Popover.builder}
+  /// {@template UnaPopover.builder}
   /// The widget displayed as a popover.
   /// {@endtemplate}
   final WidgetBuilder builder;
 
-  /// {@template Popover.child}
+  /// {@template UnaPopover.child}
   /// The child widget.
   /// {@endtemplate}
   final Widget child;
 
-  /// {@template Popover.controller}
+  /// {@template UnaPopover.controller}
   /// Opens and closes the popover. Its `openAt` opens the popover with its
   /// corner at a point in global coordinates instead of at its [anchor].
   /// {@endtemplate}
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
-  /// {@template Popover.open}
+  /// {@template UnaPopover.open}
   /// Whether the popover is open, for a parent that holds that state
   /// itself. Give this or a [controller], not both.
   /// {@endtemplate}
   final bool? open;
 
-  /// {@template Popover.closeOnTapOutside}
+  /// {@template UnaPopover.closeOnTapOutside}
   /// Closes the popover when the user taps outside, defaults to true.
   /// {@endtemplate}
   final bool closeOnTapOutside;
 
-  /// {@template Popover.requestFocus}
+  /// {@template UnaPopover.requestFocus}
   /// Whether the popover takes the keyboard focus when it opens, defaults
   /// to true. The name is `ModalRoute.requestFocus`'s, which does the same
   /// for a route.
@@ -220,37 +220,37 @@ class Popover extends StatefulWidget {
   /// {@endtemplate}
   final bool requestFocus;
 
-  ///{@template Popover.anchor}
-  /// Where the popover is placed against its [Popover.child].
+  ///{@template UnaPopover.anchor}
+  /// Where the popover is placed against its [UnaPopover.child].
   ///
   /// Defaults to `AnchorAuto(offset: Offset(0, 4))`, below the child, and
   /// above it when there is no room below.
   /// {@endtemplate}
   final AnchorBase? anchor;
 
-  /// {@template Popover.shadows}
+  /// {@template UnaPopover.shadows}
   /// The shadows under the surface, a list such as [Shadows.md].
   /// {@endtemplate}
   final List<BoxShadow>? shadows;
 
-  /// {@template Popover.padding}
-  /// The padding inside the surface, around the [Popover.builder]'s
+  /// {@template UnaPopover.padding}
+  /// The padding inside the surface, around the [UnaPopover.builder]'s
   /// content.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Popover.decoration}
+  /// {@template UnaPopover.decoration}
   /// The decoration of the surface: its fill, border and radius.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Popover.filter}
+  /// {@template UnaPopover.filter}
   /// The filter applied to what is behind the surface, such as the blur
   /// of a translucent one.
   /// {@endtemplate}
   final ImageFilter? filter;
 
-  /// {@template Popover.groupId}
+  /// {@template UnaPopover.groupId}
   /// The `TapRegion` group of the popover, for a widget outside it that
   /// should count as inside: a tap on anything in the group does not close
   /// the popover, and a text field given the same `groupId` keeps its
@@ -282,13 +282,13 @@ class Popover extends StatefulWidget {
   @internal
   final Duration? exitDuration;
 
-  /// {@template Popover.textStyle}
+  /// {@template UnaPopover.textStyle}
   /// The default text style of the popover's content.
   /// {@endtemplate}
   final TextStyle? textStyle;
 
-  /// {@template Popover.showArrow}
-  /// Whether the popover has an arrow pointing at its [Popover.child],
+  /// {@template UnaPopover.showArrow}
+  /// Whether the popover has an arrow pointing at its [UnaPopover.child],
   /// defaults to the theme's, and then to false.
   ///
   /// The arrow is part of the surface: one shape with it, under the same
@@ -306,18 +306,19 @@ class Popover extends StatefulWidget {
   final bool? showArrow;
 
   @override
-  State<Popover> createState() => _PopoverState();
+  State<UnaPopover> createState() => _PopoverState();
 }
 
-class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
+class _PopoverState extends State<UnaPopover>
+    with SingleTickerProviderStateMixin {
   final _popoverKey = UniqueKey();
-  PopoverController? _controller;
-  PopoverController get controller => widget.controller ?? _controller!;
+  UnaPopoverController? _controller;
+  UnaPopoverController get controller => widget.controller ?? _controller!;
 
   late final AnimationController animationController;
 
   /// Around the popover: it has the focus while anything in the popover
-  /// does, and takes it when a popover with [Popover.requestFocus] opens, so
+  /// does, and takes it when a popover with [UnaPopover.requestFocus] opens, so
   /// that key events reach the popover before anything in it is focused.
   final _popoverFocusNode = FocusNode(debugLabel: 'Popover');
 
@@ -377,7 +378,7 @@ class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
 
   Object get groupId => widget.groupId ?? _popoverKey;
 
-  /// The size of [Popover.child] as last laid out, for the arrow to find
+  /// The size of [UnaPopover.child] as last laid out, for the arrow to find
   /// the middle of. Asked while the overlay is built, a frame after the
   /// child was laid out.
   Size? _childSize() {
@@ -389,7 +390,7 @@ class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
     if (widget.controller == null) {
-      _controller = PopoverController(isOpen: widget.open ?? false);
+      _controller = UnaPopoverController(isOpen: widget.open ?? false);
     }
     animationController = AnimationController(
       vsync: this,
@@ -487,7 +488,7 @@ class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(covariant Popover oldWidget) {
+  void didUpdateWidget(covariant UnaPopover oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.exitDuration != oldWidget.exitDuration) {
       _syncExitDuration();
@@ -499,7 +500,7 @@ class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
       final previous = oldWidget.controller ?? _controller!;
       previous.removeListener(_onPopoverToggle);
       if (widget.controller == null) {
-        _controller = PopoverController(isOpen: previous.isOpen);
+        _controller = UnaPopoverController(isOpen: previous.isOpen);
       } else if (oldWidget.controller == null) {
         _controller!.dispose();
         _controller = null;
@@ -519,7 +520,7 @@ class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
-    // Remove the listener from the provided `PopoverController`
+    // Remove the listener from the provided `UnaPopoverController`
     // or our internal controller.
     controller.removeListener(_onPopoverToggle);
 
@@ -535,7 +536,7 @@ class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  /// The [PopoverController.position] the popover was last built for, and
+  /// The [UnaPopoverController.position] the popover was last built for, and
   /// whether it has been built at all.
   Offset? _builtPosition;
   bool _built = false;
@@ -575,7 +576,7 @@ class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     // Grows out of the edge that faces the trigger; the portal says which.
     final entrance = widget.entrance ?? EntranceSpec.of(Motion.of(context));
@@ -620,9 +621,9 @@ class _PopoverState extends State<Popover> with SingleTickerProviderStateMixin {
 
     final effectiveFilter = widget.filter ?? theme.popoverTheme.filter;
 
-    SurfaceArrow? arrow;
+    UnaSurfaceArrow? arrow;
     if (widget.showArrow ?? theme.popoverTheme.showArrow ?? false) {
-      arrow = SurfaceArrow(
+      arrow = UnaSurfaceArrow(
         anchor: effectiveAnchor,
         size: theme.popoverTheme.arrowSize ?? 10,
         radius: theme.popoverTheme.arrowRadius ?? 2,
@@ -789,13 +790,13 @@ class PopoverTapGroups extends InheritedWidget {
 /// on a tap outside or on Escape, and the returned future completes with
 /// the value it was popped with.
 ///
-/// The content is wrapped in a [Surface] of [kind]; pass
-/// [Surface.new]'s parameters through [padding] and [decoration], or set
+/// The content is wrapped in a [UnaSurface] of [kind]; pass
+/// [UnaSurface.new]'s parameters through [padding] and [decoration], or set
 /// [surface] to false to draw your own.
 ///
 /// [showArrow] puts an arrow on the edge that faces the rectangle, pointing
-/// at its middle wherever the popover had to go, as `Popover.showArrow`
-/// does; it defaults to `PopoverTheme.showArrow`. The surface draws it, so
+/// at its middle wherever the popover had to go, as `UnaPopover.showArrow`
+/// does; it defaults to `UnaPopoverTheme.showArrow`. The surface draws it, so
 /// it needs [surface].
 ///
 /// The popover takes the keyboard focus when it opens, like any route. Set
@@ -803,15 +804,15 @@ class PopoverTapGroups extends InheritedWidget {
 /// focus where it is: a toolbar over a text selection must not take the
 /// caret. Escape still closes the popover then, before anything under it.
 /// Its content is another route, though, and no Tab stop from the page:
-/// anchor a `Popover` to a widget when it should be one.
+/// anchor a `UnaPopover` to a widget when it should be one.
 ///
 /// [barrierLabel] names the barrier that dismisses the popover for a screen
-/// reader; it defaults to the localized "Dismiss", as `showDialog`'s does.
-Future<T?> showPopover<T>({
+/// reader; it defaults to the localized "Dismiss", as `showUnaDialog`'s does.
+Future<T?> showUnaPopover<T>({
   required BuildContext context,
   required Rect anchorRect,
   required WidgetBuilder builder,
-  SurfaceKind kind = SurfaceKind.popover,
+  UnaSurfaceKind kind = UnaSurfaceKind.popover,
   bool surface = true,
   EdgeInsetsGeometry? padding,
   UnaDecoration? decoration,
@@ -834,18 +835,18 @@ Future<T?> showPopover<T>({
         )
       : anchorRect;
   // The route is built under the navigator; republish a theme applied to the
-  // subtree the popover was opened from (see ThemeScope).
-  final theme = Theme.of(context, listen: false);
+  // subtree the popover was opened from (see UnaThemeScope).
+  final theme = UnaTheme.of(context, listen: false);
   final popoverTheme = theme.popoverTheme;
   final arrow = surface && (showArrow ?? popoverTheme.showArrow ?? false)
-      ? SurfaceArrow(
+      ? UnaSurfaceArrow(
           anchor: _AnchoredPopoverRoute.anchor,
           size: popoverTheme.arrowSize ?? 10,
           radius: popoverTheme.arrowRadius ?? 2,
           targetSize: () => anchorRect.size,
         )
       : null;
-  // It arrives and leaves like a `Popover`: on the motion tokens, and
+  // It arrives and leaves like a `UnaPopover`: on the motion tokens, and
   // faster out than in.
   final motion = Motion.of(context);
   return navigator.push(
@@ -866,7 +867,7 @@ Future<T?> showPopover<T>({
       builder: (routeContext) {
         Widget content = Builder(builder: builder);
         if (surface) {
-          content = Surface(
+          content = UnaSurface(
             kind: kind,
             padding: padding,
             decoration: decoration,
@@ -874,7 +875,7 @@ Future<T?> showPopover<T>({
             child: content,
           );
         }
-        return Theme(data: theme, child: content);
+        return UnaTheme(data: theme, child: content);
       },
     ),
   );
@@ -909,7 +910,7 @@ class _AnchoredPopoverRoute<T> extends PopupRoute<T> {
 
   /// Where [_AnchorRectLayout] puts the popover, said the way a [Portal]
   /// with this anchor would: below the rectangle and centred on it, or
-  /// above it as the fallback. A `SurfaceArrow` reads the placement against
+  /// above it as the fallback. A `UnaSurfaceArrow` reads the placement against
   /// it.
   static const anchor = AnchorAuto(
     fallback: AnchorAuto(

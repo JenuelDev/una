@@ -38,10 +38,10 @@ class AccordionSingleExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 600),
-      child: Accordion<({String content, String title})>(
+      child: UnaAccordion<({String content, String title})>(
         children: [
           for (final item in _items)
-            AccordionItem(
+            UnaAccordionItem(
               value: item,
               title: Text(item.title),
               child: Text(item.content),
@@ -76,10 +76,10 @@ class AccordionMultipleExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 600),
-      child: Accordion<({String content, String title})>.multiple(
+      child: UnaAccordion<({String content, String title})>.multiple(
         children: [
           for (final item in _items)
-            AccordionItem(
+            UnaAccordionItem(
               value: item,
               title: Text(item.title),
               child: Text(item.content),

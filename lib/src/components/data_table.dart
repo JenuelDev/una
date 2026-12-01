@@ -15,7 +15,7 @@ import 'package:una/src/raw_components/pressable.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 
-/// Width of the leading checkbox column in a selectable [DataTable].
+/// Width of the leading checkbox column in a selectable [UnaDataTable].
 ///
 /// Wide enough for the default 16px cell inset plus a 16px checkbox.
 const _kSelectionColumnExtent = FixedTableSpanExtent(56);
@@ -42,7 +42,7 @@ class _RemainingMinusTrailingFixedExtent extends TableSpanExtent {
   }
 }
 
-/// The direction a [DataTable] is sorted in.
+/// The direction a [UnaDataTable] is sorted in.
 enum SortDirection {
   /// Smallest first, in the order the column's `compare` gives.
   ascending,
@@ -54,11 +54,11 @@ enum SortDirection {
   SortDirection get flipped => this == ascending ? descending : ascending;
 }
 
-/// A column definition for a [DataTable].
+/// A column definition for a [UnaDataTable].
 @immutable
-class DataTableColumn<T> {
+class UnaDataTableColumn<T> {
   /// Creates a column definition.
-  const DataTableColumn({
+  const UnaDataTableColumn({
     required this.id,
     required this.header,
     required this.cellBuilder,
@@ -82,7 +82,7 @@ class DataTableColumn<T> {
   /// Compares two rows by this column.
   ///
   /// With a controller that holds its rows, a column is sortable when this
-  /// is non-null. A [DataTableController.remote] sorts at the source and
+  /// is non-null. A [UnaDataTableController.remote] sorts at the source and
   /// never calls it: there, pass `sortable: true`.
   final Comparator<T>? compare;
 
@@ -110,12 +110,12 @@ class DataTableColumn<T> {
   bool get sortable => _sortable ?? compare != null;
 }
 
-/// What a [DataTableController.remote] asks its source for: one page, in
+/// What a [UnaDataTableController.remote] asks its source for: one page, in
 /// the current order, narrowed by the current query.
 @immutable
-class DataTablePageRequest {
+class UnaDataTablePageRequest {
   /// Creates a request for [page].
-  const DataTablePageRequest({
+  const UnaDataTablePageRequest({
     required this.page,
     required this.pageSize,
     this.sortColumnId,
@@ -135,7 +135,7 @@ class DataTablePageRequest {
   /// The direction of the sort. Meaningless while [sortColumnId] is null.
   final SortDirection sortDirection;
 
-  /// Whatever the app set as [DataTableController.query]: a search string,
+  /// Whatever the app set as [UnaDataTableController.query]: a search string,
   /// a filter object. Null for none.
   final Object? query;
 
@@ -144,7 +144,7 @@ class DataTablePageRequest {
 
   @override
   bool operator ==(Object other) =>
-      other is DataTablePageRequest &&
+      other is UnaDataTablePageRequest &&
       other.page == page &&
       other.pageSize == pageSize &&
       other.sortColumnId == sortColumnId &&
@@ -157,42 +157,42 @@ class DataTablePageRequest {
 
   @override
   String toString() =>
-      'DataTablePageRequest(page: $page, pageSize: $pageSize, '
+      'UnaDataTablePageRequest(page: $page, pageSize: $pageSize, '
       'sortColumnId: $sortColumnId, sortDirection: ${sortDirection.name}, '
       'query: $query)';
 }
 
-/// What the source of a [DataTableController.remote] answers a
-/// [DataTablePageRequest] with: the rows of the page and, when it knows,
+/// What the source of a [UnaDataTableController.remote] answers a
+/// [UnaDataTablePageRequest] with: the rows of the page and, when it knows,
 /// how many rows there are in all.
 @immutable
-class DataTablePage<T> {
+class UnaDataTablePage<T> {
   /// Creates the answer to a request.
-  const DataTablePage({required this.rows, this.rowCount});
+  const UnaDataTablePage({required this.rows, this.rowCount});
 
   /// The rows of the page, in the order they are shown. At most a page
   /// size of them; fewer only on the last page.
   final List<T> rows;
 
   /// The number of rows the source has in all, with the request's query
-  /// applied. It becomes the controller's [DataTableController.rowCount];
+  /// applied. It becomes the controller's [UnaDataTableController.rowCount];
   /// null leaves that as it is.
   final int? rowCount;
 }
 
-/// Holds the sort, filter, paging and selection state of a [DataTable].
+/// Holds the sort, filter, paging and selection state of a [UnaDataTable].
 ///
 /// The unnamed constructor owns the source rows and derives [visibleRows]
 /// from them, so sorting or filtering never mutates what the caller passed
-/// in. [DataTableController.remote] holds one page at a time and asks a
+/// in. [UnaDataTableController.remote] holds one page at a time and asks a
 /// source for each: the sort, the page and the [query] are reported to it,
 /// not applied here.
-class DataTableController<T> extends ChangeNotifier {
+class UnaDataTableController<T> extends ChangeNotifier {
   /// Creates a controller over [rows].
   ///
   /// [sortColumnId] and [sortDirection] set the initial sort, and [filter] the
   /// initial filter.
-  DataTableController({
+  UnaDataTableController({
     List<T> rows = const [],
     this.pageSize,
     String? sortColumnId,
@@ -207,7 +207,7 @@ class DataTableController<T> extends ChangeNotifier {
   /// Creates a controller for rows that live somewhere else: a server, a
   /// database, a list too long to hold.
   ///
-  /// [onPageRequested] is called for the first page when a [DataTable] (or
+  /// [onPageRequested] is called for the first page when a [UnaDataTable] (or
   /// any listener) attaches, and again whenever the [page], the sort or the
   /// [query] changes. It answers with the rows of that page; while it is
   /// pending [isLoading] is true and the table shows skeleton rows. An
@@ -217,10 +217,10 @@ class DataTableController<T> extends ChangeNotifier {
   ///
   /// [rowCount] is the number of rows the source has in all, which is what
   /// gives the pager its last page. A source that reports a total with each
-  /// page hands it back in [DataTablePage.rowCount]:
+  /// page hands it back in [UnaDataTablePage.rowCount]:
   ///
   /// ```dart
-  /// final controller = DataTableController<Order>.remote(
+  /// final controller = UnaDataTableController<Order>.remote(
   ///   pageSize: 20,
   ///   onPageRequested: (request) async {
   ///     final result = await api.orders(
@@ -230,7 +230,7 @@ class DataTableController<T> extends ChangeNotifier {
   ///       descending: request.sortDirection == SortDirection.descending,
   ///       search: request.query as String?,
   ///     );
-  ///     return DataTablePage(rows: result.rows, rowCount: result.total);
+  ///     return UnaDataTablePage(rows: result.rows, rowCount: result.total);
   ///   },
   /// );
   /// ```
@@ -238,12 +238,14 @@ class DataTableController<T> extends ChangeNotifier {
   /// While it is null the pager offers a next page for as long as the last
   /// one came back full.
   ///
-  /// A column is sortable with `DataTableColumn(sortable: true)`; no
+  /// A column is sortable with `UnaDataTableColumn(sortable: true)`; no
   /// comparator is called. Selection is by key, so it survives a change of
   /// page.
-  DataTableController.remote({
+  UnaDataTableController.remote({
     required int this.pageSize,
-    required Future<DataTablePage<T>> Function(DataTablePageRequest request)
+    required Future<UnaDataTablePage<T>> Function(
+      UnaDataTablePageRequest request,
+    )
     onPageRequested,
     int? rowCount,
     String? sortColumnId,
@@ -263,11 +265,11 @@ class DataTableController<T> extends ChangeNotifier {
   /// How many rows to show per page. Null disables paging.
   final int? pageSize;
 
-  final Future<DataTablePage<T>> Function(DataTablePageRequest request)?
+  final Future<UnaDataTablePage<T>> Function(UnaDataTablePageRequest request)?
   _onPageRequested;
 
   /// Whether the rows come from a source, a page at a time: the controller
-  /// was made with [DataTableController.remote].
+  /// was made with [UnaDataTableController.remote].
   bool get isRemote => _onPageRequested != null;
 
   int? _rowCount;
@@ -294,13 +296,13 @@ class DataTableController<T> extends ChangeNotifier {
   /// The number of rows the source has in all, when known. Null for a
   /// controller that holds its rows; see [totalRowCount].
   ///
-  /// Set from each [DataTablePage.rowCount] that is not null, and
+  /// Set from each [UnaDataTablePage.rowCount] that is not null, and
   /// settable for a total learnt some other way. A count that leaves the
   /// current page past the end goes to the last page.
   int? get rowCount => _rowCount;
 
   set rowCount(int? value) {
-    assert(isRemote, 'rowCount belongs to a DataTableController.remote.');
+    assert(isRemote, 'rowCount belongs to a UnaDataTableController.remote.');
     if (_rowCount == value) return;
     _rowCount = value;
     if (_page > pageCount) {
@@ -314,12 +316,12 @@ class DataTableController<T> extends ChangeNotifier {
 
   /// What narrows the rows of a remote table: a search string, a filter
   /// object, whatever the source understands. Handed to it in every
-  /// [DataTablePageRequest]. Setting it goes back to the first page and
+  /// [UnaDataTablePageRequest]. Setting it goes back to the first page and
   /// asks again.
   Object? get query => _query;
 
   set query(Object? value) {
-    assert(isRemote, 'query belongs to a DataTableController.remote.');
+    assert(isRemote, 'query belongs to a UnaDataTableController.remote.');
     if (_query == value) return;
     _query = value;
     _page = 1;
@@ -335,7 +337,7 @@ class DataTableController<T> extends ChangeNotifier {
   }
 
   /// The request the current state amounts to.
-  DataTablePageRequest get _currentRequest => DataTablePageRequest(
+  UnaDataTablePageRequest get _currentRequest => UnaDataTablePageRequest(
     page: _page,
     pageSize: pageSize!,
     sortColumnId: _sortColumnId,
@@ -349,7 +351,7 @@ class DataTableController<T> extends ChangeNotifier {
     _loading = true;
     _error = null;
     if (notify) _notify();
-    Future<DataTablePage<T>>.sync(
+    Future<UnaDataTablePage<T>>.sync(
       () => _onPageRequested!(_currentRequest),
     ).then(
       (answer) {
@@ -406,9 +408,9 @@ class DataTableController<T> extends ChangeNotifier {
   int _page = 1;
   final Set<Object> _selectedKeys = {};
 
-  /// Set by [DataTable] so the controller can resolve a column id to its
+  /// Set by [UnaDataTable] so the controller can resolve a column id to its
   /// comparator without the caller having to hand it the columns twice.
-  List<DataTableColumn<T>> _columns = const [];
+  List<UnaDataTableColumn<T>> _columns = const [];
 
   /// The unfiltered, unsorted source rows. For a remote controller, the
   /// rows of the page that was last loaded.
@@ -517,7 +519,7 @@ class DataTableController<T> extends ChangeNotifier {
     return (total / pageSize!).ceil();
   }
 
-  DataTableColumn<T>? _columnById(String? id) {
+  UnaDataTableColumn<T>? _columnById(String? id) {
     if (id == null) return null;
     for (final column in _columns) {
       if (column.id == id) return column;
@@ -592,19 +594,19 @@ class DataTableController<T> extends ChangeNotifier {
   }
 }
 
-/// {@template DataTable}
+/// {@template UnaDataTable}
 /// A sortable, selectable, paginated table.
 ///
 /// Mirrors shadcn/ui's Data Table, which is a composition rather than a single
 /// primitive: this wraps [UnaTable] for presentation and adds a
-/// [DataTableController] for sort, filter, page and selection state.
+/// [UnaDataTableController] for sort, filter, page and selection state.
 ///
 /// ```dart
-/// DataTable<User>(
+/// UnaDataTable<User>(
 ///   controller: controller,
 ///   keyOf: (user) => user.id,
 ///   columns: [
-///     DataTableColumn(
+///     UnaDataTableColumn(
 ///       id: 'name',
 ///       header: 'Name',
 ///       cellBuilder: (context, user) => Text(user.name),
@@ -618,9 +620,9 @@ class DataTableController<T> extends ChangeNotifier {
 /// no shrink-wrap, so this needs a bounded height — give it one via [height],
 /// an [Expanded], or a [SizedBox].
 /// {@endtemplate}
-class DataTable<T> extends StatefulWidget {
-  /// {@macro DataTable}
-  const DataTable({
+class UnaDataTable<T> extends StatefulWidget {
+  /// {@macro UnaDataTable}
+  const UnaDataTable({
     super.key,
     required this.columns,
     required this.controller,
@@ -637,15 +639,15 @@ class DataTable<T> extends StatefulWidget {
     this.showSelectionCount = true,
   }) : assert(
          !selectable || keyOf != null,
-         'A selectable DataTable needs keyOf to identify its rows',
+         'A selectable UnaDataTable needs keyOf to identify its rows',
        );
 
   /// The columns to render, in order. Columns with `visible: false` are
   /// skipped.
-  final List<DataTableColumn<T>> columns;
+  final List<UnaDataTableColumn<T>> columns;
 
   /// The state of the table.
-  final DataTableController<T> controller;
+  final UnaDataTableController<T> controller;
 
   /// Returns a stable identity for a row, used for selection.
   final Object Function(T row)? keyOf;
@@ -673,7 +675,7 @@ class DataTable<T> extends StatefulWidget {
   final WidgetBuilder? emptyBuilder;
 
   /// Builds what is shown in place of the rows when a
-  /// [DataTableController.remote] could not load a page: `error` is what
+  /// [UnaDataTableController.remote] could not load a page: `error` is what
   /// the source threw and `retry` asks for the page again. Defaults to a
   /// short message and a retry button.
   final Widget Function(
@@ -688,17 +690,17 @@ class DataTable<T> extends StatefulWidget {
   final bool? showPagination;
 
   /// Replaces the default pagination bar.
-  final Widget Function(BuildContext context, DataTableController<T>)?
+  final Widget Function(BuildContext context, UnaDataTableController<T>)?
   paginationBuilder;
 
   /// Whether the footer reports "n of m row(s) selected".
   final bool showSelectionCount;
 
   @override
-  State<DataTable<T>> createState() => _DataTableState<T>();
+  State<UnaDataTable<T>> createState() => _DataTableState<T>();
 }
 
-class _DataTableState<T> extends State<DataTable<T>> {
+class _DataTableState<T> extends State<UnaDataTable<T>> {
   @override
   void initState() {
     super.initState();
@@ -708,7 +710,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
   }
 
   @override
-  void didUpdateWidget(DataTable<T> oldWidget) {
+  void didUpdateWidget(UnaDataTable<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
       oldWidget.controller.removeListener(_onControllerChanged);
@@ -759,7 +761,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
       child: FractionallySizedBox(
         widthFactor: factor,
         alignment: alignment ?? AlignmentDirectional.centerStart,
-        child: const Skeleton(height: 14),
+        child: const UnaSkeleton(height: 14),
       ),
     );
   }
@@ -770,12 +772,12 @@ class _DataTableState<T> extends State<DataTable<T>> {
     if (builder != null) return builder(context, error, controller.reload);
     final strings = UnaLocalizations.of(context);
     return Center(
-      child: Empty(
+      child: UnaEmpty(
         title: Text(strings.dataTable.loadFailed),
         actions: [
-          Button(
-            variant: ButtonVariant.outline,
-            size: ButtonSize.sm,
+          UnaButton(
+            variant: UnaButtonVariant.outline,
+            size: UnaButtonSize.sm,
             onPressed: controller.reload,
             child: Text(strings.dataTable.retry),
           ),
@@ -784,11 +786,11 @@ class _DataTableState<T> extends State<DataTable<T>> {
     );
   }
 
-  List<DataTableColumn<T>> get _visibleColumns =>
+  List<UnaDataTableColumn<T>> get _visibleColumns =>
       widget.columns.where((c) => c.visible).toList();
 
   TableSpanExtent? _resolveDataColumnExtent(
-    List<DataTableColumn<T>> columns,
+    List<UnaDataTableColumn<T>> columns,
     int dataColumnIndex,
   ) {
     final column = columns[dataColumnIndex];
@@ -803,9 +805,9 @@ class _DataTableState<T> extends State<DataTable<T>> {
     return _RemainingMinusTrailingFixedExtent(trailingFixed);
   }
 
-  /// The rightmost column without a [DataTableColumn.extent] that sits
+  /// The rightmost column without a [UnaDataTableColumn.extent] that sits
   /// before the trailing fixed-width suffix.
-  int? _flexColumnIndex(List<DataTableColumn<T>> columns) {
+  int? _flexColumnIndex(List<UnaDataTableColumn<T>> columns) {
     final trailingStart = _trailingFixedStartIndex(columns);
     for (var i = trailingStart - 1; i >= 0; i--) {
       if (columns[i].extent == null) return i;
@@ -813,7 +815,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
     return null;
   }
 
-  int _trailingFixedStartIndex(List<DataTableColumn<T>> columns) {
+  int _trailingFixedStartIndex(List<UnaDataTableColumn<T>> columns) {
     var start = columns.length;
     while (start > 0 && columns[start - 1].extent is FixedTableSpanExtent) {
       start--;
@@ -822,7 +824,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
   }
 
   double _sumTrailingFixedExtents(
-    List<DataTableColumn<T>> columns,
+    List<UnaDataTableColumn<T>> columns,
     int fromIndex,
   ) {
     var sum = 0.0;
@@ -836,9 +838,9 @@ class _DataTableState<T> extends State<DataTable<T>> {
 
   Widget _buildHeaderCell(
     BuildContext context,
-    DataTableColumn<T> column,
+    UnaDataTableColumn<T> column,
   ) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final controller = widget.controller;
     final isSorted = controller.sortColumnId == column.id;
 
@@ -892,7 +894,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
     return MergeSemantics(
       child: Semantics(
         label: UnaLocalizations.of(context).dataTable.selectAll,
-        child: Checkbox(
+        child: UnaCheckbox(
           value: allSelected,
           // Nothing to select while a page is on its way.
           enabled: !controller.isLoading,
@@ -913,7 +915,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final controller = widget.controller;
     final columns = _visibleColumns;
     final rows = controller.visibleRows;
@@ -931,7 +933,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
       table = _buildError(context, error);
     } else if (rows.isEmpty && !loading) {
       table =
-          widget.emptyBuilder?.call(context) ?? const Center(child: Empty());
+          widget.emptyBuilder?.call(context) ?? const Center(child: UnaEmpty());
     } else {
       table = UnaTable(
         columnCount: columnCount,
@@ -975,7 +977,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
                   : null,
               child: selection
                   ? const ExcludeSemantics(
-                      child: Skeleton(width: 16, height: 16),
+                      child: UnaSkeleton(width: 16, height: 16),
                     )
                   : _buildPlaceholder(
                       vicinity.row,
@@ -1000,7 +1002,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
                         vicinity.row +
                         1,
                   ),
-                  child: Checkbox(
+                  child: UnaCheckbox(
                     value: controller.isSelected(key),
                     onChanged: (_) => controller.toggleSelected(key),
                   ),
@@ -1065,7 +1067,7 @@ class _DataTableState<T> extends State<DataTable<T>> {
         ..add(const Spacer())
         ..add(
           widget.paginationBuilder?.call(context, controller) ??
-              PaginationCompact(
+              UnaPaginationCompact(
                 page: controller.page,
                 pageCount: controller.pageCount,
                 onPageChanged: (page) => controller.page = page,

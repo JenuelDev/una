@@ -10,28 +10,28 @@ import 'package:una/src/utils/debug_check.dart';
 /// A button that holds only an icon.
 ///
 /// ```dart
-/// IconButton.ghost(
+/// UnaIconButton.ghost(
 ///   icon: const PhosphorIcon(PhosphorIconsRegular.archive),
 ///   tooltip: 'Archive',
 ///   onPressed: _archive,
 /// )
 /// ```
 ///
-/// It is a [Button] in the square sizes — shadcn/ui's
+/// It is a [UnaButton] in the square sizes — shadcn/ui's
 /// `<Button size="icon">`, `icon-sm` and `icon-lg` — with the name an
 /// icon-only control needs: give it a [tooltip], which also names it for
 /// assistive technology, or a [semanticLabel].
 ///
 /// It takes the same variants as a button, except the link (pass `variant:`
-/// or use named constructors like [IconButton.ghost]), the same three
+/// or use named constructors like [UnaIconButton.ghost]), the same three
 /// sizes, and the same [style] object for anything else. Over a picture,
-/// [IconButton.glass] puts it on a disc of Liquid Glass on Apple platforms
+/// [UnaIconButton.glass] puts it on a disc of Liquid Glass on Apple platforms
 /// and of frosted glass elsewhere.
-class IconButton extends StatefulWidget {
+class UnaIconButton extends StatefulWidget {
   /// Creates an icon button: the primary variant unless [variant] says
-  /// otherwise or, in an `AppBar` or `SliverAppBar`, the variant the bar
+  /// otherwise or, in a `UnaAppBar` or `UnaSliverAppBar`, the variant the bar
   /// gives the buttons in it.
-  const IconButton({
+  const UnaIconButton({
     super.key,
     this.variant,
     required this.icon,
@@ -50,13 +50,13 @@ class IconButton extends StatefulWidget {
     this.tooltip,
     this.style,
   }) : assert(
-         variant != ButtonVariant.link,
-         "IconButton doesn't support the link variant",
+         variant != UnaButtonVariant.link,
+         "UnaIconButton doesn't support the link variant",
        );
 
   /// Creates a destructive variant icon button, typically for warning or
   /// error actions.
-  const IconButton.destructive({
+  const UnaIconButton.destructive({
     super.key,
     required this.icon,
     this.onPressed,
@@ -73,11 +73,11 @@ class IconButton extends StatefulWidget {
     this.semanticLabel,
     this.tooltip,
     this.style,
-  }) : variant = ButtonVariant.destructive;
+  }) : variant = UnaButtonVariant.destructive;
 
   /// Creates an outline variant icon button, typically with a bordered
   /// appearance.
-  const IconButton.outline({
+  const UnaIconButton.outline({
     super.key,
     required this.icon,
     this.onPressed,
@@ -94,11 +94,11 @@ class IconButton extends StatefulWidget {
     this.semanticLabel,
     this.tooltip,
     this.style,
-  }) : variant = ButtonVariant.outline;
+  }) : variant = UnaButtonVariant.outline;
 
   /// Creates a secondary variant icon button, typically for less prominent
   /// actions.
-  const IconButton.secondary({
+  const UnaIconButton.secondary({
     super.key,
     required this.icon,
     this.onPressed,
@@ -115,10 +115,10 @@ class IconButton extends StatefulWidget {
     this.semanticLabel,
     this.tooltip,
     this.style,
-  }) : variant = ButtonVariant.secondary;
+  }) : variant = UnaButtonVariant.secondary;
 
   /// Creates a ghost variant icon button, typically with minimal styling.
-  const IconButton.ghost({
+  const UnaIconButton.ghost({
     super.key,
     required this.icon,
     this.onPressed,
@@ -135,13 +135,13 @@ class IconButton extends StatefulWidget {
     this.semanticLabel,
     this.tooltip,
     this.style,
-  }) : variant = ButtonVariant.ghost;
+  }) : variant = UnaButtonVariant.ghost;
 
   /// Creates an icon button on a disc of glass: Liquid Glass where the app
   /// draws it, frosted glass elsewhere. For a button over a picture — a
   /// close button on a photo viewer, the actions on a cover. See
-  /// `ButtonVariant.glass`.
-  const IconButton.glass({
+  /// `UnaButtonVariant.glass`.
+  const UnaIconButton.glass({
     super.key,
     required this.icon,
     this.onPressed,
@@ -158,25 +158,25 @@ class IconButton extends StatefulWidget {
     this.semanticLabel,
     this.tooltip,
     this.style,
-  }) : variant = ButtonVariant.glass;
+  }) : variant = UnaButtonVariant.glass;
 
-  /// {@macro Button.variant}
-  final ButtonVariant? variant;
+  /// {@macro UnaButton.variant}
+  final UnaButtonVariant? variant;
 
-  /// {@macro Button.onPressed}
+  /// {@macro UnaButton.onPressed}
   final VoidCallback? onPressed;
 
-  /// {@macro Button.onLongPress}
+  /// {@macro UnaButton.onLongPress}
   final VoidCallback? onLongPress;
 
   /// The icon. It takes the button's icon size and foreground colour.
   final Widget icon;
 
-  /// The size: [ButtonSize.regular], the default, [ButtonSize.sm] or
-  /// [ButtonSize.lg]. They are read as the theme's square sizes
-  /// (`ButtonSizesTheme.icon`, `iconSm`, `iconLg`), which size the glyph
+  /// The size: [UnaButtonSize.regular], the default, [UnaButtonSize.sm] or
+  /// [UnaButtonSize.lg]. They are read as the theme's square sizes
+  /// (`UnaButtonSizesTheme.icon`, `iconSm`, `iconLg`), which size the glyph
   /// independently of a text button's at the same step.
-  final ButtonSize? size;
+  final UnaButtonSize? size;
 
   /// What assistive technology reads for the button. An icon alone says
   /// nothing, so give this or a [tooltip].
@@ -184,48 +184,48 @@ class IconButton extends StatefulWidget {
 
   /// What the button does, in a word or two: "Archive", "More options".
   ///
-  /// Shown in a `Tooltip` when the button is hovered, focused or, on a
+  /// Shown in a `UnaTooltip` when the button is hovered, focused or, on a
   /// touch screen, held, and used as the [semanticLabel] when that is not
   /// given — so an icon button with a tooltip is named for everyone.
   final String? tooltip;
 
-  /// {@macro Button.loading}
+  /// {@macro UnaButton.loading}
   ///
   /// On an icon button the spinner takes the place of the icon.
   final bool loading;
 
-  /// {@macro Button.mouseCursor}
+  /// {@macro UnaButton.mouseCursor}
   final MouseCursor? mouseCursor;
 
-  /// {@macro Button.autofocus}
+  /// {@macro UnaButton.autofocus}
   final bool autofocus;
 
-  /// {@macro Button.focusNode}
+  /// {@macro UnaButton.focusNode}
   final FocusNode? focusNode;
 
-  /// {@macro Button.enabled}
+  /// {@macro UnaButton.enabled}
   final bool enabled;
 
-  /// {@macro Button.statesController}
+  /// {@macro UnaButton.statesController}
   final WidgetStatesController? statesController;
 
-  /// {@macro Button.onHover}
+  /// {@macro UnaButton.onHover}
   final ValueChanged<bool>? onHover;
 
-  /// {@macro Button.onFocusChange}
+  /// {@macro UnaButton.onFocusChange}
   final ValueChanged<bool>? onFocusChange;
 
-  /// {@macro Button.style}
+  /// {@macro UnaButton.style}
   ///
-  /// On an icon button `ButtonTheme.width`, `height`, `padding` and
+  /// On an icon button `UnaButtonTheme.width`, `height`, `padding` and
   /// `iconSize` replace the square size's.
-  final ButtonTheme? style;
+  final UnaButtonTheme? style;
 
   @override
-  State<IconButton> createState() => _IconButtonState();
+  State<UnaIconButton> createState() => _IconButtonState();
 }
 
-class _IconButtonState extends State<IconButton> {
+class _IconButtonState extends State<UnaIconButton> {
   /// The node the button and its tooltip share when the caller gives
   /// none: the tooltip shows on keyboard focus by listening to it.
   FocusNode? _ownFocusNode;
@@ -235,11 +235,11 @@ class _IconButtonState extends State<IconButton> {
     // Kept once made, so a tooltip coming or going does not move the
     // focus to another node.
     if (widget.tooltip == null && _ownFocusNode == null) return null;
-    return _ownFocusNode ??= FocusNode(debugLabel: 'IconButton');
+    return _ownFocusNode ??= FocusNode(debugLabel: 'UnaIconButton');
   }
 
   @override
-  void didUpdateWidget(IconButton oldWidget) {
+  void didUpdateWidget(UnaIconButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.focusNode != null && _ownFocusNode != null) {
       // The caller's node takes over. Disposed after the frame, once the
@@ -260,7 +260,7 @@ class _IconButtonState extends State<IconButton> {
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
 
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final widget = this.widget;
     final variant = BarButtonScope.variantOf(context, widget.variant);
     final style = BarButtonScope.styleOf(
@@ -271,21 +271,23 @@ class _IconButtonState extends State<IconButton> {
     final tooltip = widget.tooltip;
     final focusNode = _focusNode;
 
-    final merged = Button.themeOf(context, variant).merge(style);
+    final merged = UnaButton.themeOf(context, variant).merge(style);
     final sizes = merged.sizesTheme;
     // The square sizes, not the text-button ones: shadcn sizes an icon
     // button's glyph independently of a text button's at the same step
     // (`.cn-button-size-icon-sm` keeps 16 where `.cn-button-size-sm` drops
     // to 14). Which step, as for a text button, falls back to the variant
     // theme's.
-    final metrics = switch (widget.size ?? merged.size ?? ButtonSize.regular) {
-      ButtonSize.regular => sizes?.icon ?? theme.buttonSizesTheme.icon!,
-      ButtonSize.sm =>
+    final metrics = switch (widget.size ??
+        merged.size ??
+        UnaButtonSize.regular) {
+      UnaButtonSize.regular => sizes?.icon ?? theme.buttonSizesTheme.icon!,
+      UnaButtonSize.sm =>
         sizes?.iconSm ??
             theme.buttonSizesTheme.iconSm ??
             sizes?.sm ??
             theme.buttonSizesTheme.sm!,
-      ButtonSize.lg =>
+      UnaButtonSize.lg =>
         sizes?.iconLg ??
             theme.buttonSizesTheme.iconLg ??
             sizes?.lg ??
@@ -304,17 +306,17 @@ class _IconButtonState extends State<IconButton> {
     // a disc.
     if (radiusToken != null &&
         decoration == null &&
-        variant != ButtonVariant.glass &&
-        !ButtonGroupScope.isWithin(context)) {
+        variant != UnaButtonVariant.glass &&
+        !UnaButtonGroupScope.isWithin(context)) {
       decoration = theme.buttonDecoration(
         radius: theme.radii.resolve(radiusToken),
       );
     }
 
     final label = widget.semanticLabel ?? tooltip;
-    final Widget button = Button(
+    final Widget button = UnaButton(
       variant: variant,
-      style: (style ?? const ButtonTheme()).copyWith(
+      style: (style ?? const UnaButtonTheme()).copyWith(
         // A size with no width of its own stays square.
         width: style?.width ?? metrics.width ?? height,
         height: height,
@@ -340,7 +342,7 @@ class _IconButtonState extends State<IconButton> {
     );
 
     if (tooltip == null) return button;
-    return Tooltip(
+    return UnaTooltip(
       focusNode: focusNode,
       builder: (context) => Text(tooltip),
       child: button,

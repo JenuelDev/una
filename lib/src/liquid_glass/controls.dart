@@ -15,7 +15,7 @@ import 'package:una/src/utils/shadow.dart';
 /// The package's `GlassSwitch` with una's colours and size: flat at
 /// rest, a lens of glass while it is pressed or dragged.
 ///
-/// Built by `Switch` when Liquid Glass is active; not public.
+/// Built by `UnaSwitch` when Liquid Glass is active; not public.
 class LiquidGlassSwitch extends StatelessWidget {
   /// Creates a Liquid Glass switch.
   const LiquidGlassSwitch({
@@ -439,7 +439,7 @@ class LiquidGlassSegment {
 /// selection is a lens of glass that slides and stretches between
 /// segments.
 ///
-/// Built by `SegmentedControl` when Liquid Glass is active; not public.
+/// Built by `UnaSegmentedControl` when Liquid Glass is active; not public.
 class LiquidGlassSegmentedControl extends StatelessWidget {
   /// Creates a Liquid Glass segmented control.
   const LiquidGlassSegmentedControl({
@@ -470,7 +470,7 @@ class LiquidGlassSegmentedControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final onSelected = this.onSelected;
     final textStyle = theme.textTheme.small.copyWith(
       color: theme.colorScheme.foreground,

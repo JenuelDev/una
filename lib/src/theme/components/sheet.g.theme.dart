@@ -9,10 +9,10 @@ part of 'sheet.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SheetTheme {
+mixin _$UnaSheetTheme {
   bool get canMerge => true;
 
-  static SheetTheme? lerp(SheetTheme? a, SheetTheme? b, double t) {
+  static UnaSheetTheme? lerp(UnaSheetTheme? a, UnaSheetTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$SheetTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SheetTheme(
+    return UnaSheetTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       side: t < 0.5 ? a.side : b.side,
       constraints: BoxConstraints.lerp(a.constraints, b.constraints, t),
@@ -68,9 +68,9 @@ mixin _$SheetTheme {
     );
   }
 
-  SheetTheme copyWith({
+  UnaSheetTheme copyWith({
     LiquidGlassMode? liquidGlass,
-    SheetSide? side,
+    UnaSheetSide? side,
     BoxConstraints? constraints,
     Color? backgroundColor,
     ImageFilter? filter,
@@ -97,9 +97,9 @@ mixin _$SheetTheme {
     double? dragHandleHeight,
     BorderRadius? dragHandleBorderRadius,
   }) {
-    final _this = (this as SheetTheme);
+    final _this = (this as UnaSheetTheme);
 
-    return SheetTheme(
+    return UnaSheetTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       side: side ?? _this.side,
       constraints: constraints ?? _this.constraints,
@@ -131,8 +131,8 @@ mixin _$SheetTheme {
     );
   }
 
-  SheetTheme merge(SheetTheme? other) {
-    final _this = (this as SheetTheme);
+  UnaSheetTheme merge(UnaSheetTheme? other) {
+    final _this = (this as UnaSheetTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -185,8 +185,8 @@ mixin _$SheetTheme {
       return false;
     }
 
-    final _this = (this as SheetTheme);
-    final _other = (other as SheetTheme);
+    final _this = (this as UnaSheetTheme);
+    final _other = (other as UnaSheetTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.side == _this.side &&
@@ -219,7 +219,7 @@ mixin _$SheetTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SheetTheme);
+    final _this = (this as UnaSheetTheme);
 
     return Object.hashAll([
       runtimeType,

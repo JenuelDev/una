@@ -15,11 +15,11 @@ class AutocompleteCustomExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: Autocomplete<Person>(
+      child: UnaAutocomplete<Person>(
         placeholder: const Text('Invite someone'),
         // Asks as soon as the field has the focus, before anything is
         // typed, and highlights the first row so Enter takes it.

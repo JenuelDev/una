@@ -42,15 +42,15 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
 
   @override
   DefaultThemeNoSecondaryBorderVariant rebuild({
-    ColorScheme? colorScheme,
+    UnaColorScheme? colorScheme,
     BorderRadius? radius,
-    TextTheme? effectiveTextTheme,
+    UnaTextTheme? effectiveTextTheme,
     StyleTokens? style,
     FormFactor? formFactor,
     Spacing? spacing,
     Object? menuColorScheme = DefaultThemeVariant.unsetMenuColorScheme,
     Object? menuTranslucent = DefaultThemeVariant.unsetMenuTranslucent,
-    MenuAccent? menuAccent,
+    UnaMenuAccent? menuAccent,
   }) {
     return DefaultThemeNoSecondaryBorderVariant(
       colorScheme: colorScheme ?? this.colorScheme,
@@ -65,7 +65,7 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
             DefaultThemeVariant.unsetMenuColorScheme,
           )
           ? this.menuColorScheme
-          : menuColorScheme as ColorScheme?,
+          : menuColorScheme as UnaColorScheme?,
       menuTranslucent:
           identical(menuTranslucent, DefaultThemeVariant.unsetMenuTranslucent)
           ? this.menuTranslucent
@@ -108,8 +108,8 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
   }
 
   @override
-  SelectTheme selectTheme() => super.selectTheme().merge(
-    SelectTheme(
+  UnaSelectTheme selectTheme() => super.selectTheme().merge(
+    UnaSelectTheme(
       decoration: UnaDecoration(
         border: UnaBorder.all(
           borderRadius: controlRadius,
@@ -122,11 +122,11 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
   );
 
   @override
-  SwitchTheme switchTheme() {
+  UnaSwitchTheme switchTheme() {
     final height = style.switchHeight;
     final radius = BorderRadius.all(Radius.circular(height));
     return super.switchTheme().merge(
-      SwitchTheme(
+      UnaSwitchTheme(
         decoration: UnaDecoration(
           border: UnaBorder.all(
             borderRadius: radius,
@@ -140,7 +140,7 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
   }
 
   @override
-  CheckboxTheme checkboxTheme() {
+  UnaCheckboxTheme checkboxTheme() {
     final checkboxRadius = BorderRadius.all(
       Radius.circular(style.checkboxRadius),
     );
@@ -155,7 +155,7 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
       focusedBorder: UnaBorder.all(width: 2),
     );
     return super.checkboxTheme().merge(
-      CheckboxTheme(
+      UnaCheckboxTheme(
         decoration: decorationWith(controlBorderColor),
         checkedDecoration: decorationWith(colorScheme.primary),
       ),
@@ -163,7 +163,7 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
   }
 
   @override
-  RadioTheme radioTheme() {
+  UnaRadioTheme radioTheme() {
     final base = super.radioTheme();
     final circleRadius = BorderRadius.all(
       Radius.circular(base.circleSize ?? 8),
@@ -177,7 +177,7 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
           ),
         );
     return base.merge(
-      RadioTheme(
+      UnaRadioTheme(
         decoration: adapt(base.decoration),
         checkedDecoration: adapt(base.checkedDecoration),
       ),
@@ -185,7 +185,7 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
   }
 
   @override
-  TabsTheme tabsTheme() {
+  UnaTabsTheme tabsTheme() {
     final base = super.tabsTheme();
     // A style with a tab height pads the label to fill it exactly, and the
     // focus reserve is inside that height too: left as it is, the label is
@@ -193,7 +193,7 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
     // descenders. The reserve comes out of the padding instead.
     final reserve = (focusReserve(0)?.vertical ?? 0) / 2;
     return base.merge(
-      TabsTheme(
+      UnaTabsTheme(
         tabPadding: style.tabHeight == null
             ? null
             : base.tabPadding
@@ -213,8 +213,8 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
   }
 
   @override
-  ContextMenuTheme contextMenuTheme() => super.contextMenuTheme().merge(
-    ContextMenuTheme(
+  UnaContextMenuTheme contextMenuTheme() => super.contextMenuTheme().merge(
+    UnaContextMenuTheme(
       itemDecoration: UnaDecoration(
         border: UnaBorder.all(borderRadius: itemRadius, width: 0),
         focusedBorder: decorationTheme().border,
@@ -223,16 +223,16 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
   );
 
   @override
-  CalendarTheme calendarTheme() => super.calendarTheme().merge(
-    const CalendarTheme(
+  UnaCalendarTheme calendarTheme() => super.calendarTheme().merge(
+    const UnaCalendarTheme(
       yearSelectorMinWidth: 100,
       monthSelectorMinWidth: 130,
     ),
   );
 
   @override
-  TimeFieldTheme timeFieldTheme() => super.timeFieldTheme().merge(
-    TimeFieldTheme(
+  UnaTimeFieldTheme timeFieldTheme() => super.timeFieldTheme().merge(
+    UnaTimeFieldTheme(
       spacing: 4,
       gap: 2,
       fieldWidth: 50,
@@ -254,13 +254,13 @@ class DefaultThemeNoSecondaryBorderVariant extends DefaultThemeVariant {
   );
 
   @override
-  OtpFieldTheme otpFieldTheme() {
+  UnaOtpFieldTheme otpFieldTheme() {
     final base = super.otpFieldTheme();
     // No extra slot padding here: a slot is a fixed square with a centred
     // glyph, so vertical padding cannot move anything — but it can overflow
     // the box once the reserve and a tall text role (mira) use up the room.
     return base.merge(
-      OtpFieldTheme(
+      UnaOtpFieldTheme(
         decoration: (base.decoration ?? const UnaDecoration()).copyWith(
           border: base.decoration?.border?.copyWith(
             padding: focusReserve(1),

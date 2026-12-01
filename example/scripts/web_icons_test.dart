@@ -22,8 +22,8 @@ void main() {
   const slateSeed = Color(0xFF64748B);
 
   testWidgets('writes the web icons', (tester) async {
-    final scheme = ColorScheme.fromSeed(slateSeed);
-    final theme = ThemeData(colorScheme: scheme);
+    final scheme = UnaColorScheme.fromSeed(slateSeed);
+    final theme = UnaThemeData(colorScheme: scheme);
     // ignore: avoid_print
     print(
       'Slate primary ${_hex(scheme.primary)}, ink '
@@ -32,7 +32,7 @@ void main() {
 
     final key = GlobalKey();
     await tester.pumpWidget(
-      Theme(
+      UnaTheme(
         data: theme,
         child: Directionality(
           textDirection: TextDirection.ltr,

@@ -32,17 +32,17 @@ class _SliverAppBarBottomExampleState extends State<SliverAppBarBottomExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final margin = theme.layoutTheme.gap(GapSize.lg);
     final matches = [
       for (final person in _people)
         if (person.toLowerCase().contains(_query.toLowerCase())) person,
     ];
     return PhoneFrame(
-      child: Scaffold(
+      child: UnaScaffold(
         body: CustomScrollView(
           slivers: [
-            SliverAppBar.large(
+            UnaSliverAppBar.large(
               title: const Text('Contacts'),
               bottom: Padding(
                 padding: EdgeInsets.fromLTRB(
@@ -53,7 +53,7 @@ class _SliverAppBarBottomExampleState extends State<SliverAppBarBottomExample> {
                 ),
                 // Cancel slides in beside the field while it has the
                 // focus, as in a search bar on iOS.
-                child: SearchField(
+                child: UnaSearchField(
                   showCancel: true,
                   onChanged: (value) => setState(() => _query = value),
                 ),
@@ -61,8 +61,8 @@ class _SliverAppBarBottomExampleState extends State<SliverAppBarBottomExample> {
             ),
             SliverList.builder(
               itemCount: matches.length,
-              itemBuilder: (context, index) => ListTile(
-                leading: Avatar('', fallback: Text(matches[index][0])),
+              itemBuilder: (context, index) => UnaListTile(
+                leading: UnaAvatar('', fallback: Text(matches[index][0])),
                 title: Text(matches[index]),
                 onTap: () {},
               ),

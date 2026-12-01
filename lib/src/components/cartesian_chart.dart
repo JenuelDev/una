@@ -14,7 +14,7 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/spring.dart';
 
-// What `LineChart` and `BarChart` share: series over categories, a value
+// What `UnaLineChart` and `UnaBarChart` share: series over categories, a value
 // axis with round ticks, gridlines, the tooltip and the keyboard, and the
 // entrance and the change of data, painted from one spring.
 
@@ -28,8 +28,8 @@ enum CartesianKind {
   bar,
 }
 
-/// A chart of series over categories: the state behind `LineChart` and
-/// `BarChart`.
+/// A chart of series over categories: the state behind `UnaLineChart` and
+/// `UnaBarChart`.
 @internal
 class CartesianChart extends StatefulWidget {
   /// Creates the chart.
@@ -48,7 +48,7 @@ class CartesianChart extends StatefulWidget {
     this.showXAxis = true,
     this.showYAxis = true,
     this.semanticLabel,
-    this.interpolation = LineInterpolation.monotone,
+    this.interpolation = UnaLineInterpolation.monotone,
     this.area = false,
     this.dots = false,
     this.stacked = false,
@@ -60,7 +60,7 @@ class CartesianChart extends StatefulWidget {
   final CartesianKind kind;
 
   /// The series.
-  final List<ChartSeries> series;
+  final List<UnaChartSeries> series;
 
   /// The widget's name, for error messages.
   final String name;
@@ -72,13 +72,13 @@ class CartesianChart extends StatefulWidget {
   final List<double>? xValues;
 
   /// Writes a value.
-  final ChartValueFormatter? valueFormatter;
+  final UnaChartValueFormatter? valueFormatter;
 
   /// Writes a tick of the value axis.
-  final ChartValueFormatter? tickFormatter;
+  final UnaChartValueFormatter? tickFormatter;
 
   /// Writes an x value.
-  final ChartValueFormatter? xFormatter;
+  final UnaChartValueFormatter? xFormatter;
 
   /// The lowest value of the value axis.
   final double? minValue;
@@ -99,7 +99,7 @@ class CartesianChart extends StatefulWidget {
   final String? semanticLabel;
 
   /// How a line joins its points.
-  final LineInterpolation interpolation;
+  final UnaLineInterpolation interpolation;
 
   /// Whether a line fills the area under it.
   final bool area;
@@ -218,7 +218,7 @@ class _CartesianChartState extends State<CartesianChart>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final tickCount = Theme.of(context).chartTheme.tickCount ?? 5;
+    final tickCount = UnaTheme.of(context).chartTheme.tickCount ?? 5;
     final scale = _scaleOf(widget, tickCount: tickCount);
     if (!_entered) {
       _entered = true;
@@ -247,7 +247,7 @@ class _CartesianChartState extends State<CartesianChart>
         widget.minValue != oldWidget.minValue ||
         widget.maxValue != oldWidget.maxValue;
     if (changed) {
-      final tickCount = Theme.of(context).chartTheme.tickCount ?? 5;
+      final tickCount = UnaTheme.of(context).chartTheme.tickCount ?? 5;
       _retarget(_valuesOf(widget), _scaleOf(widget, tickCount: tickCount));
     }
     if (_active != null && _active!.index >= widget.count) _active = null;
@@ -378,7 +378,7 @@ class _CartesianChartState extends State<CartesianChart>
   }
 
   /// Lays out the axes and places the points for [size].
-  _Geometry _layout(Size size, ThemeData theme) {
+  _Geometry _layout(Size size, UnaThemeData theme) {
     final chart = theme.chartTheme;
     final count = widget.count;
     final textScaler = MediaQuery.textScalerOf(context);
@@ -583,7 +583,7 @@ class _CartesianChartState extends State<CartesianChart>
     );
   }
 
-  _Geometry _geometryFor(Size size, ThemeData theme) {
+  _Geometry _geometryFor(Size size, UnaThemeData theme) {
     final key = (
       size,
       _scale,
@@ -665,7 +665,7 @@ class _CartesianChartState extends State<CartesianChart>
     return Offset(physicalX(position), pointer?.dy ?? y);
   }
 
-  Widget? _tooltip(ThemeData theme) {
+  Widget? _tooltip(UnaThemeData theme) {
     final active = _active;
     if (active == null) return null;
     final i = active.index;
@@ -686,7 +686,7 @@ class _CartesianChartState extends State<CartesianChart>
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final chart = theme.chartTheme;
     final strings = UnaLocalizations.of(context);
     final count = widget.count;
@@ -807,11 +807,11 @@ class _CartesianPainter extends CustomPainter {
   final List<List<double>> to;
   final ChartScale fromScale;
   final List<Color> colors;
-  final ChartTheme theme;
-  final ColorScheme scheme;
+  final UnaChartTheme theme;
+  final UnaColorScheme scheme;
   final int? active;
   final bool showGrid;
-  final LineInterpolation interpolation;
+  final UnaLineInterpolation interpolation;
   final bool area;
   final bool dots;
   final TextDirection textDirection;

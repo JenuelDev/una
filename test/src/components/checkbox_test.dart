@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Checkbox;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -24,7 +24,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: false,
             onChanged: (_) {},
           ),
@@ -49,7 +49,7 @@ void main() {
     testWidgets('renders checked state correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: true,
             onChanged: (_) {},
           ),
@@ -73,7 +73,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Checkbox(
+          const UnaCheckbox(
             value: false,
             label: Text('Checkbox Label'),
             description: Text('Checkbox Sublabel'),
@@ -104,7 +104,7 @@ void main() {
       var value = false;
       await tester.pumpWidget(
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: value,
             onChanged: (newValue) => value = newValue,
             key: ValueKey(value), // Force rebuild on value change
@@ -123,11 +123,11 @@ void main() {
       );
 
       // Tap to toggle
-      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(UnaCheckbox));
       await tester.pumpWidget(
         // Rebuild with new state
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: true,
             onChanged: (newValue) => value = newValue,
             key: const ValueKey(true),
@@ -149,11 +149,11 @@ void main() {
       );
 
       // Tap again to toggle back
-      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(UnaCheckbox));
       await tester.pumpWidget(
         // Rebuild with new state
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: false,
             onChanged: (newValue) => value = newValue,
             key: const ValueKey(false),
@@ -185,7 +185,7 @@ void main() {
       var value = false;
       await tester.pumpWidget(
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: value,
             enabled: false,
             onChanged: (newValue) => value = newValue,
@@ -194,7 +194,7 @@ void main() {
       );
 
       // Attempt to tap the checkbox
-      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(UnaCheckbox));
       await tester.pumpAndSettle();
 
       // Verify onChanged was not called (still false)
@@ -214,7 +214,7 @@ void main() {
       const customSize = 24.0;
       await tester.pumpWidget(
         createTestWidget(
-          const Checkbox(
+          const UnaCheckbox(
             value: true,
             size: customSize,
           ),
@@ -224,7 +224,7 @@ void main() {
       // Check SizedBox applies custom size (target the one wrapping
       // PopIn)
       final sizedBoxFinder = find.descendant(
-        of: find.byType(Checkbox),
+        of: find.byType(UnaCheckbox),
         matching: find.ancestor(
           of: find.byType(PopIn),
           matching: find.byType(SizedBox),
@@ -247,7 +247,7 @@ void main() {
       const customColor = Colors.red;
       await tester.pumpWidget(
         createTestWidget(
-          const Checkbox(
+          const UnaCheckbox(
             value: true,
             color: customColor,
           ),
@@ -267,7 +267,7 @@ void main() {
       const customPadding = EdgeInsets.all(16);
       await tester.pumpWidget(
         createTestWidget(
-          const Checkbox(
+          const UnaCheckbox(
             value: false,
             label: Text('Label'),
             padding: customPadding,
@@ -292,7 +292,7 @@ void main() {
       final focusNode = FocusNode();
       await tester.pumpWidget(
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: false,
             focusNode: focusNode,
             onChanged: (_) {},
@@ -326,7 +326,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Checkbox(
+          const UnaCheckbox(
             value: false,
           ),
         ),
@@ -344,7 +344,7 @@ void main() {
     testWidgets('Checkbox on matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: true,
             onChanged: (_) {},
             icon: const Icon(Icons.air_rounded),
@@ -355,7 +355,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Checkbox),
+        find.byType(UnaCheckbox),
         matchesGoldenFile('goldens/checkbox_on.png'),
       );
     });
@@ -363,7 +363,7 @@ void main() {
     testWidgets('Checkbox off matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Checkbox(
+          UnaCheckbox(
             value: false,
             onChanged: (_) {},
             icon: const Icon(Icons.air_rounded),
@@ -374,7 +374,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Checkbox),
+        find.byType(UnaCheckbox),
         matchesGoldenFile('goldens/checkbox_off.png'),
       );
     });

@@ -10,7 +10,7 @@ import 'package:flutter/widgets.dart';
 /// lines up with the components exactly.
 ///
 /// ```dart
-/// final spacing = Theme.of(context).spacing;
+/// final spacing = UnaTheme.of(context).spacing;
 /// Padding(padding: spacing.all(6), child: ...); // 24px with the default step
 /// ```
 ///

@@ -43,7 +43,7 @@ class _SearchFieldLoadingExampleState extends State<SearchFieldLoadingExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
@@ -51,7 +51,7 @@ class _SearchFieldLoadingExampleState extends State<SearchFieldLoadingExample> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SearchField(
+          UnaSearchField(
             // The magnifier is a spinner while results are on their way.
             loading: request != null,
             onChanged: search,

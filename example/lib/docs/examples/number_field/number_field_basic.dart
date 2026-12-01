@@ -19,7 +19,7 @@ class _NumberFieldBasicExampleState extends State<NumberFieldBasicExample> {
       // Type a number, or step it: the buttons, the arrow keys, Page Up and
       // Page Down for ten at a time, Home and End for the bounds. On a
       // phone the buttons are a minus and a plus at the two ends.
-      child: NumberField(
+      child: UnaNumberField(
         value: guests,
         min: 1,
         max: 12,

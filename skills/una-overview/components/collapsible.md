@@ -1,6 +1,6 @@
 # Collapsible
 
-One region that opens and closes under its trigger. `trigger` builds the control from the open state and a toggle. It starts from `initiallyOpen` and reports through `onOpenChanged`; a `CollapsibleController` drives it from elsewhere. For a set where opening one closes the others, use `Accordion`.
+One region that opens and closes under its trigger. `trigger` builds the control from the open state and a toggle. It starts from `initiallyOpen` and reports through `onOpenChanged`; a `UnaCollapsibleController` drives it from elsewhere. For a set where opening one closes the others, use `UnaAccordion`.
 
 ## Default
 
@@ -13,10 +13,10 @@ class CollapsibleBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 350,
-      child: Collapsible(
+      child: UnaCollapsible(
         trigger: (context, open, toggle) => Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -27,7 +27,7 @@ class CollapsibleBasicExample extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            IconButton.ghost(
+            UnaIconButton.ghost(
               icon: PhosphorIcon(
                 open
                     ? PhosphorIconsRegular.arrowsInLineVertical
@@ -44,9 +44,9 @@ class CollapsibleBasicExample extends StatelessWidget {
             gap: GapSize.sm,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Card(child: Text('@radix-ui/primitives')),
-              Card(child: Text('@radix-ui/colors')),
-              Card(child: Text('@stitches/react')),
+              UnaCard(child: Text('@radix-ui/primitives')),
+              UnaCard(child: Text('@radix-ui/colors')),
+              UnaCard(child: Text('@stitches/react')),
             ],
           ),
         ),

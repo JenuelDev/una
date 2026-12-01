@@ -26,7 +26,7 @@ final pageIndicatorDoc = ComponentDoc(
           'With the `PageController` of the view it describes, the pill '
           'follows a drag as it happens. More pages than `maxVisible` show '
           'as a window of dots, smaller at an edge that has more beyond '
-          'it. `PageIndicatorVariant.overlay` is for dots over a '
+          'it. `UnaPageIndicatorVariant.overlay` is for dots over a '
           'photograph.',
       minPreviewHeight: 300,
       builder: (_) => const PageIndicatorPageViewExample(),

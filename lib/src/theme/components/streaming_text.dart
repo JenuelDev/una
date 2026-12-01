@@ -3,16 +3,16 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'streaming_text.g.theme.dart';
 
-/// The theme of `StreamingText`: every value the widget does not set itself.
+/// The theme of `UnaStreamingText`: every value the widget does not set itself.
 ///
 /// The motion knobs are null by default and are resolved from the theme's
-/// motion when the text builds, so they follow `ThemeData(motion: ...)` and
+/// motion when the text builds, so they follow `UnaThemeData(motion: ...)` and
 /// the platform's reduced-motion setting.
 @themeGen
 @immutable
-class StreamingTextTheme with _$StreamingTextTheme {
+class UnaStreamingTextTheme with _$UnaStreamingTextTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const StreamingTextTheme({
+  const UnaStreamingTextTheme({
     bool canMerge = true,
     this.revealRate,
     this.catchUpDuration,
@@ -65,9 +65,9 @@ class StreamingTextTheme with _$StreamingTextTheme {
   final Duration? caretPulse;
 
   /// Linearly interpolates between two themes.
-  static StreamingTextTheme? lerp(
-    StreamingTextTheme? a,
-    StreamingTextTheme? b,
+  static UnaStreamingTextTheme? lerp(
+    UnaStreamingTextTheme? a,
+    UnaStreamingTextTheme? b,
     double t,
-  ) => _$StreamingTextTheme.lerp(a, b, t);
+  ) => _$UnaStreamingTextTheme.lerp(a, b, t);
 }

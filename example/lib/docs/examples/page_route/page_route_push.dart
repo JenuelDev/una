@@ -9,8 +9,8 @@ class PageRoutePushExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Theme(
+    final theme = UnaTheme.of(context);
+    return UnaTheme(
       data: theme.withFormFactor(FormFactor.mobile),
       child: Container(
         width: 340,
@@ -57,18 +57,18 @@ class _Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final canPop = Navigator.of(context).canPop();
-    return Scaffold(
-      appBar: AppBar(
+    return UnaScaffold(
+      appBar: UnaAppBar(
         // The bar shows the way back by itself: a caret on a page that
         // can be popped, a cross on a full-screen dialog.
         title: Text(dialog ? 'New note' : 'Page $depth'),
       ),
-      body: PageContainer(
+      body: UnaPageContainer(
         child: UnaColumn(
           gap: GapSize.md,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Card(
+            UnaCard(
               title: Text(dialog ? 'A full-screen dialog' : 'Page $depth'),
               description: Text(
                 dialog
@@ -80,11 +80,11 @@ class _Page extends StatelessWidget {
                           'back to.',
               ),
             ),
-            Button(
+            UnaButton(
               onPressed: () => _push(context),
               child: const Text('Push a page'),
             ),
-            Button.outline(
+            UnaButton.outline(
               onPressed: () => _push(context, fullscreenDialog: true),
               child: const Text('Open a full-screen dialog'),
             ),

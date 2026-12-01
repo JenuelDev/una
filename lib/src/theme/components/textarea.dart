@@ -4,14 +4,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'textarea.g.theme.dart';
 
-/// {@template TextareaTheme}
-/// Theme for the `Textarea` widget.
+/// {@template UnaTextareaTheme}
+/// Theme for the `UnaTextarea` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class TextareaTheme with _$TextareaTheme {
-  /// {@macro TextareaTheme}
-  const TextareaTheme({
+class UnaTextareaTheme with _$UnaTextareaTheme {
+  /// {@macro UnaTextareaTheme}
+  const UnaTextareaTheme({
     bool canMerge = true,
     this.decoration,
     this.padding,
@@ -37,58 +37,58 @@ class TextareaTheme with _$TextareaTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Textarea.decoration}
+  /// {@macro UnaTextarea.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Textarea.padding}
+  /// {@macro UnaTextarea.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Textarea.style}
+  /// {@macro UnaTextarea.style}
   final TextStyle? style;
 
-  /// {@macro Textarea.placeholderStyle}
+  /// {@macro UnaTextarea.placeholderStyle}
   final TextStyle? placeholderStyle;
 
-  /// {@macro Textarea.placeholderAlignment}
+  /// {@macro UnaTextarea.placeholderAlignment}
   final AlignmentGeometry? placeholderAlignment;
 
-  /// {@macro Textarea.alignment}
+  /// {@macro UnaTextarea.alignment}
   final AlignmentGeometry? alignment;
 
-  /// {@macro Textarea.inputPadding}
+  /// {@macro UnaTextarea.inputPadding}
   final EdgeInsetsGeometry? inputPadding;
 
-  /// {@macro Textarea.mainAxisAlignment}
+  /// {@macro UnaTextarea.mainAxisAlignment}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@macro Textarea.crossAxisAlignment}
+  /// {@macro UnaTextarea.crossAxisAlignment}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@macro Textarea.gap}
+  /// {@macro UnaTextarea.gap}
   final double? gap;
 
-  /// {@macro Textarea.constraints}
+  /// {@macro UnaTextarea.constraints}
   final BoxConstraints? constraints;
 
-  /// {@macro Textarea.minHeight}
+  /// {@macro UnaTextarea.minHeight}
   final double? minHeight;
 
-  /// {@macro Textarea.maxHeight}
+  /// {@macro UnaTextarea.maxHeight}
   final double? maxHeight;
 
-  /// {@macro Textarea.resizable}
+  /// {@macro UnaTextarea.resizable}
   final bool? resizable;
 
-  /// {@macro Textarea.resizeHandleBuilder}
+  /// {@macro UnaTextarea.resizeHandleBuilder}
   final WidgetBuilder? resizeHandleBuilder;
 
-  /// {@macro Textarea.scrollbarPadding}
+  /// {@macro UnaTextarea.scrollbarPadding}
   final EdgeInsetsGeometry? scrollbarPadding;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static TextareaTheme? lerp(
-    TextareaTheme? a,
-    TextareaTheme? b,
+  static UnaTextareaTheme? lerp(
+    UnaTextareaTheme? a,
+    UnaTextareaTheme? b,
     double t,
-  ) => _$TextareaTheme.lerp(a, b, t);
+  ) => _$UnaTextareaTheme.lerp(a, b, t);
 }

@@ -7,7 +7,7 @@ part 'app_bar.g.theme.dart';
 /// When an app bar shows its surface: its panel (the fill, the blur of
 /// what scrolls beneath and the hairline under it) or, for a bar of Liquid
 /// Glass with no title, its soft scroll edge.
-enum AppBarSurfaceBehavior {
+enum UnaAppBarSurfaceBehavior {
   /// The surface is always there.
   always,
 
@@ -17,12 +17,12 @@ enum AppBarSurfaceBehavior {
   whenScrolled,
 }
 
-/// The theme of `AppBar`: every value the widget does not set itself.
+/// The theme of `UnaAppBar`: every value the widget does not set itself.
 @themeGen
 @immutable
-class AppBarTheme with _$AppBarTheme {
+class UnaAppBarTheme with _$UnaAppBarTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const AppBarTheme({
+  const UnaAppBarTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.translucent,
@@ -49,12 +49,12 @@ class AppBarTheme with _$AppBarTheme {
   bool get canMerge => _canMerge;
 
   /// Whether the app bar draws with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
   /// Whether the bar's surface is translucent: the page under it blurred
   /// and tinted with the bar's colour. False is a bar of its colour,
-  /// opaque. A top bar's setting only; see `AppBar.translucent`.
+  /// opaque. A top bar's setting only; see `UnaAppBar.translucent`.
   ///
   /// Null follows the material: a bar of Liquid Glass is translucent, and
   /// una's own bar is where its [backgroundColor] is.
@@ -98,22 +98,22 @@ class AppBarTheme with _$AppBarTheme {
 
   /// When a bar shows its panel. The soft scroll edge of a bar of Liquid
   /// Glass with no title does not ask the theme, nor does the panel of
-  /// una's own `SliverAppBar` with no title: each shows once the page has
+  /// una's own `UnaSliverAppBar` with no title: each shows once the page has
   /// scrolled under it, unless the bar itself says
-  /// [AppBarSurfaceBehavior.always].
-  final AppBarSurfaceBehavior? surfaceBehavior;
+  /// [UnaAppBarSurfaceBehavior.always].
+  final UnaAppBarSurfaceBehavior? surfaceBehavior;
 
-  /// The style of the large title of a `SliverAppBar.large`, under
-  /// `SliverAppBar.largeTitleStyle`. The small title in the collapsed bar
+  /// The style of the large title of a `UnaSliverAppBar.large`, under
+  /// `UnaSliverAppBar.largeTitleStyle`. The small title in the collapsed bar
   /// keeps [titleStyle] and [foregroundColor].
   final TextStyle? largeTitleStyle;
 
-  /// The height of the area under the toolbar of a `SliverAppBar.large`
+  /// The height of the area under the toolbar of a `UnaSliverAppBar.large`
   /// while it is fully expanded. Null fits the large title, with the layout
   /// gap above and below it.
   final double? expandedHeight;
 
   /// Linearly interpolates between two themes.
-  static AppBarTheme? lerp(AppBarTheme? a, AppBarTheme? b, double t) =>
-      _$AppBarTheme.lerp(a, b, t);
+  static UnaAppBarTheme? lerp(UnaAppBarTheme? a, UnaAppBarTheme? b, double t) =>
+      _$UnaAppBarTheme.lerp(a, b, t);
 }

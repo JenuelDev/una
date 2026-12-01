@@ -9,12 +9,12 @@ void main() {
     var resets = 0;
     await tester.pumpWidget(
       UnaApp(
-        home: Accordion<int>(
+        home: UnaAccordion<int>(
           children: [
-            AccordionItem(
+            UnaAccordionItem(
               value: 1,
               title: const Text('Axes'),
-              trailing: Button.link(
+              trailing: UnaButton.link(
                 onPressed: () => resets++,
                 child: const Text('Reset'),
               ),

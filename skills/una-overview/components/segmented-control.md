@@ -1,6 +1,6 @@
 # Segmented Control
 
-Picks one of a few values that are all in view, drawn as a filled strip with a raised thumb on the chosen segment. It is controlled with `value` and `onChanged`, and announced as a group of radio buttons. To show one of several views, use `Tabs` or a `TabBar`, which look the same and mean something else; where none or several can be on, use a `ToggleGroup`.
+Picks one of a few values that are all in view, drawn as a filled strip with a raised thumb on the chosen segment. It is controlled with `value` and `onChanged`, and announced as a group of radio buttons. To show one of several views, use `UnaTabs` or a `UnaTabBar`, which look the same and mean something else; where none or several can be on, use a `UnaToggleGroup`.
 
 ## Default
 
@@ -28,7 +28,7 @@ class _SegmentedControlBasicExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: theme.layoutTheme.gap(GapSize.lg),
@@ -38,13 +38,16 @@ class _SegmentedControlBasicExampleState
         Semantics(
           label: 'Density',
           container: true,
-          child: SegmentedControl<Density>(
+          child: UnaSegmentedControl<Density>(
             value: density,
             onChanged: (value) => setState(() => density = value),
             segments: const [
-              Segment(value: Density.compact, label: Text('Compact')),
-              Segment(value: Density.comfortable, label: Text('Comfortable')),
-              Segment(value: Density.spacious, label: Text('Spacious')),
+              UnaSegment(value: Density.compact, label: Text('Compact')),
+              UnaSegment(
+                value: Density.comfortable,
+                label: Text('Comfortable'),
+              ),
+              UnaSegment(value: Density.spacious, label: Text('Spacious')),
             ],
           ),
         ),
@@ -57,7 +60,7 @@ class _SegmentedControlBasicExampleState
 
 ## Icons
 
-A `Segment` has a `label`, an `icon` or both. Give an icon on its own a `semanticLabel` and a `tooltip`.
+A `UnaSegment` has a `label`, an `icon` or both. Give an icon on its own a `semanticLabel` and a `tooltip`.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -77,11 +80,11 @@ class SegmentedControlIconsExample extends StatefulWidget {
 class _SegmentedControlIconsExampleState
     extends State<SegmentedControlIconsExample> {
   String layout = 'list';
-  ThemeMode mode = ThemeMode.light;
+  UnaThemeMode mode = UnaThemeMode.light;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: theme.layoutTheme.gap(GapSize.lg),
@@ -89,23 +92,23 @@ class _SegmentedControlIconsExampleState
         Semantics(
           label: 'Layout',
           container: true,
-          child: SegmentedControl<String>(
+          child: UnaSegmentedControl<String>(
             value: layout,
             onChanged: (value) => setState(() => layout = value),
             segments: const [
-              Segment(
+              UnaSegment(
                 value: 'list',
                 icon: PhosphorIcon(PhosphorIconsRegular.listBullets),
                 semanticLabel: 'List',
                 tooltip: 'List',
               ),
-              Segment(
+              UnaSegment(
                 value: 'grid',
                 icon: PhosphorIcon(PhosphorIconsRegular.squaresFour),
                 semanticLabel: 'Grid',
                 tooltip: 'Grid',
               ),
-              Segment(
+              UnaSegment(
                 value: 'board',
                 icon: PhosphorIcon(PhosphorIconsRegular.kanban),
                 semanticLabel: 'Board',
@@ -117,22 +120,22 @@ class _SegmentedControlIconsExampleState
         Semantics(
           label: 'Appearance',
           container: true,
-          child: SegmentedControl<ThemeMode>(
+          child: UnaSegmentedControl<UnaThemeMode>(
             value: mode,
             onChanged: (value) => setState(() => mode = value),
             segments: const [
-              Segment(
-                value: ThemeMode.light,
+              UnaSegment(
+                value: UnaThemeMode.light,
                 icon: PhosphorIcon(PhosphorIconsRegular.sun),
                 label: Text('Light'),
               ),
-              Segment(
-                value: ThemeMode.dark,
+              UnaSegment(
+                value: UnaThemeMode.dark,
                 icon: PhosphorIcon(PhosphorIconsRegular.moon),
                 label: Text('Dark'),
               ),
-              Segment(
-                value: ThemeMode.system,
+              UnaSegment(
+                value: UnaThemeMode.system,
                 icon: PhosphorIcon(PhosphorIconsRegular.desktop),
                 label: Text('System'),
               ),
@@ -171,7 +174,7 @@ class _SegmentedControlExpandedExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
       child: Column(
@@ -182,16 +185,16 @@ class _SegmentedControlExpandedExampleState
           Semantics(
             label: 'Billing period',
             container: true,
-            child: SegmentedControl<String>(
+            child: UnaSegmentedControl<String>(
               expands: true,
               enabled: !locked,
               value: plan,
               onChanged: (value) => setState(() => plan = value),
               segments: const [
-                Segment(value: 'monthly', label: Text('Monthly')),
-                Segment(value: 'yearly', label: Text('Yearly')),
+                UnaSegment(value: 'monthly', label: Text('Monthly')),
+                UnaSegment(value: 'yearly', label: Text('Yearly')),
                 // Not on offer yet.
-                Segment(
+                UnaSegment(
                   value: 'lifetime',
                   label: Text('Lifetime'),
                   enabled: false,
@@ -199,7 +202,7 @@ class _SegmentedControlExpandedExampleState
               ],
             ),
           ),
-          Switch(
+          UnaSwitch(
             value: locked,
             onChanged: (value) => setState(() => locked = value),
             label: const Text('Lock the choice'),

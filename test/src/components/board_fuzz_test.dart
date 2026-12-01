@@ -50,14 +50,14 @@ class _HostState extends State<_Host> {
   bool visible = true;
   double width = 900;
   int? limitB;
-  final controller = BoardController<String>();
-  final pending = <BoardMove<String>>[];
+  final controller = UnaBoardController<String>();
+  final pending = <UnaBoardMove<String>>[];
 
   void change(VoidCallback body) => setState(body);
 
   /// Carries [move] out if it still makes sense: the lists may have been
   /// changed since it was asked for.
-  void applyMove(BoardMove<String> move) {
+  void applyMove(UnaBoardMove<String> move) {
     final from = lists[move.fromColumn];
     final to = lists[move.toColumn];
     if (from == null || to == null) return;
@@ -73,22 +73,22 @@ class _HostState extends State<_Host> {
 
   @override
   Widget build(BuildContext context) {
-    final board = Board<String>(
+    final board = UnaBoard<String>(
       controller: controller,
       enabled: enabled,
       shrinkWrap: widget.shrinkWrap,
       expandColumns: false,
       columns: [
         for (final entry in lists.entries)
-          BoardColumn(
+          UnaBoardColumn(
             id: entry.key,
             label: entry.key,
             items: entry.value,
             limit: entry.key == 'b' ? limitB : null,
           ),
       ],
-      itemBuilder: (context, item, details) => Card(
-        style: const CardTheme(padding: EdgeInsets.zero),
+      itemBuilder: (context, item, details) => UnaCard(
+        style: const UnaCardTheme(padding: EdgeInsets.zero),
         // Every other card is a button: a focus node inside the item.
         onTap: item.hashCode.isEven ? () {} : null,
         child: SizedBox(

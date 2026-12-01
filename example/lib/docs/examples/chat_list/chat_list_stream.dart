@@ -24,7 +24,7 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
 
   // Each reply keeps its text in a controller, so a bubble that is
   // scrolled out of the lazy list and built again loses nothing.
-  final _replies = <StreamingTextController>[];
+  final _replies = <UnaStreamingTextController>[];
   Timer? _timer;
 
   bool get _writing => _replies.isNotEmpty && !_replies.last.isDone;
@@ -39,7 +39,7 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
   }
 
   void _ask() {
-    final reply = StreamingTextController();
+    final reply = UnaStreamingTextController();
     setState(() => _replies.add(reply));
     // A stand-in for a model: a few words at a time, unevenly.
     final words = _answer.split(' ');
@@ -72,22 +72,22 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
         children: [
           SizedBox(
             height: 320,
-            child: ChatList<int>(
+            child: UnaChatList<int>(
               // Questions are even, the replies to them odd.
               messages: [for (var i = 0; i < _replies.length * 2; i++) i],
               idOf: (index) => index,
               directionOf: (index) => index.isEven
-                  ? ChatBubbleDirection.outgoing
-                  : ChatBubbleDirection.incoming,
+                  ? UnaChatBubbleDirection.outgoing
+                  : UnaChatBubbleDirection.incoming,
               itemBuilder: (context, item) => item.message.isEven
-                  ? const ChatBubble(
-                      direction: ChatBubbleDirection.outgoing,
+                  ? const UnaChatBubble(
+                      direction: UnaChatBubbleDirection.outgoing,
                       child: Text('How does the list follow a reply?'),
                     )
-                  : ChatBubble(
-                      child: StreamingText.controller(
+                  : UnaChatBubble(
+                      child: UnaStreamingText.controller(
                         _replies[item.message ~/ 2],
-                        placeholder: const TypingIndicator(),
+                        placeholder: const UnaTypingIndicator(),
                       ),
                     ),
             ),
@@ -95,8 +95,8 @@ class _ChatListStreamExampleState extends State<ChatListStreamExample> {
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: _writing
-                ? Button.outline(onPressed: _stop, child: const Text('Stop'))
-                : Button(onPressed: _ask, child: const Text('Ask')),
+                ? UnaButton.outline(onPressed: _stop, child: const Text('Stop'))
+                : UnaButton(onPressed: _ask, child: const Text('Ask')),
           ),
         ],
       ),

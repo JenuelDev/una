@@ -9,10 +9,10 @@ final timePickerDoc = ComponentDoc(
   title: 'Time Picker',
   description:
       'A field that shows a time and opens a way to change it, which is a '
-      '`TimeField` in a popover on a desktop and wheels in a bottom sheet '
-      'on a phone. It is the counterpart of `DatePicker`. `presentation` '
-      'forces either one, `TimeWheelPicker` is the wheels on their own, '
-      'and `TimePickerFormField` puts the picker in a form.',
+      '`UnaTimeField` in a popover on a desktop and wheels in a bottom sheet '
+      'on a phone. It is the counterpart of `UnaDatePicker`. `presentation` '
+      'forces either one, `UnaTimeWheelPicker` is the wheels on their own, '
+      'and `UnaTimePickerFormField` puts the picker in a form.',
   examples: [
     ComponentExample(
       id: 'time_picker_basic',
@@ -38,7 +38,7 @@ final timePickerDoc = ComponentDoc(
       id: 'time_picker_wheels',
       title: 'Wheels in the page',
       description:
-          '`TimeWheelPicker` is controlled like any wheel and reports as '
+          '`UnaTimeWheelPicker` is controlled like any wheel and reports as '
           'it turns.',
       minPreviewHeight: 340,
       builder: (_) => const TimePickerWheelsExample(),

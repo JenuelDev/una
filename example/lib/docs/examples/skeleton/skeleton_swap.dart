@@ -21,14 +21,14 @@ class _SkeletonSwapExampleState extends State<SkeletonSwapExample> {
         mainAxisSize: MainAxisSize.min,
         spacing: 16,
         children: [
-          SwitchListTile(
+          UnaSwitchListTile(
             value: _loaded,
             onChanged: (value) => setState(() => _loaded = value),
             title: const Text('Loaded'),
           ),
           if (_loaded)
-            const ListTile(
-              leading: Avatar(
+            const UnaListTile(
+              leading: UnaAvatar(
                 'assets/images/avatar_mei_tanaka.jpg',
                 fallback: Text('MT'),
               ),
@@ -36,7 +36,7 @@ class _SkeletonSwapExampleState extends State<SkeletonSwapExample> {
               subtitle: Text('Shared three photos with you'),
             )
           else
-            const SkeletonListTile(),
+            const UnaSkeletonListTile(),
         ],
       ),
     );

@@ -29,7 +29,7 @@ final progressRingDoc = ComponentDoc(
           'bottom. With `value: null` the ring spins. The arc turns while '
           'it grows and shrinks, as Material\'s indeterminate indicator '
           'does, and under reduced motion it holds still and breathes. '
-          '`Spinner` is the small inline indicator for a button or a line '
+          '`UnaSpinner` is the small inline indicator for a button or a line '
           'of text, this same ring by default.',
       minPreviewHeight: 220,
       builder: (_) => const ProgressRingGaugeExample(),

@@ -6,10 +6,10 @@ each is a mistake that has been made and measured.
 
 ## Glass and shadows
 
-- **Few backdrop filters.** Every frosted `Glass`, bar, popover and menu is
+- **Few backdrop filters.** Every frosted `UnaGlass`, bar, popover and menu is
   a backdrop filter, repainted whenever what is behind it moves. Bars,
   overlays and a little floating chrome are fine. Never one per row or per
-  card: inside scrolling content use `Glass(frosted: false)`; over a
+  card: inside scrolling content use `UnaGlass(frosted: false)`; over a
   photograph use a plain scrim.
 - **Cards do not blur** in any built-in style. Turning `cardBlur` on pays a
   filter per card per frame.
@@ -21,15 +21,15 @@ each is a mistake that has been made and measured.
 
 ## Scrolling
 
-- **A feed is a lazy list.** `ListView.builder`, `SliverListSection.builder`,
-  `ReorderableListView.builder`, `ChatList`; `PageContainer(scrollable:
+- **A feed is a lazy list.** `ListView.builder`, `UnaSliverListSection.builder`,
+  `UnaReorderableListView.builder`, `UnaChatList`; `UnaPageContainer(scrollable:
   true)` is for a page of a few cards.
-- **A scrolling page is a layer.** `PageContainer(scrollable: true)` and
-  every `Card` already add a `RepaintBoundary`, so scrolling repaints
+- **A scrolling page is a layer.** `UnaPageContainer(scrollable: true)` and
+  every `UnaCard` already add a `RepaintBoundary`, so scrolling repaints
   nothing. A hand-rolled `SingleChildScrollView` page needs one around its
   content.
 - **Something that never stops is painted, not rebuilt**, in a layer of
-  its own (`Spinner`, `TypingIndicator`). Nothing may rebuild or schedule
+  its own (`UnaSpinner`, `UnaTypingIndicator`). Nothing may rebuild or schedule
   frames on a screen at rest.
 
 ## Themes
@@ -38,7 +38,7 @@ each is a mistake that has been made and measured.
   switches themes with one rebuild and a cross-fade. A theme that is
   unequal to the last one (a new closure in it, a new text theme builder,
   a non-constant curve) rebuilds and re-fades the app on every build.
-- **No `ThemeData` factory or `copyWith` in a hot `build`.** Each call
+- **No `UnaThemeData` factory or `copyWith` in a hot `build`.** Each call
   re-derives some seventy component themes. A subtree that needs a
   re-themed copy derives it once per ambient theme and keeps it.
 - `Motion` compares a `Cubic` by its numbers; any other custom curve must

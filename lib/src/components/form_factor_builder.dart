@@ -15,7 +15,7 @@ import 'package:una/src/theme/theme.dart';
 ///
 /// Use it where a screen is arranged differently on a phone, not merely
 /// sized differently: sizes already follow the form factor through the
-/// theme. Read `Theme.of(context).formFactor` for a one-off branch.
+/// theme. Read `UnaTheme.of(context).formFactor` for a one-off branch.
 class FormFactorBuilder extends StatelessWidget {
   /// Creates a form-factor switch.
   const FormFactorBuilder({
@@ -31,8 +31,9 @@ class FormFactorBuilder extends StatelessWidget {
   final WidgetBuilder desktop;
 
   @override
-  Widget build(BuildContext context) => switch (Theme.of(context).formFactor) {
-    FormFactor.mobile => mobile(context),
-    FormFactor.desktop => desktop(context),
-  };
+  Widget build(BuildContext context) =>
+      switch (UnaTheme.of(context).formFactor) {
+        FormFactor.mobile => mobile(context),
+        FormFactor.desktop => desktop(context),
+      };
 }

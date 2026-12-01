@@ -3,14 +3,14 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/button.dart';
 import 'package:una/src/theme/components/button.dart';
 
-/// The look a bar gives the buttons in it: the [variant] a `Button` or
-/// `IconButton` that names none takes, and a [style] merged under every
+/// The look a bar gives the buttons in it: the [variant] a `UnaButton` or
+/// `UnaIconButton` that names none takes, and a [style] merged under every
 /// button's own (a capsule of glass rounds the buttons on it, so nothing
 /// on it has to be clipped).
 ///
 /// A bar knows what it is drawn on — its own surface, a photograph, a
 /// capsule of Liquid Glass — and its buttons do not, so the bar decides
-/// and an app writes `IconButton(icon: …, onPressed: …)` in a bar's slots.
+/// and an app writes `UnaIconButton(icon: …, onPressed: …)` in a bar's slots.
 /// An overlay opened from a button in a bar is built under the button, so
 /// the portal puts [BarButtonScope.none] around it: a menu's buttons are
 /// not the bar's.
@@ -34,15 +34,15 @@ class BarButtonScope extends InheritedWidget {
       foregroundColor = null;
 
   /// The variant of a button that names none. Null leaves it primary.
-  final ButtonVariant? variant;
+  final UnaButtonVariant? variant;
 
   /// Merged under every button's own style.
-  final ButtonTheme? style;
+  final UnaButtonTheme? style;
 
   /// Merged under the style of an outline button only: the solid fills of
   /// the discs a bar's buttons are where the bar is bare over the page or
   /// a picture, which must not show through.
-  final ButtonTheme? outlineStyle;
+  final UnaButtonTheme? outlineStyle;
 
   /// The colour of the bar's own text and icons, when the bar's theme sets
   /// one that is not the scheme's: a ghost button — a bare glyph on the bar
@@ -55,29 +55,29 @@ class BarButtonScope extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<BarButtonScope>();
 
   /// The variant a button under [context] takes when it is given [variant].
-  static ButtonVariant variantOf(
+  static UnaButtonVariant variantOf(
     BuildContext context,
-    ButtonVariant? variant, {
-    ButtonVariant fallback = ButtonVariant.primary,
+    UnaButtonVariant? variant, {
+    UnaButtonVariant fallback = UnaButtonVariant.primary,
   }) => variant ?? maybeOf(context)?.variant ?? fallback;
 
   /// [style] with the scope's merged under it, for a button drawn as
   /// [variant].
-  static ButtonTheme? styleOf(
+  static UnaButtonTheme? styleOf(
     BuildContext context,
-    ButtonTheme? style, {
-    ButtonVariant? variant,
+    UnaButtonTheme? style, {
+    UnaButtonVariant? variant,
   }) {
     final scope = maybeOf(context);
     if (scope == null) return style;
     var under = scope.style;
     if (scope.outlineStyle case final outline?
-        when variant == ButtonVariant.outline) {
+        when variant == UnaButtonVariant.outline) {
       under = under?.merge(outline) ?? outline;
     }
     if (scope.foregroundColor case final color?
-        when variant == ButtonVariant.ghost) {
-      final ink = ButtonTheme(
+        when variant == UnaButtonVariant.ghost) {
+      final ink = UnaButtonTheme(
         foregroundColor: color,
         hoverForegroundColor: color,
         pressedForegroundColor: color,

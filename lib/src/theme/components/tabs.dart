@@ -9,14 +9,14 @@ import 'package:una/src/theme/motion.dart';
 
 part 'tabs.g.theme.dart';
 
-/// {@template TabsTheme}
-/// Theme for the `Tabs` widget.
+/// {@template UnaTabsTheme}
+/// Theme for the `UnaTabs` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class TabsTheme with _$TabsTheme {
-  /// {@macro TabsTheme}
-  const TabsTheme({
+class UnaTabsTheme with _$UnaTabsTheme {
+  /// {@macro UnaTabsTheme}
+  const UnaTabsTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.gap,
@@ -70,12 +70,12 @@ class TabsTheme with _$TabsTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// Whether `SegmentedControl` and segmented tab bars draw with Liquid
+  /// Whether `UnaSegmentedControl` and segmented tab bars draw with Liquid
   /// Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
-  /// The gap between the tab bar and the content under it in a `Tabs`.
+  /// The gap between the tab bar and the content under it in a `UnaTabs`.
   final double? gap;
 
   /// The gap between two tabs of a segmented strip.
@@ -106,10 +106,10 @@ class TabsTheme with _$TabsTheme {
   /// Constraints on the row of tabs in a segmented strip.
   final BoxConstraints? tabBarConstraints;
 
-  /// Constraints on the content under the bar of a `Tabs`.
+  /// Constraints on the content under the bar of a `UnaTabs`.
   final BoxConstraints? contentConstraints;
 
-  /// Whether the content of a `Tabs` fills the height left under its bar.
+  /// Whether the content of a `UnaTabs` fills the height left under its bar.
   /// Defaults to false: the content is as tall as it needs to be.
   final bool? expandContent;
 
@@ -155,10 +155,10 @@ class TabsTheme with _$TabsTheme {
   final List<BoxShadow>? tabSelectedShadows;
 
   /// The button size a segmented tab is built at.
-  final ButtonSize? tabSize;
+  final UnaButtonSize? tabSize;
 
-  /// The height of each tab. A `Tab`'s own `height` wins; with neither, a tab
-  /// is 32 logical pixels tall.
+  /// The height of each tab. A `UnaTab`'s own `height` wins; with neither, a
+  /// tab is 32 logical pixels tall.
   final double? tabHeight;
 
   /// The mouse cursor over a tab.
@@ -182,40 +182,40 @@ class TabsTheme with _$TabsTheme {
   /// The decoration of a hovered tab's label.
   final TextDecoration? tabHoverTextDecoration;
 
-  /// {@macro Button.mainAxisAlignment}
+  /// {@macro UnaButton.mainAxisAlignment}
   final MainAxisAlignment? tabMainAxisAlignment;
 
-  /// {@macro Button.crossAxisAlignment}
+  /// {@macro UnaButton.crossAxisAlignment}
   final CrossAxisAlignment? tabCrossAxisAlignment;
 
-  /// {@template TabsTheme.indicatorSpring}
+  /// {@template UnaTabsTheme.indicatorSpring}
   /// The spring the selection indicator travels between tabs with. Defaults
   /// to the theme's `Motion.snappy`; `MotionSpring.instant` moves it at once.
   /// {@endtemplate}
   final MotionSpring? indicatorSpring;
 
-  /// {@template TabsTheme.indicatorStretch}
+  /// {@template UnaTabsTheme.indicatorStretch}
   /// How far the selection indicator stretches while it travels; see
   /// `MovingIndicator.stretch`. Defaults to the theme's
   /// `Motion.indicatorStretch`.
   /// {@endtemplate}
   final double? indicatorStretch;
 
-  /// {@template TabsTheme.contentTransitionDuration}
+  /// {@template UnaTabsTheme.contentTransitionDuration}
   /// How long a tab's content takes to fade in when the tab is selected.
   /// Defaults to the theme's `Motion.normal`; `Duration.zero` swaps the
   /// content at once.
   /// {@endtemplate}
   final Duration? contentTransitionDuration;
 
-  /// {@template TabsTheme.contentTransitionOffset}
+  /// {@template UnaTabsTheme.contentTransitionOffset}
   /// How far, in logical pixels, a tab's content slides in from the side its
   /// tab is on. Defaults to twice the theme's `Motion.overlayTravel`; 0 leaves
   /// a plain fade.
   /// {@endtemplate}
   final double? contentTransitionOffset;
 
-  /// The height of an underline tab (`TabBarVariant.underline`), not
+  /// The height of an underline tab (`UnaTabBarVariant.underline`), not
   /// counting the hairline under the row. Defaults to the style's
   /// `underlineTabHeight`.
   final double? underlineHeight;
@@ -234,19 +234,19 @@ class TabsTheme with _$TabsTheme {
   final Color? underlineColor;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static TabsTheme? lerp(
-    TabsTheme? a,
-    TabsTheme? b,
+  static UnaTabsTheme? lerp(
+    UnaTabsTheme? a,
+    UnaTabsTheme? b,
     double t,
-  ) => _$TabsTheme.lerp(a, b, t);
+  ) => _$UnaTabsTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is TabsTheme &&
+      other is UnaTabsTheme &&
       listEquals(tabShadows, other.tabShadows) &&
       listEquals(tabSelectedShadows, other.tabSelectedShadows) &&
       super ==

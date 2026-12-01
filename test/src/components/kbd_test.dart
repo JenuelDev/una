@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Theme;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -24,16 +24,16 @@ void main() {
             height: 80,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [Kbd('K')],
+              children: [UnaKbd('K')],
             ),
           ),
         ),
       );
 
-      final theme = Theme.of(tester.element(find.byType(Kbd)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaKbd)));
       final cap = tester.getSize(
         find.descendant(
-          of: find.byType(Kbd),
+          of: find.byType(UnaKbd),
           matching: find.byType(Container),
         ),
       );
@@ -51,7 +51,7 @@ void main() {
             width: 400,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [Kbd('K')],
+              children: [UnaKbd('K')],
             ),
           ),
         ),
@@ -59,7 +59,7 @@ void main() {
 
       final cap = tester.getSize(
         find.descendant(
-          of: find.byType(Kbd),
+          of: find.byType(UnaKbd),
           matching: find.byType(Container),
         ),
       );
@@ -69,10 +69,10 @@ void main() {
 
     testWidgets('height follows the theme', (tester) async {
       await tester.pumpWidget(
-        createTestWidget(const Center(child: Kbd('K', height: 32))),
+        createTestWidget(const Center(child: UnaKbd('K', height: 32))),
       );
 
-      expect(tester.getSize(find.byType(Kbd)).height, 32);
+      expect(tester.getSize(find.byType(UnaKbd)).height, 32);
     });
   });
 
@@ -80,12 +80,12 @@ void main() {
     Widget wrap(Widget child) => UnaApp(home: Center(child: child));
 
     testWidgets('renders a single cap', (tester) async {
-      await tester.pumpWidget(wrap(const Kbd('K')));
+      await tester.pumpWidget(wrap(const UnaKbd('K')));
       expect(find.text('K'), findsOneWidget);
     });
 
     testWidgets('renders a group of caps', (tester) async {
-      await tester.pumpWidget(wrap(const Kbd.group(['⌘', 'K'])));
+      await tester.pumpWidget(wrap(const UnaKbd.group(['⌘', 'K'])));
       expect(find.text('⌘'), findsOneWidget);
       expect(find.text('K'), findsOneWidget);
     });

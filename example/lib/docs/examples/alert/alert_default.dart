@@ -13,18 +13,20 @@ class AlertDefaultExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 16,
         children: [
-          Alert(
+          UnaAlert(
             icon: PhosphorIcon(PhosphorIconsRegular.checkCircle),
             title: Text('Success! Your changes have been saved'),
             description: Text(
               'This is an alert with icon, title and description.',
             ),
           ),
-          Alert(
+          UnaAlert(
             icon: PhosphorIcon(PhosphorIconsRegular.popcorn),
-            title: Text('This Alert has a title and an icon. No description.'),
+            title: Text(
+              'This Alert has a title and an icon. No description.',
+            ),
           ),
-          Alert.destructive(
+          UnaAlert.destructive(
             icon: PhosphorIcon(PhosphorIconsRegular.warningCircle),
             title: Text('Unable to process your payment.'),
             description: Column(

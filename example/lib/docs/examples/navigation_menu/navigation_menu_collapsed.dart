@@ -22,20 +22,20 @@ class _NavigationMenuCollapsedExampleState
   @override
   Widget build(BuildContext context) {
     return PhoneFrame(
-      child: Scaffold(
-        appBar: AppBar(
+      child: UnaScaffold(
+        appBar: UnaAppBar(
           title: const Text('Demo'),
           actions: [
             // Inside the frame the theme is a phone's, so the menu
             // collapses by itself; `collapsed: true` does it anywhere.
-            NavigationMenu(
+            UnaNavigationMenu(
               items: [
-                NavigationMenuItem(
+                UnaNavigationMenuItem(
                   label: const Text('Products'),
                   builder: (context) => Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      NavigationMenuLink(
+                      UnaNavigationMenuLink(
                         leading: const PhosphorIcon(
                           PhosphorIconsRegular.chartLine,
                         ),
@@ -46,7 +46,7 @@ class _NavigationMenuCollapsedExampleState
                         selected: page == 'Analytics',
                         onPressed: () => go('Analytics'),
                       ),
-                      NavigationMenuLink(
+                      UnaNavigationMenuLink(
                         leading: const PhosphorIcon(
                           PhosphorIconsRegular.lightning,
                         ),
@@ -60,12 +60,12 @@ class _NavigationMenuCollapsedExampleState
                     ],
                   ),
                 ),
-                NavigationMenuItem(
+                UnaNavigationMenuItem(
                   label: const Text('Pricing'),
                   selected: page == 'Pricing',
                   onPressed: () => go('Pricing'),
                 ),
-                NavigationMenuItem(
+                UnaNavigationMenuItem(
                   label: const Text('Customers'),
                   selected: page == 'Customers',
                   onPressed: () => go('Customers'),
@@ -77,7 +77,7 @@ class _NavigationMenuCollapsedExampleState
         body: Center(
           child: Text(
             'You are on $page',
-            style: Theme.of(context).textTheme.muted,
+            style: UnaTheme.of(context).textTheme.muted,
           ),
         ),
       ),

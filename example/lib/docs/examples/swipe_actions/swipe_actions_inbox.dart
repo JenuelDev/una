@@ -23,20 +23,20 @@ class _SwipeActionsInboxExampleState extends State<SwipeActionsInboxExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
       // One row open at a time.
-      child: SwipeActionsScope(
-        child: ListSection(
+      child: UnaSwipeActionsScope(
+        child: UnaListSection(
           children: [
             for (final (name, text) in messages)
-              SwipeActions(
+              UnaSwipeActions(
                 // The row is told apart by its message, not its position:
                 // the list gets shorter under it.
                 key: ValueKey(name),
                 leading: [
-                  SwipeAction(
+                  UnaSwipeAction(
                     icon: const PhosphorIcon(PhosphorIconsRegular.envelope),
                     label: unread.contains(name) ? 'Read' : 'Unread',
                     backgroundColor: theme.colorScheme.tint,
@@ -50,14 +50,14 @@ class _SwipeActionsInboxExampleState extends State<SwipeActionsInboxExample> {
                   ),
                 ],
                 trailing: [
-                  SwipeAction(
+                  UnaSwipeAction(
                     icon: const PhosphorIcon(PhosphorIconsRegular.trash),
                     label: 'Delete',
                     destructive: true,
                     // True: the row slides out and the gap closes.
                     onPressed: () => true,
                   ),
-                  SwipeAction(
+                  UnaSwipeAction(
                     icon: const PhosphorIcon(PhosphorIconsRegular.archive),
                     label: 'Archive',
                     onPressed: () => true,
@@ -66,12 +66,12 @@ class _SwipeActionsInboxExampleState extends State<SwipeActionsInboxExample> {
                 onRemoved: () => setState(
                   () => messages.removeWhere((message) => message.$1 == name),
                 ),
-                child: ListTile(
-                  leading: Avatar('', fallback: Text(name[0])),
+                child: UnaListTile(
+                  leading: UnaAvatar('', fallback: Text(name[0])),
                   title: Text(name),
                   subtitle: Text(text),
                   trailing: unread.contains(name)
-                      ? IndicatorBadge(
+                      ? UnaIndicatorBadge(
                           color: theme.colorScheme.tint,
                           semanticLabel: 'Unread',
                         )

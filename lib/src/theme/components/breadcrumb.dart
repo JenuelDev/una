@@ -4,14 +4,14 @@ import 'package:una/src/raw_components/portal.dart';
 
 part 'breadcrumb.g.theme.dart';
 
-/// {@template BreadcrumbTheme}
-/// Theme for the `Breadcrumb` widget.
+/// {@template UnaBreadcrumbTheme}
+/// Theme for the `UnaBreadcrumb` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class BreadcrumbTheme with _$BreadcrumbTheme {
-  /// {@macro BreadcrumbTheme}
-  const BreadcrumbTheme({
+class UnaBreadcrumbTheme with _$UnaBreadcrumbTheme {
+  /// {@macro UnaBreadcrumbTheme}
+  const UnaBreadcrumbTheme({
     bool canMerge = true,
     this.separator,
     this.ellipsis,
@@ -41,71 +41,71 @@ class BreadcrumbTheme with _$BreadcrumbTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// The widget between items. Defaults to `BreadcrumbSeparator`.
+  /// The widget between items. Defaults to `UnaBreadcrumbSeparator`.
   final Widget? separator;
 
-  /// The widget `BreadcrumbEllipsis` shows for collapsed items. Defaults
+  /// The widget `UnaBreadcrumbEllipsis` shows for collapsed items. Defaults
   /// to Lucide's ellipsis icon at `ellipsisSize`.
   final Widget? ellipsis;
 
-  /// {@macro Breadcrumb.separatorSize}
+  /// {@macro UnaBreadcrumb.separatorSize}
   final double? separatorSize;
 
-  /// {@macro Breadcrumb.separatorColor}
+  /// {@macro UnaBreadcrumb.separatorColor}
   final Color? separatorColor;
 
-  /// {@macro Breadcrumb.ellipsisSize}
+  /// {@macro UnaBreadcrumb.ellipsisSize}
   final double? ellipsisSize;
 
-  /// {@macro Breadcrumb.spacing}
+  /// {@macro UnaBreadcrumb.spacing}
   final double? spacing;
 
-  /// {@macro Breadcrumb.itemTextStyle}
+  /// {@macro UnaBreadcrumb.itemTextStyle}
   final TextStyle? itemTextStyle;
 
-  /// {@macro Breadcrumb.linkTextStyle}
+  /// {@macro UnaBreadcrumb.linkTextStyle}
   final TextStyle? linkTextStyle;
 
-  /// {@macro Breadcrumb.linkNormalTextColor}
+  /// {@macro UnaBreadcrumb.linkNormalTextColor}
   final Color? linkNormalTextColor;
 
-  /// {@macro Breadcrumb.linkHoverTextColor}
+  /// {@macro UnaBreadcrumb.linkHoverTextColor}
   final Color? linkHoverTextColor;
 
-  /// {@macro Breadcrumb.wrapAlignment}
+  /// {@macro UnaBreadcrumb.wrapAlignment}
   final WrapAlignment? mainAxisAlignment;
 
-  /// {@macro Breadcrumb.wrapCrossAxisAlignment}
+  /// {@macro UnaBreadcrumb.wrapCrossAxisAlignment}
   final WrapCrossAlignment? crossAxisAlignment;
 
-  /// {@macro Breadcrumb.dropdownMenuBackgroundColor}
+  /// {@macro UnaBreadcrumb.dropdownMenuBackgroundColor}
   final Color? dropdownMenuBackgroundColor;
 
-  /// {@macro Breadcrumb.dropdownMenuPadding}
+  /// {@macro UnaBreadcrumb.dropdownMenuPadding}
   final EdgeInsetsGeometry? dropdownMenuPadding;
 
-  /// {@macro Breadcrumb.dropdownTextStyle}
+  /// {@macro UnaBreadcrumb.dropdownTextStyle}
   final TextStyle? dropdownTextStyle;
 
-  /// {@macro Breadcrumb.dropdownItemPadding}
+  /// {@macro UnaBreadcrumb.dropdownItemPadding}
   final EdgeInsetsGeometry? dropdownItemPadding;
 
-  /// {@macro Breadcrumb.dropdownMenuAnchor}
+  /// {@macro UnaBreadcrumb.dropdownMenuAnchor}
   final AnchorBase? dropdownMenuAnchor;
 
-  /// {@macro Breadcrumb.dropdownArrowGap}
+  /// {@macro UnaBreadcrumb.dropdownArrowGap}
   final double? dropdownArrowGap;
 
-  /// {@macro Breadcrumb.lastItemTextColor}
+  /// {@macro UnaBreadcrumb.lastItemTextColor}
   final Color? lastItemTextColor;
 
-  /// {@macro Breadcrumb.showDropdownArrow}
+  /// {@macro UnaBreadcrumb.showDropdownArrow}
   final bool? showDropdownArrow;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static BreadcrumbTheme? lerp(
-    BreadcrumbTheme? a,
-    BreadcrumbTheme? b,
+  static UnaBreadcrumbTheme? lerp(
+    UnaBreadcrumbTheme? a,
+    UnaBreadcrumbTheme? b,
     double t,
-  ) => _$BreadcrumbTheme.lerp(a, b, t);
+  ) => _$UnaBreadcrumbTheme.lerp(a, b, t);
 }

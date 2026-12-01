@@ -3,16 +3,16 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'list_section.g.theme.dart';
 
-/// The theme of `ListSection`: every value the widget does not set itself.
+/// The theme of `UnaListSection`: every value the widget does not set itself.
 ///
-/// The card a section's rows sit on is a `Card`, so its outline, shadow and
-/// glass come from the `CardTheme`; this theme holds what is the section's
+/// The card a section's rows sit on is a `UnaCard`, so its outline, shadow and
+/// glass come from the `UnaCardTheme`; this theme holds what is the section's
 /// own.
 @themeGen
 @immutable
-class ListSectionTheme with _$ListSectionTheme {
+class UnaListSectionTheme with _$UnaListSectionTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const ListSectionTheme({
+  const UnaListSectionTheme({
     bool canMerge = true,
     this.margin,
     this.backgroundColor,
@@ -57,11 +57,11 @@ class ListSectionTheme with _$ListSectionTheme {
   /// The padding around the footer.
   final EdgeInsetsGeometry? footerPadding;
 
-  /// The padding of a `ListTile` inside a section, in place of the list
+  /// The padding of a `UnaListTile` inside a section, in place of the list
   /// tile theme's.
   final EdgeInsetsGeometry? tilePadding;
 
-  /// The least height of a `ListTile` inside a section: a touch target on a
+  /// The least height of a `UnaListTile` inside a section: a touch target on a
   /// phone.
   final double? minTileHeight;
 
@@ -76,9 +76,9 @@ class ListSectionTheme with _$ListSectionTheme {
   final Color? pressedColor;
 
   /// Linearly interpolates between two themes.
-  static ListSectionTheme? lerp(
-    ListSectionTheme? a,
-    ListSectionTheme? b,
+  static UnaListSectionTheme? lerp(
+    UnaListSectionTheme? a,
+    UnaListSectionTheme? b,
     double t,
-  ) => _$ListSectionTheme.lerp(a, b, t);
+  ) => _$UnaListSectionTheme.lerp(a, b, t);
 }

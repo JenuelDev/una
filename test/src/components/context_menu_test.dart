@@ -16,18 +16,18 @@ void main() {
     );
   }
 
-  group('ContextMenuRegion tapEnabled', () {
+  group('UnaContextMenuRegion tapEnabled', () {
     Widget buildRegion({
-      PopoverController? controller,
+      UnaPopoverController? controller,
       bool? tapEnabled,
     }) {
       return UnaApp(
         builder: (context, child) => UnaMaterial(child: child!),
         home: Scaffold(
-          body: ContextMenuRegion(
+          body: UnaContextMenuRegion(
             controller: controller,
             tapEnabled: tapEnabled,
-            items: const [MenuItem(child: Text('Item'))],
+            items: const [UnaMenuItem(child: Text('Item'))],
             child: const SizedBox(width: 200, height: 200, key: Key('target')),
           ),
         ),
@@ -37,7 +37,7 @@ void main() {
     testWidgets(
       'tap opens menu by default on mobile platforms',
       (tester) async {
-        final controller = PopoverController();
+        final controller = UnaPopoverController();
         addTearDown(controller.dispose);
         await tester.pumpWidget(buildRegion(controller: controller));
         await tester.pumpAndSettle();
@@ -59,7 +59,7 @@ void main() {
     testWidgets(
       'tap does not open menu by default on desktop platforms',
       (tester) async {
-        final controller = PopoverController();
+        final controller = UnaPopoverController();
         addTearDown(controller.dispose);
         await tester.pumpWidget(buildRegion(controller: controller));
         await tester.pumpAndSettle();
@@ -82,7 +82,7 @@ void main() {
     testWidgets(
       'tapEnabled: true opens menu on desktop',
       (tester) async {
-        final controller = PopoverController();
+        final controller = UnaPopoverController();
         addTearDown(controller.dispose);
         await tester.pumpWidget(
           buildRegion(controller: controller, tapEnabled: true),
@@ -107,7 +107,7 @@ void main() {
     testWidgets(
       'tapEnabled: false prevents tap from opening menu on mobile',
       (tester) async {
-        final controller = PopoverController();
+        final controller = UnaPopoverController();
         addTearDown(controller.dispose);
         await tester.pumpWidget(
           buildRegion(controller: controller, tapEnabled: false),
@@ -131,15 +131,15 @@ void main() {
     testWidgets(
       'opening a menu with a disabled item does not assert during build',
       (tester) async {
-        final controller = PopoverController();
+        final controller = UnaPopoverController();
         addTearDown(controller.dispose);
         await tester.pumpWidget(
           createTestWidget(
-            ContextMenuRegion(
+            UnaContextMenuRegion(
               controller: controller,
               items: const [
-                MenuItem(child: Text('Enabled')),
-                MenuItem(
+                UnaMenuItem(child: Text('Enabled')),
+                UnaMenuItem(
                   enabled: false,
                   child: Text('Disabled'),
                 ),
@@ -169,51 +169,51 @@ void main() {
       },
     );
 
-    group('ContextMenu', () {
-      testWidgets('ContextMenu matches goldens', (tester) async {
+    group('UnaContextMenu', () {
+      testWidgets('UnaContextMenu matches goldens', (tester) async {
         await tester.pumpWidget(
           createTestWidget(
-            ContextMenuRegion(
+            UnaContextMenuRegion(
               constraints: const BoxConstraints(minWidth: 300),
               items: [
-                const MenuItem.inset(
+                const UnaMenuItem.inset(
                   child: Text('Back'),
                 ),
-                const MenuItem.inset(
+                const UnaMenuItem.inset(
                   enabled: false,
                   child: Text('Forward'),
                 ),
-                const MenuItem.inset(
+                const UnaMenuItem.inset(
                   child: Text('Reload'),
                 ),
-                const MenuItem.inset(
+                const UnaMenuItem.inset(
                   trailing: Icon(PhosphorIconsRegular.caretRight),
                   items: [
-                    MenuItem(
+                    UnaMenuItem(
                       child: Text('Save Page As...'),
                     ),
-                    MenuItem(
+                    UnaMenuItem(
                       child: Text('Create Shortcut...'),
                     ),
-                    MenuItem(
+                    UnaMenuItem(
                       child: Text('Name Window...'),
                     ),
-                    MenuItem(
+                    UnaMenuItem(
                       child: Text('Developer Tools'),
                     ),
                   ],
                   child: Text('More Tools'),
                 ),
-                const MenuItem(
+                const UnaMenuItem(
                   leading: Icon(PhosphorIconsRegular.check),
                   child: Text('Show Bookmarks Bar'),
                 ),
-                const MenuItem.inset(child: Text('Show Full URLs')),
+                const UnaMenuItem.inset(child: Text('Show Full URLs')),
                 const Padding(
                   padding: EdgeInsets.fromLTRB(36, 8, 8, 8),
                   child: Text('People'),
                 ),
-                MenuItem(
+                UnaMenuItem(
                   leading: SizedBox.square(
                     dimension: 16,
                     child: Center(
@@ -229,7 +229,7 @@ void main() {
                   ),
                   child: const Text('Pedro Duarte'),
                 ),
-                const MenuItem.inset(child: Text('Colm Tuite')),
+                const UnaMenuItem.inset(child: Text('Colm Tuite')),
               ],
               child: Container(
                 width: 300,
@@ -246,7 +246,7 @@ void main() {
         );
 
         await expectLater(
-          find.byType(ContextMenuRegion),
+          find.byType(UnaContextMenuRegion),
           matchesGoldenFile('goldens/context_menu_region.png'),
         );
       });

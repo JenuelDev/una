@@ -21,7 +21,7 @@ void main() {
     for (final scheme in ColorSchemes.values) {
       for (final style in StyleTokens.all) {
         for (final brightness in Brightness.values) {
-          final theme = ThemeData(
+          final theme = UnaThemeData(
             style: style,
             brightness: brightness,
             colorScheme: scheme.of(brightness),

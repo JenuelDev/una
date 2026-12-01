@@ -20,7 +20,7 @@ final switchDoc = ComponentDoc(
       description:
           '`description` is a muted line under the label; '
           '`controlAffinity` puts the switch before or after them. '
-          '`Checkbox` and `Radio` take the same two.',
+          '`UnaCheckbox` and `UnaRadio` take the same two.',
       builder: (_) => const SwitchDescriptionExample(),
     ),
   ],

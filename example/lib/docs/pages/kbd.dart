@@ -5,7 +5,7 @@ final kbdDoc = ComponentDoc(
   slug: 'kbd',
   title: 'Kbd',
   description:
-      'Shows a keyboard key, or with `Kbd.group` a chord. It only displays '
+      'Shows a keyboard key, or with `UnaKbd.group` a chord. It only displays '
       'a shortcut; it does not register one.',
 
   examples: [

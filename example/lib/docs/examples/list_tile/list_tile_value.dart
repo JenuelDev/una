@@ -10,19 +10,19 @@ class ListTileValueExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Card(
-        style: CardTheme(padding: const EdgeInsets.all(8)),
+      child: UnaCard(
+        style: UnaCardTheme(padding: const EdgeInsets.all(8)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.translate),
               title: const Text('Language'),
               value: const Text('English'),
               showChevron: true,
               onTap: () {},
             ),
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.cloud),
               title: const Text('Storage'),
               value: const Text('12.4 GB of 50 GB'),
@@ -30,7 +30,7 @@ class ListTileValueExample extends StatelessWidget {
               onTap: () {},
               onLongPress: () {},
             ),
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.usersThree),
               title: const Text('Team workspace'),
               value: const Text('Upgrade to unlock'),
@@ -38,7 +38,7 @@ class ListTileValueExample extends StatelessWidget {
               enabled: false,
               onTap: () {},
             ),
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.trash),
               title: const Text('Delete account'),
               destructive: true,

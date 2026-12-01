@@ -43,11 +43,11 @@ final stepperDoc = ComponentDoc(
       id: 'stepper_states',
       title: 'States, icons and custom controls',
       description:
-          '`StepState.error` marks a step in the destructive colour, '
-          '`StepState.complete` completes one whatever its place, and '
-          '`StepState.disabled` dims a step and takes it out of reach. '
+          '`UnaStepState.error` marks a step in the destructive colour, '
+          '`UnaStepState.complete` completes one whatever its place, and '
+          '`UnaStepState.disabled` dims a step and takes it out of reach. '
           '`icon` replaces the number, and `controlsBuilder` builds the '
-          'controls from a `StepperControls`. With no `axis` this one is '
+          'controls from a `UnaStepperControls`. With no `axis` this one is '
           'vertical on a phone.',
       minPreviewHeight: 240,
       padding: const EdgeInsets.all(24),

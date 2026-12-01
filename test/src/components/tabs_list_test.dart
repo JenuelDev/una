@@ -10,23 +10,23 @@ void main() {
       UnaApp(
         home: Align(
           alignment: Alignment.topLeft,
-          child: Tabs<String>(
+          child: UnaTabs<String>(
             value: 'day',
             onChanged: (v) => changed = v,
             tabs: const [
-              Tab(value: 'day', child: Text('Day')),
-              Tab(value: 'week', child: Text('Week')),
+              UnaTab(value: 'day', child: Text('Day')),
+              UnaTab(value: 'week', child: Text('Week')),
             ],
           ),
         ),
       ),
     );
 
-    final tabs = tester.getRect(find.byType(Tabs<String>));
+    final tabs = tester.getRect(find.byType(UnaTabs<String>));
     final list = tester.getRect(
       find
           .descendant(
-            of: find.byType(Tabs<String>),
+            of: find.byType(UnaTabs<String>),
             matching: find.byType(Decorator),
           )
           .first,
@@ -41,12 +41,12 @@ void main() {
 
   group('the strip hugs its tabs', () {
     const two = [
-      Tab(value: 0, child: Text('One')),
-      Tab(value: 1, child: Text('Two')),
+      UnaTab(value: 0, child: Text('One')),
+      UnaTab(value: 1, child: Text('Two')),
     ];
     const panels = [
-      Tab(value: 0, content: Text('first panel'), child: Text('One')),
-      Tab(value: 1, content: Text('second panel'), child: Text('Two')),
+      UnaTab(value: 0, content: Text('first panel'), child: Text('One')),
+      UnaTab(value: 1, content: Text('second panel'), child: Text('Two')),
     ];
 
     Future<void> pump(
@@ -72,7 +72,7 @@ void main() {
     Rect strip(WidgetTester tester) => tester.getRect(
       find
           .descendant(
-            of: find.byType(Tabs<int>),
+            of: find.byType(UnaTabs<int>),
             matching: find.byType(Decorator),
           )
           .first,
@@ -97,7 +97,7 @@ void main() {
           textDirection: direction,
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [Tabs<int>(value: 0, onChanged: (_) {}, tabs: two)],
+            children: [UnaTabs<int>(value: 0, onChanged: (_) {}, tabs: two)],
           ),
         );
         // Not the 760 of the column: the tabs and the strip's own padding.
@@ -108,7 +108,7 @@ void main() {
           expect(strip(tester).right, 780);
         }
         // The widget itself is as wide as it was told to be.
-        expect(tester.getSize(find.byType(Tabs<int>)).width, 760);
+        expect(tester.getSize(find.byType(UnaTabs<int>)).width, 760);
       });
     }
 
@@ -117,7 +117,7 @@ void main() {
         tester,
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [Tabs<int>(value: 0, onChanged: (_) {}, tabs: panels)],
+          children: [UnaTabs<int>(value: 0, onChanged: (_) {}, tabs: panels)],
         ),
       );
       expect(strip(tester).width, lessThan(tabsWidth(tester) + 16));
@@ -132,7 +132,7 @@ void main() {
         SizedBox(
           height: 200,
           child: Center(
-            child: Tabs<int>(value: 0, onChanged: (_) {}, tabs: two),
+            child: UnaTabs<int>(value: 0, onChanged: (_) {}, tabs: two),
           ),
         ),
       );
@@ -140,7 +140,7 @@ void main() {
       expect(pill.width, lessThan(tabsWidth(tester) + 16));
       // Not the 200 it could have had.
       expect(pill.height, lessThan(60));
-      expect(tester.getRect(find.byType(Tabs<int>)), pill);
+      expect(tester.getRect(find.byType(UnaTabs<int>)), pill);
       // So the parent's own alignment places it.
       expect(pill.center.dx, closeTo(400, .5));
     });
@@ -159,7 +159,7 @@ void main() {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Tabs<int>(
+              UnaTabs<int>(
                 value: 0,
                 onChanged: (_) {},
                 tabAlignment: alignment,
@@ -183,13 +183,13 @@ void main() {
       }
     });
 
-    testWidgets('a TabBar takes tabAlignment and expandTabs the same way', (
+    testWidgets('a UnaTabBar takes tabAlignment and expandTabs the same way', (
       tester,
     ) async {
       Rect pill() => tester.getRect(
         find
             .descendant(
-              of: find.byType(TabBar<int>),
+              of: find.byType(UnaTabBar<int>),
               matching: find.byType(Decorator),
             )
             .first,
@@ -199,10 +199,10 @@ void main() {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TabBar<int>(
+            UnaTabBar<int>(
               value: 0,
               onChanged: (_) {},
-              variant: TabBarVariant.segmented,
+              variant: UnaTabBarVariant.segmented,
               tabAlignment: alignment,
               expandTabs: expand,
               tabs: two,
@@ -228,7 +228,7 @@ void main() {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Tabs<int>(
+              UnaTabs<int>(
                 value: 0,
                 expandTabs: true,
                 onChanged: (_) {},
@@ -244,7 +244,7 @@ void main() {
   });
 
   group('a tab label', () {
-    Future<void> pump(WidgetTester tester, List<Tab<int>> tabs) async {
+    Future<void> pump(WidgetTester tester, List<UnaTab<int>> tabs) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(280, 600);
       addTearDown(tester.view.reset);
@@ -255,7 +255,7 @@ void main() {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Tabs<int>(
+                UnaTabs<int>(
                   value: 0,
                   expandTabs: true,
                   onChanged: (_) {},
@@ -275,8 +275,8 @@ void main() {
       // In the test font a glyph is as wide as the text is tall, so the
       // second label alone is wider than its half of a 248-pixel strip.
       await pump(tester, const [
-        Tab(value: 0, child: Text('Find jobs')),
-        Tab(value: 1, child: Text('My applications')),
+        UnaTab(value: 0, child: Text('Find jobs')),
+        UnaTab(value: 1, child: Text('My applications')),
       ]);
       expect(tester.takeException(), isNull);
       final tabs = find.byType(MovingIndicatorTarget);
@@ -298,8 +298,8 @@ void main() {
     testWidgets('keeps its width when there is room, with the tab centred '
         'around it', (tester) async {
       await pump(tester, const [
-        Tab(value: 0, child: Text('A')),
-        Tab(value: 1, child: Text('B')),
+        UnaTab(value: 0, child: Text('A')),
+        UnaTab(value: 1, child: Text('B')),
       ]);
       final tab = tester.getRect(find.byType(MovingIndicatorTarget).first);
       final label = tester.getRect(find.text('A'));
@@ -314,13 +314,13 @@ void main() {
       tester,
     ) async {
       await pump(tester, const [
-        Tab(
+        UnaTab(
           value: 0,
           leading: SizedBox.square(key: Key('leading'), dimension: 16),
           trailing: SizedBox.square(key: Key('trailing'), dimension: 16),
           child: Text('A label that is much too long'),
         ),
-        Tab(value: 1, child: Text('B')),
+        UnaTab(value: 1, child: Text('B')),
       ]);
       expect(tester.takeException(), isNull);
       final tab = tester.getRect(find.byType(MovingIndicatorTarget).first);
@@ -338,7 +338,7 @@ void main() {
       tester,
     ) async {
       await pump(tester, const [
-        Tab(
+        UnaTab(
           value: 0,
           child: Flexible(
             child: FittedBox(
@@ -347,7 +347,7 @@ void main() {
             ),
           ),
         ),
-        Tab(value: 1, child: Text('B')),
+        UnaTab(value: 1, child: Text('B')),
       ]);
       expect(tester.takeException(), isNull);
       final tab = tester.getRect(find.byType(MovingIndicatorTarget).first);
@@ -364,12 +364,12 @@ void main() {
         UnaApp(
           home: Align(
             alignment: Alignment.topLeft,
-            child: Tabs<int>(
+            child: UnaTabs<int>(
               value: 0,
               onChanged: (_) {},
               tabs: const [
-                Tab(value: 0, child: Text('A rather long label')),
-                Tab(value: 1, child: Text('B')),
+                UnaTab(value: 0, child: Text('A rather long label')),
+                UnaTab(value: 1, child: Text('B')),
               ],
             ),
           ),

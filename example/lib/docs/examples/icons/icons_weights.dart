@@ -8,7 +8,7 @@ class IconsWeightsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     Widget weight(String name, Widget icon) {
       return SizedBox(

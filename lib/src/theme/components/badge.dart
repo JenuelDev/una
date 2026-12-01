@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'badge.g.theme.dart';
 
-/// {@template BadgeTheme}
-/// Theme for the `Badge` widget.
+/// {@template UnaBadgeTheme}
+/// Theme for the `UnaBadge` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class BadgeTheme with _$BadgeTheme {
-  /// {@macro BadgeTheme}
-  const BadgeTheme({
+class UnaBadgeTheme with _$UnaBadgeTheme {
+  /// {@macro UnaBadgeTheme}
+  const UnaBadgeTheme({
     bool canMerge = true,
     this.borderRadius,
     this.borderColor,
@@ -27,31 +27,31 @@ class BadgeTheme with _$BadgeTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Badge.borderRadius}
+  /// {@macro UnaBadge.borderRadius}
   final BorderRadius? borderRadius;
 
   /// The colour of the badge's outline; null draws none.
   final Color? borderColor;
 
-  /// {@macro Badge.backgroundColor}
+  /// {@macro UnaBadge.backgroundColor}
   final Color? backgroundColor;
 
-  /// {@macro Badge.foregroundColor}
+  /// {@macro UnaBadge.foregroundColor}
   final Color? foregroundColor;
 
-  /// {@macro Badge.padding}
+  /// {@macro UnaBadge.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Badge.textStyle}
+  /// {@macro UnaBadge.textStyle}
   final TextStyle? textStyle;
 
   /// The size of the badge's icons. Defaults to 12.
   final double? iconSize;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static BadgeTheme? lerp(
-    BadgeTheme? a,
-    BadgeTheme? b,
+  static UnaBadgeTheme? lerp(
+    UnaBadgeTheme? a,
+    UnaBadgeTheme? b,
     double t,
-  ) => _$BadgeTheme.lerp(a, b, t);
+  ) => _$UnaBadgeTheme.lerp(a, b, t);
 }

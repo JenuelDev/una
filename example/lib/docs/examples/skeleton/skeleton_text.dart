@@ -7,7 +7,7 @@ class SkeletonTextExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final text = UnaTheme.of(context).textTheme;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       child: Column(
@@ -15,8 +15,8 @@ class SkeletonTextExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 12,
         children: [
-          SkeletonText(lines: 1, style: text.h3, lastLineWidthFactor: .5),
-          SkeletonText(lines: 4, style: text.p),
+          UnaSkeletonText(lines: 1, style: text.h3, lastLineWidthFactor: .5),
+          UnaSkeletonText(lines: 4, style: text.p),
         ],
       ),
     );

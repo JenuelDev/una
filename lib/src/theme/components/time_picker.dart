@@ -5,13 +5,13 @@ import 'package:una/src/raw_components/portal.dart';
 
 part 'time_picker.g.theme.dart';
 
-/// The theme of `TimePicker`: the button that shows a time, and the popover
+/// The theme of `UnaTimePicker`: the button that shows a time, and the popover
 /// it opens on a desktop.
 @themeGen
 @immutable
-class TimePickerTheme with _$TimePickerTheme {
+class UnaTimePickerTheme with _$UnaTimePickerTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const TimePickerTheme({
+  const UnaTimePickerTheme({
     bool canMerge = true,
     this.buttonVariant,
     this.width,
@@ -28,7 +28,7 @@ class TimePickerTheme with _$TimePickerTheme {
   bool get canMerge => _canMerge;
 
   /// The button the trigger is; null makes it a field.
-  final ButtonVariant? buttonVariant;
+  final UnaButtonVariant? buttonVariant;
 
   /// The width of the trigger; null makes it as wide as its content.
   final double? width;
@@ -46,9 +46,9 @@ class TimePickerTheme with _$TimePickerTheme {
   final int? sheetWheelItems;
 
   /// Linearly interpolates between two themes.
-  static TimePickerTheme? lerp(
-    TimePickerTheme? a,
-    TimePickerTheme? b,
+  static UnaTimePickerTheme? lerp(
+    UnaTimePickerTheme? a,
+    UnaTimePickerTheme? b,
     double t,
-  ) => _$TimePickerTheme.lerp(a, b, t);
+  ) => _$UnaTimePickerTheme.lerp(a, b, t);
 }

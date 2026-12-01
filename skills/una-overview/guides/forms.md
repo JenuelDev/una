@@ -8,8 +8,8 @@ sensibly hold its own state also takes `initialValue` instead (never
 both). A `controller` exists only where there is more to do than hold the
 value: opening and closing, scrolling, editing text. Choosing from a set,
 the unnamed constructor holds one value and `.multiple` a set (`values`,
-`initialValues`, `onValuesChanged`): `Select`, `ToggleGroup`,
-`ChipGroup`. A null `onChanged` disables the control.
+`initialValues`, `onValuesChanged`): `UnaSelect`, `UnaToggleGroup`,
+`UnaChipGroup`. A null `onChanged` disables the control.
 
 ```dart
 class Preferences extends StatefulWidget {
@@ -30,23 +30,23 @@ class _PreferencesState extends State<Preferences> {
       gap: GapSize.md,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Switch(
+        UnaSwitch(
           value: _digest,
           onChanged: (value) => setState(() => _digest = value),
           label: const Text('Weekly digest'),
         ),
-        Select<String>(
+        UnaSelect<String>(
           value: _language,
           onChanged: (value) => setState(() => _language = value),
           placeholder: const Text('Language'),
           options: const [
-            SelectOption(value: 'en', label: 'English'),
-            SelectOption(value: 'sv', label: 'Svenska'),
+            UnaSelectOption(value: 'en', label: 'English'),
+            UnaSelectOption(value: 'sv', label: 'Svenska'),
           ],
           selectedOptionBuilder: (context, value) =>
               Text(value == 'en' ? 'English' : 'Svenska'),
         ),
-        Slider(
+        UnaSlider(
           value: _volume,
           onChanged: (value) => setState(() => _volume = value),
         ),
@@ -61,10 +61,10 @@ Text fields take a `TextEditingController` when you need one; otherwise
 
 ## Pickers are fields
 
-`DatePicker`, `DateRangePicker` and `TimePicker` look like a text field
+`UnaDatePicker`, `UnaDateRangePicker` and `UnaTimePicker` look like a text field
 showing the value, and open a calendar in a popover on a desktop and a
-bottom sheet (calendar or wheels) on a phone. `DateField` and `TimeField`
-are typed, keyboard-first entry in small number fields. `Select` opens a
+bottom sheet (calendar or wheels) on a phone. `UnaDateField` and `UnaTimeField`
+are typed, keyboard-first entry in small number fields. `UnaSelect` opens a
 list in a popover (on a phone, a bottom sheet for the searchable and
 multiple variants). `presentation: PickerPresentation.popover` or `.sheet`
 forces one; the default, `.auto`, follows the form factor.
@@ -90,7 +90,7 @@ class _SignUpState extends State<SignUp> {
     final form = _form.currentState!;
     if (form.saveAndValidate()) {
       final values = form.value; // {'email': ..., 'plan': ..., 'terms': ...}
-      Toaster.of(context).show(Toast(title: Text('Welcome, $values')));
+      UnaToaster.of(context).show(UnaToast(title: Text('Welcome, $values')));
     }
   }
 
@@ -102,31 +102,31 @@ class _SignUpState extends State<SignUp> {
         gap: GapSize.lg,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextFormField(
+          UnaTextFormField(
             id: 'email',
             label: const Text('Email'),
             placeholder: const Text('you@example.com'),
             keyboardType: TextInputType.emailAddress,
             validator: (v) => v.contains('@') ? null : 'Enter an email',
           ),
-          SelectFormField<String>(
+          UnaSelectFormField<String>(
             id: 'plan',
             label: const Text('Plan'),
             placeholder: const Text('Choose a plan'),
             options: const [
-              SelectOption(value: 'free', label: 'Free'),
-              SelectOption(value: 'pro', label: 'Pro'),
+              UnaSelectOption(value: 'free', label: 'Free'),
+              UnaSelectOption(value: 'pro', label: 'Pro'),
             ],
             selectedOptionBuilder: (context, value) => Text(value),
             validator: (v) => v == null ? 'Choose a plan' : null,
           ),
-          CheckboxFormField(
+          UnaCheckboxFormField(
             id: 'terms',
             initialValue: false,
             inputLabel: const Text('I accept the terms'),
             validator: (v) => v ? null : 'Accept the terms to go on',
           ),
-          Button(onPressed: _submit, child: const Text('Create account')),
+          UnaButton(onPressed: _submit, child: const Text('Create account')),
         ],
       ),
     );
@@ -141,7 +141,7 @@ class _SignUpState extends State<SignUp> {
 - A form field holds its own value: give it `initialValue` (or the form an
   `initialValue` map), not `value`.
 - `UnaForm.of(context)` reaches the form from below it.
-- `autovalidateMode` decides when errors appear: on the form an
+- `autovalidateMode` decides when errors appear: on the form a
   `UnaAutovalidateMode` (default `alwaysAfterFirstValidation`), on a field
   Flutter's `AutovalidateMode`.
 - A checkbox or switch field's own `label` is the field's; the text beside
@@ -151,17 +151,17 @@ class _SignUpState extends State<SignUp> {
 
 | Control | Form field |
 | --- | --- |
-| `TextField`, `Textarea` | `TextFormField` (and `TextFormField.password`), `TextareaFormField` |
-| `Autocomplete`, `TagField`, `NumberField`, `OtpField` | `AutocompleteFormField`, `TagFormField`, `NumberFormField`, `OtpFormField` |
-| `Checkbox`, `Switch` | `CheckboxFormField`, `SwitchFormField` |
-| `UnaRadioGroup`, `SegmentedControl` | `RadioGroupFormField`, `SegmentedControlFormField` |
-| `ToggleGroup`, `ToggleGroup.multiple` | `ToggleGroupFormField`, `ToggleGroupMultipleFormField` |
-| `ChipGroup`, `ChipGroup.multiple` | `ChipGroupFormField`, `ChipGroupMultipleFormField` |
-| `Select`, `Select.multiple` | `SelectFormField`, `SelectMultipleFormField` (both with `.withSearch`) |
-| `Slider`, `RangeSlider`, `Rating` | `SliderFormField`, `RangeSliderFormField`, `RatingFormField` |
-| `DatePicker`, `DateRangePicker`, `DateField` | `DatePickerFormField`, `DateRangePickerFormField`, `DateFormField` |
-| `TimePicker`, `TimeField` | `TimePickerFormField`, `TimeFormField` |
-| `ColorPicker` | `ColorPickerFormField` |
+| `UnaTextField`, `UnaTextarea` | `UnaTextFormField` (and `UnaTextFormField.password`), `UnaTextareaFormField` |
+| `UnaAutocomplete`, `UnaTagField`, `UnaNumberField`, `UnaOtpField` | `UnaAutocompleteFormField`, `UnaTagFormField`, `UnaNumberFormField`, `UnaOtpFormField` |
+| `UnaCheckbox`, `UnaSwitch` | `UnaCheckboxFormField`, `UnaSwitchFormField` |
+| `UnaRadioGroup`, `UnaSegmentedControl` | `UnaRadioGroupFormField`, `UnaSegmentedControlFormField` |
+| `UnaToggleGroup`, `UnaToggleGroup.multiple` | `UnaToggleGroupFormField`, `UnaToggleGroupMultipleFormField` |
+| `UnaChipGroup`, `UnaChipGroup.multiple` | `UnaChipGroupFormField`, `UnaChipGroupMultipleFormField` |
+| `UnaSelect`, `UnaSelect.multiple` | `UnaSelectFormField`, `UnaSelectMultipleFormField` (both with `.withSearch`) |
+| `UnaSlider`, `UnaRangeSlider`, `UnaRating` | `UnaSliderFormField`, `UnaRangeSliderFormField`, `UnaRatingFormField` |
+| `UnaDatePicker`, `UnaDateRangePicker`, `UnaDateField` | `UnaDatePickerFormField`, `UnaDateRangePickerFormField`, `UnaDateFormField` |
+| `UnaTimePicker`, `UnaTimeField` | `UnaTimePickerFormField`, `UnaTimeFormField` |
+| `UnaColorPicker` | `UnaColorPickerFormField` |
 
 A control of your own joins a form as a `UnaFormField<T>(id:, builder:)`
 (or a subclass); `builder` gets the `FormFieldState<T>` (`value`,
@@ -169,14 +169,14 @@ A control of your own joins a form as a `UnaFormField<T>(id:, builder:)`
 
 ## Text input details
 
-- `TextField` has `clearable`, `TextField.password` (with a reveal
+- `UnaTextField` has `clearable`, `UnaTextField.password` (with a reveal
   button), `showCounter`, and touch selection handles, toolbar and
-  magnifier on phones. `SearchField` is a text field for a query (a
+  magnifier on phones. `UnaSearchField` is a text field for a query (a
   magnifier icon, a clear button; Escape clears, `clearOnEscape: false`
   stops it).
 - A focused field scrolls itself clear of the keyboard and of a
   scaffold's footer.
-- `KeyboardToolbar` puts previous/next/done above the software keyboard.
+- `UnaKeyboardToolbar` puts previous/next/done above the software keyboard.
 
 See also: [text-field.md](../components/text-field.md),
 [select.md](../components/select.md),

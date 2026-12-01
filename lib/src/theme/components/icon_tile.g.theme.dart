@@ -9,10 +9,14 @@ part of 'icon_tile.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$IconTileTheme {
+mixin _$UnaIconTileTheme {
   bool get canMerge => true;
 
-  static IconTileTheme? lerp(IconTileTheme? a, IconTileTheme? b, double t) {
+  static UnaIconTileTheme? lerp(
+    UnaIconTileTheme? a,
+    UnaIconTileTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$IconTileTheme {
       return t == 0.0 ? a : null;
     }
 
-    return IconTileTheme(
+    return UnaIconTileTheme(
       size: lerpDouble$(a.size, b.size, t),
       iconSize: lerpDouble$(a.iconSize, b.iconSize, t),
       borderRadius: BorderRadius.lerp(a.borderRadius, b.borderRadius, t),
@@ -34,16 +38,16 @@ mixin _$IconTileTheme {
     );
   }
 
-  IconTileTheme copyWith({
+  UnaIconTileTheme copyWith({
     double? size,
     double? iconSize,
     BorderRadius? borderRadius,
     Color? backgroundColor,
     Color? foregroundColor,
   }) {
-    final _this = (this as IconTileTheme);
+    final _this = (this as UnaIconTileTheme);
 
-    return IconTileTheme(
+    return UnaIconTileTheme(
       size: size ?? _this.size,
       iconSize: iconSize ?? _this.iconSize,
       borderRadius: borderRadius ?? _this.borderRadius,
@@ -52,8 +56,8 @@ mixin _$IconTileTheme {
     );
   }
 
-  IconTileTheme merge(IconTileTheme? other) {
-    final _this = (this as IconTileTheme);
+  UnaIconTileTheme merge(UnaIconTileTheme? other) {
+    final _this = (this as UnaIconTileTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -82,8 +86,8 @@ mixin _$IconTileTheme {
       return false;
     }
 
-    final _this = (this as IconTileTheme);
-    final _other = (other as IconTileTheme);
+    final _this = (this as UnaIconTileTheme);
+    final _other = (other as UnaIconTileTheme);
 
     return _other.size == _this.size &&
         _other.iconSize == _this.iconSize &&
@@ -94,7 +98,7 @@ mixin _$IconTileTheme {
 
   @override
   int get hashCode {
-    final _this = (this as IconTileTheme);
+    final _this = (this as UnaIconTileTheme);
 
     return Object.hash(
       runtimeType,

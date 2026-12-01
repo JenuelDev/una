@@ -9,12 +9,12 @@ part of 'progress_bar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ProgressBarTheme {
+mixin _$UnaProgressBarTheme {
   bool get canMerge => true;
 
-  static ProgressBarTheme? lerp(
-    ProgressBarTheme? a,
-    ProgressBarTheme? b,
+  static UnaProgressBarTheme? lerp(
+    UnaProgressBarTheme? a,
+    UnaProgressBarTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$ProgressBarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ProgressBarTheme(
+    return UnaProgressBarTheme(
       trackColor: Color.lerp(a.trackColor, b.trackColor, t),
       color: Color.lerp(a.color, b.color, t),
       borderRadius: BorderRadius.lerp(a.borderRadius, b.borderRadius, t),
@@ -43,7 +43,7 @@ mixin _$ProgressBarTheme {
     );
   }
 
-  ProgressBarTheme copyWith({
+  UnaProgressBarTheme copyWith({
     Color? trackColor,
     Color? color,
     BorderRadius? borderRadius,
@@ -51,9 +51,9 @@ mixin _$ProgressBarTheme {
     MotionSpring? spring,
     double? height,
   }) {
-    final _this = (this as ProgressBarTheme);
+    final _this = (this as UnaProgressBarTheme);
 
-    return ProgressBarTheme(
+    return UnaProgressBarTheme(
       trackColor: trackColor ?? _this.trackColor,
       color: color ?? _this.color,
       borderRadius: borderRadius ?? _this.borderRadius,
@@ -63,8 +63,8 @@ mixin _$ProgressBarTheme {
     );
   }
 
-  ProgressBarTheme merge(ProgressBarTheme? other) {
-    final _this = (this as ProgressBarTheme);
+  UnaProgressBarTheme merge(UnaProgressBarTheme? other) {
+    final _this = (this as UnaProgressBarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -94,8 +94,8 @@ mixin _$ProgressBarTheme {
       return false;
     }
 
-    final _this = (this as ProgressBarTheme);
-    final _other = (other as ProgressBarTheme);
+    final _this = (this as UnaProgressBarTheme);
+    final _other = (other as UnaProgressBarTheme);
 
     return _other.trackColor == _this.trackColor &&
         _other.color == _this.color &&
@@ -107,7 +107,7 @@ mixin _$ProgressBarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ProgressBarTheme);
+    final _this = (this as UnaProgressBarTheme);
 
     return Object.hash(
       runtimeType,

@@ -13,20 +13,20 @@ class _StepperStatesExampleState extends State<StepperStatesExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Stepper(
+    return UnaStepper(
       currentStep: _step,
       onStepTapped: (step) => setState(() => _step = step),
       // Your own controls in place of Continue and Cancel.
       controlsBuilder: (context, controls) => UnaRow(
         gap: GapSize.sm,
         children: [
-          Button.outline(
+          UnaButton.outline(
             enabled: !controls.isFirst,
             leading: const PhosphorIcon(PhosphorIconsRegular.arrowLeft),
             onPressed: () => setState(() => _step--),
             child: const Text('Previous'),
           ),
-          Button(
+          UnaButton(
             enabled: !controls.isLast,
             trailing: const PhosphorIcon(PhosphorIconsRegular.arrowRight),
             onPressed: () => setState(() => _step++),
@@ -37,28 +37,28 @@ class _StepperStatesExampleState extends State<StepperStatesExample> {
         ],
       ),
       steps: const [
-        Step(
+        UnaStep(
           title: Text('Cart'),
           icon: PhosphorIcon(PhosphorIconsRegular.shoppingCart),
         ),
-        Step(
+        UnaStep(
           title: Text('Shipping'),
           subtitle: Text('Address not found'),
           // Whatever its place, this step says something is wrong.
-          state: StepState.error,
+          state: UnaStepState.error,
           icon: PhosphorIcon(PhosphorIconsRegular.truck),
         ),
-        Step(
+        UnaStep(
           title: Text('Payment'),
           icon: PhosphorIcon(PhosphorIconsRegular.creditCard),
         ),
-        Step(
+        UnaStep(
           title: Text('Gift wrap'),
           subtitle: Text('Sold out'),
-          state: StepState.disabled,
+          state: UnaStepState.disabled,
           icon: PhosphorIcon(PhosphorIconsRegular.gift),
         ),
-        Step(
+        UnaStep(
           title: Text('Done'),
           icon: PhosphorIcon(PhosphorIconsRegular.flagCheckered),
         ),

@@ -11,8 +11,8 @@ final sliderDoc = ComponentDoc(
   description:
       'An input where the user selects a value from within a given range. '
       'Give `value` to hold it yourself or `initialValue` to let the '
-      'slider keep it; `RangeSlider` has a thumb per value. '
-      '`SliderFormField` puts a slider in a form.',
+      'slider keep it; `UnaRangeSlider` has a thumb per value. '
+      '`UnaSliderFormField` puts a slider in a form.',
   examples: [
     ComponentExample(
       id: 'slider_basic',
@@ -23,7 +23,7 @@ final sliderDoc = ComponentDoc(
       id: 'slider_range',
       title: 'Range',
       description:
-          '`RangeSlider` takes one value per thumb. The values stay in '
+          '`UnaRangeSlider` takes one value per thumb. The values stay in '
           'ascending order — a thumb stops where its neighbour is rather '
           'than crossing it.',
       builder: (_) => const SliderRangeExample(),

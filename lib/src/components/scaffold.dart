@@ -21,9 +21,9 @@ import 'package:una/src/utils/snapshot_scroll_edge.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/system_overlay_style.dart';
 
-/// Where a [Scaffold] puts its floating action button along the bottom of
+/// Where a [UnaScaffold] puts its floating action button along the bottom of
 /// the screen.
-enum FloatingActionButtonLocation {
+enum UnaFloatingActionButtonLocation {
   /// At the start of the line: the left in a left-to-right language.
   start,
 
@@ -38,11 +38,11 @@ enum FloatingActionButtonLocation {
 /// things that float over or slide in beside it.
 ///
 /// ```dart
-/// Scaffold(
-///   appBar: const AppBar(title: Text('Messages')),
+/// UnaScaffold(
+///   appBar: const UnaAppBar(title: Text('Messages')),
 ///   body: ListView(children: conversations),
 ///   footer: const Composer(),
-///   floatingActionButton: FloatingActionButton(
+///   floatingActionButton: UnaFloatingActionButton(
 ///     icon: const PhosphorIcon(PhosphorIconsRegular.pencilSimple),
 ///     label: const Text('New message'),
 ///     onPressed: _compose,
@@ -55,7 +55,7 @@ enum FloatingActionButtonLocation {
 /// [footer] and [bottomSheet] are laid over [body], not above and below it,
 /// so a translucent bar shows the page scrolling beneath it. To keep content
 /// clear of them, [body] is given a [MediaQuery] whose padding includes
-/// their heights — a `ListView`, a `SafeArea` or a `PageContainer` then
+/// their heights — a `ListView`, a `SafeArea` or a `UnaPageContainer` then
 /// insets itself, the same way it would for the status bar. Every slot is
 /// measured in the frame it is laid out, so a bar of any height works.
 ///
@@ -67,26 +67,26 @@ enum FloatingActionButtonLocation {
 ///
 /// **Safe areas.** A slot at an edge of the screen is told about that
 /// edge's safe area through its own [MediaQuery] padding and is expected to
-/// extend under it, as [AppBar] and [BottomNavigationBar] do: wrap a
+/// extend under it, as [UnaAppBar] and [UnaBottomNavigationBar] do: wrap a
 /// [footer] that is not a bar in a `SafeArea`. A slot that has another one
 /// between it and the edge sees no padding there.
 ///
 /// **Drawers.** [drawer] and [endDrawer] open as modal panels from the
-/// start and end edges, over a scrim: with [ScaffoldState.openDrawer], with
-/// the menu button an [AppBar] shows by itself, or — on a touch screen,
+/// start and end edges, over a scrim: with [UnaScaffoldState.openDrawer], with
+/// the menu button a [UnaAppBar] shows by itself, or — on a touch screen,
 /// when the page cannot be popped — by dragging in from the edge. The
 /// system back gesture, Escape, a tap on the scrim and a drag on the panel
 /// close them. They need a [Navigator] above the scaffold.
 ///
 /// **The status bar.** The scaffold makes the system's status and
 /// navigation bars transparent and gives their icons the brightness that
-/// reads on the page; an [AppBar] does the same for itself.
+/// reads on the page; a [UnaAppBar] does the same for itself.
 /// [systemOverlayStyle] overrides it.
 ///
-/// Reach the scaffold from below with [Scaffold.of].
-class Scaffold extends StatefulWidget {
+/// Reach the scaffold from below with [UnaScaffold.of].
+class UnaScaffold extends StatefulWidget {
   /// Creates a scaffold.
-  const Scaffold({
+  const UnaScaffold({
     required this.body,
     this.appBar,
     this.banner,
@@ -94,7 +94,7 @@ class Scaffold extends StatefulWidget {
     this.footer,
     this.bottomSheet,
     this.floatingActionButton,
-    this.floatingActionButtonLocation = FloatingActionButtonLocation.end,
+    this.floatingActionButtonLocation = UnaFloatingActionButtonLocation.end,
     this.drawer,
     this.endDrawer,
     this.onDrawerChanged,
@@ -111,10 +111,10 @@ class Scaffold extends StatefulWidget {
   /// The page.
   final Widget body;
 
-  /// The bar laid over the top of [body], usually an [AppBar].
+  /// The bar laid over the top of [body], usually a [UnaAppBar].
   final Widget? appBar;
 
-  /// A message across the page, under [appBar]: usually an `Alert`. It
+  /// A message across the page, under [appBar]: usually a `UnaAlert`. It
   /// takes the page's width; give it its own margins.
   ///
   /// When it comes or goes the page makes room for it on the theme's
@@ -122,15 +122,15 @@ class Scaffold extends StatefulWidget {
   final Widget? banner;
 
   /// The bar laid over the bottom of [body], usually a
-  /// [BottomNavigationBar]. It stays at the bottom of the screen: the
+  /// [UnaBottomNavigationBar]. It stays at the bottom of the screen: the
   /// software keyboard covers it.
   final Widget? bottomNavigationBar;
 
   /// A bar that rides above [bottomNavigationBar] and above the software
-  /// keyboard: a message composer, a row of actions, a `Toolbar`.
+  /// keyboard: a message composer, a row of actions, a `UnaToolbar`.
   ///
   /// It lies over the end of the page, like the bars, and is part of the
-  /// bottom inset the page is told about. A `TextField` in the page that
+  /// bottom inset the page is told about. A `UnaTextField` in the page that
   /// takes the focus is scrolled clear of it: its default `scrollPadding`
   /// includes that inset.
   final Widget? footer;
@@ -140,7 +140,7 @@ class Scaffold extends StatefulWidget {
   final Widget? bottomSheet;
 
   /// A button floating over the page's bottom corner, usually a
-  /// `FloatingActionButton`.
+  /// `UnaFloatingActionButton`.
   ///
   /// It keeps one page margin from the side and from whatever is below it —
   /// the bottom bar, the footer, the sheet, the keyboard, the safe area —
@@ -150,10 +150,10 @@ class Scaffold extends StatefulWidget {
   final Widget? floatingActionButton;
 
   /// Where [floatingActionButton] sits along the bottom.
-  final FloatingActionButtonLocation floatingActionButtonLocation;
+  final UnaFloatingActionButtonLocation floatingActionButtonLocation;
 
-  /// A panel that slides in from the start edge: a `Sidebar`, a column of
-  /// `ListTile`s. See the class documentation.
+  /// A panel that slides in from the start edge: a `UnaSidebar`, a column of
+  /// `UnaListTile`s. See the class documentation.
   final Widget? drawer;
 
   /// A panel that slides in from the end edge.
@@ -191,26 +191,26 @@ class Scaffold extends StatefulWidget {
   /// measured height.
   final double? bottomNavigationBarHeight;
 
-  /// The state of the nearest [Scaffold] above [context], to open and close
+  /// The state of the nearest [UnaScaffold] above [context], to open and close
   /// its drawers.
   ///
   /// [context] is rebuilt when the scaffold gains or loses a drawer, or
   /// opens or closes one. A context *above* the scaffold — the one of the
   /// `build` that returns it — does not find it: use a `Builder`, or a
-  /// `GlobalKey<ScaffoldState>`.
-  static ScaffoldState of(BuildContext context) {
+  /// `GlobalKey<UnaScaffoldState>`.
+  static UnaScaffoldState of(BuildContext context) {
     final state = maybeOf(context);
     assert(
       state != null,
-      'Scaffold.of() was called with a context that has no Scaffold above '
-      'it. A context from the build method that creates the Scaffold is '
-      'above it: wrap the caller in a Builder.',
+      'UnaScaffold.of() was called with a context that has no UnaScaffold '
+      'above it. A context from the build method that creates the '
+      'UnaScaffold is above it: wrap the caller in a Builder.',
     );
     return state!;
   }
 
-  /// The state of the nearest [Scaffold] above [context], or null.
-  static ScaffoldState? maybeOf(BuildContext context) =>
+  /// The state of the nearest [UnaScaffold] above [context], or null.
+  static UnaScaffoldState? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_ScaffoldScope>()?.state;
 
   /// The nearest scaffold around [context] with a drawer — or with an end
@@ -223,36 +223,40 @@ class Scaffold extends StatefulWidget {
   /// shell's drawer from a button of your own:
   ///
   /// ```dart
-  /// IconButton(
+  /// UnaIconButton(
   ///   icon: const PhosphorIcon(PhosphorIconsRegular.funnelSimple),
   ///   semanticLabel: 'Filters',
-  ///   onPressed: () => Scaffold.withDrawerOf(context, end: true)
+  ///   onPressed: () => UnaScaffold.withDrawerOf(context, end: true)
   ///       ?.openEndDrawer(),
   /// )
   /// ```
-  static ScaffoldState? withDrawerOf(BuildContext context, {bool end = false}) {
+  static UnaScaffoldState? withDrawerOf(
+    BuildContext context, {
+    bool end = false,
+  }) {
     var scaffold = maybeOf(context);
     while (scaffold != null) {
       if (end ? scaffold.hasEndDrawer : scaffold.hasDrawer) return scaffold;
-      scaffold = scaffold.context.findAncestorStateOfType<ScaffoldState>();
+      scaffold = scaffold.context.findAncestorStateOfType<UnaScaffoldState>();
     }
     return null;
   }
 
   @override
-  State<Scaffold> createState() => ScaffoldState();
+  State<UnaScaffold> createState() => UnaScaffoldState();
 }
 
-/// The state of a [Scaffold]: whether it has drawers, whether they are
+/// The state of a [UnaScaffold]: whether it has drawers, whether they are
 /// open, and the calls that open and close them.
 ///
 /// ```dart
-/// IconButton.ghost(
+/// UnaIconButton.ghost(
 ///   icon: const PhosphorIcon(PhosphorIconsRegular.list),
-///   onPressed: () => Scaffold.of(context).openDrawer(),
+///   onPressed: () => UnaScaffold.of(context).openDrawer(),
 /// )
 /// ```
-class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
+class UnaScaffoldState extends State<UnaScaffold>
+    with TickerProviderStateMixin {
   // The body, for a bar's scroll edge drawn from a snapshot.
   final _edgeSource = ScrollEdgeSourceHandle();
   final _backEdge = BackEdgeClaims();
@@ -277,35 +281,35 @@ class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
   OverlayInsets? _overlayInsets;
   final _geometry = _Geometry();
 
-  /// Whether the scaffold has a [Scaffold.drawer].
+  /// Whether the scaffold has a [UnaScaffold.drawer].
   bool get hasDrawer => widget.drawer != null;
 
-  /// Whether the scaffold has a [Scaffold.endDrawer].
+  /// Whether the scaffold has a [UnaScaffold.endDrawer].
   bool get hasEndDrawer => widget.endDrawer != null;
 
-  /// Whether the [Scaffold.drawer] is open or opening.
+  /// Whether the [UnaScaffold.drawer] is open or opening.
   bool get isDrawerOpen => _drawerRoute != null;
 
-  /// Whether the [Scaffold.endDrawer] is open or opening.
+  /// Whether the [UnaScaffold.endDrawer] is open or opening.
   bool get isEndDrawerOpen => _endDrawerRoute != null;
 
-  /// Opens the [Scaffold.drawer]. Does nothing without one, or while it is
+  /// Opens the [UnaScaffold.drawer]. Does nothing without one, or while it is
   /// open.
   void openDrawer() => _open(atEnd: false);
 
-  /// Opens the [Scaffold.endDrawer]. Does nothing without one, or while it
+  /// Opens the [UnaScaffold.endDrawer]. Does nothing without one, or while it
   /// is open.
   void openEndDrawer() => _open(atEnd: true);
 
-  /// Closes the [Scaffold.drawer] if it is open.
+  /// Closes the [UnaScaffold.drawer] if it is open.
   void closeDrawer() => _drawerRoute?.close();
 
-  /// Closes the [Scaffold.endDrawer] if it is open.
+  /// Closes the [UnaScaffold.endDrawer] if it is open.
   void closeEndDrawer() => _endDrawerRoute?.close();
 
   /// A drawer's [content] under this scaffold's scope. The drawer is a
   /// route, built in the navigator's overlay and not under the scaffold,
-  /// so without it `Scaffold.of` would find nothing there — and a menu
+  /// so without it `UnaScaffold.of` would find nothing there — and a menu
   /// item could not close the drawer it is in.
   Widget? _scoped(Widget? content, {required bool atEnd}) {
     if (content == null) return null;
@@ -324,9 +328,9 @@ class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
   /// The scaffold's theme if a drawer has to carry it: under the
   /// navigator's own theme the drawer follows that one live — a switch to
   /// dark while it is open included.
-  ThemeData? _drawerTheme(NavigatorState navigator) {
-    final theme = Theme.of(context);
-    final ambient = Theme.maybeOf(navigator.context, listen: false);
+  UnaThemeData? _drawerTheme(NavigatorState navigator) {
+    final theme = UnaTheme.of(context);
+    final ambient = UnaTheme.maybeOf(navigator.context, listen: false);
     return identical(theme, ambient) ? null : theme;
   }
 
@@ -337,7 +341,7 @@ class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
     final navigator = Navigator.maybeOf(context);
     assert(
       navigator != null,
-      'A Scaffold needs a Navigator above it to open a drawer. UnaApp '
+      'A UnaScaffold needs a Navigator above it to open a drawer. UnaApp '
       'provides one.',
     );
     if (navigator == null) return;
@@ -469,7 +473,7 @@ class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(Scaffold oldWidget) {
+  void didUpdateWidget(UnaScaffold oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(widget.drawer, oldWidget.drawer) ||
         !identical(widget.endDrawer, oldWidget.endDrawer)) {
@@ -597,7 +601,7 @@ class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final media = MediaQuery.of(context);
     final direction = Directionality.of(context);
     final motion = Motion.of(context);
@@ -794,7 +798,7 @@ class ScaffoldState extends State<Scaffold> with TickerProviderStateMixin {
   }
 }
 
-/// Tells the widgets under a [Scaffold] about its drawers.
+/// Tells the widgets under a [UnaScaffold] about its drawers.
 class _ScaffoldScope extends InheritedWidget {
   const _ScaffoldScope({
     required this.state,
@@ -805,7 +809,7 @@ class _ScaffoldScope extends InheritedWidget {
     required super.child,
   });
 
-  final ScaffoldState state;
+  final UnaScaffoldState state;
   final bool hasDrawer;
   final bool hasEndDrawer;
   final bool isDrawerOpen;
@@ -938,7 +942,7 @@ class _ScaffoldLayout extends MultiChildLayoutDelegate {
   final TextDirection textDirection;
   final EdgeInsets safeArea;
   final double keyboard;
-  final FloatingActionButtonLocation fabLocation;
+  final UnaFloatingActionButtonLocation fabLocation;
   final double fabMargin;
   final _FabTravel fabTravel;
   final bool animateFab;
@@ -1036,18 +1040,19 @@ class _ScaffoldLayout extends MultiChildLayoutDelegate {
     final left = safeArea.left + fabMargin;
     final right = size.width - safeArea.right - fabMargin - fab.width;
     final x = switch ((fabLocation, textDirection)) {
-      (FloatingActionButtonLocation.center, _) => (size.width - fab.width) / 2,
-      (FloatingActionButtonLocation.start, TextDirection.ltr) => left,
-      (FloatingActionButtonLocation.start, TextDirection.rtl) => right,
-      (FloatingActionButtonLocation.end, TextDirection.ltr) => right,
-      (FloatingActionButtonLocation.end, TextDirection.rtl) => left,
+      (UnaFloatingActionButtonLocation.center, _) =>
+        (size.width - fab.width) / 2,
+      (UnaFloatingActionButtonLocation.start, TextDirection.ltr) => left,
+      (UnaFloatingActionButtonLocation.start, TextDirection.rtl) => right,
+      (UnaFloatingActionButtonLocation.end, TextDirection.ltr) => right,
+      (UnaFloatingActionButtonLocation.end, TextDirection.rtl) => left,
     };
     final bottom = size.height - clear - fabMargin;
     final target = Offset(x, bottom - fab.height);
     // The corner the button hangs from: what does not move when the button
     // itself changes size.
     final anchor = Offset(
-      fabLocation == FloatingActionButtonLocation.center
+      fabLocation == UnaFloatingActionButtonLocation.center
           ? size.width / 2
           : x == left
           ? left

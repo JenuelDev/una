@@ -3,14 +3,14 @@ import 'package:una/src/components/form/field.dart';
 import 'package:una/src/components/time_field.dart';
 import 'package:una/src/theme/components/decorator.dart';
 
-/// A [TimeField] that takes part in a `UnaForm`, with a label, a
+/// A [UnaTimeField] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
 ///
 /// The form's value is the time once every field that shows is filled, and
 /// null before. A failed validation moves the focus to the first field.
-class TimeFormField extends UnaFormField<TimeOfDay> {
+class UnaTimeFormField extends UnaFormField<TimeOfDay> {
   /// Creates a time form field.
-  TimeFormField({
+  UnaTimeFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -64,13 +64,13 @@ class TimeFormField extends UnaFormField<TimeOfDay> {
     /// The decoration of each field, merged over the theme's.
     UnaDecoration? decoration,
 
-    /// {@macro KeyboardToolbar.toolbarBuilder}
+    /// {@macro UnaKeyboardToolbar.toolbarBuilder}
     WidgetBuilder? keyboardToolbarBuilder,
   }) : super(
          decorationBuilder: (context) => decoration,
          builder: (state) {
            state as _TimeFormFieldState;
-           return TimeField(
+           return UnaTimeField(
              // A reset writes the initial value back into the fields,
              // even over a half-typed time the form holds as null.
              key: ValueKey(state._generation),
@@ -94,12 +94,13 @@ class TimeFormField extends UnaFormField<TimeOfDay> {
        );
 
   @override
-  UnaFormFieldState<TimeFormField, TimeOfDay> createState() =>
+  UnaFormFieldState<UnaTimeFormField, TimeOfDay> createState() =>
       _TimeFormFieldState();
 }
 
-/// The state of a [TimeFormField].
-class _TimeFormFieldState extends UnaFormFieldState<TimeFormField, TimeOfDay> {
+/// The state of a [UnaTimeFormField].
+class _TimeFormFieldState
+    extends UnaFormFieldState<UnaTimeFormField, TimeOfDay> {
   int _generation = 0;
 
   @override

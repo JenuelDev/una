@@ -9,10 +9,10 @@ part of 'switch.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SwitchTheme {
+mixin _$UnaSwitchTheme {
   bool get canMerge => true;
 
-  static SwitchTheme? lerp(SwitchTheme? a, SwitchTheme? b, double t) {
+  static UnaSwitchTheme? lerp(UnaSwitchTheme? a, UnaSwitchTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$SwitchTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SwitchTheme(
+    return UnaSwitchTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       thumbColor: Color.lerp(a.thumbColor, b.thumbColor, t),
       uncheckedTrackColor: Color.lerp(
@@ -47,7 +47,7 @@ mixin _$SwitchTheme {
     );
   }
 
-  SwitchTheme copyWith({
+  UnaSwitchTheme copyWith({
     LiquidGlassMode? liquidGlass,
     Color? thumbColor,
     Color? uncheckedTrackColor,
@@ -59,9 +59,9 @@ mixin _$SwitchTheme {
     UnaDecoration? decoration,
     EdgeInsetsGeometry? padding,
   }) {
-    final _this = (this as SwitchTheme);
+    final _this = (this as UnaSwitchTheme);
 
-    return SwitchTheme(
+    return UnaSwitchTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       thumbColor: thumbColor ?? _this.thumbColor,
       uncheckedTrackColor: uncheckedTrackColor ?? _this.uncheckedTrackColor,
@@ -75,8 +75,8 @@ mixin _$SwitchTheme {
     );
   }
 
-  SwitchTheme merge(SwitchTheme? other) {
-    final _this = (this as SwitchTheme);
+  UnaSwitchTheme merge(UnaSwitchTheme? other) {
+    final _this = (this as UnaSwitchTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -110,8 +110,8 @@ mixin _$SwitchTheme {
       return false;
     }
 
-    final _this = (this as SwitchTheme);
-    final _other = (other as SwitchTheme);
+    final _this = (this as UnaSwitchTheme);
+    final _other = (other as UnaSwitchTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.thumbColor == _this.thumbColor &&
@@ -127,7 +127,7 @@ mixin _$SwitchTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SwitchTheme);
+    final _this = (this as UnaSwitchTheme);
 
     return Object.hash(
       runtimeType,

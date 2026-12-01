@@ -14,7 +14,7 @@ class _PaginationCompactExampleState extends State<PaginationCompactExample> {
 
   @override
   Widget build(BuildContext context) {
-    return PaginationCompact(
+    return UnaPaginationCompact(
       page: page,
       pageCount: 10,
       onPageChanged: (value) => setState(() => page = value),

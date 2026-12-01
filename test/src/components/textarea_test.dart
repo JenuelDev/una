@@ -16,14 +16,14 @@ void main() {
     testWidgets('Textarea matches golden', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Textarea(
+          const UnaTextarea(
             placeholder: Text('Enter your message'),
           ),
         ),
       );
 
       await expectLater(
-        find.byType(Textarea),
+        find.byType(UnaTextarea),
         matchesGoldenFile('goldens/textarea.png'),
       );
     });

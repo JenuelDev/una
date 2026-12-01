@@ -11,16 +11,16 @@ import 'package:flutter/widgets.dart';
 /// next handler up the focus chain — another [DismissShortcut] included, so
 /// one press closes one layer, innermost first.
 ///
-/// `Popover`, `Tooltip` and `Select` use it for their own overlays. Wrap
-/// anything else of yours that Escape should close — a search panel under a
-/// field, an inline editor — the same way, around the widget that holds the
+/// `UnaPopover`, `UnaTooltip` and `UnaSelect` use it for their own overlays.
+/// Wrap anything else of yours that Escape should close — a search panel under
+/// a field, an inline editor — the same way, around the widget that holds the
 /// focus while it is open:
 ///
 /// ```dart
 /// DismissShortcut(
 ///   isActive: () => _panelOpen,
 ///   onDismiss: _closePanel,
-///   child: TextField(controller: _query),
+///   child: UnaTextField(controller: _query),
 /// )
 /// ```
 ///

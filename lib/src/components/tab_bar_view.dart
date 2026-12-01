@@ -12,29 +12,29 @@ import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/release_velocity.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// The pages that go with a `TabBar`: the page of the selected tab, which a
+/// The pages that go with a `UnaTabBar`: the page of the selected tab, which a
 /// finger can swipe to the next one.
 ///
-/// `Tabs` is a tab bar with its pages under it. Use a [TabBarView] when the
-/// bar lives somewhere else — in an `AppBar`'s `bottom`, say — and share a
-/// [TabsController] between the two, so the bar's indicator follows the
+/// `UnaTabs` is a tab bar with its pages under it. Use a [UnaTabBarView] when
+/// the bar lives somewhere else — in a `UnaAppBar`'s `bottom`, say — and share
+/// a [UnaTabsController] between the two, so the bar's indicator follows the
 /// finger while a page is dragged:
 ///
 /// ```dart
-/// final tabs = TabsController<String>(value: 'posts');
+/// final tabs = UnaTabsController<String>(value: 'posts');
 ///
-/// Scaffold(
-///   appBar: AppBar(
+/// UnaScaffold(
+///   appBar: UnaAppBar(
 ///     title: const Text('Profile'),
-///     bottom: TabBar<String>(
+///     bottom: UnaTabBar<String>(
 ///       controller: tabs,
 ///       tabs: const [
-///         Tab(value: 'posts', child: Text('Posts')),
-///         Tab(value: 'about', child: Text('About')),
+///         UnaTab(value: 'posts', child: Text('Posts')),
+///         UnaTab(value: 'about', child: Text('About')),
 ///       ],
 ///     ),
 ///   ),
-///   body: TabBarView<String>(
+///   body: UnaTabBarView<String>(
 ///     controller: tabs,
 ///     pages: {
 ///       'posts': (context) => const PostList(),
@@ -58,9 +58,9 @@ import 'package:una/src/utils/spring.dart';
 /// `Column`, in a scrolling page — it is as tall as the page it shows, and
 /// while one page is dragged over to the next it goes from the one height
 /// to the other.
-class TabBarView<T> extends StatefulWidget {
+class UnaTabBarView<T> extends StatefulWidget {
   /// Creates the pages of a tab bar.
-  const TabBarView({
+  const UnaTabBarView({
     required this.pages,
     this.value,
     this.onChanged,
@@ -82,9 +82,9 @@ class TabBarView<T> extends StatefulWidget {
   /// Called with the value of the page a swipe ended on.
   final ValueChanged<T>? onChanged;
 
-  /// Holds the selection in place of [value], and tells a `TabBar` on the
+  /// Holds the selection in place of [value], and tells a `UnaTabBar` on the
   /// same controller where a drag is.
-  final TabsController<T>? controller;
+  final UnaTabsController<T>? controller;
 
   /// Whether a page that is not showing stays built, keeping its state:
   /// its scroll offset, what was typed. With false only the page showing —
@@ -96,10 +96,10 @@ class TabBarView<T> extends StatefulWidget {
   final bool swipeable;
 
   @override
-  State<TabBarView<T>> createState() => _TabBarViewState<T>();
+  State<UnaTabBarView<T>> createState() => _TabBarViewState<T>();
 }
 
-class _TabBarViewState<T> extends State<TabBarView<T>> {
+class _TabBarViewState<T> extends State<UnaTabBarView<T>> {
   @override
   void initState() {
     super.initState();
@@ -107,7 +107,7 @@ class _TabBarViewState<T> extends State<TabBarView<T>> {
   }
 
   @override
-  void didUpdateWidget(TabBarView<T> oldWidget) {
+  void didUpdateWidget(UnaTabBarView<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(widget.controller, oldWidget.controller)) {
       oldWidget.controller?.removeListener(_changed);
@@ -146,7 +146,7 @@ class _TabBarViewState<T> extends State<TabBarView<T>> {
   }
 }
 
-/// The pager behind `Tabs` and [TabBarView]: one page showing, the next
+/// The pager behind `UnaTabs` and [UnaTabBarView]: one page showing, the next
 /// dragged in beside it.
 ///
 /// Internal. It knows indices, not values, and holds no selection of its
@@ -250,7 +250,8 @@ class _TabPagesState extends State<TabPages> with TickerProviderStateMixin {
     final motion = Motion.of(context);
     _transition
       ..duration =
-          Theme.of(context).tabsTheme.contentTransitionDuration ?? motion.normal
+          UnaTheme.of(context).tabsTheme.contentTransitionDuration ??
+          motion.normal
       ..forward(from: 0);
   }
 
@@ -407,7 +408,7 @@ class _TabPagesState extends State<TabPages> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final motion = Motion.of(context);
     final offset =
         (theme.tabsTheme.contentTransitionOffset ?? motion.overlayTravel * 2) *

@@ -14,10 +14,10 @@ import '../../frame_sampler.dart';
 /// its text. The pixel tests below read the row off the screen so that
 /// cannot come back unseen.
 void main() {
-  group('TableTheme row colours', () {
+  group('UnaTableTheme row colours', () {
     test('una: a faint hover, an accent-tinted selection', () {
-      final light = ThemeData();
-      final dark = ThemeData(brightness: Brightness.dark);
+      final light = UnaThemeData();
+      final dark = UnaThemeData(brightness: Brightness.dark);
 
       // Light: 3–5% of the foreground.
       final hover = light.tableTheme.rowHoverColor!;
@@ -63,11 +63,11 @@ void main() {
         StyleTokens.pebble,
         StyleTokens.sharp,
       ]) {
-        for (final scheme in const <ColorScheme>[
+        for (final scheme in const <UnaColorScheme>[
           GraphiteColorScheme.light(),
           GraphiteColorScheme.dark(),
         ]) {
-          final theme = ThemeData(style: style, colorScheme: scheme);
+          final theme = UnaThemeData(style: style, colorScheme: scheme);
           final muted = scheme.muted;
           // `hover:bg-muted/50`.
           expect(
@@ -90,7 +90,7 @@ void main() {
   group('on screen', () {
     Future<FrameSampler> pump(
       WidgetTester tester,
-      ThemeData theme,
+      UnaThemeData theme,
       Widget child,
     ) async {
       tester.view.devicePixelRatio = 1;
@@ -105,7 +105,8 @@ void main() {
             home: Builder(
               builder: (context) => ColoredBox(
                 // Opaque, so the expected pixel is one blend away.
-                color: Theme.of(context).colorScheme.card.withValues(alpha: 1),
+                color: UnaTheme.of(context).colorScheme.card
+                    .withValues(alpha: 1),
                 child: child,
               ),
             ),
@@ -125,18 +126,18 @@ void main() {
     }
 
     for (final (name, theme) in [
-      ('una light', ThemeData()),
-      ('una dark', ThemeData(brightness: Brightness.dark)),
+      ('una light', UnaThemeData()),
+      ('una dark', UnaThemeData(brightness: Brightness.dark)),
       (
         'nova light',
-        ThemeData(
+        UnaThemeData(
           style: StyleTokens.crisp,
           colorScheme: const GraphiteColorScheme.light(),
         ),
       ),
       (
         'nova dark',
-        ThemeData(
+        UnaThemeData(
           style: StyleTokens.crisp,
           colorScheme: const GraphiteColorScheme.dark(),
         ),
@@ -243,9 +244,11 @@ void main() {
       });
     }
 
-    testWidgets('a DataTable fills the rows it has selected', (tester) async {
-      final theme = ThemeData();
-      final controller = DataTableController<String>(
+    testWidgets('a UnaDataTable fills the rows it has selected', (
+      tester,
+    ) async {
+      final theme = UnaThemeData();
+      final controller = UnaDataTableController<String>(
         rows: const ['Ada', 'Brook', 'Cleo'],
       );
       addTearDown(controller.dispose);
@@ -254,12 +257,12 @@ void main() {
         theme,
         SizedBox(
           height: 300,
-          child: DataTable<String>(
+          child: UnaDataTable<String>(
             controller: controller,
             selectable: true,
             keyOf: (row) => row,
             columns: [
-              DataTableColumn(
+              UnaDataTableColumn(
                 id: 'name',
                 header: 'Name',
                 cellBuilder: (context, row) => Text(row),

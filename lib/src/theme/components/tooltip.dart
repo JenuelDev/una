@@ -7,14 +7,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'tooltip.g.theme.dart';
 
-/// {@template TooltipTheme}
-/// Theme for the `Tooltip` widget.
+/// {@template UnaTooltipTheme}
+/// Theme for the `UnaTooltip` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class TooltipTheme with _$TooltipTheme {
-  /// {@macro TooltipTheme}
-  const TooltipTheme({
+class UnaTooltipTheme with _$UnaTooltipTheme {
+  /// {@macro UnaTooltipTheme}
+  const UnaTooltipTheme({
     bool canMerge = true,
     this.waitDuration,
     this.showDuration,
@@ -36,22 +36,22 @@ class TooltipTheme with _$TooltipTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Tooltip.waitDuration}
+  /// {@macro UnaTooltip.waitDuration}
   final Duration? waitDuration;
 
-  /// {@macro Tooltip.showDuration}
+  /// {@macro UnaTooltip.showDuration}
   final Duration? showDuration;
 
-  /// {@macro Tooltip.anchor}
+  /// {@macro UnaTooltip.anchor}
   final AnchorBase? anchor;
 
-  /// {@macro Tooltip.padding}
+  /// {@macro UnaTooltip.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Tooltip.decoration}
+  /// {@macro UnaTooltip.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Tooltip.longPressDuration}
+  /// {@macro UnaTooltip.longPressDuration}
   final Duration? longPressDuration;
 
   /// The text style of the tooltip's content, `text-xs` on the inverted
@@ -61,7 +61,7 @@ class TooltipTheme with _$TooltipTheme {
   /// The widest the tooltip may grow, `max-w-xs`.
   final double? maxWidth;
 
-  /// {@macro Tooltip.showArrow}
+  /// {@macro UnaTooltip.showArrow}
   final bool? showArrow;
 
   /// The edge length of the arrow's rotated square, `size-2.5`.
@@ -71,13 +71,13 @@ class TooltipTheme with _$TooltipTheme {
   /// square styles.
   final double? arrowRadius;
 
-  /// {@macro Tooltip.filter}
+  /// {@macro UnaTooltip.filter}
   final ImageFilter? filter;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static TooltipTheme? lerp(
-    TooltipTheme? a,
-    TooltipTheme? b,
+  static UnaTooltipTheme? lerp(
+    UnaTooltipTheme? a,
+    UnaTooltipTheme? b,
     double t,
-  ) => _$TooltipTheme.lerp(a, b, t);
+  ) => _$UnaTooltipTheme.lerp(a, b, t);
 }

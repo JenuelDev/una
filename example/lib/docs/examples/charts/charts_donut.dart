@@ -7,23 +7,23 @@ class ChartsDonutExample extends StatelessWidget {
   const ChartsDonutExample({super.key});
 
   static const browsers = [
-    ChartSegment(label: 'Chrome', value: 275),
-    ChartSegment(label: 'Safari', value: 200),
-    ChartSegment(label: 'Firefox', value: 187),
-    ChartSegment(label: 'Edge', value: 173),
-    ChartSegment(label: 'Other', value: 90),
+    UnaChartSegment(label: 'Chrome', value: 275),
+    UnaChartSegment(label: 'Safari', value: 200),
+    UnaChartSegment(label: 'Firefox', value: 187),
+    UnaChartSegment(label: 'Edge', value: 173),
+    UnaChartSegment(label: 'Other', value: 90),
   ];
 
   static const storage = [
-    ChartSegment(label: 'Photos', value: 28),
-    ChartSegment(label: 'Apps', value: 19),
-    ChartSegment(label: 'Messages', value: 11),
-    ChartSegment(label: 'System', value: 6),
+    UnaChartSegment(label: 'Photos', value: 28),
+    UnaChartSegment(label: 'Apps', value: 19),
+    UnaChartSegment(label: 'Messages', value: 11),
+    UnaChartSegment(label: 'System', value: 6),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final total = browsers.fold<double>(0, (sum, s) => sum + s.value);
     return Wrap(
       spacing: 24,
@@ -32,7 +32,7 @@ class ChartsDonutExample extends StatelessWidget {
       children: [
         SizedBox(
           width: 280,
-          child: Card(
+          child: UnaCard(
             title: const Text('Browsers'),
             description: const Text('Visitors this month'),
             child: UnaColumn(
@@ -40,7 +40,7 @@ class ChartsDonutExample extends StatelessWidget {
               children: [
                 SizedBox(
                   height: 200,
-                  child: DonutChart(
+                  child: UnaDonutChart(
                     segments: browsers,
                     semanticLabel: 'Visitors by browser',
                     center: Column(
@@ -55,14 +55,14 @@ class ChartsDonutExample extends StatelessWidget {
                     ),
                   ),
                 ),
-                const ChartLegend(entries: browsers),
+                const UnaChartLegend(entries: browsers),
               ],
             ),
           ),
         ),
         const SizedBox(
           width: 280,
-          child: Card(
+          child: UnaCard(
             title: Text('Storage'),
             description: Text('64 GB used'),
             child: UnaColumn(
@@ -70,13 +70,13 @@ class ChartsDonutExample extends StatelessWidget {
               children: [
                 SizedBox(
                   height: 200,
-                  child: DonutChart(
+                  child: UnaDonutChart(
                     holeRatio: 0,
                     segments: storage,
                     semanticLabel: 'Storage by kind',
                   ),
                 ),
-                ChartLegend(entries: storage),
+                UnaChartLegend(entries: storage),
               ],
             ),
           ),

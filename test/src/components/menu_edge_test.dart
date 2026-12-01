@@ -69,23 +69,23 @@ void main() {
   testWidgets('a radio group at the end of a menu rounds only its last row', (
     tester,
   ) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     await pumpUna(
       tester,
       Align(
         alignment: Alignment.topLeft,
-        child: DropdownMenu(
+        child: UnaDropdownMenu(
           controller: controller,
           items: [
-            const MenuItem(child: Text('Top')),
-            MenuRadioGroup<int>(
+            const UnaMenuItem(child: Text('Top')),
+            UnaMenuRadioGroup<int>(
               value: 1,
               onChanged: (_) {},
               children: const [
-                MenuRadioItem(value: 1, child: Text('One')),
-                MenuRadioItem(value: 2, child: Text('Two')),
-                MenuRadioItem(value: 3, child: Text('Three')),
+                UnaMenuRadioItem(value: 1, child: Text('One')),
+                UnaMenuRadioItem(value: 2, child: Text('Two')),
+                UnaMenuRadioItem(value: 3, child: Text('Three')),
               ],
             ),
           ],

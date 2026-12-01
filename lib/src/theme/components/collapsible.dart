@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'collapsible.g.theme.dart';
 
-/// {@template CollapsibleTheme}
-/// Theme for the `Collapsible` widget.
+/// {@template UnaCollapsibleTheme}
+/// Theme for the `UnaCollapsible` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class CollapsibleTheme with _$CollapsibleTheme {
-  /// {@macro CollapsibleTheme}
-  const CollapsibleTheme({
+class UnaCollapsibleTheme with _$UnaCollapsibleTheme {
+  /// {@macro UnaCollapsibleTheme}
+  const UnaCollapsibleTheme({
     bool canMerge = true,
     this.crossAxisAlignment,
   }) : _canMerge = canMerge;
@@ -21,13 +21,13 @@ class CollapsibleTheme with _$CollapsibleTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Collapsible.crossAxisAlignment}
+  /// {@macro UnaCollapsible.crossAxisAlignment}
   final CrossAxisAlignment? crossAxisAlignment;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static CollapsibleTheme? lerp(
-    CollapsibleTheme? a,
-    CollapsibleTheme? b,
+  static UnaCollapsibleTheme? lerp(
+    UnaCollapsibleTheme? a,
+    UnaCollapsibleTheme? b,
     double t,
-  ) => _$CollapsibleTheme.lerp(a, b, t);
+  ) => _$UnaCollapsibleTheme.lerp(a, b, t);
 }

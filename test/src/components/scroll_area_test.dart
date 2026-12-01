@@ -5,31 +5,31 @@ import 'package:una/una.dart';
 import '../../fixture_styles.dart';
 
 void main() {
-  group('ScrollAreaTheme', () {
+  group('UnaScrollAreaTheme', () {
     test('matches .cn-scroll-area-* per style', () {
-      final vega = ThemeData(style: FixtureStyles.vega).scrollAreaTheme;
+      final vega = UnaThemeData(style: FixtureStyles.vega).scrollAreaTheme;
       // `w-2.5 p-px border-l`: a 7px thumb inset 1px.
       expect(vega.thickness, 7);
       expect(vega.crossAxisMargin, 1);
       expect(vega.radius, const Radius.circular(999));
       // lyra and sera square the thumb (`rounded-none`).
       expect(
-        ThemeData(style: StyleTokens.sharp).scrollAreaTheme.radius,
+        UnaThemeData(style: StyleTokens.sharp).scrollAreaTheme.radius,
         Radius.zero,
       );
       expect(
-        ThemeData(style: FixtureStyles.sera).scrollAreaTheme.radius,
+        UnaThemeData(style: FixtureStyles.sera).scrollAreaTheme.radius,
         Radius.zero,
       );
     });
 
     test('the thumb is the border colour', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       expect(theme.scrollAreaTheme.thumbColor, theme.colorScheme.border);
     });
   });
 
-  testWidgets('ScrollArea scrolls its content with one scrollbar', (
+  testWidgets('UnaScrollArea scrolls its content with one scrollbar', (
     tester,
   ) async {
     final controller = ScrollController();
@@ -41,7 +41,7 @@ void main() {
           child: SizedBox(
             height: 100,
             width: 100,
-            child: ScrollArea(
+            child: UnaScrollArea(
               controller: controller,
               child: Column(
                 children: [
@@ -71,7 +71,7 @@ void main() {
           child: SizedBox(
             height: 100,
             width: 100,
-            child: ScrollArea(
+            child: UnaScrollArea(
               edgeShadows: true,
               child: Column(
                 children: [

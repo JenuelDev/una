@@ -10,7 +10,7 @@ class LayoutFormActionsExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: Card(
+      child: UnaCard(
         title: const Text('Schedule payout'),
         description: const Text('Confirm the transfer details below.'),
         child: UnaColumn(
@@ -18,11 +18,11 @@ class LayoutFormActionsExample extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 3,
           children: [
-            const TextField(
+            const UnaTextField(
               placeholder: Text('Amount'),
             ),
-            Button(onPressed: () {}, child: const Text('Schedule')),
-            Button.outline(
+            UnaButton(onPressed: () {}, child: const Text('Schedule')),
+            UnaButton.outline(
               onPressed: () {},
               child: const Text('Cancel'),
             ),

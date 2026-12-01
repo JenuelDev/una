@@ -16,7 +16,7 @@ import 'package:una/src/utils/spring.dart';
 /// Pull a list down past its top to refresh it.
 ///
 /// ```dart
-/// RefreshIndicator(
+/// UnaRefreshIndicator(
 ///   onRefresh: () => feed.reload(),
 ///   child: ListView.builder(
 ///     physics: const AlwaysScrollableScrollPhysics(),
@@ -40,26 +40,26 @@ import 'package:una/src/utils/spring.dart';
 /// be shorter than the screen takes `AlwaysScrollableScrollPhysics`.
 ///
 /// A mouse wheel cannot pull; a trackpad can. Give desktop users a button
-/// or a shortcut and call [RefreshIndicatorState.show] from it:
+/// or a shortcut and call [UnaRefreshIndicatorState.show] from it:
 ///
 /// ```dart
-/// final refreshKey = GlobalKey<RefreshIndicatorState>();
+/// final refreshKey = GlobalKey<UnaRefreshIndicatorState>();
 ///
-/// IconButton.ghost(
+/// UnaIconButton.ghost(
 ///   icon: const PhosphorIcon(PhosphorIconsRegular.arrowClockwise),
 ///   onPressed: () => refreshKey.currentState?.show(),
 /// )
 /// ```
 ///
 /// The circle starts [edgeOffset] below the top of this widget — by default
-/// the top `MediaQuery` padding, so under a `Scaffold`'s app bar it comes
+/// the top `MediaQuery` padding, so under a `UnaScaffold`'s app bar it comes
 /// out from beneath the bar.
 ///
 /// Only a vertical scroll view that starts at the top is followed; a
 /// reversed list has no top to pull.
-class RefreshIndicator extends StatefulWidget {
+class UnaRefreshIndicator extends StatefulWidget {
   /// Creates a refresh indicator around a scrollable [child].
-  const RefreshIndicator({
+  const UnaRefreshIndicator({
     required this.child,
     required this.onRefresh,
     this.triggerDistance,
@@ -74,7 +74,7 @@ class RefreshIndicator extends StatefulWidget {
   final Widget child;
 
   /// Called when the list has been pulled far enough and let go, and by
-  /// [RefreshIndicatorState.show]. The indicator spins until the future
+  /// [UnaRefreshIndicatorState.show]. The indicator spins until the future
   /// completes, with a value or an error.
   final Future<void> Function() onRefresh;
 
@@ -84,7 +84,7 @@ class RefreshIndicator extends StatefulWidget {
 
   /// Where the circle comes from, as a distance below the top of this
   /// widget. Defaults to the top `MediaQuery` padding: the status bar, or
-  /// an app bar a `Scaffold` lays over its body.
+  /// an app bar a `UnaScaffold` lays over its body.
   final double? edgeOffset;
 
   /// Which scroll notifications are followed. The default takes those of
@@ -99,7 +99,7 @@ class RefreshIndicator extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<RefreshIndicator> createState() => RefreshIndicatorState();
+  State<UnaRefreshIndicator> createState() => UnaRefreshIndicatorState();
 }
 
 enum _Mode {
@@ -122,8 +122,8 @@ enum _Mode {
   done,
 }
 
-/// The state of a [RefreshIndicator]: [show] starts a refresh from code.
-class RefreshIndicatorState extends State<RefreshIndicator>
+/// The state of a [UnaRefreshIndicator]: [show] starts a refresh from code.
+class UnaRefreshIndicatorState extends State<UnaRefreshIndicator>
     with TickerProviderStateMixin {
   /// A bouncing list moves its content about half as far as the finger, so
   /// what it reports is scaled to compare with a finger's travel.
@@ -166,7 +166,7 @@ class RefreshIndicatorState extends State<RefreshIndicator>
 
   double get _trigger =>
       widget.triggerDistance ??
-      Theme.of(context).refreshIndicatorTheme.triggerDistance ??
+      UnaTheme.of(context).refreshIndicatorTheme.triggerDistance ??
       80;
 
   bool get _following => _mode == _Mode.drag || _mode == _Mode.armed;
@@ -395,7 +395,7 @@ class RefreshIndicatorState extends State<RefreshIndicator>
   }
 
   Widget _indicator() {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final refresh = theme.refreshIndicatorTheme;
     final motion = Motion.of(context);
     final size = refresh.size ?? 40;

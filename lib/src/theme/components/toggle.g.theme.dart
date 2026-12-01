@@ -9,10 +9,10 @@ part of 'toggle.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ToggleTheme {
+mixin _$UnaToggleTheme {
   bool get canMerge => true;
 
-  static ToggleTheme? lerp(ToggleTheme? a, ToggleTheme? b, double t) {
+  static UnaToggleTheme? lerp(UnaToggleTheme? a, UnaToggleTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$ToggleTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ToggleTheme(
+    return UnaToggleTheme(
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       hoverBackgroundColor: Color.lerp(
         a.hoverBackgroundColor,
@@ -71,7 +71,7 @@ mixin _$ToggleTheme {
     );
   }
 
-  ToggleTheme copyWith({
+  UnaToggleTheme copyWith({
     Color? backgroundColor,
     Color? hoverBackgroundColor,
     Color? selectedBackgroundColor,
@@ -91,9 +91,9 @@ mixin _$ToggleTheme {
     MotionSpring? indicatorSpring,
     double? indicatorStretch,
   }) {
-    final _this = (this as ToggleTheme);
+    final _this = (this as UnaToggleTheme);
 
-    return ToggleTheme(
+    return UnaToggleTheme(
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       hoverBackgroundColor: hoverBackgroundColor ?? _this.hoverBackgroundColor,
       selectedBackgroundColor:
@@ -118,8 +118,8 @@ mixin _$ToggleTheme {
     );
   }
 
-  ToggleTheme merge(ToggleTheme? other) {
-    final _this = (this as ToggleTheme);
+  UnaToggleTheme merge(UnaToggleTheme? other) {
+    final _this = (this as UnaToggleTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -161,8 +161,8 @@ mixin _$ToggleTheme {
       return false;
     }
 
-    final _this = (this as ToggleTheme);
-    final _other = (other as ToggleTheme);
+    final _this = (this as UnaToggleTheme);
+    final _other = (other as UnaToggleTheme);
 
     return _other.backgroundColor == _this.backgroundColor &&
         _other.hoverBackgroundColor == _this.hoverBackgroundColor &&
@@ -187,7 +187,7 @@ mixin _$ToggleTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ToggleTheme);
+    final _this = (this as UnaToggleTheme);
 
     return Object.hash(
       runtimeType,

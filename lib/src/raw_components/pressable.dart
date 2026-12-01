@@ -14,10 +14,10 @@ typedef PressableBuilder = Widget Function(
 /// A tappable, focusable, hoverable region that reports its interaction
 /// state to a builder.
 ///
-/// It is the behaviour underneath every control that is pressed — `Button`,
-/// `IconButton`, `Toggle`, `Chip`, `ListTile`, the navigation bars: pointer
-/// and keyboard activation, a mouse cursor, button semantics, and a set of
-/// [WidgetState]s — [WidgetState.hovered], [WidgetState.pressed],
+/// It is the behaviour underneath every control that is pressed — `UnaButton`,
+/// `UnaIconButton`, `UnaToggle`, `UnaChip`, `UnaListTile`, the navigation bars:
+/// pointer and keyboard activation, a mouse cursor, button semantics, and a set
+/// of [WidgetState]s — [WidgetState.hovered], [WidgetState.pressed],
 /// [WidgetState.focused], [WidgetState.selected] and [WidgetState.disabled] —
 /// handed to [builder] so the caller decides what each looks like. It paints
 /// nothing itself.
@@ -154,8 +154,8 @@ class Pressable extends StatefulWidget {
   /// `Semantics` with custom actions around a row, a `MergeSemantics` around
   /// a tile and its control. True keeps the region apart from whatever is
   /// beside it under that container: a button is one node, and the text next
-  /// to it is not part of its name. `Button`, `IconButton` and `Toggle` pass
-  /// true.
+  /// to it is not part of its name. `UnaButton`, `UnaIconButton` and
+  /// `UnaToggle` pass true.
   final bool semanticContainer;
 
   /// How the region behaves in hit testing.
@@ -397,7 +397,7 @@ class FocusRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // The same widget whether or not the ring shows: returning [child] bare
     // while hidden moved it in the tree each time focus came or went, which
     // threw away its state — and with it any implicit animation in flight.
@@ -571,7 +571,7 @@ class _AnimatedFill extends ImplicitlyAnimatedWidget {
 class _AnimatedFillState extends AnimatedWidgetBaseState<_AnimatedFill> {
   MotionColorTween? _color;
   MotionColorTween? _borderColor;
-  final _theme = ThemeChange();
+  final _theme = UnaThemeChange();
 
   @override
   void initState() {

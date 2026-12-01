@@ -6,19 +6,19 @@ class ToastBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
+    return UnaButton.outline(
       child: const Text('Add to calendar'),
       onPressed: () {
-        final toaster = Toaster.of(context);
+        final toaster = UnaToaster.of(context);
         // The id is how the action finds its own toast again.
         final id = UniqueKey();
         toaster.show(
-          Toast(
+          UnaToast(
             id: id,
             title: const Text('Scheduled: Catch up'),
             description: const Text('Friday at 5:57 PM'),
-            action: Button.outline(
-              size: ButtonSize.sm,
+            action: UnaButton.outline(
+              size: UnaButtonSize.sm,
               child: const Text('Undo'),
               onPressed: () => toaster.dismiss(id),
             ),

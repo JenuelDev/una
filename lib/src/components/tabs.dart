@@ -3,23 +3,23 @@ import 'package:una/src/components/tab_bar_view.dart';
 import 'package:una/src/components/tab_list.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// Holds the selected tab for a `TabBar`, a [Tabs] or a `TabBarView`, in
-/// place of their `value` and `onChanged`.
+/// Holds the selected tab for a `UnaTabBar`, a [UnaTabs] or a `UnaTabBarView`,
+/// in place of their `value` and `onChanged`.
 ///
-/// There are two reasons to use one. A `TabBar` and a `TabBarView` that are
-/// placed apart — the bar in an `AppBar`, the pages in the body — share
+/// There are two reasons to use one. A `UnaTabBar` and a `UnaTabBarView` that
+/// are placed apart — the bar in a `UnaAppBar`, the pages in the body — share
 /// one, so they agree on the selection and the bar's indicator follows the
-/// finger while a page is dragged. And a [RestorableTabsController] keeps
+/// finger while a page is dragged. And a [UnaRestorableTabsController] keeps
 /// the selection across state restoration.
 ///
 /// ```dart
-/// final tabs = TabsController<String>(value: 'posts');
+/// final tabs = UnaTabsController<String>(value: 'posts');
 /// // ...
 /// tabs.value = 'about';
 /// ```
-class TabsController<T> extends ChangeNotifier {
+class UnaTabsController<T> extends ChangeNotifier {
   /// Creates a controller with [value] selected.
-  TabsController({required T value}) : _value = value;
+  UnaTabsController({required T value}) : _value = value;
 
   T _value;
 
@@ -39,8 +39,9 @@ class TabsController<T> extends ChangeNotifier {
   /// Where a swipe has dragged the pages: a fractional index into the
   /// pages, or null while nothing is being dragged.
   ///
-  /// Written by the pages of a `TabBarView` or a [Tabs] on this controller,
-  /// and listened to by the tab bar, which holds its indicator there.
+  /// Written by the pages of a `UnaTabBarView` or a [UnaTabs] on this
+  /// controller, and listened to by the tab bar, which holds its indicator
+  /// there.
   final ValueNotifier<double?> swipePosition = ValueNotifier<double?>(null);
 
   @override
@@ -50,7 +51,7 @@ class TabsController<T> extends ChangeNotifier {
   }
 }
 
-/// A [TabsController] that is saved and brought back by state restoration.
+/// A [UnaTabsController] that is saved and brought back by state restoration.
 ///
 /// Register it in a `RestorationMixin`'s `restoreState` and pass its
 /// `value` — the controller — to the tab bar and its view. The selection is
@@ -59,7 +60,7 @@ class TabsController<T> extends ChangeNotifier {
 /// [initialValue].
 ///
 /// ```dart
-/// final _tabs = RestorableTabsController<Section>(
+/// final _tabs = UnaRestorableTabsController<Section>(
 ///   value: Section.posts,
 ///   values: Section.values,
 /// );
@@ -69,11 +70,11 @@ class TabsController<T> extends ChangeNotifier {
 ///   registerForRestoration(_tabs, 'tabs');
 /// }
 /// ```
-class RestorableTabsController<T>
-    extends RestorableChangeNotifier<TabsController<T>> {
+class UnaRestorableTabsController<T>
+    extends RestorableChangeNotifier<UnaTabsController<T>> {
   /// Creates a restorable controller that starts on [value], one of
   /// [values].
-  RestorableTabsController({required T value, required List<T> values})
+  UnaRestorableTabsController({required T value, required List<T> values})
     : initialValue = value,
       _values = values;
 
@@ -86,15 +87,15 @@ class RestorableTabsController<T>
   List<T> get values => _values;
 
   @override
-  TabsController<T> createDefaultValue() {
-    return TabsController<T>(value: initialValue);
+  UnaTabsController<T> createDefaultValue() {
+    return UnaTabsController<T>(value: initialValue);
   }
 
   @override
-  TabsController<T> fromPrimitives(Object? data) {
+  UnaTabsController<T> fromPrimitives(Object? data) {
     final values = this.values;
     final index = data is int ? data : -1;
-    return TabsController<T>(
+    return UnaTabsController<T>(
       value: index >= 0 && index < values.length ? values[index] : initialValue,
     );
   }
@@ -106,9 +107,9 @@ class RestorableTabsController<T>
   }
 }
 
-/// The local controller of a [Tabs], whose tabs are the widget's as they
+/// The local controller of a [UnaTabs], whose tabs are the widget's as they
 /// are now.
-class _RestorableTabIndex<T> extends RestorableTabsController<T> {
+class _RestorableTabIndex<T> extends UnaRestorableTabsController<T> {
   _RestorableTabIndex({required super.value, required this.currentValues})
     : super(values: const []);
 
@@ -119,11 +120,11 @@ class _RestorableTabIndex<T> extends RestorableTabsController<T> {
   List<T> get values => currentValues();
 }
 
-/// One tab of a `TabBar` or a [Tabs]: its [value], its label and — in a
-/// [Tabs] — the [content] shown while it is selected.
+/// One tab of a `UnaTabBar` or a [UnaTabs]: its [value], its label and — in a
+/// [UnaTabs] — the [content] shown while it is selected.
 ///
 /// ```dart
-/// Tab(
+/// UnaTab(
 ///   value: 'account',
 ///   leading: PhosphorIcon(PhosphorIconsRegular.user),
 ///   child: Text('Account'),
@@ -131,9 +132,9 @@ class _RestorableTabIndex<T> extends RestorableTabsController<T> {
 /// )
 /// ```
 @immutable
-class Tab<T> {
+class UnaTab<T> {
   /// Creates a tab.
-  const Tab({
+  const UnaTab({
     required this.value,
     required this.child,
     this.leading,
@@ -162,8 +163,8 @@ class Tab<T> {
   /// Shown after the label: a count, a badge.
   final Widget? trailing;
 
-  /// What a [Tabs] shows under its bar while this tab is selected. A
-  /// `TabBar` ignores it.
+  /// What a [UnaTabs] shows under its bar while this tab is selected. A
+  /// `UnaTabBar` ignores it.
   final Widget? content;
 
   /// Whether the tab can be selected.
@@ -187,45 +188,53 @@ class Tab<T> {
 }
 
 /// The entries of the shared tab list for [tabs]. Internal.
-List<TabListItem> tabListItems<T>(List<Tab<T>> tabs) => [
+List<TabListItem> tabListItems<T>(List<UnaTab<T>> tabs) => [
   for (final tab in tabs) tab._toItem(),
 ];
 
 /// A tab bar with the selected tab's content under it.
 ///
 /// ```dart
-/// Tabs<String>(
+/// UnaTabs<String>(
 ///   value: tab,
 ///   onChanged: (value) => setState(() => tab = value),
 ///   tabs: const [
-///     Tab(value: 'account', content: AccountForm(), child: Text('Account')),
-///     Tab(value: 'billing', content: BillingForm(), child: Text('Billing')),
+///     UnaTab(
+///       value: 'account',
+///       content: AccountForm(),
+///       child: Text('Account'),
+///     ),
+///     UnaTab(
+///       value: 'billing',
+///       content: BillingForm(),
+///       child: Text('Billing'),
+///     ),
 ///   ],
 /// )
 /// ```
 ///
-/// It is a `TabBar` and a `TabBarView` put together, and the two are
+/// It is a `UnaTabBar` and a `UnaTabBarView` put together, and the two are
 /// linked: on a touch screen the content can be swiped to the next tab's,
-/// and the bar's selection follows the finger. When no [Tab] has `content`
+/// and the bar's selection follows the finger. When no [UnaTab] has `content`
 /// only the bar is shown, with no gap below it.
 ///
-/// The bar is the [TabBarVariant.segmented] strip by default — as wide as
+/// The bar is the [UnaTabBarVariant.segmented] strip by default — as wide as
 /// its tabs unless [expandTabs] is set — and the underline row with
-/// [variant] set to [TabBarVariant.underline]. To pick a value rather than
-/// show a view, use a `SegmentedControl`.
+/// [variant] set to [UnaTabBarVariant.underline]. To pick a value rather than
+/// show a view, use a `UnaSegmentedControl`.
 ///
 /// Controlled with [value] and [onChanged], or by a [controller]. With a
 /// [value] the selection is the value: a tab the user chooses is reported
 /// to [onChanged] and selected once the value names it. Without
-/// [onChanged] the tabs are inert, as a `TabBar`'s are.
-class Tabs<T> extends StatefulWidget {
+/// [onChanged] the tabs are inert, as a `UnaTabBar`'s are.
+class UnaTabs<T> extends StatefulWidget {
   /// Creates a tab bar with the selected tab's content under it.
-  const Tabs({
+  const UnaTabs({
     required this.tabs,
     this.value,
     this.onChanged,
     this.controller,
-    this.variant = TabBarVariant.segmented,
+    this.variant = UnaTabBarVariant.segmented,
     this.expandTabs,
     this.scrollable = false,
     this.tabAlignment,
@@ -242,7 +251,7 @@ class Tabs<T> extends StatefulWidget {
        );
 
   /// The tabs, in order.
-  final List<Tab<T>> tabs;
+  final List<UnaTab<T>> tabs;
 
   /// The value of the selected tab, when there is no [controller].
   final T? value;
@@ -252,11 +261,11 @@ class Tabs<T> extends StatefulWidget {
   /// inert.
   final ValueChanged<T>? onChanged;
 
-  /// Holds the selection in place of [value]; see [TabsController].
-  final TabsController<T>? controller;
+  /// Holds the selection in place of [value]; see [UnaTabsController].
+  final UnaTabsController<T>? controller;
 
   /// How the bar is drawn. Defaults to the segmented strip.
-  final TabBarVariant variant;
+  final UnaTabBarVariant variant;
 
   /// Whether the tabs share the full width of the bar.
   ///
@@ -268,11 +277,11 @@ class Tabs<T> extends StatefulWidget {
   /// Whether the bar scrolls sideways when its tabs do not fit.
   final bool scrollable;
 
-  /// Where the segmented strip sits in the width [Tabs] has, when the
+  /// Where the segmented strip sits in the width [UnaTabs] has, when the
   /// strip is narrower than it. Defaults to the start.
   ///
   /// It has no effect when the tabs expand (see [expandTabs]) or when a
-  /// [Tabs] without content is free to be as small as its strip.
+  /// [UnaTabs] without content is free to be as small as its strip.
   final AlignmentGeometry? tabAlignment;
 
   /// Whether a hairline runs under the whole of an underline bar.
@@ -290,7 +299,7 @@ class Tabs<T> extends StatefulWidget {
   final bool swipeable;
 
   /// Whether the content fills the height left under the bar, for a
-  /// [Tabs] that is given one. By default — and in a parent that leaves
+  /// [UnaTabs] that is given one. By default — and in a parent that leaves
   /// its height open, a scrolling page — the content is as tall as it
   /// needs to be.
   final bool? expandContent;
@@ -300,14 +309,14 @@ class Tabs<T> extends StatefulWidget {
   final String? restorationId;
 
   @override
-  State<Tabs<T>> createState() => _TabsState<T>();
+  State<UnaTabs<T>> createState() => _TabsState<T>();
 }
 
-class _TabsState<T> extends State<Tabs<T>> with RestorationMixin {
-  RestorableTabsController<T>? _local;
-  TabsController<T>? _listened;
+class _TabsState<T> extends State<UnaTabs<T>> with RestorationMixin {
+  UnaRestorableTabsController<T>? _local;
+  UnaTabsController<T>? _listened;
 
-  TabsController<T> get _controller => widget.controller ?? _local!.value;
+  UnaTabsController<T> get _controller => widget.controller ?? _local!.value;
 
   @override
   void initState() {
@@ -324,7 +333,7 @@ class _TabsState<T> extends State<Tabs<T>> with RestorationMixin {
   }
 
   @override
-  void didUpdateWidget(covariant Tabs<T> oldWidget) {
+  void didUpdateWidget(covariant UnaTabs<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller == null && oldWidget.controller != null) {
       _createLocal(oldWidget.controller!.value);
@@ -374,8 +383,8 @@ class _TabsState<T> extends State<Tabs<T>> with RestorationMixin {
     _listen();
   }
 
-  /// Whether the user can change the tab: there is a [Tabs.controller] to
-  /// change, or an [Tabs.onChanged] to ask.
+  /// Whether the user can change the tab: there is a [UnaTabs.controller] to
+  /// change, or a [UnaTabs.onChanged] to ask.
   bool get _interactive =>
       widget.controller != null || widget.onChanged != null;
 
@@ -390,14 +399,14 @@ class _TabsState<T> extends State<Tabs<T>> with RestorationMixin {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tabsTheme = theme.tabsTheme;
     final tabs = widget.tabs;
     final selected = tabs.indexWhere((tab) => tab.value == _controller.value);
-    final segmented = widget.variant == TabBarVariant.segmented;
+    final segmented = widget.variant == UnaTabBarVariant.segmented;
     final expandTabs =
         widget.expandTabs ?? (!segmented || (tabsTheme.expandTabs ?? false));
-    // With no content, Tabs is just its list: the strip of a toolbar or a
+    // With no content, UnaTabs is just its list: the strip of a toolbar or a
     // settings row.
     final listOnly = tabs.every((tab) => tab.content == null);
 

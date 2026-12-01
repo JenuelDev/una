@@ -11,13 +11,13 @@ class DialogFormExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Button.outline(
+    final theme = UnaTheme.of(context);
+    return UnaButton.outline(
       child: const Text('Edit Profile'),
       onPressed: () {
-        showDialog<void>(
+        showUnaDialog<void>(
           context: context,
-          builder: (context) => Dialog(
+          builder: (context) => UnaDialog(
             title: const Text('Edit Profile'),
             description: const Text(
               "Make changes to your profile here. Click save when you're "
@@ -26,16 +26,18 @@ class DialogFormExample extends StatelessWidget {
             // A dialog has no close button of its own, so its actions are
             // the way out — next to Escape and a tap outside.
             actions: [
-              Button.outline(
+              UnaButton.outline(
                 onPressed: () => Navigator.of(context).pop(),
                 child: const Text('Cancel'),
               ),
-              Button(
+              UnaButton(
                 onPressed: () => Navigator.of(context).pop(),
                 child: const Text('Save changes'),
               ),
             ],
-            style: DialogTheme(crossAxisAlignment: CrossAxisAlignment.stretch),
+            style: UnaDialogTheme(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+            ),
             child: SizedBox(
               width: 375,
               child: UnaColumn(
@@ -55,7 +57,7 @@ class DialogFormExample extends StatelessWidget {
                         ),
                         Expanded(
                           flex: 3,
-                          child: TextField(initialValue: field.value),
+                          child: UnaTextField(initialValue: field.value),
                         ),
                       ],
                     ),

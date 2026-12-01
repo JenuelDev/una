@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 /// What covers the edges of the screen right now, as reported by the widgets
-/// that cover them: a `Scaffold`'s bars, its footer, its floating action
+/// that cover them: a `UnaScaffold`'s bars, its footer, its floating action
 /// button, the software keyboard.
 ///
 /// Something that floats over the whole app — a toast, a snack of any kind —
@@ -18,7 +18,7 @@ import 'package:flutter/widgets.dart';
 /// [insets] is the largest report on each edge.
 ///
 /// An [OverlayInsetsScope] puts one in the tree. Without a scope above them
-/// reporters do nothing, so a `Scaffold` works the same either way.
+/// reporters do nothing, so a `UnaScaffold` works the same either way.
 class OverlayInsets extends ChangeNotifier {
   final Map<Object, EdgeInsets> _reports = {};
   EdgeInsets _insets = EdgeInsets.zero;
@@ -91,7 +91,7 @@ class OverlayInsets extends ChangeNotifier {
 /// Collects the [OverlayInsets] reported beneath it.
 ///
 /// Put it above both the reporters and the readers: around an app's
-/// navigator, say, with the toast layer inside it. A `Toaster` is one
+/// navigator, say, with the toast layer inside it. A `UnaToaster` is one
 /// already — it collects what the screens under it report and keeps its
 /// toasts clear of it — so an app only needs a scope of its own for
 /// something else that floats over every screen.

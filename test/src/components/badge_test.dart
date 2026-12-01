@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide Badge, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
@@ -10,7 +10,7 @@ import 'package:una/src/theme/style.dart';
 
 void main() {
   // Helper method to create a test widget wrapped in UnaApp and Scaffold
-  Widget createTestWidget(Widget child, {ThemeData? theme}) {
+  Widget createTestWidget(Widget child, {UnaThemeData? theme}) {
     return UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
       theme: theme,
@@ -26,7 +26,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge(
+          const UnaBadge(
             child: Text('Primary Badge'),
           ),
         ),
@@ -49,7 +49,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge.secondary(
+          const UnaBadge.secondary(
             child: Text('Secondary Badge'),
           ),
         ),
@@ -68,7 +68,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge.outline(
+          const UnaBadge.outline(
             child: Text('Outline Badge'),
           ),
         ),
@@ -87,7 +87,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge.destructive(
+          const UnaBadge.destructive(
             child: Text('Destructive Badge'),
           ),
         ),
@@ -107,7 +107,7 @@ void main() {
       const corners = BorderRadius.all(Radius.circular(8));
       await tester.pumpWidget(
         createTestWidget(
-          const Badge(borderRadius: corners, child: Text('Square')),
+          const UnaBadge(borderRadius: corners, child: Text('Square')),
         ),
       );
       ShapeBorder shape() =>
@@ -119,8 +119,8 @@ void main() {
 
       await tester.pumpWidget(
         createTestWidget(
-          const Badge(child: Text('Pill')),
-          theme: ThemeData(style: StyleTokens.crisp),
+          const UnaBadge(child: Text('Pill')),
+          theme: UnaThemeData(style: StyleTokens.crisp),
         ),
       );
       expect(shape(), isA<StadiumBorder>());
@@ -144,8 +144,8 @@ void main() {
         createTestWidget(
           const Row(
             children: [
-              Badge(child: Text('Primary')),
-              Badge.outline(child: Text('Outline')),
+              UnaBadge(child: Text('Primary')),
+              UnaBadge.outline(child: Text('Outline')),
             ],
           ),
         ),
@@ -164,7 +164,7 @@ void main() {
       const customForegroundColor = Colors.yellow;
       await tester.pumpWidget(
         createTestWidget(
-          const Badge(
+          const UnaBadge(
             backgroundColor: customBackgroundColor,
             foregroundColor: customForegroundColor,
             child: Text('Colored Badge'),
@@ -197,7 +197,7 @@ void main() {
       const customPadding = EdgeInsets.all(10);
       await tester.pumpWidget(
         createTestWidget(
-          const Badge(
+          const UnaBadge(
             padding: customPadding,
             child: Text('Padded Badge'),
           ),
@@ -215,7 +215,7 @@ void main() {
         'is not something to press', (WidgetTester tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
-        createTestWidget(const Badge(child: Text('Status'))),
+        createTestWidget(const UnaBadge(child: Text('Status'))),
       );
 
       final containerFinder = find.byType(Container);
@@ -238,14 +238,14 @@ void main() {
       // No cursor of its own, no gesture and no button role.
       expect(
         find.descendant(
-          of: find.byType(Badge),
+          of: find.byType(UnaBadge),
           matching: find.byType(MouseRegion),
         ),
         findsNothing,
       );
       expect(
         find.descendant(
-          of: find.byType(Badge),
+          of: find.byType(UnaBadge),
           matching: find.byType(GestureDetector),
         ),
         findsNothing,
@@ -262,7 +262,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge(
+          const UnaBadge(
             child: Text('Default Shape Badge'),
           ),
         ),
@@ -287,8 +287,8 @@ void main() {
     testWidgets('the shadcn styles keep the pill shape', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge(child: Text('Pill')),
-          theme: ThemeData(style: StyleTokens.crisp),
+          const UnaBadge(child: Text('Pill')),
+          theme: UnaThemeData(style: StyleTokens.crisp),
         ),
       );
 
@@ -301,70 +301,70 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        createTestWidget(const Center(child: Badge(child: Text('New')))),
+        createTestWidget(const Center(child: UnaBadge(child: Text('New')))),
       );
       // `badgeHeight: 24`; the label's 16px line is centred by the padding.
-      expect(tester.getSize(find.byType(Badge)).height, 24);
+      expect(tester.getSize(find.byType(UnaBadge)).height, 24);
 
       await tester.pumpWidget(
         createTestWidget(
-          const Center(child: Badge(child: Text('New'))),
-          theme: ThemeData(style: StyleTokens.crisp),
+          const Center(child: UnaBadge(child: Text('New'))),
+          theme: UnaThemeData(style: StyleTokens.crisp),
         ),
       );
       await tester.pumpAndSettle();
       // `py-0.5` around a 16px line.
-      expect(tester.getSize(find.byType(Badge)).height, 20);
+      expect(tester.getSize(find.byType(UnaBadge)).height, 20);
     });
 
     testWidgets('Badge matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge(child: Text('Badge')),
+          const UnaBadge(child: Text('Badge')),
         ),
       );
 
       await expectLater(
-        find.byType(Badge),
+        find.byType(UnaBadge),
         matchesGoldenFile('goldens/badge.png'),
       );
     });
 
-    testWidgets('Badge.secondary matches goldens', (tester) async {
+    testWidgets('UnaBadge.secondary matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge.secondary(child: Text('Badge')),
+          const UnaBadge.secondary(child: Text('Badge')),
         ),
       );
 
       await expectLater(
-        find.byType(Badge),
+        find.byType(UnaBadge),
         matchesGoldenFile('goldens/badge_secondary.png'),
       );
     });
 
-    testWidgets('Badge.outline matches goldens', (tester) async {
+    testWidgets('UnaBadge.outline matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge.outline(child: Text('Badge')),
+          const UnaBadge.outline(child: Text('Badge')),
         ),
       );
 
       await expectLater(
-        find.byType(Badge),
+        find.byType(UnaBadge),
         matchesGoldenFile('goldens/badge_outline.png'),
       );
     });
 
-    testWidgets('Badge.destructive matches goldens', (tester) async {
+    testWidgets('UnaBadge.destructive matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Badge.destructive(child: Text('Badge')),
+          const UnaBadge.destructive(child: Text('Badge')),
         ),
       );
 
       await expectLater(
-        find.byType(Badge),
+        find.byType(UnaBadge),
         matchesGoldenFile('goldens/badge_destructive.png'),
       );
     });

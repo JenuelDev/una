@@ -79,7 +79,7 @@ void main() {
     setUpAll(setUpFonts);
 
     Finder inSidebar(Finder finder) =>
-        find.descendant(of: find.byType(Sidebar), matching: finder);
+        find.descendant(of: find.byType(UnaSidebar), matching: finder);
 
     ComponentsScreenState docs(WidgetTester tester) =>
         tester.state<ComponentsScreenState>(find.byType(ComponentsScreen));
@@ -130,7 +130,7 @@ void main() {
       expect(inSidebar(find.text('Tooltip')), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byType(Breadcrumb),
+          of: find.byType(UnaBreadcrumb),
           matching: find.text(category.title),
         ),
         findsOneWidget,
@@ -141,21 +141,21 @@ void main() {
         "category's title finds all of its pages", (tester) async {
       await pumpApp(tester, size: const Size(1400, 900));
 
-      await tester.enterText(inSidebar(find.byType(TextField)), 'picker');
+      await tester.enterText(inSidebar(find.byType(UnaTextField)), 'picker');
       await settle(tester);
       expect(inSidebar(find.text('Date Picker')), findsOneWidget);
       expect(inSidebar(find.text('Color Picker')), findsOneWidget);
       // A category with no match is not listed at all.
       expect(inSidebar(find.text('Chat')), findsNothing);
 
-      await tester.enterText(inSidebar(find.byType(TextField)), 'chat');
+      await tester.enterText(inSidebar(find.byType(UnaTextField)), 'chat');
       await settle(tester);
       for (final doc in categoryOf('chat_list').items) {
         expect(inSidebar(find.text(doc.title)), findsOneWidget);
       }
 
       // Cleared, the categories fold shut again.
-      await tester.enterText(inSidebar(find.byType(TextField)), '');
+      await tester.enterText(inSidebar(find.byType(UnaTextField)), '');
       await settle(tester);
       expect(inSidebar(find.text('Streaming Text')), findsNothing);
       expect(tester.takeException(), isNull);
@@ -169,7 +169,7 @@ void main() {
 
       final card = find.ancestor(
         of: find.text('Kbd'),
-        matching: find.byType(Card),
+        matching: find.byType(UnaCard),
       );
       await tester.ensureVisible(card.first);
       await settle(tester);
@@ -194,12 +194,12 @@ void main() {
       expect(
         find.ancestor(
           of: find.text('Chat List'),
-          matching: find.byType(ListTile),
+          matching: find.byType(UnaListTile),
         ),
         findsOneWidget,
       );
 
-      await tester.tap(find.byType(SidebarTrigger));
+      await tester.tap(find.byType(UnaSidebarTrigger));
       await settle(tester, frames: 20);
       // The sheet keeps the sidebar it was opened with; its content has to
       // follow the screen's state all the same.
@@ -209,7 +209,7 @@ void main() {
       await settle(tester);
       expect(inSidebar(find.text('Streaming Text')), findsOneWidget);
 
-      await tester.enterText(inSidebar(find.byType(TextField)), 'tooltip');
+      await tester.enterText(inSidebar(find.byType(UnaTextField)), 'tooltip');
       await settle(tester);
       expect(inSidebar(find.text('Streaming Text')), findsNothing);
       expect(inSidebar(find.text('Tooltip')), findsOneWidget);
@@ -217,7 +217,7 @@ void main() {
       await tester.tap(inSidebar(find.text('Tooltip')));
       await settle(tester, frames: 20);
       expect(state.selectedSlug, 'tooltip');
-      expect(find.byType(Sidebar), findsNothing);
+      expect(find.byType(UnaSidebar), findsNothing);
       expect(tester.takeException(), isNull);
     });
   });

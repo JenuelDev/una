@@ -34,12 +34,12 @@ class _TabBarScrollableExampleState extends State<TabBarScrollableExample> {
       child: ClipRect(
         child: Padding(
           padding: const EdgeInsets.only(bottom: 1),
-          child: TabBar<String>(
+          child: UnaTabBar<String>(
             expandTabs: false,
             value: selected,
             onChanged: (value) => setState(() => selected = value),
             tabs: [
-              for (final name in _tabs) Tab(value: name, child: Text(name)),
+              for (final name in _tabs) UnaTab(value: name, child: Text(name)),
             ],
           ),
         ),

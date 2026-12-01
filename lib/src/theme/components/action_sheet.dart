@@ -3,12 +3,12 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'action_sheet.g.theme.dart';
 
-/// The theme of `ActionSheet`: every value the widget does not set itself.
+/// The theme of `UnaActionSheet`: every value the widget does not set itself.
 @themeGen
 @immutable
-class ActionSheetTheme with _$ActionSheetTheme {
+class UnaActionSheetTheme with _$UnaActionSheetTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const ActionSheetTheme({
+  const UnaActionSheetTheme({
     bool canMerge = true,
     this.padding,
     this.rowHeight,
@@ -93,9 +93,9 @@ class ActionSheetTheme with _$ActionSheetTheme {
   final BoxConstraints? dialogConstraints;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ActionSheetTheme? lerp(
-    ActionSheetTheme? a,
-    ActionSheetTheme? b,
+  static UnaActionSheetTheme? lerp(
+    UnaActionSheetTheme? a,
+    UnaActionSheetTheme? b,
     double t,
-  ) => _$ActionSheetTheme.lerp(a, b, t);
+  ) => _$UnaActionSheetTheme.lerp(a, b, t);
 }

@@ -12,9 +12,9 @@ final datePickerDoc = ComponentDoc(
       'A field that shows a date and opens a way to change it, which is a '
       'calendar in a popover on a desktop and a calendar or wheels in a '
       'bottom sheet on a phone. `presentation` forces either one and '
-      '`mode` chooses calendar or wheels. `DateRangePicker` picks a '
-      'first and a last day, `DateWheelPicker` is the wheels on their '
-      'own, and `DatePickerFormField` and `DateRangePickerFormField` put '
+      '`mode` chooses calendar or wheels. `UnaDateRangePicker` picks a '
+      'first and a last day, `UnaDateWheelPicker` is the wheels on their '
+      'own, and `UnaDatePickerFormField` and `UnaDateRangePickerFormField` put '
       'the pickers in a form.',
   examples: [
     ComponentExample(
@@ -30,7 +30,7 @@ final datePickerDoc = ComponentDoc(
       id: 'date_picker_range',
       title: 'A range',
       description:
-          '`DateRangePicker` holds a `DateTimeRange`; `minDays` and '
+          '`UnaDateRangePicker` holds a `DateTimeRange`; `minDays` and '
           '`maxDays` bound its length. The popover stays open until the '
           'range has both its days.',
       builder: (_) => const DatePickerRangeExample(),
@@ -41,7 +41,7 @@ final datePickerDoc = ComponentDoc(
       description:
           '`PickerPresentation.sheet` shows on any screen what a phone '
           'gets. On the calendar a tap is the choice; with '
-          '`DatePickerMode.wheel` the wheels turn a draft that Done reports '
+          '`UnaDatePickerMode.wheel` the wheels turn a draft that Done reports '
           'and Cancel drops.',
       builder: (_) => const DatePickerSheetExample(),
     ),
@@ -49,8 +49,8 @@ final datePickerDoc = ComponentDoc(
       id: 'date_picker_wheels',
       title: 'Wheels in the page',
       description:
-          '`DateWheelPicker` orders day, month and year the way the '
-          'locale writes a date. `DateWheelMode.dateAndTime` adds a time, '
+          '`UnaDateWheelPicker` orders day, month and year the way the '
+          'locale writes a date. `UnaDateWheelMode.dateAndTime` adds a time, '
           'and `monthYear` drops the day.',
       minPreviewHeight: 340,
       builder: (_) => const DatePickerWheelsExample(),

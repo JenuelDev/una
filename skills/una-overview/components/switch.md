@@ -20,7 +20,7 @@ class _SwitchBasicExampleState extends State<SwitchBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Switch(
+    return UnaSwitch(
       value: value,
       onChanged: (v) => setState(() => value = v),
       label: const Text('Airplane Mode'),
@@ -31,7 +31,7 @@ class _SwitchBasicExampleState extends State<SwitchBasicExample> {
 
 ## Description and side
 
-`description` is a muted line under the label; `controlAffinity` puts the switch before or after them. `Checkbox` and `Radio` take the same two.
+`description` is a muted line under the label; `controlAffinity` puts the switch before or after them. `UnaCheckbox` and `UnaRadio` take the same two.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -52,7 +52,7 @@ class _SwitchDescriptionExampleState extends State<SwitchDescriptionExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Switch(
+    return UnaSwitch(
       value: digest,
       onChanged: (value) => setState(() => digest = value),
       controlAffinity: ControlAffinity.trailing,

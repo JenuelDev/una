@@ -19,7 +19,7 @@ const double _touchdown = 14;
 /// board turns to the next column.
 const double _turnDwell = .45;
 
-class _BoardState<T extends Object> extends State<Board<T>>
+class _BoardState<T extends Object> extends State<UnaBoard<T>>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver
     implements _SlotHost {
   // The items by id, and each column's ids in order: the board's own copy,
@@ -81,7 +81,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
   final Map<Object, Rect> _pendingFlights = {};
   bool _afterFrameScheduled = false;
 
-  static final Expando<ThemeData> _itemThemes = Expando<ThemeData>();
+  static final Expando<UnaThemeData> _itemThemes = Expando<UnaThemeData>();
 
   ScrollController get _horizontal =>
       widget.scrollController ?? (_ownScroll ??= ScrollController());
@@ -126,7 +126,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
   }
 
   @override
-  void didUpdateWidget(Board<T> oldWidget) {
+  void didUpdateWidget(UnaBoard<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller?._detach(this);
@@ -221,7 +221,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
     for (final (c, column) in widget.columns.indexed) {
       assert(
         !columnIds.contains(column.id),
-        'Two columns of a Board have the id ${column.id}. Column ids must '
+        'Two columns of a UnaBoard have the id ${column.id}. Column ids must '
         'be unique: moves are reported by column id.',
       );
       columnIds.add(column.id);
@@ -230,8 +230,8 @@ class _BoardState<T extends Object> extends State<Board<T>>
         final id = _idOf(item);
         assert(
           !locations.containsKey(id),
-          'Two items of a Board have the id $id. The board tells its items '
-          'apart by Board.itemId — or by == when it is not given — so every '
+          'Two items of a UnaBoard have the id $id. The board tells its items '
+          'apart by UnaBoard.itemId — or by == when it is not given — so every '
           'item needs an id of its own.',
         );
         locations[id] = _Location(c, i);
@@ -261,7 +261,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
     return location.index < items.length ? items[location.index] : null;
   }
 
-  BoardColumn<T>? _columnOf(Object? columnId) {
+  UnaBoardColumn<T>? _columnOf(Object? columnId) {
     final index = columnId == null ? -1 : _columnIds.indexOf(columnId);
     return index < 0 || index >= widget.columns.length
         ? null
@@ -344,7 +344,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
       }
       proxy
         ..item = item
-        ..details = BoardItemDetails<T>(
+        ..details = UnaBoardItemDetails<T>(
           column: widget.columns[location.column],
           index: location.index,
           dragging: true,
@@ -431,7 +431,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
     _ensureTicking();
   }
 
-  int _countWithout(BoardColumn<T> column, Object id) {
+  int _countWithout(UnaBoardColumn<T> column, Object id) {
     final location = _locations[id];
     final own =
         location != null &&
@@ -593,7 +593,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
     final proxy = _Proxy<T>(
       id: id,
       item: item,
-      details: BoardItemDetails<T>(
+      details: UnaBoardItemDetails<T>(
         column: widget.columns[location.column],
         index: location.index,
         dragging: true,
@@ -808,7 +808,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
     return box.localToGlobal(Offset.zero) & box.size;
   }
 
-  bool _columnAccepts(BoardColumn<T> column, T item, Object fromColumn) {
+  bool _columnAccepts(UnaBoardColumn<T> column, T item, Object fromColumn) {
     if (column.id == fromColumn) return true;
     if (column.isFull) return false;
     return column.canAccept?.call(item) ?? true;
@@ -816,7 +816,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
 
   /// The move [drag] would make if it were dropped now, or null when it is
   /// over nothing or back where it came from.
-  BoardMove<T>? _moveFor(_Drag<T> drag) {
+  UnaBoardMove<T>? _moveFor(_Drag<T> drag) {
     final source = _locations[drag.id];
     final item = _itemAt(source);
     final target = drag.targetColumn;
@@ -824,7 +824,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
     final from = _columnIds[source.column];
     // Staying put is not a move.
     if (target == from && drag.targetIndex == source.index) return null;
-    return BoardMove<T>(
+    return UnaBoardMove<T>(
       item: item,
       fromColumn: from,
       fromIndex: source.index,
@@ -834,8 +834,8 @@ class _BoardState<T extends Object> extends State<Board<T>>
   }
 
   /// Whether the rules allow [move]: its column's limit and
-  /// `BoardColumn.canAccept`, then `Board.canMove`.
-  bool _allows(BoardMove<T> move) {
+  /// `UnaBoardColumn.canAccept`, then `UnaBoard.canMove`.
+  bool _allows(UnaBoardMove<T> move) {
     final target = _columnOf(move.toColumn);
     return target != null &&
         _columnAccepts(target, move.item, move.fromColumn) &&
@@ -1069,7 +1069,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
   }
 
   /// Moves an item without a drag: for assistive technology and the
-  /// controller. [toIndex] counts as `BoardMove.toIndex` does; null is the
+  /// controller. [toIndex] counts as `UnaBoardMove.toIndex` does; null is the
   /// end of the column.
   bool _moveDirect(
     Object id,
@@ -1087,7 +1087,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
     final index = (toIndex ?? count).clamp(0, count);
     if (to.id == from && index == source.index) return false;
 
-    final move = BoardMove<T>(
+    final move = UnaBoardMove<T>(
       item: item,
       fromColumn: from,
       fromIndex: source.index,
@@ -1329,7 +1329,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
 
     final allowed =
         widget.canMove?.call(
-          BoardMove<T>(
+          UnaBoardMove<T>(
             item: item,
             fromColumn: from,
             fromIndex: source.index,
@@ -1825,8 +1825,8 @@ class _BoardState<T extends Object> extends State<Board<T>>
 
   /// The board's look. A subclass whose items are not cards passes the
   /// [itemTheme] they are built under, so that none is derived for them.
-  _BoardStyle _resolveStyle(BuildContext context, {ThemeData? itemTheme}) {
-    final theme = Theme.of(context);
+  _BoardStyle _resolveStyle(BuildContext context, {UnaThemeData? itemTheme}) {
+    final theme = UnaTheme.of(context);
     final board = theme.boardTheme;
     final scheme = theme.colorScheme;
     final motion = Motion.of(context);
@@ -1921,7 +1921,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
 
   /// [theme] with the card metrics of a board item. Rebuilding a theme is
   /// not free, so each one is derived once.
-  static ThemeData _itemThemeOf(ThemeData theme) {
+  static UnaThemeData _itemThemeOf(UnaThemeData theme) {
     return _itemThemes[theme] ??= () {
       final board = theme.boardTheme;
       return theme.copyWith(
@@ -1942,7 +1942,7 @@ class _BoardState<T extends Object> extends State<Board<T>>
   @override
   Widget build(BuildContext context) {
     final style = _style = _resolveStyle(context);
-    final board = Theme.of(context).boardTheme;
+    final board = UnaTheme.of(context).boardTheme;
     final columns = widget.columns;
 
     // The lifted copies are overlay children of the board itself, not
@@ -1959,14 +1959,14 @@ class _BoardState<T extends Object> extends State<Board<T>>
   Widget _buildColumns(
     BuildContext context,
     _BoardStyle style,
-    BoardTheme board,
-    List<BoardColumn<T>> columns,
+    UnaBoardTheme board,
+    List<UnaBoardColumn<T>> columns,
   ) {
     return LayoutBuilder(
       builder: (context, constraints) {
         if (!constraints.hasBoundedWidth) {
           throw FlutterError.fromParts([
-            ErrorSummary('A Board was given an unbounded width.'),
+            ErrorSummary('A UnaBoard was given an unbounded width.'),
             ErrorDescription(
               'A board scrolls its columns horizontally, so it has to know '
               'how wide it is.',
@@ -1979,11 +1979,11 @@ class _BoardState<T extends Object> extends State<Board<T>>
         }
         if (!widget.shrinkWrap && !constraints.hasBoundedHeight) {
           throw FlutterError.fromParts([
-            ErrorSummary('A Board was given an unbounded height.'),
+            ErrorSummary('A UnaBoard was given an unbounded height.'),
             ErrorDescription(
               'The columns of a board fill its height, and each scrolls its '
               'own items. Inside a vertically scrolling parent — a '
-              'PageContainer(scrollable: true), a ListView, a Column in a '
+              'UnaPageContainer(scrollable: true), a ListView, a Column in a '
               'SingleChildScrollView — there is no height to fill.',
             ),
             ErrorHint(

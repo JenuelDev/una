@@ -11,7 +11,7 @@ import '../../una_harness.dart';
 CustomPainter _painterOf(WidgetTester tester) => tester
     .widget<CustomPaint>(
       find.descendant(
-        of: find.byType(Spinner),
+        of: find.byType(UnaSpinner),
         matching: find.byType(CustomPaint),
       ),
     )
@@ -41,7 +41,7 @@ String _drawing(CustomPainter painter, double side) {
 
 Widget _app(Widget child, {bool reduceMotion = false, Motion? motion}) =>
     UnaApp(
-      theme: ThemeData(motion: motion),
+      theme: UnaThemeData(motion: motion),
       home: Builder(
         builder: (context) => MediaQuery(
           data: MediaQuery.of(
@@ -55,9 +55,9 @@ Widget _app(Widget child, {bool reduceMotion = false, Motion? motion}) =>
 void main() {
   group('Spinner', () {
     testWidgets('renders every variant at the requested size', (tester) async {
-      for (final variant in SpinnerVariant.values) {
-        await tester.pumpWidget(_app(Spinner(variant: variant, size: 24)));
-        expect(tester.getSize(find.byType(Spinner)), const Size(24, 24));
+      for (final variant in UnaSpinnerVariant.values) {
+        await tester.pumpWidget(_app(UnaSpinner(variant: variant, size: 24)));
+        expect(tester.getSize(find.byType(UnaSpinner)), const Size(24, 24));
         // A spinner never settles: pump fixed frames, never pumpAndSettle.
         await tester.pump(const Duration(milliseconds: 100));
         expect(tester.takeException(), isNull);
@@ -70,7 +70,7 @@ void main() {
         _app(
           const IconTheme(
             data: IconThemeData(color: Color(0xff336699)),
-            child: Spinner(),
+            child: UnaSpinner(),
           ),
         ),
       );
@@ -80,7 +80,7 @@ void main() {
       expect(ring.color, const Color(0xff336699));
       expect(ring.trackColor.a, moreOrLessEquals(.2, epsilon: .01));
 
-      await tester.pumpWidget(_app(const Spinner(size: 48)));
+      await tester.pumpWidget(_app(const UnaSpinner(size: 48)));
       ring = _painterOf(tester) as RingPainter;
       expect(ring.strokeWidth, moreOrLessEquals(4.8));
     });
@@ -97,18 +97,18 @@ void main() {
     testWidgets('the named constructors and the theme choose the variant', (
       tester,
     ) async {
-      await tester.pumpWidget(_app(const Spinner.una()));
+      await tester.pumpWidget(_app(const UnaSpinner.una()));
       expect(_painterOf(tester), isA<UnaSpinnerPainter>());
 
       // A theme's variant reaches a spinner that names none — a button's
       // loading spinner among them.
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(
-            spinnerTheme: const SpinnerTheme(variant: SpinnerVariant.una),
+          theme: UnaThemeData(
+            spinnerTheme: const UnaSpinnerTheme(variant: UnaSpinnerVariant.una),
           ),
           home: Center(
-            child: Button(
+            child: UnaButton(
               loading: true,
               onPressed: () {},
               child: const Text('Save'),
@@ -122,14 +122,14 @@ void main() {
       expect(_painterOf(tester), isA<UnaSpinnerPainter>());
     });
 
-    for (final variant in SpinnerVariant.values) {
+    for (final variant in UnaSpinnerVariant.values) {
       testWidgets('${variant.name}: moves in paint and is never rebuilt', (
         tester,
       ) async {
-        await tester.pumpWidget(_app(Spinner(variant: variant, size: 32)));
+        await tester.pumpWidget(_app(UnaSpinner(variant: variant, size: 32)));
         final paint = tester.widget<CustomPaint>(
           find.descendant(
-            of: find.byType(Spinner),
+            of: find.byType(UnaSpinner),
             matching: find.byType(CustomPaint),
           ),
         );
@@ -143,7 +143,7 @@ void main() {
         expect(
           tester.widget<CustomPaint>(
             find.descendant(
-              of: find.byType(Spinner),
+              of: find.byType(UnaSpinner),
               matching: find.byType(CustomPaint),
             ),
           ),
@@ -226,9 +226,9 @@ void main() {
     testWidgets('under reduced motion it holds still and breathes', (
       tester,
     ) async {
-      for (final variant in SpinnerVariant.values) {
+      for (final variant in UnaSpinnerVariant.values) {
         await tester.pumpWidget(
-          _app(Spinner(variant: variant), reduceMotion: true),
+          _app(UnaSpinner(variant: variant), reduceMotion: true),
         );
         final opacities = <double>{};
         Object? pose;
@@ -255,9 +255,9 @@ void main() {
     testWidgets('with Motion.none it holds still and schedules nothing', (
       tester,
     ) async {
-      for (final variant in SpinnerVariant.values) {
+      for (final variant in UnaSpinnerVariant.values) {
         await tester.pumpWidget(
-          _app(Spinner(variant: variant), motion: Motion.none),
+          _app(UnaSpinner(variant: variant), motion: Motion.none),
         );
         await tester.pump(const Duration(milliseconds: 100));
         expect(tester.hasRunningAnimations, isFalse, reason: variant.name);
@@ -267,7 +267,7 @@ void main() {
     testWidgets('duration sets the pace of one cycle', (tester) async {
       Future<Duration> timeAfter(Duration? duration) async {
         await tester.pumpWidget(
-          _app(Spinner.una(duration: duration)),
+          _app(UnaSpinner.una(duration: duration)),
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
@@ -287,7 +287,7 @@ void main() {
     testWidgets('a label is announced as a loading spinner', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
-        _app(const Spinner.una(semanticLabel: 'Saving')),
+        _app(const UnaSpinner.una(semanticLabel: 'Saving')),
       );
       expect(find.bySemanticsLabel('Saving'), findsOneWidget);
       handle.dispose();
@@ -300,8 +300,8 @@ void main() {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Spinner(),
-              Spinner.una(),
+              UnaSpinner(),
+              UnaSpinner.una(),
             ],
           ),
         ),

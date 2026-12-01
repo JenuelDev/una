@@ -2,7 +2,7 @@ import 'package:example/docs/phone_frame.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// With `AppBarSurfaceBehavior.whenScrolled` the bar is bare while the page
+/// With `UnaAppBarSurfaceBehavior.whenScrolled` the bar is bare while the page
 /// is at its top. Scroll: its fill, hairline and blur fade in as content
 /// goes under it.
 class AppBarScrolledExample extends StatelessWidget {
@@ -10,22 +10,22 @@ class AppBarScrolledExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
       height: 420,
-      child: Scaffold(
-        appBar: const AppBar(
+      child: UnaScaffold(
+        appBar: const UnaAppBar(
           title: Text('Journal'),
-          surfaceBehavior: AppBarSurfaceBehavior.whenScrolled,
+          surfaceBehavior: UnaAppBarSurfaceBehavior.whenScrolled,
         ),
-        body: PageContainer(
+        body: UnaPageContainer(
           scrollable: true,
           child: UnaColumn(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             gap: GapSize.md,
             children: [
               for (final day in const ['Monday', 'Tuesday', 'Wednesday'])
-                Card(
+                UnaCard(
                   title: Text(day),
                   description: const Text('Three entries'),
                   child: Text(

@@ -10,7 +10,7 @@ class SearchFieldCancelExample extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 360),
       // The phone pattern: focus the field and "Cancel" slides in beside
       // it. It clears the field and puts the keyboard away.
-      child: const SearchField(
+      child: const UnaSearchField(
         placeholder: Text('Search messages'),
         showCancel: true,
       ),

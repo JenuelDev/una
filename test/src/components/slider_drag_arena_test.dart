@@ -26,11 +26,11 @@ void main() {
                 child: SizedBox(
                   width: 300,
                   child: range
-                      ? RangeSlider(
+                      ? UnaRangeSlider(
                           values: values,
                           onChanged: (v) => setState(() => values = v),
                         )
-                      : Slider(
+                      : UnaSlider(
                           value: value,
                           onChanged: (v) => setState(() => value = v),
                         ),
@@ -43,7 +43,9 @@ void main() {
       );
 
       // From the middle of the track, on the thumb or beside it.
-      final start = tester.getCenter(find.byType(range ? RangeSlider : Slider));
+      final start = tester.getCenter(
+        find.byType(range ? UnaRangeSlider : UnaSlider),
+      );
       // A finger: the default kind.
       final gesture = await tester.startGesture(start);
       for (var i = 0; i < 10; i++) {
@@ -77,7 +79,7 @@ void main() {
             const SizedBox(height: 200),
             SizedBox(
               width: 300,
-              child: Slider(
+              child: UnaSlider(
                 value: value,
                 onChanged: (v) => setState(() => value = v),
               ),
@@ -88,7 +90,7 @@ void main() {
       ),
     );
     // On the track, away from the thumb, which a finger takes on contact.
-    final slider = tester.getRect(find.byType(Slider));
+    final slider = tester.getRect(find.byType(UnaSlider));
     await tester.dragFrom(
       Offset(slider.left + slider.width * .15, slider.center.dy),
       const Offset(0, -150),
@@ -105,13 +107,13 @@ void main() {
     await pumpUna(
       tester,
       GestureDetector(
-        // The docs' `SelectionArea` is such a long press.
+        // The docs' `UnaSelectionArea` is such a long press.
         onLongPress: () => longPressed = true,
         child: Center(
           child: SizedBox(
             width: 300,
             child: StatefulBuilder(
-              builder: (context, setState) => Slider(
+              builder: (context, setState) => UnaSlider(
                 value: value,
                 onChanged: (v) => setState(() => value = v),
               ),
@@ -121,7 +123,7 @@ void main() {
       ),
     );
     final gesture = await tester.startGesture(
-      tester.getCenter(find.byType(Slider)),
+      tester.getCenter(find.byType(UnaSlider)),
     );
     await tester.pump(const Duration(seconds: 1));
     expect(longPressed, isFalse);

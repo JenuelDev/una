@@ -2,25 +2,25 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/form/field.dart';
 import 'package:una/src/components/toggle.dart';
 
-/// A [ToggleGroup] that takes part in a `UnaForm`, with a label, a
+/// A [UnaToggleGroup] that takes part in a `UnaForm`, with a label, a
 /// description and validation. Its value is the selected value, or null.
-/// For a set of values, use [ToggleGroupMultipleFormField].
+/// For a set of values, use [UnaToggleGroupMultipleFormField].
 ///
 /// ```dart
-/// ToggleGroupFormField<String>(
+/// UnaToggleGroupFormField<String>(
 ///   id: 'size',
 ///   label: const Text('Size'),
 ///   validator: (size) => size == null ? 'Pick a size' : null,
 ///   items: const [
-///     ToggleGroupItem(value: 's', child: Text('S')),
-///     ToggleGroupItem(value: 'm', child: Text('M')),
-///     ToggleGroupItem(value: 'l', child: Text('L')),
+///     UnaToggleGroupItem(value: 's', child: Text('S')),
+///     UnaToggleGroupItem(value: 'm', child: Text('M')),
+///     UnaToggleGroupItem(value: 'l', child: Text('L')),
 ///   ],
 /// )
 /// ```
-class ToggleGroupFormField<T> extends UnaFormField<T> {
+class UnaToggleGroupFormField<T> extends UnaFormField<T> {
   /// Creates a toggle group form field that holds one value.
-  ToggleGroupFormField({
+  UnaToggleGroupFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -39,13 +39,13 @@ class ToggleGroupFormField<T> extends UnaFormField<T> {
     super.restorationId,
 
     /// The items of the group.
-    required List<ToggleGroupItem<T>> items,
+    required List<UnaToggleGroupItem<T>> items,
 
     /// Whether tapping the selected item clears it.
     bool allowDeselection = true,
 
     /// The visual style of the toggles.
-    ToggleVariant variant = ToggleVariant.primary,
+    UnaToggleVariant variant = UnaToggleVariant.primary,
 
     /// The gap between the items; 0 joins them into one bar.
     double? gap,
@@ -60,7 +60,7 @@ class ToggleGroupFormField<T> extends UnaFormField<T> {
              alignment: AlignmentDirectional.centerStart,
              widthFactor: 1,
              heightFactor: 1,
-             child: ToggleGroup<T>(
+             child: UnaToggleGroup<T>(
                value: state.value,
                onChanged: state.didChange,
                allowDeselection: allowDeselection,
@@ -75,33 +75,33 @@ class ToggleGroupFormField<T> extends UnaFormField<T> {
        );
 
   @override
-  UnaFormFieldState<ToggleGroupFormField<T>, T> createState() =>
+  UnaFormFieldState<UnaToggleGroupFormField<T>, T> createState() =>
       _ToggleGroupFormFieldState<T>();
 }
 
-/// The state of a [ToggleGroupFormField].
+/// The state of a [UnaToggleGroupFormField].
 class _ToggleGroupFormFieldState<T>
-    extends UnaFormFieldState<ToggleGroupFormField<T>, T> {}
+    extends UnaFormFieldState<UnaToggleGroupFormField<T>, T> {}
 
-/// A [ToggleGroup.multiple] that takes part in a `UnaForm`, with a
+/// A [UnaToggleGroup.multiple] that takes part in a `UnaForm`, with a
 /// label, a description and validation. Its value is the set of selected
 /// values.
 ///
 /// ```dart
-/// ToggleGroupMultipleFormField<String>(
+/// UnaToggleGroupMultipleFormField<String>(
 ///   id: 'days',
 ///   label: const Text('Delivery days'),
 ///   validator: (days) => days.isEmpty ? 'Pick at least one day' : null,
 ///   items: const [
-///     ToggleGroupItem(value: 'mon', child: Text('Mon')),
-///     ToggleGroupItem(value: 'wed', child: Text('Wed')),
-///     ToggleGroupItem(value: 'fri', child: Text('Fri')),
+///     UnaToggleGroupItem(value: 'mon', child: Text('Mon')),
+///     UnaToggleGroupItem(value: 'wed', child: Text('Wed')),
+///     UnaToggleGroupItem(value: 'fri', child: Text('Fri')),
 ///   ],
 /// )
 /// ```
-class ToggleGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
+class UnaToggleGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
   /// Creates a toggle group form field that holds a set of values.
-  ToggleGroupMultipleFormField({
+  UnaToggleGroupMultipleFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -118,7 +118,7 @@ class ToggleGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
     super.restorationId,
 
     /// The items of the group.
-    required List<ToggleGroupItem<T>> items,
+    required List<UnaToggleGroupItem<T>> items,
 
     /// The values selected at first. Defaults to none.
     Set<T> initialValue = const {},
@@ -131,7 +131,7 @@ class ToggleGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
     String? Function(Set<T>)? validator,
 
     /// The visual style of the toggles.
-    ToggleVariant variant = ToggleVariant.primary,
+    UnaToggleVariant variant = UnaToggleVariant.primary,
 
     /// The gap between the items; 0 joins them into one bar.
     double? gap,
@@ -153,7 +153,7 @@ class ToggleGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
              alignment: AlignmentDirectional.centerStart,
              widthFactor: 1,
              heightFactor: 1,
-             child: ToggleGroup<T>.multiple(
+             child: UnaToggleGroup<T>.multiple(
                values: state.value ?? <T>{},
                onValuesChanged: state.didChange,
                allowDeselection: allowDeselection,
@@ -168,10 +168,10 @@ class ToggleGroupMultipleFormField<T> extends UnaFormField<Set<T>> {
        );
 
   @override
-  UnaFormFieldState<ToggleGroupMultipleFormField<T>, Set<T>> createState() =>
+  UnaFormFieldState<UnaToggleGroupMultipleFormField<T>, Set<T>> createState() =>
       _ToggleGroupMultipleFormFieldState<T>();
 }
 
-/// The state of a [ToggleGroupMultipleFormField].
+/// The state of a [UnaToggleGroupMultipleFormField].
 class _ToggleGroupMultipleFormFieldState<T>
-    extends UnaFormFieldState<ToggleGroupMultipleFormField<T>, Set<T>> {}
+    extends UnaFormFieldState<UnaToggleGroupMultipleFormField<T>, Set<T>> {}

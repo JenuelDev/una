@@ -29,7 +29,7 @@ class _ChipFiltersExampleState extends State<ChipFiltersExample> {
       alignment: WrapAlignment.center,
       children: [
         for (final MapEntry(key: label, value: icon) in _filters.entries)
-          Chip(
+          UnaChip(
             label: Text(label),
             leading: PhosphorIcon(icon),
             selected: selected.contains(label),

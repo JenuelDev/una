@@ -6,13 +6,13 @@ class TextFieldPasswordExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
       // Obscured, with a button that shows and hides the text, the
       // password keyboard and the password manager's autofill.
-      child: TextField.password(
+      child: UnaTextField.password(
         placeholder: const Text('Password'),
         leading: PhosphorIcon(
           PhosphorIconsRegular.lock,

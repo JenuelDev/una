@@ -8,13 +8,13 @@ class LayoutGapScaleExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Wrap(
       spacing: 48,
       runSpacing: 24,
       children: [
         for (final formFactor in FormFactor.values)
-          Theme(
+          UnaTheme(
             data: theme.withFormFactor(formFactor),
             child: _Scale(
               title: switch (formFactor) {
@@ -35,7 +35,7 @@ class _Scale extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final layout = theme.layoutTheme;
     return Column(
       mainAxisSize: MainAxisSize.min,

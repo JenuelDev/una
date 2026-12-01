@@ -8,14 +8,14 @@ final dropdownMenuDoc = ComponentDoc(
   description:
       'A menu that opens from a trigger, below it and aligned to its '
       'start, flipping to stay on screen. `builder` builds the trigger '
-      'with the menu\'s controller. It takes a `ContextMenu`\'s items, '
+      'with the menu\'s controller. It takes a `UnaContextMenu`\'s items, '
       'scrolls when long, and answers the arrow keys and type-ahead.',
   examples: [
     ComponentExample(
       id: 'dropdown_menu_basic',
       title: 'Default',
       description:
-          'A label, a submenu, a `destructive` row and `MenuShortcut`s, '
+          'A label, a submenu, a `destructive` row and `UnaMenuShortcut`s, '
           'written the way the platform writes them (⌘ on Apple '
           'platforms, Ctrl elsewhere).',
       minPreviewHeight: 320,

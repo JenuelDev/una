@@ -9,12 +9,12 @@ part of 'wheel_picker.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$WheelPickerTheme {
+mixin _$UnaWheelPickerTheme {
   bool get canMerge => true;
 
-  static WheelPickerTheme? lerp(
-    WheelPickerTheme? a,
-    WheelPickerTheme? b,
+  static UnaWheelPickerTheme? lerp(
+    UnaWheelPickerTheme? a,
+    UnaWheelPickerTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$WheelPickerTheme {
       return t == 0.0 ? a : null;
     }
 
-    return WheelPickerTheme(
+    return UnaWheelPickerTheme(
       itemExtent: lerpDouble$(a.itemExtent, b.itemExtent, t),
       itemPadding: EdgeInsetsGeometry.lerp(a.itemPadding, b.itemPadding, t),
       textStyle: TextStyle.lerp(a.textStyle, b.textStyle, t),
@@ -59,7 +59,7 @@ mixin _$WheelPickerTheme {
     );
   }
 
-  WheelPickerTheme copyWith({
+  UnaWheelPickerTheme copyWith({
     double? itemExtent,
     EdgeInsetsGeometry? itemPadding,
     TextStyle? textStyle,
@@ -75,9 +75,9 @@ mixin _$WheelPickerTheme {
     double? gap,
     EdgeInsetsGeometry? groupPadding,
   }) {
-    final _this = (this as WheelPickerTheme);
+    final _this = (this as UnaWheelPickerTheme);
 
-    return WheelPickerTheme(
+    return UnaWheelPickerTheme(
       itemExtent: itemExtent ?? _this.itemExtent,
       itemPadding: itemPadding ?? _this.itemPadding,
       textStyle: textStyle ?? _this.textStyle,
@@ -95,8 +95,8 @@ mixin _$WheelPickerTheme {
     );
   }
 
-  WheelPickerTheme merge(WheelPickerTheme? other) {
-    final _this = (this as WheelPickerTheme);
+  UnaWheelPickerTheme merge(UnaWheelPickerTheme? other) {
+    final _this = (this as UnaWheelPickerTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -136,8 +136,8 @@ mixin _$WheelPickerTheme {
       return false;
     }
 
-    final _this = (this as WheelPickerTheme);
-    final _other = (other as WheelPickerTheme);
+    final _this = (this as UnaWheelPickerTheme);
+    final _other = (other as UnaWheelPickerTheme);
 
     return _other.itemExtent == _this.itemExtent &&
         _other.itemPadding == _this.itemPadding &&
@@ -157,7 +157,7 @@ mixin _$WheelPickerTheme {
 
   @override
   int get hashCode {
-    final _this = (this as WheelPickerTheme);
+    final _this = (this as UnaWheelPickerTheme);
 
     return Object.hash(
       runtimeType,

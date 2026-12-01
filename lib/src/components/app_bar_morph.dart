@@ -64,7 +64,7 @@ class _BarMorphData {
   final List<Widget> actions;
 
   /// The look the bar gives its buttons.
-  final ButtonVariant buttonVariant;
+  final UnaButtonVariant buttonVariant;
 
   /// Whether the title is centred.
   final bool centerTitle;
@@ -140,7 +140,7 @@ class BarMorph extends StatefulWidget {
   final List<Widget> rawActions;
 
   /// See [AppBarToolbar.buttonVariant].
-  final ButtonVariant buttonVariant;
+  final UnaButtonVariant buttonVariant;
 
   /// See [AppBarToolbar.centerTitle].
   final bool centerTitle;
@@ -414,7 +414,7 @@ class _BarFlightState extends State<_BarFlight> {
               q: q,
               shape: shape,
               plain: plain,
-              gap: to.actionsGap ?? Theme.of(context).layoutTheme.gapSm ?? 8,
+              gap: to.actionsGap ?? UnaTheme.of(context).layoutTheme.gapSm ?? 8,
               atStart: false,
             ),
           ],
@@ -563,8 +563,9 @@ bool _sameButton(Widget a, Widget b) {
   if (identical(a, b)) return true;
   if (a.runtimeType != b.runtimeType || a.key != b.key) return false;
   return switch ((a, b)) {
-    (BackButton(), BackButton()) || (CloseButton(), CloseButton()) => true,
-    (final IconButton x, final IconButton y) =>
+    (UnaBackButton(), UnaBackButton()) ||
+    (UnaCloseButton(), UnaCloseButton()) => true,
+    (final UnaIconButton x, final UnaIconButton y) =>
       x.variant == y.variant &&
           x.semanticLabel == y.semanticLabel &&
           _sameIcon(x.icon, y.icon),

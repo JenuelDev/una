@@ -9,14 +9,14 @@ import 'package:una/src/utils/position.dart';
 
 part 'sheet.g.theme.dart';
 
-/// {@template SheetTheme}
-/// Theme for the `Sheet` widget.
+/// {@template UnaSheetTheme}
+/// Theme for the `UnaSheet` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class SheetTheme with _$SheetTheme {
-  /// {@macro SheetTheme}
-  const SheetTheme({
+class UnaSheetTheme with _$UnaSheetTheme {
+  /// {@macro UnaSheetTheme}
+  const UnaSheetTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.side,
@@ -54,11 +54,11 @@ class SheetTheme with _$SheetTheme {
   bool get canMerge => _canMerge;
 
   /// Whether sheets draw with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
-  /// {@macro Sheet.side}
-  final SheetSide? side;
+  /// {@macro UnaSheet.side}
+  final UnaSheetSide? side;
 
   /// Limits on the sheet's size. Across its axis the largest size is the
   /// cap that keeps a sheet from the top or bottom readable on a wide
@@ -104,25 +104,25 @@ class SheetTheme with _$SheetTheme {
   /// has none of its own.
   final TextStyle? descriptionStyle;
 
-  /// {@macro Sheet.scrollable}
+  /// {@macro UnaSheet.scrollable}
   final bool? scrollable;
 
-  /// {@macro Sheet.useSafeArea}
+  /// {@macro UnaSheet.useSafeArea}
   final bool? useSafeArea;
 
-  /// {@macro Sheet.titlePinned}
+  /// {@macro UnaSheet.titlePinned}
   final bool? titlePinned;
 
-  /// {@macro Sheet.descriptionPinned}
+  /// {@macro UnaSheet.descriptionPinned}
   final bool? descriptionPinned;
 
-  /// {@macro Sheet.actionsPinned}
+  /// {@macro UnaSheet.actionsPinned}
   final bool? actionsPinned;
 
-  /// {@macro Sheet.showCloseButton}
+  /// {@macro UnaSheet.showCloseButton}
   final bool? showCloseButton;
 
-  /// {@macro Sheet.closeIcon}
+  /// {@macro UnaSheet.closeIcon}
   ///
   /// A theme is compared on every rebuild, so a widget given here has to be
   /// a constant.
@@ -132,10 +132,10 @@ class SheetTheme with _$SheetTheme {
   /// end by default.
   final Position? closeIconPosition;
 
-  /// {@macro Sheet.draggable}
+  /// {@macro UnaSheet.draggable}
   final bool? draggable;
 
-  /// {@macro Sheet.showDragHandle}
+  /// {@macro UnaSheet.showDragHandle}
   final bool? showDragHandle;
 
   /// The colour of the drag handle's pill.
@@ -151,11 +151,11 @@ class SheetTheme with _$SheetTheme {
   final BorderRadius? dragHandleBorderRadius;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SheetTheme? lerp(
-    SheetTheme? a,
-    SheetTheme? b,
+  static UnaSheetTheme? lerp(
+    UnaSheetTheme? a,
+    UnaSheetTheme? b,
     double t,
-  ) => _$SheetTheme.lerp(a, b, t);
+  ) => _$UnaSheetTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
   // non-const list would never equal its own rebuild, and the app would
@@ -164,7 +164,7 @@ class SheetTheme with _$SheetTheme {
   // shares it.
   @override
   bool operator ==(Object other) =>
-      other is SheetTheme &&
+      other is UnaSheetTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 

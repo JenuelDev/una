@@ -46,7 +46,7 @@ class _PortalAnchoringExampleState extends State<PortalAnchoringExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final alignment = _alignments[alignmentIndex];
 
     return SizedBox(

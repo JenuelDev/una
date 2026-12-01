@@ -43,26 +43,27 @@ class TypographyRolesExample extends StatelessWidget {
   static const _proseLabelWidth = 104.0;
   static const _componentLabelWidth = 300.0;
 
-  static TextStyle _textThemeStyle(TextTheme text, String key) => switch (key) {
-    'h1Large' => text.h1Large,
-    'h1' => text.h1,
-    'h2' => text.h2,
-    'h3' => text.h3,
-    'h4' => text.h4,
-    'p' => text.p,
-    'blockquote' => text.blockquote,
-    'table' => text.table,
-    'list' => text.list,
-    'lead' => text.lead,
-    'large' => text.large,
-    'small' => text.small,
-    'muted' => text.muted,
-    'caption' => text.caption,
-    _ => text.p,
-  };
+  static TextStyle _textThemeStyle(UnaTextTheme text, String key) =>
+      switch (key) {
+        'h1Large' => text.h1Large,
+        'h1' => text.h1,
+        'h2' => text.h2,
+        'h3' => text.h3,
+        'h4' => text.h4,
+        'p' => text.p,
+        'blockquote' => text.blockquote,
+        'table' => text.table,
+        'list' => text.list,
+        'lead' => text.lead,
+        'large' => text.large,
+        'small' => text.small,
+        'muted' => text.muted,
+        'caption' => text.caption,
+        _ => text.p,
+      };
 
   static List<(String label, TextStyle style)> _componentThemeStyles(
-    ThemeData theme,
+    UnaThemeData theme,
   ) {
     final entries = <(String, TextStyle?)>[
       ('button.primary.textStyle', theme.primaryButtonTheme.textStyle),
@@ -204,11 +205,11 @@ class TypographyRolesExample extends StatelessWidget {
     return (lighter + 0.05) / (darker + 0.05);
   }
 
-  static Color _effectiveColor(TextStyle style, ColorScheme scheme) {
+  static Color _effectiveColor(TextStyle style, UnaColorScheme scheme) {
     return style.color ?? scheme.foreground;
   }
 
-  static Color? _inferredSurface(String label, ColorScheme scheme) {
+  static Color? _inferredSurface(String label, UnaColorScheme scheme) {
     return switch (label) {
       'button.primary.textStyle' ||
       'badge.primary.textStyle' ||
@@ -246,7 +247,7 @@ class TypographyRolesExample extends StatelessWidget {
     };
   }
 
-  static Color _fallbackSurface(Color textColor, ColorScheme scheme) {
+  static Color _fallbackSurface(Color textColor, UnaColorScheme scheme) {
     return textColor.computeLuminance() > 0.5
         ? scheme.foreground
         : scheme.muted;
@@ -255,7 +256,7 @@ class TypographyRolesExample extends StatelessWidget {
   static Color? _backgroundForSample(
     String label,
     TextStyle style,
-    ColorScheme scheme,
+    UnaColorScheme scheme,
   ) {
     final textColor = _effectiveColor(style, scheme);
 
@@ -281,7 +282,7 @@ class TypographyRolesExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final text = theme.textTheme;
     final scheme = theme.colorScheme;
 
@@ -370,7 +371,7 @@ class TypographyRolesExample extends StatelessWidget {
                   sampleText,
                   labelWidth: proseLabelWidth,
                 ),
-              const Divider(
+              const UnaDivider(
                 margin: EdgeInsets.symmetric(vertical: 8),
               ),
               for (final (label, style) in componentStyles)

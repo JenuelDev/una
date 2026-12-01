@@ -9,9 +9,9 @@ import 'package:una/una.dart';
 import '../../una_harness.dart';
 
 /// Tabs whose values are their indices.
-List<Tab<int>> tabsOf(List<String> labels) => [
+List<UnaTab<int>> tabsOf(List<String> labels) => [
   for (final (index, label) in labels.indexed)
-    Tab(value: index, child: Text(label)),
+    UnaTab(value: index, child: Text(label)),
 ];
 
 void main() {
@@ -35,16 +35,16 @@ void main() {
         width: width,
         // What used to be parameters of the bar is the theme's to say.
         child: Builder(
-          builder: (context) => Theme(
-            data: Theme.of(context).copyWith(
-              tabsTheme: TabsTheme(
+          builder: (context) => UnaTheme(
+            data: UnaTheme.of(context).copyWith(
+              tabsTheme: UnaTabsTheme(
                 underlineHeight: height,
                 underlineColor: indicatorColor,
                 underlinePadding: tabPadding,
                 underlineTextStyle: labelStyle,
               ),
             ),
-            child: TabBar<int>(
+            child: UnaTabBar<int>(
               value: selectedIndex,
               onChanged: onSelected,
               expandTabs: expand,
@@ -75,7 +75,7 @@ void main() {
   TextStyle styleOf(WidgetTester tester, String label) =>
       DefaultTextStyle.of(tester.element(find.text(label))).style;
 
-  group('TabBar layout', () {
+  group('UnaTabBar layout', () {
     testWidgets('renders in both form factors and text directions', (
       tester,
     ) async {
@@ -83,12 +83,12 @@ void main() {
         tester,
         (layout) => Column(
           children: [
-            TabBar<int>(
+            UnaTabBar<int>(
               value: 1,
               onChanged: (_) {},
               tabs: tabsOf(const ['Posts', 'About', 'Jobs']),
             ),
-            TabBar<int>(
+            UnaTabBar<int>(
               value: 0,
               expandTabs: false,
               onChanged: (_) {},
@@ -103,9 +103,12 @@ void main() {
         'under the tabs', (tester) async {
       for (final formFactor in FormFactor.values) {
         await pumpUna(tester, bar(), formFactor: formFactor);
-        final theme = themeOf(tester, find.byType(TabBar<int>));
+        final theme = themeOf(tester, find.byType(UnaTabBar<int>));
         expect(theme.style.underlineTabHeight, 48);
-        expect(tester.getSize(find.byType(TabBar<int>)), const Size(360, 49));
+        expect(
+          tester.getSize(find.byType(UnaTabBar<int>)),
+          const Size(360, 49),
+        );
         // The tabs themselves keep the whole 48.
         for (var i = 0; i < 3; i++) {
           expect(tester.getSize(find.byType(Pressable).at(i)).height, 48);
@@ -116,18 +119,21 @@ void main() {
           bar(showBorder: false),
           formFactor: formFactor,
         );
-        expect(tester.getSize(find.byType(TabBar<int>)), const Size(360, 48));
+        expect(
+          tester.getSize(find.byType(UnaTabBar<int>)),
+          const Size(360, 48),
+        );
       }
     });
 
     testWidgets('height sets the height of the tabs; the hairline is added '
         'to it', (tester) async {
       await pumpUna(tester, bar(height: 40));
-      expect(tester.getSize(find.byType(TabBar<int>)).height, 41);
+      expect(tester.getSize(find.byType(UnaTabBar<int>)).height, 41);
       expect(tester.getSize(find.byType(Pressable).first).height, 40);
 
       await pumpUna(tester, bar(height: 40, showBorder: false));
-      expect(tester.getSize(find.byType(TabBar<int>)).height, 40);
+      expect(tester.getSize(find.byType(UnaTabBar<int>)).height, 40);
       expect(tester.getSize(find.byType(Pressable).first).height, 40);
     });
 
@@ -135,28 +141,28 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, bar(expand: false));
-      expect(tester.getSize(find.byType(TabBar<int>)).height, 49);
+      expect(tester.getSize(find.byType(UnaTabBar<int>)).height, 49);
       await pumpUna(tester, bar(expand: false, showBorder: false));
-      expect(tester.getSize(find.byType(TabBar<int>)).height, 48);
+      expect(tester.getSize(find.byType(UnaTabBar<int>)).height, 48);
     });
 
-    testWidgets('Tabs drops the hairline under an underline bar as TabBar '
+    testWidgets('Tabs drops the hairline under an underline bar as UnaTabBar '
         'does', (tester) async {
       Future<double> height({required bool showBorder}) async {
         await pumpUna(
           tester,
           Align(
             alignment: Alignment.topCenter,
-            child: Tabs<int>(
+            child: UnaTabs<int>(
               value: 0,
               onChanged: (_) {},
-              variant: TabBarVariant.underline,
+              variant: UnaTabBarVariant.underline,
               showBorder: showBorder,
               tabs: tabsOf(labels),
             ),
           ),
         );
-        return tester.getSize(find.byType(Tabs<int>)).height;
+        return tester.getSize(find.byType(UnaTabs<int>)).height;
       }
 
       expect(
@@ -170,7 +176,7 @@ void main() {
     ) async {
       for (final direction in TextDirection.values) {
         await pumpUna(tester, bar(), textDirection: direction);
-        final box = tester.getRect(find.byType(TabBar<int>));
+        final box = tester.getRect(find.byType(UnaTabBar<int>));
         final tabs = [
           for (var i = 0; i < 3; i++)
             tester.getRect(find.byType(Pressable).at(i)),
@@ -210,7 +216,7 @@ void main() {
       // They start at the leading edge rather than spreading out.
       expect(
         tester.getRect(find.byType(Pressable).first).left,
-        tester.getRect(find.byType(TabBar<int>)).left,
+        tester.getRect(find.byType(UnaTabBar<int>)).left,
       );
     });
 
@@ -306,14 +312,14 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(find.byType(SingleChildScrollView), findsOneWidget);
-      expect(tester.getSize(find.byType(TabBar<int>)).width, 200);
+      expect(tester.getSize(find.byType(UnaTabBar<int>)).width, 200);
       // The tabs that do not fit are clipped at the bar's sides, not
       // painted over whatever sits beside it — by a clip one pixel taller
       // than the tabs, so the indicator can still reach over the hairline.
       final clip = find.ancestor(
         of: find.byType(SingleChildScrollView),
         matching: find.descendant(
-          of: find.byType(TabBar<int>),
+          of: find.byType(UnaTabBar<int>),
           matching: find.byType(ClipRect),
         ),
       );
@@ -328,11 +334,11 @@ void main() {
         paints..clipRect(rect: const Rect.fromLTWH(0, 0, 200, 49)),
       );
 
-      final box = tester.getRect(find.byType(TabBar<int>));
+      final box = tester.getRect(find.byType(UnaTabBar<int>));
       final last = find.text('Portfolio');
       expect(tester.getRect(last).left, greaterThan(box.right));
 
-      await tester.drag(find.byType(TabBar<int>), const Offset(-2000, 0));
+      await tester.drag(find.byType(UnaTabBar<int>), const Offset(-2000, 0));
       await tester.pump();
       // Scrolled to its end, the last tab is flush with the bar's edge.
       expect(
@@ -361,11 +367,11 @@ void main() {
                 child: SizedBox(
                   width: 200,
                   child: Builder(
-                    builder: (context) => Theme(
-                      data: Theme.of(context).copyWith(
-                        tabsTheme: const TabsTheme(underlineColor: red),
+                    builder: (context) => UnaTheme(
+                      data: UnaTheme.of(context).copyWith(
+                        tabsTheme: const UnaTabsTheme(underlineColor: red),
                       ),
-                      child: TabBar<int>(
+                      child: UnaTabBar<int>(
                         value: 0,
                         expandTabs: false,
                         onChanged: (_) {},
@@ -384,12 +390,12 @@ void main() {
           ),
         ),
       );
-      final bar = tester.getRect(find.byType(TabBar<int>));
+      final bar = tester.getRect(find.byType(UnaTabBar<int>));
       expect(bar, const Rect.fromLTWH(40, 40, 200, 49));
 
       // Scroll the selected tab half way out of the bar's start edge.
       final width = tester.getSize(find.byType(Pressable).first).width;
-      await tester.drag(find.byType(TabBar<int>), Offset(-width / 2, 0));
+      await tester.drag(find.byType(UnaTabBar<int>), Offset(-width / 2, 0));
       await tester.pump();
       final tab = tester.getRect(find.byType(Pressable).first);
       expect(tab.left, lessThan(bar.left - 10));
@@ -427,7 +433,7 @@ void main() {
         }
       }
       // Past the selected tab the hairline shows, and stops with the bar.
-      final theme = themeOf(tester, find.byType(TabBar<int>));
+      final theme = themeOf(tester, find.byType(UnaTabBar<int>));
       final hairline = pixel(bar.right - 4.5, hairlineRow);
       expect(hairline, isNot(white));
       expect(hairline, isNot(red));
@@ -472,7 +478,7 @@ void main() {
     });
   });
 
-  group('TabBar selection', () {
+  group('UnaTabBar selection', () {
     testWidgets('a tap reports the index of the tab', (tester) async {
       final taps = <int>[];
       await pumpUna(tester, bar(onSelected: taps.add));
@@ -506,11 +512,17 @@ void main() {
           ),
         ),
       );
-      expect(tester.widget<TabBar<int>>(find.byType(TabBar<int>)).value, 0);
+      expect(
+        tester.widget<UnaTabBar<int>>(find.byType(UnaTabBar<int>)).value,
+        0,
+      );
 
       await tester.tap(find.text('Jobs'));
       await settle(tester);
-      expect(tester.widget<TabBar<int>>(find.byType(TabBar<int>)).value, 2);
+      expect(
+        tester.widget<UnaTabBar<int>>(find.byType(UnaTabBar<int>)).value,
+        2,
+      );
       expect(styleOf(tester, 'Jobs').fontWeight, FontWeight.w600);
       expect(styleOf(tester, 'Posts').fontWeight, FontWeight.w500);
     });
@@ -608,16 +620,16 @@ void main() {
     });
   });
 
-  group('TabBar colours', () {
+  group('UnaTabBar colours', () {
     testWidgets('the selected tab is semibold in the foreground; the others '
         'medium and muted', (tester) async {
       for (final brightness in Brightness.values) {
         await pumpUna(
           tester,
           bar(selectedIndex: 1, onSelected: (_) {}),
-          theme: ThemeData(brightness: brightness),
+          theme: UnaThemeData(brightness: brightness),
         );
-        final s = themeOf(tester, find.byType(TabBar<int>)).colorScheme;
+        final s = themeOf(tester, find.byType(UnaTabBar<int>)).colorScheme;
 
         expect(styleOf(tester, 'About').color, s.foreground);
         expect(styleOf(tester, 'About').fontWeight, FontWeight.w600);
@@ -644,7 +656,7 @@ void main() {
     ) async {
       useTraditionalHighlights();
       await pumpUna(tester, bar(onSelected: (_) {}));
-      final s = themeOf(tester, find.byType(TabBar<int>)).colorScheme;
+      final s = themeOf(tester, find.byType(UnaTabBar<int>)).colorScheme;
       expect(styleOf(tester, 'Jobs').color, s.mutedForeground);
 
       final gesture = await hoverAt(
@@ -667,7 +679,7 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, bar());
-      final theme = themeOf(tester, find.byType(TabBar<int>));
+      final theme = themeOf(tester, find.byType(UnaTabBar<int>));
       expect(styleOf(tester, 'Posts').fontSize, theme.textTheme.large.fontSize);
       expect(styleOf(tester, 'Posts').height, 1);
     });
@@ -685,7 +697,7 @@ void main() {
         tester,
         bar(selectedIndex: 1, labelStyle: style, onSelected: (_) {}),
       );
-      final s = themeOf(tester, find.byType(TabBar<int>)).colorScheme;
+      final s = themeOf(tester, find.byType(UnaTabBar<int>)).colorScheme;
       for (final label in labels) {
         expect(styleOf(tester, label).fontSize, 13, reason: label);
         expect(styleOf(tester, label).letterSpacing, .4, reason: label);
@@ -697,11 +709,11 @@ void main() {
       expect(styleOf(tester, 'Posts').fontWeight, FontWeight.w500);
       expect(styleOf(tester, 'Posts').color, s.mutedForeground);
       // The bar's height does not follow the font size.
-      expect(tester.getSize(find.byType(TabBar<int>)).height, 48 + 1);
+      expect(tester.getSize(find.byType(UnaTabBar<int>)).height, 48 + 1);
     });
   });
 
-  group('TabBar indicator', () {
+  group('UnaTabBar indicator', () {
     testWidgets('there is exactly one, under the selected tab', (tester) async {
       for (final direction in TextDirection.values) {
         for (var selected = 0; selected < 3; selected++) {
@@ -732,7 +744,7 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, bar());
-      final s = themeOf(tester, find.byType(TabBar<int>)).colorScheme;
+      final s = themeOf(tester, find.byType(UnaTabBar<int>)).colorScheme;
       BoxDecoration decoration() =>
           tester.widget<MovingIndicatorTarget>(indicator()).decoration
               as BoxDecoration;
@@ -752,7 +764,7 @@ void main() {
             bar(showBorder: showBorder, expand: expand),
           );
           final reason = 'showBorder: $showBorder, expand: $expand';
-          final box = tester.getRect(find.byType(TabBar<int>));
+          final box = tester.getRect(find.byType(UnaTabBar<int>));
           final tab = tester.getRect(find.byType(Pressable).first);
           final line = tester.getRect(indicator());
 
@@ -778,11 +790,11 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, bar());
-      final s = themeOf(tester, find.byType(TabBar<int>)).colorScheme;
+      final s = themeOf(tester, find.byType(UnaTabBar<int>)).colorScheme;
       final container = tester.widget<Container>(
         find
             .descendant(
-              of: find.byType(TabBar<int>),
+              of: find.byType(UnaTabBar<int>),
               matching: find.byType(Container),
             )
             .first,
@@ -793,7 +805,7 @@ void main() {
       expect(border.top, BorderSide.none);
       // The hairline is added under the tabs, not taken out of them: it is
       // the row between the tabs' bottom edge and the bar's.
-      final box = tester.getRect(find.byType(TabBar<int>));
+      final box = tester.getRect(find.byType(UnaTabBar<int>));
       expect(box.height, 49);
       for (var i = 0; i < 3; i++) {
         final tab = tester.getRect(find.byType(Pressable).at(i));
@@ -809,19 +821,19 @@ void main() {
       final container = tester.widget<Container>(
         find
             .descendant(
-              of: find.byType(TabBar<int>),
+              of: find.byType(UnaTabBar<int>),
               matching: find.byType(Container),
             )
             .first,
       );
       expect((container.decoration! as BoxDecoration).border, isNull);
-      final box = tester.getRect(find.byType(TabBar<int>));
+      final box = tester.getRect(find.byType(UnaTabBar<int>));
       expect(box.height, 48);
       expect(tester.getRect(find.byType(Pressable).first).bottom, box.bottom);
     });
   });
 
-  group('TabBar focus and semantics', () {
+  group('UnaTabBar focus and semantics', () {
     testWidgets('keyboard focus rings the focused tab', (tester) async {
       useTraditionalHighlights();
       await pumpUna(tester, bar(onSelected: (_) {}));
@@ -878,26 +890,26 @@ void main() {
     testWidgets('is a tab bar of tabs to a screen reader in both looks, '
         'with a tooltip, a leading icon and a disabled tab', (tester) async {
       final handle = tester.ensureSemantics();
-      for (final variant in TabBarVariant.values) {
+      for (final variant in UnaTabBarVariant.values) {
         await pumpUna(
           tester,
           Align(
             alignment: Alignment.topLeft,
             child: SizedBox(
               width: 360,
-              child: TabBar<String>(
+              child: UnaTabBar<String>(
                 variant: variant,
                 value: 'b',
                 onChanged: (_) {},
                 tabs: const [
-                  Tab(
+                  UnaTab(
                     value: 'a',
                     tooltip: 'First',
                     leading: PhosphorIcon(PhosphorIconsRegular.tray),
                     child: Text('A'),
                   ),
-                  Tab(value: 'b', semanticLabel: 'Second', child: Text('B')),
-                  Tab(value: 'c', enabled: false, child: Text('C')),
+                  UnaTab(value: 'b', semanticLabel: 'Second', child: Text('B')),
+                  UnaTab(value: 'c', enabled: false, child: Text('C')),
                 ],
               ),
             ),

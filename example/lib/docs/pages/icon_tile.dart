@@ -6,13 +6,13 @@ final iconTileDoc = ComponentDoc(
   slug: 'icon_tile',
   title: 'Icon Tile',
   description:
-      'An `IconTile` is an icon on a soft, rounded square, the marker '
-      'beside a statistic, a file type or a setting. A `StatTile` puts one '
+      'A `UnaIconTile` is an icon on a soft, rounded square, the marker '
+      'beside a statistic, a file type or a setting. A `UnaStatTile` puts one '
       'on a card next to a headline number and its label.',
   examples: [
     ComponentExample(
       id: 'icon_tile_basic',
-      title: 'IconTile',
+      title: 'UnaIconTile',
       description:
           'The accent fill and tint colour are what make a tile read as '
           'part of the brand rather than as a control.',
@@ -20,7 +20,7 @@ final iconTileDoc = ComponentDoc(
     ),
     ComponentExample(
       id: 'icon_tile_stats',
-      title: 'StatTile',
+      title: 'UnaStatTile',
       description:
           'Wrap each tile in an `Expanded` for a summary strip. '
           '`trailing` holds a trend or a chevron, and `onTap` makes the '

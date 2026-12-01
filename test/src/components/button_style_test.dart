@@ -6,14 +6,14 @@ import 'package:una/una.dart';
 import '../../decoration_finders.dart';
 import '../../una_harness.dart';
 
-/// `Button.style`, `IconButton.style` and `Toggle.style`: one object, merged
-/// over the variant's theme, in place of a constructor parameter per colour
-/// and metric.
+/// `UnaButton.style`, `UnaIconButton.style` and `UnaToggle.style`: one
+/// object, merged over the variant's theme, in place of a constructor
+/// parameter per colour and metric.
 void main() {
-  Future<ThemeData> pump(
+  Future<UnaThemeData> pump(
     WidgetTester tester,
     Widget child, {
-    ThemeData? theme,
+    UnaThemeData? theme,
   }) async {
     await tester.pumpWidget(
       UnaApp(
@@ -23,7 +23,7 @@ void main() {
         home: Center(child: child),
       ),
     );
-    return Theme.of(tester.element(find.byWidget(child)));
+    return UnaTheme.of(tester.element(find.byWidget(child)));
   }
 
   /// The fill the control under [of] paints now.
@@ -46,24 +46,27 @@ void main() {
       .style
       ?.color;
 
-  group('Button.style', () {
+  group('UnaButton.style', () {
     testWidgets('with none, a button is its variant’s theme', (
       tester,
     ) async {
-      final button = Button.outline(onPressed: () {}, child: const Text('Go'));
+      final button = UnaButton.outline(
+        onPressed: () {},
+        child: const Text('Go'),
+      );
       final theme = await pump(tester, button);
       final outline = theme.outlineButtonTheme;
       final sizes = theme.buttonSizesTheme.regular!;
 
       expect(
-        Button.themeOf(
-          tester.element(find.byType(Button)),
-          button.variant ?? ButtonVariant.primary,
+        UnaButton.themeOf(
+          tester.element(find.byType(UnaButton)),
+          button.variant ?? UnaButtonVariant.primary,
         ),
         outline,
       );
-      expect(tester.getSize(find.byType(Button)).height, sizes.height);
-      expect(fillOf(tester, find.byType(Button)), outline.backgroundColor);
+      expect(tester.getSize(find.byType(UnaButton)).height, sizes.height);
+      expect(fillOf(tester, find.byType(UnaButton)), outline.backgroundColor);
       expect(inkOf(tester, 'Go'), outline.foregroundColor);
     });
 
@@ -73,8 +76,8 @@ void main() {
       const fill = Color(0xff0a7d4f);
       final theme = await pump(
         tester,
-        Button(
-          style: const ButtonTheme(
+        UnaButton(
+          style: const UnaButtonTheme(
             backgroundColor: fill,
             padding: EdgeInsets.symmetric(horizontal: 40),
           ),
@@ -84,15 +87,15 @@ void main() {
       );
       final primary = theme.primaryButtonTheme;
 
-      expect(fillOf(tester, find.byType(Button)), fill);
+      expect(fillOf(tester, find.byType(UnaButton)), fill);
       // The ink, the height and the text style were not named.
       expect(inkOf(tester, 'Confirm'), primary.foregroundColor);
       expect(
-        tester.getSize(find.byType(Button)).height,
+        tester.getSize(find.byType(UnaButton)).height,
         theme.buttonSizesTheme.regular!.height,
       );
       final label = tester.getRect(find.text('Confirm'));
-      final box = tester.getRect(find.byType(Button));
+      final box = tester.getRect(find.byType(UnaButton));
       expect(label.left - box.left, 40);
       expect(box.right - label.right, 40);
     });
@@ -105,8 +108,8 @@ void main() {
       const held = Color(0xff708090);
       await pump(
         tester,
-        Button(
-          style: const ButtonTheme(
+        UnaButton(
+          style: const UnaButtonTheme(
             backgroundColor: rest,
             hoverBackgroundColor: hover,
             pressedBackgroundColor: held,
@@ -117,35 +120,35 @@ void main() {
           child: const Text('Go'),
         ),
       );
-      expect(fillOf(tester, find.byType(Button)), rest);
+      expect(fillOf(tester, find.byType(UnaButton)), rest);
 
       final mouse = await hoverAt(tester, tester.getCenter(find.text('Go')));
       await tester.pump();
       await tester.pump();
-      expect(fillOf(tester, find.byType(Button)), hover);
+      expect(fillOf(tester, find.byType(UnaButton)), hover);
 
       await mouse.down(tester.getCenter(find.text('Go')));
       await tester.pump();
       await tester.pump();
-      expect(fillOf(tester, find.byType(Button)), held);
+      expect(fillOf(tester, find.byType(UnaButton)), held);
 
       await mouse.up();
       await tester.pump();
       await tester.pump();
-      expect(fillOf(tester, find.byType(Button)), hover);
+      expect(fillOf(tester, find.byType(UnaButton)), hover);
       await tester.pumpAndSettle();
     });
 
     testWidgets('a decoration is merged into the variant’s: new corners keep '
         'the outline', (tester) async {
-      late ThemeData theme;
+      late UnaThemeData theme;
       await pump(
         tester,
         Builder(
           builder: (context) {
-            theme = Theme.of(context);
-            return Button.outline(
-              style: ButtonTheme(
+            theme = UnaTheme.of(context);
+            return UnaButton.outline(
+              style: UnaButtonTheme(
                 decoration: theme.buttonDecoration(radius: theme.radii.full),
               ),
               onPressed: () {},
@@ -157,7 +160,7 @@ void main() {
       final decoration = tester
           .widgetList<DecoratedBox>(
             find.descendant(
-              of: find.byType(Button),
+              of: find.byType(UnaButton),
               matching: find.byType(DecoratedBox),
             ),
           )
@@ -174,15 +177,15 @@ void main() {
         'still picks the rest', (tester) async {
       final theme = await pump(
         tester,
-        Button(
-          size: ButtonSize.sm,
-          style: const ButtonTheme(width: 180, iconSize: 11),
+        UnaButton(
+          size: UnaButtonSize.sm,
+          style: const UnaButtonTheme(width: 180, iconSize: 11),
           onPressed: () {},
           leading: const PhosphorIcon(PhosphorIconsRegular.plus),
           child: const Text('Add'),
         ),
       );
-      final size = tester.getSize(find.byType(Button));
+      final size = tester.getSize(find.byType(UnaButton));
       expect(size.width, 180);
       expect(size.height, theme.buttonSizesTheme.sm!.height);
       expect(
@@ -194,8 +197,8 @@ void main() {
     testWidgets('a text style is merged into the variant’s', (tester) async {
       final theme = await pump(
         tester,
-        Button(
-          style: const ButtonTheme(textStyle: TextStyle(letterSpacing: 3)),
+        UnaButton(
+          style: const UnaButtonTheme(textStyle: TextStyle(letterSpacing: 3)),
           onPressed: () {},
           child: const Text('Wide'),
         ),
@@ -221,8 +224,8 @@ void main() {
       const hover = Color(0xff405060);
       await pump(
         tester,
-        Button.ghost(
-          style: const ButtonTheme(
+        UnaButton.ghost(
+          style: const UnaButtonTheme(
             pressScale: 1,
             transitionDuration: Duration.zero,
             backgroundColor: rest,
@@ -236,7 +239,7 @@ void main() {
       // No fade: the next frame has the highlight whole.
       await tester.pump();
       await tester.pump();
-      expect(fillOf(tester, find.byType(Button)), hover);
+      expect(fillOf(tester, find.byType(UnaButton)), hover);
 
       final gesture = await tester.startGesture(
         tester.getCenter(find.text('Row')),
@@ -246,7 +249,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 120));
       final transform = tester
           .renderObject(find.text('Row'))
-          .getTransformTo(tester.renderObject(find.byType(Button)));
+          .getTransformTo(tester.renderObject(find.byType(UnaButton)));
       // Not scaled: only the pixel it is nudged down by.
       expect(transform.storage[0], 1);
       expect(transform.storage[5], 1);
@@ -264,25 +267,31 @@ void main() {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Button(onPressed: () {}, child: const Text('Themed')),
-              Button(
-                style: const ButtonTheme(backgroundColor: styled),
+              UnaButton(onPressed: () {}, child: const Text('Themed')),
+              UnaButton(
+                style: const UnaButtonTheme(backgroundColor: styled),
                 onPressed: () {},
                 child: const Text('Styled'),
               ),
             ],
           ),
-          theme: ThemeData(
-            primaryButtonTheme: const ButtonTheme(backgroundColor: themed),
+          theme: UnaThemeData(
+            primaryButtonTheme: const UnaButtonTheme(backgroundColor: themed),
           ),
         );
-        expect(fillOf(tester, find.widgetWithText(Button, 'Themed')), themed);
-        expect(fillOf(tester, find.widgetWithText(Button, 'Styled')), styled);
+        expect(
+          fillOf(tester, find.widgetWithText(UnaButton, 'Themed')),
+          themed,
+        );
+        expect(
+          fillOf(tester, find.widgetWithText(UnaButton, 'Styled')),
+          styled,
+        );
       },
     );
   });
 
-  group('IconButton.style', () {
+  group('UnaIconButton.style', () {
     testWidgets('sizes are the square ones; a style replaces them', (
       tester,
     ) async {
@@ -291,17 +300,17 @@ void main() {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final size in ButtonSize.values)
-              IconButton.outline(
+            for (final size in UnaButtonSize.values)
+              UnaIconButton.outline(
                 key: ValueKey(size),
                 size: size,
                 semanticLabel: 'Add',
                 onPressed: () {},
                 icon: const PhosphorIcon(PhosphorIconsRegular.plus),
               ),
-            IconButton.ghost(
+            UnaIconButton.ghost(
               key: const ValueKey('styled'),
-              style: const ButtonTheme(
+              style: const UnaButtonTheme(
                 width: 20,
                 height: 20,
                 iconSize: 12,
@@ -316,9 +325,9 @@ void main() {
       );
       final sizes = theme.buttonSizesTheme;
       for (final (size, metrics) in [
-        (ButtonSize.regular, sizes.icon!),
-        (ButtonSize.sm, sizes.iconSm!),
-        (ButtonSize.lg, sizes.iconLg!),
+        (UnaButtonSize.regular, sizes.icon!),
+        (UnaButtonSize.sm, sizes.iconSm!),
+        (UnaButtonSize.lg, sizes.iconLg!),
       ]) {
         expect(
           tester.getSize(find.byKey(ValueKey(size))),
@@ -347,22 +356,22 @@ void main() {
     });
   });
 
-  group('Toggle.style', () {
+  group('UnaToggle.style', () {
     testWidgets('is merged over the variant’s theme, off and on', (
       tester,
     ) async {
       const on = Color(0xff0a7d4f);
       const onInk = Color(0xffffffff);
       var value = false;
-      late ThemeData theme;
+      late UnaThemeData theme;
       await pump(
         tester,
         StatefulBuilder(
           builder: (context, setState) {
-            theme = Theme.of(context);
-            return Toggle(
+            theme = UnaTheme.of(context);
+            return UnaToggle(
               value: value,
-              style: const ToggleTheme(
+              style: const UnaToggleTheme(
                 selectedBackgroundColor: on,
                 selectedHoverBackgroundColor: on,
                 selectedForegroundColor: onInk,
@@ -374,9 +383,9 @@ void main() {
           },
         ),
       );
-      expect(tester.getSize(find.byType(Toggle)).width, 120);
+      expect(tester.getSize(find.byType(UnaToggle)).width, 120);
       expect(
-        tester.getSize(find.byType(Toggle)).height,
+        tester.getSize(find.byType(UnaToggle)).height,
         theme.toggleTheme.height,
       );
       // Off is still the theme's.
@@ -388,7 +397,7 @@ void main() {
       await tester.tap(find.text('Pin'));
       await tester.pumpAndSettle();
       expect(value, isTrue);
-      expect(fillOf(tester, find.byType(Toggle)), on);
+      expect(fillOf(tester, find.byType(UnaToggle)), on);
       expect(inkOf(tester, 'Pin'), onInk);
     });
 
@@ -403,12 +412,12 @@ void main() {
           width: 600,
           child: Wrap(
             children: [
-              Toggle(
+              UnaToggle(
                 value: false,
                 onChanged: (_) {},
                 child: const PhosphorIcon(PhosphorIconsRegular.textB),
               ),
-              Toggle.outline(
+              UnaToggle.outline(
                 value: true,
                 onChanged: (_) {},
                 child: const Text('Bold'),
@@ -417,7 +426,9 @@ void main() {
           ),
         ),
       );
-      for (final toggle in tester.widgetList<Toggle>(find.byType(Toggle))) {
+      for (final toggle in tester.widgetList<UnaToggle>(
+        find.byType(UnaToggle),
+      )) {
         expect(
           tester.getSize(find.byWidget(toggle)).width,
           lessThan(120),
@@ -433,7 +444,7 @@ void main() {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Toggle(
+              UnaToggle(
                 value: false,
                 onChanged: (_) {},
                 child: const Text('Bold'),
@@ -442,9 +453,9 @@ void main() {
           ),
         ),
       );
-      expect(tester.getSize(find.byType(Toggle)).width, 300);
+      expect(tester.getSize(find.byType(UnaToggle)).width, 300);
       final label = tester.getRect(find.text('Bold'));
-      final box = tester.getRect(find.byType(Toggle));
+      final box = tester.getRect(find.byType(UnaToggle));
       expect(label.center.dx, moreOrLessEquals(box.center.dx, epsilon: .5));
     });
   });
@@ -458,7 +469,7 @@ void main() {
         UnaGestureDetector(
           onDoubleTap: () => events.add('double'),
           onSecondaryTapDown: (_) => events.add('secondary'),
-          child: Button.outline(
+          child: UnaButton.outline(
             onPressed: () => events.add('pressed'),
             child: const Text('Photo'),
           ),
@@ -496,7 +507,7 @@ void main() {
         tester,
         Listener(
           onPointerDown: (_) => events.add('down'),
-          child: Button(
+          child: UnaButton(
             onPressed: () => events.add('pressed'),
             child: const Text('Go'),
           ),

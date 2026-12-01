@@ -17,15 +17,15 @@ import 'package:una/src/utils/haptics.dart';
 import 'package:una/src/utils/motion_color.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// {@template Switch}
+/// {@template UnaSwitch}
 /// A customizable switch widget, styled according to the Shadcn UI design
 /// system.
 ///
 /// Allows users to toggle between two states: on or off.
 /// {@endtemplate}
-class Switch extends StatefulWidget {
-  /// {@macro Switch}
-  const Switch({
+class UnaSwitch extends StatefulWidget {
+  /// {@macro UnaSwitch}
+  const UnaSwitch({
     super.key,
     required this.value,
     this.enabled = true,
@@ -46,14 +46,14 @@ class Switch extends StatefulWidget {
     this.padding,
   });
 
-  /// {@template Switch.value}
+  /// {@template UnaSwitch.value}
   /// Whether the switch is currently on or off.
   ///
   /// Represents the current state of the switch.
   /// {@endtemplate}
   final bool value;
 
-  /// {@template Switch.enabled}
+  /// {@template UnaSwitch.enabled}
   /// Whether the switch is enabled and can be interacted with.
   ///
   /// Defaults to true. When disabled, it visually indicates it's inactive and
@@ -62,7 +62,7 @@ class Switch extends StatefulWidget {
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template Switch.onChanged}
+  /// {@template UnaSwitch.onChanged}
   /// Callback function invoked when the switch is toggled.
   ///
   /// Provides a boolean value indicating the new state of the switch (true for
@@ -71,7 +71,7 @@ class Switch extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<bool>? onChanged;
 
-  /// {@template Switch.focusNode}
+  /// {@template UnaSwitch.focusNode}
   /// Focus node to control the focus state of the switch.
   ///
   /// If not provided, an internal [FocusNode] is created.
@@ -89,49 +89,49 @@ class Switch extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<bool>? onFocusChange;
 
-  /// {@template Switch.thumbColor}
+  /// {@template UnaSwitch.thumbColor}
   /// Color of the switch's thumb (the draggable part).
   ///
   /// Defaults to the theme's background color.
   /// {@endtemplate}
   final Color? thumbColor;
 
-  /// {@template Switch.uncheckedTrackColor}
+  /// {@template UnaSwitch.uncheckedTrackColor}
   /// Color of the track when the switch is in the unchecked (off) state.
   ///
   /// Defaults to the theme's input color.
   /// {@endtemplate}
   final Color? uncheckedTrackColor;
 
-  /// {@template Switch.checkedTrackColor}
+  /// {@template UnaSwitch.checkedTrackColor}
   /// Color of the track when the switch is in the checked (on) state.
   ///
   /// Defaults to the theme's primary color.
   /// {@endtemplate}
   final Color? checkedTrackColor;
 
-  /// {@template Switch.width}
+  /// {@template UnaSwitch.width}
   /// Width of the switch widget.
   ///
   /// Defaults to 44.
   /// {@endtemplate}
   final double? width;
 
-  /// {@template Switch.height}
+  /// {@template UnaSwitch.height}
   /// Height of the switch widget.
   ///
   /// Defaults to 24.
   /// {@endtemplate}
   final double? height;
 
-  /// {@template Switch.margin}
+  /// {@template UnaSwitch.margin}
   /// Margin around the thumb within the track.
   ///
   /// Affects the visual spacing and thumb's draggable area. Defaults to 2.
   /// {@endtemplate}
   final double? margin;
 
-  /// {@template Switch.decoration}
+  /// {@template UnaSwitch.decoration}
   /// Custom decoration for the switch track.
   ///
   /// Allows styling the appearance of the track, such as border or background.
@@ -139,12 +139,12 @@ class Switch extends StatefulWidget {
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Switch.controlAffinity}
+  /// {@template UnaSwitch.controlAffinity}
   /// Whether the switch comes before the label or after it.
   /// {@endtemplate}
   final ControlAffinity controlAffinity;
 
-  /// {@template Switch.label}
+  /// {@template UnaSwitch.label}
   /// Widget to display as a label for the switch.
   ///
   /// Typically a [Text] widget describing the switch's function, on the side
@@ -152,13 +152,13 @@ class Switch extends StatefulWidget {
   /// {@endtemplate}
   final Widget? label;
 
-  /// {@template Switch.description}
+  /// {@template UnaSwitch.description}
   /// An optional line under the label, in the muted colour. It is shown
   /// with or without a label.
   /// {@endtemplate}
   final Widget? description;
 
-  /// {@template Switch.padding}
+  /// {@template UnaSwitch.padding}
   /// Padding between the switch itself and its label.
   ///
   /// Defaults to `EdgeInsetsDirectional.only(start: 8)`.
@@ -166,10 +166,11 @@ class Switch extends StatefulWidget {
   final EdgeInsetsGeometry? padding;
 
   @override
-  State<Switch> createState() => _SwitchState();
+  State<UnaSwitch> createState() => _SwitchState();
 }
 
-class _SwitchState extends State<Switch> with SingleTickerProviderStateMixin {
+class _SwitchState extends State<UnaSwitch>
+    with SingleTickerProviderStateMixin {
   FocusNode? _focusNode;
   // 0 with the thumb at the unchecked end, 1 at the checked end. A spring,
   // so toggling back mid-travel turns the thumb around where it is.
@@ -190,7 +191,7 @@ class _SwitchState extends State<Switch> with SingleTickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(covariant Switch oldWidget) {
+  void didUpdateWidget(covariant UnaSwitch oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.value != widget.value) {
       _position.animateTo(widget.value ? 1 : 0, spring: _spring);
@@ -212,8 +213,8 @@ class _SwitchState extends State<Switch> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  /// Whether the switch takes input: [Switch.enabled], and an
-  /// [Switch.onChanged] to report to.
+  /// Whether the switch takes input: [UnaSwitch.enabled], and a
+  /// [UnaSwitch.onChanged] to report to.
   bool get _interactive => widget.enabled && widget.onChanged != null;
 
   void onTap() {
@@ -229,7 +230,7 @@ class _SwitchState extends State<Switch> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final direction = Directionality.of(context);
     final effectiveThumbColor =

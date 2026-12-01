@@ -5,13 +5,13 @@ import 'package:una/src/components/picker.dart';
 import 'package:una/src/components/time_field.dart';
 import 'package:una/src/components/time_picker.dart';
 
-/// A [TimePicker] that takes part in a `UnaForm`, with a label, a
+/// A [UnaTimePicker] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
 ///
 /// A failed validation moves the focus to the picker's button.
-class TimePickerFormField extends UnaFormField<TimeOfDay> {
+class UnaTimePickerFormField extends UnaFormField<TimeOfDay> {
   /// Creates a time picker form field.
-  TimePickerFormField({
+  UnaTimePickerFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -71,10 +71,10 @@ class TimePickerFormField extends UnaFormField<TimeOfDay> {
     Widget? trailing,
 
     /// The look of the button.
-    ButtonVariant? variant,
+    UnaButtonVariant? variant,
 
     /// The size of the button.
-    ButtonSize? size,
+    UnaButtonSize? size,
 
     /// The width of the button.
     double? width,
@@ -84,7 +84,7 @@ class TimePickerFormField extends UnaFormField<TimeOfDay> {
   }) : super(
          builder: (state) {
            state as _TimePickerFormFieldState;
-           return TimePicker(
+           return UnaTimePicker(
              value: state.value,
              onChanged: state.enabled ? state.didChange : null,
              focusNode: state.focusNode,
@@ -109,10 +109,10 @@ class TimePickerFormField extends UnaFormField<TimeOfDay> {
        );
 
   @override
-  UnaFormFieldState<TimePickerFormField, TimeOfDay> createState() =>
+  UnaFormFieldState<UnaTimePickerFormField, TimeOfDay> createState() =>
       _TimePickerFormFieldState();
 }
 
-/// The state of a [TimePickerFormField].
+/// The state of a [UnaTimePickerFormField].
 class _TimePickerFormFieldState
-    extends UnaFormFieldState<TimePickerFormField, TimeOfDay> {}
+    extends UnaFormFieldState<UnaTimePickerFormField, TimeOfDay> {}

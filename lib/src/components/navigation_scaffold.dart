@@ -7,41 +7,41 @@ import 'package:una/src/components/scaffold.dart';
 import 'package:una/src/theme/form_factor.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// Where a [NavigationScaffold] puts its destinations.
-enum NavigationLayout {
+/// Where a [UnaNavigationScaffold] puts its destinations.
+enum UnaNavigationLayout {
   /// By form factor: a bottom bar on a phone, the top bar on a desktop.
   auto,
 
-  /// A `BottomNavigationBar`, whatever the form factor.
+  /// A `UnaBottomNavigationBar`, whatever the form factor.
   bottomBar,
 
-  /// A `NavigationBar` in the middle of the app bar, whatever the form
+  /// A `UnaNavigationBar` in the middle of the app bar, whatever the form
   /// factor.
   topBar,
 
   /// A rail down the start edge, under the app bar — an icon over a small
-  /// label, styled by `ThemeData.navigationRailTheme`: a tablet, or a
+  /// label, styled by `UnaThemeData.navigationRailTheme`: a tablet, or a
   /// desktop app whose top bar is needed for other things.
   rail,
 }
 
-/// A [Scaffold] whose navigation adapts to the theme's form factor.
+/// A [UnaScaffold] whose navigation adapts to the theme's form factor.
 ///
-/// On a desktop the [destinations] sit in the middle of the [AppBar], between
-/// [leading], [title] and [actions]. On a phone the app bar shrinks to
+/// On a desktop the [destinations] sit in the middle of the [UnaAppBar],
+/// between [leading], [title] and [actions]. On a phone the app bar shrinks to
 /// [leading] and [mobileActions], and the destinations move to a
-/// [BottomNavigationBar] with [action] in its middle. [layout] overrides the
+/// [UnaBottomNavigationBar] with [action] in its middle. [layout] overrides the
 /// choice, or picks a third: a rail down the start edge
-/// ([NavigationLayout.rail]).
+/// ([UnaNavigationLayout.rail]).
 ///
 /// ```dart
-/// NavigationScaffold(
+/// UnaNavigationScaffold(
 ///   leading: const Logo(),
-///   title: const SearchField(),
+///   title: const UnaSearchField(),
 ///   destinations: destinations,
 ///   selectedIndex: index,
 ///   onDestinationSelected: (i) => setState(() => index = i),
-///   action: NavigationAction(
+///   action: UnaNavigationAction(
 ///     icon: const PhosphorIcon(PhosphorIconsRegular.plus),
 ///     label: 'Create post',
 ///     onPressed: _compose,
@@ -51,9 +51,9 @@ enum NavigationLayout {
 /// ```
 ///
 /// A destination can opt out of a bar with
-/// [NavigationDestination.showInTopBar],
-/// [NavigationDestination.showInBottomBar] and
-/// [NavigationDestination.showInRail] — notifications that live in the top
+/// [UnaNavigationDestination.showInTopBar],
+/// [UnaNavigationDestination.showInBottomBar] and
+/// [UnaNavigationDestination.showInRail] — notifications that live in the top
 /// bar on a desktop but behind an app bar button on a phone, say.
 /// [selectedIndex] and [onDestinationSelected] always use indices into the
 /// full [destinations] list.
@@ -61,17 +61,17 @@ enum NavigationLayout {
 /// The scaffold shows one [body]. To keep each destination's page alive
 /// with its scroll offset and state, make the body a `DestinationStack`.
 ///
-/// It is the app's [Scaffold], so it takes that scaffold's other slots as
+/// It is the app's [UnaScaffold], so it takes that scaffold's other slots as
 /// well — [drawer], [endDrawer], [floatingActionButton], [banner],
 /// [footer], [bottomSheet] — which stay while the pages under it change.
-class NavigationScaffold extends StatelessWidget {
+class UnaNavigationScaffold extends StatelessWidget {
   /// Creates an adaptive navigation scaffold.
-  const NavigationScaffold({
+  const UnaNavigationScaffold({
     required this.destinations,
     required this.selectedIndex,
     required this.body,
     this.onDestinationSelected,
-    this.layout = NavigationLayout.auto,
+    this.layout = UnaNavigationLayout.auto,
     this.leading,
     this.title,
     this.actions = const [],
@@ -87,7 +87,7 @@ class NavigationScaffold extends StatelessWidget {
     this.footer,
     this.bottomSheet,
     this.floatingActionButton,
-    this.floatingActionButtonLocation = FloatingActionButtonLocation.end,
+    this.floatingActionButtonLocation = UnaFloatingActionButtonLocation.end,
     this.drawer,
     this.endDrawer,
     this.onDrawerChanged,
@@ -100,7 +100,7 @@ class NavigationScaffold extends StatelessWidget {
   });
 
   /// Every destination of the app.
-  final List<NavigationDestination> destinations;
+  final List<UnaNavigationDestination> destinations;
 
   /// The index into [destinations] of the selected one.
   final int? selectedIndex;
@@ -111,8 +111,8 @@ class NavigationScaffold extends StatelessWidget {
   /// The page.
   final Widget body;
 
-  /// Where the destinations go. Defaults to [NavigationLayout.auto].
-  final NavigationLayout layout;
+  /// Where the destinations go. Defaults to [UnaNavigationLayout.auto].
+  final UnaNavigationLayout layout;
 
   /// The widget at the start of the app bar, usually a logo.
   final Widget? leading;
@@ -130,7 +130,7 @@ class NavigationScaffold extends StatelessWidget {
 
   /// The primary action: in the middle of the bottom bar, or at the top of
   /// the rail. The top bar has no place for one; put it in [actions].
-  final NavigationAction? action;
+  final UnaNavigationAction? action;
 
   /// Replaces the app bar over a bottom bar, for a screen with its own
   /// header such as a conversation.
@@ -144,7 +144,7 @@ class NavigationScaffold extends StatelessWidget {
   final bool showBottomBar;
 
   /// Wraps the bottom bar the scaffold builds, in the bottom bar layout:
-  /// a `Theme` for a bar that lies on a photograph on some pages (dark
+  /// a `UnaTheme` for a bar that lies on a photograph on some pages (dark
   /// glass and light ink while it does), a `Hero`, a semantics node.
   ///
   /// Return the bar inside the same wrappers whatever the page, so that it
@@ -161,41 +161,41 @@ class NavigationScaffold extends StatelessWidget {
   /// an avatar.
   final Widget? railTrailing;
 
-  /// See [Scaffold.banner].
+  /// See [UnaScaffold.banner].
   final Widget? banner;
 
-  /// See [Scaffold.footer].
+  /// See [UnaScaffold.footer].
   final Widget? footer;
 
-  /// See [Scaffold.bottomSheet].
+  /// See [UnaScaffold.bottomSheet].
   final Widget? bottomSheet;
 
-  /// See [Scaffold.floatingActionButton].
+  /// See [UnaScaffold.floatingActionButton].
   final Widget? floatingActionButton;
 
-  /// See [Scaffold.floatingActionButtonLocation].
-  final FloatingActionButtonLocation floatingActionButtonLocation;
+  /// See [UnaScaffold.floatingActionButtonLocation].
+  final UnaFloatingActionButtonLocation floatingActionButtonLocation;
 
-  /// See [Scaffold.drawer]. A page in a navigator under this scaffold
-  /// finds it with [Scaffold.withDrawerOf], as its bar's menu button does.
+  /// See [UnaScaffold.drawer]. A page in a navigator under this scaffold
+  /// finds it with [UnaScaffold.withDrawerOf], as its bar's menu button does.
   final Widget? drawer;
 
-  /// See [Scaffold.endDrawer].
+  /// See [UnaScaffold.endDrawer].
   final Widget? endDrawer;
 
-  /// See [Scaffold.onDrawerChanged].
+  /// See [UnaScaffold.onDrawerChanged].
   final ValueChanged<bool>? onDrawerChanged;
 
-  /// See [Scaffold.onEndDrawerChanged].
+  /// See [UnaScaffold.onEndDrawerChanged].
   final ValueChanged<bool>? onEndDrawerChanged;
 
-  /// See [Scaffold.drawerEdgeDragEnabled].
+  /// See [UnaScaffold.drawerEdgeDragEnabled].
   final bool drawerEdgeDragEnabled;
 
-  /// See [Scaffold.resizeToAvoidBottomInset].
+  /// See [UnaScaffold.resizeToAvoidBottomInset].
   final bool resizeToAvoidBottomInset;
 
-  /// See [Scaffold.systemOverlayStyle].
+  /// See [UnaScaffold.systemOverlayStyle].
   final SystemUiOverlayStyle? systemOverlayStyle;
 
   /// The page's colour. Defaults to the theme's background.
@@ -203,18 +203,18 @@ class NavigationScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final resolved = switch (layout) {
-      NavigationLayout.auto =>
+      UnaNavigationLayout.auto =>
         theme.formFactor == FormFactor.desktop
-            ? NavigationLayout.topBar
-            : NavigationLayout.bottomBar,
+            ? UnaNavigationLayout.topBar
+            : UnaNavigationLayout.bottomBar,
       final chosen => chosen,
     };
 
     // The destinations a bar lists, as indices into the full list, and
     // which of them is the selected one.
-    (List<int>, int?) shown(bool Function(NavigationDestination) test) {
+    (List<int>, int?) shown(bool Function(UnaNavigationDestination) test) {
       final indices = [
         for (final (index, destination) in destinations.indexed)
           if (test(destination)) index,
@@ -261,11 +261,11 @@ class NavigationScaffold extends StatelessWidget {
 
     // What every layout shares: the slots that are the app's, not a
     // layout's.
-    Scaffold scaffold({
+    UnaScaffold scaffold({
       required Widget body,
       Widget? appBar,
       Widget? bottomNavigationBar,
-    }) => Scaffold(
+    }) => UnaScaffold(
       appBar: appBar,
       bottomNavigationBar: bottomNavigationBar,
       body: body,
@@ -285,14 +285,14 @@ class NavigationScaffold extends StatelessWidget {
     );
 
     switch (resolved) {
-      case NavigationLayout.auto:
-      case NavigationLayout.topBar:
+      case UnaNavigationLayout.auto:
+      case UnaNavigationLayout.topBar:
         final (indices, selected) = shown((d) => d.showInTopBar);
         return scaffold(
-          appBar: AppBar(
+          appBar: UnaAppBar(
             leading: leading,
             title: title,
-            middle: NavigationBar(
+            middle: UnaNavigationBar(
               destinations: [for (final i in indices) destinations[i]],
               selectedIndex: selected,
               onDestinationSelected: selects(indices),
@@ -301,12 +301,12 @@ class NavigationScaffold extends StatelessWidget {
           ),
           body: page(),
         );
-      case NavigationLayout.rail:
+      case UnaNavigationLayout.rail:
         final (indices, selected) = shown(
           (d) => d.showInRail ?? d.showInTopBar,
         );
         return scaffold(
-          appBar: AppBar(leading: leading, title: title, actions: actions),
+          appBar: UnaAppBar(leading: leading, title: title, actions: actions),
           body: page(
             rail: NavigationRail(
               destinations: [for (final i in indices) destinations[i]],
@@ -318,18 +318,21 @@ class NavigationScaffold extends StatelessWidget {
             ),
           ),
         );
-      case NavigationLayout.bottomBar:
+      case UnaNavigationLayout.bottomBar:
         final (indices, selected) = shown((d) => d.showInBottomBar);
         return scaffold(
           appBar: !showMobileAppBar
               ? null
               : mobileAppBar ??
-                    AppBar(leading: leading, actions: mobileActions ?? actions),
+                    UnaAppBar(
+                      leading: leading,
+                      actions: mobileActions ?? actions,
+                    ),
           bottomNavigationBar: !showBottomBar
               ? null
               : Builder(
                   builder: (context) {
-                    final bar = BottomNavigationBar(
+                    final bar = UnaBottomNavigationBar(
                       destinations: [for (final i in indices) destinations[i]],
                       selectedIndex: selected,
                       onDestinationSelected: selects(indices),

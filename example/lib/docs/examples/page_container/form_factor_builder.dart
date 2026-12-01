@@ -17,7 +17,7 @@ class _FormFactorBuilderExampleState extends State<FormFactorBuilderExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final formFactor = chosen ?? theme.formFactor;
     final scheme = theme.colorScheme;
 
@@ -25,8 +25,8 @@ class _FormFactorBuilderExampleState extends State<FormFactorBuilderExample> {
       padding: const EdgeInsets.all(8),
       children: [
         for (final name in const ['Omar Rahimi', 'Mei Tanaka', 'Freya Holm'])
-          ListTile(
-            leading: Avatar('', fallback: Text(name[0])),
+          UnaListTile(
+            leading: UnaAvatar('', fallback: Text(name[0])),
             title: Text(name),
             subtitle: const Text('Sent you a message'),
             onTap: () {},
@@ -40,13 +40,13 @@ class _FormFactorBuilderExampleState extends State<FormFactorBuilderExample> {
       children: [
         SizedBox(
           width: 220,
-          child: Tabs<FormFactor>(
+          child: UnaTabs<FormFactor>(
             value: formFactor,
             expandTabs: true,
             onChanged: (value) => setState(() => chosen = value),
             tabs: const [
-              Tab(value: FormFactor.desktop, child: Text('Desktop')),
-              Tab(value: FormFactor.mobile, child: Text('Phone')),
+              UnaTab(value: FormFactor.desktop, child: Text('Desktop')),
+              UnaTab(value: FormFactor.mobile, child: Text('Phone')),
             ],
           ),
         ),
@@ -54,7 +54,7 @@ class _FormFactorBuilderExampleState extends State<FormFactorBuilderExample> {
           scrollDirection: Axis.horizontal,
           // In an app the form factor comes from `UnaApp`; here the
           // frame's theme is switched by hand.
-          child: Theme(
+          child: UnaTheme(
             data: theme.withFormFactor(formFactor),
             child: Container(
               width: formFactor == FormFactor.desktop ? 620 : 320,
@@ -74,7 +74,7 @@ class _FormFactorBuilderExampleState extends State<FormFactorBuilderExample> {
                 desktop: (context) => Row(
                   children: [
                     SizedBox(width: 260, child: list),
-                    const Divider.vertical(margin: EdgeInsets.zero),
+                    const UnaDivider.vertical(margin: EdgeInsets.zero),
                     Expanded(
                       child: Center(
                         child: Text(

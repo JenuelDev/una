@@ -6,9 +6,9 @@ class TooltipIconExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Text('Additional information'),
-      child: IconButton.ghost(
+      child: UnaIconButton.ghost(
         icon: const PhosphorIcon(PhosphorIconsRegular.info),
         onPressed: () {},
       ),

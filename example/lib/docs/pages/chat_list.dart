@@ -7,7 +7,7 @@ final chatListDoc = ComponentDoc(
   title: 'Chat List',
   description:
       'A conversation as a lazily built list of messages, anchored to the '
-      'newest. `ChatList` is generic over your message type and '
+      'newest. `UnaChatList` is generic over your message type and '
       'controlled by its parent. Give it the messages, oldest first, an '
       '`idOf` and an `itemBuilder`. It animates what is added, removed or '
       'resized, keeps the end in view while the reader is there, and holds '
@@ -22,7 +22,7 @@ final chatListDoc = ComponentDoc(
           '`directionOf` says which side that is. `sameGroup` sets a run '
           'of one sender tighter, and `item.isLastInGroup` tells the '
           'builder which bubble keeps the tail. A reply that starts as a '
-          '`TypingIndicator` and becomes text keeps its id, so it is one '
+          '`UnaTypingIndicator` and becomes text keeps its id, so it is one '
           'bubble changing size, not two messages.',
       minPreviewHeight: 440,
       builder: (_) => const ChatListBasicExample(),
@@ -31,10 +31,10 @@ final chatListDoc = ComponentDoc(
       id: 'chat_list_stream',
       title: 'Following a streamed reply',
       description:
-          'While the reader is within `ChatListTheme.followDistance` of '
+          'While the reader is within `UnaChatListTheme.followDistance` of '
           'the end, the list follows content that grows. Scroll back while '
           'the reply is still being written and the view holds exactly '
-          'where it is. A `ChatListController` reports `atEnd` and '
+          'where it is. A `UnaChatListController` reports `atEnd` and '
           '`unseenCount` and scrolls back with `scrollToEnd`, which is what '
           'the round button does; pass `showJumpToLatest: false` to hide it '
           'or a `jumpToLatestBuilder` for your own. Older messages added at '

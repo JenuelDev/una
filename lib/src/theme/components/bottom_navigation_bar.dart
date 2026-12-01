@@ -5,8 +5,8 @@ import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 
 part 'bottom_navigation_bar.g.theme.dart';
 
-/// Where a `BottomNavigationBar` puts its primary action.
-enum NavigationActionPlacement {
+/// Where a `UnaBottomNavigationBar` puts its primary action.
+enum UnaNavigationActionPlacement {
   /// In the bar, between the two halves of the destinations.
   between,
 
@@ -16,13 +16,13 @@ enum NavigationActionPlacement {
   detached,
 }
 
-/// The theme of `BottomNavigationBar`: every value the widget does not set
+/// The theme of `UnaBottomNavigationBar`: every value the widget does not set
 /// itself.
 @themeGen
 @immutable
-class BottomNavigationBarTheme with _$BottomNavigationBarTheme {
+class UnaBottomNavigationBarTheme with _$UnaBottomNavigationBarTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const BottomNavigationBarTheme({
+  const UnaBottomNavigationBarTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.floating,
@@ -57,8 +57,8 @@ class BottomNavigationBarTheme with _$BottomNavigationBarTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// Whether the bottom bar and `Toolbar` draw with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// Whether the bottom bar and `UnaToolbar` draw with Liquid Glass, over
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
   /// Whether the bar floats as a pill above the page instead of spanning
@@ -67,7 +67,7 @@ class BottomNavigationBarTheme with _$BottomNavigationBarTheme {
 
   /// Where the primary action goes; null puts it between the destinations.
   /// On Liquid Glass it is always detached.
-  final NavigationActionPlacement? actionPlacement;
+  final UnaNavigationActionPlacement? actionPlacement;
 
   /// The width of one destination.
   final double? itemWidth;
@@ -146,19 +146,19 @@ class BottomNavigationBarTheme with _$BottomNavigationBarTheme {
   final double? labeledItemWidth;
 
   /// Linearly interpolates between two themes.
-  static BottomNavigationBarTheme? lerp(
-    BottomNavigationBarTheme? a,
-    BottomNavigationBarTheme? b,
+  static UnaBottomNavigationBarTheme? lerp(
+    UnaBottomNavigationBarTheme? a,
+    UnaBottomNavigationBarTheme? b,
     double t,
-  ) => _$BottomNavigationBarTheme.lerp(a, b, t);
+  ) => _$UnaBottomNavigationBarTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the list by value, then let the
   // generated `==` compare everything else against a copy that shares it.
   @override
   bool operator ==(Object other) =>
-      other is BottomNavigationBarTheme &&
+      other is UnaBottomNavigationBarTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 

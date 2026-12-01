@@ -11,7 +11,7 @@ import 'package:una/src/theme/color_scheme/base.dart';
 /// fills, borders and muted surfaces are translucent washes of the
 /// foreground, so they sit correctly on glass.
 @immutable
-class EmberColorScheme extends ColorScheme {
+class EmberColorScheme extends UnaColorScheme {
   /// Creates a scheme from explicit colours.
   const EmberColorScheme({
     required super.background,

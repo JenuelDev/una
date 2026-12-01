@@ -13,11 +13,11 @@ class _ToggleStyleExampleState extends State<ToggleStyleExample> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Toggle.outline(
+    final scheme = UnaTheme.of(context).colorScheme;
+    return UnaToggle.outline(
       value: pinned,
       // Only what is on changes: off, hovered and focused are the theme's.
-      style: ToggleTheme(
+      style: UnaToggleTheme(
         selectedBackgroundColor: scheme.primary,
         selectedHoverBackgroundColor: scheme.primary.withValues(alpha: .85),
         selectedForegroundColor: scheme.primaryForeground,

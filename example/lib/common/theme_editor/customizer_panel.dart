@@ -9,8 +9,7 @@ import 'package:example/common/theme_editor/editor_config.dart';
 import 'package:example/common/theme_editor/editor_rows.dart';
 import 'package:example/common/theme_editor/fonts.dart';
 import 'package:example/common/theme_editor/picker.dart';
-import 'package:flutter/material.dart'
-    hide Dialog, DialogTheme, Divider, IconButton, Theme, ThemeData, showDialog;
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:una/una.dart';
 
@@ -62,7 +61,7 @@ class ThemeCustomizerPanel extends StatelessWidget {
   ///
   /// Built once. The factory bakes ~54 component themes, and this one never
   /// varies, so rebuilding it per panel build was pure cost.
-  static final _chrome = ThemeData(
+  static final _chrome = UnaThemeData(
     brightness: Brightness.dark,
     colorScheme: const GraphiteColorScheme.dark(),
     radius: const BorderRadius.all(Radius.circular(8)),
@@ -90,7 +89,7 @@ class ThemeCustomizerPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ThemeScope(
+    return UnaThemeScope(
       // The panel has a close button exactly when it covers the viewport,
       // which it only does on a narrow one.
       data: onClose == null ? _chrome : _touchChrome,
@@ -104,7 +103,7 @@ class ThemeCustomizerPanel extends StatelessWidget {
   }
 
   Widget _buildPanel(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final safeArea = MediaQuery.paddingOf(context);
 
     final radius = docked ? dockRadius : BorderRadius.zero;
@@ -134,7 +133,7 @@ class ThemeCustomizerPanel extends StatelessWidget {
                           style: theme.textTheme.large,
                         ),
                       ),
-                      IconButton.ghost(
+                      UnaIconButton.ghost(
                         icon: const PhosphorIcon(PhosphorIconsRegular.x),
                         semanticLabel: 'Close the theme editor',
                         onPressed: onClose,
@@ -150,7 +149,7 @@ class ThemeCustomizerPanel extends StatelessWidget {
                   formFactor: formFactor,
                 ),
               ),
-              const Divider(margin: EdgeInsets.zero),
+              const UnaDivider(margin: EdgeInsets.zero),
               Padding(
                 padding: EdgeInsets.only(
                   bottom: onClose == null ? 0 : safeArea.bottom,
@@ -541,7 +540,7 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final touch = theme.formFactor == FormFactor.mobile;
 
     return Column(
@@ -595,7 +594,7 @@ class _Section extends StatelessWidget {
               children: children,
             ),
           ),
-        const Divider(margin: EdgeInsets.zero),
+        const UnaDivider(margin: EdgeInsets.zero),
       ],
     );
   }
@@ -616,7 +615,7 @@ class _Actions extends StatelessWidget {
         children: [
           SizedBox(
             width: double.infinity,
-            child: Button(
+            child: UnaButton(
               onPressed: () => _copy(context, config),
               leading: const PhosphorIcon(PhosphorIconsRegular.clipboard),
               child: const Text('Copy Theme'),
@@ -626,14 +625,14 @@ class _Actions extends StatelessWidget {
             spacing: 8,
             children: [
               Expanded(
-                child: Button.outline(
+                child: UnaButton.outline(
                   onPressed: () => _showCode(context, config),
                   leading: const PhosphorIcon(PhosphorIconsRegular.code),
                   child: const Text('Code'),
                 ),
               ),
               Expanded(
-                child: Button.outline(
+                child: UnaButton.outline(
                   // All the way back: the Original preset, viewed the default
                   // way.
                   onPressed: () => onChanged(const ThemeEditorConfig()),
@@ -653,9 +652,9 @@ class _Actions extends StatelessWidget {
   Future<void> _copy(BuildContext context, ThemeEditorConfig config) async {
     await Clipboard.setData(ClipboardData(text: config.toAppSnippet()));
     if (!context.mounted) return;
-    Toaster.of(context).show(
-      const Toast(
-        variant: ToastVariant.success,
+    UnaToaster.of(context).show(
+      const UnaToast(
+        variant: UnaToastVariant.success,
         title: Text('Theme copied to clipboard'),
       ),
     );
@@ -663,24 +662,24 @@ class _Actions extends StatelessWidget {
 
   void _showCode(BuildContext context, ThemeEditorConfig config) {
     final snippet = config.toAppSnippet();
-    showDialog<void>(
+    showUnaDialog<void>(
       context: context,
-      builder: (context) => Dialog(
+      builder: (context) => UnaDialog(
         title: const Text('Theme code'),
         description: const Text(
           'The light and dark themes of this configuration. Pass them to '
           'your UnaApp.',
         ),
         semanticLabel: 'Generated theme code',
-        style: const DialogTheme(
+        style: const UnaDialogTheme(
           constraints: BoxConstraints(maxWidth: 720),
         ),
         actions: [
-          Button.outline(
+          UnaButton.outline(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Close'),
           ),
-          Button(
+          UnaButton(
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: snippet));
               if (context.mounted) Navigator.of(context).pop();
@@ -828,7 +827,7 @@ class _LookTileState extends State<_LookTile> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final colors = theme.colorScheme;
     final touch = theme.formFactor == FormFactor.mobile;
     return Semantics(
@@ -904,7 +903,7 @@ class _LookSwatch extends StatelessWidget {
 
 /// The colour the scheme is made from, picked from the palettes' swatches
 /// or by hand. A built-in scheme's own colour gives that scheme; any other
-/// is a seed for `ColorScheme.fromSeed`.
+/// is a seed for `UnaColorScheme.fromSeed`.
 class _ColorRow extends StatelessWidget {
   const _ColorRow({required this.config, required this.onChanged});
 

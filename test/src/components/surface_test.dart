@@ -5,14 +5,14 @@ import 'package:una/una.dart';
 
 void main() {
   testWidgets('a popover surface matches a Popover', (tester) async {
-    final controller = PopoverController(isOpen: true);
+    final controller = UnaPopoverController(isOpen: true);
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       UnaApp(
         home: Column(
           children: [
-            const Surface(child: Text('surface')),
-            Popover(
+            const UnaSurface(child: Text('surface')),
+            UnaPopover(
               controller: controller,
               builder: (_) => const Text('popover'),
               child: const SizedBox(width: 10, height: 10),
@@ -41,7 +41,7 @@ void main() {
     expect(surface.shadows, popover.shadows);
   });
 
-  group('showPopover', () {
+  group('showUnaPopover', () {
     Future<void> open(WidgetTester tester, Rect anchor) async {
       tester.view.physicalSize = const Size(800, 600);
       tester.view.devicePixelRatio = 1;
@@ -49,8 +49,8 @@ void main() {
       await tester.pumpWidget(
         UnaApp(
           home: Builder(
-            builder: (context) => Button(
-              onPressed: () => showPopover<void>(
+            builder: (context) => UnaButton(
+              onPressed: () => showUnaPopover<void>(
                 context: context,
                 anchorRect: anchor,
                 builder: (_) => const SizedBox(
@@ -106,8 +106,8 @@ void main() {
       await tester.pumpWidget(
         UnaApp(
           home: Builder(
-            builder: (context) => Button(
-              onPressed: () => showPopover<void>(
+            builder: (context) => UnaButton(
+              onPressed: () => showUnaPopover<void>(
                 context: context,
                 anchorRect: const Rect.fromLTWH(300, 100, 40, 20),
                 builder: (_) {
@@ -189,9 +189,9 @@ void main() {
         Widget page(BuildContext context) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(width: 200, child: TextField(focusNode: field)),
-            Button(
-              onPressed: () => showPopover<void>(
+            SizedBox(width: 200, child: UnaTextField(focusNode: field)),
+            UnaButton(
+              onPressed: () => showUnaPopover<void>(
                 context: context,
                 anchorRect: const Rect.fromLTWH(300, 400, 40, 20),
                 requestFocus: requestFocus,
@@ -210,10 +210,10 @@ void main() {
             home: Builder(
               builder: (context) => Center(
                 child: dialog
-                    ? Button(
-                        onPressed: () => showDialog<void>(
+                    ? UnaButton(
+                        onPressed: () => showUnaDialog<void>(
                           context: context,
-                          builder: (context) => Dialog(
+                          builder: (context) => UnaDialog(
                             title: const Text('Dialog'),
                             child: page(context),
                           ),
@@ -233,7 +233,9 @@ void main() {
         await tester.pump();
         expect(field.hasPrimaryFocus, isTrue);
         // Not a tap on the button, which would take the focus itself.
-        tester.widget<Button>(find.widgetWithText(Button, 'open')).onPressed!();
+        tester
+            .widget<UnaButton>(find.widgetWithText(UnaButton, 'open'))
+            .onPressed!();
         await tester.pumpAndSettle();
         expect(find.text('content'), findsOneWidget);
       }

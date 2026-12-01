@@ -18,7 +18,7 @@ class _BuildingBlocksFocusableExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
 
     Widget meter(int index) {

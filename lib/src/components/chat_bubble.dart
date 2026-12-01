@@ -3,8 +3,8 @@ import 'package:una/src/i18n/localizations_delegate.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/spring_size.dart';
 
-/// Which side of a conversation a [ChatBubble] belongs to.
-enum ChatBubbleDirection {
+/// Which side of a conversation a [UnaChatBubble] belongs to.
+enum UnaChatBubbleDirection {
   /// A message someone else sent: start-aligned, in the soft incoming fill.
   incoming,
 
@@ -15,8 +15,8 @@ enum ChatBubbleDirection {
 /// One message in a conversation.
 ///
 /// ```dart
-/// ChatBubble(
-///   direction: ChatBubbleDirection.outgoing,
+/// UnaChatBubble(
+///   direction: UnaChatBubbleDirection.outgoing,
 ///   child: const Text('Sending the deck now.'),
 /// )
 /// ```
@@ -27,16 +27,16 @@ enum ChatBubbleDirection {
 /// grows wider than the theme's fraction of the available width, so long
 /// messages wrap and short ones hug their text; it aligns itself to its side.
 ///
-/// When the message in it changes size — an edit, a `TypingIndicator` giving
-/// way to the reply, a `StreamingText` reaching a new line — the bubble
+/// When the message in it changes size — an edit, a `UnaTypingIndicator` giving
+/// way to the reply, a `UnaStreamingText` reaching a new line — the bubble
 /// follows on a spring instead of jumping, its tail corner staying where it
 /// is. Nothing animates on first build or when the window is resized; set
 /// [animateSize] to false to switch it off.
-class ChatBubble extends StatelessWidget {
+class UnaChatBubble extends StatelessWidget {
   /// Creates a chat bubble.
-  const ChatBubble({
+  const UnaChatBubble({
     required this.child,
-    this.direction = ChatBubbleDirection.incoming,
+    this.direction = UnaChatBubbleDirection.incoming,
     this.showTail = true,
     this.color,
     this.foregroundColor,
@@ -51,7 +51,7 @@ class ChatBubble extends StatelessWidget {
   final Widget child;
 
   /// Which side of the conversation the bubble is on.
-  final ChatBubbleDirection direction;
+  final UnaChatBubbleDirection direction;
 
   /// Whether the corner nearest the sender is squared into a tail.
   final bool showTail;
@@ -83,9 +83,9 @@ class ChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bubble = theme.chatBubbleTheme;
-    final outgoing = direction == ChatBubbleDirection.outgoing;
+    final outgoing = direction == UnaChatBubbleDirection.outgoing;
     final round = Radius.circular(bubble.radius ?? 18);
     final tail = showTail ? Radius.circular(bubble.tailRadius ?? 6) : round;
     final radius = BorderRadiusDirectional.only(
@@ -158,11 +158,11 @@ class ChatBubble extends StatelessWidget {
 
 /// Three pulsing dots: someone is typing.
 ///
-/// Put it in an incoming [ChatBubble]. The animation stops while the widget
+/// Put it in an incoming [UnaChatBubble]. The animation stops while the widget
 /// is off screen or animations are disabled.
-class TypingIndicator extends StatefulWidget {
+class UnaTypingIndicator extends StatefulWidget {
   /// Creates a typing indicator.
-  const TypingIndicator({
+  const UnaTypingIndicator({
     this.color,
     this.dotSize = 6,
     this.semanticLabel,
@@ -180,10 +180,10 @@ class TypingIndicator extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<TypingIndicator> createState() => _TypingIndicatorState();
+  State<UnaTypingIndicator> createState() => _TypingIndicatorState();
 }
 
-class _TypingIndicatorState extends State<TypingIndicator>
+class _TypingIndicatorState extends State<UnaTypingIndicator>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -208,7 +208,8 @@ class _TypingIndicatorState extends State<TypingIndicator>
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.color ?? Theme.of(context).colorScheme.mutedForeground;
+    final color =
+        widget.color ?? UnaTheme.of(context).colorScheme.mutedForeground;
     final dot = widget.dotSize;
     return Semantics(
       label: widget.semanticLabel ?? UnaLocalizations.of(context).chat.typing,

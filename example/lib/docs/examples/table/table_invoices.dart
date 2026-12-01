@@ -29,7 +29,7 @@ class TableInvoicesExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final rowHeight = theme.tableTheme.cellHeight ?? 48;
     // Header row + one row per invoice + footer row, so the card hugs the
     // table exactly instead of leaving space below the last row.
@@ -39,8 +39,8 @@ class TableInvoicesExample extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 600),
       child: SizedBox(
         width: double.infinity,
-        child: Card(
-          style: CardTheme(
+        child: UnaCard(
+          style: UnaCardTheme(
             padding: EdgeInsets.zero,
             clipBehavior: Clip.antiAlias,
           ),

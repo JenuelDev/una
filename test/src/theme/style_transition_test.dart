@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide TextField, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -9,7 +9,7 @@ import 'package:una/src/theme/style.dart';
 
 void main() {
   // Switching styles animates every component theme through
-  // `AnimatedTheme`. Mid-flight a boxed field's border lerps towards an
+  // `UnaAnimatedTheme`. Mid-flight a boxed field's border lerps towards an
   // underlined (`sera`) or borderless (`maia`) one: three sides fade out
   // while the bottom crosses to another colour, so the sides momentarily
   // disagree — which `Border.paint` refuses to combine with a border radius.
@@ -20,16 +20,16 @@ void main() {
   ) async {
     Widget app(StyleTokens style) => UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
-      theme: ThemeData(style: style),
+      theme: UnaThemeData(style: style),
       home: const Scaffold(
         body: Column(
           children: [
-            TextField(),
-            OtpField(
+            UnaTextField(),
+            UnaOtpField(
               maxLength: 2,
               children: [
-                OtpFieldGroup(
-                  children: [OtpFieldSlot(), OtpFieldSlot()],
+                UnaOtpFieldGroup(
+                  children: [UnaOtpFieldSlot(), UnaOtpFieldSlot()],
                 ),
               ],
             ),

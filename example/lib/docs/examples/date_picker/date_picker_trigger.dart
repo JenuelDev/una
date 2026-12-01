@@ -24,18 +24,18 @@ class _DatePickerTriggerExampleState extends State<DatePickerTriggerExample> {
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        DatePicker(
+        UnaDatePicker(
           value: date,
           onChanged: (value) => setState(() => date = value),
-          variant: ButtonVariant.secondary,
+          variant: UnaButtonVariant.secondary,
           width: 160,
           formatDate: _short,
-          captionLayout: CalendarCaptionLayout.dropdown,
+          captionLayout: UnaCalendarCaptionLayout.dropdown,
         ),
-        DatePicker(
+        UnaDatePicker(
           value: date,
           onChanged: (value) => setState(() => date = value),
-          triggerBuilder: (context, value, toggle) => Chip(
+          triggerBuilder: (context, value, toggle) => UnaChip(
             leading: const PhosphorIcon(PhosphorIconsRegular.calendarDots),
             label: Text(value == null ? 'Any day' : _short(value)),
             selected: value != null,

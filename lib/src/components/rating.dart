@@ -13,7 +13,7 @@ import 'package:una/src/utils/pop_in.dart';
 /// [onChanged].
 ///
 /// ```dart
-/// Rating(
+/// UnaRating(
 ///   value: _stars,
 ///   onChanged: (value) => setState(() => _stars = value),
 /// )
@@ -24,9 +24,9 @@ import 'package:una/src/utils/pop_in.dart';
 /// stars rates — whole stars, or halves with [allowHalf] — a mouse previews
 /// the rating under it, the arrow keys adjust it, and to assistive
 /// technology it is a slider.
-class Rating extends StatefulWidget {
+class UnaRating extends StatefulWidget {
   /// Creates a rating.
-  const Rating({
+  const UnaRating({
     required this.value,
     this.onChanged,
     this.count = 5,
@@ -75,10 +75,10 @@ class Rating extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<Rating> createState() => _RatingState();
+  State<UnaRating> createState() => _RatingState();
 }
 
-class _RatingState extends State<Rating> {
+class _RatingState extends State<UnaRating> {
   /// The rating under the mouse, shown in place of the value.
   double? _preview;
   bool _focused = false;
@@ -93,7 +93,7 @@ class _RatingState extends State<Rating> {
   double get _step => widget.allowHalf ? .5 : 1;
 
   @override
-  void didUpdateWidget(Rating oldWidget) {
+  void didUpdateWidget(UnaRating oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.count != oldWidget.count) {
       _pops = List.filled(widget.count, 0);
@@ -151,7 +151,7 @@ class _RatingState extends State<Rating> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final mobile = theme.formFactor == FormFactor.mobile;
     final size = widget.size ?? (mobile ? 24 : 20);

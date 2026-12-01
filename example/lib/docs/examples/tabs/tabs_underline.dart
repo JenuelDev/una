@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `Tabs` with the underline bar. The content is as tall as the tab that
+/// `UnaTabs` with the underline bar. The content is as tall as the tab that
 /// is showing; swiped to the next tab, it goes from the one height to the
 /// other.
 class TabsUnderlineExample extends StatefulWidget {
@@ -18,14 +18,14 @@ class _TabsUnderlineExampleState extends State<TabsUnderlineExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Tabs<String>(
-        variant: TabBarVariant.underline,
+      child: UnaTabs<String>(
+        variant: UnaTabBarVariant.underline,
         value: tab,
         onChanged: (value) => setState(() => tab = value),
         tabs: const [
-          Tab(
+          UnaTab(
             value: 'overview',
-            content: Card(
+            content: UnaCard(
               title: Text('Overview'),
               description: Text(
                 'Two releases this month, and the editor left beta.',
@@ -33,9 +33,9 @@ class _TabsUnderlineExampleState extends State<TabsUnderlineExample> {
             ),
             child: Text('Overview'),
           ),
-          Tab(
+          UnaTab(
             value: 'activity',
-            content: Card(
+            content: UnaCard(
               title: Text('Activity'),
               description: Text(
                 'Mei merged the tab bar. Jonas opened four issues. Ada '
@@ -45,9 +45,9 @@ class _TabsUnderlineExampleState extends State<TabsUnderlineExample> {
             ),
             child: Text('Activity'),
           ),
-          Tab(
+          UnaTab(
             value: 'settings',
-            content: Card(
+            content: UnaCard(
               title: Text('Settings'),
               description: Text('Only owners can change these.'),
             ),

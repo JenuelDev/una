@@ -2,12 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/form/field.dart';
 import 'package:una/src/components/slider.dart';
 
-/// A [RangeSlider] that takes part in a `UnaForm`, with a label, a
+/// A [UnaRangeSlider] that takes part in a `UnaForm`, with a label, a
 /// description and validation. Its value is one number per thumb, in
 /// ascending order.
 ///
 /// ```dart
-/// RangeSliderFormField(
+/// UnaRangeSliderFormField(
 ///   id: 'price',
 ///   label: const Text('Price'),
 ///   max: 500,
@@ -18,9 +18,9 @@ import 'package:una/src/components/slider.dart';
 /// ```
 ///
 /// A failed validation moves the focus to the slider's first thumb.
-class RangeSliderFormField extends UnaFormField<List<double>> {
+class UnaRangeSliderFormField extends UnaFormField<List<double>> {
   /// Creates a range slider form field.
-  RangeSliderFormField({
+  UnaRangeSliderFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -59,7 +59,7 @@ class RangeSliderFormField extends UnaFormField<List<double>> {
     bool showDivisionMarks = true,
 
     /// When a thumb's value shows in a bubble above it.
-    SliderValueIndicator valueIndicator = SliderValueIndicator.never,
+    UnaSliderValueIndicator valueIndicator = UnaSliderValueIndicator.never,
 
     /// Turns a value into the text of the bubble.
     String Function(double value)? valueLabel,
@@ -82,7 +82,7 @@ class RangeSliderFormField extends UnaFormField<List<double>> {
              : (values) => onChanged(values ?? initialValue),
          builder: (field) {
            final state = field as _RangeSliderFormFieldState;
-           return RangeSlider(
+           return UnaRangeSlider(
              values: state.value ?? initialValue,
              onChanged: state.didChange,
              enabled: state.enabled,
@@ -101,10 +101,10 @@ class RangeSliderFormField extends UnaFormField<List<double>> {
        );
 
   @override
-  UnaFormFieldState<RangeSliderFormField, List<double>> createState() =>
+  UnaFormFieldState<UnaRangeSliderFormField, List<double>> createState() =>
       _RangeSliderFormFieldState();
 }
 
-/// The state of a [RangeSliderFormField].
+/// The state of a [UnaRangeSliderFormField].
 class _RangeSliderFormFieldState
-    extends UnaFormFieldState<RangeSliderFormField, List<double>> {}
+    extends UnaFormFieldState<UnaRangeSliderFormField, List<double>> {}

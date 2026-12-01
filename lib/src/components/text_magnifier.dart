@@ -15,22 +15,22 @@ import 'package:una/src/utils/shadow.dart';
 /// along the line, stays on screen, and glides — rather than jumps — when
 /// the drag moves to another line.
 ///
-/// `TextField`, `Textarea` and `SelectionArea` use
-/// [TextMagnifier.adaptiveConfiguration] by default, which shows it on iOS
+/// `UnaTextField`, `UnaTextarea` and `UnaSelectionArea` use
+/// [UnaTextMagnifier.adaptiveConfiguration] by default, which shows it on iOS
 /// and Android and nothing on a desktop. Size, magnification and colours
-/// come from `ThemeData.textSelectionTheme`.
+/// come from `UnaThemeData.textSelectionTheme`.
 ///
 /// To switch it off for one field:
 ///
 /// ```dart
-/// TextField(magnifierConfiguration: TextMagnifierConfiguration.disabled)
+/// UnaTextField(magnifierConfiguration: TextMagnifierConfiguration.disabled)
 /// ```
-class TextMagnifier extends StatefulWidget {
+class UnaTextMagnifier extends StatefulWidget {
   /// Creates a magnifier that follows [magnifierInfo], which the text field
   /// updates as the drag moves.
-  const TextMagnifier({required this.magnifierInfo, super.key});
+  const UnaTextMagnifier({required this.magnifierInfo, super.key});
 
-  /// A configuration that shows a [TextMagnifier] where text is edited by
+  /// A configuration that shows a [UnaTextMagnifier] where text is edited by
   /// touch — iOS, Android and Fuchsia — and no magnifier elsewhere.
   static final TextMagnifierConfiguration adaptiveConfiguration =
       TextMagnifierConfiguration(
@@ -39,7 +39,7 @@ class TextMagnifier extends StatefulWidget {
         shouldDisplayHandlesInMagnifier: false,
         magnifierBuilder: (context, controller, magnifierInfo) {
           if (!UnaTextSelectionControls.usesTouchSelection) return null;
-          return TextMagnifier(magnifierInfo: magnifierInfo);
+          return UnaTextMagnifier(magnifierInfo: magnifierInfo);
         },
       );
 
@@ -50,10 +50,10 @@ class TextMagnifier extends StatefulWidget {
   static const _gapAboveLine = 12.0;
 
   @override
-  State<TextMagnifier> createState() => _TextMagnifierState();
+  State<UnaTextMagnifier> createState() => _TextMagnifierState();
 }
 
-class _TextMagnifierState extends State<TextMagnifier> {
+class _TextMagnifierState extends State<UnaTextMagnifier> {
   /// Null until the first placement, which is never animated.
   Offset? _position;
   Offset _focalShift = Offset.zero;
@@ -71,7 +71,7 @@ class _TextMagnifierState extends State<TextMagnifier> {
   }
 
   @override
-  void didUpdateWidget(TextMagnifier oldWidget) {
+  void didUpdateWidget(UnaTextMagnifier oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.magnifierInfo != widget.magnifierInfo) {
       oldWidget.magnifierInfo.removeListener(_place);
@@ -82,7 +82,7 @@ class _TextMagnifierState extends State<TextMagnifier> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final selection = Theme.of(context).textSelectionTheme;
+    final selection = UnaTheme.of(context).textSelectionTheme;
     _size = selection.magnifierSize ?? _size;
     _scale = selection.magnifierScale ?? _scale;
     _place();
@@ -118,7 +118,7 @@ class _TextMagnifierState extends State<TextMagnifier> {
     final natural =
         Offset(
           x - _size.width / 2,
-          info.caretRect.top - TextMagnifier._gapAboveLine - _size.height,
+          info.caretRect.top - UnaTextMagnifier._gapAboveLine - _size.height,
         ) &
         _size;
     final placed = MagnifierController.shiftWithinBounds(
@@ -164,7 +164,7 @@ class _TextMagnifierState extends State<TextMagnifier> {
   Widget build(BuildContext context) {
     final position = _position;
     if (position == null) return const SizedBox.shrink();
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final selection = theme.textSelectionTheme;
     final radius =
         selection.magnifierBorderRadius ??

@@ -5,28 +5,28 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-/// A divider of a [ResizablePanelGroup] is a window splitter: a Tab stop
+/// A divider of a [UnaResizablePanelGroup] is a window splitter: a Tab stop
 /// that the arrow keys move, Home and End take to the ends, Enter collapses
 /// and restores, and assistive technology reads and adjusts.
 void main() {
   Widget group(
-    ResizableController controller, {
+    UnaResizableController controller, {
     Axis axis = Axis.horizontal,
   }) => SizedBox(
     width: 400,
     height: 400,
-    child: ResizablePanelGroup(
+    child: UnaResizablePanelGroup(
       controller: controller,
       axis: axis,
       children: const [
-        ResizablePanel(
+        UnaResizablePanel(
           id: 'a',
           defaultSize: .5,
           minSize: .2,
           maxSize: .8,
           child: Text('a'),
         ),
-        ResizablePanel(id: 'b', defaultSize: .5, child: Text('b')),
+        UnaResizablePanel(id: 'b', defaultSize: .5, child: Text('b')),
       ],
     ),
   );
@@ -40,7 +40,7 @@ void main() {
           find
               .ancestor(
                 of: find.byElementPredicate((e) => e == node.context),
-                matching: find.byType(ResizablePanelGroup),
+                matching: find.byType(UnaResizablePanelGroup),
               )
               .evaluate()
               .isNotEmpty,
@@ -49,13 +49,13 @@ void main() {
     await tester.pump();
   }
 
-  double first(ResizableController controller) => controller.sizes.first;
+  double first(UnaResizableController controller) => controller.sizes.first;
 
   testWidgets('the arrow keys move the divider a step, mirrored in RTL', (
     tester,
   ) async {
     for (final rtl in [false, true]) {
-      final controller = ResizableController();
+      final controller = UnaResizableController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
@@ -88,7 +88,7 @@ void main() {
   });
 
   testWidgets('a column moves with up and down', (tester) async {
-    final controller = ResizableController();
+    final controller = UnaResizableController();
     addTearDown(controller.dispose);
     await pumpUna(
       tester,
@@ -106,7 +106,7 @@ void main() {
   testWidgets('Home and End go to the limits; Enter collapses and restores', (
     tester,
   ) async {
-    final controller = ResizableController();
+    final controller = UnaResizableController();
     addTearDown(controller.dispose);
     await pumpUna(tester, Center(child: group(controller)));
     await focusDivider(tester);
@@ -133,7 +133,7 @@ void main() {
     tester,
   ) async {
     final handle = tester.ensureSemantics();
-    final controller = ResizableController();
+    final controller = UnaResizableController();
     addTearDown(controller.dispose);
     await pumpUna(tester, Center(child: group(controller)));
 
@@ -168,11 +168,11 @@ void main() {
   testWidgets('the divider takes a pointer over at least 24 points', (
     tester,
   ) async {
-    final controller = ResizableController();
+    final controller = UnaResizableController();
     addTearDown(controller.dispose);
     await pumpUna(tester, Center(child: group(controller)));
     final region = find.descendant(
-      of: find.byType(ResizablePanelGroup),
+      of: find.byType(UnaResizablePanelGroup),
       matching: find.byType(GestureDetector),
     );
     expect(tester.getSize(region.first).width, greaterThanOrEqualTo(24));
@@ -187,7 +187,7 @@ void main() {
   });
 
   testWidgets('a collapsed panel has no Tab stops', (tester) async {
-    final controller = ResizableController();
+    final controller = UnaResizableController();
     addTearDown(controller.dispose);
     await pumpUna(
       tester,
@@ -195,15 +195,19 @@ void main() {
         child: SizedBox(
           width: 400,
           height: 400,
-          child: ResizablePanelGroup(
+          child: UnaResizablePanelGroup(
             controller: controller,
             children: [
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 'a',
                 defaultSize: .5,
-                child: Button(onPressed: () {}, child: const Text('In a')),
+                child: UnaButton(onPressed: () {}, child: const Text('In a')),
               ),
-              const ResizablePanel(id: 'b', defaultSize: .5, child: Text('b')),
+              const UnaResizablePanel(
+                id: 'b',
+                defaultSize: .5,
+                child: Text('b'),
+              ),
             ],
           ),
         ),

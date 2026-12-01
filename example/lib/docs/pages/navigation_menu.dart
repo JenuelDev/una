@@ -9,19 +9,19 @@ final navigationMenuDoc = ComponentDoc(
   description:
       "The links of a site or an app's top level, in a row. Some go "
       'somewhere; some open a panel of further links under the row. Put it '
-      "in an `AppBar`'s `middle` or `actions`.",
+      "in a `UnaAppBar`'s `middle` or `actions`.",
   examples: [
     ComponentExample(
       id: 'navigation_menu_basic',
       title: 'Links and panels',
       description:
-          'A `NavigationMenuItem` with a `builder` is a trigger. Its panel '
+          'A `UnaNavigationMenuItem` with a `builder` is a trigger. Its panel '
           'opens when the pointer rests on it, on a press, and with Enter, '
           'Space or the down arrow. There is one panel for the whole row, '
           'and moving to another trigger slides it under that trigger and '
           'resizes it for the new content. An item without a builder is a '
           'link. `selected` marks where the user is, and the mark moves to '
-          'the open trigger while a panel is open. A `NavigationMenuLink` '
+          'the open trigger while a panel is open. A `UnaNavigationMenuLink` '
           'in a panel closes the menu when it is pressed.',
       minPreviewHeight: 380,
       padding: const EdgeInsets.all(24),

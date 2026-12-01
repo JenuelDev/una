@@ -18,8 +18,8 @@ import 'package:una/src/utils/dismiss_shortcut.dart';
 /// Builds the body of a search view for [query].
 ///
 /// Call [close] with a value to dismiss the view and complete the
-/// `showSearch` future with it.
-typedef SearchViewBuilder<T> = Widget Function(
+/// `showUnaSearch` future with it.
+typedef UnaSearchViewBuilder<T> = Widget Function(
   BuildContext context,
   String query,
   ValueChanged<T> close,
@@ -35,7 +35,7 @@ typedef SearchViewBuilder<T> = Widget Function(
 /// scrolling beneath it. Which one follows the theme's form factor.
 ///
 /// ```dart
-/// final person = await showSearch<Person>(
+/// final person = await showUnaSearch<Person>(
 ///   context: context,
 ///   placeholder: const Text('Search people'),
 ///   builder: (context, query, close) {
@@ -43,7 +43,7 @@ typedef SearchViewBuilder<T> = Widget Function(
 ///     return Column(
 ///       children: [
 ///         for (final person in directory.search(query))
-///           ListTile(
+///           UnaListTile(
 ///             title: Text(person.name),
 ///             onTap: () => close(person),
 ///           ),
@@ -62,17 +62,17 @@ typedef SearchViewBuilder<T> = Widget Function(
 /// The arrow keys move from the field into the results and between them,
 /// Tab does too, and Escape clears the query and then closes the view.
 ///
-/// `Command` and `showCommandDialog` remain the choice for a fixed set of
+/// `UnaCommand` and `showUnaCommandDialog` remain the choice for a fixed set of
 /// actions filtered in memory; this is for results looked up per query.
-Future<T?> showSearch<T>({
+Future<T?> showUnaSearch<T>({
   required BuildContext context,
-  required SearchViewBuilder<T> builder,
+  required UnaSearchViewBuilder<T> builder,
   Widget? placeholder,
   String initialQuery = '',
   Duration debounce = const Duration(milliseconds: 200),
   bool useRootNavigator = true,
 }) {
-  final theme = Theme.of(context);
+  final theme = UnaTheme.of(context);
   if (theme.formFactor == FormFactor.mobile) {
     return Navigator.of(context, rootNavigator: useRootNavigator).push<T>(
       UnaPageRoute<T>(
@@ -87,11 +87,11 @@ Future<T?> showSearch<T>({
       ),
     );
   }
-  return showDialog<T>(
+  return showUnaDialog<T>(
     context: context,
     useRootNavigator: useRootNavigator,
     builder: (context) {
-      final commandTheme = Theme.of(context).commandTheme;
+      final commandTheme = UnaTheme.of(context).commandTheme;
       final direction = Directionality.of(context);
       final size = MediaQuery.sizeOf(context);
       // Like the command dialog: the top edge stays put while the results
@@ -99,8 +99,8 @@ Future<T?> showSearch<T>({
       final top = size.height / 5;
       return Padding(
         padding: EdgeInsets.fromLTRB(16, top, 16, 16),
-        child: Dialog(
-          style: DialogTheme(
+        child: UnaDialog(
+          style: UnaDialogTheme(
             alignment: Alignment.topCenter,
             constraints: const BoxConstraints(maxWidth: 560),
             borderRadius: commandTheme.decoration?.border?.borderRadius
@@ -135,7 +135,7 @@ class _SearchView<T> extends StatefulWidget {
     required this.fullScreen,
   });
 
-  final SearchViewBuilder<T> builder;
+  final UnaSearchViewBuilder<T> builder;
   final Widget? placeholder;
   final String initialQuery;
   final Duration debounce;
@@ -216,7 +216,7 @@ class _SearchViewState<T> extends State<_SearchView<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final l = UnaLocalizations.of(context);
     final commandTheme = theme.commandTheme;
 
@@ -238,7 +238,7 @@ class _SearchViewState<T> extends State<_SearchView<T>> {
 
     final Widget view;
     if (widget.fullScreen) {
-      final field = SearchField(
+      final field = UnaSearchField(
         controller: _controller,
         focusNode: _fieldNode,
         autofocus: true,
@@ -250,9 +250,9 @@ class _SearchViewState<T> extends State<_SearchView<T>> {
           _setQuery(text);
         },
       );
-      view = Scaffold(
-        appBar: AppBar(
-          leading: BackButton(
+      view = UnaScaffold(
+        appBar: UnaAppBar(
+          leading: UnaBackButton(
             semanticLabel: l.search.close,
             onPressed: _leave,
           ),
@@ -288,7 +288,7 @@ class _SearchViewState<T> extends State<_SearchView<T>> {
             padding:
                 commandTheme.searchPadding ??
                 const EdgeInsets.fromLTRB(8, 8, 8, 0),
-            child: SearchField(
+            child: UnaSearchField(
               controller: _controller,
               focusNode: _fieldNode,
               autofocus: true,

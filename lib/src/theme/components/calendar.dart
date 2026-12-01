@@ -6,14 +6,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'calendar.g.theme.dart';
 
-/// {@template CalendarTheme}
-/// Theme for the `Calendar` widget.
+/// {@template UnaCalendarTheme}
+/// Theme for the `UnaCalendar` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class CalendarTheme with _$CalendarTheme {
-  /// {@macro CalendarTheme}
-  const CalendarTheme({
+class UnaCalendarTheme with _$UnaCalendarTheme {
+  /// {@macro UnaCalendarTheme}
+  const UnaCalendarTheme({
     bool canMerge = true,
     this.showNavigation,
     this.yearSelectorMinWidth,
@@ -266,19 +266,19 @@ class CalendarTheme with _$CalendarTheme {
   /// ```
   final TextStyle? dayButtonTextStyle;
 
-  /// The variant of the day button, defaults to [ButtonVariant.ghost]
-  final ButtonVariant? dayButtonVariant;
+  /// The variant of the day button, defaults to [UnaButtonVariant.ghost]
+  final UnaButtonVariant? dayButtonVariant;
 
   /// The variant of the selected day button, defaults to
-  /// [ButtonVariant.primary]
-  final ButtonVariant? selectedDayButtonVariant;
+  /// [UnaButtonVariant.primary]
+  final UnaButtonVariant? selectedDayButtonVariant;
 
   /// The variant of the inside range day button, defaults to
-  /// [ButtonVariant.secondary]
-  final ButtonVariant? insideRangeDayButtonVariant;
+  /// [UnaButtonVariant.secondary]
+  final UnaButtonVariant? insideRangeDayButtonVariant;
 
-  /// The variant of the today button, defaults to [ButtonVariant.secondary]
-  final ButtonVariant? todayButtonVariant;
+  /// The variant of the today button, defaults to [UnaButtonVariant.secondary]
+  final UnaButtonVariant? todayButtonVariant;
 
   /// The main axis spacing of the grid, defaults to 8
   final double? gridMainAxisSpacing;
@@ -291,15 +291,15 @@ class CalendarTheme with _$CalendarTheme {
   final TextStyle? dayButtonOutsideMonthTextStyle;
 
   /// The variant of the day buttons outside the month, defaults to
-  /// [ButtonVariant.ghost]
-  final ButtonVariant? dayButtonOutsideMonthVariant;
+  /// [UnaButtonVariant.ghost]
+  final UnaButtonVariant? dayButtonOutsideMonthVariant;
 
   /// The variant of the selected day buttons outside the month, defaults to
-  /// [ButtonVariant.secondary]
-  final ButtonVariant? selectedDayButtonOutsideMonthVariant;
+  /// [UnaButtonVariant.secondary]
+  final UnaButtonVariant? selectedDayButtonOutsideMonthVariant;
 
-  /// The layout of the caption, defaults to [CalendarCaptionLayout.label].
-  final CalendarCaptionLayout? captionLayout;
+  /// The layout of the caption, defaults to [UnaCalendarCaptionLayout.label].
+  final UnaCalendarCaptionLayout? captionLayout;
 
   /// Whether to show the month’s head with the weekday names, defaults to
   /// true.
@@ -345,9 +345,9 @@ class CalendarTheme with _$CalendarTheme {
   final bool? allowDeselection;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static CalendarTheme? lerp(
-    CalendarTheme? a,
-    CalendarTheme? b,
+  static UnaCalendarTheme? lerp(
+    UnaCalendarTheme? a,
+    UnaCalendarTheme? b,
     double t,
-  ) => _$CalendarTheme.lerp(a, b, t);
+  ) => _$UnaCalendarTheme.lerp(a, b, t);
 }

@@ -29,7 +29,7 @@ class _ChipGroupScrollExampleState extends State<ChipGroupScrollExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
-      child: ChipGroup<String>(
+      child: UnaChipGroup<String>(
         semanticLabel: 'Show',
         value: filter,
         onChanged: (value) => setState(() => filter = value!),
@@ -38,7 +38,7 @@ class _ChipGroupScrollExampleState extends State<ChipGroupScrollExample> {
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
         leading: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Chip(
+          child: UnaChip(
             leading: PhosphorIcon(
               newestFirst
                   ? PhosphorIconsRegular.sortDescending
@@ -50,7 +50,7 @@ class _ChipGroupScrollExampleState extends State<ChipGroupScrollExample> {
         ),
         items: [
           for (final MapEntry(key: name, value: icon) in _filters.entries)
-            ChipGroupItem(
+            UnaChipGroupItem(
               value: name,
               label: Text(name),
               leading: PhosphorIcon(icon),

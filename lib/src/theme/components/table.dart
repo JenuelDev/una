@@ -5,14 +5,14 @@ import 'package:two_dimensional_scrollables/two_dimensional_scrollables.dart';
 
 part 'table.g.theme.dart';
 
-/// {@template TableTheme}
+/// {@template UnaTableTheme}
 /// Theme for the `UnaTable` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class TableTheme with _$TableTheme {
-  /// {@macro TableTheme}
-  const TableTheme({
+class UnaTableTheme with _$UnaTableTheme {
+  /// {@macro UnaTableTheme}
+  const UnaTableTheme({
     bool canMerge = true,
     this.diagonalDragBehavior,
     this.dragStartBehavior,
@@ -89,9 +89,9 @@ class TableTheme with _$TableTheme {
   final Color? footerHoverColor;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static TableTheme? lerp(
-    TableTheme? a,
-    TableTheme? b,
+  static UnaTableTheme? lerp(
+    UnaTableTheme? a,
+    UnaTableTheme? b,
     double t,
-  ) => _$TableTheme.lerp(a, b, t);
+  ) => _$UnaTableTheme.lerp(a, b, t);
 }

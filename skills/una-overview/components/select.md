@@ -1,10 +1,10 @@
 # Select
 
-Displays a list of options for the user to pick from, triggered by a button. Give `value` to hold the choice yourself or `initialValue` to let the select keep it; `Select.multiple` holds `values`. The searchable and multiple variants open a bottom sheet on a phone. `SelectFormField` and `SelectMultipleFormField` put a select in a form.
+Displays a list of options for the user to pick from, triggered by a button. Give `value` to hold the choice yourself or `initialValue` to let the select keep it; `UnaSelect.multiple` holds `values`. The searchable and multiple variants open a bottom sheet on a phone. `UnaSelectFormField` and `UnaSelectMultipleFormField` put a select in a form.
 
 ## Default
 
-A `SelectOption` with a `label` needs no child, and the trigger shows that label for the chosen value. `selectedOptionBuilder` builds something else there.
+A `UnaSelectOption` with a `label` needs no child, and the trigger shows that label for the chosen value. `selectedOptionBuilder` builds something else there.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -34,13 +34,13 @@ class _SelectBasicExampleState extends State<SelectBasicExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 180),
-      child: Select<String>(
+      child: UnaSelect<String>(
         placeholder: const Text('Select a fruit'),
         value: fruit,
         onChanged: (value) => setState(() => fruit = value),
         options: [
           for (final MapEntry(:key, :value) in _fruits.entries)
-            SelectOption(value: key, label: value),
+            UnaSelectOption(value: key, label: value),
         ],
       ),
     );
@@ -89,7 +89,7 @@ class _SelectSearchExampleState extends State<SelectSearchExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 180),
-      child: Select<String>.withSearch(
+      child: UnaSelect<String>.withSearch(
         minWidth: 180,
         placeholder: const Text('Select framework...'),
         onSearchChanged: (value) => setState(() => searchValue = value),
@@ -103,7 +103,10 @@ class _SelectSearchExampleState extends State<SelectSearchExample> {
           for (final entry in _dartFrameworks.entries)
             Offstage(
               offstage: !filtered.containsKey(entry.key),
-              child: SelectOption(value: entry.key, child: Text(entry.value)),
+              child: UnaSelectOption(
+                value: entry.key,
+                child: Text(entry.value),
+              ),
             ),
         ],
         selectedOptionBuilder: (context, value) =>
@@ -117,7 +120,7 @@ class _SelectSearchExampleState extends State<SelectSearchExample> {
 
 ## Multiple, in a sheet
 
-`Select.multipleWithSearch` with `values` and `onValuesChanged`. `PickerPresentation.auto`, the default, opens the sheet on a phone and a popover on a desktop; a plain single select stays a popover everywhere.
+`UnaSelect.multipleWithSearch` with `values` and `onValuesChanged`. `PickerPresentation.auto`, the default, opens the sheet on a phone and a popover on a desktop; a plain single select stays a popover everywhere.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -158,7 +161,7 @@ class _SelectMultipleExampleState extends State<SelectMultipleExample> {
     );
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 220, maxWidth: 320),
-      child: Select<String>.multipleWithSearch(
+      child: UnaSelect<String>.multipleWithSearch(
         presentation: PickerPresentation.sheet,
         placeholder: const Text('Skills'),
         searchPlaceholder: const Text('Search skills'),
@@ -167,7 +170,8 @@ class _SelectMultipleExampleState extends State<SelectMultipleExample> {
         onSearchChanged: (value) => setState(() => query = value),
         allowDeselection: true,
         options: [
-          for (final skill in shown) SelectOption(value: skill, label: skill),
+          for (final skill in shown)
+            UnaSelectOption(value: skill, label: skill),
         ],
       ),
     );

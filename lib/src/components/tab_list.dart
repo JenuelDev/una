@@ -25,7 +25,7 @@ import 'package:una/src/utils/shadow.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
 
 /// How a list of tabs is drawn.
-enum TabBarVariant {
+enum UnaTabBarVariant {
   /// Text tabs on the page with a line under the selected one, and a
   /// hairline under the whole row: the sections of a page.
   underline,
@@ -67,8 +67,8 @@ class TabListItem {
   final String? semanticLabel;
 }
 
-/// The one list of mutually exclusive choices behind `TabBar`, `Tabs` and
-/// `SegmentedControl`: the row, its travelling selection indicator, the
+/// The one list of mutually exclusive choices behind `UnaTabBar`, `UnaTabs` and
+/// `UnaSegmentedControl`: the row, its travelling selection indicator, the
 /// keyboard, and what a screen reader is told.
 ///
 /// Internal. It knows indices, not values, and holds no selection of its
@@ -102,7 +102,7 @@ class TabList extends StatefulWidget {
   final ValueChanged<int>? onSelected;
 
   /// The look.
-  final TabBarVariant variant;
+  final UnaTabBarVariant variant;
 
   /// Whether the entries share the width there is.
   final bool expand;
@@ -302,10 +302,10 @@ class _TabListState extends State<TabList> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     var list = switch (widget.variant) {
-      TabBarVariant.segmented => _buildSegmented(context, theme),
-      TabBarVariant.underline => _buildUnderline(context, theme),
+      UnaTabBarVariant.segmented => _buildSegmented(context, theme),
+      UnaTabBarVariant.underline => _buildUnderline(context, theme),
     };
     list = Focus(
       canRequestFocus: false,
@@ -382,7 +382,7 @@ class _TabListState extends State<TabList> {
   Widget _withTooltip(TabListItem item, Widget child) {
     final tooltip = item.tooltip;
     if (tooltip == null) return child;
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => Text(tooltip),
       semanticMessage: tooltip,
       child: child,
@@ -395,7 +395,7 @@ class _TabListState extends State<TabList> {
   // The segmented look: a filled strip and a raised pill.
   // -----------------------------------------------------------------------
 
-  Widget _buildSegmented(BuildContext context, ThemeData theme) {
+  Widget _buildSegmented(BuildContext context, UnaThemeData theme) {
     final tabsTheme = theme.tabsTheme;
     final padding = tabsTheme.padding ?? EdgeInsets.zero;
     final decoration = UnaDecoration(
@@ -468,7 +468,7 @@ class _TabListState extends State<TabList> {
 
   Widget _segment(
     BuildContext context,
-    ThemeData theme,
+    UnaThemeData theme,
     int index, {
     required bool selected,
   }) {
@@ -593,11 +593,11 @@ class _TabListState extends State<TabList> {
       child: _describeItem(
         index,
         selected: selected,
-        button: Button.secondary(
+        button: UnaButton.secondary(
           leading: item.leading,
           trailing: item.trailing,
           focusNode: _nodes[index],
-          style: ButtonTheme(
+          style: UnaButtonTheme(
             height: small?.height ?? tabsTheme.tabHeight ?? 32,
             textStyle: small?.textStyle,
             width: tabsTheme.tabWidth ?? (expand ? double.infinity : null),
@@ -639,7 +639,7 @@ class _TabListState extends State<TabList> {
   // The underline look: text tabs and a travelling line.
   // -----------------------------------------------------------------------
 
-  Widget _buildUnderline(BuildContext context, ThemeData theme) {
+  Widget _buildUnderline(BuildContext context, UnaThemeData theme) {
     final scheme = theme.colorScheme;
     final expand = widget.expand && !widget.scrollable;
     final selected = _selected;
@@ -689,7 +689,7 @@ class _TabListState extends State<TabList> {
 
   Widget _underlined(
     BuildContext context,
-    ThemeData theme,
+    UnaThemeData theme,
     int index, {
     required bool selected,
   }) {

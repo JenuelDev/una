@@ -9,12 +9,12 @@ part of 'floating_action_button.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$FloatingActionButtonTheme {
+mixin _$UnaFloatingActionButtonTheme {
   bool get canMerge => true;
 
-  static FloatingActionButtonTheme? lerp(
-    FloatingActionButtonTheme? a,
-    FloatingActionButtonTheme? b,
+  static UnaFloatingActionButtonTheme? lerp(
+    UnaFloatingActionButtonTheme? a,
+    UnaFloatingActionButtonTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$FloatingActionButtonTheme {
       return t == 0.0 ? a : null;
     }
 
-    return FloatingActionButtonTheme(
+    return UnaFloatingActionButtonTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       size: lerpDouble$(a.size, b.size, t),
       sizeSm: lerpDouble$(a.sizeSm, b.sizeSm, t),
@@ -62,7 +62,7 @@ mixin _$FloatingActionButtonTheme {
     );
   }
 
-  FloatingActionButtonTheme copyWith({
+  UnaFloatingActionButtonTheme copyWith({
     LiquidGlassMode? liquidGlass,
     double? size,
     double? sizeSm,
@@ -81,9 +81,9 @@ mixin _$FloatingActionButtonTheme {
     List<BoxShadow>? shadows,
     TextStyle? labelStyle,
   }) {
-    final _this = (this as FloatingActionButtonTheme);
+    final _this = (this as UnaFloatingActionButtonTheme);
 
-    return FloatingActionButtonTheme(
+    return UnaFloatingActionButtonTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       size: size ?? _this.size,
       sizeSm: sizeSm ?? _this.sizeSm,
@@ -106,8 +106,8 @@ mixin _$FloatingActionButtonTheme {
     );
   }
 
-  FloatingActionButtonTheme merge(FloatingActionButtonTheme? other) {
-    final _this = (this as FloatingActionButtonTheme);
+  UnaFloatingActionButtonTheme merge(UnaFloatingActionButtonTheme? other) {
+    final _this = (this as UnaFloatingActionButtonTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -148,8 +148,8 @@ mixin _$FloatingActionButtonTheme {
       return false;
     }
 
-    final _this = (this as FloatingActionButtonTheme);
-    final _other = (other as FloatingActionButtonTheme);
+    final _this = (this as UnaFloatingActionButtonTheme);
+    final _other = (other as UnaFloatingActionButtonTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.size == _this.size &&
@@ -172,7 +172,7 @@ mixin _$FloatingActionButtonTheme {
 
   @override
   int get hashCode {
-    final _this = (this as FloatingActionButtonTheme);
+    final _this = (this as UnaFloatingActionButtonTheme);
 
     return Object.hash(
       runtimeType,

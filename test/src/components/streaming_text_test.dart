@@ -9,7 +9,7 @@ import '../../una_harness.dart';
 
 const _frame = Duration(milliseconds: 16);
 
-/// The paragraph a [StreamingText] paints through while it is revealing.
+/// The paragraph a [UnaStreamingText] paints through while it is revealing.
 final _paragraph = find.byWidgetPredicate(
   (widget) => '${widget.runtimeType}' == '_StreamingParagraph',
 );
@@ -44,7 +44,7 @@ Set<int> _boundaries(String text) {
   return ends;
 }
 
-/// A [StreamingText] over a string the test replaces.
+/// A [UnaStreamingText] over a string the test replaces.
 class _Host extends StatefulWidget {
   const _Host({
     this.text = '',
@@ -82,7 +82,7 @@ class _HostState extends State<_Host> {
         width: widget.width,
         child: Align(
           alignment: AlignmentDirectional.topStart,
-          child: StreamingText(
+          child: UnaStreamingText(
             text,
             streaming: streaming,
             placeholder: widget.placeholder,
@@ -97,29 +97,30 @@ class _HostState extends State<_Host> {
 _HostState _host(WidgetTester tester) =>
     tester.state<_HostState>(find.byType(_Host));
 
-Size _size(WidgetTester tester) => tester.getSize(find.byType(StreamingText));
+Size _size(WidgetTester tester) =>
+    tester.getSize(find.byType(UnaStreamingText));
 
 void main() {
-  group('StreamingTextTheme', () {
+  group('UnaStreamingTextTheme', () {
     test('is fed by the variant and compares by value', () {
-      final theme = ThemeData().streamingTextTheme;
+      final theme = UnaThemeData().streamingTextTheme;
       expect(theme.revealRate, 90);
       expect(theme.catchUpDuration, const Duration(milliseconds: 280));
       expect(theme.showCaret, isTrue);
       // The motion knobs are left to be resolved from `Motion.of`.
       expect(theme.fadeDuration, isNull);
       expect(theme.rise, isNull);
-      expect(ThemeData().streamingTextTheme, theme);
+      expect(UnaThemeData().streamingTextTheme, theme);
       expect(
-        ThemeData(
-          streamingTextTheme: const StreamingTextTheme(revealRate: 40),
+        UnaThemeData(
+          streamingTextTheme: const UnaStreamingTextTheme(revealRate: 40),
         ).streamingTextTheme.revealRate,
         40,
       );
     });
   });
 
-  group('StreamingText', () {
+  group('UnaStreamingText', () {
     testWidgets('text that is there when it is built is not revealed', (
       tester,
     ) async {
@@ -320,7 +321,7 @@ void main() {
         tester,
         const Align(
           alignment: Alignment.topLeft,
-          child: StreamingText('Waiting', streaming: true, showCaret: false),
+          child: UnaStreamingText('Waiting', streaming: true, showCaret: false),
         ),
       );
       expect(_state(tester).caret, 0);
@@ -444,11 +445,11 @@ void main() {
           textDirection: direction,
         );
         expect(_paragraph, findsOneWidget);
-        final streaming = tester.getRect(find.byType(StreamingText));
+        final streaming = tester.getRect(find.byType(UnaStreamingText));
         _host(tester).update(streaming: false);
         await tester.pumpAndSettle();
         expect(_paragraph, findsNothing);
-        expect(tester.getRect(find.byType(StreamingText)), streaming);
+        expect(tester.getRect(find.byType(UnaStreamingText)), streaming);
         expect(tester.getRect(find.text(text)), streaming);
       }
     });
@@ -464,7 +465,7 @@ void main() {
             style: TextStyle(fontSize: 10, height: 1),
             child: Align(
               alignment: Alignment.topLeft,
-              child: StreamingText('abcd', streaming: true),
+              child: UnaStreamingText('abcd', streaming: true),
             ),
           ),
         ),
@@ -485,7 +486,7 @@ void main() {
       var lastWidth = 0.0;
       for (var i = 0; i < 60; i++) {
         await tester.pump(_frame);
-        final rect = tester.getRect(find.byType(StreamingText));
+        final rect = tester.getRect(find.byType(UnaStreamingText));
         // Pinned to the start edge of its parent, which is the right.
         expect(rect.right, 1280);
         expect(rect.width, greaterThanOrEqualTo(lastWidth));
@@ -552,11 +553,11 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        const _Host(placeholder: TypingIndicator()),
+        const _Host(placeholder: UnaTypingIndicator()),
       );
-      expect(find.byType(TypingIndicator), findsOneWidget);
+      expect(find.byType(UnaTypingIndicator), findsOneWidget);
       expect(_paragraph, findsNothing);
-      final indicator = tester.state(find.byType(TypingIndicator));
+      final indicator = tester.state(find.byType(UnaTypingIndicator));
 
       _host(tester).update(text: 'Here it is');
       await tester.pump();
@@ -565,11 +566,11 @@ void main() {
       // Both for a moment: the dots fade out over the first characters,
       // and they are the same dots, not new ones.
       expect(_paragraph, findsOneWidget);
-      expect(find.byType(TypingIndicator), findsOneWidget);
-      expect(tester.state(find.byType(TypingIndicator)), same(indicator));
+      expect(find.byType(UnaTypingIndicator), findsOneWidget);
+      expect(tester.state(find.byType(UnaTypingIndicator)), same(indicator));
       final opacity = tester.widget<Opacity>(
         find.ancestor(
-          of: find.byType(TypingIndicator),
+          of: find.byType(UnaTypingIndicator),
           matching: find.byType(Opacity),
         ),
       );
@@ -578,13 +579,13 @@ void main() {
       for (var i = 0; i < 20; i++) {
         await tester.pump(_frame);
       }
-      expect(find.byType(TypingIndicator), findsNothing);
+      expect(find.byType(UnaTypingIndicator), findsNothing);
       _host(tester).update(streaming: false);
       await tester.pumpAndSettle();
       expect(find.text('Here it is'), findsOneWidget);
     });
 
-    testWidgets('the spans of StreamingText.rich are revealed as text is', (
+    testWidgets('the spans of UnaStreamingText.rich are revealed as text is', (
       tester,
     ) async {
       InlineSpan span(String tail) => TextSpan(
@@ -606,7 +607,7 @@ void main() {
           child: StatefulBuilder(
             builder: (context, setState) {
               rebuild = setState;
-              return StreamingText.rich(span(tail), streaming: streaming);
+              return UnaStreamingText.rich(span(tail), streaming: streaming);
             },
           ),
         ),
@@ -656,7 +657,7 @@ void main() {
       await pumpUna(
         tester,
         const _Host(),
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
       );
       _host(tester).update(text: 'Instantly');
       await tester.pump();
@@ -670,7 +671,7 @@ void main() {
     });
   });
 
-  group('StreamingText.stream', () {
+  group('UnaStreamingText.stream', () {
     testWidgets('adds each chunk, skips empty ones and finishes on done', (
       tester,
     ) async {
@@ -680,7 +681,7 @@ void main() {
         tester,
         Align(
           alignment: Alignment.topLeft,
-          child: StreamingText.stream(
+          child: UnaStreamingText.stream(
             chunks.stream,
             onRevealed: () => revealed++,
           ),
@@ -715,7 +716,7 @@ void main() {
         tester,
         Align(
           alignment: Alignment.topLeft,
-          child: StreamingText.stream(
+          child: UnaStreamingText.stream(
             chunks.stream,
             onError: (error, _) => reported = error,
           ),
@@ -738,7 +739,7 @@ void main() {
       final chunks = StreamController<String>(
         onCancel: () => cancelled = true,
       );
-      await pumpUna(tester, StreamingText.stream(chunks.stream));
+      await pumpUna(tester, UnaStreamingText.stream(chunks.stream));
       expect(chunks.hasListener, isTrue);
       await tester.pumpWidget(const SizedBox());
       expect(cancelled, isTrue);
@@ -757,7 +758,7 @@ void main() {
           child: StatefulBuilder(
             builder: (context, setState) {
               rebuild = setState;
-              return StreamingText.stream(stream);
+              return UnaStreamingText.stream(stream);
             },
           ),
         ),
@@ -775,9 +776,9 @@ void main() {
     });
   });
 
-  group('StreamingTextController', () {
+  group('UnaStreamingTextController', () {
     test('appends, completes, and reports through its listeners', () {
-      final controller = StreamingTextController();
+      final controller = UnaStreamingTextController();
       addTearDown(controller.dispose);
       var notified = 0;
       controller.addListener(() => notified++);
@@ -800,7 +801,7 @@ void main() {
     });
 
     test('addStream follows a stream and never throws', () async {
-      final controller = StreamingTextController();
+      final controller = UnaStreamingTextController();
       addTearDown(controller.dispose);
       await controller.addStream(Stream.fromIterable(['a', 'b', 'c']));
       expect(controller.text, 'abc');
@@ -822,7 +823,7 @@ void main() {
     });
 
     test('stop cancels the stream and leaves the text complete', () async {
-      final controller = StreamingTextController();
+      final controller = UnaStreamingTextController();
       addTearDown(controller.dispose);
       final chunks = StreamController<String>();
       final finished = controller.addStream(chunks.stream);
@@ -842,13 +843,13 @@ void main() {
     testWidgets('a widget follows it, and stopping settles cleanly', (
       tester,
     ) async {
-      final controller = StreamingTextController();
+      final controller = UnaStreamingTextController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
         Align(
           alignment: Alignment.topLeft,
-          child: StreamingText.controller(controller),
+          child: UnaStreamingText.controller(controller),
         ),
       );
       controller.append('A long answer that is cut ');
@@ -868,11 +869,12 @@ void main() {
     testWidgets('keeps the text when its widget is rebuilt from nothing', (
       tester,
     ) async {
-      final controller = StreamingTextController(text: 'Kept')..append(' on');
+      final controller = UnaStreamingTextController(text: 'Kept')
+        ..append(' on');
       addTearDown(controller.dispose);
-      await pumpUna(tester, StreamingText.controller(controller));
+      await pumpUna(tester, UnaStreamingText.controller(controller));
       await tester.pumpWidget(const SizedBox());
-      await pumpUna(tester, StreamingText.controller(controller));
+      await pumpUna(tester, UnaStreamingText.controller(controller));
       // Built with it: shown, not revealed again.
       expect(_state(tester).revealed, 7);
     });

@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/data.dart';
 
-/// How large a field-like control is drawn: a `NumberField`, a `Select`, a
-/// `SegmentedControl`.
+/// How large a field-like control is drawn: a `UnaNumberField`, a `UnaSelect`,
+/// a `UnaSegmentedControl`.
 ///
 /// [regular] is the theme's own size, the height of a text field. [sm] is
 /// a step smaller — a small button's height and padding, its text a size
@@ -29,7 +29,7 @@ class ControlMetrics {
 
   /// The metrics of [size] in [theme]; null for [ControlSize.regular],
   /// where a control keeps its own.
-  static ControlMetrics? of(ThemeData theme, ControlSize size) {
+  static ControlMetrics? of(UnaThemeData theme, ControlSize size) {
     if (size == ControlSize.regular) return null;
     final sm = theme.buttonSizesTheme.sm;
     final padding = sm?.padding.horizontal ?? 24;

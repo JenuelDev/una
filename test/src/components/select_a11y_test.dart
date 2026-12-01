@@ -11,12 +11,12 @@ import '../../una_harness.dart';
 const _fruit = ['Apple', 'Banana', 'Blueberry', 'Cherry', 'Grape'];
 
 List<Widget> _options() => [
-  for (final fruit in _fruit) SelectOption(value: fruit, label: fruit),
+  for (final fruit in _fruit) UnaSelectOption(value: fruit, label: fruit),
 ];
 
 /// The option that has the primary focus, by its label.
 String? _focusedOption() => FocusManager.instance.primaryFocus?.context
-    ?.findAncestorWidgetOfExactType<SelectOption<String>>()
+    ?.findAncestorWidgetOfExactType<UnaSelectOption<String>>()
     ?.label;
 
 Future<void> _rest(WidgetTester tester) async {
@@ -53,7 +53,7 @@ class _HostState extends State<_Host> {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: Select<String>(
+    child: UnaSelect<String>(
       value: value,
       focusNode: trigger,
       placeholder: const Text('Fruit'),
@@ -70,7 +70,7 @@ void main() {
   SemanticsData triggerData(WidgetTester tester) => tester
       .getSemantics(
         find.descendant(
-          of: find.byType(Select<String>),
+          of: find.byType(UnaSelect<String>),
           matching: find.byType(Focusable),
         ),
       )
@@ -88,7 +88,7 @@ void main() {
       expect(data.flagsCollection.isExpanded, Tristate.isFalse);
       expect(data.flagsCollection.isEnabled, Tristate.isTrue);
 
-      await tester.tap(find.byType(Select<String>));
+      await tester.tap(find.byType(UnaSelect<String>));
       await _rest(tester);
       data = triggerData(tester);
       expect(data.flagsCollection.isExpanded, Tristate.isTrue);
@@ -121,10 +121,10 @@ void main() {
     ) async {
       final handle = tester.ensureSemantics();
       await pumpUna(tester, const _Host(initial: 'Banana'));
-      await tester.tap(find.byType(Select<String>));
+      await tester.tap(find.byType(UnaSelect<String>));
       await _rest(tester);
       SemanticsData option(String label) => tester
-          .getSemantics(find.widgetWithText(SelectOption<String>, label))
+          .getSemantics(find.widgetWithText(UnaSelectOption<String>, label))
           .getSemanticsData();
       final banana = option('Banana');
       expect(banana.label, 'Banana');
@@ -142,7 +142,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: Select<String>.multiple(
+          child: UnaSelect<String>.multiple(
             initialValues: const {'Apple'},
             placeholder: const Text('Fruit'),
             options: _options(),
@@ -150,10 +150,10 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byType(Select<String>));
+      await tester.tap(find.byType(UnaSelect<String>));
       await _rest(tester);
       final apple = tester
-          .getSemantics(find.widgetWithText(SelectOption<String>, 'Apple'))
+          .getSemantics(find.widgetWithText(UnaSelectOption<String>, 'Apple'))
           .getSemanticsData();
       expect(apple.flagsCollection.isSelected, Tristate.isTrue);
       expect(apple.flagsCollection.isInMutuallyExclusiveGroup, isFalse);

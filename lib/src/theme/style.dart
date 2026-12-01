@@ -13,7 +13,7 @@ import 'package:una/src/theme/themes/shadows.dart';
 /// `--input` wash in dark, `maia` uses the wash in both modes, `luma` fills
 /// controls with `--input` at 90%, and `sera` leaves everything transparent.
 /// Each value names the utility it was read from.
-enum SurfaceFill {
+enum UnaSurfaceFill {
   /// No fill at all, `bg-transparent`.
   none,
 
@@ -116,10 +116,10 @@ class StyleTokens {
     this.dialogShadow = Shadows.none,
     this.sheetShadow = Shadows.lg,
     // Buttons and toggles.
-    this.outlineButtonFill = SurfaceFill.background,
-    this.outlineButtonFillDark = SurfaceFill.input30,
-    this.outlineButtonHoverFill = SurfaceFill.muted,
-    this.outlineButtonHoverFillDark = SurfaceFill.input50,
+    this.outlineButtonFill = UnaSurfaceFill.background,
+    this.outlineButtonFillDark = UnaSurfaceFill.input30,
+    this.outlineButtonHoverFill = UnaSurfaceFill.muted,
+    this.outlineButtonHoverFillDark = UnaSurfaceFill.input50,
     this.outlineButtonDarkInputBorder = true,
     this.linkUnderline = false,
     this.flatBadges = false,
@@ -149,8 +149,8 @@ class StyleTokens {
     this.textareaPaddingX = 10,
     this.textareaPaddingY = 10,
     this.underlinedFields = false,
-    this.fieldFill = SurfaceFill.none,
-    this.fieldFillDark = SurfaceFill.input30,
+    this.fieldFill = UnaSurfaceFill.none,
+    this.fieldFillDark = UnaSurfaceFill.input30,
     this.fieldBorderless = false,
     // Select and menus.
     this.selectPaddingX = 10,
@@ -169,8 +169,8 @@ class StyleTokens {
     this.commandPadding = 4,
     this.commandGroupPadding = 4,
     this.commandSearchHeight = 32,
-    this.commandSearchFill = SurfaceFill.input30,
-    this.commandSearchFillDark = SurfaceFill.input30,
+    this.commandSearchFill = UnaSurfaceFill.input30,
+    this.commandSearchFillDark = UnaSurfaceFill.input30,
     this.commandSearchBorderOpacity = .3,
     this.commandSearchUnderline = false,
     // Sidebar.
@@ -180,8 +180,8 @@ class StyleTokens {
     this.sidebarItemPaddingX = 8,
     this.sidebarSubItemPaddingX = 8,
     // Selection controls.
-    this.controlFill = SurfaceFill.none,
-    this.controlFillDark = SurfaceFill.input30,
+    this.controlFill = UnaSurfaceFill.none,
+    this.controlFillDark = UnaSurfaceFill.input30,
     this.controlBorderless = false,
     this.radioCheckedOutline = false,
     this.checkboxSize = 16,
@@ -191,7 +191,7 @@ class StyleTokens {
     this.switchThumbSize = 16,
     this.sliderTrackHeight = 6,
     this.sliderThumbSize = 16,
-    this.sliderTrackFill = SurfaceFill.muted,
+    this.sliderTrackFill = UnaSurfaceFill.muted,
     this.sliderThumbFilled = false,
     // Surfaces.
     this.cardPadding = 24,
@@ -295,17 +295,17 @@ class StyleTokens {
     this.subtitle,
     this.small,
     this.concentricTabs = false,
-    this.secondaryButtonFill = SurfaceFill.secondary,
-    this.secondaryBadgeFill = SurfaceFill.secondary,
+    this.secondaryButtonFill = UnaSurfaceFill.secondary,
+    this.secondaryBadgeFill = UnaSurfaceFill.secondary,
     this.secondaryBadgeSubtle = false,
-    this.progressTrackFill = SurfaceFill.muted,
+    this.progressTrackFill = UnaSurfaceFill.muted,
     this.progressTinted = false,
     this.dividerMargin = 16,
     this.timelineLineGap = 6,
     this.iconOpticalSize = 24,
     this.iconOpticalStrength = .5,
-    this.tabsListFill = SurfaceFill.muted,
-    this.tabSelectedFill = SurfaceFill.background,
+    this.tabsListFill = UnaSurfaceFill.muted,
+    this.tabSelectedFill = UnaSurfaceFill.background,
     this.tabUnselectedMuted = false,
     this.tabsGap = 0,
     this.motion = Motion.calm,
@@ -441,19 +441,19 @@ class StyleTokens {
   ///
   /// `vega` uses the page background, `maia` an `input/30` wash, `sera`
   /// nothing at all.
-  final SurfaceFill outlineButtonFill;
+  final UnaSurfaceFill outlineButtonFill;
 
   /// What an outline button paints behind itself in dark mode,
   /// shadcn's `dark:bg-input/30`.
-  final SurfaceFill outlineButtonFillDark;
+  final UnaSurfaceFill outlineButtonFillDark;
 
   /// The hover fill of an outline or ghost-adjacent button in light mode,
   /// shadcn's `hover:bg-muted`.
-  final SurfaceFill outlineButtonHoverFill;
+  final UnaSurfaceFill outlineButtonHoverFill;
 
   /// The hover fill of an outline button in dark mode,
   /// shadcn's `dark:hover:bg-input/50`.
-  final SurfaceFill outlineButtonHoverFillDark;
+  final UnaSurfaceFill outlineButtonHoverFillDark;
 
   /// Whether an outline button's dark-mode border uses `--input` rather than
   /// `--border` (`dark:border-input`). True in `vega`, `nova` and `lyra`;
@@ -570,10 +570,10 @@ class StyleTokens {
   /// What a text field, textarea or select trigger paints behind itself in
   /// light mode. `bg-transparent` in most styles; `maia` uses `input/30`,
   /// `mira` `input/20`, `luma` and `rhea` `input/50`.
-  final SurfaceFill fieldFill;
+  final UnaSurfaceFill fieldFill;
 
   /// The field fill in dark mode, shadcn's `dark:bg-input/30`.
-  final SurfaceFill fieldFillDark;
+  final UnaSurfaceFill fieldFillDark;
 
   /// Whether fields drop their `--input` outline (`border-transparent`),
   /// relying on [fieldFill] instead. `luma` and `rhea` do this.
@@ -641,11 +641,11 @@ class StyleTokens {
   final double commandSearchHeight;
 
   /// The wash behind the search box, `bg-input/30` in most styles.
-  final SurfaceFill commandSearchFill;
+  final UnaSurfaceFill commandSearchFill;
 
   /// The dark-mode wash behind the search box, where it differs
   /// (`mira` is `bg-input/20 dark:bg-input/30`).
-  final SurfaceFill commandSearchFillDark;
+  final UnaSurfaceFill commandSearchFillDark;
 
   /// Opacity of the search box's `--input` outline, `border-input/30`.
   /// Zero in the borderless styles.
@@ -681,11 +681,11 @@ class StyleTokens {
   ///
   /// Transparent in most styles; `luma` and `rhea` fill their controls with
   /// `bg-input/90` instead of outlining them.
-  final SurfaceFill controlFill;
+  final UnaSurfaceFill controlFill;
 
   /// The fill of an unchecked checkbox or radio in dark mode,
   /// shadcn's `dark:bg-input/30`.
-  final SurfaceFill controlFillDark;
+  final UnaSurfaceFill controlFillDark;
 
   /// Whether checkboxes and radios draw no outline (`border-transparent`),
   /// relying on [controlFill] instead. `luma` and `rhea` do this.
@@ -719,7 +719,7 @@ class StyleTokens {
 
   /// The slider's inactive track, `bg-muted` (`input/90` in `luma` and
   /// `rhea`, `input/50` in `sera`).
-  final SurfaceFill sliderTrackFill;
+  final UnaSurfaceFill sliderTrackFill;
 
   /// Whether the slider thumb is a solid primary dot rather than a white
   /// bordered one. `sera` does this.
@@ -740,7 +740,7 @@ class StyleTokens {
   /// actions.
   ///
   /// shadcn splits this in two: `gap-6` between a dialog's sections and
-  /// `gap-2` inside its header. `Dialog` stacks all four children
+  /// `gap-2` inside its header. `UnaDialog` stacks all four children
   /// uniformly, so this carries the header value, which is the one that shows.
   final double dialogGap;
 
@@ -812,7 +812,7 @@ class StyleTokens {
 
   /// The base (`md`) corner radius this style implies, in logical pixels.
   ///
-  /// `ThemeData` uses it when no `radius` is given.
+  /// `UnaThemeData` uses it when no `radius` is given.
   final double radius;
 
   /// How the other radius steps are derived from the base radius.
@@ -848,7 +848,7 @@ class StyleTokens {
   final double? glassOpacityDark;
 
   /// The opacity of a strong glass surface's tint, and of the `glass`
-  /// [SurfaceFill].
+  /// [UnaSurfaceFill].
   final double glassStrongOpacity;
 
   /// The opacity of app and navigation bars. Below 1 they blur what
@@ -871,7 +871,7 @@ class StyleTokens {
   /// read-back and a blur of everything under the card, on every frame the
   /// card is on screen — and a feed is a card per item. Turn it on for a
   /// style whose cards float over imagery; the bars, popovers, menus and
-  /// `Glass` are glass regardless.
+  /// `UnaGlass` are glass regardless.
   final bool cardBlur;
 
   /// The opacity of floating surfaces: popovers, dropdown and context
@@ -879,7 +879,7 @@ class StyleTokens {
   /// Below 1 they are glass — the popover colour at this opacity over a
   /// backdrop blurred by [glassBlur] and saturated by [glassSaturation].
   ///
-  /// `ThemeData.menuTranslucent` overrides it for the menus: true gives
+  /// `UnaThemeData.menuTranslucent` overrides it for the menus: true gives
   /// them shadcn's translucent finish whatever the style, false keeps them
   /// solid.
   final double popoverOpacity;
@@ -901,7 +901,7 @@ class StyleTokens {
   /// Null, the default, is shadcn's `focus:bg-accent
   /// focus:text-accent-foreground` (`bg-muted` in the command palette): an
   /// opaque fill, which is right on a solid menu and reads as a bright slab
-  /// on a glass one. A bold `ThemeData.menuAccent` fills the row with the
+  /// on a glass one. A bold `UnaThemeData.menuAccent` fills the row with the
   /// primary either way — it asks for exactly that.
   final double? menuHighlightOpacity;
 
@@ -1099,17 +1099,17 @@ class StyleTokens {
   final bool concentricTabs;
 
   /// The fill of secondary buttons.
-  final SurfaceFill secondaryButtonFill;
+  final UnaSurfaceFill secondaryButtonFill;
 
   /// The fill of secondary badges.
-  final SurfaceFill secondaryBadgeFill;
+  final UnaSurfaceFill secondaryBadgeFill;
 
   /// Whether secondary badges take the subtle foreground rather than the
   /// secondary foreground.
   final bool secondaryBadgeSubtle;
 
   /// The fill of a progress bar's track.
-  final SurfaceFill progressTrackFill;
+  final UnaSurfaceFill progressTrackFill;
 
   /// Whether a progress bar fills with the scheme's tint rather than its
   /// primary.
@@ -1138,10 +1138,10 @@ class StyleTokens {
   final double iconOpticalStrength;
 
   /// The fill of a tab list.
-  final SurfaceFill tabsListFill;
+  final UnaSurfaceFill tabsListFill;
 
   /// The fill of the selected tab.
-  final SurfaceFill tabSelectedFill;
+  final UnaSurfaceFill tabSelectedFill;
 
   /// Whether unselected tabs take the muted foreground.
   final bool tabUnselectedMuted;
@@ -1287,9 +1287,9 @@ class StyleTokens {
     sheetShadow: _unaFloatingShadow,
     floatingShadow: _unaFloatingShadow,
     floatingShadowDark: _unaFloatingShadowDark,
-    outlineButtonFill: SurfaceFill.glass,
-    outlineButtonFillDark: SurfaceFill.glass,
-    outlineButtonHoverFillDark: SurfaceFill.muted,
+    outlineButtonFill: UnaSurfaceFill.glass,
+    outlineButtonFillDark: UnaSurfaceFill.glass,
+    outlineButtonHoverFillDark: UnaSurfaceFill.muted,
     outlineButtonDarkInputBorder: false,
     outlineButtonStrongBorder: true,
     controlShadow: Shadows.none,
@@ -1316,8 +1316,8 @@ class StyleTokens {
     inputPaddingY: 4,
     textareaPaddingX: 12,
     textareaPaddingY: 10,
-    fieldFill: SurfaceFill.muted,
-    fieldFillDark: SurfaceFill.muted,
+    fieldFill: UnaSurfaceFill.muted,
+    fieldFillDark: UnaSurfaceFill.muted,
     selectPaddingX: 12,
     menuPadding: 6,
     menuMinWidth: 160,
@@ -1326,13 +1326,13 @@ class StyleTokens {
     menubarHeight: 40,
     calendarCellSize: 36,
     commandSearchHeight: 40,
-    commandSearchFill: SurfaceFill.muted,
-    commandSearchFillDark: SurfaceFill.muted,
+    commandSearchFill: UnaSurfaceFill.muted,
+    commandSearchFillDark: UnaSurfaceFill.muted,
     sidebarItemHeight: 36,
     sidebarItemHeightSm: 32,
     sidebarItemPaddingX: 10,
     sidebarSubItemPaddingX: 10,
-    controlFillDark: SurfaceFill.none,
+    controlFillDark: UnaSurfaceFill.none,
     checkboxSize: 18,
     radioSize: 18,
     switchWidth: 36,
@@ -1346,15 +1346,15 @@ class StyleTokens {
     popoverPadding: 16,
     tabsListPadding: 4,
     concentricTabs: true,
-    secondaryButtonFill: SurfaceFill.muted,
-    secondaryBadgeFill: SurfaceFill.muted,
+    secondaryButtonFill: UnaSurfaceFill.muted,
+    secondaryBadgeFill: UnaSurfaceFill.muted,
     secondaryBadgeSubtle: true,
-    progressTrackFill: SurfaceFill.secondary,
+    progressTrackFill: UnaSurfaceFill.secondary,
     progressTinted: true,
     dividerMargin: 0,
     timelineLineGap: 8,
-    tabsListFill: SurfaceFill.secondary,
-    tabSelectedFill: SurfaceFill.card,
+    tabsListFill: UnaSurfaceFill.secondary,
+    tabSelectedFill: UnaSurfaceFill.card,
     tabUnselectedMuted: true,
     tabsGap: 2,
     tabSelectedShadow: _unaTabShadow,
@@ -1474,9 +1474,9 @@ class StyleTokens {
     sheetShadow: _unaFloatingShadow,
     floatingShadow: _unaFloatingShadow,
     floatingShadowDark: _unaFloatingShadowDark,
-    outlineButtonFill: SurfaceFill.glass,
-    outlineButtonFillDark: SurfaceFill.glass,
-    outlineButtonHoverFillDark: SurfaceFill.muted,
+    outlineButtonFill: UnaSurfaceFill.glass,
+    outlineButtonFillDark: UnaSurfaceFill.glass,
+    outlineButtonHoverFillDark: UnaSurfaceFill.muted,
     outlineButtonDarkInputBorder: false,
     outlineButtonStrongBorder: true,
     controlShadow: Shadows.none,
@@ -1503,8 +1503,8 @@ class StyleTokens {
     inputPaddingY: 4,
     textareaPaddingX: 12,
     textareaPaddingY: 10,
-    fieldFill: SurfaceFill.muted,
-    fieldFillDark: SurfaceFill.muted,
+    fieldFill: UnaSurfaceFill.muted,
+    fieldFillDark: UnaSurfaceFill.muted,
     selectPaddingX: 12,
     menuPadding: 6,
     menuMinWidth: 160,
@@ -1513,13 +1513,13 @@ class StyleTokens {
     menubarHeight: 44,
     calendarCellSize: 40,
     commandSearchHeight: 46,
-    commandSearchFill: SurfaceFill.muted,
-    commandSearchFillDark: SurfaceFill.muted,
+    commandSearchFill: UnaSurfaceFill.muted,
+    commandSearchFillDark: UnaSurfaceFill.muted,
     sidebarItemHeight: 44,
     sidebarItemHeightSm: 40,
     sidebarItemPaddingX: 10,
     sidebarSubItemPaddingX: 10,
-    controlFillDark: SurfaceFill.none,
+    controlFillDark: UnaSurfaceFill.none,
     checkboxSize: 20,
     radioSize: 20,
     // Liquid Glass's switch (58 × 26) and a thumb near its slider's.
@@ -1534,15 +1534,15 @@ class StyleTokens {
     popoverPadding: 16,
     tabsListPadding: 4,
     concentricTabs: true,
-    secondaryButtonFill: SurfaceFill.muted,
-    secondaryBadgeFill: SurfaceFill.muted,
+    secondaryButtonFill: UnaSurfaceFill.muted,
+    secondaryBadgeFill: UnaSurfaceFill.muted,
     secondaryBadgeSubtle: true,
-    progressTrackFill: SurfaceFill.secondary,
+    progressTrackFill: UnaSurfaceFill.secondary,
     progressTinted: true,
     dividerMargin: 0,
     timelineLineGap: 8,
-    tabsListFill: SurfaceFill.secondary,
-    tabSelectedFill: SurfaceFill.card,
+    tabsListFill: UnaSurfaceFill.secondary,
+    tabSelectedFill: UnaSurfaceFill.card,
     tabUnselectedMuted: true,
     tabsGap: 2,
     tabSelectedShadow: _unaTabShadow,
@@ -1596,7 +1596,7 @@ class StyleTokens {
   /// shadcn's default style: its `vega` one size down and a step rounder.
   static const crisp = StyleTokens(
     name: 'crisp',
-    // The app-level type scale. Without it `Theme.of(context).textTheme` is
+    // The app-level type scale. Without it `UnaTheme.of(context).textTheme` is
     // shadcn's prose scale — 16-point paragraphs, an 18-point `large` — and
     // a screen written against it comes out a size too big.
     display: TextRole(
@@ -1660,7 +1660,7 @@ class StyleTokens {
   /// Pill-shaped and roomy.
   static const pebble = StyleTokens(
     name: 'pebble',
-    // The app-level type scale. Without it `Theme.of(context).textTheme` is
+    // The app-level type scale. Without it `UnaTheme.of(context).textTheme` is
     // shadcn's prose scale — 16-point paragraphs, an 18-point `large` — and
     // a screen written against it comes out a size too big.
     display: TextRole(
@@ -1702,10 +1702,10 @@ class StyleTokens {
     surfaceBorderOpacityDark: .1,
     dialogBorderOpacity: .05,
     dialogBorderOpacityDark: .05,
-    outlineButtonFill: SurfaceFill.input30,
-    outlineButtonHoverFill: SurfaceFill.input50,
+    outlineButtonFill: UnaSurfaceFill.input30,
+    outlineButtonHoverFill: UnaSurfaceFill.input50,
     outlineButtonDarkInputBorder: false,
-    fieldFill: SurfaceFill.input30,
+    fieldFill: UnaSurfaceFill.input30,
     tabsListRadius: RadiusToken.xl4,
     tabRadius: RadiusToken.xl,
     tabSelectedShadow: Shadows.none,
@@ -1912,10 +1912,10 @@ class StyleTokens {
     List<BoxShadow>? popoverShadow,
     List<BoxShadow>? dialogShadow,
     List<BoxShadow>? sheetShadow,
-    SurfaceFill? outlineButtonFill,
-    SurfaceFill? outlineButtonFillDark,
-    SurfaceFill? outlineButtonHoverFill,
-    SurfaceFill? outlineButtonHoverFillDark,
+    UnaSurfaceFill? outlineButtonFill,
+    UnaSurfaceFill? outlineButtonFillDark,
+    UnaSurfaceFill? outlineButtonHoverFill,
+    UnaSurfaceFill? outlineButtonHoverFillDark,
     bool? outlineButtonDarkInputBorder,
     bool? linkUnderline,
     bool? flatBadges,
@@ -1944,8 +1944,8 @@ class StyleTokens {
     double? textareaPaddingX,
     double? textareaPaddingY,
     bool? underlinedFields,
-    SurfaceFill? fieldFill,
-    SurfaceFill? fieldFillDark,
+    UnaSurfaceFill? fieldFill,
+    UnaSurfaceFill? fieldFillDark,
     bool? fieldBorderless,
     double? selectPaddingX,
     double? menuPadding,
@@ -1961,8 +1961,8 @@ class StyleTokens {
     double? commandPadding,
     double? commandGroupPadding,
     double? commandSearchHeight,
-    SurfaceFill? commandSearchFill,
-    SurfaceFill? commandSearchFillDark,
+    UnaSurfaceFill? commandSearchFill,
+    UnaSurfaceFill? commandSearchFillDark,
     double? commandSearchBorderOpacity,
     bool? commandSearchUnderline,
     double? sidebarItemHeight,
@@ -1970,8 +1970,8 @@ class StyleTokens {
     double? sidebarItemHeightLg,
     double? sidebarItemPaddingX,
     double? sidebarSubItemPaddingX,
-    SurfaceFill? controlFill,
-    SurfaceFill? controlFillDark,
+    UnaSurfaceFill? controlFill,
+    UnaSurfaceFill? controlFillDark,
     bool? controlBorderless,
     bool? radioCheckedOutline,
     double? checkboxSize,
@@ -1981,7 +1981,7 @@ class StyleTokens {
     double? switchThumbSize,
     double? sliderTrackHeight,
     double? sliderThumbSize,
-    SurfaceFill? sliderTrackFill,
+    UnaSurfaceFill? sliderTrackFill,
     bool? sliderThumbFilled,
     double? cardPadding,
     double? cardGap,
@@ -2082,17 +2082,17 @@ class StyleTokens {
     TextRole? subtitle,
     TextRole? small,
     bool? concentricTabs,
-    SurfaceFill? secondaryButtonFill,
-    SurfaceFill? secondaryBadgeFill,
+    UnaSurfaceFill? secondaryButtonFill,
+    UnaSurfaceFill? secondaryBadgeFill,
     bool? secondaryBadgeSubtle,
-    SurfaceFill? progressTrackFill,
+    UnaSurfaceFill? progressTrackFill,
     bool? progressTinted,
     double? dividerMargin,
     double? timelineLineGap,
     double? iconOpticalSize,
     double? iconOpticalStrength,
-    SurfaceFill? tabsListFill,
-    SurfaceFill? tabSelectedFill,
+    UnaSurfaceFill? tabsListFill,
+    UnaSurfaceFill? tabSelectedFill,
     bool? tabUnselectedMuted,
     double? tabsGap,
     Motion? motion,

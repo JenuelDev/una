@@ -18,13 +18,13 @@ class _ListTileSettingsExampleState extends State<ListTileSettingsExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Card(
-        style: CardTheme(padding: const EdgeInsets.all(8)),
+      child: UnaCard(
+        style: UnaCardTheme(padding: const EdgeInsets.all(8)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
-              leading: const IconTile(
+            UnaListTile(
+              leading: const UnaIconTile(
                 icon: PhosphorIcon(PhosphorIconsRegular.envelopeSimple),
               ),
               title: const Text('Weekly digest'),
@@ -33,13 +33,13 @@ class _ListTileSettingsExampleState extends State<ListTileSettingsExample> {
                 'morning.',
               ),
               subtitleMaxLines: 2,
-              trailing: Switch(
+              trailing: UnaSwitch(
                 value: digest,
                 onChanged: (value) => setState(() => digest = value),
               ),
             ),
-            ListTile(
-              leading: const IconTile(
+            UnaListTile(
+              leading: const UnaIconTile(
                 icon: PhosphorIcon(PhosphorIconsRegular.lockSimple),
               ),
               title: const Text('Privacy'),
@@ -47,8 +47,8 @@ class _ListTileSettingsExampleState extends State<ListTileSettingsExample> {
               showChevron: true,
               onTap: () {},
             ),
-            ListTile(
-              leading: const IconTile(
+            UnaListTile(
+              leading: const UnaIconTile(
                 icon: PhosphorIcon(PhosphorIconsRegular.translate),
               ),
               title: const Text('Language'),

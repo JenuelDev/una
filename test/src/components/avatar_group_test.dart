@@ -31,14 +31,16 @@ void main() {
     matching: find.byType(ClipOval),
   );
 
-  group('AvatarGroup', () {
+  group('UnaAvatarGroup', () {
     testWidgets('renders in both form factors and text directions', (
       tester,
     ) async {
       await expectBuildsInEveryLayout(
         tester,
         (layout) => Center(
-          child: AvatarGroup(children: [for (var i = 0; i < 4; i++) face(i)]),
+          child: UnaAvatarGroup(
+            children: [for (var i = 0; i < 4; i++) face(i)],
+          ),
         ),
         check: (layout) async {
           expect(find.byType(ClipOval), findsNWidgets(4));
@@ -51,19 +53,21 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: AvatarGroup(children: [for (var i = 0; i < 3; i++) face(i)]),
+          child: UnaAvatarGroup(
+            children: [for (var i = 0; i < 3; i++) face(i)],
+          ),
         ),
       );
       // 24px avatars, each sliding a quarter under the one before: a step of
       // 18. The 2px ring is not part of the layout box.
       expect(
-        tester.getSize(find.byType(AvatarGroup)),
+        tester.getSize(find.byType(UnaAvatarGroup)),
         const Size(24 + 18 * 2, 24),
       );
       // The stack must not clip what it paints outside itself.
       final stack = tester.widget<Stack>(
         find.descendant(
-          of: find.byType(AvatarGroup),
+          of: find.byType(UnaAvatarGroup),
           matching: find.byType(Stack),
         ),
       );
@@ -74,14 +78,14 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: AvatarGroup(
+          child: UnaAvatarGroup(
             ringInLayout: true,
             children: [for (var i = 0; i < 3; i++) face(i)],
           ),
         ),
       );
       expect(
-        tester.getSize(find.byType(AvatarGroup)),
+        tester.getSize(find.byType(UnaAvatarGroup)),
         const Size(24 + 18 * 2 + 4, 24 + 4),
       );
     });
@@ -90,32 +94,38 @@ void main() {
         'avatar and its ring', (tester) async {
       await pumpUna(
         tester,
-        Center(child: AvatarGroup(children: [face(0)])),
+        Center(child: UnaAvatarGroup(children: [face(0)])),
       );
-      expect(tester.getSize(find.byType(AvatarGroup)), const Size.square(24));
+      expect(
+        tester.getSize(find.byType(UnaAvatarGroup)),
+        const Size.square(24),
+      );
       expect(
         tester.getRect(avatarOf(0)),
-        tester.getRect(find.byType(AvatarGroup)),
+        tester.getRect(find.byType(UnaAvatarGroup)),
       );
 
       await pumpUna(
         tester,
-        Center(child: AvatarGroup(ringInLayout: true, children: [face(0)])),
+        Center(child: UnaAvatarGroup(ringInLayout: true, children: [face(0)])),
       );
-      expect(tester.getSize(find.byType(AvatarGroup)), const Size.square(28));
+      expect(
+        tester.getSize(find.byType(UnaAvatarGroup)),
+        const Size.square(28),
+      );
       expect(
         tester.getRect(ringOf(0)),
-        tester.getRect(find.byType(AvatarGroup)),
+        tester.getRect(find.byType(UnaAvatarGroup)),
       );
     });
 
     testWidgets('no avatars take no space', (tester) async {
       await pumpUna(
         tester,
-        const Center(child: AvatarGroup(children: [])),
+        const Center(child: UnaAvatarGroup(children: [])),
       );
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(find.byType(AvatarGroup)), Size.zero);
+      expect(tester.getSize(find.byType(UnaAvatarGroup)), Size.zero);
     });
 
     testWidgets('forces every child to the size, whatever its own', (
@@ -124,7 +134,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: AvatarGroup(
+          child: UnaAvatarGroup(
             size: 20,
             children: [face(0, size: 64), face(1, size: 8), face(2)],
           ),
@@ -142,7 +152,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: AvatarGroup(
+          child: UnaAvatarGroup(
             children: [SizedBox(key: Key('wide'), width: 80, height: 40)],
           ),
         ),
@@ -159,7 +169,7 @@ void main() {
         await pumpUna(
           tester,
           Center(
-            child: AvatarGroup(
+            child: UnaAvatarGroup(
               size: 40,
               overlap: 10,
               children: [for (var i = 0; i < 3; i++) face(i)],
@@ -167,7 +177,7 @@ void main() {
           ),
           textDirection: direction,
         );
-        final group = tester.getRect(find.byType(AvatarGroup));
+        final group = tester.getRect(find.byType(UnaAvatarGroup));
         final rings = [for (var i = 0; i < 3; i++) tester.getRect(ringOf(i))];
         final avatars = [
           for (var i = 0; i < 3; i++) tester.getRect(avatarOf(i)),
@@ -208,7 +218,7 @@ void main() {
         await pumpUna(
           tester,
           Center(
-            child: AvatarGroup(
+            child: UnaAvatarGroup(
               size: 40,
               overlap: 10,
               ringInLayout: true,
@@ -217,7 +227,7 @@ void main() {
           ),
           textDirection: direction,
         );
-        final group = tester.getRect(find.byType(AvatarGroup));
+        final group = tester.getRect(find.byType(UnaAvatarGroup));
         final rings = [for (var i = 0; i < 3; i++) tester.getRect(ringOf(i))];
         final avatars = [
           for (var i = 0; i < 3; i++) tester.getRect(avatarOf(i)),
@@ -252,7 +262,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: AvatarGroup(size: 40, children: [face(0), face(1)]),
+          child: UnaAvatarGroup(size: 40, children: [face(0), face(1)]),
         ),
       );
       expect(
@@ -265,14 +275,16 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: AvatarGroup(children: [for (var i = 0; i < 3; i++) face(i)]),
+          child: UnaAvatarGroup(
+            children: [for (var i = 0; i < 3; i++) face(i)],
+          ),
         ),
       );
       // A stack paints its children in order, so the first avatar has to be
       // the last child.
       final stack = tester.widget<Stack>(
         find.descendant(
-          of: find.byType(AvatarGroup),
+          of: find.byType(UnaAvatarGroup),
           matching: find.byType(Stack),
         ),
       );
@@ -301,10 +313,10 @@ void main() {
       for (final brightness in Brightness.values) {
         await pumpUna(
           tester,
-          Center(child: AvatarGroup(children: [face(0), face(1)])),
-          theme: ThemeData(brightness: brightness),
+          Center(child: UnaAvatarGroup(children: [face(0), face(1)])),
+          theme: UnaThemeData(brightness: brightness),
         );
-        final theme = themeOf(tester, find.byType(AvatarGroup));
+        final theme = themeOf(tester, find.byType(UnaAvatarGroup));
         for (var i = 0; i < 2; i++) {
           final ring = tester.widget<Container>(ringOf(i));
           expect(
@@ -322,7 +334,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: AvatarGroup(
+          child: UnaAvatarGroup(
             ringColor: colour,
             ringWidth: 4,
             children: [face(0), face(1)],
@@ -334,7 +346,7 @@ void main() {
       expect(ring.padding, const EdgeInsets.all(4));
       expect(tester.getSize(ringOf(0)), const Size.square(32));
       // A wider ring does not change the default box…
-      final group = tester.getRect(find.byType(AvatarGroup));
+      final group = tester.getRect(find.byType(UnaAvatarGroup));
       expect(group.size, const Size(24 + 18, 24));
       expect(
         tester.getRect(ringOf(0)).topLeft,
@@ -345,7 +357,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: AvatarGroup(
+          child: UnaAvatarGroup(
             ringColor: colour,
             ringWidth: 4,
             ringInLayout: true,
@@ -354,7 +366,7 @@ void main() {
         ),
       );
       expect(
-        tester.getSize(find.byType(AvatarGroup)),
+        tester.getSize(find.byType(UnaAvatarGroup)),
         const Size(24 + 18 + 8, 24 + 8),
       );
     });
@@ -363,18 +375,18 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: AvatarGroup(
+          child: UnaAvatarGroup(
             size: 20,
             children: [
-              Avatar.image(null, fallback: Text('A')),
-              Avatar.image(null, fallback: Text('B')),
+              UnaAvatar.image(null, fallback: Text('A')),
+              UnaAvatar.image(null, fallback: Text('B')),
             ],
           ),
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
       // 20 + a step of 15; the ring is outside the box.
-      expect(tester.getSize(find.byType(AvatarGroup)), const Size(35, 20));
+      expect(tester.getSize(find.byType(UnaAvatarGroup)), const Size(35, 20));
     });
 
     testWidgets('fits in a row without asking for more than its width', (
@@ -386,7 +398,7 @@ void main() {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AvatarGroup(children: [face(0), face(1)]),
+              UnaAvatarGroup(children: [face(0), face(1)]),
               const Text('2 mutual'),
             ],
           ),
@@ -395,7 +407,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(
         tester.getRect(find.text('2 mutual')).left,
-        tester.getRect(find.byType(AvatarGroup)).right,
+        tester.getRect(find.byType(UnaAvatarGroup)).right,
       );
     });
 
@@ -422,11 +434,11 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: AvatarGroup(
+          child: UnaAvatarGroup(
             children: [
-              Avatar.image(photo, key: const Key('plain')),
+              UnaAvatar.image(photo, key: const Key('plain')),
               // An avatar nested in another still clips itself.
-              Avatar(
+              UnaAvatar(
                 null,
                 fallback: Stack(
                   children: [
@@ -434,7 +446,7 @@ void main() {
                     Positioned(
                       right: 0,
                       bottom: 0,
-                      child: Avatar.image(
+                      child: UnaAvatar.image(
                         photo,
                         key: const Key('nested'),
                         size: const Size.square(12),
@@ -453,7 +465,7 @@ void main() {
       // Outside a group an avatar clips its picture itself.
       await pumpUna(
         tester,
-        Center(child: Avatar.image(photo, key: const Key('alone'))),
+        Center(child: UnaAvatar.image(photo, key: const Key('alone'))),
       );
       expect(clipsAbove(picture('alone')), hasLength(1));
 
@@ -461,7 +473,7 @@ void main() {
       await pumpUna(
         tester,
         const Center(
-          child: Avatar(null, fallback: Text('A', key: Key('initials'))),
+          child: UnaAvatar(null, fallback: Text('A', key: Key('initials'))),
         ),
       );
       expect(clipsAbove(find.byKey(const Key('initials'))), isEmpty);

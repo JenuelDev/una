@@ -234,7 +234,7 @@ void main() {
     expect(box(tester), const Size(220, 120));
 
     inner = const Size(100, 40);
-    await pumpUna(tester, host(), theme: ThemeData(motion: Motion.none));
+    await pumpUna(tester, host(), theme: UnaThemeData(motion: Motion.none));
     await tester.pump();
     rebuild(() => inner = const Size(220, 120));
     await tester.pump();

@@ -26,10 +26,10 @@ class _ScaffoldBasicExampleState extends State<ScaffoldBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // The frame stands in for a phone: the theme is laid out for one, and the
     // real window's safe area is kept out of it.
-    return Theme(
+    return UnaTheme(
       data: theme.withFormFactor(FormFactor.mobile),
       child: Container(
         width: 340,
@@ -48,34 +48,34 @@ class _ScaffoldBasicExampleState extends State<ScaffoldBasicExample> {
             context: context,
             removeTop: true,
             removeBottom: true,
-            child: Scaffold(
-              appBar: AppBar(
+            child: UnaScaffold(
+              appBar: UnaAppBar(
                 title: const Text('Messages'),
                 actions: [
-                  IconButton.ghost(
+                  UnaIconButton.ghost(
                     icon: const PhosphorIcon(PhosphorIconsRegular.notePencil),
                     semanticLabel: 'New message',
                     onPressed: () {},
                   ),
                 ],
               ),
-              bottomNavigationBar: BottomNavigationBar(
+              bottomNavigationBar: UnaBottomNavigationBar(
                 selectedIndex: index,
                 onDestinationSelected: (i) => setState(() => index = i),
                 destinations: const [
-                  NavigationDestination(
+                  UnaNavigationDestination(
                     icon: PhosphorIcon(PhosphorIconsRegular.house),
                     selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
                     label: 'Home',
                   ),
-                  NavigationDestination(
+                  UnaNavigationDestination(
                     icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
                     selectedIcon: PhosphorIcon(
                       PhosphorIconsFill.chatCircleDots,
                     ),
                     label: 'Messages',
                   ),
-                  NavigationDestination(
+                  UnaNavigationDestination(
                     icon: PhosphorIcon(PhosphorIconsRegular.user),
                     selectedIcon: PhosphorIcon(PhosphorIconsFill.user),
                     label: 'Profile',
@@ -87,8 +87,8 @@ class _ScaffoldBasicExampleState extends State<ScaffoldBasicExample> {
               body: ListView(
                 children: [
                   for (final (name, message) in _people)
-                    ListTile(
-                      leading: Avatar('', fallback: Text(name[0])),
+                    UnaListTile(
+                      leading: UnaAvatar('', fallback: Text(name[0])),
                       title: Text(name),
                       subtitle: Text(message),
                       onTap: () {},

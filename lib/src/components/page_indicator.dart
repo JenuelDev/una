@@ -10,8 +10,8 @@ import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/motion_color.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// How a [PageIndicator] is drawn.
-enum PageIndicatorVariant {
+/// How a [UnaPageIndicator] is drawn.
+enum UnaPageIndicatorVariant {
   /// Dots on the page, in the theme's colours.
   plain,
 
@@ -24,7 +24,7 @@ enum PageIndicatorVariant {
 /// are in a carousel, an onboarding flow, a gallery.
 ///
 /// ```dart
-/// PageIndicator(
+/// UnaPageIndicator(
 ///   count: photos.length,
 ///   index: current,
 ///   onSelected: (index) => controller.animateToPage(index),
@@ -43,16 +43,16 @@ enum PageIndicatorVariant {
 /// With [onSelected] a tap on a dot picks its page, the indicator takes the
 /// keyboard focus and the arrow keys step through the pages; assistive
 /// technology hears "Page 2 of 5" and can step either way.
-class PageIndicator extends StatefulWidget {
+class UnaPageIndicator extends StatefulWidget {
   /// Creates a page indicator.
-  const PageIndicator({
+  const UnaPageIndicator({
     required this.count,
     required this.index,
     this.controller,
     this.onSelected,
     this.maxVisible = 7,
     this.axis = Axis.horizontal,
-    this.variant = PageIndicatorVariant.plain,
+    this.variant = UnaPageIndicatorVariant.plain,
     this.color,
     this.activeColor,
     this.semanticLabel,
@@ -85,7 +85,7 @@ class PageIndicator extends StatefulWidget {
   final Axis axis;
 
   /// How the indicator is drawn.
-  final PageIndicatorVariant variant;
+  final UnaPageIndicatorVariant variant;
 
   /// The colour of the other pages' dots. Defaults to the theme's.
   final Color? color;
@@ -98,10 +98,10 @@ class PageIndicator extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<PageIndicator> createState() => _PageIndicatorState();
+  State<UnaPageIndicator> createState() => _PageIndicatorState();
 }
 
-class _PageIndicatorState extends State<PageIndicator>
+class _PageIndicatorState extends State<UnaPageIndicator>
     with SingleTickerProviderStateMixin {
   late final _position = SpringController(
     vsync: this,
@@ -118,7 +118,7 @@ class _PageIndicatorState extends State<PageIndicator>
   ]);
 
   @override
-  void didUpdateWidget(PageIndicator oldWidget) {
+  void didUpdateWidget(UnaPageIndicator oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(widget.controller, oldWidget.controller)) {
       _repaint = _merge();
@@ -154,7 +154,7 @@ class _PageIndicatorState extends State<PageIndicator>
   }
 
   /// The page the indicator stands on, for keys, taps and assistive
-  /// technology: the widget's own [PageIndicator.index], which the parent
+  /// technology: the widget's own [UnaPageIndicator.index], which the parent
   /// keeps current, not the pill's place mid-drag.
   int get _current =>
       widget.count == 0 ? 0 : widget.index.clamp(0, widget.count - 1);
@@ -169,9 +169,9 @@ class _PageIndicatorState extends State<PageIndicator>
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final carousel = theme.carouselTheme;
-    final overlay = widget.variant == PageIndicatorVariant.overlay;
+    final overlay = widget.variant == UnaPageIndicatorVariant.overlay;
     final direction = Directionality.of(context);
     final count = widget.count;
 

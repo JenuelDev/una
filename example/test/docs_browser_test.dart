@@ -22,7 +22,7 @@ void main() {
   /// extentless one).
   double sidebarOffset(WidgetTester tester) {
     final scrollable = find.descendant(
-      of: find.byType(Sidebar),
+      of: find.byType(UnaSidebar),
       matching: find.byType(Scrollable),
     );
     return tester

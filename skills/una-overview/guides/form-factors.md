@@ -20,12 +20,12 @@ the other.
 | `GapSize.lg` / `GapSize.xl` | 16 / 24 | 12 / 16 |
 
 The form factor also decides how things are *presented*: a searchable or
-multiple `Select`, a `DatePicker`, a `TimePicker`, a `ColorPickerButton`
-and an action sheet open a bottom sheet on a phone and a popover or menu
-on a desktop (a picker's `presentation:` `popover` or `sheet` pins one); a
-dialog's actions stack; `NavigationScaffold` moves its destinations to a
-bottom bar; `ListDetailLayout` pushes the detail; `showSearch` is a full
-page.
+multiple `UnaSelect`, a `UnaDatePicker`, a `UnaTimePicker`, a
+`UnaColorPickerButton` and an action sheet open a bottom sheet on a phone and a
+popover or menu on a desktop (a picker's `presentation:` `popover` or `sheet`
+pins one); a dialog's actions stack; `UnaNavigationScaffold` moves its
+destinations to a bottom bar; `UnaListDetailLayout` pushes the detail;
+`showUnaSearch` is a full page.
 
 ## How it is chosen
 
@@ -42,17 +42,17 @@ const app = UnaApp(
 ```
 
 Move the threshold with the breakpoint it reads:
-`ThemeData(breakpoints: Breakpoints(md: 600))`.
+`UnaThemeData(breakpoints: Breakpoints(md: 600))`.
 
 ## Reading it
 
 Most code never needs to: sizes follow the form factor through component
-themes, the gap scale ([layout.md](layout.md)) and `PageContainer`. Read
+themes, the gap scale ([layout.md](layout.md)) and `UnaPageContainer`. Read
 it only where a screen is *arranged* differently on a phone:
 
 ```dart
 // A one-off branch.
-final isPhone = Theme.of(context).formFactor == FormFactor.mobile;
+final isPhone = UnaTheme.of(context).formFactor == FormFactor.mobile;
 
 // Two layouts.
 final inbox = FormFactorBuilder(
@@ -68,29 +68,29 @@ Rules:
 - Never read the `MediaQuery` width to pick a size. A widget that does
   stops following a pinned `formFactor` and a re-themed subtree.
 - Never hard-code a control height, a text size, a page margin or a gap
-  between cards. Leave the widget's default, use `PageContainer`, use
+  between cards. Leave the widget's default, use `UnaPageContainer`, use
   `GapSize`.
 - Layout that only resizes needs no branch. Layout that rearranges uses
-  `FormFactorBuilder`, `NavigationScaffold` or `ListDetailLayout`.
+  `FormFactorBuilder`, `UnaNavigationScaffold` or `UnaListDetailLayout`.
 - How many desktop columns fit is a `LayoutBuilder`'s call, not the form
   factor's ([layout.md](layout.md#columns-that-fit-the-window)).
 
 ## Laying out a subtree for the other one
 
-`ThemeData.withFormFactor` returns the same theme laid out for the other
+`UnaThemeData.withFormFactor` returns the same theme laid out for the other
 form factor, every component theme rebuilt from the style's other set of
 metrics. The result is cached, so calling it in `build` is cheap. Use it
 for a phone preview inside a desktop page:
 
 ```dart
-final preview = Theme(
-  data: Theme.of(context).withFormFactor(FormFactor.mobile),
+final preview = UnaTheme(
+  data: UnaTheme.of(context).withFormFactor(FormFactor.mobile),
   child: const SizedBox(width: 390, height: 844, child: HomePage()),
 );
 ```
 
-`ThemeData(formFactor: FormFactor.mobile)` builds a theme for one
-directly, for a `Theme` without `UnaApp`. Under `UnaApp`, which re-derives
+`UnaThemeData(formFactor: FormFactor.mobile)` builds a theme for one
+directly, for a `UnaTheme` without `UnaApp`. Under `UnaApp`, which re-derives
 the form factor from the window, pin it with `UnaApp(formFactor:)`; a
 narrow test window gives the phone form factor as well.
 
@@ -117,7 +117,7 @@ had the same value. To set a phone value of its own, pass `mobile:`:
 
 ```dart
 final mine = StyleTokens.crisp.copyWith(buttonHeight: 34);
-final theme = ThemeData(
+final theme = UnaThemeData(
   style: mine.copyWith(
     mobile: mine.forFormFactor(FormFactor.mobile).copyWith(buttonHeight: 48),
   ),
@@ -128,13 +128,13 @@ final theme = ThemeData(
 
 For layouts that change with the window width beyond phone versus
 desktop (a third column from `lg` up), the theme carries six breakpoints
-on Tailwind's scale, overridable with `ThemeData(breakpoints: ...)`: `tn`
+on Tailwind's scale, overridable with `UnaThemeData(breakpoints: ...)`: `tn`
 0, `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `xxl` 1536.
 
 ```dart
 final layout = ResponsiveBuilder(
   builder: (context, breakpoint) {
-    final wide = breakpoint >= Theme.of(context).breakpoints.lg;
+    final wide = breakpoint >= UnaTheme.of(context).breakpoints.lg;
     return wide ? const Text('Three columns') : const Text('Two columns');
   },
 );

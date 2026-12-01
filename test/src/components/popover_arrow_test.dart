@@ -9,7 +9,7 @@ import 'package:una/una.dart';
 import '../../frame_sampler.dart';
 import '../../una_harness.dart';
 
-/// `Popover(showArrow: true)`: an arrow on the edge that faces the trigger,
+/// `UnaPopover(showArrow: true)`: an arrow on the edge that faces the trigger,
 /// pointing at the middle of it, part of the surface's own outline.
 void main() {
   const trigger = ValueKey('trigger');
@@ -28,7 +28,7 @@ void main() {
     EdgeInsets inset = EdgeInsets.zero,
     FormFactor formFactor = FormFactor.desktop,
     TextDirection textDirection = TextDirection.ltr,
-    ThemeData? theme,
+    UnaThemeData? theme,
     Size surfaceSize = const Size(600, 500),
     double textScale = 1,
     bool disableAnimations = false,
@@ -45,7 +45,7 @@ void main() {
           alignment: alignment,
           child: Padding(
             padding: inset,
-            child: Popover(
+            child: UnaPopover(
               open: true,
               showArrow: showArrow,
               anchor: anchor,
@@ -71,7 +71,7 @@ void main() {
   }
 
   double protrusion(WidgetTester tester) {
-    final theme = Theme.of(tester.element(find.byType(Popover)));
+    final theme = UnaTheme.of(tester.element(find.byType(UnaPopover)));
     return ArrowShape.protrusionOf(
       theme.popoverTheme.arrowSize!,
       theme.popoverTheme.arrowRadius!,
@@ -246,7 +246,7 @@ void main() {
         content: const Size(400, 60),
       );
       final box = tester.getRect(surface());
-      final theme = Theme.of(tester.element(find.byType(Popover)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaPopover)));
       final radius = theme.popoverTheme.decoration!.border!.borderRadius!
           .resolve(TextDirection.ltr)
           .topRight
@@ -316,7 +316,7 @@ void main() {
       expect(tester.getSize(surface()), plain);
       // And the content is where it was, inside the border.
       final box = tester.getRect(surface());
-      final theme = Theme.of(tester.element(find.byType(Popover)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaPopover)));
       final padding = theme.popoverTheme.padding!.resolve(TextDirection.ltr);
       expect(
         tester.getTopLeft(find.text('Panel')),
@@ -333,7 +333,7 @@ void main() {
           'the arrow is filled with the surface and outlined with it '
           '($styleName, ${brightness.name})',
           (tester) async {
-            final theme = ThemeData(brightness: brightness, style: style);
+            final theme = UnaThemeData(brightness: brightness, style: style);
             final sampler = FrameSampler();
             tester.view.devicePixelRatio = 1;
             tester.view.physicalSize = const Size(400, 300);
@@ -346,7 +346,7 @@ void main() {
                   home: ColoredBox(
                     color: const Color(0xffffffff),
                     child: Center(
-                      child: Popover(
+                      child: UnaPopover(
                         open: true,
                         showArrow: true,
                         shadows: const [],
@@ -415,7 +415,7 @@ void main() {
       tester,
     ) async {
       await pumpPopover(tester);
-      final theme = Theme.of(tester.element(find.byType(Popover)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaPopover)));
       expect(theme.popoverTheme.filter, isNotNull);
       final clip = tester.widget<ClipPath>(
         find.descendant(of: surface(), matching: find.byType(ClipPath)),
@@ -439,7 +439,9 @@ void main() {
       await pumpPopover(
         tester,
         showArrow: null,
-        theme: ThemeData(popoverTheme: const PopoverTheme(showArrow: true)),
+        theme: UnaThemeData(
+          popoverTheme: const UnaPopoverTheme(showArrow: true),
+        ),
       );
       expect(arrow, findsOneWidget);
     });
@@ -447,7 +449,7 @@ void main() {
     testWidgets('the theme sizes the arrow', (tester) async {
       await pumpPopover(
         tester,
-        theme: ThemeData(popoverTheme: const PopoverTheme(arrowSize: 24)),
+        theme: UnaThemeData(popoverTheme: const UnaPopoverTheme(arrowSize: 24)),
       );
       expect(tester.getSize(arrow), const Size(24, 24));
       final box = tester.getRect(surface());
@@ -459,8 +461,11 @@ void main() {
     });
 
     testWidgets('a square style keeps the tip sharp', (tester) async {
-      expect(ThemeData(style: StyleTokens.sharp).popoverTheme.arrowRadius, 0);
-      expect(ThemeData().popoverTheme.arrowRadius, 2);
+      expect(
+        UnaThemeData(style: StyleTokens.sharp).popoverTheme.arrowRadius,
+        0,
+      );
+      expect(UnaThemeData().popoverTheme.arrowRadius, 2);
     });
 
     for (final layout in kLayouts) {
@@ -490,7 +495,7 @@ void main() {
 
     for (final (name, theme, reduced) in [
       ('reduced motion', null, true),
-      ('Motion.none', ThemeData(motion: Motion.none), false),
+      ('Motion.none', UnaThemeData(motion: Motion.none), false),
     ]) {
       testWidgets('with $name it is in place and at rest', (tester) async {
         await pumpPopover(tester, theme: theme, disableAnimations: reduced);
@@ -511,12 +516,12 @@ void main() {
     testWidgets('an arrowed popover opens, closes and settles', (
       tester,
     ) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
         Center(
-          child: Popover(
+          child: UnaPopover(
             controller: controller,
             showArrow: true,
             builder: (context) => const SizedBox(width: 160, height: 60),

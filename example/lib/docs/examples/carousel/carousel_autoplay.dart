@@ -19,7 +19,7 @@ class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
     ('“It feels like it was made by people who listen.”', 'Claire Dubois'),
   ];
 
-  final controller = CarouselController();
+  final controller = UnaCarouselController();
 
   @override
   void dispose() {
@@ -29,12 +29,12 @@ class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final gap = theme.layoutTheme.gap(GapSize.xl);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Card(
-        style: CardTheme(
+      child: UnaCard(
+        style: UnaCardTheme(
           padding: EdgeInsets.zero,
           columnCrossAxisAlignment: CrossAxisAlignment.stretch,
           rowMainAxisSize: MainAxisSize.max,
@@ -42,7 +42,7 @@ class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Carousel(
+            UnaCarousel(
               controller: controller,
               height: 132,
               loop: true,
@@ -72,7 +72,7 @@ class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
             // is for photographs.
             ListenableBuilder(
               listenable: controller,
-              builder: (context, _) => PageIndicator(
+              builder: (context, _) => UnaPageIndicator(
                 count: _quotes.length,
                 index: controller.page,
                 onSelected: controller.animateToPage,

@@ -23,7 +23,7 @@ class _RadioGroupControlledExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,14 +35,14 @@ class _RadioGroupControlledExampleState
           spacing: theme.layoutTheme.gap(GapSize.md),
           items: [
             for (final MapEntry(key: name, value: detail) in _plans.entries)
-              Radio(
+              UnaRadio(
                 value: name,
                 label: Text(name),
                 description: Text(detail),
               ),
           ],
         ),
-        Button.link(
+        UnaButton.link(
           onPressed: () => setState(() => plan = 'Free'),
           child: const Text('Back to Free'),
         ),

@@ -10,11 +10,14 @@ import 'package:una/src/theme/theme.dart';
 /// a conversation, a person to follow, a shared file, a settings entry.
 ///
 /// ```dart
-/// ListTile(
-///   leading: const Avatar('assets/omar.jpg'),
+/// UnaListTile(
+///   leading: const UnaAvatar('assets/omar.jpg'),
 ///   title: const Text('Omar Rahimi'),
 ///   subtitle: const Text('Design lead at Birchline'),
-///   trailing: Button.outline(onPressed: _follow, child: const Text('Follow')),
+///   trailing: UnaButton.outline(
+///     onPressed: _follow,
+///     child: const Text('Follow'),
+///   ),
 ///   onTap: _openProfile,
 /// )
 /// ```
@@ -27,7 +30,7 @@ import 'package:una/src/theme/theme.dart';
 /// with [showChevron]:
 ///
 /// ```dart
-/// ListTile(
+/// UnaListTile(
 ///   title: const Text('Language'),
 ///   value: const Text('English'),
 ///   showChevron: true,
@@ -35,12 +38,12 @@ import 'package:una/src/theme/theme.dart';
 /// )
 /// ```
 ///
-/// Inside a `ListSection` the tile takes the section's padding and least
+/// Inside a `UnaListSection` the tile takes the section's padding and least
 /// height, highlights edge to edge — the section's card clips it — and
 /// darkens under a press instead of scaling.
-class ListTile extends StatelessWidget {
+class UnaListTile extends StatelessWidget {
   /// Creates a list tile.
-  const ListTile({
+  const UnaListTile({
     required this.title,
     this.leading,
     this.subtitle,
@@ -83,7 +86,7 @@ class ListTile extends StatelessWidget {
   /// The widget after the text: a button, a timestamp, a badge, a control.
   final Widget? trailing;
 
-  /// Whether the row ends in a [ListTileChevron], the mark of a row that
+  /// Whether the row ends in a [UnaListTileChevron], the mark of a row that
   /// leads somewhere.
   final bool showChevron;
 
@@ -108,7 +111,7 @@ class ListTile extends StatelessWidget {
   final bool destructive;
 
   /// Padding around the row's content. Defaults to the enclosing
-  /// `ListSection`'s, then to the theme's.
+  /// `UnaListSection`'s, then to the theme's.
   final EdgeInsetsGeometry? padding;
 
   /// The gap between [leading], the text and [trailing].
@@ -140,9 +143,9 @@ class ListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tile = theme.listTileTheme;
-    final scope = ListSectionScope.maybeOf(context);
+    final scope = UnaListSectionScope.maybeOf(context);
     final effectiveGap = gap ?? tile.gap ?? 12;
     final dim = enabled ? 1.0 : theme.disabledOpacity;
 
@@ -207,7 +210,7 @@ class ListTile extends StatelessWidget {
               gap: effectiveGap,
               textDirection: Directionality.of(context),
               children: [
-                ListDividerAnchor(
+                UnaListDividerAnchor(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -244,7 +247,7 @@ class ListTile extends StatelessWidget {
           ),
           if (trailing != null) tinted(trailing!),
           if (showChevron)
-            ListTileChevron(
+            UnaListTileChevron(
               color: dimmed(
                 tile.chevronColor ?? theme.colorScheme.mutedForeground,
               ),
@@ -293,7 +296,7 @@ class ListTile extends StatelessWidget {
       selected: selected ? true : null,
       focusNode: focusNode,
       mouseCursor: mouseCursor ?? SystemMouseCursors.click,
-      // The press gives a little, as a surface does; see `Card`. A row of a
+      // The press gives a little, as a surface does; see `UnaCard`. A row of a
       // section fills its card from edge to edge, where shrinking would
       // open a gap along the sides: it darkens instead.
       pressScale: scope != null
@@ -325,11 +328,11 @@ class ListTile extends StatelessWidget {
 /// The mark at the end of a row that leads somewhere: a small caret
 /// pointing along the reading direction.
 ///
-/// `ListTile(showChevron: true)` adds one; use the widget itself in a
+/// `UnaListTile(showChevron: true)` adds one; use the widget itself in a
 /// custom row.
-class ListTileChevron extends StatelessWidget {
+class UnaListTileChevron extends StatelessWidget {
   /// Creates a chevron.
-  const ListTileChevron({this.color, this.size, super.key});
+  const UnaListTileChevron({this.color, this.size, super.key});
 
   /// The chevron's colour. Defaults to the list tile theme's.
   final Color? color;
@@ -339,7 +342,7 @@ class ListTileChevron extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tile = theme.listTileTheme;
     return ExcludeSemantics(
       child: PhosphorIcon(

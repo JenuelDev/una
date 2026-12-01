@@ -86,7 +86,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
 
   /// Whether the push is the platform's whole-width slide: iOS and macOS,
   /// on a phone or a tablet, with motion, and not a dialog.
-  bool _slidesIn(ThemeData theme, Motion motion) =>
+  bool _slidesIn(UnaThemeData theme, Motion motion) =>
       !fullscreenDialog &&
       !motion.reduced &&
       theme.formFactor != FormFactor.desktop &&
@@ -100,7 +100,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
   Motion? get _motion {
     final context = navigator?.context;
     if (context == null) return null;
-    final motion = Theme.maybeOf(context, listen: false)?.motion;
+    final motion = UnaTheme.maybeOf(context, listen: false)?.motion;
     if (motion == null) return null;
     final reduce =
         context
@@ -116,7 +116,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
     final motion = _motion;
     if (motion == null) return const Duration(milliseconds: 200);
     if (motion.reduced) return motion.fast;
-    final theme = Theme.maybeOf(navigator!.context, listen: false);
+    final theme = UnaTheme.maybeOf(navigator!.context, listen: false);
     // A whole page travelling the whole width is a surface: the smooth
     // spring, not the snappy one.
     return theme != null && _slidesIn(theme, motion)
@@ -428,7 +428,7 @@ class UnaPageRoute<T> extends PageRoute<T> {
     Widget child,
   ) {
     final motion = Motion.of(context);
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final mobile = theme.formFactor == FormFactor.mobile;
     final side = Directionality.maybeOf(context) == TextDirection.rtl
         ? -1.0
@@ -619,7 +619,7 @@ class UnaPage<T> extends Page<T> {
   final Widget child;
 
   /// Whether the page is a full-screen dialog: it rises from below, cannot
-  /// be taken back with a gesture, and an `AppBar` shows a close button
+  /// be taken back with a gesture, and a `UnaAppBar` shows a close button
   /// rather than a back button.
   final bool fullscreenDialog;
 

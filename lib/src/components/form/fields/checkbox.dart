@@ -5,11 +5,11 @@ import 'package:una/src/components/form/field.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// A [Checkbox] that takes part in a `UnaForm`, with a label, a
+/// A [UnaCheckbox] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
-class CheckboxFormField extends UnaFormField<bool> {
+class UnaCheckboxFormField extends UnaFormField<bool> {
   /// Creates a checkbox form field.
-  CheckboxFormField({
+  UnaCheckboxFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -27,48 +27,48 @@ class CheckboxFormField extends UnaFormField<bool> {
     required bool super.initialValue,
     super.focusNode,
 
-    /// {@macro Checkbox.decoration}
+    /// {@macro UnaCheckbox.decoration}
     UnaDecoration? decoration,
 
     /// Returns an error message for the value, or null when it is valid.
     String? Function(bool)? validator,
 
-    /// {@macro Checkbox.size}
+    /// {@macro UnaCheckbox.size}
     double? size,
 
-    /// {@macro Checkbox.icon}
+    /// {@macro UnaCheckbox.icon}
     Widget? icon,
 
-    /// {@macro Checkbox.color}
+    /// {@macro UnaCheckbox.color}
     Color? color,
 
-    /// {@macro Checkbox.label}
+    /// {@macro UnaCheckbox.label}
     Widget? inputLabel,
 
-    /// {@macro Checkbox.description}
+    /// {@macro UnaCheckbox.description}
     Widget? inputDescription,
 
-    /// {@macro Checkbox.padding}
+    /// {@macro UnaCheckbox.padding}
     EdgeInsetsGeometry? padding,
 
-    /// {@macro Checkbox.controlAffinity}
+    /// {@macro UnaCheckbox.controlAffinity}
     ControlAffinity controlAffinity = ControlAffinity.leading,
 
-    /// {@macro Checkbox.crossAxisAlignment}
+    /// {@macro UnaCheckbox.crossAxisAlignment}
     CrossAxisAlignment? crossAxisAlignment,
 
-    /// {@macro Checkbox.checkboxPadding}
+    /// {@macro UnaCheckbox.checkboxPadding}
     EdgeInsetsGeometry? checkboxPadding,
   }) : super(
          onChanged: onChanged == null ? null : (v) => onChanged(v ?? false),
          validator: validator == null ? null : (v) => validator(v ?? false),
          decorationBuilder: (context) =>
-             (Theme.of(context).checkboxTheme.decoration ??
+             (UnaTheme.of(context).checkboxTheme.decoration ??
                      const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _CheckboxFormFieldState;
-           return Checkbox(
+           return UnaCheckbox(
              value: state.value ?? false,
              onChanged: state.didChange,
              enabled: state.enabled,
@@ -88,10 +88,10 @@ class CheckboxFormField extends UnaFormField<bool> {
        );
 
   @override
-  UnaFormFieldState<CheckboxFormField, bool> createState() =>
+  UnaFormFieldState<UnaCheckboxFormField, bool> createState() =>
       _CheckboxFormFieldState();
 }
 
-/// The state of a [CheckboxFormField].
+/// The state of a [UnaCheckboxFormField].
 class _CheckboxFormFieldState
-    extends UnaFormFieldState<CheckboxFormField, bool> {}
+    extends UnaFormFieldState<UnaCheckboxFormField, bool> {}

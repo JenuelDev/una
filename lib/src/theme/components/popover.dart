@@ -9,14 +9,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'popover.g.theme.dart';
 
-/// {@template PopoverTheme}
-/// Theme for the `Popover` widget.
+/// {@template UnaPopoverTheme}
+/// Theme for the `UnaPopover` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class PopoverTheme with _$PopoverTheme {
-  /// {@macro PopoverTheme}
-  const PopoverTheme({
+class UnaPopoverTheme with _$UnaPopoverTheme {
+  /// {@macro UnaPopoverTheme}
+  const UnaPopoverTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.shadows,
@@ -36,30 +36,30 @@ class PopoverTheme with _$PopoverTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// Whether popovers, menus, a select's list and `Surface` draw with
+  /// Whether popovers, menus, a select's list and `UnaSurface` draw with
   /// Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
-  /// {@macro Popover.shadows}
+  /// {@macro UnaPopover.shadows}
   final List<BoxShadow>? shadows;
 
-  /// {@macro Popover.padding}
+  /// {@macro UnaPopover.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Popover.decoration}
+  /// {@macro UnaPopover.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Popover.anchor}
+  /// {@macro UnaPopover.anchor}
   final AnchorBase? anchor;
 
-  /// {@macro Popover.filter}
+  /// {@macro UnaPopover.filter}
   final ImageFilter? filter;
 
-  /// {@macro Popover.textStyle}
+  /// {@macro UnaPopover.textStyle}
   final TextStyle? textStyle;
 
-  /// {@macro Popover.showArrow}
+  /// {@macro UnaPopover.showArrow}
   final bool? showArrow;
 
   /// The edge length of the arrow's square, which is turned 45° and sunk
@@ -73,19 +73,19 @@ class PopoverTheme with _$PopoverTheme {
   final double? arrowRadius;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static PopoverTheme? lerp(
-    PopoverTheme? a,
-    PopoverTheme? b,
+  static UnaPopoverTheme? lerp(
+    UnaPopoverTheme? a,
+    UnaPopoverTheme? b,
     double t,
-  ) => _$PopoverTheme.lerp(a, b, t);
+  ) => _$UnaPopoverTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is PopoverTheme &&
+      other is UnaPopoverTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 

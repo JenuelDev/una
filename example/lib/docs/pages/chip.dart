@@ -13,7 +13,7 @@ final chipDoc = ComponentDoc(
       'it toggles, with `onPressed` it is a button, and with neither it '
       'is a static tag. A chip that can be tapped is 32 high on a desktop '
       'and 36 on a phone; a static tag keeps the desktop height. '
-      '`ChipGroup` holds the chosen chip, `ChipGroup.multiple` the chosen '
+      '`UnaChipGroup` holds the chosen chip, `UnaChipGroup.multiple` the chosen '
       'set.',
   examples: [
     ComponentExample(
@@ -28,7 +28,7 @@ final chipDoc = ComponentDoc(
       id: 'chip_variants',
       title: 'Variants',
       description:
-          '`ChipVariant.outline` is the default. `soft` is a muted fill '
+          '`UnaChipVariant.outline` is the default. `soft` is a muted fill '
           'for read-only tags, and `dashed` marks something absent or '
           'suggested.',
       minPreviewHeight: 300,
@@ -47,7 +47,7 @@ final chipDoc = ComponentDoc(
       id: 'chip_group',
       title: 'A group',
       description:
-          '`ChipGroup.multiple` is controlled. `values` is the chosen set '
+          '`UnaChipGroup.multiple` is controlled. `values` is the chosen set '
           'and `onValuesChanged` reports the set a tap would make. The '
           'group is one Tab stop; the arrow keys, Home and End move between '
           'its chips. `showCheckmark` marks the chosen ones.',
@@ -58,7 +58,7 @@ final chipDoc = ComponentDoc(
       title: 'A scrolling filter bar',
       description:
           '`wrap: false` keeps the chips on one row that scrolls and fades '
-          'at an edge it continues beyond. `ChipGroup` with `value` and '
+          'at an edge it continues beyond. `UnaChipGroup` with `value` and '
           '`allowDeselection: false` is a choice of exactly one. Give the '
           "page's margin as `padding` so the chips scroll to the screen's "
           'edge. `leading` and `trailing` hold an action (here the sort '

@@ -24,23 +24,23 @@ class _ContextMenuShowMenuExampleState
   // was chosen.
   Future<void> _openMenu(Offset globalPosition, int cell) async {
     final name = '${'ABCD'[cell % _columns]}${cell ~/ _columns + 1}';
-    final action = await showMenu<_CellAction>(
+    final action = await showUnaMenu<_CellAction>(
       context: context,
       position: globalPosition,
       items: [
-        MenuLabel(child: Text('Cell $name')),
-        const MenuItem(
+        UnaMenuLabel(child: Text('Cell $name')),
+        const UnaMenuItem(
           value: _CellAction.copy,
           leading: PhosphorIcon(PhosphorIconsRegular.copy),
           child: Text('Copy'),
         ),
-        const MenuItem(
+        const UnaMenuItem(
           value: _CellAction.fill,
           leading: PhosphorIcon(PhosphorIconsRegular.paintBucket),
           child: Text('Fill'),
         ),
-        const MenuDivider(),
-        MenuItem(
+        const UnaMenuDivider(),
+        UnaMenuItem(
           value: _CellAction.clear,
           enabled: _filled.contains(cell),
           destructive: true,
@@ -71,7 +71,7 @@ class _ContextMenuShowMenuExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     const size = Size(320, 168);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,

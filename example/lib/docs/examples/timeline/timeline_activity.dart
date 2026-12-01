@@ -16,18 +16,18 @@ class TimelineActivityExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
-      child: Timeline(
+      child: UnaTimeline(
         gap: 12,
         spacing: 16,
         lineColor: scheme.border,
         entries: [
           for (final (index, (icon, title, time)) in _steps.indexed)
-            TimelineEntry(
-              marker: IconTile(
+            UnaTimelineEntry(
+              marker: UnaIconTile(
                 size: 28,
                 iconSize: 16,
                 borderRadius: theme.radii.full,

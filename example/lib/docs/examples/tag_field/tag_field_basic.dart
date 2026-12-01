@@ -18,7 +18,7 @@ class _TagFieldBasicExampleState extends State<TagFieldBasicExample> {
       // Enter or a comma turns the text into a tag; a pasted list becomes
       // that many. Backspace in the empty input marks the last tag, and
       // again removes it.
-      child: TagField<String>(
+      child: UnaTagField<String>(
         values: topics,
         placeholder: const Text('Add a topic'),
         semanticLabel: 'Topics',

@@ -24,7 +24,7 @@
   <img src="https://raw.githubusercontent.com/serverpod/una/main/doc/images/components-light.webp" alt="A wall of una components, among them a chart, a sign-up form, a calendar, a chat, a settings list, a command palette, toasts and a one-time code field">
 </picture>
 
-`una` is a design system for Flutter. One `ThemeData` themes every widget, the same code lays itself out for a desktop window and for a phone, and the bars, sheets and controls become Liquid Glass on iOS and macOS. It does not depend on Material.
+`una` is a design system for Flutter. One `UnaThemeData` themes every widget, the same code lays itself out for a desktop window and for a phone, and the bars, sheets and controls become Liquid Glass on iOS and macOS. It does not depend on Material.
 
 ```bash
 flutter pub add una
@@ -57,7 +57,7 @@ Four apps that showcase what you can build with `una`. The apps adapt seamlessly
   </tr>
 </table>
 
-A fifth, [Una Scaffolding](https://scaffolding.unakit.dev/), shows every way a `Scaffold` frames a screen, with live toggles.
+A fifth, [Una Scaffolding](https://scaffolding.unakit.dev/), shows every way a `UnaScaffold` frames a screen, with live toggles.
 
 ## Liquid Glass on Apple platforms
 
@@ -74,13 +74,13 @@ Future<void> main() async {
 }
 ```
 
-`ThemeData(liquidGlass: const LiquidGlassTheme(mode: LiquidGlassMode.never))` keeps the frosted look everywhere, and `LiquidGlassMode.always` shows the glass on any platform.
+`UnaThemeData(liquidGlass: const LiquidGlassTheme(mode: LiquidGlassMode.never))` keeps the frosted look everywhere, and `LiquidGlassMode.always` shows the glass on any platform.
 
 ## One theme, two form factors
 
 ![One screen of Una Banking in a desktop window and on a phone, built from the same widgets, with the phone's larger controls and a floating tab bar](https://raw.githubusercontent.com/serverpod/una/main/doc/images/form-factors.webp)
 
-Every style has desktop metrics and phone metrics, and `UnaApp` picks one from the window's width. A `Button` is 36 points tall on a desktop and 44 on a phone, with no `if (isMobile)` in your code. Where a screen is *arranged* differently on a phone, branch on the theme, not on the window.
+Every style has desktop metrics and phone metrics, and `UnaApp` picks one from the window's width. A `UnaButton` is 36 points tall on a desktop and 44 on a phone, with no `if (isMobile)` in your code. Where a screen is *arranged* differently on a phone, branch on the theme, not on the window.
 
 ```dart
 FormFactorBuilder(
@@ -94,7 +94,7 @@ FormFactorBuilder(
 Spacing comes from the theme too. Name the relationship between two things and the theme picks the number.
 
 ```dart
-PageContainer(
+UnaPageContainer(
   scrollable: true,
   child: UnaColumn(
     gap: GapSize.lg, // 16 on a desktop, 12 on a phone
@@ -113,10 +113,10 @@ PageContainer(
 
 ![The same card in the fluid, crisp, pebble and sharp styles, light above and dark below, each on a different colour scheme](https://raw.githubusercontent.com/serverpod/una/main/doc/images/themes.webp)
 
-`ThemeData()` is the default look, the `fluid` style on the Slate colour scheme. A theme is a style, a colour scheme and a text theme, and each can be replaced on its own.
+`UnaThemeData()` is the default look, the `fluid` style on the Slate colour scheme. A theme is a style, a colour scheme and a text theme, and each can be replaced on its own.
 
 ```dart
-ThemeData(
+UnaThemeData(
   style: StyleTokens.crisp,
   colorScheme: const IrisColorScheme.light().copyWith(
     primary: const Color(0xFF6D28D9),
@@ -126,11 +126,11 @@ ThemeData(
 ```
 
 - **Four styles.** `fluid` is the default, with glass, springs and soft radii. `crisp` is compact and neutral, `pebble` is round and roomy, and `sharp` is square and dense.
-- **Seven colour schemes**, each light and dark on one ladder of lightness, so none is louder than another. `ColorScheme.fromSeed` makes one from any colour.
-- **Every token is yours.** A style is a set of measured tokens (control heights, radii, shadows, type roles, glass, spacing, motion), changed with `StyleTokens.fluid.copyWith(...)`; each component also has its own theme on `ThemeData`.
+- **Seven colour schemes**, each light and dark on one ladder of lightness, so none is louder than another. `UnaColorScheme.fromSeed` makes one from any colour.
+- **Every token is yours.** A style is a set of measured tokens (control heights, radii, shadows, type roles, glass, spacing, motion), changed with `StyleTokens.fluid.copyWith(...)`; each component also has its own theme on `UnaThemeData`.
 - **Motion on springs.** Durations and springs live on the style, an interrupted animation keeps its velocity, and reduced motion is honoured everywhere.
 
-The [theme editor](https://unakit.dev/) restyles the whole component library while you pick a look, a colour and a font, then hands you the `ThemeData` as code.
+The [theme editor](https://unakit.dev/) restyles the whole component library while you pick a look, a colour and a font, then hands you the `UnaThemeData` as code.
 
 [![The component library at unakit.dev with the theme editor docked beside it](https://raw.githubusercontent.com/serverpod/una/main/doc/images/theme-editor.webp)](https://unakit.dev/)
 
@@ -154,9 +154,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UnaApp(
-      theme: ThemeData(),
-      darkTheme: ThemeData(brightness: Brightness.dark),
-      themeMode: ThemeMode.system,
+      theme: UnaThemeData(),
+      darkTheme: UnaThemeData(brightness: Brightness.dark),
+      themeMode: UnaThemeMode.system,
       home: const HomePage(),
     );
   }
@@ -168,15 +168,15 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Card(
-        style: const CardTheme(width: 320),
+      child: UnaCard(
+        style: const UnaCardTheme(width: 320),
         title: const Text('Create project'),
         description: const Text('Deploy your new project in one click.'),
-        footer: Button(
+        footer: UnaButton(
           onPressed: () {},
           child: const Text('Deploy'),
         ),
-        child: const TextField(placeholder: Text('Name of your project')),
+        child: const UnaTextField(placeholder: Text('Name of your project')),
       ),
     );
   }
@@ -191,9 +191,9 @@ The [component library](https://unakit.dev/) is the full reference, with a page 
 
 ## Good to know
 
-- **Names.** Widgets such as `Button`, `Card`, `Theme` and `ThemeData` have no prefix. A name that would clash with Flutter's widgets layer takes a `Una` prefix (`UnaApp`, `UnaRow`, `UnaColumn`, `UnaForm`, `UnaTable`). Some names are shared with Material (`Card`, `Switch`, `Dialog`, `Scaffold`, `AppBar`); in a file that imports both, hide one side or import one with a prefix.
+- **Names.** Every component and theme type carries the `Una` prefix, as in `UnaButton`, `UnaCard`, `UnaTheme` and `UnaThemeData`, and so does everything named after one (`UnaButtonVariant`, `UnaButtonTheme`, `showUnaDialog`). Utilities and tokens such as `Gap`, `Pressable`, `Motion` and `StyleTokens` have none. No component shares its name with a Material widget, so a file can import both libraries. `InputDecorator`, `TimeOfDay`, `DateTimeRange` and `DayPeriod` do share Material's names, and there you hide one side.
 - **Icons.** The [Phosphor](https://phosphoricons.com) icons are bundled in six weights and drawn with `const PhosphorIcon(PhosphorIconsRegular.house)`. A release build keeps only the glyphs your app uses.
-- **Fonts.** `una` bundles no text fonts, so text is set in the platform's font until you choose one. Use `ThemeData(textTheme: TextTheme.fromGoogleFont(GoogleFonts.inter))` with [`google_fonts`](https://pub.dev/packages/google_fonts), or `TextTheme(family: 'Inter')` with your own files. The default look was designed around [Geist](https://vercel.com/font).
+- **Fonts.** `una` bundles no text fonts, so text is set in the platform's font until you choose one. Use `UnaThemeData(textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.inter))` with [`google_fonts`](https://pub.dev/packages/google_fonts), or `UnaTextTheme(family: 'Inter')` with your own files. The default look was designed around [Geist](https://vercel.com/font).
 - **Material and Cupertino.** Opt in with `package:una/material.dart` and wrap the app in a `UnaMaterial`, as in `UnaApp(builder: (context, child) => UnaMaterial(child: child!), ...)`. It derives a Material theme from the `una` theme.
 - **Accessibility.** Reviewed against the WAI-ARIA patterns and WCAG 2.2 AA. A control is one named node, a composite is one Tab stop walked with the arrow keys, and what changes out of focus is announced.
 - **Localized** in 82 locales.

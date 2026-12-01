@@ -12,14 +12,14 @@ import 'package:una/src/theme/theme.dart';
 /// button that shows it: the package's `GlassPopover` — the glass of the
 /// trigger stretched into the menu on a spring, the content fading in as it
 /// settles, and gathered back into the trigger on the way out — opened and
-/// closed by a una [PopoverController].
+/// closed by a una [UnaPopoverController].
 ///
 /// The controller stays the one source of truth: opening or closing it
 /// morphs the menu, and a tap outside (the package's barrier) closes it.
 /// The menu is [width] wide, its content's own height, with corners of
 /// [radius].
 ///
-/// `ContextMenu` uses it for a root menu on a phone or a tablet, opened at
+/// `UnaContextMenu` uses it for a root menu on a phone or a tablet, opened at
 /// its own trigger rather than at a point. Internal.
 class LiquidGlassMorphPopover extends StatefulWidget {
   /// Creates a menu that [controller] morphs out of [child].
@@ -33,7 +33,7 @@ class LiquidGlassMorphPopover extends StatefulWidget {
   });
 
   /// Opens and closes the menu.
-  final PopoverController controller;
+  final UnaPopoverController controller;
 
   /// The menu's content. It brings no surface of its own.
   final WidgetBuilder builder;
@@ -109,7 +109,7 @@ class _LiquidGlassMorphPopoverState extends State<LiquidGlassMorphPopover> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // Without shader filters the glass is the package's lighter tier, and
     // the menu needs the same help to read as any overlay there.
     final legible = !ui.ImageFilter.isShaderFilterSupported;

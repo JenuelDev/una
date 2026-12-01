@@ -32,7 +32,7 @@ import 'package:una/src/utils/text_scaled_height.dart';
 /// under reduced motion the change is immediate, since all of it is
 /// movement.
 (Duration, Curve) _sidebarMotion(BuildContext context) {
-  final sidebarTheme = Theme.of(context).sidebarTheme;
+  final sidebarTheme = UnaTheme.of(context).sidebarTheme;
   final motion = Motion.of(context);
   return (
     motion.reduced ? Duration.zero : sidebarTheme.duration ?? motion.normal,
@@ -43,7 +43,7 @@ import 'package:una/src/utils/text_scaled_height.dart';
 /// Which edge of the layout the sidebar sits on.
 ///
 /// Directional: `start` is the left edge in LTR and the right edge in RTL.
-enum SidebarSide {
+enum UnaSidebarSide {
   /// The start edge: left in LTR, right in RTL.
   start,
 
@@ -51,8 +51,8 @@ enum SidebarSide {
   end,
 }
 
-/// The visual treatment of a [Sidebar], mirroring shadcn/ui's `variant`.
-enum SidebarVariant {
+/// The visual treatment of a [UnaSidebar], mirroring shadcn/ui's `variant`.
+enum UnaSidebarVariant {
   /// A full-height panel separated from the content by a hairline.
   sidebar,
 
@@ -64,8 +64,8 @@ enum SidebarVariant {
   inset,
 }
 
-/// How a [Sidebar] collapses, mirroring shadcn/ui's `collapsible`.
-enum SidebarCollapsible {
+/// How a [UnaSidebar] collapses, mirroring shadcn/ui's `collapsible`.
+enum UnaSidebarCollapsible {
   /// Slides fully off-screen.
   offcanvas,
 
@@ -76,8 +76,8 @@ enum SidebarCollapsible {
   none,
 }
 
-/// The size of a [SidebarMenuButton].
-enum SidebarMenuButtonSize {
+/// The size of a [UnaSidebarMenuButton].
+enum UnaSidebarMenuButtonSize {
   /// A short row with smaller text, shadcn's `h-7`.
   sm,
 
@@ -88,8 +88,8 @@ enum SidebarMenuButtonSize {
   lg,
 }
 
-/// The visual variant of a [SidebarMenuButton].
-enum SidebarMenuButtonVariant {
+/// The visual variant of a [UnaSidebarMenuButton].
+enum UnaSidebarMenuButtonVariant {
   /// Transparent until hovered.
   standard,
 
@@ -97,15 +97,15 @@ enum SidebarMenuButtonVariant {
   outline,
 }
 
-/// Controls the open state of a [Sidebar].
+/// Controls the open state of a [UnaSidebar].
 ///
 /// Desktop and mobile are independent: [isOpen] is
 /// the inline sidebar, [isMobileOpen] the modal sheet shown under the
 /// breakpoint.
-class SidebarController extends ChangeNotifier {
+class UnaSidebarController extends ChangeNotifier {
   /// Creates a controller. The desktop sidebar starts expanded when [isOpen]
   /// is true, the default. The mobile sheet starts closed.
-  SidebarController({bool isOpen = true}) : _open = isOpen;
+  UnaSidebarController({bool isOpen = true}) : _open = isOpen;
 
   bool _open;
 
@@ -153,13 +153,13 @@ class SidebarController extends ChangeNotifier {
 }
 
 /// What a sidebar descendant needs to know about its host: the controller,
-/// the form factor and the configuration of the [Sidebar] it sits in.
+/// the form factor and the configuration of the [UnaSidebar] it sits in.
 ///
-/// Obtained with [SidebarScope.of] — [SidebarTrigger] uses it to
+/// Obtained with [UnaSidebarScope.of] — [UnaSidebarTrigger] uses it to
 /// toggle, menu widgets use it to render their collapsed (icon-rail) form.
-class SidebarScope extends InheritedWidget {
-  /// Creates a scope. [SidebarScaffold] builds one, so you rarely need to.
-  const SidebarScope({
+class UnaSidebarScope extends InheritedWidget {
+  /// Creates a scope. [UnaSidebarScaffold] builds one, so you rarely need to.
+  const UnaSidebarScope({
     super.key,
     required this.controller,
     required this.isMobile,
@@ -173,7 +173,7 @@ class SidebarScope extends InheritedWidget {
   });
 
   /// The controller that holds the open state.
-  final SidebarController controller;
+  final UnaSidebarController controller;
 
   /// Whether the host layout is below the mobile breakpoint.
   final bool isMobile;
@@ -185,47 +185,47 @@ class SidebarScope extends InheritedWidget {
   final bool open;
 
   /// The edge of the layout that the sidebar sits on.
-  final SidebarSide side;
+  final UnaSidebarSide side;
 
   /// The visual variant of the sidebar.
-  final SidebarVariant variant;
+  final UnaSidebarVariant variant;
 
   /// How the sidebar collapses.
-  final SidebarCollapsible collapsible;
+  final UnaSidebarCollapsible collapsible;
 
   /// The resolved icon-rail width, so descendants shrink to the same rail the
-  /// sidebar animates to even when [Sidebar.collapsedWidth] overrides the
+  /// sidebar animates to even when [UnaSidebar.collapsedWidth] overrides the
   /// theme.
   final double collapsedWidth;
 
   /// Whether descendants should render their icon-rail form.
   bool get collapsed =>
-      !inSheet && !open && collapsible == SidebarCollapsible.icon;
+      !inSheet && !open && collapsible == UnaSidebarCollapsible.icon;
 
   /// Flips the sidebar for the current form factor.
   void toggle() => isMobile ? controller.toggleMobile() : controller.toggle();
 
   /// Returns the nearest scope, or null when there is none.
-  static SidebarScope? maybeOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<SidebarScope>();
+  static UnaSidebarScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<UnaSidebarScope>();
 
   /// Returns the nearest scope.
   ///
-  /// Asserts that there is one: a [SidebarScaffold] provides it, and so
-  /// does a [Sidebar] used on its own.
-  static SidebarScope of(BuildContext context) {
+  /// Asserts that there is one: a [UnaSidebarScaffold] provides it, and so
+  /// does a [UnaSidebar] used on its own.
+  static UnaSidebarScope of(BuildContext context) {
     final scope = maybeOf(context);
     assert(
       scope != null,
-      'SidebarScope.of() found no SidebarScope. The sidebar widgets '
-      '(SidebarMenuButton, SidebarGroup, SidebarTrigger…) belong inside a '
-      'Sidebar, or under a SidebarScaffold.',
+      'UnaSidebarScope.of() found no UnaSidebarScope. The sidebar widgets '
+      '(UnaSidebarMenuButton, UnaSidebarGroup, UnaSidebarTrigger…) belong '
+      'inside a UnaSidebar, or under a UnaSidebarScaffold.',
     );
     return scope!;
   }
 
   @override
-  bool updateShouldNotify(SidebarScope oldWidget) =>
+  bool updateShouldNotify(UnaSidebarScope oldWidget) =>
       controller != oldWidget.controller ||
       isMobile != oldWidget.isMobile ||
       inSheet != oldWidget.inSheet ||
@@ -236,13 +236,13 @@ class SidebarScope extends InheritedWidget {
       collapsedWidth != oldWidget.collapsedWidth;
 }
 
-/// {@template SidebarScaffold}
-/// Lays out a [Sidebar] next to the page content, mirroring shadcn/ui's
+/// {@template UnaSidebarScaffold}
+/// Lays out a [UnaSidebar] next to the page content, mirroring shadcn/ui's
 /// `SidebarProvider` + `SidebarInset`.
 ///
 /// Above the `md` breakpoint the sidebar renders inline and collapses
 /// according to its `collapsible` mode; below it the sidebar disappears and
-/// [SidebarTrigger] (or the controller) presents it as a modal sheet. The
+/// [UnaSidebarTrigger] (or the controller) presents it as a modal sheet. The
 /// breakpoint is the theme's form factor: `FormFactor.mobile` is below it.
 ///
 /// `⌘B` on an Apple platform, `Ctrl+B` elsewhere, toggles it — when nothing
@@ -250,18 +250,18 @@ class SidebarScope extends InheritedWidget {
 /// showing and nothing, a dialog say, covers its route.
 ///
 /// ```dart
-/// SidebarScaffold(
-///   sidebar: Sidebar(
+/// UnaSidebarScaffold(
+///   sidebar: UnaSidebar(
 ///     header: ...,
-///     children: [SidebarGroup(...)],
+///     children: [UnaSidebarGroup(...)],
 ///   ),
 ///   body: page,
 /// )
 /// ```
 /// {@endtemplate}
-class SidebarScaffold extends StatefulWidget {
-  /// {@macro SidebarScaffold}
-  const SidebarScaffold({
+class UnaSidebarScaffold extends StatefulWidget {
+  /// {@macro UnaSidebarScaffold}
+  const UnaSidebarScaffold({
     super.key,
     required this.sidebar,
     required this.body,
@@ -273,7 +273,7 @@ class SidebarScaffold extends StatefulWidget {
   });
 
   /// The sidebar configuration and content.
-  final Sidebar sidebar;
+  final UnaSidebar sidebar;
 
   /// The page beside the sidebar.
   final Widget body;
@@ -281,7 +281,7 @@ class SidebarScaffold extends StatefulWidget {
   /// An external controller for the open state.
   ///
   /// When null an internal one is created, seeded from [initiallyOpen].
-  final SidebarController? controller;
+  final UnaSidebarController? controller;
 
   /// Whether the sidebar starts open. Ignored when [controller] is set.
   final bool initiallyOpen;
@@ -301,13 +301,14 @@ class SidebarScaffold extends StatefulWidget {
   final BorderRadiusGeometry? borderRadius;
 
   @override
-  State<SidebarScaffold> createState() => _SidebarScaffoldState();
+  State<UnaSidebarScaffold> createState() => _SidebarScaffoldState();
 }
 
-class _SidebarScaffoldState extends State<SidebarScaffold> {
-  SidebarController? _internalController;
+class _SidebarScaffoldState extends State<UnaSidebarScaffold> {
+  UnaSidebarController? _internalController;
 
-  SidebarController get controller => widget.controller ?? _internalController!;
+  UnaSidebarController get controller =>
+      widget.controller ?? _internalController!;
 
   late bool _lastOpen;
   bool _sheetShowing = false;
@@ -322,7 +323,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
   /// (a search typed into it, a group opened) through this, not through
   /// the widget it was opened with. It outlives this State as the route
   /// does, and goes with it.
-  late final ValueNotifier<Sidebar> _sheetSidebar = ValueNotifier(
+  late final ValueNotifier<UnaSidebar> _sheetSidebar = ValueNotifier(
     widget.sidebar,
   );
 
@@ -330,7 +331,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
   void initState() {
     super.initState();
     if (widget.controller == null) {
-      _internalController = SidebarController(isOpen: widget.initiallyOpen);
+      _internalController = UnaSidebarController(isOpen: widget.initiallyOpen);
     }
     _lastOpen = controller.isOpen;
     controller.addListener(_onControllerChanged);
@@ -340,7 +341,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
   }
 
   @override
-  void didUpdateWidget(SidebarScaffold oldWidget) {
+  void didUpdateWidget(UnaSidebarScaffold oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
       (oldWidget.controller ?? _internalController)?.removeListener(
@@ -386,7 +387,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
     super.dispose();
   }
 
-  bool get _isMobile => Theme.of(context).formFactor == FormFactor.mobile;
+  bool get _isMobile => UnaTheme.of(context).formFactor == FormFactor.mobile;
 
   @override
   void didChangeDependencies() {
@@ -403,10 +404,10 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
     }
   }
 
-  /// The icon-rail width, resolved the same way [Sidebar] resolves it.
+  /// The icon-rail width, resolved the same way [UnaSidebar] resolves it.
   double get _collapsedWidth =>
       widget.sidebar.collapsedWidth ??
-      Theme.of(context).sidebarTheme.collapsedWidth ??
+      UnaTheme.of(context).sidebarTheme.collapsedWidth ??
       48;
 
   /// Heard after the focus tree has passed on the key, so a focused
@@ -466,14 +467,14 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
     final sidebar = widget.sidebar;
     _sheetSidebar.value = sidebar;
     final sheetSidebar = _sheetSidebar;
-    final theme = Theme.of(context).sidebarTheme;
+    final theme = UnaTheme.of(context).sidebarTheme;
     final effectiveMobileWidth =
         sidebar.mobileWidth ?? theme.mobileWidth ?? 288;
     // Resolved here rather than by the sheet: the route is built under the
     // navigator, which need not share this subtree's text direction.
     final sheetSide = switch (sidebar.side) {
-      SidebarSide.start => SheetSide.start,
-      SidebarSide.end => SheetSide.end,
+      UnaSidebarSide.start => UnaSheetSide.start,
+      UnaSidebarSide.end => UnaSheetSide.end,
     }.resolve(Directionality.of(context));
     // The route can outlive this State (dispose removes it a frame later),
     // and its builder re-runs on MediaQuery changes in the meantime — so
@@ -481,12 +482,12 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
     // whose `context` and `widget` are gone after unmount.
     final controller = this.controller;
     final collapsedWidth = _collapsedWidth;
-    showSheet<void>(
+    showUnaSheet<void>(
       context: context,
       side: sheetSide,
       builder: (sheetContext) {
         _sheetRoute = ModalRoute.of(sheetContext);
-        return SidebarScope(
+        return UnaSidebarScope(
           controller: controller,
           isMobile: true,
           inSheet: true,
@@ -495,23 +496,23 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
           variant: sidebar.variant,
           collapsible: sidebar.collapsible,
           collapsedWidth: collapsedWidth,
-          child: Sheet(
-            style: SheetTheme(
+          child: UnaSheet(
+            style: UnaSheetTheme(
               padding: EdgeInsets.zero,
               gap: 0,
               backgroundColor:
                   sidebar.backgroundColor ??
-                  Theme.of(sheetContext).sidebarTheme.backgroundColor,
+                  UnaTheme.of(sheetContext).sidebarTheme.backgroundColor,
               constraints: BoxConstraints.tightFor(width: effectiveMobileWidth),
             ),
             showCloseButton: false,
             // A drawer: any pointer drags it shut, a mouse too, as it does
-            // a `Scaffold`'s.
+            // a `UnaScaffold`'s.
             draggable: true,
             // The sidebar owns its scrolling; the sheet's own scroll view
             // would hand it unbounded height and break its Expanded column.
             scrollable: false,
-            child: ValueListenableBuilder<Sidebar>(
+            child: ValueListenableBuilder<UnaSidebar>(
               valueListenable: sheetSidebar,
               builder: (context, current, _) => current,
             ),
@@ -530,7 +531,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sidebarTheme = theme.sidebarTheme;
     final sidebar = widget.sidebar;
     final isMobile = _isMobile;
@@ -538,7 +539,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
 
     var content = widget.body;
 
-    if (sidebar.variant == SidebarVariant.inset && !isMobile) {
+    if (sidebar.variant == UnaSidebarVariant.inset && !isMobile) {
       final margin = (sidebarTheme.insetMargin ?? const EdgeInsets.all(8))
           .resolve(
             Directionality.of(context),
@@ -547,7 +548,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
       // `m-2 ml-0`, except the start margin comes back when the sidebar is
       // fully collapsed (`peer-data-[state=collapsed]:ml-2` with offcanvas).
       final restoreStart =
-          collapsed && sidebar.collapsible == SidebarCollapsible.offcanvas;
+          collapsed && sidebar.collapsible == UnaSidebarCollapsible.offcanvas;
       content = Container(
         margin: EdgeInsetsDirectional.only(
           start: restoreStart ? margin.left : 0,
@@ -573,7 +574,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
     // disappears along with the panel, so there is nothing to grab.
     if (!isMobile &&
         sidebar.rail &&
-        sidebar.collapsible == SidebarCollapsible.icon) {
+        sidebar.collapsible == UnaSidebarCollapsible.icon) {
       content = Stack(
         clipBehavior: Clip.none,
         children: [
@@ -581,8 +582,8 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
           PositionedDirectional(
             top: 0,
             bottom: 0,
-            start: sidebar.side == SidebarSide.start ? -8 : null,
-            end: sidebar.side == SidebarSide.end ? -8 : null,
+            start: sidebar.side == UnaSidebarSide.start ? -8 : null,
+            end: sidebar.side == UnaSidebarSide.end ? -8 : null,
             width: 16,
             child: const _SidebarRail(),
           ),
@@ -597,8 +598,8 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
       body = Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: switch (sidebar.side) {
-          SidebarSide.start => [sidebar, Expanded(child: content)],
-          SidebarSide.end => [Expanded(child: content), sidebar],
+          UnaSidebarSide.start => [sidebar, Expanded(child: content)],
+          UnaSidebarSide.end => [Expanded(child: content), sidebar],
         },
       );
     }
@@ -607,7 +608,7 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
       body = ClipRRect(borderRadius: widget.borderRadius!, child: body);
     }
 
-    return SidebarScope(
+    return UnaSidebarScope(
       controller: controller,
       isMobile: isMobile,
       inSheet: false,
@@ -621,21 +622,21 @@ class _SidebarScaffoldState extends State<SidebarScaffold> {
   }
 }
 
-/// {@template Sidebar}
+/// {@template UnaSidebar}
 /// A composable, collapsible side navigation panel.
 ///
-/// Mirrors shadcn/ui's `Sidebar`. Always used inside a [SidebarScaffold],
+/// Mirrors shadcn/ui's `Sidebar`. Always used inside a [UnaSidebarScaffold],
 /// which owns the open state and the responsive behaviour. Content is composed
-/// from [SidebarGroup]s of [SidebarMenu]s, with optional [header] and
+/// from [UnaSidebarGroup]s of [UnaSidebarMenu]s, with optional [header] and
 /// [footer] slots pinned outside the scrollable area.
 /// {@endtemplate}
-class Sidebar extends StatelessWidget {
-  /// {@macro Sidebar}
-  const Sidebar({
+class UnaSidebar extends StatelessWidget {
+  /// {@macro UnaSidebar}
+  const UnaSidebar({
     super.key,
-    this.side = SidebarSide.start,
-    this.variant = SidebarVariant.sidebar,
-    this.collapsible = SidebarCollapsible.offcanvas,
+    this.side = UnaSidebarSide.start,
+    this.variant = UnaSidebarVariant.sidebar,
+    this.collapsible = UnaSidebarCollapsible.offcanvas,
     this.header,
     this.footer,
     this.children = const [],
@@ -650,14 +651,14 @@ class Sidebar extends StatelessWidget {
   });
 
   /// The edge of the layout that the sidebar sits on. Defaults to
-  /// [SidebarSide.start].
-  final SidebarSide side;
+  /// [UnaSidebarSide.start].
+  final UnaSidebarSide side;
 
-  /// The visual variant. Defaults to [SidebarVariant.sidebar].
-  final SidebarVariant variant;
+  /// The visual variant. Defaults to [UnaSidebarVariant.sidebar].
+  final UnaSidebarVariant variant;
 
-  /// How the sidebar collapses. Defaults to [SidebarCollapsible.offcanvas].
-  final SidebarCollapsible collapsible;
+  /// How the sidebar collapses. Defaults to [UnaSidebarCollapsible.offcanvas].
+  final UnaSidebarCollapsible collapsible;
 
   /// Pinned above the scrollable content, shadcn's `SidebarHeader`.
   final Widget? header;
@@ -665,43 +666,43 @@ class Sidebar extends StatelessWidget {
   /// Pinned below the scrollable content, shadcn's `SidebarFooter`.
   final Widget? footer;
 
-  /// The scrollable content, typically [SidebarGroup]s.
+  /// The scrollable content, typically [UnaSidebarGroup]s.
   final List<Widget> children;
 
   /// Whether the sidebar shows a grab rail on its inner edge that toggles
   /// it, shadcn/ui's `SidebarRail`: the edge highlights under the pointer,
   /// shows a resize cursor, and a click collapses or expands the sidebar.
   ///
-  /// Only takes effect with [SidebarCollapsible.icon] — with the other
+  /// Only takes effect with [UnaSidebarCollapsible.icon] — with the other
   /// modes the edge leaves the screen together with the panel.
   final bool rail;
 
-  /// {@template Sidebar.width}
+  /// {@template UnaSidebar.width}
   /// The expanded width, shadcn's `--sidebar-width` (16rem).
   /// {@endtemplate}
   final double? width;
 
-  /// {@template Sidebar.collapsedWidth}
+  /// {@template UnaSidebar.collapsedWidth}
   /// The icon-rail width, shadcn's `--sidebar-width-icon` (3rem).
   /// {@endtemplate}
   final double? collapsedWidth;
 
-  /// {@template Sidebar.mobileWidth}
+  /// {@template UnaSidebar.mobileWidth}
   /// The width of the mobile sheet, shadcn's 18rem.
   /// {@endtemplate}
   final double? mobileWidth;
 
-  /// {@template Sidebar.backgroundColor}
+  /// {@template UnaSidebar.backgroundColor}
   /// The surface colour, defaults to the scheme's `sidebar`.
   /// {@endtemplate}
   final Color? backgroundColor;
 
-  /// {@template Sidebar.borderColor}
+  /// {@template UnaSidebar.borderColor}
   /// The hairline colour, defaults to the scheme's `sidebarBorder`.
   /// {@endtemplate}
   final Color? borderColor;
 
-  /// {@template Sidebar.scrollController}
+  /// {@template UnaSidebar.scrollController}
   /// Controls the scrollable content area — the region holding [children],
   /// between [header] and [footer].
   ///
@@ -719,15 +720,15 @@ class Sidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final scope = SidebarScope.maybeOf(context);
-    // On its own — a `Scaffold`'s drawer, the content of a sheet, a panel
+    final scope = UnaSidebarScope.maybeOf(context);
+    // On its own — a `UnaScaffold`'s drawer, the content of a sheet, a panel
     // of a split view — the sidebar is its own host.
     if (scope == null) return _StandaloneSidebar(sidebar: this);
     return _buildIn(context, scope);
   }
 
-  Widget _buildIn(BuildContext context, SidebarScope scope) {
-    final theme = Theme.of(context);
+  Widget _buildIn(BuildContext context, UnaSidebarScope scope) {
+    final theme = UnaTheme.of(context);
     final sidebarTheme = theme.sidebarTheme;
 
     final effectiveBackgroundColor =
@@ -774,8 +775,8 @@ class Sidebar extends StatelessWidget {
       );
     }
 
-    final floating = variant == SidebarVariant.floating;
-    // The bars of a `Scaffold` above lie over the page and say how much of
+    final floating = variant == UnaSidebarVariant.floating;
+    // The bars of a `UnaScaffold` above lie over the page and say how much of
     // it they cover in the padding they hand down. The panel runs on under
     // them, as the page does, and its column starts and ends clear of them;
     // a floating panel keeps clear of them altogether.
@@ -804,7 +805,7 @@ class Sidebar extends StatelessWidget {
     // at the clip edge instead of throwing a RenderFlex overflow; the widgets
     // that *should* shrink (menu buttons) do so themselves via
     // `scope.collapsed`, independent of the width they are laid out at.
-    if (collapsible == SidebarCollapsible.icon) {
+    if (collapsible == UnaSidebarCollapsible.icon) {
       final innerWidth =
           effectiveWidth - (floating ? floatingMargin.horizontal : 0);
       content = OverflowBox(
@@ -816,22 +817,22 @@ class Sidebar extends StatelessWidget {
     }
 
     switch (variant) {
-      case SidebarVariant.sidebar:
+      case UnaSidebarVariant.sidebar:
         content = DecoratedBox(
           decoration: BoxDecoration(
             color: effectiveBackgroundColor,
             border: BorderDirectional(
-              start: side == SidebarSide.end
+              start: side == UnaSidebarSide.end
                   ? BorderSide(color: effectiveBorderColor)
                   : BorderSide.none,
-              end: side == SidebarSide.start
+              end: side == UnaSidebarSide.start
                   ? BorderSide(color: effectiveBorderColor)
                   : BorderSide.none,
             ),
           ),
           child: content,
         );
-      case SidebarVariant.floating:
+      case UnaSidebarVariant.floating:
         content = Padding(
           padding: floatingMargin,
           child: Container(
@@ -845,7 +846,7 @@ class Sidebar extends StatelessWidget {
             child: content,
           ),
         );
-      case SidebarVariant.inset:
+      case UnaSidebarVariant.inset:
         content = ColoredBox(
           color: effectiveBackgroundColor,
           child: content,
@@ -854,30 +855,30 @@ class Sidebar extends StatelessWidget {
 
     final open = scope.open;
     final double targetWidth;
-    if (collapsible == SidebarCollapsible.none || open) {
+    if (collapsible == UnaSidebarCollapsible.none || open) {
       targetWidth = effectiveWidth;
     } else {
       targetWidth = switch (collapsible) {
-        SidebarCollapsible.offcanvas => 0,
+        UnaSidebarCollapsible.offcanvas => 0,
         // Floating and inset keep their outer margin around the icon rail:
         // `w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]`.
-        SidebarCollapsible.icon =>
+        UnaSidebarCollapsible.icon =>
           effectiveCollapsedWidth +
-              (floating || variant == SidebarVariant.inset
+              (floating || variant == UnaSidebarVariant.inset
                   ? floatingMargin.horizontal
                   : 0),
-        SidebarCollapsible.none => effectiveWidth,
+        UnaSidebarCollapsible.none => effectiveWidth,
       };
     }
 
     // Offcanvas slides the fixed-width panel out; anchoring it to the inner
     // edge clips the outer part first, like the reference's `left: -width`.
     // Icon mode instead re-lays the content out at the animated width.
-    if (collapsible == SidebarCollapsible.offcanvas) {
+    if (collapsible == UnaSidebarCollapsible.offcanvas) {
       content = OverflowBox(
         minWidth: effectiveWidth,
         maxWidth: effectiveWidth,
-        alignment: side == SidebarSide.start
+        alignment: side == UnaSidebarSide.start
             ? AlignmentDirectional.centerEnd
             : AlignmentDirectional.centerStart,
         child: content,
@@ -887,7 +888,7 @@ class Sidebar extends StatelessWidget {
     // A panel slid off the screen is gone for the keyboard and for
     // assistive technology too: its rows are not Tab stops, and nothing
     // reads them, while it is closed.
-    final hidden = collapsible == SidebarCollapsible.offcanvas && !open;
+    final hidden = collapsible == UnaSidebarCollapsible.offcanvas && !open;
     content = ExcludeFocus(
       excluding: hidden,
       child: ExcludeSemantics(
@@ -917,24 +918,24 @@ class Sidebar extends StatelessWidget {
   );
 }
 
-/// Hosts a [Sidebar] that has no [SidebarScaffold] above it, so that its
-/// menu widgets find the [SidebarScope] they read.
+/// Hosts a [UnaSidebar] that has no [UnaSidebarScaffold] above it, so that its
+/// menu widgets find the [UnaSidebarScope] they read.
 ///
 /// The sidebar is shown the way the scaffold's own sheet shows it: its
 /// column on its surface, expanded, as large as it is allowed to be. A
-/// [SidebarTrigger] inside closes the panel the sidebar is in — a drawer, a
+/// [UnaSidebarTrigger] inside closes the panel the sidebar is in — a drawer, a
 /// sheet — and does nothing in a page.
 class _StandaloneSidebar extends StatefulWidget {
   const _StandaloneSidebar({required this.sidebar});
 
-  final Sidebar sidebar;
+  final UnaSidebar sidebar;
 
   @override
   State<_StandaloneSidebar> createState() => _StandaloneSidebarState();
 }
 
 class _StandaloneSidebarState extends State<_StandaloneSidebar> {
-  late final SidebarController _controller = SidebarController()
+  late final UnaSidebarController _controller = UnaSidebarController()
     ..setMobileOpen(true)
     ..addListener(_handleToggle);
 
@@ -968,7 +969,7 @@ class _StandaloneSidebarState extends State<_StandaloneSidebar> {
   @override
   Widget build(BuildContext context) {
     final sidebar = widget.sidebar;
-    return SidebarScope(
+    return UnaSidebarScope(
       controller: _controller,
       isMobile: true,
       inSheet: true,
@@ -978,11 +979,11 @@ class _StandaloneSidebarState extends State<_StandaloneSidebar> {
       collapsible: sidebar.collapsible,
       collapsedWidth:
           sidebar.collapsedWidth ??
-          Theme.of(context).sidebarTheme.collapsedWidth ??
+          UnaTheme.of(context).sidebarTheme.collapsedWidth ??
           48,
       child: Builder(
         builder: (context) =>
-            sidebar._buildIn(context, SidebarScope.of(context)),
+            sidebar._buildIn(context, UnaSidebarScope.of(context)),
       ),
     );
   }
@@ -1003,7 +1004,7 @@ class _SidebarColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sidebarTheme = Theme.of(context).sidebarTheme;
+    final sidebarTheme = UnaTheme.of(context).sidebarTheme;
     final contentGap = sidebarTheme.contentGap ?? 8;
 
     final spaced = <Widget>[
@@ -1041,13 +1042,13 @@ class _SidebarColumn extends StatelessWidget {
 }
 
 /// A ghost icon button that toggles the enclosing sidebar, shadcn/ui's
-/// `SidebarTrigger`.
+/// `UnaSidebarTrigger`.
 ///
 /// Assistive technology hears it as "Toggle sidebar", expanded while the
 /// sidebar it toggles is open.
-class SidebarTrigger extends StatelessWidget {
+class UnaSidebarTrigger extends StatelessWidget {
   /// Creates a trigger for the enclosing sidebar.
-  const SidebarTrigger({super.key, this.icon, this.onPressed});
+  const UnaSidebarTrigger({super.key, this.icon, this.onPressed});
 
   /// The icon, defaults to `PanelLeft`.
   final Widget? icon;
@@ -1057,8 +1058,8 @@ class SidebarTrigger extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scope = SidebarScope.of(context);
+    final theme = UnaTheme.of(context);
+    final scope = UnaSidebarScope.of(context);
     final radius = theme.radii.sm;
     // The controller, not the scope: the scope does not change when the
     // phone's sheet opens.
@@ -1132,8 +1133,8 @@ class _SidebarRailState extends State<_SidebarRail> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scope = SidebarScope.of(context);
+    final theme = UnaTheme.of(context);
+    final scope = UnaSidebarScope.of(context);
     final borderColor =
         theme.sidebarTheme.borderColor ?? theme.colorScheme.sidebarBorder;
 
@@ -1141,7 +1142,7 @@ class _SidebarRailState extends State<_SidebarRail> {
     // reference: `[[data-side=left]_&]:cursor-w-resize` flipping to
     // `e-resize` when collapsed, and mirrored on the right side.
     final onLeft =
-        (scope.side == SidebarSide.start) ==
+        (scope.side == UnaSidebarSide.start) ==
         (Directionality.of(context) == TextDirection.ltr);
     final cursor = onLeft == scope.open
         ? SystemMouseCursors.resizeLeft
@@ -1166,13 +1167,13 @@ class _SidebarRailState extends State<_SidebarRail> {
   }
 }
 
-/// {@template SidebarGroup}
+/// {@template UnaSidebarGroup}
 /// A titled section of sidebar content, shadcn/ui's `SidebarGroup` +
 /// `SidebarGroupLabel` + `SidebarGroupContent`.
 /// {@endtemplate}
-class SidebarGroup extends StatelessWidget {
-  /// {@macro SidebarGroup}
-  const SidebarGroup({
+class UnaSidebarGroup extends StatelessWidget {
+  /// {@macro UnaSidebarGroup}
+  const UnaSidebarGroup({
     super.key,
     this.label,
     this.action,
@@ -1186,13 +1187,13 @@ class SidebarGroup extends StatelessWidget {
   /// `SidebarGroupAction`.
   final Widget? action;
 
-  /// The content of the group, typically a [SidebarMenu].
+  /// The content of the group, typically a [UnaSidebarMenu].
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    final sidebarTheme = Theme.of(context).sidebarTheme;
-    final scope = SidebarScope.of(context);
+    final sidebarTheme = UnaTheme.of(context).sidebarTheme;
+    final scope = UnaSidebarScope.of(context);
     final collapsed = scope.collapsed;
 
     // A fixed box around one line of text, so it grows with the text.
@@ -1251,7 +1252,7 @@ class _GroupLabelRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sidebarTheme = theme.sidebarTheme;
     final labelStyle =
         sidebarTheme.groupLabelTextStyle ?? theme.textTheme.muted;
@@ -1279,16 +1280,16 @@ class _GroupLabelRow extends StatelessWidget {
 }
 
 /// A vertical list of menu rows, shadcn/ui's `SidebarMenu`.
-class SidebarMenu extends StatelessWidget {
+class UnaSidebarMenu extends StatelessWidget {
   /// Creates a menu with the given rows.
-  const SidebarMenu({super.key, required this.children});
+  const UnaSidebarMenu({super.key, required this.children});
 
-  /// The rows, typically [SidebarMenuButton]s.
+  /// The rows, typically [UnaSidebarMenuButton]s.
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    final gap = Theme.of(context).sidebarTheme.menuGap ?? 4;
+    final gap = UnaTheme.of(context).sidebarTheme.menuGap ?? 4;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1301,7 +1302,7 @@ class SidebarMenu extends StatelessWidget {
   }
 }
 
-/// {@template SidebarMenuButton}
+/// {@template UnaSidebarMenuButton}
 /// A row in a sidebar menu, shadcn/ui's `SidebarMenuButton`.
 ///
 /// Renders an icon, a label and an optional trailing widget; highlights with
@@ -1309,17 +1310,17 @@ class SidebarMenu extends StatelessWidget {
 /// it shrinks to a square and, when [tooltip] is given, shows the label as a
 /// tooltip instead.
 /// {@endtemplate}
-class SidebarMenuButton extends StatelessWidget {
-  /// {@macro SidebarMenuButton}
-  const SidebarMenuButton({
+class UnaSidebarMenuButton extends StatelessWidget {
+  /// {@macro UnaSidebarMenuButton}
+  const UnaSidebarMenuButton({
     super.key,
     this.onPressed,
     this.leading,
     required this.child,
     this.trailing,
     this.selected = false,
-    this.size = SidebarMenuButtonSize.regular,
-    this.variant = SidebarMenuButtonVariant.standard,
+    this.size = UnaSidebarMenuButtonSize.regular,
+    this.variant = UnaSidebarMenuButtonVariant.standard,
     this.tooltip,
     this.focusNode,
     this.enabled = true,
@@ -1341,15 +1342,15 @@ class SidebarMenuButton extends StatelessWidget {
   final bool selected;
 
   /// The height and text size of the row. Defaults to
-  /// [SidebarMenuButtonSize.regular].
+  /// [UnaSidebarMenuButtonSize.regular].
   ///
-  /// {@template SidebarMenuButton.height}
+  /// {@template UnaSidebarMenuButton.height}
   /// Height of a menu button, shadcn's `h-8`.
   /// {@endtemplate}
-  final SidebarMenuButtonSize size;
+  final UnaSidebarMenuButtonSize size;
 
-  /// The visual variant. Defaults to [SidebarMenuButtonVariant.standard].
-  final SidebarMenuButtonVariant variant;
+  /// The visual variant. Defaults to [UnaSidebarMenuButtonVariant.standard].
+  final UnaSidebarMenuButtonVariant variant;
 
   /// Shown next to the icon rail when collapsed.
   final String? tooltip;
@@ -1363,17 +1364,17 @@ class SidebarMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sidebarTheme = theme.sidebarTheme;
-    final scope = SidebarScope.of(context);
+    final scope = UnaSidebarScope.of(context);
     final collapsed = scope.collapsed;
 
     final (duration, curve) = _sidebarMotion(context);
 
     final expandedHeight = switch (size) {
-      SidebarMenuButtonSize.sm => sidebarTheme.menuButtonHeightSm ?? 28,
-      SidebarMenuButtonSize.regular => sidebarTheme.menuButtonHeight ?? 32,
-      SidebarMenuButtonSize.lg => sidebarTheme.menuButtonHeightLg ?? 48,
+      UnaSidebarMenuButtonSize.sm => sidebarTheme.menuButtonHeightSm ?? 28,
+      UnaSidebarMenuButtonSize.regular => sidebarTheme.menuButtonHeight ?? 32,
+      UnaSidebarMenuButtonSize.lg => sidebarTheme.menuButtonHeightLg ?? 48,
     };
 
     // In the icon rail every size becomes a square that fills the rail's
@@ -1402,7 +1403,7 @@ class SidebarMenuButton extends StatelessWidget {
               const EdgeInsets.symmetric(horizontal: 8));
 
     final textStyle = switch (size) {
-      SidebarMenuButtonSize.sm =>
+      UnaSidebarMenuButtonSize.sm =>
         sidebarTheme.menuButtonTextStyleSm ??
             sidebarTheme.menuButtonTextStyle ??
             theme.textTheme.small,
@@ -1419,7 +1420,7 @@ class SidebarMenuButton extends StatelessWidget {
     final radius = sidebarTheme.menuButtonBorderRadius ?? theme.radii.sm;
     final gap = sidebarTheme.menuButtonGap ?? 8;
 
-    final outline = variant == SidebarMenuButtonVariant.outline;
+    final outline = variant == UnaSidebarMenuButtonVariant.outline;
     final borderColor =
         sidebarTheme.borderColor ?? theme.colorScheme.sidebarBorder;
 
@@ -1511,7 +1512,7 @@ class SidebarMenuButton extends StatelessWidget {
           ),
         ),
         // The sidebar lays its content out at the expanded width even
-        // while the rail is collapsed (see Sidebar), so the square form
+        // while the rail is collapsed (see UnaSidebar), so the square form
         // needs an explicit width; the LayoutBuilder below supplies the
         // expanded target so both ends of the animation are finite.
         child: LayoutBuilder(
@@ -1570,10 +1571,10 @@ class SidebarMenuButton extends StatelessWidget {
     if (tooltip != null && collapsed && !scope.isMobile) {
       // The tooltip hangs off the button's inner side — away from the
       // screen edge the rail sits on — with the arrow pointing back at it.
-      final towardEnd = scope.side == SidebarSide.start;
+      final towardEnd = scope.side == UnaSidebarSide.start;
       final physicalRight =
           towardEnd == (Directionality.of(context) == TextDirection.ltr);
-      button = Tooltip(
+      button = UnaTooltip(
         anchor: Anchor(
           childAlignment: towardEnd
               ? AlignmentDirectional.centerEnd
@@ -1602,17 +1603,17 @@ class SidebarMenuButton extends StatelessWidget {
 }
 
 /// A count or status marker at the end of a menu row, shadcn/ui's
-/// `SidebarMenuBadge`.
-class SidebarMenuBadge extends StatelessWidget {
+/// `UnaSidebarMenuBadge`.
+class UnaSidebarMenuBadge extends StatelessWidget {
   /// Creates a badge that shows [child].
-  const SidebarMenuBadge({super.key, required this.child});
+  const UnaSidebarMenuBadge({super.key, required this.child});
 
   /// The content of the badge, usually a short text.
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sidebarTheme = theme.sidebarTheme;
     return Container(
       height: 20,
@@ -1630,9 +1631,9 @@ class SidebarMenuBadge extends StatelessWidget {
 /// A small hover-accent icon control, shadcn/ui's `SidebarMenuAction` and
 /// `SidebarGroupAction`: put it in a menu button's `trailing` or a group's
 /// `action` slot.
-class SidebarMenuAction extends StatelessWidget {
+class UnaSidebarMenuAction extends StatelessWidget {
   /// Creates an action button that shows [icon].
-  const SidebarMenuAction({
+  const UnaSidebarMenuAction({
     super.key,
     required this.icon,
     this.onPressed,
@@ -1654,7 +1655,7 @@ class SidebarMenuAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sidebarTheme = theme.sidebarTheme;
     final accent = sidebarTheme.accentColor ?? theme.colorScheme.sidebarAccent;
     final accentForeground =
@@ -1701,19 +1702,19 @@ class SidebarMenuAction extends StatelessWidget {
 }
 
 /// An indented, bordered list nested under a menu row, shadcn/ui's
-/// `SidebarMenuSub`. Hidden entirely in the icon rail.
-class SidebarMenuSub extends StatelessWidget {
+/// `UnaSidebarMenuSub`. Hidden entirely in the icon rail.
+class UnaSidebarMenuSub extends StatelessWidget {
   /// Creates a sub-menu with the given rows.
-  const SidebarMenuSub({super.key, required this.children});
+  const UnaSidebarMenuSub({super.key, required this.children});
 
-  /// The rows, typically [SidebarMenuSubButton]s.
+  /// The rows, typically [UnaSidebarMenuSubButton]s.
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sidebarTheme = theme.sidebarTheme;
-    final scope = SidebarScope.of(context);
+    final scope = UnaSidebarScope.of(context);
     if (scope.collapsed) return const SizedBox.shrink();
 
     final borderColor =
@@ -1743,10 +1744,10 @@ class SidebarMenuSub extends StatelessWidget {
   }
 }
 
-/// A row inside a [SidebarMenuSub], shadcn/ui's `SidebarMenuSubButton`.
-class SidebarMenuSubButton extends StatelessWidget {
+/// A row inside a [UnaSidebarMenuSub], shadcn/ui's `SidebarMenuSubButton`.
+class UnaSidebarMenuSubButton extends StatelessWidget {
   /// Creates a sub-menu row.
-  const SidebarMenuSubButton({
+  const UnaSidebarMenuSubButton({
     super.key,
     this.onPressed,
     this.leading,
@@ -1777,7 +1778,7 @@ class SidebarMenuSubButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final sidebarTheme = theme.sidebarTheme;
 
     final accent = sidebarTheme.accentColor ?? theme.colorScheme.sidebarAccent;
@@ -1867,25 +1868,25 @@ class SidebarMenuSubButton extends StatelessWidget {
 }
 
 /// A placeholder menu row while content loads, shadcn/ui's
-/// `SidebarMenuSkeleton`.
-class SidebarMenuSkeleton extends StatefulWidget {
+/// `UnaSidebarMenuSkeleton`.
+class UnaSidebarMenuSkeleton extends StatefulWidget {
   /// Creates a placeholder row.
-  const SidebarMenuSkeleton({super.key, this.showIcon = false});
+  const UnaSidebarMenuSkeleton({super.key, this.showIcon = false});
 
   /// Whether to show a square placeholder for the icon. Defaults to false.
   final bool showIcon;
 
   @override
-  State<SidebarMenuSkeleton> createState() => _SidebarMenuSkeletonState();
+  State<UnaSidebarMenuSkeleton> createState() => _SidebarMenuSkeletonState();
 }
 
-class _SidebarMenuSkeletonState extends State<SidebarMenuSkeleton> {
+class _SidebarMenuSkeletonState extends State<UnaSidebarMenuSkeleton> {
   // Random width between 50% and 90%, stable for this row's lifetime.
   final widthFactor = 0.5 + math.Random().nextDouble() * 0.4;
 
   @override
   Widget build(BuildContext context) {
-    final sidebarTheme = Theme.of(context).sidebarTheme;
+    final sidebarTheme = UnaTheme.of(context).sidebarTheme;
     final iconSize = sidebarTheme.iconSize ?? 16;
     final gap = sidebarTheme.menuButtonGap ?? 8;
     return Container(
@@ -1896,14 +1897,14 @@ class _SidebarMenuSkeletonState extends State<SidebarMenuSkeleton> {
       child: Row(
         children: [
           if (widget.showIcon) ...[
-            Skeleton(width: iconSize, height: iconSize),
+            UnaSkeleton(width: iconSize, height: iconSize),
             SizedBox(width: gap),
           ],
           Expanded(
             child: FractionallySizedBox(
               alignment: AlignmentDirectional.centerStart,
               widthFactor: widthFactor,
-              child: const Skeleton(height: 16),
+              child: const UnaSkeleton(height: 16),
             ),
           ),
         ],
@@ -1913,14 +1914,14 @@ class _SidebarMenuSkeletonState extends State<SidebarMenuSkeleton> {
 }
 
 /// A hairline between sidebar sections, shadcn/ui's `SidebarSeparator`.
-class SidebarDivider extends StatelessWidget {
+class UnaSidebarDivider extends StatelessWidget {
   /// Creates a separator.
-  const SidebarDivider({super.key});
+  const UnaSidebarDivider({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Divider(
+    final theme = UnaTheme.of(context);
+    return UnaDivider(
       margin: const EdgeInsets.symmetric(horizontal: 8),
       color: theme.sidebarTheme.borderColor ?? theme.colorScheme.sidebarBorder,
     );

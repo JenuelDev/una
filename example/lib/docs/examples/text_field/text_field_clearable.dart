@@ -8,7 +8,7 @@ class TextFieldClearableExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: const TextField(
+      child: const UnaTextField(
         initialValue: 'ada@example.com',
         placeholder: Text('Email'),
         // A clear button while the field has text. It keeps the focus.

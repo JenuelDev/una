@@ -15,10 +15,10 @@ import 'package:una/src/utils/extensions/text_style.dart';
 ///
 /// The text stays free: an option is a shortcut to a value, not the only
 /// way to give one. Where the value has to be one of a list, use
-/// `Select.withSearch` instead.
+/// `UnaSelect.withSearch` instead.
 ///
 /// ```dart
-/// Autocomplete<String>(
+/// UnaAutocomplete<String>(
 ///   placeholder: const Text('City'),
 ///   optionsBuilder: (value) {
 ///     final query = value.text.toLowerCase();
@@ -47,12 +47,12 @@ import 'package:una/src/utils/extensions/text_style.dart';
 /// [optionBuilder] what its row shows:
 ///
 /// ```dart
-/// Autocomplete<Person>(
+/// UnaAutocomplete<Person>(
 ///   optionsBuilder: (value) => directory.search(value.text),
 ///   displayStringForOption: (person) => person.name,
 ///   optionBuilder: (context, person) => Row(
 ///     children: [
-///       Avatar(person.photo),
+///       UnaAvatar(person.photo),
 ///       const Gap.sm(),
 ///       Text(person.name),
 ///     ],
@@ -61,13 +61,13 @@ import 'package:una/src/utils/extensions/text_style.dart';
 /// )
 /// ```
 ///
-/// The list is the menu surface a `Select` opens — glass in the default
+/// The list is the menu surface a `UnaSelect` opens — glass in the default
 /// style — as wide as the field, below it or above when there is more room
 /// there, on a phone as on a desktop. Its rows take their look from
-/// `ThemeData.selectOptionTheme`.
-class Autocomplete<T extends Object> extends StatefulWidget {
+/// `UnaThemeData.selectOptionTheme`.
+class UnaAutocomplete<T extends Object> extends StatefulWidget {
   /// Creates a field that suggests the options [optionsBuilder] returns.
-  const Autocomplete({
+  const UnaAutocomplete({
     super.key,
     required this.optionsBuilder,
     this.displayStringForOption,
@@ -154,7 +154,7 @@ class Autocomplete<T extends Object> extends StatefulWidget {
   final Duration debounce;
 
   /// The most height the list takes before it scrolls. Defaults to the
-  /// theme's `SelectTheme.maxHeight`.
+  /// theme's `UnaSelectTheme.maxHeight`.
   final double? maxOptionsHeight;
 
   /// Whether the options are asked for as soon as the field has the focus,
@@ -166,7 +166,7 @@ class Autocomplete<T extends Object> extends StatefulWidget {
   /// typed until an option is highlighted with the arrow keys.
   final bool autoHighlight;
 
-  /// {@macro TextField.clearable}
+  /// {@macro UnaTextField.clearable}
   final bool clearable;
 
   /// Whether the field takes the focus when it is first built.
@@ -181,14 +181,14 @@ class Autocomplete<T extends Object> extends StatefulWidget {
   /// Merged over the theme's text field decoration.
   final UnaDecoration? decoration;
 
-  /// {@macro TextField.semanticLabel}
+  /// {@macro UnaTextField.semanticLabel}
   final String? semanticLabel;
 
   @override
-  State<Autocomplete<T>> createState() => _AutocompleteState<T>();
+  State<UnaAutocomplete<T>> createState() => _AutocompleteState<T>();
 }
 
-class _AutocompleteState<T extends Object> extends State<Autocomplete<T>> {
+class _AutocompleteState<T extends Object> extends State<UnaAutocomplete<T>> {
   TextEditingController? _ownController;
   FocusNode? _ownFocusNode;
 
@@ -198,7 +198,7 @@ class _AutocompleteState<T extends Object> extends State<Autocomplete<T>> {
   FocusNode get _focusNode =>
       widget.focusNode ?? (_ownFocusNode ??= FocusNode());
 
-  final _popover = PopoverController();
+  final _popover = UnaPopoverController();
 
   /// Field and list are one tap region: a press on the list is not a press
   /// outside the field, so the caret stays where it is.
@@ -260,7 +260,7 @@ class _AutocompleteState<T extends Object> extends State<Autocomplete<T>> {
   }
 
   @override
-  void didUpdateWidget(Autocomplete<T> oldWidget) {
+  void didUpdateWidget(UnaAutocomplete<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
       (oldWidget.controller ?? _ownController)?.removeListener(_onTextChanged);
@@ -540,7 +540,7 @@ class _AutocompleteState<T extends Object> extends State<Autocomplete<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final select = theme.selectTheme;
 
     return LayoutBuilder(
@@ -549,7 +549,7 @@ class _AutocompleteState<T extends Object> extends State<Autocomplete<T>> {
         final width = constraints.maxWidth.isFinite
             ? constraints.maxWidth
             : null;
-        return Popover(
+        return UnaPopover(
           controller: _popover,
           // The caret stays in the field.
           requestFocus: false,
@@ -571,7 +571,7 @@ class _AutocompleteState<T extends Object> extends State<Autocomplete<T>> {
               listenable: _popover,
               builder: (context, child) =>
                   FieldSemantics(expanded: _popover.isOpen, child: child!),
-              child: TextField(
+              child: UnaTextField(
                 controller: _controller,
                 focusNode: _focusNode,
                 groupId: _group,
@@ -602,7 +602,7 @@ class _AutocompleteState<T extends Object> extends State<Autocomplete<T>> {
   }
 
   Widget _buildPanel(BuildContext context, double? width) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final select = theme.selectTheme;
     final optionTheme = theme.selectOptionTheme;
     final maxHeight = widget.maxOptionsHeight ?? select.maxHeight ?? 384;
@@ -674,11 +674,11 @@ class _AutocompleteState<T extends Object> extends State<Autocomplete<T>> {
 
 enum _Panel { options, loading, empty }
 
-/// One option of an `Autocomplete`'s list: a row in the look of a
-/// `SelectOption`, highlighted while the pointer is over it or the arrow
+/// One option of a `UnaAutocomplete`'s list: a row in the look of a
+/// `UnaSelectOption`, highlighted while the pointer is over it or the arrow
 /// keys are on it.
 ///
-/// Internal: shared by `Autocomplete` and `TagField`, and not exported.
+/// Internal: shared by `UnaAutocomplete` and `UnaTagField`, and not exported.
 class AutocompleteOptionRow extends StatefulWidget {
   /// Creates the row of the option at [index].
   const AutocompleteOptionRow({
@@ -762,7 +762,7 @@ class _AutocompleteOptionRowState extends State<AutocompleteOptionRow> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final option = theme.selectOptionTheme;
     final resting =
         option.textStyle ??
@@ -825,7 +825,7 @@ class _AutocompleteOptionRowState extends State<AutocompleteOptionRow> {
 /// everything else. While [any] is true the field leaves its list alone,
 /// and hands what it would have done to [afterUp].
 ///
-/// Internal: shared by `Autocomplete` and `TagField`, and not exported.
+/// Internal: shared by `UnaAutocomplete` and `UnaTagField`, and not exported.
 class OptionsPointers {
   final _down = <int>{};
   VoidCallback? _afterUp;

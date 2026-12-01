@@ -8,7 +8,7 @@ class TextFieldCounterExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: const TextField(
+      child: const UnaTextField(
         initialValue: 'Design systems',
         placeholder: Text('Headline'),
         // Counts user-perceived characters, and tells assistive technology

@@ -6,7 +6,7 @@ import '../../una_harness.dart';
 
 /// One glyph a cell: the test font is an em wide per glyph, so two digits
 /// at the theme's size do not fit a cell that fits them in any real font.
-const _small = CalendarTheme(
+const _small = UnaCalendarTheme(
   dayButtonTextStyle: TextStyle(fontSize: 8),
   selectedDayButtonTextStyle: TextStyle(fontSize: 8),
   insideRangeDayButtonTextStyle: TextStyle(fontSize: 8),
@@ -19,7 +19,7 @@ final _dayGrid = find.byWidgetPredicate(
 );
 
 void main() {
-  Finder dayOf(int day) => find.widgetWithText(Button, '$day');
+  Finder dayOf(int day) => find.widgetWithText(UnaButton, '$day');
 
   final may = DateTime(2024, 5, 15);
 
@@ -35,7 +35,7 @@ void main() {
           builder: (context, setState) {
             rebuild = setState;
             return Center(
-              child: Calendar(
+              child: UnaCalendar(
                 value: value,
                 initialMonth: may,
                 calendarTheme: _small,
@@ -44,16 +44,16 @@ void main() {
           },
         ),
       );
-      ButtonVariant? variantOf(int day) =>
-          tester.widget<Button>(dayOf(day).first).variant;
-      expect(variantOf(15), ButtonVariant.primary);
+      UnaButtonVariant? variantOf(int day) =>
+          tester.widget<UnaButton>(dayOf(day).first).variant;
+      expect(variantOf(15), UnaButtonVariant.primary);
       rebuild(() => value = DateTime(2024, 5, 20));
       await tester.pump();
-      expect(variantOf(15), ButtonVariant.ghost);
-      expect(variantOf(20), ButtonVariant.primary);
+      expect(variantOf(15), UnaButtonVariant.ghost);
+      expect(variantOf(20), UnaButtonVariant.primary);
       rebuild(() => value = null);
       await tester.pump();
-      expect(variantOf(20), ButtonVariant.ghost);
+      expect(variantOf(20), UnaButtonVariant.ghost);
     });
 
     testWidgets('min and max disable days and stop the navigation', (
@@ -62,7 +62,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: Calendar(
+          child: UnaCalendar(
             initialMonth: may,
             min: DateTime(2024, 5, 10, 18),
             max: DateTime(2024, 6, 2),
@@ -70,21 +70,24 @@ void main() {
           ),
         ),
       );
-      expect(tester.widget<Button>(dayOf(9).first).enabled, isFalse);
+      expect(tester.widget<UnaButton>(dayOf(9).first).enabled, isFalse);
       // The whole first day counts, whatever its time.
-      expect(tester.widget<Button>(dayOf(10).first).enabled, isTrue);
+      expect(tester.widget<UnaButton>(dayOf(10).first).enabled, isTrue);
       final nav = tester
-          .widgetList<IconButton>(find.byType(IconButton))
+          .widgetList<UnaIconButton>(find.byType(UnaIconButton))
           .toList();
       expect(nav.first.enabled, isFalse);
       expect(nav.last.enabled, isTrue);
-      await tester.tap(find.byType(IconButton).last);
+      await tester.tap(find.byType(UnaIconButton).last);
       await settle(tester);
       expect(find.text('June 2024'), findsOneWidget);
-      expect(tester.widget<Button>(dayOf(2).first).enabled, isTrue);
-      expect(tester.widget<Button>(dayOf(3).first).enabled, isFalse);
+      expect(tester.widget<UnaButton>(dayOf(2).first).enabled, isTrue);
+      expect(tester.widget<UnaButton>(dayOf(3).first).enabled, isFalse);
       expect(
-        tester.widgetList<IconButton>(find.byType(IconButton)).last.enabled,
+        tester
+            .widgetList<UnaIconButton>(find.byType(UnaIconButton))
+            .last
+            .enabled,
         isFalse,
       );
     });
@@ -95,7 +98,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: Calendar.range(
+          child: UnaCalendar.range(
             initialMonth: may,
             range: DateTimeRange(start: may),
             minDays: 2,
@@ -104,10 +107,10 @@ void main() {
           ),
         ),
       );
-      expect(tester.widget<Button>(dayOf(16).first).enabled, isFalse);
-      expect(tester.widget<Button>(dayOf(17).first).enabled, isTrue);
-      expect(tester.widget<Button>(dayOf(20).first).enabled, isTrue);
-      expect(tester.widget<Button>(dayOf(21).first).enabled, isFalse);
+      expect(tester.widget<UnaButton>(dayOf(16).first).enabled, isFalse);
+      expect(tester.widget<UnaButton>(dayOf(17).first).enabled, isTrue);
+      expect(tester.widget<UnaButton>(dayOf(20).first).enabled, isTrue);
+      expect(tester.widget<UnaButton>(dayOf(21).first).enabled, isFalse);
     });
 
     testWidgets('a range with both its days starts over on the next tap', (
@@ -117,7 +120,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: Calendar.range(
+          child: UnaCalendar.range(
             initialMonth: may,
             range: DateTimeRange(start: DateTime(2024, 5, 10), end: may),
             minDays: 2,
@@ -129,13 +132,13 @@ void main() {
       );
       // Too far from the 10th for an end, but a range that is done does
       // not bound the day a new one starts on.
-      expect(tester.widget<Button>(dayOf(25).first).enabled, isTrue);
+      expect(tester.widget<UnaButton>(dayOf(25).first).enabled, isTrue);
       await tester.tap(dayOf(25).first);
       await tester.pump();
       expect(reported.single, DateTimeRange(start: DateTime(2024, 5, 25)));
       // Waiting for its end, the new range bounds it again.
-      expect(tester.widget<Button>(dayOf(26).first).enabled, isFalse);
-      expect(tester.widget<Button>(dayOf(28).first).enabled, isTrue);
+      expect(tester.widget<UnaButton>(dayOf(26).first).enabled, isFalse);
+      expect(tester.widget<UnaButton>(dayOf(28).first).enabled, isTrue);
       await tester.tap(dayOf(28).first);
       await tester.pump();
       expect(
@@ -148,12 +151,12 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: Calendar(initialMonth: may, calendarTheme: _small),
+          child: UnaCalendar(initialMonth: may, calendarTheme: _small),
         ),
       );
       for (final day in [1, 15, 31]) {
         expect(
-          tester.widget<Button>(dayOf(day).first).style?.transitionDuration,
+          tester.widget<UnaButton>(dayOf(day).first).style?.transitionDuration,
           Duration.zero,
         );
       }
@@ -164,7 +167,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: Calendar.multiple(
+          child: UnaCalendar.multiple(
             initialMonth: may,
             maxSelected: 2,
             onValuesChanged: reported.add,
@@ -177,21 +180,21 @@ void main() {
       await tester.tap(dayOf(11).first);
       await tester.pump();
       expect(reported.last, hasLength(2));
-      expect(tester.widget<Button>(dayOf(12).first).enabled, isFalse);
-      expect(tester.widget<Button>(dayOf(11).first).enabled, isTrue);
+      expect(tester.widget<UnaButton>(dayOf(12).first).enabled, isFalse);
+      expect(tester.widget<UnaButton>(dayOf(11).first).enabled, isTrue);
     });
 
     testWidgets('calendarTheme restyles one calendar', (tester) async {
       await pumpUna(
         tester,
         Center(
-          child: Calendar(
+          child: UnaCalendar(
             initialMonth: may,
             calendarTheme: _small.merge(
-              CalendarTheme(
+              UnaCalendarTheme(
                 dayButtonSize: 50,
                 formatMonthYear: (date) => 'Month ${date.month}',
-                todayButtonVariant: ButtonVariant.outline,
+                todayButtonVariant: UnaButtonVariant.outline,
               ),
             ),
           ),
@@ -211,7 +214,7 @@ void main() {
         await pumpUna(
           tester,
           Center(
-            child: Calendar(
+            child: UnaCalendar(
               initialMonth: may,
               calendarTheme: _small,
               onMonthChanged: months.add,
@@ -230,7 +233,7 @@ void main() {
         final towardsRight = find.byIcon(PhosphorIconsRegular.caretRight);
         expect(towardsLeft, findsOneWidget);
         expect(towardsRight, findsOneWidget);
-        final calendar = tester.getRect(find.byType(Calendar));
+        final calendar = tester.getRect(find.byType(UnaCalendar));
         expect(tester.getCenter(towardsLeft).dx, lessThan(calendar.center.dx));
         expect(
           tester.getCenter(towardsRight).dx,
@@ -256,7 +259,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: Calendar(
+          child: UnaCalendar(
             initialMonth: may,
             calendarTheme: _small.copyWith(
               backNavigationButtonIcon: const PhosphorIcon(
@@ -271,7 +274,7 @@ void main() {
         textDirection: TextDirection.rtl,
       );
       expect(find.byIcon(PhosphorIconsRegular.caretLeft), findsNothing);
-      final calendar = tester.getRect(find.byType(Calendar));
+      final calendar = tester.getRect(find.byType(UnaCalendar));
       // Back is at the start, which is the right.
       expect(
         tester.getCenter(find.byIcon(PhosphorIconsRegular.arrowLeft)).dx,
@@ -284,12 +287,12 @@ void main() {
         tester,
         MediaQuery(
           data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
-          child: Center(child: Calendar(initialMonth: may)),
+          child: Center(child: UnaCalendar(initialMonth: may)),
         ),
       );
       final cell = themeOf(
         tester,
-        find.byType(Calendar),
+        find.byType(UnaCalendar),
       ).calendarTheme.dayButtonSize!;
       expect(tester.getSize(dayOf(15).first), Size.square(cell * 1.5));
       expect(tester.takeException(), isNull);
@@ -308,16 +311,16 @@ void main() {
             textScaler: TextScaler.linear(2),
           ),
           child: Center(
-            child: Calendar(
+            child: UnaCalendar(
               initialMonth: may,
-              captionLayout: CalendarCaptionLayout.dropdown,
+              captionLayout: UnaCalendarCaptionLayout.dropdown,
             ),
           ),
         ),
         formFactor: FormFactor.mobile,
       );
       expect(tester.takeException(), isNull);
-      final calendar = tester.getRect(find.byType(Calendar));
+      final calendar = tester.getRect(find.byType(UnaCalendar));
       expect(calendar.left, greaterThanOrEqualTo(0));
       expect(calendar.right, lessThanOrEqualTo(390));
       // Every day is on screen and can still be tapped.
@@ -333,7 +336,7 @@ void main() {
       await expectBuildsInEveryLayout(
         tester,
         (_) => Center(
-          child: Calendar.range(
+          child: UnaCalendar.range(
             initialMonth: may,
             numberOfMonths: 2,
             showWeekNumbers: true,

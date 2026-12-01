@@ -14,7 +14,7 @@ class _NumberFieldStepperExampleState extends State<NumberFieldStepperExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -23,7 +23,7 @@ class _NumberFieldStepperExampleState extends State<NumberFieldStepperExample> {
         const Gap.md(),
         // A compact pill with no typing. Hold a button to keep stepping;
         // it stops at the bounds.
-        NumberField.stepper(
+        UnaNumberField.stepper(
           value: quantity,
           min: 1,
           max: 9,

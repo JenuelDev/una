@@ -1,6 +1,6 @@
 # Indicator Badge
 
-A small count or dot pinned to the corner of another widget, such as unread messages on an icon or presence on an avatar. For a label that stands in the flow of text, use `Badge`.
+A small count or dot pinned to the corner of another widget, such as unread messages on an icon or presence on an avatar. For a label that stands in the flow of text, use `UnaBadge`.
 
 ## Counts on icons
 
@@ -19,7 +19,7 @@ class IndicatorBadgeCountExample extends StatelessWidget {
   Widget build(BuildContext context) {
     // The ring is what separates the badge from the icon under it. It
     // defaults to the card colour; these icons sit on the page instead.
-    final ring = Theme.of(context).colorScheme.background;
+    final ring = UnaTheme.of(context).colorScheme.background;
 
     return IconTheme.merge(
       data: const IconThemeData(size: 28),
@@ -28,29 +28,29 @@ class IndicatorBadgeCountExample extends StatelessWidget {
         runSpacing: 24,
         alignment: WrapAlignment.center,
         children: [
-          IndicatorBadge(
+          UnaIndicatorBadge(
             count: 3,
             ringColor: ring,
             semanticLabel: '3 unread messages',
             child: const PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
           ),
-          IndicatorBadge(
+          UnaIndicatorBadge(
             count: 128,
             ringColor: ring,
             child: const PhosphorIcon(PhosphorIconsRegular.bell),
           ),
-          IndicatorBadge(
+          UnaIndicatorBadge(
             count: 12,
             maxCount: 9,
             ringColor: ring,
             child: const PhosphorIcon(PhosphorIconsRegular.envelopeSimple),
           ),
-          IndicatorBadge(
+          UnaIndicatorBadge(
             ringColor: ring,
             child: const PhosphorIcon(PhosphorIconsRegular.usersThree),
           ),
           // A count of zero hides the badge unless `showZero` is set.
-          IndicatorBadge(
+          UnaIndicatorBadge(
             count: 0,
             ringColor: ring,
             child: const PhosphorIcon(PhosphorIconsRegular.briefcase),
@@ -77,16 +77,16 @@ class IndicatorBadgePresenceExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
 
     Widget person(String photo, String initial, {required Color color}) {
-      return IndicatorBadge(
+      return UnaIndicatorBadge(
         alignment: AlignmentDirectional.bottomEnd,
         overhang: 0,
         size: 12,
         color: color,
         ringColor: scheme.background,
-        child: Avatar(
+        child: UnaAvatar(
           photo,
           size: const Size.square(48),
           fallback: Text(initial),
@@ -134,34 +134,34 @@ class IndicatorBadgeStandaloneExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
-      child: Card(
-        style: CardTheme(padding: const EdgeInsets.all(8)),
+      child: UnaCard(
+        style: UnaCardTheme(padding: const EdgeInsets.all(8)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.tray),
               title: const Text('Inbox'),
-              trailing: const IndicatorBadge(count: 24),
+              trailing: const UnaIndicatorBadge(count: 24),
               onTap: () {},
             ),
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.userPlus),
               title: const Text('Invitations'),
-              trailing: IndicatorBadge(
+              trailing: UnaIndicatorBadge(
                 count: 2,
                 color: scheme.tint,
                 foregroundColor: scheme.tintForeground,
               ),
               onTap: () {},
             ),
-            ListTile(
+            UnaListTile(
               leading: const PhosphorIcon(PhosphorIconsRegular.calendarBlank),
               title: const Text('Events'),
-              trailing: IndicatorBadge(
+              trailing: UnaIndicatorBadge(
                 label: const Text('New'),
                 color: scheme.success,
               ),

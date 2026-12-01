@@ -9,10 +9,14 @@ part of 'tooltip.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TooltipTheme {
+mixin _$UnaTooltipTheme {
   bool get canMerge => true;
 
-  static TooltipTheme? lerp(TooltipTheme? a, TooltipTheme? b, double t) {
+  static UnaTooltipTheme? lerp(
+    UnaTooltipTheme? a,
+    UnaTooltipTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$TooltipTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TooltipTheme(
+    return UnaTooltipTheme(
       waitDuration: lerpDuration$(a.waitDuration, b.waitDuration, t),
       showDuration: lerpDuration$(a.showDuration, b.showDuration, t),
       anchor: t < 0.5 ? a.anchor : b.anchor,
@@ -45,7 +49,7 @@ mixin _$TooltipTheme {
     );
   }
 
-  TooltipTheme copyWith({
+  UnaTooltipTheme copyWith({
     Duration? waitDuration,
     Duration? showDuration,
     AnchorBase? anchor,
@@ -59,9 +63,9 @@ mixin _$TooltipTheme {
     double? arrowRadius,
     ImageFilter? filter,
   }) {
-    final _this = (this as TooltipTheme);
+    final _this = (this as UnaTooltipTheme);
 
-    return TooltipTheme(
+    return UnaTooltipTheme(
       waitDuration: waitDuration ?? _this.waitDuration,
       showDuration: showDuration ?? _this.showDuration,
       anchor: anchor ?? _this.anchor,
@@ -77,8 +81,8 @@ mixin _$TooltipTheme {
     );
   }
 
-  TooltipTheme merge(TooltipTheme? other) {
-    final _this = (this as TooltipTheme);
+  UnaTooltipTheme merge(UnaTooltipTheme? other) {
+    final _this = (this as UnaTooltipTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -114,8 +118,8 @@ mixin _$TooltipTheme {
       return false;
     }
 
-    final _this = (this as TooltipTheme);
-    final _other = (other as TooltipTheme);
+    final _this = (this as UnaTooltipTheme);
+    final _other = (other as UnaTooltipTheme);
 
     return _other.waitDuration == _this.waitDuration &&
         _other.showDuration == _this.showDuration &&
@@ -133,7 +137,7 @@ mixin _$TooltipTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TooltipTheme);
+    final _this = (this as UnaTooltipTheme);
 
     return Object.hash(
       runtimeType,

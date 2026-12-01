@@ -32,7 +32,7 @@ class _Screen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
@@ -40,13 +40,13 @@ class _Screen extends StatelessWidget {
         Text(label, style: theme.textTheme.small),
         PhoneFrame(
           height: 520,
-          child: Scaffold(
+          child: UnaScaffold(
             body: CustomScrollView(
               physics: const BouncingScrollPhysics(
                 parent: AlwaysScrollableScrollPhysics(),
               ),
               slivers: [
-                SliverAppBar.large(
+                UnaSliverAppBar.large(
                   liquidGlass: liquidGlass,
                   title: const Text('Summit Stage'),
                   subtitle: const Text(
@@ -75,9 +75,9 @@ class _Screen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  leading: BackButton(onPressed: () {}),
+                  leading: UnaBackButton(onPressed: () {}),
                   actions: [
-                    IconButton.ghost(
+                    UnaIconButton.ghost(
                       icon: const PhosphorIcon(
                         PhosphorIconsRegular.shareNetwork,
                       ),
@@ -91,7 +91,7 @@ class _Screen extends StatelessWidget {
                   sliver: SliverList.separated(
                     itemCount: 6,
                     separatorBuilder: (_, _) => const Gap.md(),
-                    itemBuilder: (context, index) => Card(
+                    itemBuilder: (context, index) => UnaCard(
                       title: Text('Night ${index + 1}'),
                       description: const Text('Main stage, 21:00'),
                       child: Text(

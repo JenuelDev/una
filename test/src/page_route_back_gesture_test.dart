@@ -28,7 +28,7 @@ Widget _app({
 }) {
   return UnaApp(
     navigatorKey: _navigator,
-    theme: ThemeData(motion: motion),
+    theme: UnaThemeData(motion: motion),
     formFactor: formFactor,
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
@@ -984,7 +984,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       unawaited(
-        showDialog<void>(
+        showUnaDialog<void>(
           context: nested.currentContext!,
           builder: (_) => const SizedBox.square(
             dimension: 100,
@@ -1062,8 +1062,8 @@ void main() {
             textDirection: TextDirection.ltr,
             child: MediaQuery(
               data: const MediaQueryData(size: _size),
-              child: Theme(
-                data: ThemeData().withFormFactor(FormFactor.mobile),
+              child: UnaTheme(
+                data: UnaThemeData().withFormFactor(FormFactor.mobile),
                 child: StatefulBuilder(
                   builder: (context, setState) {
                     rebuild = setState;

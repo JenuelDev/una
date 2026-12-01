@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'divider.g.theme.dart';
 
-/// {@template DividerTheme}
-/// Theme for the `Divider` widget.
+/// {@template UnaDividerTheme}
+/// Theme for the `UnaDivider` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class DividerTheme with _$DividerTheme {
-  /// {@macro DividerTheme}
-  const DividerTheme({
+class UnaDividerTheme with _$UnaDividerTheme {
+  /// {@macro UnaDividerTheme}
+  const UnaDividerTheme({
     bool canMerge = true,
     this.verticalMargin,
     this.horizontalMargin,
@@ -25,10 +25,10 @@ class DividerTheme with _$DividerTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Divider.color}
+  /// {@macro UnaDivider.color}
   final Color? color;
 
-  /// {@macro Divider.thickness}
+  /// {@macro UnaDivider.thickness}
   final double? thickness;
 
   /// The margin (or space) around the vertical divider.
@@ -37,13 +37,13 @@ class DividerTheme with _$DividerTheme {
   /// The margin (or space) around the horizontal divider.
   final EdgeInsetsGeometry? horizontalMargin;
 
-  /// {@macro Divider.borderRadius}
+  /// {@macro UnaDivider.borderRadius}
   final BorderRadiusGeometry? borderRadius;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static DividerTheme? lerp(
-    DividerTheme? a,
-    DividerTheme? b,
+  static UnaDividerTheme? lerp(
+    UnaDividerTheme? a,
+    UnaDividerTheme? b,
     double t,
-  ) => _$DividerTheme.lerp(a, b, t);
+  ) => _$UnaDividerTheme.lerp(a, b, t);
 }

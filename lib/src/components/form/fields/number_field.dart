@@ -5,11 +5,11 @@ import 'package:una/src/components/number_field.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// A [NumberField] that takes part in a `UnaForm`, with a label, a
+/// A [UnaNumberField] that takes part in a `UnaForm`, with a label, a
 /// description and validation.
 ///
 /// ```dart
-/// NumberFormField(
+/// UnaNumberFormField(
 ///   id: 'guests',
 ///   label: const Text('Guests'),
 ///   initialValue: 2,
@@ -18,9 +18,9 @@ import 'package:una/src/theme/theme.dart';
 ///   validator: (value) => value == null ? 'Say how many' : null,
 /// )
 /// ```
-class NumberFormField extends UnaFormField<num> {
+class UnaNumberFormField extends UnaFormField<num> {
   /// Creates a number form field.
-  NumberFormField({
+  UnaNumberFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -59,7 +59,7 @@ class NumberFormField extends UnaFormField<num> {
     NumberFormat? format,
 
     /// Whether the number is typed into a field or only stepped.
-    NumberFieldVariant variant = NumberFieldVariant.field,
+    UnaNumberFieldVariant variant = UnaNumberFieldVariant.field,
 
     /// Shown while the field is empty.
     Widget? placeholder,
@@ -77,12 +77,12 @@ class NumberFormField extends UnaFormField<num> {
     String? semanticLabel,
   }) : super(
          decorationBuilder: (context) =>
-             (Theme.of(context).textFieldTheme.decoration ??
+             (UnaTheme.of(context).textFieldTheme.decoration ??
                      const UnaDecoration())
                  .merge(decoration),
          builder: (state) {
            state as _NumberFormFieldState;
-           return NumberField(
+           return UnaNumberField(
              value: state.value,
              onChanged: state.enabled ? state.didChange : null,
              min: min,
@@ -104,9 +104,10 @@ class NumberFormField extends UnaFormField<num> {
        );
 
   @override
-  UnaFormFieldState<NumberFormField, num> createState() =>
+  UnaFormFieldState<UnaNumberFormField, num> createState() =>
       _NumberFormFieldState();
 }
 
-/// The state of a [NumberFormField].
-class _NumberFormFieldState extends UnaFormFieldState<NumberFormField, num> {}
+/// The state of a [UnaNumberFormField].
+class _NumberFormFieldState
+    extends UnaFormFieldState<UnaNumberFormField, num> {}

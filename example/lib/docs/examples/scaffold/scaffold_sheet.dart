@@ -2,7 +2,7 @@ import 'package:example/docs/phone_frame.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// An inline `Sheet` as the scaffold's `bottomSheet`: a summary resting at
+/// An inline `UnaSheet` as the scaffold's `bottomSheet`: a summary resting at
 /// the foot of the page that pulls up into the whole order. It has no route
 /// and no barrier, so the list behind it stays in use.
 class ScaffoldSheetExample extends StatefulWidget {
@@ -34,12 +34,15 @@ class _ScaffoldSheetExampleState extends State<ScaffoldSheetExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
-      child: Scaffold(
-        appBar: const AppBar(title: Text('Order')),
-        bottomSheet: Sheet(
-          detents: const [SheetDetent.height(112), SheetDetent.fraction(.6)],
+      child: UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Order')),
+        bottomSheet: UnaSheet(
+          detents: const [
+            UnaSheetDetent.height(112),
+            UnaSheetDetent.fraction(.6),
+          ],
           draggable: true,
           showDragHandle: true,
           title: Text('$_count items · €${_total.toStringAsFixed(2)}'),
@@ -49,12 +52,12 @@ class _ScaffoldSheetExampleState extends State<ScaffoldSheetExample> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final MapEntry(key: item, value: count) in _order.entries)
-                ListTile(
+                UnaListTile(
                   title: Text(item),
                   subtitle: Text(
                     '$count × €${_menu[item]!.toStringAsFixed(2)}',
                   ),
-                  trailing: IconButton.ghost(
+                  trailing: UnaIconButton.ghost(
                     icon: const PhosphorIcon(PhosphorIconsRegular.minus),
                     semanticLabel: 'Remove one $item',
                     onPressed: () => setState(() {
@@ -68,7 +71,7 @@ class _ScaffoldSheetExampleState extends State<ScaffoldSheetExample> {
                 ),
               Padding(
                 padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.md)),
-                child: Button(
+                child: UnaButton(
                   expands: true,
                   onPressed: _order.isEmpty ? null : () {},
                   child: const Text('Place order'),
@@ -80,7 +83,7 @@ class _ScaffoldSheetExampleState extends State<ScaffoldSheetExample> {
         body: ListView(
           children: [
             for (final MapEntry(key: item, value: price) in _menu.entries)
-              ListTile(
+              UnaListTile(
                 title: Text(item),
                 subtitle: Text('€${price.toStringAsFixed(2)}'),
                 trailing: const PhosphorIcon(PhosphorIconsRegular.plus),

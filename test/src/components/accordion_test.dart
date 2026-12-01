@@ -26,15 +26,15 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          Accordion<String>(
+          UnaAccordion<String>(
             initialValue: 'item1',
             children: const [
-              AccordionItem(
+              UnaAccordionItem(
                 value: 'item1',
                 title: Text('Item 1'),
                 child: Text('Content 1'),
               ),
-              AccordionItem(
+              UnaAccordionItem(
                 value: 'item2',
                 title: Text('Item 2'),
                 child: Text('Content 2'),
@@ -66,15 +66,15 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          Accordion.multiple(
+          UnaAccordion.multiple(
             initialValues: const ['item1'],
             children: const [
-              AccordionItem(
+              UnaAccordionItem(
                 value: 'item1',
                 title: Text('Item 1'),
                 child: Text('Content 1'),
               ),
-              AccordionItem(
+              UnaAccordionItem(
                 value: 'item2',
                 title: Text('Item 2'),
                 child: Text('Content 2'),
@@ -110,9 +110,9 @@ void main() {
 
       await tester.pumpWidget(
         createTestWidget(
-          Accordion<String>(
+          UnaAccordion<String>(
             children: const [
-              AccordionItem(
+              UnaAccordionItem(
                 value: 'item1',
                 title: Text('Item 1'),
                 padding: customPadding,
@@ -126,8 +126,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Find the AccordionItem
-      final itemFinder = find.byType(AccordionItem<String>);
+      // Find the UnaAccordionItem
+      final itemFinder = find.byType(UnaAccordionItem<String>);
       expect(itemFinder, findsOneWidget);
 
       // Check padding - look for the Padding widget that wraps the Row
@@ -173,9 +173,9 @@ void main() {
     testWidgets('handles hover effect correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Accordion<String>(
+          UnaAccordion<String>(
             children: const [
-              AccordionItem(
+              UnaAccordionItem(
                 value: 'item1',
                 title: Text('Item 1'),
                 underlineTitleOnHover: true,
@@ -187,8 +187,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Find the AccordionItem
-      final itemFinder = find.byType(AccordionItem<String>);
+      // Find the UnaAccordionItem
+      final itemFinder = find.byType(UnaAccordionItem<String>);
       expect(itemFinder, findsOneWidget);
 
       // Initial state - no underline
@@ -242,9 +242,9 @@ void main() {
     testWidgets('Accordion matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Accordion<String>(
+          UnaAccordion<String>(
             children: List.generate(2, (index) {
-              return AccordionItem(
+              return UnaAccordionItem(
                 value: 'item$index',
                 title: Text('Item $index'),
                 child: Text('Content $index'),
@@ -255,7 +255,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Accordion<String>),
+        find.byType(UnaAccordion<String>),
         matchesGoldenFile('goldens/accordion.png'),
       );
     });
@@ -268,9 +268,9 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpUna(
         tester,
-        Accordion<String>(
+        UnaAccordion<String>(
           children: const [
-            AccordionItem(
+            UnaAccordionItem(
               value: 'a',
               title: Text('Shipping'),
               child: Text('Content'),
@@ -306,10 +306,10 @@ void main() {
       var tapped = 0;
       await pumpUna(
         tester,
-        Accordion<String>(
+        UnaAccordion<String>(
           maintainState: true,
           children: [
-            AccordionItem(
+            UnaAccordionItem(
               value: 'a',
               title: const Text('Shipping'),
               child: GestureDetector(
@@ -317,7 +317,7 @@ void main() {
                 child: Focus(focusNode: inner, child: const Text('Content')),
               ),
             ),
-            const AccordionItem(
+            const UnaAccordionItem(
               value: 'b',
               title: Text('Returns'),
               child: Text('More'),

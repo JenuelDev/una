@@ -8,7 +8,7 @@ class TextFieldBasicExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: const TextField(
+      child: const UnaTextField(
         placeholder: Text('Email'),
         keyboardType: TextInputType.emailAddress,
       ),

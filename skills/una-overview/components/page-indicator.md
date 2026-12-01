@@ -26,13 +26,13 @@ class _PageIndicatorBasicExampleState extends State<PageIndicatorBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       gap: GapSize.lg,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(_steps[step], style: theme.textTheme.h4),
-        PageIndicator(
+        UnaPageIndicator(
           count: _steps.length,
           index: step,
           onSelected: (index) => setState(() => step = index),
@@ -41,12 +41,12 @@ class _PageIndicatorBasicExampleState extends State<PageIndicatorBasicExample> {
           gap: GapSize.sm,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Button.outline(
+            UnaButton.outline(
               enabled: step > 0,
               onPressed: () => setState(() => step--),
               child: const Text('Back'),
             ),
-            Button(
+            UnaButton(
               enabled: step < _steps.length - 1,
               onPressed: () => setState(() => step++),
               child: const Text('Next'),
@@ -61,7 +61,7 @@ class _PageIndicatorBasicExampleState extends State<PageIndicatorBasicExample> {
 
 ## Following a page view
 
-With the `PageController` of the view it describes, the pill follows a drag as it happens. More pages than `maxVisible` show as a window of dots, smaller at an edge that has more beyond it. `PageIndicatorVariant.overlay` is for dots over a photograph.
+With the `PageController` of the view it describes, the pill follows a drag as it happens. More pages than `maxVisible` show as a window of dots, smaller at an edge that has more beyond it. `UnaPageIndicatorVariant.overlay` is for dots over a photograph.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -104,7 +104,7 @@ class _PageIndicatorPageViewExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
       child: UnaColumn(
@@ -135,11 +135,11 @@ class _PageIndicatorPageViewExampleState
                     right: 0,
                     bottom: theme.layoutTheme.gap(GapSize.sm),
                     child: Center(
-                      child: PageIndicator(
+                      child: UnaPageIndicator(
                         count: _count,
                         index: page,
                         controller: controller,
-                        variant: PageIndicatorVariant.overlay,
+                        variant: UnaPageIndicatorVariant.overlay,
                       ),
                     ),
                   ),
@@ -147,7 +147,7 @@ class _PageIndicatorPageViewExampleState
               ),
             ),
           ),
-          PageIndicator(
+          UnaPageIndicator(
             count: _count,
             index: page,
             controller: controller,

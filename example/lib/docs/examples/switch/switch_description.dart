@@ -16,7 +16,7 @@ class _SwitchDescriptionExampleState extends State<SwitchDescriptionExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Switch(
+    return UnaSwitch(
       value: digest,
       onChanged: (value) => setState(() => digest = value),
       controlAffinity: ControlAffinity.trailing,

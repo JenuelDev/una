@@ -9,10 +9,10 @@ part of 'slider.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SliderTheme {
+mixin _$UnaSliderTheme {
   bool get canMerge => true;
 
-  static SliderTheme? lerp(SliderTheme? a, SliderTheme? b, double t) {
+  static UnaSliderTheme? lerp(UnaSliderTheme? a, UnaSliderTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$SliderTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SliderTheme(
+    return UnaSliderTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       min: lerpDouble$(a.min, b.min, t),
       max: lerpDouble$(a.max, b.max, t),
@@ -67,7 +67,7 @@ mixin _$SliderTheme {
     );
   }
 
-  SliderTheme copyWith({
+  UnaSliderTheme copyWith({
     LiquidGlassMode? liquidGlass,
     double? min,
     double? max,
@@ -85,9 +85,9 @@ mixin _$SliderTheme {
     double? thumbRadius,
     double? thumbPressScale,
   }) {
-    final _this = (this as SliderTheme);
+    final _this = (this as UnaSliderTheme);
 
-    return SliderTheme(
+    return UnaSliderTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       min: min ?? _this.min,
       max: max ?? _this.max,
@@ -110,8 +110,8 @@ mixin _$SliderTheme {
     );
   }
 
-  SliderTheme merge(SliderTheme? other) {
-    final _this = (this as SliderTheme);
+  UnaSliderTheme merge(UnaSliderTheme? other) {
+    final _this = (this as UnaSliderTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -151,8 +151,8 @@ mixin _$SliderTheme {
       return false;
     }
 
-    final _this = (this as SliderTheme);
-    final _other = (other as SliderTheme);
+    final _this = (this as UnaSliderTheme);
+    final _other = (other as UnaSliderTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.min == _this.min &&
@@ -174,7 +174,7 @@ mixin _$SliderTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SliderTheme);
+    final _this = (this as UnaSliderTheme);
 
     return Object.hash(
       runtimeType,

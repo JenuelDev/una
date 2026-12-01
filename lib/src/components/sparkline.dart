@@ -15,10 +15,10 @@ import 'package:una/src/utils/spring.dart';
 /// number: a stat tile's trend, a row of a table.
 ///
 /// ```dart
-/// StatTile(
+/// UnaStatTile(
 ///   value: const Text('2,350'),
 ///   label: const Text('Visitors'),
-///   trailing: const Sparkline(values: [12, 18, 15, 22, 19, 28, 31]),
+///   trailing: const UnaSparkline(values: [12, 18, 15, 22, 19, 28, 31]),
 /// )
 /// ```
 ///
@@ -26,18 +26,18 @@ import 'package:una/src/utils/spring.dart';
 /// [area] fades its colour down to the bottom. It takes the first colour of
 /// the theme's chart palette unless given a [color].
 ///
-/// It is `ChartTheme.sparklineSize` (96 × 32) unless its parent holds it to
+/// It is `UnaChartTheme.sparklineSize` (96 × 32) unless its parent holds it to
 /// a width or a height (a `SizedBox`, an `Expanded`). The
 /// line grows from the bottom when it first appears and moves to new
 /// values on the theme's motion. It has no tooltip: what it reads as is
 /// [semanticLabel] and the first and last value.
-class Sparkline extends StatefulWidget {
+class UnaSparkline extends StatefulWidget {
   /// Creates a sparkline of [values].
-  const Sparkline({
+  const UnaSparkline({
     required this.values,
     this.color,
     this.area = true,
-    this.interpolation = LineInterpolation.monotone,
+    this.interpolation = UnaLineInterpolation.monotone,
     this.valueFormatter,
     this.semanticLabel,
     super.key,
@@ -54,20 +54,20 @@ class Sparkline extends StatefulWidget {
   final bool area;
 
   /// How the line joins its points.
-  final LineInterpolation interpolation;
+  final UnaLineInterpolation interpolation;
 
   /// Writes a value for assistive technology.
-  final ChartValueFormatter? valueFormatter;
+  final UnaChartValueFormatter? valueFormatter;
 
   /// What the line shows, for assistive technology. Defaults to
   /// "Sparkline".
   final String? semanticLabel;
 
   @override
-  State<Sparkline> createState() => _SparklineState();
+  State<UnaSparkline> createState() => _SparklineState();
 }
 
-class _SparklineState extends State<Sparkline>
+class _SparklineState extends State<UnaSparkline>
     with SingleTickerProviderStateMixin {
   late final _progress = SpringController(vsync: this);
   List<double> _from = const [];
@@ -98,7 +98,7 @@ class _SparklineState extends State<Sparkline>
   }
 
   @override
-  void didUpdateWidget(Sparkline oldWidget) {
+  void didUpdateWidget(UnaSparkline oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (listEquals(widget.values, oldWidget.values)) return;
     final t = _progress.value;
@@ -140,7 +140,7 @@ class _SparklineState extends State<Sparkline>
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final chart = theme.chartTheme;
     final strings = UnaLocalizations.of(context);
     final numbers = ChartNumbers.of(context);
@@ -224,7 +224,7 @@ class _SparklinePainter extends CustomPainter {
   final double lineWidth;
   final double areaOpacity;
   final bool area;
-  final LineInterpolation interpolation;
+  final UnaLineInterpolation interpolation;
   final bool rtl;
 
   @override

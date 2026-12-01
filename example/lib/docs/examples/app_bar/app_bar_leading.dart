@@ -22,8 +22,8 @@ class _Page extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return UnaScaffold(
+      appBar: UnaAppBar(
         title: Text(
           dialog
               ? 'New message'
@@ -37,13 +37,13 @@ class _Page extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           gap: GapSize.md,
           children: [
-            Button.outline(
+            UnaButton.outline(
               onPressed: () => Navigator.of(context).push(
                 UnaPageRoute<void>(builder: (_) => _Page(depth: depth + 1)),
               ),
               child: const Text('Push a page'),
             ),
-            Button.outline(
+            UnaButton.outline(
               onPressed: () => Navigator.of(context).push(
                 UnaPageRoute<void>(
                   fullscreenDialog: true,

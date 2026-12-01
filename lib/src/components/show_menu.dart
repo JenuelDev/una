@@ -1,35 +1,35 @@
 part of 'context_menu.dart';
 
 /// Shows a menu at a point or next to a rectangle, for something that has
-/// no widget to hang a [ContextMenu] on: a hit on a canvas, a table cell, a
+/// no widget to hang a [UnaContextMenu] on: a hit on a canvas, a table cell, a
 /// row of a virtualised list, an action that picks from a few choices.
 ///
 /// Give either [position], a point in global coordinates — the menu opens
 /// with its corner there, as a context menu does at the pointer — or
 /// [anchorRect], a rectangle in global coordinates — the menu opens below
-/// it, aligned to its start edge, as a [DropdownMenu] does under its
+/// it, aligned to its start edge, as a [UnaDropdownMenu] does under its
 /// trigger. Either way it is mirrored or shifted to stay on screen.
 ///
-/// The [items] are a [ContextMenu]'s: [MenuItem], [MenuCheckboxItem],
-/// [MenuRadioGroup], [MenuLabel], [MenuDivider], submenus. The menu takes
-/// the keyboard focus, and closes on a tap outside, on Escape and on the
+/// The [items] are a [UnaContextMenu]'s: [UnaMenuItem], [UnaMenuCheckboxItem],
+/// [UnaMenuRadioGroup], [UnaMenuLabel], [UnaMenuDivider], submenus. The menu
+/// takes the keyboard focus, and closes on a tap outside, on Escape and on the
 /// system's back gesture.
 ///
 /// The returned future completes when the menu has closed: with the
-/// [MenuItem.value] of the row that closed it, or with null when it
+/// [UnaMenuItem.value] of the row that closed it, or with null when it
 /// was dismissed or the row has no value. A row's `onPressed` still runs.
 ///
 /// ```dart
-/// final action = await showMenu<CellAction>(
+/// final action = await showUnaMenu<CellAction>(
 ///   context: context,
 ///   position: details.globalPosition,
 ///   items: const [
-///     MenuItem(value: CellAction.copy, child: Text('Copy')),
-///     MenuItem(value: CellAction.clear, child: Text('Clear')),
+///     UnaMenuItem(value: CellAction.copy, child: Text('Copy')),
+///     UnaMenuItem(value: CellAction.clear, child: Text('Clear')),
 ///   ],
 /// );
 /// ```
-Future<T?> showMenu<T>({
+Future<T?> showUnaMenu<T>({
   required BuildContext context,
   required List<Widget> items,
   Offset? position,
@@ -41,7 +41,7 @@ Future<T?> showMenu<T>({
 }) {
   assert(
     (position == null) != (anchorRect == null),
-    'Give showMenu either a position or an anchorRect.',
+    'Give showUnaMenu either a position or an anchorRect.',
   );
   // A menu without rows shows nothing, and nothing could close it.
   if (items.isEmpty) return Future<T?>.value();
@@ -60,12 +60,12 @@ Future<T?> showMenu<T>({
         )
       : local(position!) & Size.zero;
 
-  // As `showDialog` does: a theme applied to the subtree the menu was
+  // As `showUnaDialog` does: a theme applied to the subtree the menu was
   // opened from is republished in the route, and the app's own is followed
   // live.
-  final ambientTheme = Theme.of(context, listen: false);
+  final ambientTheme = UnaTheme.of(context, listen: false);
   final themedLocally =
-      ambientTheme != Theme.maybeOf(navigator.context, listen: false);
+      ambientTheme != UnaTheme.maybeOf(navigator.context, listen: false);
   final opener = context;
 
   return navigator.push(
@@ -78,11 +78,11 @@ Future<T?> showMenu<T>({
       // The menu plays its own exit; the route stays for as long.
       reverseTransitionDuration: Motion.of(context).fast,
       themeOf: (routeContext) {
-        final appTheme = Theme.maybeOf(routeContext);
+        final appTheme = UnaTheme.maybeOf(routeContext);
         return !themedLocally && appTheme != null
             ? appTheme
             : opener.mounted
-            ? Theme.of(opener, listen: false)
+            ? UnaTheme.of(opener, listen: false)
             : ambientTheme;
       },
       settings: routeSettings,
@@ -90,7 +90,7 @@ Future<T?> showMenu<T>({
   );
 }
 
-/// Holds the value the row that closes a [showMenu] menu hands back.
+/// Holds the value the row that closes a [showUnaMenu] menu hands back.
 class _MenuResultHolder {
   Object? value;
 }
@@ -105,10 +105,10 @@ class _MenuResult extends InheritedWidget {
   bool updateShouldNotify(_MenuResult oldWidget) => holder != oldWidget.holder;
 }
 
-/// The route of [showMenu]: a [ContextMenu] that is open from the start,
+/// The route of [showUnaMenu]: a [UnaContextMenu] that is open from the start,
 /// anchored to an invisible box at the point or rectangle it was given.
 ///
-/// The menu is the same widget a `DropdownMenu` shows, so it arrives,
+/// The menu is the same widget a `UnaDropdownMenu` shows, so it arrives,
 /// leaves, takes the focus and paints as one. The route adds what a menu
 /// without a trigger needs: something to hold it, a barrier that keeps the
 /// page from reacting to the tap that closes it, and a future.
@@ -134,9 +134,9 @@ class _MenuRoute<T> extends PopupRoute<T> {
 
   final List<Widget> items;
   final BoxConstraints? constraints;
-  final ThemeData Function(BuildContext context) themeOf;
+  final UnaThemeData Function(BuildContext context) themeOf;
 
-  final _controller = PopoverController(isOpen: true);
+  final _controller = UnaPopoverController(isOpen: true);
   final _result = _MenuResultHolder();
 
   /// Whether the route has been popped or removed, by the menu or by
@@ -231,20 +231,20 @@ class _MenuRoute<T> extends PopupRoute<T> {
   ) {
     return _MenuResult(
       holder: _result,
-      child: ThemeScope(
+      child: UnaThemeScope(
         data: themeOf(context),
         child: Stack(
           children: [
             Positioned.fromRect(
               rect: anchor,
-              child: ContextMenu(
+              child: UnaContextMenu(
                 controller: _controller,
                 anchor: point != null
                     ? GlobalAnchor(
                         point!,
                         followerAnchor: AlignmentDirectional.topStart,
                       )
-                    : DropdownMenu.defaultAnchor,
+                    : UnaDropdownMenu.defaultAnchor,
                 constraints: constraints,
                 items: items,
                 child: const SizedBox.expand(),

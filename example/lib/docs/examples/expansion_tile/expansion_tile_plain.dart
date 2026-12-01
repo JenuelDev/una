@@ -16,7 +16,7 @@ class _ExpansionTilePlainExampleState extends State<ExpansionTilePlainExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       child: UnaColumn(
@@ -24,7 +24,7 @@ class _ExpansionTilePlainExampleState extends State<ExpansionTilePlainExample> {
         crossAxisAlignment: CrossAxisAlignment.start,
         gap: GapSize.sm,
         children: [
-          ExpansionTile(
+          UnaExpansionTile(
             title: const Text('Order #2041'),
             subtitle: const Text('3 items · Delivered Tuesday'),
             value: const Text('€38.50'),
@@ -34,13 +34,13 @@ class _ExpansionTilePlainExampleState extends State<ExpansionTilePlainExample> {
               start: theme.layoutTheme.gap(GapSize.lg),
             ),
             children: const [
-              ListTile(title: Text('Linen shirt'), value: Text('€24.00')),
-              ListTile(title: Text('Canvas tote'), value: Text('€9.50')),
-              ListTile(title: Text('Gift wrap'), value: Text('€5.00')),
+              UnaListTile(title: Text('Linen shirt'), value: Text('€24.00')),
+              UnaListTile(title: Text('Canvas tote'), value: Text('€9.50')),
+              UnaListTile(title: Text('Gift wrap'), value: Text('€5.00')),
             ],
           ),
-          Button.outline(
-            size: ButtonSize.sm,
+          UnaButton.outline(
+            size: UnaButtonSize.sm,
             onPressed: () => setState(() => _open = !_open),
             child: Text(_open ? 'Fold it away' : 'Show the items'),
           ),

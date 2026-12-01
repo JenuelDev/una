@@ -9,10 +9,10 @@ part of 'avatar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$AvatarTheme {
+mixin _$UnaAvatarTheme {
   bool get canMerge => true;
 
-  static AvatarTheme? lerp(AvatarTheme? a, AvatarTheme? b, double t) {
+  static UnaAvatarTheme? lerp(UnaAvatarTheme? a, UnaAvatarTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$AvatarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return AvatarTheme(
+    return UnaAvatarTheme(
       size: Size.lerp(a.size, b.size, t),
       shape: ShapeBorder.lerp(a.shape, b.shape, t),
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
@@ -33,15 +33,15 @@ mixin _$AvatarTheme {
     );
   }
 
-  AvatarTheme copyWith({
+  UnaAvatarTheme copyWith({
     Size? size,
     ShapeBorder? shape,
     Color? backgroundColor,
     BoxFit? fit,
   }) {
-    final _this = (this as AvatarTheme);
+    final _this = (this as UnaAvatarTheme);
 
-    return AvatarTheme(
+    return UnaAvatarTheme(
       size: size ?? _this.size,
       shape: shape ?? _this.shape,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
@@ -49,8 +49,8 @@ mixin _$AvatarTheme {
     );
   }
 
-  AvatarTheme merge(AvatarTheme? other) {
-    final _this = (this as AvatarTheme);
+  UnaAvatarTheme merge(UnaAvatarTheme? other) {
+    final _this = (this as UnaAvatarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -78,8 +78,8 @@ mixin _$AvatarTheme {
       return false;
     }
 
-    final _this = (this as AvatarTheme);
-    final _other = (other as AvatarTheme);
+    final _this = (this as UnaAvatarTheme);
+    final _other = (other as UnaAvatarTheme);
 
     return _other.size == _this.size &&
         _other.shape == _this.shape &&
@@ -89,7 +89,7 @@ mixin _$AvatarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as AvatarTheme);
+    final _this = (this as UnaAvatarTheme);
 
     return Object.hash(
       runtimeType,

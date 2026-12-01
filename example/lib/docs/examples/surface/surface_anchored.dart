@@ -1,16 +1,16 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// showPopover anchors a popover to a rectangle rather than a widget:
+/// showUnaPopover anchors a popover to a rectangle rather than a widget:
 /// here, wherever the canvas was clicked, with an arrow pointing at it.
 class SurfaceAnchoredExample extends StatelessWidget {
   const SurfaceAnchoredExample({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return GestureDetector(
-      onTapUp: (details) => showPopover<void>(
+      onTapUp: (details) => showUnaPopover<void>(
         context: context,
         anchorRect: Rect.fromCenter(
           center: details.globalPosition,

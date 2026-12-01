@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/color_scheme/base.dart';
 import 'package:una/src/theme/color_scheme/ocean.dart';
 
-// `ColorScheme.fromSeed`: a whole scheme from one colour, made the way the
+// `UnaColorScheme.fromSeed`: a whole scheme from one colour, made the way the
 // seven built-in schemes are (scripts/generate_color_schemes.dart): Ocean's
 // lightness, token by token, with the seed's hue for the accent and a
 // breath of it in the greys.
@@ -57,7 +57,7 @@ const _roles = <String, _Role>{
   'bar': _Role.neutral,
 };
 
-Map<String, Color> _tokens(ColorScheme s) => {
+Map<String, Color> _tokens(UnaColorScheme s) => {
   'background': s.background,
   'foreground': s.foreground,
   'card': s.card,
@@ -107,8 +107,8 @@ Map<String, Color> _tokens(ColorScheme s) => {
 final _oceanAccentChroma = _toOklch(const OceanColorScheme.light().primary).$2;
 
 /// The scheme made from [seed] for [brightness]; see
-/// [ColorScheme.fromSeed].
-ColorScheme schemeFromSeed(
+/// [UnaColorScheme.fromSeed].
+UnaColorScheme schemeFromSeed(
   Color seed,
   Brightness brightness, {
   Color? neutral,
@@ -163,7 +163,7 @@ ColorScheme schemeFromSeed(
     out['accentBorder'] = wash(.24);
   }
   Color t(String name) => out[name]!;
-  return ColorScheme(
+  return UnaColorScheme(
     background: t('background'),
     foreground: t('foreground'),
     card: t('card'),

@@ -1,6 +1,6 @@
 # Sheet
 
-A panel attached to an edge of the page. `showSheet` presents one over a barrier; a `Sheet` placed in the tree stays beside the content. It rests at detents, follows a finger, and takes its drag from the list inside it.
+A panel attached to an edge of the page. `showUnaSheet` presents one over a barrier; a `UnaSheet` placed in the tree stays beside the content. It rests at detents, follows a finger, and takes its drag from the list inside it.
 
 ## Sides
 
@@ -16,28 +16,28 @@ import 'package:una/una.dart';
 class SheetSidesExample extends StatelessWidget {
   const SheetSidesExample({super.key});
 
-  void _open(BuildContext context, SheetSide side) {
-    showSheet<void>(
+  void _open(BuildContext context, UnaSheetSide side) {
+    showUnaSheet<void>(
       context: context,
       side: side,
-      builder: (context) => Sheet(
+      builder: (context) => UnaSheet(
         title: const Text('Edit profile'),
         description: const Text(
           "Make changes to your profile here. Save when you're done.",
         ),
         actions: [
-          Button.outline(
+          UnaButton.outline(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Cancel'),
           ),
-          Button(
+          UnaButton(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Save changes'),
           ),
         ],
         child: const Padding(
           padding: EdgeInsets.symmetric(vertical: 12),
-          child: TextField(placeholder: Text('Name')),
+          child: UnaTextField(placeholder: Text('Name')),
         ),
       ),
     );
@@ -49,8 +49,8 @@ class SheetSidesExample extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (final side in SheetSide.values)
-          Button.outline(
+        for (final side in UnaSheetSide.values)
+          UnaButton.outline(
             onPressed: () => _open(context, side),
             child: Text(side.name),
           ),
@@ -62,7 +62,7 @@ class SheetSidesExample extends StatelessWidget {
 
 ## Detents
 
-`SheetDetent.content` (the default), `medium`, `large`, `full`, `fraction(…)` and `height(…)`. The handle resizes it with a mouse, the arrow keys and a screen reader; a `SheetController` sends it to a detent or closes it.
+`UnaSheetDetent.content` (the default), `medium`, `large`, `full`, `fraction(…)` and `height(…)`. The handle resizes it with a mouse, the arrow keys and a screen reader; a `UnaSheetController` sends it to a detent or closes it.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -70,14 +70,14 @@ import 'package:una/una.dart';
 
 /// Detents are the sizes a sheet rests at. Drag it, fling it, press the
 /// arrow keys with the handle focused, or send it somewhere with a
-/// `SheetController`.
+/// `UnaSheetController`.
 class SheetDetentsExample extends StatelessWidget {
   const SheetDetentsExample({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
-      onPressed: () => showSheet<void>(
+    return UnaButton.outline(
+      onPressed: () => showUnaSheet<void>(
         context: context,
         builder: (context) => const _TripSheet(),
       ),
@@ -94,8 +94,8 @@ class _TripSheet extends StatefulWidget {
 }
 
 class _TripSheetState extends State<_TripSheet> {
-  final _sheet = SheetController();
-  var _detent = SheetDetent.medium;
+  final _sheet = UnaSheetController();
+  var _detent = UnaSheetDetent.medium;
 
   @override
   void dispose() {
@@ -105,18 +105,18 @@ class _TripSheetState extends State<_TripSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final expanded = _detent == SheetDetent.large;
-    return Sheet(
+    final theme = UnaTheme.of(context);
+    final expanded = _detent == UnaSheetDetent.large;
+    return UnaSheet(
       controller: _sheet,
-      detents: const [SheetDetent.medium, SheetDetent.large],
+      detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
       onDetentChanged: (detent) => setState(() => _detent = detent),
       title: const Text('Lisbon, three days'),
       description: Text(expanded ? 'The whole plan' : 'Day one'),
       actions: [
-        Button.outline(
+        UnaButton.outline(
           onPressed: () => _sheet.animateTo(
-            expanded ? SheetDetent.medium : SheetDetent.large,
+            expanded ? UnaSheetDetent.medium : UnaSheetDetent.large,
           ),
           child: Text(expanded ? 'Show less' : 'Show all three days'),
         ),
@@ -179,19 +179,19 @@ class SheetListExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
-      onPressed: () => showSheet<void>(
+    return UnaButton.outline(
+      onPressed: () => showUnaSheet<void>(
         context: context,
-        builder: (context) => Sheet(
+        builder: (context) => UnaSheet(
           title: const Text('Liked by'),
-          detents: const [SheetDetent.medium, SheetDetent.large],
+          detents: const [UnaSheetDetent.medium, UnaSheetDetent.large],
           builder: (context, controller) => ListView.builder(
             controller: controller,
             itemCount: _names.length,
             itemBuilder: (context, index) {
               final name = _names[index];
-              return ListTile(
-                leading: Avatar(null, fallback: Text(name[0])),
+              return UnaListTile(
+                leading: UnaAvatar(null, fallback: Text(name[0])),
                 title: Text(name),
                 onTap: () => Navigator.of(context).pop(),
               );
@@ -213,7 +213,7 @@ No route, no barrier. Use it for something that stays with the page, such as a p
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// A `Sheet` placed in the tree is an inline sheet: no route and no barrier,
+/// A `UnaSheet` placed in the tree is an inline sheet: no route and no barrier,
 /// so what is behind it stays in use. Its detents are measured against its
 /// parent, and it cannot be dragged away — only its parent can remove it.
 class SheetInlineExample extends StatefulWidget {
@@ -228,7 +228,7 @@ class _SheetInlineExampleState extends State<SheetInlineExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ClipRRect(
       borderRadius: theme.radii.lg,
       child: SizedBox(
@@ -242,7 +242,7 @@ class _SheetInlineExampleState extends State<SheetInlineExample> {
                 color: theme.colorScheme.muted,
                 child: Align(
                   alignment: const Alignment(0, -.7),
-                  child: Button.outline(
+                  child: UnaButton.outline(
                     onPressed: () => setState(() => _taps++),
                     child: Text('Tapped $_taps times'),
                   ),
@@ -251,8 +251,11 @@ class _SheetInlineExampleState extends State<SheetInlineExample> {
             ),
             const Align(
               alignment: Alignment.bottomCenter,
-              child: Sheet(
-                detents: [SheetDetent.height(112), SheetDetent.fraction(.7)],
+              child: UnaSheet(
+                detents: [
+                  UnaSheetDetent.height(112),
+                  UnaSheetDetent.fraction(.7),
+                ],
                 // Draggable by a mouse too, anywhere on it.
                 draggable: true,
                 showDragHandle: true,
@@ -262,12 +265,12 @@ class _SheetInlineExampleState extends State<SheetInlineExample> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ListTile(title: Text('Saudade'), subtitle: Text('3:42')),
-                    ListTile(
+                    UnaListTile(title: Text('Saudade'), subtitle: Text('3:42')),
+                    UnaListTile(
                       title: Text('Bairro Alto'),
                       subtitle: Text('4:05'),
                     ),
-                    ListTile(title: Text('Tejo'), subtitle: Text('2:58')),
+                    UnaListTile(title: Text('Tejo'), subtitle: Text('2:58')),
                   ],
                 ),
               ),

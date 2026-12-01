@@ -9,14 +9,14 @@ part 'text_selection.g.theme.dart';
 /// ends of a selection, the toolbar over it and the magnifier shown while a
 /// handle or the caret is dragged.
 ///
-/// It is read by `UnaTextSelectionControls`, `TextSelectionToolbar` and
-/// `TextMagnifier`, and so by every `TextField`, `Textarea` and
-/// `SelectionArea`.
+/// It is read by `UnaTextSelectionControls`, `UnaTextSelectionToolbar` and
+/// `UnaTextMagnifier`, and so by every `UnaTextField`, `UnaTextarea` and
+/// `UnaSelectionArea`.
 @themeGen
 @immutable
-class TextSelectionTheme with _$TextSelectionTheme {
+class UnaTextSelectionTheme with _$UnaTextSelectionTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const TextSelectionTheme({
+  const UnaTextSelectionTheme({
     bool canMerge = true,
     this.handleColor,
     this.handleSize,
@@ -92,7 +92,7 @@ class TextSelectionTheme with _$TextSelectionTheme {
   // copy that shares it.
   @override
   bool operator ==(Object other) =>
-      other is TextSelectionTheme &&
+      other is UnaTextSelectionTheme &&
       listEquals(magnifierShadows, other.magnifierShadows) &&
       super == other.copyWith(magnifierShadows: magnifierShadows);
 
@@ -106,9 +106,9 @@ class TextSelectionTheme with _$TextSelectionTheme {
   );
 
   /// Linearly interpolates between two themes.
-  static TextSelectionTheme? lerp(
-    TextSelectionTheme? a,
-    TextSelectionTheme? b,
+  static UnaTextSelectionTheme? lerp(
+    UnaTextSelectionTheme? a,
+    UnaTextSelectionTheme? b,
     double t,
-  ) => _$TextSelectionTheme.lerp(a, b, t);
+  ) => _$UnaTextSelectionTheme.lerp(a, b, t);
 }

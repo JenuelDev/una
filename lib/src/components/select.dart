@@ -32,26 +32,26 @@ import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/gesture_detector.dart';
 import 'package:una/src/utils/provider.dart';
 
-/// Builder for the selected option widget in [Select].
-typedef SelectedOptionBuilder<T> = Widget Function(
+/// Builder for the selected option widget in [UnaSelect].
+typedef UnaSelectedOptionBuilder<T> = Widget Function(
   BuildContext context,
   T value,
 );
 
-/// Defines the different variants of the [Select] widget.
-enum SelectVariant {
-  /// Selects one option. Used by [Select.new].
+/// Defines the different variants of the [UnaSelect] widget.
+enum UnaSelectVariant {
+  /// Selects one option. Used by [UnaSelect.new].
   primary,
 
   /// Selects one option and shows a search field. Used by
-  /// [Select.withSearch].
+  /// [UnaSelect.withSearch].
   search,
 
-  /// Selects many options. Used by [Select.multiple].
+  /// Selects many options. Used by [UnaSelect.multiple].
   multiple,
 
   /// Selects many options and shows a search field. Used by
-  /// [Select.multipleWithSearch].
+  /// [UnaSelect.multipleWithSearch].
   multipleWithSearch,
 }
 
@@ -59,16 +59,16 @@ enum SelectVariant {
 ///
 /// It supports single and multiple selection, search functionality, and
 /// extensive customization through various properties.
-class Select<T> extends StatefulWidget {
+class UnaSelect<T> extends StatefulWidget {
   /// Creates a select that holds one value.
   ///
-  /// [variant] is [SelectVariant.primary], the default, or
-  /// [SelectVariant.search], which adds a search field and needs [search]
-  /// or [onSearchChanged]; [Select.withSearch] is the shortcut for it. For
-  /// several values, use [Select.multiple].
-  const Select({
+  /// [variant] is [UnaSelectVariant.primary], the default, or
+  /// [UnaSelectVariant.search], which adds a search field and needs [search]
+  /// or [onSearchChanged]; [UnaSelect.withSearch] is the shortcut for it. For
+  /// several values, use [UnaSelect.multiple].
+  const UnaSelect({
     super.key,
-    this.variant = SelectVariant.primary,
+    this.variant = UnaSelectVariant.primary,
     this.selectedOptionBuilder,
     this.options,
     this.optionsBuilder,
@@ -121,8 +121,9 @@ class Select<T> extends StatefulWidget {
        onValuesChanged = null,
        selectedOptionsBuilder = null,
        assert(
-         variant == SelectVariant.primary || variant == SelectVariant.search,
-         'Select() holds one value: use Select.multiple for the multiple '
+         variant == UnaSelectVariant.primary ||
+             variant == UnaSelectVariant.search,
+         'UnaSelect() holds one value: use UnaSelect.multiple for the multiple '
          'variants',
        ),
        assert(
@@ -130,15 +131,15 @@ class Select<T> extends StatefulWidget {
          'Either options or optionsBuilder must be provided',
        ),
        assert(
-         variant != SelectVariant.search ||
+         variant != UnaSelectVariant.search ||
              search != null ||
              onSearchChanged != null,
          'Either search or onSearchChanged must be provided for the search '
          'variant',
        );
 
-  /// Creates a [Select] with the search variant.
-  const Select.withSearch({
+  /// Creates a [UnaSelect] with the search variant.
+  const UnaSelect.withSearch({
     super.key,
     this.options,
     this.optionsBuilder,
@@ -187,7 +188,7 @@ class Select<T> extends StatefulWidget {
     this.searchFocusNode,
     this.onSearchSubmitted,
     this.onTap,
-  }) : variant = SelectVariant.search,
+  }) : variant = UnaSelectVariant.search,
        selectedOptionsBuilder = null,
        onValuesChanged = null,
        values = null,
@@ -203,13 +204,13 @@ class Select<T> extends StatefulWidget {
 
   /// Creates a select that holds several values.
   ///
-  /// [variant] is [SelectVariant.multiple], the default, or
-  /// [SelectVariant.multipleWithSearch], which adds a search field and
-  /// needs [search] or [onSearchChanged]; [Select.multipleWithSearch] is the
+  /// [variant] is [UnaSelectVariant.multiple], the default, or
+  /// [UnaSelectVariant.multipleWithSearch], which adds a search field and
+  /// needs [search] or [onSearchChanged]; [UnaSelect.multipleWithSearch] is the
   /// shortcut for it.
-  const Select.multiple({
+  const UnaSelect.multiple({
     super.key,
-    this.variant = SelectVariant.multiple,
+    this.variant = UnaSelectVariant.multiple,
     this.options,
     this.optionsBuilder,
     this.selectedOptionsBuilder,
@@ -262,25 +263,25 @@ class Select<T> extends StatefulWidget {
        selectedOptionBuilder = null,
        onChanged = null,
        assert(
-         variant == SelectVariant.multiple ||
-             variant == SelectVariant.multipleWithSearch,
-         'Select.multiple holds several values: use Select() for the single '
-         'variants',
+         variant == UnaSelectVariant.multiple ||
+             variant == UnaSelectVariant.multipleWithSearch,
+         'UnaSelect.multiple holds several values: use UnaSelect() for the '
+         'single variants',
        ),
        assert(
          options != null || optionsBuilder != null,
          'Either options or optionsBuilder must be provided',
        ),
        assert(
-         variant != SelectVariant.multipleWithSearch ||
+         variant != UnaSelectVariant.multipleWithSearch ||
              search != null ||
              onSearchChanged != null,
          'Either search or onSearchChanged must be provided for the search '
          'variant',
        );
 
-  /// Creates a [Select] with the multiple select and search variant.
-  const Select.multipleWithSearch({
+  /// Creates a [UnaSelect] with the multiple select and search variant.
+  const UnaSelect.multipleWithSearch({
     super.key,
     this.options,
     this.optionsBuilder,
@@ -329,7 +330,7 @@ class Select<T> extends StatefulWidget {
     this.searchFocusNode,
     this.onSearchSubmitted,
     this.onTap,
-  }) : variant = SelectVariant.multipleWithSearch,
+  }) : variant = UnaSelectVariant.multipleWithSearch,
        selectedOptionBuilder = null,
        onChanged = null,
        value = null,
@@ -343,7 +344,7 @@ class Select<T> extends StatefulWidget {
          'Either search or onSearchChanged must be provided',
        );
 
-  /// {@template Select.value}
+  /// {@template UnaSelect.value}
   /// The selected value of a single select, held by the parent: the select
   /// shows it and reports a choice through [onChanged] without changing by
   /// itself. Leave it null and give [initialValue] to let the select keep
@@ -351,14 +352,14 @@ class Select<T> extends StatefulWidget {
   /// {@endtemplate}
   final T? value;
 
-  /// {@template Select.values}
+  /// {@template UnaSelect.values}
   /// The selected values of a multiple select, held by the parent. Leave
   /// them null and give [initialValues] to let the select keep its own
   /// state.
   /// {@endtemplate}
   final Set<T>? values;
 
-  /// {@template Select.presentation}
+  /// {@template UnaSelect.presentation}
   /// Whether the options open in a popover or in a bottom sheet.
   ///
   /// With [PickerPresentation.auto] the searchable and the multiple
@@ -368,26 +369,26 @@ class Select<T> extends StatefulWidget {
   /// {@endtemplate}
   final PickerPresentation presentation;
 
-  /// {@template Select.title}
+  /// {@template UnaSelect.title}
   /// The title of the sheet. Defaults to the [placeholder].
   /// {@endtemplate}
   final Widget? title;
 
-  /// {@template Select.onChanged}
+  /// {@template UnaSelect.onChanged}
   /// Called with the value of a single select when the user chooses an
   /// option, or with null when deselecting. With no callback (and no
   /// [onTap]) the select is disabled.
   /// {@endtemplate}
   final ValueChanged<T?>? onChanged;
 
-  /// {@template Select.onValuesChanged}
-  /// Called with the values of a [Select.multiple] when the user adds or
+  /// {@template UnaSelect.onValuesChanged}
+  /// Called with the values of a [UnaSelect.multiple] when the user adds or
   /// removes one. With no callback (and no [onTap]) the select is
   /// disabled.
   /// {@endtemplate}
   final ValueChanged<Set<T>>? onValuesChanged;
 
-  /// {@template Select.allowDeselection}
+  /// {@template UnaSelect.allowDeselection}
   /// Whether the selection may become empty: whether choosing the selected
   /// option of a single select clears it, and whether the last option of a
   /// multiple select can be removed. False by default for a single select
@@ -395,34 +396,34 @@ class Select<T> extends StatefulWidget {
   /// {@endtemplate}
   final bool allowDeselection;
 
-  /// {@template Select.enabled}
-  /// Whether the [Select] is enabled.
+  /// {@template UnaSelect.enabled}
+  /// Whether the [UnaSelect] is enabled.
   ///
   /// When disabled, the select cannot be interacted with and visually appears
   /// disabled. Defaults to `true`.
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template Select.initialValue}
-  /// The initially selected value for single select [Select] variants.
+  /// {@template UnaSelect.initialValue}
+  /// The initially selected value for single select [UnaSelect] variants.
   ///
   /// Defaults to `null`.
   /// {@endtemplate}
   final T? initialValue;
 
-  /// {@template Select.initialValues}
-  /// The initial values of the [Select], defaults to `[]`.
+  /// {@template UnaSelect.initialValues}
+  /// The initial values of the [UnaSelect], defaults to `[]`.
   /// {@endtemplate}
   final Set<T> initialValues;
 
-  /// {@template Select.placeholder}
+  /// {@template UnaSelect.placeholder}
   /// The widget to display as a placeholder when no option is selected.
   ///
   /// Typically a [Text] widget prompting the user to make a selection.
   /// {@endtemplate}
   final Widget? placeholder;
 
-  /// {@template Select.semanticLabel}
+  /// {@template UnaSelect.semanticLabel}
   /// What assistive technology calls the select — "Country", "Month" —
   /// with the selected option read as its value.
   ///
@@ -431,58 +432,59 @@ class Select<T> extends StatefulWidget {
   /// {@endtemplate}
   final String? semanticLabel;
 
-  /// {@template Select.placeholderStyle}
+  /// {@template UnaSelect.placeholderStyle}
   /// The text style to apply by default to the placeholder widget.
   /// If the placeholder contains a [Text] widget, this style will be merged
   /// with its existing style.
   /// {@endtemplate}
   final TextStyle? placeholderStyle;
 
-  /// {@template Select.selectedOptionBuilder}
+  /// {@template UnaSelect.selectedOptionBuilder}
   /// Builds what the trigger shows for the selected value of a single
   /// select.
   ///
-  /// Optional: without it the trigger shows the [SelectOption.label] of
+  /// Optional: without it the trigger shows the [UnaSelectOption.label] of
   /// the selected option (found among [options], or once its option has
   /// been built), and failing that the value's `toString()`.
   /// {@endtemplate}
-  final SelectedOptionBuilder<T>? selectedOptionBuilder;
+  final UnaSelectedOptionBuilder<T>? selectedOptionBuilder;
 
-  /// {@template Select.selectedOptionsBuilder}
+  /// {@template UnaSelect.selectedOptionsBuilder}
   /// Builds what the trigger shows for the selected values of a multiple
   /// select.
   ///
   /// Optional: without it the trigger shows their labels (see
   /// [selectedOptionBuilder]), separated by commas.
   /// {@endtemplate}
-  final SelectedOptionBuilder<List<T>>? selectedOptionsBuilder;
+  final UnaSelectedOptionBuilder<List<T>>? selectedOptionsBuilder;
 
-  /// {@template Select.options}
+  /// {@template UnaSelect.options}
   /// An iterable of widgets representing the selectable options.
   ///
   /// Use this for a small, static set of options. For larger or dynamic lists,
   /// consider using [optionsBuilder] for better performance.
   ///
-  /// Each widget in this iterable should typically be a [SelectOption] widget.
+  /// Each widget in this iterable should typically be a [UnaSelectOption]
+  /// widget.
   /// {@endtemplate}
   final Iterable<Widget>? options;
 
-  /// {@template Select.optionsBuilder}
+  /// {@template UnaSelect.optionsBuilder}
   /// A builder function for creating options widgets on demand.
   ///
   /// This is efficient for large or dynamically generated lists of options, as
   /// it only builds options that are currently visible.
   ///
   /// The builder is called with the [BuildContext] and the index of the option
-  /// to build. It should return a widget, typically a [SelectOption].
+  /// to build. It should return a widget, typically a [UnaSelectOption].
   ///
   /// NOTE: By using this builder, you must handle the width of the options
   /// yourself, because no intrinsic width calculation is performed.
   /// {@endtemplate}
   final Widget? Function(BuildContext, int)? optionsBuilder;
 
-  /// {@template Select.focusNode}
-  /// The focus node to control the focus state of the [Select].
+  /// {@template UnaSelect.focusNode}
+  /// The focus node to control the focus state of the [UnaSelect].
   ///
   /// If null, a default [FocusNode] will be created internally.
   /// {@endtemplate}
@@ -499,37 +501,37 @@ class Select<T> extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<bool>? onFocusChange;
 
-  /// {@template Select.closeOnTapOutside}
+  /// {@template UnaSelect.closeOnTapOutside}
   /// Whether to close the select popover when tapping outside of it.
   ///
   /// Defaults to `true`.
   /// {@endtemplate}
   final bool closeOnTapOutside;
 
-  /// {@template Select.minWidth}
+  /// {@template UnaSelect.minWidth}
   /// The minimum width of the select input and popover.
   ///
-  /// Defaults to `max(Select.defaultMinWidth, constraints.minWidth)`.
+  /// Defaults to `max(UnaSelect.defaultMinWidth, constraints.minWidth)`.
   /// The actual minimum width will be the maximum of this value and the
   /// intrinsic minimum width of the widget.
   /// {@endtemplate}
   final double? minWidth;
 
-  /// {@template Select.maxWidth}
+  /// {@template UnaSelect.maxWidth}
   /// The maximum width of the select input and popover.
   ///
   /// Defaults to `double.infinity`.
   /// {@endtemplate}
   final double? maxWidth;
 
-  /// {@template Select.maxHeight}
+  /// {@template UnaSelect.maxHeight}
   /// The maximum height of the select popover.
   ///
-  /// Defaults to [Select.defaultMaxHeight].
+  /// Defaults to [UnaSelect.defaultMaxHeight].
   /// {@endtemplate}
   final double? maxHeight;
 
-  /// {@template Select.minHeight}
+  /// {@template UnaSelect.minHeight}
   /// The minimum height of the select trigger, border included, so it lines
   /// up with the text field and button heights of the current style.
   ///
@@ -543,42 +545,42 @@ class Select<T> extends StatefulWidget {
   /// own size.
   final ControlSize size;
 
-  /// {@template Select.decoration}
+  /// {@template UnaSelect.decoration}
   /// The visual decoration of the select input.
   ///
   /// Uses [UnaDecoration] to define borders, colors, and more.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Select.trailing}
+  /// {@template UnaSelect.trailing}
   /// The widget to display at the end of the select input, typically an icon.
   ///
   /// Defaults to a chevron-down icon.
   /// {@endtemplate}
   final Widget? trailing;
 
-  /// {@template Select.padding}
+  /// {@template UnaSelect.padding}
   /// The padding around the content of the select input.
   ///
   /// Defaults to `EdgeInsets.symmetric(horizontal: 12, vertical: 8)`.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Select.optionsPadding}
+  /// {@template UnaSelect.optionsPadding}
   /// The padding around the options within the popover.
   ///
   /// Defaults to `EdgeInsets.all(4)`.
   /// {@endtemplate}
   final EdgeInsetsGeometry? optionsPadding;
 
-  /// {@template Select.scrollController}
+  /// {@template UnaSelect.scrollController}
   /// The scroll controller for the options list in the popover.
   ///
   /// If null, a default [ScrollController] will be created internally.
   /// {@endtemplate}
   final ScrollController? scrollController;
 
-  /// {@template Select.anchor}
+  /// {@template UnaSelect.anchor}
   /// The anchor configuration for positioning the popover relative to the
   /// select input.
   ///
@@ -586,109 +588,109 @@ class Select<T> extends StatefulWidget {
   /// {@endtemplate}
   final AnchorBase? anchor;
 
-  /// {@template Select.variant}
-  /// The variant of the [Select] widget, determining its behavior and
+  /// {@template UnaSelect.variant}
+  /// The variant of the [UnaSelect] widget, determining its behavior and
   /// appearance.
   ///
-  /// See [SelectVariant] for available variants. [Select.new] takes the two
-  /// single ones and [Select.multiple] the two multiple ones.
+  /// See [UnaSelectVariant] for available variants. [UnaSelect.new] takes the
+  /// two single ones and [UnaSelect.multiple] the two multiple ones.
   /// {@endtemplate}
-  final SelectVariant variant;
+  final UnaSelectVariant variant;
 
-  /// {@template Select.onSearchChanged}
+  /// {@template UnaSelect.onSearchChanged}
   /// Callback function invoked when the search query changes in search-enabled
-  /// [Select] variants.
+  /// [UnaSelect] variants.
   ///
   /// Provides the current search string as an argument.
   /// {@endtemplate}
   final ValueChanged<String>? onSearchChanged;
 
-  /// {@template Select.searchDivider}
+  /// {@template UnaSelect.searchDivider}
   /// Widget to display as a divider between the search input and the options
   /// list
-  /// in search-enabled [Select] variants.
+  /// in search-enabled [UnaSelect] variants.
   ///
-  /// Defaults to a Divider with height 1.
+  /// Defaults to a `UnaDivider` with height 1.
   /// {@endtemplate}
   final Widget? searchDivider;
 
-  /// {@template Select.searchInputLeading}
+  /// {@template UnaSelect.searchInputLeading}
   /// Widget to display at the leading edge of the search input field.
   ///
   /// Typically an icon, like a search icon.
   /// {@endtemplate}
   final Widget? searchInputLeading;
 
-  /// {@template Select.searchPlaceholder}
+  /// {@template UnaSelect.searchPlaceholder}
   /// Placeholder text to display in the search input field when no query is
   /// entered.
   /// {@endtemplate}
   final Widget? searchPlaceholder;
 
-  /// {@template Select.searchPadding}
+  /// {@template UnaSelect.searchPadding}
   /// Padding around the search input field.
   ///
   /// Defaults to `EdgeInsets.all(12)`.
   /// {@endtemplate}
   final EdgeInsetsGeometry? searchPadding;
 
-  /// {@template Select.search}
+  /// {@template UnaSelect.search}
   /// A completely customizable search input widget.
   ///
-  /// If provided, this widget will be used instead of the default [TextField]
-  /// for search functionality.
+  /// If provided, this widget will be used instead of the default
+  /// [UnaTextField] for search functionality.
   /// {@endtemplate}
   final Widget? search;
 
-  /// {@template Select.clearSearchOnClose}
+  /// {@template UnaSelect.clearSearchOnClose}
   /// Whether to clear the search input when the popover is closed.
   ///
-  /// Defaults to `true`. Can be overridden by `ThemeData.selectTheme`.
+  /// Defaults to `true`. Can be overridden by `UnaThemeData.selectTheme`.
   /// {@endtemplate}
   final bool? clearSearchOnClose;
 
-  /// {@macro Popover.shadows}
+  /// {@macro UnaPopover.shadows}
   final List<BoxShadow>? shadows;
 
-  /// {@macro Popover.filter}
+  /// {@macro UnaPopover.filter}
   final ImageFilter? filter;
 
-  /// {@template Select.controller}
+  /// {@template UnaSelect.controller}
   /// Opens and closes the options from outside, in a popover or a sheet.
   ///
-  /// If null, a [PopoverController] is created internally.
+  /// If null, a [UnaPopoverController] is created internally.
   /// {@endtemplate}
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
-  /// {@template Select.header}
+  /// {@template UnaSelect.header}
   /// Widget to display at the top of the popover, above the options list.
   ///
   /// Useful for titles or additional information.
   /// {@endtemplate}
   final Widget? header;
 
-  /// {@template Select.footer}
+  /// {@template UnaSelect.footer}
   /// Widget to display at the bottom of the popover, below the options list.
   ///
   /// Useful for actions or additional information.
   /// {@endtemplate}
   final Widget? footer;
 
-  /// {@template Select.closeOnSelect}
+  /// {@template UnaSelect.closeOnSelect}
   /// Whether to automatically close the popover when an option is selected.
   ///
   /// Defaults to `true`.
   /// {@endtemplate}
   final bool closeOnSelect;
 
-  /// {@template Select.itemCount}
+  /// {@template UnaSelect.itemCount}
   /// The number of items to display when using [optionsBuilder].
   ///
   /// Required when using [optionsBuilder] to determine the scrollable extent.
   /// {@endtemplate}
   final int? itemCount;
 
-  /// {@template Select.shrinkWrap}
+  /// {@template UnaSelect.shrinkWrap}
   /// Whether the options list should shrink-wrap its content.
   ///
   /// Defaults to `false`. Set to `true` for smaller lists to reduce popover
@@ -696,29 +698,29 @@ class Select<T> extends StatefulWidget {
   /// {@endtemplate}
   final bool? shrinkWrap;
 
-  /// {@template Select.ensureSelectedVisible}
+  /// {@template UnaSelect.ensureSelectedVisible}
   /// Whether to automatically scroll the options list to ensure the selected
   /// option is visible when the popover opens.
-  /// Defaults to true if the variant is [SelectVariant.primary] or
-  /// [SelectVariant.search], false otherwise.
+  /// Defaults to true if the variant is [UnaSelectVariant.primary] or
+  /// [UnaSelectVariant.search], false otherwise.
   /// {@endtemplate}
   final bool? ensureSelectedVisible;
 
-  /// {@template Select.searchFocusNode}
+  /// {@template UnaSelect.searchFocusNode}
   /// Focus node for the search input field in search-enabled variants.
   /// If null, a default [FocusNode] will be created internally.
   /// {@endtemplate}
   final FocusNode? searchFocusNode;
 
-  /// {@template Select.onSearchSubmitted}
+  /// {@template UnaSelect.onSearchSubmitted}
   /// Callback function invoked when the search query is submitted in
   /// search-enabled
-  /// [Select] variants.
+  /// [UnaSelect] variants.
   /// Provides the current search string as an argument.
   /// {@endtemplate}
   final ValueChanged<String>? onSearchSubmitted;
 
-  /// {@template Select.onTap}
+  /// {@template UnaSelect.onTap}
   /// Callback function invoked when the select input is pressed.
   ///
   /// If provided, this callback will be called instead of toggling the
@@ -737,13 +739,13 @@ class Select<T> extends StatefulWidget {
   SelectState<T> createState() => SelectState();
 }
 
-/// The state of a [Select].
-class SelectState<T> extends State<Select<T>> {
+/// The state of a [UnaSelect].
+class SelectState<T> extends State<UnaSelect<T>> {
   /// Whether an option was chosen and is showing it before the list closes:
   /// no other option is chosen meanwhile.
   bool _choosing = false;
 
-  /// The focus node created when [Select.focusNode] is null.
+  /// The focus node created when [UnaSelect.focusNode] is null.
   @protected
   FocusNode? internalFocusNode;
   FocusNode? _internalSearchFocusNode;
@@ -779,16 +781,16 @@ class SelectState<T> extends State<Select<T>> {
 
   /// Whether the variant holds several values.
   bool get _isMultiple =>
-      widget.variant == SelectVariant.multiple ||
-      widget.variant == SelectVariant.multipleWithSearch;
+      widget.variant == UnaSelectVariant.multiple ||
+      widget.variant == UnaSelectVariant.multipleWithSearch;
 
-  /// The label of the option for [value]: among [Select.options], or of an
+  /// The label of the option for [value]: among [UnaSelect.options], or of an
   /// option that has been built; failing both, the value itself.
   String labelOf(T value) {
     final known = _labels[value];
     if (known != null) return known;
     for (final option in widget.options ?? const <Widget>[]) {
-      if (option is SelectOption<T> &&
+      if (option is UnaSelectOption<T> &&
           option.value == value &&
           option.label != null) {
         return _labels[value] = option.label!;
@@ -799,36 +801,36 @@ class SelectState<T> extends State<Select<T>> {
 
   VoidCallback? _popoverControllerListener;
 
-  PopoverController? _popoverController;
+  UnaPopoverController? _popoverController;
 
-  /// The popover controller in use: [Select.controller], or an
+  /// The popover controller in use: [UnaSelect.controller], or an
   /// internal one when that is null.
-  PopoverController get popoverController =>
-      widget.controller ?? (_popoverController ??= PopoverController());
+  UnaPopoverController get popoverController =>
+      widget.controller ?? (_popoverController ??= UnaPopoverController());
 
   ScrollController? _scrollController;
 
-  /// The focus node of the trigger: [Select.focusNode], or an internal one.
+  /// The focus node of the trigger: [UnaSelect.focusNode], or an internal one.
   FocusNode get focusNode => widget.focusNode ?? internalFocusNode!;
 
-  /// The focus node of the search field: [Select.searchFocusNode], or an
+  /// The focus node of the search field: [UnaSelect.searchFocusNode], or an
   /// internal one.
   FocusNode get searchFocusNode =>
       widget.searchFocusNode ?? (_internalSearchFocusNode ??= FocusNode());
 
-  /// The scroll controller of the option list: [Select.scrollController],
+  /// The scroll controller of the option list: [UnaSelect.scrollController],
   /// or an internal one.
   ScrollController get scrollController =>
       widget.scrollController ?? _scrollController!;
 
   /// Whether to scroll the selected option into view when the popover opens.
   ///
-  /// Uses [Select.ensureSelectedVisible] when set. Otherwise it is true
+  /// Uses [UnaSelect.ensureSelectedVisible] when set. Otherwise it is true
   /// for the single-selection variants and false for the multiple ones.
   bool get ensureSelectedVisible =>
       widget.ensureSelectedVisible ??
-      (widget.variant == SelectVariant.primary ||
-          widget.variant == SelectVariant.search);
+      (widget.variant == UnaSelectVariant.primary ||
+          widget.variant == UnaSelectVariant.search);
 
   @override
   void initState() {
@@ -848,7 +850,7 @@ class SelectState<T> extends State<Select<T>> {
         }
         final effectiveClearSearchOnClose =
             widget.clearSearchOnClose ??
-            Theme.of(
+            UnaTheme.of(
               context,
               listen: false,
             ).selectTheme.clearSearchOnClose ??
@@ -866,8 +868,8 @@ class SelectState<T> extends State<Select<T>> {
 
   /// Whether the variant shows a search field.
   bool isSearchVariant() {
-    return widget.variant == SelectVariant.search ||
-        widget.variant == SelectVariant.multipleWithSearch;
+    return widget.variant == UnaSelectVariant.search ||
+        widget.variant == UnaSelectVariant.multipleWithSearch;
   }
 
   /// Enter and Space open and close the list from a focused trigger; Down,
@@ -910,7 +912,7 @@ class SelectState<T> extends State<Select<T>> {
   }
 
   @override
-  void didUpdateWidget(covariant Select<T> oldWidget) {
+  void didUpdateWidget(covariant UnaSelect<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     Set<T>? next;
     if (widget.initialValue != oldWidget.initialValue &&
@@ -955,8 +957,8 @@ class SelectState<T> extends State<Select<T>> {
     super.dispose();
   }
 
-  /// Whether the select takes input: [Select.enabled], and a callback to
-  /// report a choice to ([Select.onTap] counts, as it replaces the list).
+  /// Whether the select takes input: [UnaSelect.enabled], and a callback to
+  /// report a choice to ([UnaSelect.onTap] counts, as it replaces the list).
   bool get _enabled =>
       widget.enabled &&
       (widget.onChanged != null ||
@@ -967,12 +969,12 @@ class SelectState<T> extends State<Select<T>> {
   ///
   /// Single-selection variants replace the selection. Multiple-selection
   /// variants add to it. A selected value is removed, except the last one
-  /// when [Select.allowDeselection] is false. Calls [Select.onChanged] or
-  /// [Select.onValuesChanged] when the selection changes.
+  /// when [UnaSelect.allowDeselection] is false. Calls [UnaSelect.onChanged] or
+  /// [UnaSelect.onValuesChanged] when the selection changes.
   void select(T value) {
     final isMultiSelection =
-        widget.variant == SelectVariant.multiple ||
-        widget.variant == SelectVariant.multipleWithSearch;
+        widget.variant == UnaSelectVariant.multiple ||
+        widget.variant == UnaSelectVariant.multipleWithSearch;
 
     final before = _selection.value;
     final next = isMultiSelection ? {...before} : <T>{};
@@ -1000,7 +1002,7 @@ class SelectState<T> extends State<Select<T>> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveDecoration = theme.decoration
         .merge(theme.selectTheme.decoration)
@@ -1036,8 +1038,8 @@ class SelectState<T> extends State<Select<T>> {
     final effectiveFilter = widget.filter ?? theme.selectTheme.filter;
 
     final isMultiSelect =
-        widget.variant == SelectVariant.multiple ||
-        widget.variant == SelectVariant.multipleWithSearch;
+        widget.variant == UnaSelectVariant.multiple ||
+        widget.variant == UnaSelectVariant.multipleWithSearch;
 
     final placeholder = widget.placeholder;
     final semanticName =
@@ -1122,13 +1124,15 @@ class SelectState<T> extends State<Select<T>> {
         );
 
     final effectiveMinWidth =
-        widget.minWidth ?? theme.selectTheme.minWidth ?? Select.defaultMinWidth;
+        widget.minWidth ??
+        theme.selectTheme.minWidth ??
+        UnaSelect.defaultMinWidth;
     final effectiveMaxWidth =
         widget.maxWidth ?? theme.selectTheme.maxWidth ?? double.infinity;
     final effectiveMaxHeight =
         widget.maxHeight ??
         theme.selectTheme.maxHeight ??
-        Select.defaultMaxHeight;
+        UnaSelect.defaultMaxHeight;
     final effectiveMinHeight =
         widget.minHeight ?? metrics?.height ?? theme.selectTheme.minHeight;
     final effectiveOptionsPadding =
@@ -1144,12 +1148,12 @@ class SelectState<T> extends State<Select<T>> {
         theme.colorScheme.popoverForeground;
 
     final search = switch (widget.variant) {
-      SelectVariant.primary || SelectVariant.multiple => null,
-      SelectVariant.search || SelectVariant.multipleWithSearch => Column(
+      UnaSelectVariant.primary || UnaSelectVariant.multiple => null,
+      UnaSelectVariant.search || UnaSelectVariant.multipleWithSearch => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           widget.search ??
-              TextField(
+              UnaTextField(
                 focusNode: searchFocusNode,
                 leading: Padding(
                   padding: const EdgeInsets.only(right: 8),
@@ -1170,7 +1174,7 @@ class SelectState<T> extends State<Select<T>> {
                 onChanged: widget.onSearchChanged,
                 onSubmitted: widget.onSearchSubmitted,
               ),
-          widget.searchDivider ?? const Divider(margin: EdgeInsets.zero),
+          widget.searchDivider ?? const UnaDivider(margin: EdgeInsets.zero),
         ],
       ),
     };
@@ -1346,7 +1350,7 @@ class SelectState<T> extends State<Select<T>> {
                   // phone; the others have a search field or need a Done.
                   presentation:
                       widget.presentation == PickerPresentation.auto &&
-                          widget.variant == SelectVariant.primary
+                          widget.variant == UnaSelectVariant.primary
                       ? PickerPresentation.popover
                       : widget.presentation,
                   popoverPadding: EdgeInsets.zero,
@@ -1371,11 +1375,11 @@ class SelectState<T> extends State<Select<T>> {
                       data: this as SelectState<dynamic>,
                       notifyUpdate: (_) => true,
                       child: _SelectSheetScope(
-                        child: Sheet(
+                        child: UnaSheet(
                           title: widget.title ?? widget.placeholder,
                           // The search stays put and the list scrolls.
                           scrollable: false,
-                          style: SheetTheme(
+                          style: UnaSheetTheme(
                             constraints: BoxConstraints(
                               maxWidth: 560,
                               maxHeight: MediaQuery.sizeOf(context).height * .8,
@@ -1394,7 +1398,7 @@ class SelectState<T> extends State<Select<T>> {
                                   padding: EdgeInsets.only(
                                     top: theme.layoutTheme.gap(GapSize.md),
                                   ),
-                                  child: Button(
+                                  child: UnaButton(
                                     expands: true,
                                     onPressed: close,
                                     child: Text(
@@ -1450,13 +1454,13 @@ class SelectState<T> extends State<Select<T>> {
   }
 }
 
-/// An option in the list of a [Select].
+/// An option in the list of a [UnaSelect].
 ///
 /// Shows a check icon when selected and highlights on hover and focus.
 /// Tapping it selects [value].
-class SelectOption<T> extends StatefulWidget {
+class UnaSelectOption<T> extends StatefulWidget {
   /// Creates an option for [value] that shows [child].
-  const SelectOption({
+  const UnaSelectOption({
     super.key,
     required this.value,
     this.child,
@@ -1471,10 +1475,10 @@ class SelectOption<T> extends StatefulWidget {
     this.selectedTextStyle,
   }) : assert(
          child != null || label != null,
-         'A SelectOption needs a child or a label.',
+         'A UnaSelectOption needs a child or a label.',
        );
 
-  /// The value of the [SelectOption], it must be unique above the options.
+  /// The value of the [UnaSelectOption], it must be unique above the options.
   final T value;
 
   /// What the option shows. Defaults to its [label] as text.
@@ -1484,41 +1488,41 @@ class SelectOption<T> extends StatefulWidget {
   /// select has no `selectedOptionBuilder`.
   final String? label;
 
-  /// The background color of the [SelectOption] when hovered, defaults to
-  /// `ThemeData.accent`.
+  /// The background color of the [UnaSelectOption] when hovered, defaults to
+  /// `UnaThemeData.accent`.
   final Color? hoveredBackgroundColor;
 
-  /// The padding of the [SelectOption], defaults to
+  /// The padding of the [UnaSelectOption], defaults to
   /// `EdgeInsets.symmetric(horizontal: 8, vertical: 6)`
   final EdgeInsetsGeometry? padding;
 
-  /// The icon of the [SelectOption] when selected.
+  /// The icon of the [UnaSelectOption] when selected.
   final Widget? selectedIcon;
 
-  /// The radius of the [SelectOption], defaults to `ThemeData.radius`.
+  /// The radius of the [UnaSelectOption], defaults to `UnaThemeData.radius`.
   final BorderRadius? borderRadius;
 
-  /// The background color of the [SelectOption], defaults to
-  /// `ThemeData.selectOptionTheme.backgroundColor`.
+  /// The background color of the [UnaSelectOption], defaults to
+  /// `UnaThemeData.selectOptionTheme.backgroundColor`.
   final Color? backgroundColor;
 
-  /// The background color of the [SelectOption] when selected, defaults to
-  /// `ThemeData.selectOptionTheme.selectedBackgroundColor`.
+  /// The background color of the [UnaSelectOption] when selected, defaults to
+  /// `UnaThemeData.selectOptionTheme.selectedBackgroundColor`.
   final Color? selectedBackgroundColor;
 
-  /// The text style of the [SelectOption], defaults to
-  /// `ThemeData.selectOptionTheme.textStyle`.
+  /// The text style of the [UnaSelectOption], defaults to
+  /// `UnaThemeData.selectOptionTheme.textStyle`.
   final TextStyle? textStyle;
 
-  /// The text style of the [SelectOption] when selected, defaults to
-  /// `ThemeData.selectOptionTheme.selectedTextStyle`.
+  /// The text style of the [UnaSelectOption] when selected, defaults to
+  /// `UnaThemeData.selectOptionTheme.selectedTextStyle`.
   final TextStyle? selectedTextStyle;
 
   @override
-  State<SelectOption<T>> createState() => _OptionState<T>();
+  State<UnaSelectOption<T>> createState() => _OptionState<T>();
 }
 
-class _OptionState<T> extends State<SelectOption<T>> {
+class _OptionState<T> extends State<UnaSelectOption<T>> {
   final hovered = ValueNotifier(false);
   final focusNode = FocusNode();
 
@@ -1641,7 +1645,7 @@ class _OptionState<T> extends State<SelectOption<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final inheritedSelect =
         context.watch<SelectState<dynamic>>() as SelectState<T>;
     final selected = inheritedSelect.selection.contains(widget.value);

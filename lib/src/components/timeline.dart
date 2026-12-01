@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// One entry of a [Timeline].
+/// One entry of a [UnaTimeline].
 @immutable
-class TimelineEntry {
+class UnaTimelineEntry {
   /// Creates an entry with a [marker] in the gutter and [child] beside it.
-  const TimelineEntry({required this.marker, required this.child});
+  const UnaTimelineEntry({required this.marker, required this.child});
 
   /// The widget in the gutter: a logo, an avatar, an icon tile.
   final Widget marker;
@@ -18,13 +18,13 @@ class TimelineEntry {
 /// activity log, the steps of an order.
 ///
 /// ```dart
-/// Timeline(
+/// UnaTimeline(
 ///   entries: [
-///     TimelineEntry(
+///     UnaTimelineEntry(
 ///       marker: Image.asset('assets/halcyon.png', width: 42),
 ///       child: const Text('Senior product designer'),
 ///     ),
-///     TimelineEntry(
+///     UnaTimelineEntry(
 ///       marker: Image.asset('assets/birchline.png', width: 42),
 ///       child: const Text('Product designer'),
 ///     ),
@@ -34,9 +34,9 @@ class TimelineEntry {
 ///
 /// The line runs from under each marker to the top of the next and stops at
 /// the last entry.
-class Timeline extends StatelessWidget {
+class UnaTimeline extends StatelessWidget {
   /// Creates a timeline.
-  const Timeline({
+  const UnaTimeline({
     required this.entries,
     this.gap,
     this.spacing,
@@ -45,7 +45,7 @@ class Timeline extends StatelessWidget {
   });
 
   /// The entries, top to bottom.
-  final List<TimelineEntry> entries;
+  final List<UnaTimelineEntry> entries;
 
   /// The gap between a marker and its content.
   final double? gap;
@@ -58,7 +58,7 @@ class Timeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final timeline = theme.timelineTheme;
     final effectiveSpacing = spacing ?? timeline.spacing ?? 20;
     final lineGap = timeline.lineGap ?? 6;

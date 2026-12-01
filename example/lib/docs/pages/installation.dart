@@ -67,9 +67,9 @@ class MyApp extends StatelessWidget {
           CodeBlock(
             code: '''
 UnaApp(
-  themeMode: ThemeMode.system,
-  theme: ThemeData(),
-  darkTheme: ThemeData(
+  themeMode: UnaThemeMode.system,
+  theme: UnaThemeData(),
+  darkTheme: UnaThemeData(
     brightness: Brightness.dark,
   ),
   home: const HomePage(),
@@ -86,7 +86,7 @@ UnaApp(
           ),
           CodeBlock(
             code: '''
-Button(
+UnaButton(
   leading: const PhosphorIcon(PhosphorIconsRegular.envelopeSimple),
   onPressed: () {},
   child: const Text('Log in with email'),
@@ -94,8 +94,8 @@ Button(
 )''',
           ),
           DocParagraph(
-            'A screen is usually a `Scaffold` with an `AppBar`, and its '
-            'content a `PageContainer`, which supplies the page margins.',
+            'A screen is usually a `UnaScaffold` with a `UnaAppBar`, and its '
+            'content a `UnaPageContainer`, which supplies the page margins.',
           ),
           CodeBlock(
             code: '''
@@ -104,15 +104,15 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const AppBar(title: Text('Home')),
-      body: PageContainer(
+    return UnaScaffold(
+      appBar: const UnaAppBar(title: Text('Home')),
+      body: UnaPageContainer(
         scrollable: true,
         child: UnaColumn(
           gap: GapSize.lg,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: const [
-            Card(title: Text('Welcome')),
+            UnaCard(title: Text('Welcome')),
           ],
         ),
       ),

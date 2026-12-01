@@ -15,8 +15,8 @@ void main() {
   final navigator = GlobalKey<NavigatorState>();
   const frame = Duration(milliseconds: 16);
 
-  Widget page(String title, {List<Widget> actions = const []}) => Scaffold(
-    appBar: AppBar(
+  Widget page(String title, {List<Widget> actions = const []}) => UnaScaffold(
+    appBar: UnaAppBar(
       liquidGlass: LiquidGlassMode.always,
       title: Text(title),
       actions: actions,
@@ -24,7 +24,7 @@ void main() {
     body: SizedBox.expand(key: ValueKey(title)),
   );
 
-  Widget icon(String label) => IconButton(
+  Widget icon(String label) => UnaIconButton(
     icon: const PhosphorIcon(PhosphorIconsRegular.heart),
     semanticLabel: label,
     onPressed: () {},
@@ -42,8 +42,8 @@ void main() {
           UnaPageRoute<void>(
             builder: (_) => liquid
                 ? page('Trips', actions: [icon('Search')])
-                : const Scaffold(
-                    appBar: AppBar(
+                : const UnaScaffold(
+                    appBar: UnaAppBar(
                       liquidGlass: LiquidGlassMode.never,
                       title: Text('Trips'),
                     ),
@@ -81,7 +81,7 @@ void main() {
         (w) =>
             '${w.runtimeType}' == '_ClusterItem' &&
             switch ((w as dynamic).child) {
-              IconButton(:final semanticLabel) => semanticLabel == label,
+              UnaIconButton(:final semanticLabel) => semanticLabel == label,
               _ => false,
             },
       ),
@@ -152,7 +152,7 @@ void main() {
     // Early on, the back button is not there yet: it materializes over
     // the second half.
     expect(
-      find.descendant(of: flight(), matching: find.byType(BackButton)),
+      find.descendant(of: flight(), matching: find.byType(UnaBackButton)),
       findsNothing,
     );
     final seen = await sample(tester, ['Search', 'Save']);
@@ -160,7 +160,7 @@ void main() {
     expectMonotone(seen['Save']!, rising: true);
     await tester.pumpAndSettle();
     expect(flight(), findsNothing);
-    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.byType(UnaBackButton), findsOneWidget);
   });
 
   onIos('a pop plays towards the page below, from the buttons of the page '
@@ -181,7 +181,7 @@ void main() {
     expectMonotone(seen['Search']!, rising: true);
     await tester.pumpAndSettle();
     expect(flight(), findsNothing);
-    expect(find.byType(BackButton), findsNothing);
+    expect(find.byType(UnaBackButton), findsNothing);
     expect(find.text('Trips'), findsOneWidget);
   });
 
@@ -251,7 +251,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(flight(), findsNothing);
     expect(find.text('Trips'), findsOneWidget);
-    expect(find.byType(BackButton), findsNothing);
+    expect(find.byType(UnaBackButton), findsNothing);
   });
 
   onIos('a cancelled swipe takes the glass back to how it was', (
@@ -275,7 +275,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(flight(), findsNothing);
     expect(find.text('Lofoten'), findsOneWidget);
-    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.byType(UnaBackButton), findsOneWidget);
   });
 
   onIos('the toolbar keeps its state through a flight', (tester) async {
@@ -288,8 +288,8 @@ void main() {
           key: navigator,
           onGenerateInitialRoutes: (_, _) => [
             UnaPageRoute<void>(
-              builder: (_) => const Scaffold(
-                appBar: AppBar(
+              builder: (_) => const UnaScaffold(
+                appBar: UnaAppBar(
                   liquidGlass: LiquidGlassMode.always,
                   title: _Probe(),
                 ),
@@ -314,8 +314,8 @@ void main() {
     await pumpStack(tester, liquid: false);
     navigator.currentState!.push(
       UnaPageRoute<void>(
-        builder: (_) => const Scaffold(
-          appBar: AppBar(
+        builder: (_) => const UnaScaffold(
+          appBar: UnaAppBar(
             liquidGlass: LiquidGlassMode.never,
             title: Text('Lofoten'),
           ),

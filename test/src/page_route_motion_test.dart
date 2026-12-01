@@ -20,7 +20,7 @@ Widget _app({
 }) {
   return UnaApp(
     navigatorKey: _navigator,
-    theme: ThemeData(motion: motion ?? _motion),
+    theme: UnaThemeData(motion: motion ?? _motion),
     formFactor: formFactor,
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),

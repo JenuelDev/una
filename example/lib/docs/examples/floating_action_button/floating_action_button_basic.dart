@@ -12,18 +12,18 @@ class FloatingActionButtonBasicExample extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.lg,
       children: [
-        for (final variant in FloatingActionButtonVariant.values)
+        for (final variant in UnaFloatingActionButtonVariant.values)
           UnaRow(
             mainAxisSize: MainAxisSize.min,
             gap: GapSize.lg,
             children: [
-              FloatingActionButton(
+              UnaFloatingActionButton(
                 icon: const PhosphorIcon(PhosphorIconsRegular.pencilSimple),
                 label: const Text('Compose'),
                 variant: variant,
                 onPressed: () {},
               ),
-              FloatingActionButton(
+              UnaFloatingActionButton(
                 icon: const PhosphorIcon(PhosphorIconsRegular.pencilSimple),
                 semanticLabel: 'Compose',
                 variant: variant,

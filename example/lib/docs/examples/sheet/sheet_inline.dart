@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// A `Sheet` placed in the tree is an inline sheet: no route and no barrier,
+/// A `UnaSheet` placed in the tree is an inline sheet: no route and no barrier,
 /// so what is behind it stays in use. Its detents are measured against its
 /// parent, and it cannot be dragged away — only its parent can remove it.
 class SheetInlineExample extends StatefulWidget {
@@ -16,7 +16,7 @@ class _SheetInlineExampleState extends State<SheetInlineExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ClipRRect(
       borderRadius: theme.radii.lg,
       child: SizedBox(
@@ -30,7 +30,7 @@ class _SheetInlineExampleState extends State<SheetInlineExample> {
                 color: theme.colorScheme.muted,
                 child: Align(
                   alignment: const Alignment(0, -.7),
-                  child: Button.outline(
+                  child: UnaButton.outline(
                     onPressed: () => setState(() => _taps++),
                     child: Text('Tapped $_taps times'),
                   ),
@@ -39,8 +39,11 @@ class _SheetInlineExampleState extends State<SheetInlineExample> {
             ),
             const Align(
               alignment: Alignment.bottomCenter,
-              child: Sheet(
-                detents: [SheetDetent.height(112), SheetDetent.fraction(.7)],
+              child: UnaSheet(
+                detents: [
+                  UnaSheetDetent.height(112),
+                  UnaSheetDetent.fraction(.7),
+                ],
                 // Draggable by a mouse too, anywhere on it.
                 draggable: true,
                 showDragHandle: true,
@@ -50,12 +53,12 @@ class _SheetInlineExampleState extends State<SheetInlineExample> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ListTile(title: Text('Saudade'), subtitle: Text('3:42')),
-                    ListTile(
+                    UnaListTile(title: Text('Saudade'), subtitle: Text('3:42')),
+                    UnaListTile(
                       title: Text('Bairro Alto'),
                       subtitle: Text('4:05'),
                     ),
-                    ListTile(title: Text('Tejo'), subtitle: Text('2:58')),
+                    UnaListTile(title: Text('Tejo'), subtitle: Text('2:58')),
                   ],
                 ),
               ),

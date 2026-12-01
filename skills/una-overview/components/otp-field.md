@@ -1,6 +1,6 @@
 # OTP Field
 
-An `OtpField` takes a one-time password a character per slot. A pasted code, or one the platform offers from a text message, is spread over the slots. Like the other fields it takes `value` and `onChanged`, or `initialValue` to hold its own state; the value has one character per slot, a space for an empty one.
+A `UnaOtpField` takes a one-time password a character per slot. A pasted code, or one the platform offers from a text message, is spread over the slots. Like the other fields it takes `value` and `onChanged`, or `initialValue` to hold its own state; the value has one character per slot, a space for an empty one.
 
 ## Default
 
@@ -13,23 +13,23 @@ class OtpFieldBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OtpField(
+    return UnaOtpField(
       maxLength: 6,
       onChanged: (value) {},
       children: const [
-        OtpFieldGroup(
+        UnaOtpFieldGroup(
           children: [
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
           ],
         ),
         PhosphorIcon(PhosphorIconsRegular.dotOutline),
-        OtpFieldGroup(
+        UnaOtpFieldGroup(
           children: [
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
           ],
         ),
       ],
@@ -61,12 +61,12 @@ class _OtpFieldControlledExampleState extends State<OtpFieldControlledExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        OtpField(
+        UnaOtpField(
           maxLength: 4,
           value: _code,
           keyboardType: TextInputType.number,
@@ -77,12 +77,12 @@ class _OtpFieldControlledExampleState extends State<OtpFieldControlledExample> {
           // Called once, when the last empty slot is filled.
           onCompleted: (code) => setState(() => _checked = code),
           children: const [
-            OtpFieldGroup(
+            UnaOtpFieldGroup(
               children: [
-                OtpFieldSlot(),
-                OtpFieldSlot(),
-                OtpFieldSlot(),
-                OtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
+                UnaOtpFieldSlot(),
               ],
             ),
           ],
@@ -93,8 +93,8 @@ class _OtpFieldControlledExampleState extends State<OtpFieldControlledExample> {
               : 'Checking $_checked…',
           style: theme.textTheme.muted,
         ),
-        Button.outline(
-          size: ButtonSize.sm,
+        UnaButton.outline(
+          size: UnaButtonSize.sm,
           // Setting the value from outside empties every slot.
           onPressed: () => setState(() {
             _code = '';
@@ -122,7 +122,7 @@ class OtpFieldPinExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OtpField(
+    return UnaOtpField(
       maxLength: 4,
       obscureText: true,
       keyboardType: TextInputType.number,
@@ -130,12 +130,12 @@ class OtpFieldPinExample extends StatelessWidget {
       autofillHints: const [],
       onCompleted: (pin) {},
       children: const [
-        OtpFieldGroup(
+        UnaOtpFieldGroup(
           children: [
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
-            OtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
+            UnaOtpFieldSlot(),
           ],
         ),
       ],

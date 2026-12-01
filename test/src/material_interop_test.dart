@@ -2,8 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart' show CupertinoLocalizations;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart'
-    hide Scrollbar, Slider, TextField, Theme, ThemeData, ThemeMode;
+import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' as m;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +13,7 @@ import 'package:una/una.dart';
 /// moving out of the SDK into the `material_ui` and `cupertino_ui` packages.
 /// Interop is opt-in through `package:una/material.dart`.
 void main() {
-  final dark = ThemeData(
+  final dark = UnaThemeData(
     brightness: Brightness.dark,
     colorScheme: const IrisColorScheme.dark(),
   );
@@ -64,7 +63,7 @@ void main() {
       late DefaultSelectionStyle selection;
       await tester.pumpWidget(
         UnaApp(
-          themeMode: ThemeMode.dark,
+          themeMode: UnaThemeMode.dark,
           darkTheme: dark,
           home: Builder(
             builder: (context) {
@@ -113,7 +112,7 @@ void main() {
           ),
         ),
       );
-      expect(find.byType(Scrollbar), findsOneWidget);
+      expect(find.byType(UnaScrollbar), findsOneWidget);
       debugDefaultTargetPlatformOverride = null;
     });
   });
@@ -125,7 +124,7 @@ void main() {
       late m.ThemeData material;
       await tester.pumpWidget(
         UnaApp(
-          themeMode: ThemeMode.dark,
+          themeMode: UnaThemeMode.dark,
           darkTheme: dark,
           builder: (context, child) => UnaMaterial(child: child!),
           home: Builder(

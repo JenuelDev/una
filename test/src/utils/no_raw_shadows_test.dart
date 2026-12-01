@@ -1,17 +1,7 @@
-import 'package:flutter/material.dart'
-    hide
-        Badge,
-        Card,
-        Checkbox,
-        Dialog,
-        Slider,
-        Switch,
-        Tab,
-        TextField,
-        ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
-import 'package:una/una.dart' hide Scaffold;
+import 'package:una/una.dart';
 
 /// Every outward shadow has to go through [ShadowDecoration] so it is
 /// clipped to the element it belongs to. A shadow left on a plain
@@ -26,31 +16,31 @@ import 'package:una/una.dart' hide Scaffold;
 /// See `lib/src/utils/shadow.dart`.
 void main() {
   final surfaces = <Widget>[
-    const Card(title: Text('Card'), child: Text('Body')),
-    const TextField(placeholder: Text('Input')),
-    const Textarea(placeholder: Text('Textarea')),
-    Button(onPressed: () {}, child: const Text('Button')),
-    Button.outline(onPressed: () {}, child: const Text('Button')),
-    Checkbox(value: true, onChanged: (_) {}),
-    Switch(value: true, onChanged: (_) {}),
-    const Slider(initialValue: 50, max: 100),
-    Select<String>(
+    const UnaCard(title: Text('Card'), child: Text('Body')),
+    const UnaTextField(placeholder: Text('Input')),
+    const UnaTextarea(placeholder: Text('Textarea')),
+    UnaButton(onPressed: () {}, child: const Text('Button')),
+    UnaButton.outline(onPressed: () {}, child: const Text('Button')),
+    UnaCheckbox(value: true, onChanged: (_) {}),
+    UnaSwitch(value: true, onChanged: (_) {}),
+    const UnaSlider(initialValue: 50, max: 100),
+    UnaSelect<String>(
       onChanged: (_) {},
-      options: const [SelectOption(value: 'a', child: Text('A'))],
+      options: const [UnaSelectOption(value: 'a', child: Text('A'))],
       selectedOptionBuilder: (context, value) => Text(value),
       placeholder: const Text('Select'),
     ),
-    const Tabs<String>(
+    const UnaTabs<String>(
       value: 'a',
-      tabs: [Tab(value: 'a', child: Text('A'))],
+      tabs: [UnaTab(value: 'a', child: Text('A'))],
     ),
-    const Menubar(
-      items: [MenubarItem(items: [], child: Text('File'))],
+    const UnaMenubar(
+      items: [UnaMenubarItem(items: [], child: Text('File'))],
     ),
-    const Toast(title: Text('Toast')),
-    const Dialog(title: Text('Dialog'), child: Text('Body')),
-    const Badge(child: Text('Badge')),
-    const ProgressBar(value: 0.5),
+    const UnaToast(title: Text('Toast')),
+    const UnaDialog(title: Text('Dialog'), child: Text('Body')),
+    const UnaBadge(child: Text('Badge')),
+    const UnaProgressBar(value: 0.5),
   ];
 
   for (final style in StyleTokens.all) {
@@ -64,7 +54,7 @@ void main() {
       await tester.pumpWidget(
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
-          theme: ThemeData(
+          theme: UnaThemeData(
             colorScheme: const GraphiteColorScheme.light(),
             style: style,
           ),

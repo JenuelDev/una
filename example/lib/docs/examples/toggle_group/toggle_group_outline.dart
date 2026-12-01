@@ -14,22 +14,22 @@ class _ToggleGroupOutlineExampleState extends State<ToggleGroupOutlineExample> {
 
   @override
   Widget build(BuildContext context) {
-    return ToggleGroup<String>(
+    return UnaToggleGroup<String>(
       value: value,
-      variant: ToggleVariant.outline,
+      variant: UnaToggleVariant.outline,
       onChanged: (next) => setState(() => value = next),
       items: const [
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'bold',
           semanticLabel: 'Bold',
           child: PhosphorIcon(PhosphorIconsRegular.textB),
         ),
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'italic',
           semanticLabel: 'Italic',
           child: PhosphorIcon(PhosphorIconsRegular.textItalic),
         ),
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'underline',
           semanticLabel: 'Underline',
           child: PhosphorIcon(PhosphorIconsRegular.textUnderline),

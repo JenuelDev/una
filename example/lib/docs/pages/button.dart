@@ -14,7 +14,7 @@ final buttonDoc = ComponentDoc(
       'A label that does something when pressed. Seven variants share one '
       'small API. Pick the one matching the action\'s weight, and say '
       'anything else about its look with one `style` object. A button that '
-      'holds only an icon is an `IconButton`.',
+      'holds only an icon is a `UnaIconButton`.',
   examples: [
     ComponentExample(
       id: 'button_variants',
@@ -30,7 +30,7 @@ final buttonDoc = ComponentDoc(
       id: 'button_glass',
       title: 'Over a picture',
       description:
-          '`Button.glass` and `IconButton.glass` put a button on a round '
+          '`UnaButton.glass` and `UnaIconButton.glass` put a button on a round '
           'piece of the theme\'s glass, for a photograph, a map or a video '
           'that any fill would hide. It is Liquid Glass wherever the app '
           'draws Liquid Glass (iOS and macOS unless the theme says '
@@ -44,7 +44,7 @@ final buttonDoc = ComponentDoc(
       id: 'button_sizes',
       title: 'Sizes',
       description:
-          '`size` is `ButtonSize.sm`, `regular` (the default) or `lg`. The '
+          '`size` is `UnaButtonSize.sm`, `regular` (the default) or `lg`. The '
           'theme sets the metrics of each, larger on a phone.',
       builder: (_) => const ButtonSizesExample(),
     ),
@@ -69,7 +69,7 @@ final buttonDoc = ComponentDoc(
       id: 'button_style',
       title: 'Restyling one button',
       description:
-          'A button\'s look is its variant\'s `ButtonTheme` in the theme. '
+          'A button\'s look is its variant\'s `UnaButtonTheme` in the theme. '
           '`style` takes the same object for one button, merged over the '
           'variant\'s, so it says only what is different, be that colours '
           'for each state, padding, width and height, the decoration, the '

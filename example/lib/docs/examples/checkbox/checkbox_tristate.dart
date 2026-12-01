@@ -28,7 +28,7 @@ class _CheckboxTristateExampleState extends State<CheckboxTristateExample> {
       crossAxisAlignment: CrossAxisAlignment.start,
       gap: GapSize.sm,
       children: [
-        Checkbox(
+        UnaCheckbox(
           value: _all,
           tristate: true,
           label: const Text('All notifications'),
@@ -38,7 +38,7 @@ class _CheckboxTristateExampleState extends State<CheckboxTristateExample> {
         for (final name in channels.keys)
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 24),
-            child: Checkbox(
+            child: UnaCheckbox(
               value: channels[name],
               label: Text(name),
               onChanged: (value) => setState(() => channels[name] = value),

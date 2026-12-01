@@ -4,14 +4,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'resizable.g.theme.dart';
 
-/// {@template ResizableTheme}
-/// Theme for the `ResizablePanelGroup` widget.
+/// {@template UnaResizableTheme}
+/// Theme for the `UnaResizablePanelGroup` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class ResizableTheme with _$ResizableTheme {
-  /// {@macro ResizableTheme}
-  const ResizableTheme({
+class UnaResizableTheme with _$UnaResizableTheme {
+  /// {@macro UnaResizableTheme}
+  const UnaResizableTheme({
     bool canMerge = true,
     this.mainAxisAlignment,
     this.crossAxisAlignment,
@@ -34,52 +34,52 @@ class ResizableTheme with _$ResizableTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro ResizablePanelGroup.mainAxisAlignment}
+  /// {@macro UnaResizablePanelGroup.mainAxisAlignment}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@macro ResizablePanelGroup.crossAxisAlignment}
+  /// {@macro UnaResizablePanelGroup.crossAxisAlignment}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@macro ResizablePanelGroup.mainAxisSize}
+  /// {@macro UnaResizablePanelGroup.mainAxisSize}
   final MainAxisSize? mainAxisSize;
 
-  /// {@macro ResizablePanelGroup.verticalDirection}
+  /// {@macro UnaResizablePanelGroup.verticalDirection}
   final VerticalDirection? verticalDirection;
 
-  /// {@macro ResizablePanelGroup.showHandle}
+  /// {@macro UnaResizablePanelGroup.showHandle}
   final bool? showHandle;
 
-  /// {@macro ResizablePanelGroup.handleIcon}
+  /// {@macro UnaResizablePanelGroup.handleIcon}
   ///
   /// Has to be a constant: a widget built anew for each theme makes two
   /// otherwise equal themes unequal.
   final Widget? handleIcon;
 
-  /// {@macro ResizablePanelGroup.dividerSize}
+  /// {@macro UnaResizablePanelGroup.dividerSize}
   final double? dividerSize;
 
-  /// {@macro ResizablePanelGroup.resetOnDoubleTap}
+  /// {@macro UnaResizablePanelGroup.resetOnDoubleTap}
   final bool? resetOnDoubleTap;
 
-  /// {@macro ResizablePanelGroup.handleDecoration}
+  /// {@macro UnaResizablePanelGroup.handleDecoration}
   final UnaDecoration? handleDecoration;
 
-  /// {@macro ResizablePanelGroup.handlePadding}
+  /// {@macro UnaResizablePanelGroup.handlePadding}
   final EdgeInsetsGeometry? handlePadding;
 
-  /// {@macro ResizablePanelGroup.handleSize}
+  /// {@macro UnaResizablePanelGroup.handleSize}
   final double? handleSize;
 
-  /// {@macro ResizablePanelGroup.dividerThickness}
+  /// {@macro UnaResizablePanelGroup.dividerThickness}
   final double? dividerThickness;
 
-  /// {@macro ResizablePanelGroup.dividerColor}
+  /// {@macro UnaResizablePanelGroup.dividerColor}
   final Color? dividerColor;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ResizableTheme? lerp(
-    ResizableTheme? a,
-    ResizableTheme? b,
+  static UnaResizableTheme? lerp(
+    UnaResizableTheme? a,
+    UnaResizableTheme? b,
     double t,
-  ) => _$ResizableTheme.lerp(a, b, t);
+  ) => _$UnaResizableTheme.lerp(a, b, t);
 }

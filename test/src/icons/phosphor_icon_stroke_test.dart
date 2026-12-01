@@ -31,14 +31,14 @@ void main() {
     WidgetTester tester,
     Widget icon, {
     double padding = 0,
-    ThemeData? theme,
+    UnaThemeData? theme,
   }) async {
     final key = GlobalKey();
     await tester.pumpWidget(
       Directionality(
         textDirection: TextDirection.ltr,
-        child: Theme(
-          data: theme ?? ThemeData(),
+        child: UnaTheme(
+          data: theme ?? UnaThemeData(),
           child: Center(
             child: RepaintBoundary(
               key: key,
@@ -72,7 +72,7 @@ void main() {
   Future<double> strokeOf(
     WidgetTester tester,
     Widget icon, {
-    ThemeData? theme,
+    UnaThemeData? theme,
   }) async {
     final image = await rasterise(tester, icon, padding: 2, theme: theme);
     final x = image.width ~/ 2;
@@ -143,7 +143,7 @@ void main() {
   testWidgets('at full strength the line is the same at every size', (
     tester,
   ) async {
-    final theme = ThemeData(
+    final theme = UnaThemeData(
       phosphorIconTheme: const PhosphorIconTheme(strength: 1),
     );
     for (final size in const [12.0, 14.0, 16.0, 20.0, 24.0]) {
@@ -161,7 +161,7 @@ void main() {
     final off = await strokeOf(
       tester,
       const PhosphorIcon(PhosphorIconsRegular.minus, size: 12, color: black),
-      theme: ThemeData(
+      theme: UnaThemeData(
         style: StyleTokens.fluid.copyWith(iconOpticalStrength: 0),
       ),
     );

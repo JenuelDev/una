@@ -5,7 +5,7 @@ final progressBarDoc = ComponentDoc(
   slug: 'progress_bar',
   title: 'Progress Bar',
   description:
-      'A `ProgressBar` shows how much of a task is complete, or that work '
+      'A `UnaProgressBar` shows how much of a task is complete, or that work '
       'is under way when the amount is unknown.',
   examples: [
     ComponentExample(

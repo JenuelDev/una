@@ -24,13 +24,13 @@ Widget _page({String? semanticMessage}) => Center(
   child: Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Button(onPressed: () {}, child: const Text('Elsewhere')),
+      UnaButton(onPressed: () {}, child: const Text('Elsewhere')),
       const SizedBox(height: 80),
-      Tooltip(
+      UnaTooltip(
         semanticMessage: semanticMessage,
         // A long message, so the bubble is wide enough to point at.
         builder: (context) => const Text('A tip that is wide enough'),
-        child: Button(onPressed: () {}, child: const Text('Trigger')),
+        child: UnaButton(onPressed: () {}, child: const Text('Trigger')),
       ),
     ],
   ),

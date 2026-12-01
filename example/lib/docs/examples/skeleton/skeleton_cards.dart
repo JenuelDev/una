@@ -12,8 +12,8 @@ class SkeletonCardsExample extends StatelessWidget {
       runSpacing: 16,
       alignment: WrapAlignment.center,
       children: [
-        SkeletonCard(width: 280, actions: 2),
-        SkeletonCard(width: 280, mediaAspectRatio: null, lines: 4),
+        UnaSkeletonCard(width: 280, actions: 2),
+        UnaSkeletonCard(width: 280, mediaAspectRatio: null, lines: 4),
       ],
     );
   }

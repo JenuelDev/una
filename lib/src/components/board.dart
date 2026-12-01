@@ -24,44 +24,44 @@ part 'board_motion.dart';
 part 'board_state.dart';
 part 'reorderable_list_view.dart';
 
-/// Builds one item of a [Board].
+/// Builds one item of a [UnaBoard].
 ///
 /// It is called for the item in its column and, while the item is being
 /// dragged, a second time for the lifted copy that follows the pointer; see
-/// [BoardItemDetails.dragging].
-typedef BoardItemBuilder<T> = Widget Function(
+/// [UnaBoardItemDetails.dragging].
+typedef UnaBoardItemBuilder<T> = Widget Function(
   BuildContext context,
   T item,
-  BoardItemDetails<T> details,
+  UnaBoardItemDetails<T> details,
 );
 
-/// What starts a drag in a [Board].
-enum BoardDragTrigger {
+/// What starts a drag in a [UnaBoard].
+enum UnaBoardDragTrigger {
   /// The whole item: a mouse drags it straight away, a finger after a long
   /// press, so the column still scrolls.
   item,
 
-  /// Only a [BoardDragHandle] inside the item, which drags at once for a
+  /// Only a [UnaBoardDragHandle] inside the item, which drags at once for a
   /// finger too.
   handle,
 }
 
-/// One column of a [Board]: a header, a list of items and an optional
+/// One column of a [UnaBoard]: a header, a list of items and an optional
 /// footer.
 ///
 /// ```dart
-/// BoardColumn(
+/// UnaBoardColumn(
 ///   id: 'doing',
 ///   label: 'In progress',
 ///   items: doing,
 ///   limit: 3,
-///   footer: Button.ghost(onPressed: add, child: const Text('Add a card')),
+///   footer: UnaButton.ghost(onPressed: add, child: const Text('Add a card')),
 /// )
 /// ```
 @immutable
-class BoardColumn<T> {
+class UnaBoardColumn<T> {
   /// Creates a column.
-  const BoardColumn({
+  const UnaBoardColumn({
     required this.id,
     required this.label,
     required this.items,
@@ -75,8 +75,8 @@ class BoardColumn<T> {
     this.showCount = true,
   }) : assert(limit == null || limit >= 0, 'limit must not be negative');
 
-  /// What identifies the column: [BoardMove.fromColumn] and
-  /// [BoardMove.toColumn] are column ids. Compared with `==`, and unique in
+  /// What identifies the column: [UnaBoardMove.fromColumn] and
+  /// [UnaBoardMove.toColumn] are column ids. Compared with `==`, and unique in
   /// a board.
   final Object id;
 
@@ -119,21 +119,21 @@ class BoardColumn<T> {
   bool get isFull => limit != null && items.length >= limit!;
 }
 
-/// A move a [Board] asks for: [item] leaves [fromColumn] and goes into
+/// A move a [UnaBoard] asks for: [item] leaves [fromColumn] and goes into
 /// [toColumn].
 ///
 /// [toIndex] is where the item is inserted *after* it has been removed from
 /// [fromColumn], so applying a move is always remove, then insert:
 ///
 /// ```dart
-/// void onMove(BoardMove<Task> move) => setState(() {
+/// void onMove(UnaBoardMove<Task> move) => setState(() {
 ///   move.apply(lists[move.fromColumn]!, lists[move.toColumn]!);
 /// });
 /// ```
 @immutable
-class BoardMove<T> {
+class UnaBoardMove<T> {
   /// Creates a move.
-  const BoardMove({
+  const UnaBoardMove({
     required this.item,
     required this.fromColumn,
     required this.fromIndex,
@@ -169,7 +169,7 @@ class BoardMove<T> {
 
   @override
   bool operator ==(Object other) =>
-      other is BoardMove<T> &&
+      other is UnaBoardMove<T> &&
       other.item == item &&
       other.fromColumn == fromColumn &&
       other.fromIndex == fromIndex &&
@@ -182,21 +182,21 @@ class BoardMove<T> {
 
   @override
   String toString() =>
-      'BoardMove($item: $fromColumn[$fromIndex] → $toColumn[$toIndex])';
+      'UnaBoardMove($item: $fromColumn[$fromIndex] → $toColumn[$toIndex])';
 }
 
-/// Where an item is when a [BoardItemBuilder] builds it.
+/// Where an item is when a [UnaBoardItemBuilder] builds it.
 @immutable
-class BoardItemDetails<T> {
+class UnaBoardItemDetails<T> {
   /// Creates the details of one build.
-  const BoardItemDetails({
+  const UnaBoardItemDetails({
     required this.column,
     required this.index,
     this.dragging = false,
   });
 
   /// The column the item is in.
-  final BoardColumn<T> column;
+  final UnaBoardColumn<T> column;
 
   /// The item's index in [column].
   final int index;
@@ -207,27 +207,27 @@ class BoardItemDetails<T> {
   final bool dragging;
 }
 
-/// Moves items and scrolls a [Board] from code.
+/// Moves items and scrolls a [UnaBoard] from code.
 ///
 /// ```dart
-/// final board = BoardController<Task>();
+/// final board = UnaBoardController<Task>();
 ///
 /// // The same checks, callbacks and animation as a drag:
 /// board.move(task, toColumn: 'done');
 /// ```
 ///
 /// It notifies its listeners when a drag starts and when it ends.
-class BoardController<T extends Object> extends ChangeNotifier {
+class UnaBoardController<T extends Object> extends ChangeNotifier {
   _BoardState<T>? _state;
 
   /// Whether an item is being dragged, by a pointer or from the keyboard.
   bool get isDragging => _state?._drag != null;
 
   /// Moves [item] to [toColumn], at [toIndex] or at the end, as if it had
-  /// been dragged there: the column's rules apply, `Board.onMove` is called
+  /// been dragged there: the column's rules apply, `UnaBoard.onMove` is called
   /// and the item flies to its new place.
   ///
-  /// [toIndex] counts as [BoardMove.toIndex] does. Returns whether the move
+  /// [toIndex] counts as [UnaBoardMove.toIndex] does. Returns whether the move
   /// was asked for — false when the column refused it, when the item is not
   /// on the board or when it is already there.
   bool move(T item, {required Object toColumn, int? toIndex}) {
@@ -260,17 +260,22 @@ class BoardController<T extends Object> extends ChangeNotifier {
 /// them between columns, like a kanban or Trello board.
 ///
 /// The board does not own the items. It reports each move through [onMove]
-/// and the parent updates its lists, as with a `TextField` and its
+/// and the parent updates its lists, as with a `UnaTextField` and its
 /// controller:
 ///
 /// ```dart
-/// Board<Task>(
+/// UnaBoard<Task>(
 ///   columns: [
-///     BoardColumn(id: 'todo', label: 'To do', items: todo),
-///     BoardColumn(id: 'doing', label: 'In progress', items: doing, limit: 3),
-///     BoardColumn(id: 'done', label: 'Done', items: done),
+///     UnaBoardColumn(id: 'todo', label: 'To do', items: todo),
+///     UnaBoardColumn(
+///       id: 'doing',
+///       label: 'In progress',
+///       items: doing,
+///       limit: 3,
+///     ),
+///     UnaBoardColumn(id: 'done', label: 'Done', items: done),
 ///   ],
-///   itemBuilder: (context, task, details) => Card(child: Text(task.title)),
+///   itemBuilder: (context, task, details) => UnaCard(child: Text(task.title)),
 ///   onMove: (move) => setState(() {
 ///     move.apply(lists[move.fromColumn]!, lists[move.toColumn]!);
 ///   }),
@@ -300,11 +305,12 @@ class BoardController<T extends Object> extends ChangeNotifier {
 /// to another place in its column or to another column. (A column that
 /// scrolls builds only the items in view: an item sent somewhere that is
 /// not built starts afresh when it is scrolled to.) Columns are told apart
-/// by `BoardColumn.id` in the same way, so removing, adding or reordering
+/// by `UnaBoardColumn.id` in the same way, so removing, adding or reordering
 /// columns leaves the others, and how far each is scrolled, as they were.
 ///
-/// A `Card` returned by [itemBuilder] takes the board's own, tighter
-/// metrics (`BoardTheme.itemPadding`, `itemBorderRadius`) and an opaque fill.
+/// A `UnaCard` returned by [itemBuilder] takes the board's own, tighter
+/// metrics (`UnaBoardTheme.itemPadding`, `itemBorderRadius`) and an opaque
+/// fill.
 ///
 /// The lifted copy is built by the same builder, as an overlay child of
 /// the board: it inherits everything the board inherits, and it is painted
@@ -316,7 +322,7 @@ class BoardController<T extends Object> extends ChangeNotifier {
 ///
 /// ## When the rules are asked
 ///
-/// [BoardColumn.limit], [BoardColumn.canAccept] and [canMove] are asked
+/// [UnaBoardColumn.limit], [UnaBoardColumn.canAccept] and [canMove] are asked
 /// when the item comes over a new place, again whenever the board is
 /// rebuilt while it is held, and once more as it is dropped — not for
 /// every movement of the pointer. A drop the rules no longer allow is not
@@ -333,12 +339,12 @@ class BoardController<T extends Object> extends ChangeNotifier {
 ///
 /// See also:
 ///
-///  * [BoardColumn], one column.
-///  * [BoardController], which moves items from code.
-///  * [BoardDragHandle], a grip inside an item.
-class Board<T extends Object> extends StatefulWidget {
+///  * [UnaBoardColumn], one column.
+///  * [UnaBoardController], which moves items from code.
+///  * [UnaBoardDragHandle], a grip inside an item.
+class UnaBoard<T extends Object> extends StatefulWidget {
   /// Creates a board.
-  const Board({
+  const UnaBoard({
     required this.columns,
     required this.itemBuilder,
     required this.onMove,
@@ -348,7 +354,7 @@ class Board<T extends Object> extends StatefulWidget {
     this.onDragStart,
     this.onDragEnd,
     this.itemSemanticLabel,
-    this.dragTrigger = BoardDragTrigger.item,
+    this.dragTrigger = UnaBoardDragTrigger.item,
     this.longPressDelay = kLongPressTimeout,
     this.enabled = true,
     this.shrinkWrap = false,
@@ -363,31 +369,31 @@ class Board<T extends Object> extends StatefulWidget {
   });
 
   /// The columns, in reading order.
-  final List<BoardColumn<T>> columns;
+  final List<UnaBoardColumn<T>> columns;
 
   /// Builds an item.
-  final BoardItemBuilder<T> itemBuilder;
+  final UnaBoardItemBuilder<T> itemBuilder;
 
   /// Called when an item has been dropped somewhere new, or moved from the
-  /// keyboard, by assistive technology or by a [BoardController].
+  /// keyboard, by assistive technology or by a [UnaBoardController].
   ///
   /// Update the lists the [columns] are built from. Until then the item
   /// stays where it was, and it flies to wherever the next build puts it —
   /// so a parent that sorts a column, or that turns the move down, is
   /// animated correctly too.
-  final ValueChanged<BoardMove<T>> onMove;
+  final ValueChanged<UnaBoardMove<T>> onMove;
 
   /// What identifies an item across builds and columns. Defaults to the
   /// item itself, compared with `==`. Ids are unique in a board.
   final Object Function(T item)? itemId;
 
   /// Moves items and scrolls the board from code.
-  final BoardController<T>? controller;
+  final UnaBoardController<T>? controller;
 
   /// Whether a move is allowed, on top of each column's own
-  /// [BoardColumn.limit] and [BoardColumn.canAccept]. A refused move shows
-  /// on the column while the item is over it and springs back on release.
-  final bool Function(BoardMove<T> move)? canMove;
+  /// [UnaBoardColumn.limit] and [UnaBoardColumn.canAccept]. A refused move
+  /// shows on the column while the item is over it and springs back on release.
+  final bool Function(UnaBoardMove<T> move)? canMove;
 
   /// Called when an item is picked up.
   final ValueChanged<T>? onDragStart;
@@ -399,8 +405,8 @@ class Board<T extends Object> extends StatefulWidget {
   /// it well enough.
   final String Function(T item)? itemSemanticLabel;
 
-  /// What starts a drag: the whole item, or only a [BoardDragHandle].
-  final BoardDragTrigger dragTrigger;
+  /// What starts a drag: the whole item, or only a [UnaBoardDragHandle].
+  final UnaBoardDragTrigger dragTrigger;
 
   /// How long a finger rests on an item before it is picked up.
   final Duration longPressDelay;
@@ -440,26 +446,26 @@ class Board<T extends Object> extends StatefulWidget {
   final bool? snap;
 
   @override
-  State<Board<T>> createState() => _BoardState<T>();
+  State<UnaBoard<T>> createState() => _BoardState<T>();
 }
 
-/// A grip that drags the [Board] item it is in.
+/// A grip that drags the [UnaBoard] item it is in.
 ///
-/// With `Board.dragTrigger` set to [BoardDragTrigger.handle] it is the only
-/// way to pick an item up with a pointer; otherwise it is a second one that
-/// does not wait for a long press.
+/// With `UnaBoard.dragTrigger` set to [UnaBoardDragTrigger.handle] it is the
+/// only way to pick an item up with a pointer; otherwise it is a second one
+/// that does not wait for a long press.
 ///
 /// ```dart
-/// Card(
-///   leading: const BoardDragHandle(
+/// UnaCard(
+///   leading: const UnaBoardDragHandle(
 ///     child: PhosphorIcon(PhosphorIconsRegular.dotsSixVertical),
 ///   ),
 ///   child: Text(task.title),
 /// )
 /// ```
-class BoardDragHandle extends StatelessWidget {
+class UnaBoardDragHandle extends StatelessWidget {
   /// Creates a drag handle around [child].
-  const BoardDragHandle({required this.child, super.key});
+  const UnaBoardDragHandle({required this.child, super.key});
 
   /// The grip: usually an icon.
   final Widget child;
@@ -489,7 +495,7 @@ class BoardDragHandle extends StatelessWidget {
   }
 }
 
-/// Tells a [BoardDragHandle] which item it is in.
+/// Tells a [UnaBoardDragHandle] which item it is in.
 class _BoardItemScope extends InheritedWidget {
   const _BoardItemScope({
     required this.id,

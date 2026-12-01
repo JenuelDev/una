@@ -6,23 +6,23 @@ class DialogAlertExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
+    return UnaButton.outline(
       child: const Text('Delete account'),
       onPressed: () {
-        showDialog<bool>(
+        showUnaDialog<bool>(
           context: context,
-          builder: (context) => Dialog.alert(
+          builder: (context) => UnaDialog.alert(
             title: const Text('Are you absolutely sure?'),
             description: const Text(
               'This action cannot be undone. This will permanently delete '
               'your account and remove your data from our servers.',
             ),
             actions: [
-              Button.outline(
+              UnaButton.outline(
                 child: const Text('Cancel'),
                 onPressed: () => Navigator.of(context).pop(false),
               ),
-              Button(
+              UnaButton(
                 child: const Text('Continue'),
                 onPressed: () => Navigator.of(context).pop(true),
               ),

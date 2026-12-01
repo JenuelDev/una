@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// The toaster and the screens under it: a `Scaffold` says what it has put
+/// The toaster and the screens under it: a `UnaScaffold` says what it has put
 /// at the bottom of the screen, and the toasts sit above it.
 void main() {
   const phone = Size(390, 800);
@@ -17,7 +17,7 @@ void main() {
     Size size = phone,
     EdgeInsets padding = EdgeInsets.zero,
     EdgeInsets viewInsets = EdgeInsets.zero,
-    ThemeData? theme,
+    UnaThemeData? theme,
     Widget Function(Widget child)? around,
   }) async {
     tester.view.devicePixelRatio = 1;
@@ -58,11 +58,13 @@ void main() {
   }
 
   Rect rectOf(WidgetTester tester, String title) => tester.getRect(
-    find.ancestor(of: find.text(title), matching: find.byType(Toast)),
+    find.ancestor(of: find.text(title), matching: find.byType(UnaToast)),
   );
 
   double gapOf(BuildContext context) =>
-      Theme.of(context).toasterTheme.padding!.resolve(TextDirection.ltr).bottom;
+      UnaTheme.of(context).toasterTheme.padding!
+          .resolve(TextDirection.ltr)
+          .bottom;
 
   Widget bar([double height = 72]) => SizedBox(
     key: const Key('bar'),
@@ -75,12 +77,13 @@ void main() {
   ) async {
     await pumpApp(
       tester,
-      home: Scaffold(
+      home: UnaScaffold(
         bottomNavigationBar: bar(),
         body: const SizedBox.expand(),
       ),
     );
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
     final top = tester.getRect(find.byKey(const Key('bar'))).top;
     expect(top, 800 - 72);
@@ -92,16 +95,16 @@ void main() {
     await pumpApp(
       tester,
       padding: const EdgeInsets.only(bottom: 34),
-      home: const Scaffold(
-        bottomNavigationBar: BottomNavigationBar(
+      home: const UnaScaffold(
+        bottomNavigationBar: UnaBottomNavigationBar(
           floating: true,
           selectedIndex: 0,
           destinations: [
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.house),
               label: 'Home',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.user),
               label: 'Profile',
             ),
@@ -110,9 +113,10 @@ void main() {
         body: SizedBox.expand(),
       ),
     );
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
-    final barBox = tester.getRect(find.byType(BottomNavigationBar));
+    final barBox = tester.getRect(find.byType(UnaBottomNavigationBar));
     expect(barBox.bottom, 800);
     expect(barBox.height, greaterThan(34));
     expect(
@@ -126,9 +130,9 @@ void main() {
   ) async {
     await pumpApp(
       tester,
-      home: Scaffold(
+      home: UnaScaffold(
         footer: bar(56),
-        floatingActionButton: FloatingActionButton(
+        floatingActionButton: UnaFloatingActionButton(
           onPressed: () {},
           semanticLabel: 'Compose',
           icon: const PhosphorIcon(PhosphorIconsRegular.plus),
@@ -136,9 +140,10 @@ void main() {
         body: const SizedBox.expand(),
       ),
     );
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
-    final button = tester.getRect(find.byType(FloatingActionButton));
+    final button = tester.getRect(find.byType(UnaFloatingActionButton));
     expect(button.bottom, lessThan(800 - 56));
     expect(
       rectOf(tester, 'Hi').bottom,
@@ -152,9 +157,10 @@ void main() {
     await pumpApp(
       tester,
       padding: const EdgeInsets.only(bottom: 34),
-      home: const Scaffold(body: SizedBox.expand()),
+      home: const UnaScaffold(body: SizedBox.expand()),
     );
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
     expect(
       rectOf(tester, 'Hi').bottom,
@@ -166,12 +172,13 @@ void main() {
     await pumpApp(
       tester,
       viewInsets: const EdgeInsets.only(bottom: 300),
-      home: Scaffold(
+      home: UnaScaffold(
         bottomNavigationBar: bar(),
         body: const SizedBox.expand(),
       ),
     );
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
     // The keyboard covers the bar: the toast is above the keyboard.
     expect(
@@ -186,9 +193,10 @@ void main() {
     await pumpApp(
       tester,
       viewInsets: const EdgeInsets.only(bottom: 300),
-      home: Scaffold(footer: bar(56), body: const SizedBox.expand()),
+      home: UnaScaffold(footer: bar(56), body: const SizedBox.expand()),
     );
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
     final top = tester.getRect(find.byKey(const Key('bar'))).top;
     expect(top, 800 - 300 - 56);
@@ -199,13 +207,14 @@ void main() {
       'back lifts it again, without a jump either way', (tester) async {
     await pumpApp(
       tester,
-      home: Scaffold(
+      home: UnaScaffold(
         bottomNavigationBar: bar(),
         body: const SizedBox.expand(),
       ),
     );
     final gap = gapOf(host);
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
     expect(rectOf(tester, 'Hi').bottom, moreOrLessEquals(800 - 72 - gap));
 
@@ -227,7 +236,7 @@ void main() {
 
     navigator.currentState!.push(
       UnaPageRoute<void>(
-        builder: (context) => const Scaffold(body: SizedBox.expand()),
+        builder: (context) => const UnaScaffold(body: SizedBox.expand()),
       ),
     );
     await tester.pump();
@@ -238,19 +247,19 @@ void main() {
     await glidesTo(800 - 72 - gap, down: false);
   });
 
-  testWidgets('ToasterState.insets and the report: the larger wins', (
+  testWidgets('UnaToasterState.insets and the report: the larger wins', (
     tester,
   ) async {
     await pumpApp(
       tester,
-      home: Scaffold(
+      home: UnaScaffold(
         bottomNavigationBar: bar(),
         body: const SizedBox.expand(),
       ),
     );
-    final toaster = Toaster.of(host);
+    final toaster = UnaToaster.of(host);
     final gap = gapOf(host);
-    toaster.show(const Toast(title: Text('Hi'), duration: stays));
+    toaster.show(const UnaToast(title: Text('Hi'), duration: stays));
     toaster.insets = const EdgeInsets.only(bottom: 40);
     await settle(tester);
     expect(toaster.insets.bottom, 40);
@@ -266,18 +275,19 @@ void main() {
   testWidgets('a stack at the top stays over the app bar', (tester) async {
     await pumpApp(
       tester,
-      theme: ThemeData().copyWith(
-        toasterTheme: const ToasterTheme(alignment: Alignment.topCenter),
+      theme: UnaThemeData().copyWith(
+        toasterTheme: const UnaToasterTheme(alignment: Alignment.topCenter),
       ),
-      home: Scaffold(
-        appBar: const AppBar(title: Text('Inbox')),
+      home: UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Inbox')),
         bottomNavigationBar: bar(),
         body: const SizedBox.expand(),
       ),
     );
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
-    final padding = Theme.of(
+    final padding = UnaTheme.of(
       host,
     ).toasterTheme.padding!.resolve(TextDirection.ltr);
     expect(rectOf(tester, 'Hi').top, moreOrLessEquals(padding.top));
@@ -296,7 +306,7 @@ void main() {
           },
         ),
       ),
-      home: Scaffold(
+      home: UnaScaffold(
         bottomNavigationBar: bar(),
         body: const SizedBox.expand(),
       ),
@@ -304,7 +314,8 @@ void main() {
     expect(outer, isNotNull);
     expect(outer!.insets.bottom, 72);
     expect(OverlayInsets.maybeOf(host), same(outer));
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
     expect(
       rectOf(tester, 'Hi').bottom,
@@ -318,7 +329,7 @@ void main() {
     var builds = 0;
     await pumpApp(
       tester,
-      home: Scaffold(
+      home: UnaScaffold(
         bottomNavigationBar: bar(),
         body: StatefulBuilder(
           builder: (context, setState) {
@@ -329,10 +340,11 @@ void main() {
       ),
     );
     final before = builds;
-    final state = tester.state(find.byType(Scaffold));
-    Toaster.of(host).show(const Toast(title: Text('Hi'), duration: stays));
+    final state = tester.state(find.byType(UnaScaffold));
+    UnaToaster.of(host)
+        .show(const UnaToast(title: Text('Hi'), duration: stays));
     await settle(tester);
-    expect(tester.state(find.byType(Scaffold)), same(state));
+    expect(tester.state(find.byType(UnaScaffold)), same(state));
     // Moving the stack is the toaster's business: the page is not rebuilt.
     expect(builds, before);
   });

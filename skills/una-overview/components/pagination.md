@@ -1,6 +1,6 @@
 # Pagination
 
-Page navigation with previous and next links. `Pagination` shows a windowed run of page numbers; `PaginationCompact` fits toolbars, table footers and phones.
+Page navigation with previous and next links. `UnaPagination` shows a windowed run of page numbers; `UnaPaginationCompact` fits toolbars, table footers and phones.
 
 ## Default
 
@@ -23,11 +23,11 @@ class _PaginationBasicExampleState extends State<PaginationBasicExample> {
   @override
   Widget build(BuildContext context) {
     // The full run is wider than a phone, where controls are 44 points
-    // across; there it scrolls. `PaginationCompact` is the form made for
+    // across; there it scrolls. `UnaPaginationCompact` is the form made for
     // narrow screens.
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      child: Pagination(
+      child: UnaPagination(
         page: page,
         pageCount: 20,
         onPageChanged: (value) => setState(() => page = value),
@@ -58,7 +58,7 @@ class _PaginationSimpleExampleState extends State<PaginationSimpleExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Pagination(
+    return UnaPagination(
       page: page,
       pageCount: 5,
       showEdges: false,
@@ -89,7 +89,7 @@ class _PaginationCompactExampleState extends State<PaginationCompactExample> {
 
   @override
   Widget build(BuildContext context) {
-    return PaginationCompact(
+    return UnaPaginationCompact(
       page: page,
       pageCount: 10,
       onPageChanged: (value) => setState(() => page = value),
@@ -120,7 +120,7 @@ class _PaginationIconsOnlyExampleState
 
   @override
   Widget build(BuildContext context) {
-    return PaginationCompact(
+    return UnaPaginationCompact(
       page: page,
       pageCount: 12,
       onPageChanged: (value) => setState(() => page = value),

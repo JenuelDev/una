@@ -3,40 +3,40 @@ import 'package:una/src/components/context_menu.dart';
 import 'package:una/src/components/popover.dart';
 import 'package:una/src/raw_components/portal.dart';
 
-/// Builds a [DropdownMenu]'s trigger. Call `controller.toggle` from the
+/// Builds a [UnaDropdownMenu]'s trigger. Call `controller.toggle` from the
 /// trigger's `onPressed`.
-typedef DropdownMenuTriggerBuilder = Widget Function(
+typedef UnaDropdownMenuTriggerBuilder = Widget Function(
   BuildContext context,
-  PopoverController controller,
+  UnaPopoverController controller,
   Widget? child,
 );
 
-/// {@template DropdownMenu}
+/// {@template UnaDropdownMenu}
 /// shadcn/ui's DropdownMenu: a menu that opens from a trigger, below it and
 /// aligned to its start edge.
 ///
-/// The menu is a [ContextMenu], so it takes the same items
-/// ([MenuItem], separators, labels, submenus), scrolls when long,
+/// The menu is a [UnaContextMenu], so it takes the same items
+/// ([UnaMenuItem], separators, labels, submenus), scrolls when long,
 /// supports keyboard navigation and type-ahead, and flips to stay on screen:
 /// to the trigger's end edge near the side of the screen, above it near the
 /// bottom.
 ///
 /// ```dart
-/// DropdownMenu(
+/// UnaDropdownMenu(
 ///   items: [
-///     MenuItem(child: Text('Profile'), onPressed: () {}),
-///     MenuItem(child: Text('Log out'), onPressed: () {}),
+///     UnaMenuItem(child: Text('Profile'), onPressed: () {}),
+///     UnaMenuItem(child: Text('Log out'), onPressed: () {}),
 ///   ],
-///   builder: (context, controller, _) => Button.outline(
+///   builder: (context, controller, _) => UnaButton.outline(
 ///     onPressed: controller.toggle,
 ///     child: const Text('Open'),
 ///   ),
 /// )
 /// ```
 /// {@endtemplate}
-class DropdownMenu extends StatefulWidget {
-  /// {@macro DropdownMenu}
-  const DropdownMenu({
+class UnaDropdownMenu extends StatefulWidget {
+  /// {@macro UnaDropdownMenu}
+  const UnaDropdownMenu({
     super.key,
     required this.builder,
     this.items = const [],
@@ -50,13 +50,13 @@ class DropdownMenu extends StatefulWidget {
     this.requestFocus = true,
   });
 
-  /// Builds the trigger. See [DropdownMenuTriggerBuilder].
-  final DropdownMenuTriggerBuilder builder;
+  /// Builds the trigger. See [UnaDropdownMenuTriggerBuilder].
+  final UnaDropdownMenuTriggerBuilder builder;
 
-  /// {@macro ContextMenu.items}
+  /// {@macro UnaContextMenu.items}
   final List<Widget> items;
 
-  /// {@macro ContextMenu.itemsBuilder}
+  /// {@macro UnaContextMenu.itemsBuilder}
   final List<Widget> Function(BuildContext context)? itemsBuilder;
 
   /// Passed to [builder] unchanged, for a part of the trigger that does not
@@ -64,22 +64,22 @@ class DropdownMenu extends StatefulWidget {
   final Widget? child;
 
   /// Controls whether the menu is open. One is created when not given.
-  final PopoverController? controller;
+  final UnaPopoverController? controller;
 
   /// Where the menu opens. Defaults to below the trigger at its start edge,
   /// falling back to its end edge and then to above it.
   final AnchorBase? anchor;
 
-  /// {@macro ContextMenu.constraints}
+  /// {@macro UnaContextMenu.constraints}
   final BoxConstraints? constraints;
 
-  /// {@macro ContextMenu.padding}
+  /// {@macro UnaContextMenu.padding}
   final EdgeInsetsGeometry? padding;
 
   /// Called when the menu opens or closes.
   final ValueChanged<bool>? onOpenChanged;
 
-  /// {@macro ContextMenu.requestFocus}
+  /// {@macro UnaContextMenu.requestFocus}
   final bool requestFocus;
 
   /// The default anchor: Radix's `side="bottom" align="start"` with
@@ -107,15 +107,15 @@ class DropdownMenu extends StatefulWidget {
   );
 
   @override
-  State<DropdownMenu> createState() => _DropdownMenuState();
+  State<UnaDropdownMenu> createState() => _DropdownMenuState();
 }
 
-class _DropdownMenuState extends State<DropdownMenu> {
-  PopoverController? _ownController;
-  PopoverController get _controller =>
-      widget.controller ?? (_ownController ??= PopoverController());
+class _DropdownMenuState extends State<UnaDropdownMenu> {
+  UnaPopoverController? _ownController;
+  UnaPopoverController get _controller =>
+      widget.controller ?? (_ownController ??= UnaPopoverController());
 
-  PopoverController? _listened;
+  UnaPopoverController? _listened;
   bool _wasOpen = false;
 
   void _listen() {
@@ -140,7 +140,7 @@ class _DropdownMenuState extends State<DropdownMenu> {
   }
 
   @override
-  void didUpdateWidget(DropdownMenu oldWidget) {
+  void didUpdateWidget(UnaDropdownMenu oldWidget) {
     super.didUpdateWidget(oldWidget);
     _listen();
   }
@@ -154,9 +154,9 @@ class _DropdownMenuState extends State<DropdownMenu> {
 
   @override
   Widget build(BuildContext context) {
-    return ContextMenu(
+    return UnaContextMenu(
       controller: _controller,
-      anchor: widget.anchor ?? DropdownMenu.defaultAnchor,
+      anchor: widget.anchor ?? UnaDropdownMenu.defaultAnchor,
       items: widget.items,
       itemsBuilder: widget.itemsBuilder,
       constraints: widget.constraints,

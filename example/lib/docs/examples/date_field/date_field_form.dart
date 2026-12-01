@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `DateFormField` puts the field in a form. A failed validation moves the
+/// `UnaDateFormField` puts the field in a form. A failed validation moves the
 /// focus to the first field.
 class DateFieldFormExample extends StatefulWidget {
   const DateFieldFormExample({super.key});
@@ -16,7 +16,7 @@ class _DateFieldFormExampleState extends State<DateFieldFormExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final saved = this.saved;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
@@ -27,7 +27,7 @@ class _DateFieldFormExampleState extends State<DateFieldFormExample> {
           crossAxisAlignment: CrossAxisAlignment.start,
           gap: GapSize.md,
           children: [
-            DateFormField(
+            UnaDateFormField(
               id: 'born',
               label: const Text('Date of birth'),
               description: const Text('As it is written in your passport.'),
@@ -35,7 +35,7 @@ class _DateFieldFormExampleState extends State<DateFieldFormExample> {
               validator: (date) =>
                   date == null ? 'Enter your date of birth' : null,
             ),
-            Button(
+            UnaButton(
               onPressed: () {
                 if (!formKey.currentState!.saveAndValidate()) return;
                 final date = formKey.currentState!.value['born'] as DateTime;

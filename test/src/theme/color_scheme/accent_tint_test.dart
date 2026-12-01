@@ -13,7 +13,7 @@ double contrast(Color a, Color b) {
 
 /// How well [color] reads where a tint is drawn: the lower of its contrast
 /// against the page and against a card.
-double legibility(Color color, ColorScheme scheme) => math.min(
+double legibility(Color color, UnaColorScheme scheme) => math.min(
   contrast(color, scheme.background),
   contrast(color, scheme.card),
 );
@@ -23,7 +23,7 @@ const _light = Color(0xfffafafa);
 
 /// [scheme]'s core tokens alone: a scheme that names no tint, whose tint
 /// falls back to its primary.
-ColorScheme _bare(ColorScheme scheme) => ColorScheme(
+UnaColorScheme _bare(UnaColorScheme scheme) => UnaColorScheme(
   background: scheme.background,
   foreground: scheme.foreground,
   card: scheme.card,
@@ -47,7 +47,7 @@ ColorScheme _bare(ColorScheme scheme) => ColorScheme(
 );
 
 void main() {
-  final bases = <String, ColorScheme>{
+  final bases = <String, UnaColorScheme>{
     for (final scheme in ColorSchemes.values) ...{
       '${scheme.name} light': scheme.light,
       '${scheme.name} dark': scheme.dark,
@@ -75,7 +75,7 @@ void main() {
     }
   });
 
-  group('ColorScheme.applyAccent tint', () {
+  group('UnaColorScheme.applyAccent tint', () {
     /// The base schemes that set `tint` themselves instead of leaving it to
     /// fall back to the primary: every built-in one.
     final namesItsOwnTint = {
@@ -119,7 +119,7 @@ void main() {
           );
           expect(
             result.tintForeground,
-            ColorScheme.contrastingForeground(colour),
+            UnaColorScheme.contrastingForeground(colour),
             reason: reason,
           );
           expect(
@@ -279,7 +279,7 @@ void main() {
     test('the tint reaches the theme', () {
       const colour = Color(0xffc4b5fd);
       final scheme = const OceanColorScheme.dark().applyAccent(colour);
-      final theme = ThemeData(colorScheme: scheme);
+      final theme = UnaThemeData(colorScheme: scheme);
       expect(theme.colorScheme.tint, colour);
       expect(theme.progressBarTheme.color, colour);
       expect(theme.navigationBarTheme.selectedIconColor, colour);
@@ -297,11 +297,11 @@ void main() {
     });
   });
 
-  group('ColorScheme.contrastingForeground', () {
+  group('UnaColorScheme.contrastingForeground', () {
     test('only ever answers near-black or near-white', () {
       for (var v = 0; v < 256; v++) {
         expect(
-          ColorScheme.contrastingForeground(Color.fromARGB(255, v, v, v)),
+          UnaColorScheme.contrastingForeground(Color.fromARGB(255, v, v, v)),
           anyOf(_dark, _light),
         );
       }
@@ -310,7 +310,7 @@ void main() {
     test('picks the higher-contrast of the two across every grey', () {
       for (var v = 0; v < 256; v++) {
         final grey = Color.fromARGB(255, v, v, v);
-        final picked = ColorScheme.contrastingForeground(grey);
+        final picked = UnaColorScheme.contrastingForeground(grey);
         final other = picked == _dark ? _light : _dark;
         expect(
           contrast(picked, grey),
@@ -322,7 +322,7 @@ void main() {
 
     test('switches to dark text once, where the two contrasts cross', () {
       Color pickFor(int v) =>
-          ColorScheme.contrastingForeground(Color.fromARGB(255, v, v, v));
+          UnaColorScheme.contrastingForeground(Color.fromARGB(255, v, v, v));
       final firstDark = Iterable<int>.generate(
         256,
       ).firstWhere((v) => pickFor(v) == _dark);
@@ -342,7 +342,7 @@ void main() {
       expect(at.computeLuminance(), greaterThan(.18));
       const mid = Color(0xff999999);
       expect(mid.computeLuminance(), inInclusiveRange(.18, .45));
-      expect(ColorScheme.contrastingForeground(mid), _dark);
+      expect(UnaColorScheme.contrastingForeground(mid), _dark);
       expect(contrast(_dark, mid), greaterThan(contrast(_light, mid)));
     });
 
@@ -355,7 +355,7 @@ void main() {
             .9,
             lightness,
           ).toColor();
-          final picked = ColorScheme.contrastingForeground(colour);
+          final picked = UnaColorScheme.contrastingForeground(colour);
           final other = picked == _dark ? _light : _dark;
           // Within a hair of the crossing either answer is right.
           expect(
@@ -368,8 +368,14 @@ void main() {
     });
 
     test('ignores how the colour is carried: the answer is opaque', () {
-      expect(ColorScheme.contrastingForeground(const Color(0xffffffff)).a, 1);
-      expect(ColorScheme.contrastingForeground(const Color(0xff000000)).a, 1);
+      expect(
+        UnaColorScheme.contrastingForeground(const Color(0xffffffff)).a,
+        1,
+      );
+      expect(
+        UnaColorScheme.contrastingForeground(const Color(0xff000000)).a,
+        1,
+      );
     });
 
     test('applyAccent derives its foreground from it', () {
@@ -382,7 +388,7 @@ void main() {
       ]) {
         expect(
           base.applyAccent(accent).primaryForeground,
-          ColorScheme.contrastingForeground(accent),
+          UnaColorScheme.contrastingForeground(accent),
         );
       }
     });

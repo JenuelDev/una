@@ -78,26 +78,26 @@ Rules:
 The two style tokens are `iconOpticalSize` (24: the size drawn as the font has
 it) and `iconOpticalStrength` (0.5: how much of the difference a smaller icon
 makes up; 1 holds the 1.5 px line all the way down, 0 switches it off). They
-resolve into `ThemeData.phosphorIconTheme`:
+resolve into `UnaThemeData.phosphorIconTheme`:
 
 ```dart
 // For the app, through the style.
-final stronger = ThemeData(
+final stronger = UnaThemeData(
   style: StyleTokens.fluid.copyWith(iconOpticalStrength: .8),
 );
 
 // Off for the app: every regular icon is the font's own.
-final off = ThemeData(
+final off = UnaThemeData(
   style: StyleTokens.fluid.copyWith(iconOpticalStrength: 0),
 );
 
 // Or the component theme directly.
-final themed = ThemeData(
+final themed = UnaThemeData(
   phosphorIconTheme: const PhosphorIconTheme(strength: 0),
 );
 
 // The line an icon of a size is drawn with, in logical pixels.
-final line = Theme.of(context).phosphorIconTheme.strokeAt(16); // 1.25
+final line = UnaTheme.of(context).phosphorIconTheme.strokeAt(16); // 1.25
 ```
 
 In tests `find.byIcon(PhosphorIconsRegular.house)` and `find.widgetWithIcon`
@@ -108,14 +108,16 @@ has no `RichText` beneath it.
 ## Regular and fill for selected states
 
 The convention throughout una: the regular weight at rest, the fill weight
-of the same icon when selected (what `NavigationDestination.selectedIcon`
+of the same icon when selected (what `UnaNavigationDestination.selectedIcon`
 is for). The same name in both classes, so a toggle swaps only the class:
 
 ```dart
-final scheme = Theme.of(context).colorScheme;
-final save = IconButton.ghost(
+final scheme = UnaTheme.of(context).colorScheme;
+final save = UnaIconButton.ghost(
   icon: PhosphorIcon(
-    saved ? PhosphorIconsFill.bookmarkSimple : PhosphorIconsRegular.bookmarkSimple,
+    saved
+        ? PhosphorIconsFill.bookmarkSimple
+        : PhosphorIconsRegular.bookmarkSimple,
     color: saved ? scheme.tint : null,
   ),
   semanticLabel: saved ? 'Remove from saved' : 'Save',
@@ -134,7 +136,7 @@ given. `cellSignalNone` and `wifiNone` have no fill layer.
 ```dart
 const bell = PhosphorDuotoneIcon(PhosphorIconsDuotone.bellRinging, size: 24);
 
-final scheme = Theme.of(context).colorScheme;
+final scheme = UnaTheme.of(context).colorScheme;
 final sun = PhosphorDuotoneIcon(
   PhosphorIconsDuotone.sun,
   color: scheme.foreground,
@@ -152,13 +154,13 @@ own, and chips, navigation bars and icon tiles do the same. Do not pass
 one icon has to differ.
 
 ```dart
-final newPost = Button(
+final newPost = UnaButton(
   leading: const PhosphorIcon(PhosphorIconsRegular.plus), // no size
   onPressed: () {},
   child: const Text('New post'),
 );
 
-final bell = IconButton.ghost(
+final bell = UnaIconButton.ghost(
   icon: const PhosphorIcon(PhosphorIconsRegular.bell),
   semanticLabel: 'Notifications', // an icon-only control needs a label
   onPressed: () {},
@@ -171,7 +173,7 @@ sized from that text, so it follows the role on every form factor and text
 scale:
 
 ```dart
-final theme = Theme.of(context);
+final theme = UnaTheme.of(context);
 final style = theme.textTheme.muted;
 final place = UnaRow(
   gap: GapSize.xs,

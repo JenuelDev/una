@@ -8,7 +8,7 @@ class SpinnerButtonsExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 24,
@@ -18,14 +18,14 @@ class SpinnerButtonsExample extends StatelessWidget {
           runSpacing: 12,
           alignment: WrapAlignment.center,
           children: [
-            Button(
+            UnaButton(
               loading: true,
               onPressed: () {},
               child: const Text('Save changes'),
             ),
-            Button.secondary(
+            UnaButton.secondary(
               onPressed: () {},
-              leading: const Spinner.una(),
+              leading: const UnaSpinner.una(),
               child: const Text('Syncing'),
             ),
           ],
@@ -36,7 +36,7 @@ class SpinnerButtonsExample extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              const Spinner.una(),
+              const UnaSpinner.una(),
               Text('Uploading 3 photos…', style: theme.textTheme.muted),
             ],
           ),
@@ -56,7 +56,7 @@ class SpinnerButtonsExample extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 10,
                 children: [
-                  const Spinner.una(size: 24),
+                  const UnaSpinner.una(size: 24),
                   Text(
                     'Working',
                     style: theme.textTheme.small.copyWith(

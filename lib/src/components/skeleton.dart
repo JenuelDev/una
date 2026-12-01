@@ -5,10 +5,10 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/debug_check.dart';
 
-/// The shapes a [Skeleton] block can take from the theme.
+/// The shapes a [UnaSkeleton] block can take from the theme.
 enum _SkeletonShape { box, circle, avatar, button, chip }
 
-/// {@template Skeleton}
+/// {@template UnaSkeleton}
 /// A placeholder shown while content is loading.
 ///
 /// A muted, rounded block that shimmers — a soft band of light sweeping
@@ -17,7 +17,7 @@ enum _SkeletonShape { box, circle, avatar, button, chip }
 /// or by letting it fill its parent.
 ///
 /// ```dart
-/// const Skeleton(width: 200, height: 16)
+/// const UnaSkeleton(width: 200, height: 16)
 /// ```
 ///
 /// Every skeleton on screen moves to one clock, and the shimmer's band is
@@ -27,17 +27,17 @@ enum _SkeletonShape { box, circle, avatar, button, chip }
 /// reduced motion it holds still.
 ///
 /// The named constructors take their size and corners from the component
-/// they stand in for — [Skeleton.avatar], [Skeleton.button],
-/// [Skeleton.chip] — and `SkeletonText`, `SkeletonListTile`, `SkeletonCard`,
-/// `SkeletonChatBubble` and `SkeletonTableRow` lay out whole placeholders
-/// in the theme's own metrics.
+/// they stand in for — [UnaSkeleton.avatar], [UnaSkeleton.button],
+/// [UnaSkeleton.chip] — and `UnaSkeletonText`, `UnaSkeletonListTile`,
+/// `UnaSkeletonCard`, `UnaSkeletonChatBubble` and `UnaSkeletonTableRow` lay out
+/// whole placeholders in the theme's own metrics.
 ///
 /// Swap the real content in once it has loaded rather than nesting it
 /// inside the skeleton; a skeleton is a stand-in, not a container.
 /// {@endtemplate}
-class Skeleton extends StatelessWidget {
-  /// {@macro Skeleton}
-  const Skeleton({
+class UnaSkeleton extends StatelessWidget {
+  /// {@macro UnaSkeleton}
+  const UnaSkeleton({
     super.key,
     this.width,
     this.height,
@@ -51,7 +51,7 @@ class Skeleton extends StatelessWidget {
        _buttonSize = null;
 
   /// A circular skeleton [size] across.
-  const Skeleton.circle({
+  const UnaSkeleton.circle({
     super.key,
     required double size,
     this.color,
@@ -65,9 +65,9 @@ class Skeleton extends StatelessWidget {
        _shape = _SkeletonShape.circle,
        _buttonSize = null;
 
-  /// The placeholder of an `Avatar`: a circle the size the avatar theme
+  /// The placeholder of a `UnaAvatar`: a circle the size the avatar theme
   /// gives one, or [size] across.
-  const Skeleton.avatar({
+  const UnaSkeleton.avatar({
     super.key,
     double? size,
     this.color,
@@ -81,12 +81,12 @@ class Skeleton extends StatelessWidget {
        _shape = _SkeletonShape.avatar,
        _buttonSize = null;
 
-  /// The placeholder of a `Button` of [size]: its height and corners, and
+  /// The placeholder of a `UnaButton` of [size]: its height and corners, and
   /// [width] wide (88 by default).
-  const Skeleton.button({
+  const UnaSkeleton.button({
     super.key,
     this.width,
-    ButtonSize size = ButtonSize.regular,
+    UnaButtonSize size = UnaButtonSize.regular,
     this.color,
     this.highlightColor,
     this.animate,
@@ -97,9 +97,9 @@ class Skeleton extends StatelessWidget {
        _shape = _SkeletonShape.button,
        _buttonSize = size;
 
-  /// The placeholder of a `Chip`: its height and corners, and [width] wide
+  /// The placeholder of a `UnaChip`: its height and corners, and [width] wide
   /// (72 by default).
-  const Skeleton.chip({
+  const UnaSkeleton.chip({
     super.key,
     this.width,
     this.color,
@@ -118,22 +118,22 @@ class Skeleton extends StatelessWidget {
   /// The height of the skeleton.
   final double? height;
 
-  /// {@template Skeleton.color}
+  /// {@template UnaSkeleton.color}
   /// The base color of the skeleton.
   /// {@endtemplate}
   final Color? color;
 
-  /// {@template Skeleton.highlightColor}
+  /// {@template UnaSkeleton.highlightColor}
   /// The colour of the shimmer's band, or the colour a pulse fades to.
   /// {@endtemplate}
   final Color? highlightColor;
 
-  /// {@template Skeleton.borderRadius}
+  /// {@template UnaSkeleton.borderRadius}
   /// The corner radius of the skeleton.
   /// {@endtemplate}
   final BorderRadiusGeometry? borderRadius;
 
-  /// {@template Skeleton.animate}
+  /// {@template UnaSkeleton.animate}
   /// Whether the skeleton moves, defaults to `true`.
   ///
   /// It never moves when the platform asks for reduced motion
@@ -143,7 +143,7 @@ class Skeleton extends StatelessWidget {
   /// {@endtemplate}
   final bool? animate;
 
-  /// {@macro Skeleton.shimmer}
+  /// {@macro UnaSkeleton.shimmer}
   final bool? shimmer;
 
   /// An optional child laid out inside the skeleton, used to size it.
@@ -153,12 +153,12 @@ class Skeleton extends StatelessWidget {
   final Widget? child;
 
   final _SkeletonShape _shape;
-  final ButtonSize? _buttonSize;
+  final UnaButtonSize? _buttonSize;
 
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final skeletonTheme = theme.skeletonTheme;
     final motion = Motion.of(context);
 
@@ -186,9 +186,9 @@ class Skeleton extends StatelessWidget {
       case _SkeletonShape.button:
         final sizes = theme.buttonSizesTheme;
         final metrics = switch (_buttonSize!) {
-          ButtonSize.regular => sizes.regular,
-          ButtonSize.sm => sizes.sm,
-          ButtonSize.lg => sizes.lg,
+          UnaButtonSize.regular => sizes.regular,
+          UnaButtonSize.sm => sizes.sm,
+          UnaButtonSize.lg => sizes.lg,
         };
         effectiveWidth = width ?? 88;
         effectiveHeight = metrics?.height ?? 36;

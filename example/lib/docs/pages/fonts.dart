@@ -20,8 +20,8 @@ final fontsDoc = ComponentDoc(
           CodeBlock(
             code: '''
 // flutter pub add google_fonts
-ThemeData(
-  textTheme: TextTheme.fromGoogleFont(GoogleFonts.inter),
+UnaThemeData(
+  textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.inter),
 )''',
           ),
           DocParagraph(
@@ -66,13 +66,13 @@ flutter:
           ),
           CodeBlock(
             code: '''
-ThemeData(
-  textTheme: TextTheme(family: 'Inter'),
+UnaThemeData(
+  textTheme: UnaTextTheme(family: 'Inter'),
 )''',
           ),
           DocParagraph(
             'A font from another package is named with its package, as in '
-            "`TextTheme(family: 'Inter', package: 'my_fonts')`.",
+            "`UnaTextTheme(family: 'Inter', package: 'my_fonts')`.",
           ),
         ],
       ),

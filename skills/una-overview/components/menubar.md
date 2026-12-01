@@ -30,111 +30,111 @@ class _MenubarBasicExampleState extends State<MenubarBasicExample> {
     final apple =
         defaultTargetPlatform == TargetPlatform.macOS ||
         defaultTargetPlatform == TargetPlatform.iOS;
-    MenuShortcut keys(LogicalKeyboardKey key, {bool shift = false}) =>
-        MenuShortcut(
+    UnaMenuShortcut keys(LogicalKeyboardKey key, {bool shift = false}) =>
+        UnaMenuShortcut(
           SingleActivator(key, meta: apple, control: !apple, shift: shift),
         );
     const more = PhosphorIcon(PhosphorIconsRegular.caretRight);
 
-    return Menubar(
+    return UnaMenubar(
       items: [
-        MenubarItem(
+        UnaMenubarItem(
           items: [
-            MenuItem(
+            UnaMenuItem(
               shortcut: keys(LogicalKeyboardKey.keyT),
               child: const Text('New Tab'),
             ),
-            MenuItem(
+            UnaMenuItem(
               shortcut: keys(LogicalKeyboardKey.keyN),
               child: const Text('New Window'),
             ),
-            const MenuItem(
+            const UnaMenuItem(
               enabled: false,
               child: Text('New Incognito Window'),
             ),
-            const MenuDivider(),
-            const MenuItem(
+            const UnaMenuDivider(),
+            const UnaMenuItem(
               trailing: more,
               items: [
-                MenuItem(child: Text('Email Link')),
-                MenuItem(child: Text('Messages')),
-                MenuItem(child: Text('Notes')),
+                UnaMenuItem(child: Text('Email Link')),
+                UnaMenuItem(child: Text('Messages')),
+                UnaMenuItem(child: Text('Notes')),
               ],
               child: Text('Share'),
             ),
-            const MenuDivider(),
-            MenuItem(
+            const UnaMenuDivider(),
+            UnaMenuItem(
               shortcut: keys(LogicalKeyboardKey.keyP),
               child: const Text('Print...'),
             ),
           ],
           child: const Text('File'),
         ),
-        MenubarItem(
+        UnaMenubarItem(
           items: [
-            MenuItem(
+            UnaMenuItem(
               shortcut: keys(LogicalKeyboardKey.keyZ),
               child: const Text('Undo'),
             ),
-            MenuItem(
+            UnaMenuItem(
               shortcut: keys(LogicalKeyboardKey.keyZ, shift: true),
               child: const Text('Redo'),
             ),
-            const MenuDivider(),
-            const MenuItem(
+            const UnaMenuDivider(),
+            const UnaMenuItem(
               trailing: more,
               items: [
-                MenuItem(child: Text('Search the Web')),
-                MenuDivider(),
-                MenuItem(child: Text('Find...')),
-                MenuItem(child: Text('Find Next')),
-                MenuItem(child: Text('Find Previous')),
+                UnaMenuItem(child: Text('Search the Web')),
+                UnaMenuDivider(),
+                UnaMenuItem(child: Text('Find...')),
+                UnaMenuItem(child: Text('Find Next')),
+                UnaMenuItem(child: Text('Find Previous')),
               ],
               child: Text('Find'),
             ),
-            const MenuDivider(),
-            const MenuItem(child: Text('Cut')),
-            const MenuItem(child: Text('Copy')),
-            const MenuItem(child: Text('Paste')),
+            const UnaMenuDivider(),
+            const UnaMenuItem(child: Text('Cut')),
+            const UnaMenuItem(child: Text('Copy')),
+            const UnaMenuItem(child: Text('Paste')),
           ],
           child: const Text('Edit'),
         ),
-        MenubarItem(
+        UnaMenubarItem(
           items: [
-            MenuCheckboxItem(
+            UnaMenuCheckboxItem(
               value: bookmarksBar,
               onChanged: (value) => setState(() => bookmarksBar = value),
               child: const Text('Always Show Bookmarks Bar'),
             ),
-            MenuCheckboxItem(
+            UnaMenuCheckboxItem(
               value: fullUrls,
               onChanged: (value) => setState(() => fullUrls = value),
               child: const Text('Always Show Full URLs'),
             ),
-            const MenuDivider(),
-            // Lined up with the rows above without `MenuItem.inset`.
-            MenuItem(
+            const UnaMenuDivider(),
+            // Lined up with the rows above without `UnaMenuItem.inset`.
+            UnaMenuItem(
               shortcut: keys(LogicalKeyboardKey.keyR),
               child: const Text('Reload'),
             ),
-            const MenuItem(child: Text('Toggle Full Screen')),
+            const UnaMenuItem(child: Text('Toggle Full Screen')),
           ],
           child: const Text('View'),
         ),
-        MenubarItem(
+        UnaMenubarItem(
           items: [
-            MenuRadioGroup<String>(
+            UnaMenuRadioGroup<String>(
               value: profile,
               onChanged: (value) => setState(() => profile = value),
               children: const [
-                MenuRadioItem(value: 'andy', child: Text('Andy')),
-                MenuRadioItem(value: 'benoit', child: Text('Benoit')),
-                MenuRadioItem(value: 'luis', child: Text('Luis')),
+                UnaMenuRadioItem(value: 'andy', child: Text('Andy')),
+                UnaMenuRadioItem(value: 'benoit', child: Text('Benoit')),
+                UnaMenuRadioItem(value: 'luis', child: Text('Luis')),
               ],
             ),
-            const MenuDivider(),
-            const MenuItem(child: Text('Edit...')),
-            const MenuItem(child: Text('Add Profile...')),
+            const UnaMenuDivider(),
+            const UnaMenuItem(child: Text('Edit...')),
+            const UnaMenuItem(child: Text('Add Profile...')),
           ],
           child: const Text('Profiles'),
         ),

@@ -9,10 +9,10 @@ part of 'board.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$BoardTheme {
+mixin _$UnaBoardTheme {
   bool get canMerge => true;
 
-  static BoardTheme? lerp(BoardTheme? a, BoardTheme? b, double t) {
+  static UnaBoardTheme? lerp(UnaBoardTheme? a, UnaBoardTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$BoardTheme {
       return t == 0.0 ? a : null;
     }
 
-    return BoardTheme(
+    return UnaBoardTheme(
       columnWidth: lerpDouble$(a.columnWidth, b.columnWidth, t),
       columnMinWidth: lerpDouble$(a.columnMinWidth, b.columnMinWidth, t),
       columnMaxWidth: lerpDouble$(a.columnMaxWidth, b.columnMaxWidth, t),
@@ -132,7 +132,7 @@ mixin _$BoardTheme {
     );
   }
 
-  BoardTheme copyWith({
+  UnaBoardTheme copyWith({
     double? columnWidth,
     double? columnMinWidth,
     double? columnMaxWidth,
@@ -177,9 +177,9 @@ mixin _$BoardTheme {
     double? autoScrollSpeed,
     bool? snap,
   }) {
-    final _this = (this as BoardTheme);
+    final _this = (this as UnaBoardTheme);
 
-    return BoardTheme(
+    return UnaBoardTheme(
       columnWidth: columnWidth ?? _this.columnWidth,
       columnMinWidth: columnMinWidth ?? _this.columnMinWidth,
       columnMaxWidth: columnMaxWidth ?? _this.columnMaxWidth,
@@ -231,8 +231,8 @@ mixin _$BoardTheme {
     );
   }
 
-  BoardTheme merge(BoardTheme? other) {
-    final _this = (this as BoardTheme);
+  UnaBoardTheme merge(UnaBoardTheme? other) {
+    final _this = (this as UnaBoardTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -303,8 +303,8 @@ mixin _$BoardTheme {
       return false;
     }
 
-    final _this = (this as BoardTheme);
-    final _other = (other as BoardTheme);
+    final _this = (this as UnaBoardTheme);
+    final _other = (other as UnaBoardTheme);
 
     return _other.columnWidth == _this.columnWidth &&
         _other.columnMinWidth == _this.columnMinWidth &&
@@ -353,7 +353,7 @@ mixin _$BoardTheme {
 
   @override
   int get hashCode {
-    final _this = (this as BoardTheme);
+    final _this = (this as UnaBoardTheme);
 
     return Object.hashAll([
       runtimeType,

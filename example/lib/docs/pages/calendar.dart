@@ -11,9 +11,9 @@ final calendarDoc = ComponentDoc(
       'A month calendar that selects a day, several days or a range. Its '
       'parameters say what it does, namely bounds, how many months show, '
       'where the week starts and how the caption is laid out. How it looks '
-      "is the theme's `CalendarTheme`, which `calendarTheme` overrides for "
+      "is the theme's `UnaCalendarTheme`, which `calendarTheme` overrides for "
       'one calendar. Cells grow with the text scale and a month that does '
-      'not fit its room is shown whole, smaller. `DatePicker` puts a '
+      'not fit its room is shown whole, smaller. `UnaDatePicker` puts a '
       'calendar behind a button.',
   examples: [
     ComponentExample(
@@ -26,7 +26,7 @@ final calendarDoc = ComponentDoc(
       id: 'calendar_range',
       title: 'A range',
       description:
-          '`Calendar.range` takes `range` and `onRangeChanged`. `min` and '
+          '`UnaCalendar.range` takes `range` and `onRangeChanged`. `min` and '
           '`max` are the earliest and latest day; `minDays` and `maxDays` '
           'bound the length of the range. Once it has both its days, the '
           'next tap starts a new range.',
@@ -36,7 +36,7 @@ final calendarDoc = ComponentDoc(
       id: 'calendar_multiple',
       title: 'Several days',
       description:
-          '`Calendar.multiple` takes `values` and `onValuesChanged`. '
+          '`UnaCalendar.multiple` takes `values` and `onValuesChanged`. '
           '`selectableDayPredicate` disables days one by one, '
           '`captionLayout` puts the month and year in dropdowns, and '
           '`showWeekNumbers` adds a column.',
@@ -47,7 +47,7 @@ final calendarDoc = ComponentDoc(
       title: 'Restyled',
       description:
           'Cell size and radius, button variants, text styles and the '
-          'formats of the labels are all fields of `CalendarTheme`.',
+          'formats of the labels are all fields of `UnaCalendarTheme`.',
       builder: (_) => const CalendarThemeExample(),
     ),
   ],

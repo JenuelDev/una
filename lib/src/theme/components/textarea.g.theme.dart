@@ -9,10 +9,14 @@ part of 'textarea.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TextareaTheme {
+mixin _$UnaTextareaTheme {
   bool get canMerge => true;
 
-  static TextareaTheme? lerp(TextareaTheme? a, TextareaTheme? b, double t) {
+  static UnaTextareaTheme? lerp(
+    UnaTextareaTheme? a,
+    UnaTextareaTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$TextareaTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TextareaTheme(
+    return UnaTextareaTheme(
       decoration: UnaDecoration.lerp(a.decoration, b.decoration, t),
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       style: TextStyle.lerp(a.style, b.style, t),
@@ -59,7 +63,7 @@ mixin _$TextareaTheme {
     );
   }
 
-  TextareaTheme copyWith({
+  UnaTextareaTheme copyWith({
     UnaDecoration? decoration,
     EdgeInsetsGeometry? padding,
     TextStyle? style,
@@ -77,9 +81,9 @@ mixin _$TextareaTheme {
     Widget Function(BuildContext)? resizeHandleBuilder,
     EdgeInsetsGeometry? scrollbarPadding,
   }) {
-    final _this = (this as TextareaTheme);
+    final _this = (this as UnaTextareaTheme);
 
-    return TextareaTheme(
+    return UnaTextareaTheme(
       decoration: decoration ?? _this.decoration,
       padding: padding ?? _this.padding,
       style: style ?? _this.style,
@@ -99,8 +103,8 @@ mixin _$TextareaTheme {
     );
   }
 
-  TextareaTheme merge(TextareaTheme? other) {
-    final _this = (this as TextareaTheme);
+  UnaTextareaTheme merge(UnaTextareaTheme? other) {
+    final _this = (this as UnaTextareaTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -142,8 +146,8 @@ mixin _$TextareaTheme {
       return false;
     }
 
-    final _this = (this as TextareaTheme);
-    final _other = (other as TextareaTheme);
+    final _this = (this as UnaTextareaTheme);
+    final _other = (other as UnaTextareaTheme);
 
     return _other.decoration == _this.decoration &&
         _other.padding == _this.padding &&
@@ -165,7 +169,7 @@ mixin _$TextareaTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TextareaTheme);
+    final _this = (this as UnaTextareaTheme);
 
     return Object.hash(
       runtimeType,

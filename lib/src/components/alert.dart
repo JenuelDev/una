@@ -17,8 +17,8 @@ import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/expand_reveal.dart';
 import 'package:una/src/utils/spring.dart';
 
-/// Variants available for the [Alert] widget.
-enum AlertVariant {
+/// Variants available for the [UnaAlert] widget.
+enum UnaAlertVariant {
   /// The default alert, in the foreground colour.
   primary,
 
@@ -41,33 +41,33 @@ enum AlertVariant {
 /// an icon.
 ///
 /// ```dart
-/// Alert(
-///   variant: AlertVariant.success,
+/// UnaAlert(
+///   variant: UnaAlertVariant.success,
 ///   title: const Text('Payment received'),
 ///   description: const Text('A receipt is on its way to your inbox.'),
 ///   onDismissed: () => setState(() => _showReceipt = false),
 /// )
 /// ```
 ///
-/// [variant] picks the look. [AlertVariant.primary] and
-/// [AlertVariant.destructive] are shadcn's and show an [icon] only when
-/// given one; [AlertVariant.success], [AlertVariant.warning] and
-/// [AlertVariant.info] are tinted with the scheme's `success`, `warning` and
+/// [variant] picks the look. [UnaAlertVariant.primary] and
+/// [UnaAlertVariant.destructive] are shadcn's and show an [icon] only when
+/// given one; [UnaAlertVariant.success], [UnaAlertVariant.warning] and
+/// [UnaAlertVariant.info] are tinted with the scheme's `success`, `warning` and
 /// `tint` and bring an icon of their own.
 ///
 /// With [onDismissed] the alert has a close button. Pressing it folds the
 /// alert away and then calls [onDismissed], for the parent to stop building
 /// it; the focus, if it was on the button, moves on to the next control
-/// after the alert. Under a `Scaffold`'s app bar that is a banner.
+/// after the alert. Under a `UnaScaffold`'s app bar that is a banner.
 ///
 /// A screen reader is told of an alert as it appears: a destructive or
 /// warning alert interrupts on the web (`role="alert"`), and every other is
 /// a polite live region.
-class Alert extends StatefulWidget {
-  /// Creates an alert; [variant] defaults to [AlertVariant.primary].
-  const Alert({
+class UnaAlert extends StatefulWidget {
+  /// Creates an alert; [variant] defaults to [UnaAlertVariant.primary].
+  const UnaAlert({
     super.key,
-    this.variant = AlertVariant.primary,
+    this.variant = UnaAlertVariant.primary,
     this.onDismissed,
     this.icon,
     this.title,
@@ -89,7 +89,7 @@ class Alert extends StatefulWidget {
 
   /// Creates a destructive variant alert widget, typically used for error or
   /// warning messages.
-  const Alert.destructive({
+  const UnaAlert.destructive({
     super.key,
     this.onDismissed,
     this.icon,
@@ -108,12 +108,12 @@ class Alert extends StatefulWidget {
     this.trailing,
     this.top,
     this.bottom,
-  }) : variant = AlertVariant.destructive;
+  }) : variant = UnaAlertVariant.destructive;
 
-  /// {@template Alert.variant}
-  /// The look of the alert; see [AlertVariant].
+  /// {@template UnaAlert.variant}
+  /// The look of the alert; see [UnaAlertVariant].
   /// {@endtemplate}
-  final AlertVariant variant;
+  final UnaAlertVariant variant;
 
   /// Called after the alert has been closed with its close button and has
   /// folded away. The alert then takes no room, but is still in the tree:
@@ -122,115 +122,115 @@ class Alert extends StatefulWidget {
   /// Null, the default, shows no close button.
   final VoidCallback? onDismissed;
 
-  /// {@template Alert.icon}
+  /// {@template UnaAlert.icon}
   /// The alert's icon. The success, warning and info variants show one of
   /// their own when this is null; the others show none.
   /// {@endtemplate}
   final Widget? icon;
 
-  /// {@template Alert.title}
+  /// {@template UnaAlert.title}
   /// The title widget of the alert, typically a [Text] widget.
   /// Displayed with the style defined by [titleStyle] or theme defaults.
   /// {@endtemplate}
   final Widget? title;
 
-  /// {@template Alert.description}
+  /// {@template UnaAlert.description}
   /// The description widget of the alert, typically a [Text] widget providing
   /// additional details.
   /// Displayed with the style defined by [descriptionStyle] or theme defaults.
   /// {@endtemplate}
   final Widget? description;
 
-  /// {@template Alert.decoration}
+  /// {@template UnaAlert.decoration}
   /// Custom decoration for the alert, merged with theme defaults if provided.
   /// Allows customization of border, padding, and other visual properties.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Alert.iconPadding}
+  /// {@template UnaAlert.iconPadding}
   /// Padding around the icon, defaults to right padding of 12 if not specified.
   /// Controls the spacing between the icon and adjacent content.
   /// {@endtemplate}
   final EdgeInsetsGeometry? iconPadding;
 
-  /// {@template Alert.iconColor}
+  /// {@template UnaAlert.iconColor}
   /// Color of the icon, overrides theme default if provided.
-  /// Applied through an [IconTheme] to [Alert.icon], or to the variant's
+  /// Applied through an [IconTheme] to [UnaAlert.icon], or to the variant's
   /// own icon when that is null.
   /// {@endtemplate}
   final Color? iconColor;
 
-  /// {@template Alert.iconSize}
+  /// {@template UnaAlert.iconSize}
   /// Size of the icon, overrides theme default if provided.
   ///
-  /// Applied through an [IconTheme] to [Alert.icon], or to the variant's
+  /// Applied through an [IconTheme] to [UnaAlert.icon], or to the variant's
   /// own icon when that is null. The theme's size comes from the style.
   /// {@endtemplate}
   final double? iconSize;
 
-  /// {@template Alert.titleStyle}
+  /// {@template UnaAlert.titleStyle}
   /// Style for the title text, overrides theme default if provided.
   /// Controls font size, weight, color, and other text properties of the
-  /// [Alert.title].
+  /// [UnaAlert.title].
   /// {@endtemplate}
   final TextStyle? titleStyle;
 
-  /// {@template Alert.descriptionStyle}
+  /// {@template UnaAlert.descriptionStyle}
   /// Style for the description text, overrides theme default if provided.
   /// Controls font size, weight, color, and other text properties of the
-  /// [Alert.description].
+  /// [UnaAlert.description].
   /// {@endtemplate}
   final TextStyle? descriptionStyle;
 
-  /// {@template Alert.gap}
+  /// {@template UnaAlert.gap}
   /// The vertical gap between the title and the description, shadcn's
   /// `gap-0.5`. Defaults to the theme's value.
   /// {@endtemplate}
   final double? gap;
 
-  /// {@template Alert.mainAxisAlignment}
+  /// {@template UnaAlert.mainAxisAlignment}
   /// Main axis alignment for the alert's content, defaults to start if not
   /// specified. Controls horizontal arrangement of icon and text content within
   /// the [Row].
   /// {@endtemplate}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@template Alert.crossAxisAlignment}
+  /// {@template UnaAlert.crossAxisAlignment}
   /// Cross axis alignment for the alert's content, defaults to start if not
   /// specified. Controls vertical alignment of icon and text content within the
   /// [Row].
   /// {@endtemplate}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@template Alert.top}
+  /// {@template UnaAlert.top}
   /// An optional widget to display at the top of the alert, above the main
   /// content. This can be used to add additional information or controls.
   /// {@endtemplate}
   final Widget? top;
 
-  /// {@template Alert.bottom}
+  /// {@template UnaAlert.bottom}
   /// An optional widget to display at the bottom of the alert, below the main
   /// content. This can be used to add additional information or controls.
   /// {@endtemplate}
   final Widget? bottom;
 
-  /// {@template Alert.leading}
+  /// {@template UnaAlert.leading}
   /// An optional widget to display at the leading edge of the alert, before the
   /// main content. This can be used to add additional information or controls.
   /// {@endtemplate}
   final Widget? leading;
 
-  /// {@template Alert.trailing}
+  /// {@template UnaAlert.trailing}
   /// An optional widget to display at the trailing edge of the alert, after the
   /// main content. This can be used to add additional information or controls.
   /// {@endtemplate}
   final Widget? trailing;
 
   @override
-  State<Alert> createState() => _AlertState();
+  State<UnaAlert> createState() => _AlertState();
 }
 
-class _AlertState extends State<Alert> {
+class _AlertState extends State<UnaAlert> {
   /// Whether the close button was pressed and the alert is folding away.
   bool _dismissing = false;
 
@@ -275,23 +275,26 @@ class _AlertState extends State<Alert> {
 
   /// The tint of a success, warning or info alert: its accent, and the
   /// opaque fill it is washed with.
-  (Color accent, Color fill)? _tintOf(ThemeData theme, AlertTheme alertTheme) {
+  (Color accent, Color fill)? _tintOf(
+    UnaThemeData theme,
+    UnaAlertTheme alertTheme,
+  ) {
     final scheme = theme.colorScheme;
     final card = alertTheme.decoration?.color ?? scheme.card;
     Color wash(Color color) =>
         Color.alphaBlend(color.withValues(alpha: color.a * .1), card);
     return switch (widget.variant) {
-      AlertVariant.primary || AlertVariant.destructive => null,
-      AlertVariant.success => (
+      UnaAlertVariant.primary || UnaAlertVariant.destructive => null,
+      UnaAlertVariant.success => (
         alertTheme.successColor ?? scheme.success,
         alertTheme.successBackgroundColor ??
             Color.alphaBlend(scheme.successMuted, card),
       ),
-      AlertVariant.warning => (
+      UnaAlertVariant.warning => (
         alertTheme.warningColor ?? scheme.warning,
         alertTheme.warningBackgroundColor ?? wash(scheme.warning),
       ),
-      AlertVariant.info => (
+      UnaAlertVariant.info => (
         alertTheme.infoColor ?? scheme.tint,
         alertTheme.infoBackgroundColor ?? wash(scheme.tint),
       ),
@@ -300,12 +303,12 @@ class _AlertState extends State<Alert> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final variant = widget.variant;
 
     // The tinted variants are the primary alert in another colour: they
     // share its metrics and its type.
-    final effectiveAlertTheme = variant == AlertVariant.destructive
+    final effectiveAlertTheme = variant == UnaAlertVariant.destructive
         ? theme.destructiveAlertTheme
         : theme.primaryAlertTheme;
     final tint = _tintOf(theme, effectiveAlertTheme);
@@ -380,12 +383,14 @@ class _AlertState extends State<Alert> {
     final icon =
         widget.icon ??
         switch (variant) {
-          AlertVariant.primary || AlertVariant.destructive => null,
-          AlertVariant.success => const PhosphorIcon(
+          UnaAlertVariant.primary || UnaAlertVariant.destructive => null,
+          UnaAlertVariant.success => const PhosphorIcon(
             PhosphorIconsFill.checkCircle,
           ),
-          AlertVariant.warning => const PhosphorIcon(PhosphorIconsFill.warning),
-          AlertVariant.info => const PhosphorIcon(PhosphorIconsFill.info),
+          UnaAlertVariant.warning => const PhosphorIcon(
+            PhosphorIconsFill.warning,
+          ),
+          UnaAlertVariant.info => const PhosphorIcon(PhosphorIconsFill.info),
         };
     final effectiveIcon = icon != null
         ? Padding(
@@ -474,10 +479,10 @@ class _AlertState extends State<Alert> {
                       Directionality.of(context) == TextDirection.rtl ? -4 : 4,
                       -4,
                     ),
-                    child: IconButton.ghost(
-                      size: ButtonSize.sm,
+                    child: UnaIconButton.ghost(
+                      size: UnaButtonSize.sm,
                       tooltip: UnaLocalizations.of(context).alert.dismiss,
-                      style: ButtonTheme(
+                      style: UnaButtonTheme(
                         foregroundColor: effectiveDescriptionStyle.color,
                       ),
                       enabled: !_dismissing,
@@ -497,8 +502,8 @@ class _AlertState extends State<Alert> {
     // (as a toast's).
     final assertive =
         kIsWeb &&
-        (variant == AlertVariant.destructive ||
-            variant == AlertVariant.warning);
+        (variant == UnaAlertVariant.destructive ||
+            variant == UnaAlertVariant.warning);
     final announced = Semantics(
       container: true,
       liveRegion: !assertive,

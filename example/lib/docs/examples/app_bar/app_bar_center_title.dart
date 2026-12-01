@@ -11,18 +11,18 @@ class AppBarCenterTitleExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return PhoneFrame(
       height: 260,
-      child: Scaffold(
-        appBar: AppBar(
+      child: UnaScaffold(
+        appBar: UnaAppBar(
           centerTitle: true,
-          leading: BackButton(onPressed: () {}),
+          leading: UnaBackButton(onPressed: () {}),
           title: const Text('Notifications'),
           actions: [
-            IconButton(
+            UnaIconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.gear),
               semanticLabel: 'Settings',
               onPressed: () {},
             ),
-            IconButton(
+            UnaIconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.checks),
               semanticLabel: 'Mark all as read',
               onPressed: () {},
@@ -32,7 +32,7 @@ class AppBarCenterTitleExample extends StatelessWidget {
         body: Center(
           child: Text(
             'You are all caught up',
-            style: Theme.of(context).textTheme.muted,
+            style: UnaTheme.of(context).textTheme.muted,
           ),
         ),
       ),

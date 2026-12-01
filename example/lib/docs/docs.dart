@@ -6,8 +6,7 @@
 import 'dart:math' as math;
 
 import 'package:example/common/code_style.dart';
-import 'package:flutter/material.dart'
-    hide ButtonTheme, Card, CardTheme, IconButton, SelectionArea, Tab, Theme;
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:syntax_highlight/syntax_highlight.dart';
 import 'package:una/una.dart';
@@ -137,7 +136,7 @@ class CodeHighlighter {
   ///
   /// Highlighting runs a TextMate grammar over a whole file and builds a
   /// multi-thousand-node span tree. [CodeBlock] is a StatelessWidget that
-  /// depends on [Theme], and [Tabs] keeps unselected tabs mounted, so
+  /// depends on [UnaTheme], and [UnaTabs] keeps unselected tabs mounted, so
   /// without this every code block on a page — visible or not — was
   /// re-tokenized on every theme notification. The corpus is the bundled
   /// examples, so the map is bounded by the docs themselves.
@@ -172,7 +171,7 @@ class CodeBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     Widget content = SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -257,7 +256,7 @@ class _AssetCodeBlockState extends State<_AssetCodeBlock> {
         if (!snapshot.hasData) {
           return const SizedBox(
             height: 120,
-            child: Center(child: Spinner()),
+            child: Center(child: UnaSpinner()),
           );
         }
         return CodeBlock(code: snapshot.data!, maxHeight: widget.maxHeight);
@@ -280,8 +279,8 @@ class _CopyButtonState extends State<_CopyButton> {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton.ghost(
-      style: ButtonTheme(
+    return UnaIconButton.ghost(
+      style: UnaButtonTheme(
         width: 28,
         height: 28,
         iconSize: 14,
@@ -317,7 +316,7 @@ class DocSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -342,7 +341,7 @@ class DocParagraph extends StatelessWidget {
 
   /// [text] split into plain and `code` spans.
   static List<InlineSpan> spans(BuildContext context, String text) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final code = CodeStyle.inline.copyWith(
       color: theme.colorScheme.foreground,
       backgroundColor: theme.colorScheme.muted,
@@ -357,7 +356,7 @@ class DocParagraph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Text.rich(
       TextSpan(children: spans(context, text)),
       style: theme.textTheme.p,
@@ -373,7 +372,7 @@ class DocBullets extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -413,7 +412,7 @@ class DocTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final border = BorderSide(color: theme.colorScheme.border);
 
     Widget cell(String text, {required bool header}) => Padding(
@@ -489,7 +488,7 @@ class ExamplePreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // On a phone the frame gives its width to the example: a 32-point inset
     // on each side would leave a 390-point screen with 260 for the preview.
     final effectivePadding = theme.formFactor == FormFactor.mobile
@@ -500,10 +499,10 @@ class ExamplePreview extends StatelessWidget {
         .vertical;
     return SizedBox(
       width: double.infinity,
-      child: Card(
+      child: UnaCard(
         // Nothing an example draws at its edge — a focus ring, a shadow —
         // is cut off by the card.
-        style: CardTheme(padding: effectivePadding, clipBehavior: Clip.none),
+        style: UnaCardTheme(padding: effectivePadding, clipBehavior: Clip.none),
         // The preview must not inherit the page's text selection:
         // interactive examples handle their own gestures.
         child: SelectionContainer.disabled(
@@ -543,7 +542,7 @@ class _DocExampleState extends State<DocExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -559,12 +558,12 @@ class _DocExampleState extends State<DocExample> {
           ),
         ],
         const SizedBox(height: 12),
-        Tabs<String>(
+        UnaTabs<String>(
           value: _tab,
           onChanged: (value) => setState(() => _tab = value),
           tabAlignment: Alignment.centerLeft,
           tabs: [
-            Tab(
+            UnaTab(
               value: 'preview',
               content: ExamplePreview(
                 minHeight: example.minPreviewHeight,
@@ -573,7 +572,7 @@ class _DocExampleState extends State<DocExample> {
               ),
               child: const Text('Preview'),
             ),
-            Tab(
+            UnaTab(
               value: 'code',
               content: CodeBlock.asset(example.assetPath(slug)),
               child: const Text('Code'),
@@ -593,11 +592,11 @@ class ComponentDocPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // The docs' own margin, tightened on a phone like every other page's.
     final margin = theme.formFactor == FormFactor.mobile ? 16.0 : 32.0;
 
-    return SelectionArea(
+    return UnaSelectionArea(
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         // A stable key per component so switching pages resets the scroll.

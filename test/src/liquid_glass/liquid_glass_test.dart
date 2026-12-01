@@ -91,7 +91,7 @@ void main() {
 
   group('LiquidGlassTheme', () {
     test('defaults to auto with the iOS 27 material', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       expect(theme.liquidGlass, const LiquidGlassTheme());
       expect(theme.liquidGlass.mode, LiquidGlassMode.auto);
       expect(theme.liquidGlass.style, GlassStyle.ios27);
@@ -104,19 +104,19 @@ void main() {
         quality: GlassQuality.standard,
         light: GlassThemeSettings(blur: 8),
       );
-      final theme = ThemeData(liquidGlass: config);
+      final theme = UnaThemeData(liquidGlass: config);
       expect(theme.liquidGlass, config);
-      expect(ThemeData(liquidGlass: config), theme);
+      expect(UnaThemeData(liquidGlass: config), theme);
       expect(theme.copyWith(radius: BorderRadius.zero).liquidGlass, config);
       expect(
         theme.copyWith(liquidGlass: const LiquidGlassTheme()).liquidGlass,
         const LiquidGlassTheme(),
       );
-      expect(ThemeData.lerp(ThemeData(), theme, 1)!.liquidGlass, config);
+      expect(UnaThemeData.lerp(UnaThemeData(), theme, 1)!.liquidGlass, config);
     });
 
     test("tints the package's glass from the scheme, once per theme", () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       final data = glassThemeDataOf(theme);
       expect(identical(glassThemeDataOf(theme), data), isTrue);
       expect(data.style, lg.GlassStyle.ios27);
@@ -131,7 +131,7 @@ void main() {
 
     test("lays the caller's settings over the scheme's", () {
       final data = glassThemeDataOf(
-        ThemeData(
+        UnaThemeData(
           liquidGlass: const LiquidGlassTheme(
             style: GlassStyle.ios26,
             tintFromColorScheme: false,
@@ -158,33 +158,36 @@ void main() {
       tester,
       child,
       formFactor: formFactor,
-      theme: ThemeData(liquidGlass: liquidGlass),
+      theme: UnaThemeData(liquidGlass: liquidGlass),
     );
 
     final cases = <String, (Widget, Type)>{
-      'Switch': (Switch(value: true, onChanged: (_) {}), lg.GlassSwitch),
-      'Slider': (Slider(value: .5, onChanged: (_) {}), LiquidGlassSliderThumb),
-      'SegmentedControl': (
-        SegmentedControl<int>(
+      'Switch': (UnaSwitch(value: true, onChanged: (_) {}), lg.GlassSwitch),
+      'Slider': (
+        UnaSlider(value: .5, onChanged: (_) {}),
+        LiquidGlassSliderThumb,
+      ),
+      'UnaSegmentedControl': (
+        UnaSegmentedControl<int>(
           value: 0,
           onChanged: (_) {},
           segments: const [
-            Segment(value: 0, label: Text('Day')),
-            Segment(value: 1, label: Text('Week')),
+            UnaSegment(value: 0, label: Text('Day')),
+            UnaSegment(value: 1, label: Text('Week')),
           ],
         ),
         lg.GlassSegmentedControl,
       ),
-      'BottomNavigationBar': (
-        BottomNavigationBar(
+      'UnaBottomNavigationBar': (
+        UnaBottomNavigationBar(
           selectedIndex: 0,
           onDestinationSelected: (_) {},
           destinations: const [
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: SizedBox.square(dimension: 20),
               label: 'Home',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: SizedBox.square(dimension: 20),
               label: 'Jobs',
             ),
@@ -193,36 +196,36 @@ void main() {
         lg.GlassTabBar,
       ),
       'Glass': (
-        const Glass(child: SizedBox(width: 80, height: 40)),
+        const UnaGlass(child: SizedBox(width: 80, height: 40)),
         lg.GlassContainer,
       ),
-      'Toast': (const Toast(title: Text('Saved')), lg.GlassContainer),
-      'Button.glass': (
-        Button.glass(onPressed: () {}, child: const Text('Save')),
+      'Toast': (const UnaToast(title: Text('Saved')), lg.GlassContainer),
+      'UnaButton.glass': (
+        UnaButton.glass(onPressed: () {}, child: const Text('Save')),
         lg.GlassContainer,
       ),
-      'IconButton.glass': (
-        IconButton.glass(
+      'UnaIconButton.glass': (
+        UnaIconButton.glass(
           icon: const SizedBox.square(dimension: 16),
           semanticLabel: 'Close',
           onPressed: () {},
         ),
         lg.GlassContainer,
       ),
-      'AppBar': (
-        AppBar(
+      'UnaAppBar': (
+        UnaAppBar(
           title: const Text('Title'),
-          actions: [IconButton(icon: const SizedBox(), onPressed: () {})],
+          actions: [UnaIconButton(icon: const SizedBox(), onPressed: () {})],
         ),
         LiquidGlassBarGroup,
       ),
-      'SliverAppBar': (
+      'UnaSliverAppBar': (
         const SizedBox(
           height: 400,
           child: CustomScrollView(
             slivers: [
               // No title: only the buttons, and the soft edge.
-              SliverAppBar(),
+              UnaSliverAppBar(),
               SliverToBoxAdapter(child: SizedBox(height: 800)),
             ],
           ),
@@ -267,16 +270,16 @@ void main() {
       await onPlatform(TargetPlatform.iOS, () async {
         await pump(
           tester,
-          Scaffold(
-            bottomNavigationBar: BottomNavigationBar(
+          UnaScaffold(
+            bottomNavigationBar: UnaBottomNavigationBar(
               selectedIndex: 0,
               onDestinationSelected: (_) {},
               destinations: const [
-                NavigationDestination(
+                UnaNavigationDestination(
                   icon: SizedBox.square(dimension: 20),
                   label: 'Home',
                 ),
-                NavigationDestination(
+                UnaNavigationDestination(
                   icon: SizedBox.square(dimension: 20),
                   label: 'Jobs',
                 ),
@@ -288,7 +291,7 @@ void main() {
         // Centred across, at its own height: a `Center` took the whole
         // slot and put the capsule mid-screen.
         final bar = tester.getRect(find.byType(lg.GlassTabBar));
-        final screen = tester.getRect(find.byType(Scaffold));
+        final screen = tester.getRect(find.byType(UnaScaffold));
         expect(bar.height, lessThan(screen.height / 3));
         expect(bar.bottom, greaterThan(screen.bottom - 60));
         expect(tester.takeException(), isNull);
@@ -304,7 +307,7 @@ void main() {
           SizedBox(
             width: 200,
             height: 24,
-            child: Center(child: Slider(value: .5, onChanged: (_) {})),
+            child: Center(child: UnaSlider(value: .5, onChanged: (_) {})),
           ),
         );
         final thumb = find.byType(LiquidGlassSliderThumb);
@@ -326,7 +329,7 @@ void main() {
             child: SizedBox(
               width: 300,
               child: StatefulBuilder(
-                builder: (context, setState) => Slider(
+                builder: (context, setState) => UnaSlider(
                   value: value,
                   onChanged: (v) => setState(() => value = v),
                 ),
@@ -364,9 +367,11 @@ void main() {
       await onPlatform(TargetPlatform.android, () async {
         await pumpUna(
           tester,
-          Center(child: Switch(value: true, onChanged: (_) {})),
-          theme: ThemeData(
-            switchTheme: const SwitchTheme(liquidGlass: LiquidGlassMode.always),
+          Center(child: UnaSwitch(value: true, onChanged: (_) {})),
+          theme: UnaThemeData(
+            switchTheme: const UnaSwitchTheme(
+              liquidGlass: LiquidGlassMode.always,
+            ),
           ),
         );
         expect(find.byType(lg.GlassSwitch), findsOneWidget);
@@ -374,9 +379,11 @@ void main() {
       await onPlatform(TargetPlatform.iOS, () async {
         await pumpUna(
           tester,
-          Center(child: Switch(value: true, onChanged: (_) {})),
-          theme: ThemeData(
-            switchTheme: const SwitchTheme(liquidGlass: LiquidGlassMode.never),
+          Center(child: UnaSwitch(value: true, onChanged: (_) {})),
+          theme: UnaThemeData(
+            switchTheme: const UnaSwitchTheme(
+              liquidGlass: LiquidGlassMode.never,
+            ),
           ),
         );
         expect(find.byType(lg.GlassSwitch), findsNothing);
@@ -389,7 +396,7 @@ void main() {
           MediaQuery(
             data: const MediaQueryData(highContrast: true),
             child: UnaApp(
-              home: Center(child: Switch(value: true, onChanged: (_) {})),
+              home: Center(child: UnaSwitch(value: true, onChanged: (_) {})),
             ),
           ),
         );
@@ -404,12 +411,12 @@ void main() {
       await onPlatform(TargetPlatform.iOS, () async {
         await pump(
           tester,
-          const Column(children: [AppBar(title: Text('Title'))]),
+          const Column(children: [UnaAppBar(title: Text('Title'))]),
         );
         expect(find.byType(LiquidGlassScrollEdge), findsNothing);
         expect(
           find.descendant(
-            of: find.byType(AppBar),
+            of: find.byType(UnaAppBar),
             matching: find.byType(BackdropFilter),
           ),
           findsOneWidget,
@@ -418,10 +425,10 @@ void main() {
           tester,
           Column(
             children: [
-              AppBar(
+              UnaAppBar(
                 actions: [
-                  IconButton(icon: const SizedBox(), onPressed: () {}),
-                  IconButton(icon: const SizedBox(), onPressed: () {}),
+                  UnaIconButton(icon: const SizedBox(), onPressed: () {}),
+                  UnaIconButton(icon: const SizedBox(), onPressed: () {}),
                 ],
               ),
             ],
@@ -442,7 +449,7 @@ void main() {
         expect(
           find.descendant(
             of: find.byType(LiquidGlassBarGroup),
-            matching: find.byType(IconButton),
+            matching: find.byType(UnaIconButton),
           ),
           findsNWidgets(2),
         );
@@ -457,18 +464,18 @@ void main() {
           tester,
           Align(
             alignment: Alignment.bottomCenter,
-            child: BottomNavigationBar(
+            child: UnaBottomNavigationBar(
               selectedIndex: 1,
               onDestinationSelected: (_) {},
-              action: NavigationAction(
+              action: UnaNavigationAction(
                 icon: const SizedBox.square(dimension: 20),
                 label: 'Compose',
                 onPressed: () {},
               ),
               destinations: const [
-                NavigationDestination(icon: SizedBox(), label: 'Home'),
-                NavigationDestination(icon: SizedBox(), label: 'Jobs'),
-                NavigationDestination(icon: SizedBox(), label: 'Me'),
+                UnaNavigationDestination(icon: SizedBox(), label: 'Home'),
+                UnaNavigationDestination(icon: SizedBox(), label: 'Jobs'),
+                UnaNavigationDestination(icon: SizedBox(), label: 'Me'),
               ],
             ),
           ),
@@ -489,12 +496,12 @@ void main() {
         await pump(
           tester,
           Center(
-            child: BottomNavigationBar(
+            child: UnaBottomNavigationBar(
               selectedIndex: null,
               onDestinationSelected: (_) {},
               destinations: const [
-                NavigationDestination(icon: SizedBox(), label: 'Home'),
-                NavigationDestination(icon: SizedBox(), label: 'Jobs'),
+                UnaNavigationDestination(icon: SizedBox(), label: 'Home'),
+                UnaNavigationDestination(icon: SizedBox(), label: 'Jobs'),
               ],
             ),
           ),
@@ -508,22 +515,22 @@ void main() {
       tester,
     ) async {
       await onPlatform(TargetPlatform.iOS, () async {
-        Widget bottomBar({NavigationAction? action}) => Align(
+        Widget bottomBar({UnaNavigationAction? action}) => Align(
           alignment: Alignment.bottomCenter,
-          child: BottomNavigationBar(
+          child: UnaBottomNavigationBar(
             selectedIndex: 0,
             onDestinationSelected: (_) {},
             action: action,
             destinations: const [
-              NavigationDestination(icon: SizedBox(), label: 'Home'),
-              NavigationDestination(icon: SizedBox(), label: 'Jobs'),
+              UnaNavigationDestination(icon: SizedBox(), label: 'Home'),
+              UnaNavigationDestination(icon: SizedBox(), label: 'Jobs'),
             ],
           ),
         );
         await pump(
           tester,
           bottomBar(
-            action: NavigationAction(
+            action: UnaNavigationAction(
               icon: const SizedBox(),
               label: 'Compose',
               onPressed: () {},
@@ -551,12 +558,14 @@ void main() {
       await onPlatform(TargetPlatform.iOS, () async {
         await pump(
           tester,
-          const Column(children: [AppBar(title: Text('Title'))]),
+          const Column(children: [UnaAppBar(title: Text('Title'))]),
         );
         // The test window has no status bar.
-        final bar = tester.getRect(find.byType(AppBar));
+        final bar = tester.getRect(find.byType(UnaAppBar));
         final title = tester.getRect(find.text('Title'));
-        final frosted = AppBar.heightOf(tester.element(find.byType(AppBar)));
+        final frosted = UnaAppBar.heightOf(
+          tester.element(find.byType(UnaAppBar)),
+        );
         expect(bar.height, frosted);
         expect(bar.height, greaterThan(44 + 1));
         expect(title.top, greaterThan(bar.top + 8));
@@ -569,7 +578,7 @@ void main() {
         await onPlatform(platform, () async {
           await pump(
             tester,
-            Center(child: Switch(value: true, onChanged: (_) {})),
+            Center(child: UnaSwitch(value: true, onChanged: (_) {})),
           );
           size = tester.getSize(find.byType(type).first);
         });
@@ -578,7 +587,7 @@ void main() {
       }
 
       final liquid = await sizeOn(TargetPlatform.iOS, lg.GlassSwitch);
-      final frosted = await sizeOn(TargetPlatform.android, Switch);
+      final frosted = await sizeOn(TargetPlatform.android, UnaSwitch);
       expect(liquid, const Size(58, 26));
       expect(frosted, const Size(58, 26));
     });
@@ -593,14 +602,14 @@ void main() {
           await pump(
             tester,
             const Center(
-              child: Glass(
+              child: UnaGlass(
                 padding: EdgeInsets.all(12),
                 child: SizedBox(key: content, width: 80, height: 40),
               ),
             ),
           );
           rects = (
-            tester.getRect(find.byType(Glass)),
+            tester.getRect(find.byType(UnaGlass)),
             tester.getRect(find.byKey(content)),
           );
         });
@@ -620,7 +629,7 @@ void main() {
           tester,
           Center(
             child: StatefulBuilder(
-              builder: (context, setState) => Switch(
+              builder: (context, setState) => UnaSwitch(
                 value: value,
                 onChanged: (next) => setState(() => value = next),
               ),
@@ -645,17 +654,17 @@ void main() {
               Center(
                 child: SizedBox(
                   width: expand ? 320 : null,
-                  child: SegmentedControl<int>(
+                  child: UnaSegmentedControl<int>(
                     value: 0,
                     expands: expand,
                     onChanged: (_) {},
                     segments: const [
-                      Segment(
+                      UnaSegment(
                         value: 0,
                         icon: SizedBox.square(key: Key('icon0'), dimension: 16),
                         label: Text('Day'),
                       ),
-                      Segment(
+                      UnaSegment(
                         value: 1,
                         icon: SizedBox.square(key: Key('icon1'), dimension: 16),
                         label: Text('Week'),
@@ -703,16 +712,16 @@ void main() {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Glass(child: SizedBox(width: 80, height: 40)),
-                Glass(
-                  level: GlassLevel.strong,
+                UnaGlass(child: SizedBox(width: 80, height: 40)),
+                UnaGlass(
+                  level: UnaGlassLevel.strong,
                   child: SizedBox(width: 80, height: 40),
                 ),
               ],
             ),
           ),
         );
-        final theme = Theme.of(tester.element(find.byType(Column)));
+        final theme = UnaTheme.of(tester.element(find.byType(Column)));
         final glass = theme.glassTheme;
         final card = glass.color ?? theme.colorScheme.card;
         // Left to the iOS presets, both levels were the same clear glass,
@@ -747,12 +756,12 @@ void main() {
         await pump(
           tester,
           Center(
-            child: SegmentedControl<int>(
+            child: UnaSegmentedControl<int>(
               value: 0,
               onChanged: (value) => chosen = value,
               segments: const [
-                Segment(value: 0, label: Text('Day')),
-                Segment(value: 1, label: Text('Week')),
+                UnaSegment(value: 0, label: Text('Day')),
+                UnaSegment(value: 1, label: Text('Week')),
               ],
             ),
           ),
@@ -771,9 +780,11 @@ void main() {
       await onPlatform(TargetPlatform.macOS, () async {
         Widget bar() => Column(
           children: [
-            AppBar(
+            UnaAppBar(
               title: const Text('Title'),
-              actions: [IconButton(icon: const SizedBox(), onPressed: () {})],
+              actions: [
+                UnaIconButton(icon: const SizedBox(), onPressed: () {}),
+              ],
             ),
           ],
         );
@@ -784,8 +795,10 @@ void main() {
         await pumpUna(
           tester,
           bar(),
-          theme: ThemeData(
-            appBarTheme: const AppBarTheme(liquidGlass: LiquidGlassMode.always),
+          theme: UnaThemeData(
+            appBarTheme: const UnaAppBarTheme(
+              liquidGlass: LiquidGlassMode.always,
+            ),
           ),
         );
         expect(find.byType(LiquidGlassBarGroup), findsOneWidget);
@@ -799,7 +812,7 @@ void main() {
         await pump(
           tester,
           const Column(
-            children: [AppBar(leading: Text('logo'), title: Text('Title'))],
+            children: [UnaAppBar(leading: Text('logo'), title: Text('Title'))],
           ),
         );
         expect(find.byType(LiquidGlassBarGroup), findsNothing);
@@ -808,8 +821,11 @@ void main() {
           tester,
           Column(
             children: [
-              AppBar(
-                leading: IconButton(icon: const SizedBox(), onPressed: () {}),
+              UnaAppBar(
+                leading: UnaIconButton(
+                  icon: const SizedBox(),
+                  onPressed: () {},
+                ),
                 title: const Text('Title'),
               ),
             ],
@@ -823,11 +839,11 @@ void main() {
       await onPlatform(TargetPlatform.iOS, () async {
         await pump(
           tester,
-          const Column(children: [AppBar(title: Text('Title'))]),
+          const Column(children: [UnaAppBar(title: Text('Title'))]),
         );
         expect(
           find.descendant(
-            of: find.byType(AppBar),
+            of: find.byType(UnaAppBar),
             matching: find.byWidgetPredicate(
               (w) =>
                   w is DecoratedBox &&
@@ -929,16 +945,16 @@ void main() {
           tester,
           Column(
             children: [
-              AppBar(
+              UnaAppBar(
                 title: const Text('Title'),
                 actions: [
-                  IconButton(icon: const SizedBox(), onPressed: () {}),
+                  UnaIconButton(icon: const SizedBox(), onPressed: () {}),
                 ],
               ),
             ],
           ),
         );
-        final bar = find.byType(AppBar);
+        final bar = find.byType(UnaAppBar);
         // No scroll edge, no capsules, nothing blurred behind it.
         expect(find.byType(LiquidGlassScrollEdge), findsNothing);
         expect(find.byType(LiquidGlassBarGroup), findsNothing);
@@ -950,7 +966,7 @@ void main() {
         final panel = tester.widget<AppBarPanel>(
           find.descendant(of: bar, matching: find.byType(AppBarPanel)),
         );
-        final theme = Theme.of(tester.element(bar));
+        final theme = UnaTheme.of(tester.element(bar));
         expect(panel.visibility, isNull);
         expect(
           panel.spec.color,
@@ -969,12 +985,12 @@ void main() {
           () async {
             await pump(
               tester,
-              const Column(children: [AppBar(title: Text('Title'))]),
+              const Column(children: [UnaAppBar(title: Text('Title'))]),
               liquidGlass: shaderFilters
                   ? const LiquidGlassTheme(mode: LiquidGlassMode.never)
                   : const LiquidGlassTheme(),
             );
-            height = tester.getRect(find.byType(AppBar)).height;
+            height = tester.getRect(find.byType(UnaAppBar)).height;
           },
         );
         return height;
@@ -997,7 +1013,7 @@ void main() {
             height: 400,
             child: CustomScrollView(
               slivers: [
-                SliverAppBar(title: Text('Title')),
+                UnaSliverAppBar(title: Text('Title')),
                 SliverToBoxAdapter(child: SizedBox(height: 800)),
               ],
             ),
@@ -1007,7 +1023,7 @@ void main() {
         expect(find.byType(LiquidGlassBarGroup), findsNothing);
         expect(
           find.descendant(
-            of: find.byType(SliverAppBar),
+            of: find.byType(UnaSliverAppBar),
             matching: find.byType(BackdropFilter),
           ),
           findsNothing,
@@ -1021,9 +1037,9 @@ void main() {
       Widget page() => Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Toolbar(
+          UnaToolbar(
             floating: false,
-            children: [IconButton(icon: const SizedBox(), onPressed: () {})],
+            children: [UnaIconButton(icon: const SizedBox(), onPressed: () {})],
           ),
         ],
       );
@@ -1044,7 +1060,7 @@ void main() {
         expect(find.byType(LiquidGlassSurface), findsNothing);
         expect(
           find.descendant(
-            of: find.byType(Toolbar),
+            of: find.byType(UnaToolbar),
             matching: find.byType(BackdropFilter),
           ),
           findsNothing,
@@ -1057,9 +1073,9 @@ void main() {
         await pump(
           tester,
           Center(
-            child: DropdownMenu(
-              items: const [MenuItem(child: Text('Profile'))],
-              builder: (context, controller, _) => Button(
+            child: UnaDropdownMenu(
+              items: const [UnaMenuItem(child: Text('Profile'))],
+              builder: (context, controller, _) => UnaButton(
                 onPressed: controller.toggle,
                 child: const Text('Account'),
               ),
@@ -1087,9 +1103,9 @@ void main() {
     ) async {
       await onPlatform(TargetPlatform.iOS, () async {
         Widget menu() => Center(
-          child: DropdownMenu(
-            items: const [MenuItem(child: Text('Profile'))],
-            builder: (context, controller, _) => Button(
+          child: UnaDropdownMenu(
+            items: const [UnaMenuItem(child: Text('Profile'))],
+            builder: (context, controller, _) => UnaButton(
               onPressed: controller.toggle,
               child: const Text('Account'),
             ),
@@ -1101,8 +1117,8 @@ void main() {
         await pump(
           tester,
           const Center(
-            child: ContextMenuRegion(
-              items: [MenuItem(child: Text('Copy'))],
+            child: UnaContextMenuRegion(
+              items: [UnaMenuItem(child: Text('Copy'))],
               child: SizedBox.square(dimension: 100),
             ),
           ),
@@ -1116,7 +1132,7 @@ void main() {
     test('an overlay is blurred, whitened and edged', () {
       // Its rim is not darkened: a meniscus band over a light page framed
       // the rows inside it as a white block.
-      final light = ThemeData();
+      final light = UnaThemeData();
       const preset = lg.LiquidGlassSettings(blur: .6);
       final settings = legibleOverlaySettings(preset, light);
       expect(settings.blur, light.style.glassBlur / 2);
@@ -1124,7 +1140,7 @@ void main() {
       expect(settings.edgeAbsorption, preset.edgeAbsorption);
       expect(overlayEdgeColor(light).a, greaterThan(0));
 
-      final dark = ThemeData(brightness: Brightness.dark);
+      final dark = UnaThemeData(brightness: Brightness.dark);
       expect(legibleOverlaySettings(preset, dark).whitenStrength, 0);
     });
 
@@ -1134,7 +1150,7 @@ void main() {
       const real = lg.GlassThemeSettings(blur: 8);
       expect(withoutInvisibleBlur(real).blur, 8);
       // The derived theme carries it.
-      expect(glassThemeDataOf(ThemeData()).light.settings!.blur, 0);
+      expect(glassThemeDataOf(UnaThemeData()).light.settings!.blur, 0);
     });
   });
 

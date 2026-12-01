@@ -27,7 +27,7 @@ class _TagFieldBasicExampleState extends State<TagFieldBasicExample> {
       // Enter or a comma turns the text into a tag; a pasted list becomes
       // that many. Backspace in the empty input marks the last tag, and
       // again removes it.
-      child: TagField<String>(
+      child: UnaTagField<String>(
         values: topics,
         placeholder: const Text('Add a topic'),
         semanticLabel: 'Topics',
@@ -71,7 +71,7 @@ class _TagFieldSuggestionsExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
@@ -79,12 +79,12 @@ class _TagFieldSuggestionsExampleState
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TagField<String>(
+          UnaTagField<String>(
             values: chosen,
             maxTags: 4,
             semanticLabel: 'Skills',
             labelBuilder: (context, skill) => Text(skill),
-            // Suggestions under the field, as an Autocomplete shows them.
+            // Suggestions under the field, as a `UnaAutocomplete` shows them.
             // The ones already chosen are left out.
             optionsBuilder: (value) {
               final query = value.text.trim().toLowerCase();

@@ -15,10 +15,10 @@ class SkeletonControlsExample extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 8,
           children: [
-            Skeleton.avatar(),
-            Skeleton.avatar(),
-            Skeleton.avatar(),
-            Skeleton.avatar(size: 48),
+            UnaSkeleton.avatar(),
+            UnaSkeleton.avatar(),
+            UnaSkeleton.avatar(),
+            UnaSkeleton.avatar(size: 48),
           ],
         ),
         Wrap(
@@ -26,10 +26,10 @@ class SkeletonControlsExample extends StatelessWidget {
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            Skeleton.chip(),
-            Skeleton.chip(width: 96),
-            Skeleton.chip(width: 56),
-            Skeleton.chip(width: 80),
+            UnaSkeleton.chip(),
+            UnaSkeleton.chip(width: 96),
+            UnaSkeleton.chip(width: 56),
+            UnaSkeleton.chip(width: 80),
           ],
         ),
         Wrap(
@@ -37,9 +37,9 @@ class SkeletonControlsExample extends StatelessWidget {
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            Skeleton.button(size: ButtonSize.sm),
-            Skeleton.button(),
-            Skeleton.button(size: ButtonSize.lg, width: 120),
+            UnaSkeleton.button(size: UnaButtonSize.sm),
+            UnaSkeleton.button(),
+            UnaSkeleton.button(size: UnaButtonSize.lg, width: 120),
           ],
         ),
       ],

@@ -14,8 +14,8 @@ class WheelPickerGroupExample extends StatefulWidget {
 class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
   Duration length = const Duration(minutes: 12, seconds: 30);
 
-  static List<WheelPickerItem<int>> _numbers(int count) => [
-    for (var i = 0; i < count; i++) WheelPickerItem(value: i, label: '$i'),
+  static List<UnaWheelPickerItem<int>> _numbers(int count) => [
+    for (var i = 0; i < count; i++) UnaWheelPickerItem(value: i, label: '$i'),
   ];
 
   void _set({int? hours, int? minutes, int? seconds}) {
@@ -30,10 +30,10 @@ class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
 
   @override
   Widget build(BuildContext context) {
-    final muted = Theme.of(context).textTheme.muted;
-    return WheelPickerGroup(
+    final muted = UnaTheme.of(context).textTheme.muted;
+    return UnaWheelPickerGroup(
       children: [
-        WheelPicker<int>(
+        UnaWheelPicker<int>(
           semanticLabel: 'Hours',
           alignment: AlignmentDirectional.centerEnd,
           value: length.inHours,
@@ -41,7 +41,7 @@ class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
           items: _numbers(24),
         ),
         Text('h', style: muted),
-        WheelPicker<int>(
+        UnaWheelPicker<int>(
           semanticLabel: 'Minutes',
           alignment: AlignmentDirectional.centerEnd,
           looping: true,
@@ -50,7 +50,7 @@ class _WheelPickerGroupExampleState extends State<WheelPickerGroupExample> {
           items: _numbers(60),
         ),
         Text('min', style: muted),
-        WheelPicker<int>(
+        UnaWheelPicker<int>(
           semanticLabel: 'Seconds',
           alignment: AlignmentDirectional.centerEnd,
           looping: true,

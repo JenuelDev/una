@@ -16,13 +16,13 @@ void main() {
     );
   }
 
-  group('ResizableController.resize', () {
-    ResizableController buildController({
+  group('UnaResizableController.resize', () {
+    UnaResizableController buildController({
       required List<double> sizes,
       double totalWidth = 100,
       double minSize = 0,
     }) {
-      final controller = ResizableController();
+      final controller = UnaResizableController();
       for (var i = 0; i < sizes.length; i++) {
         controller.registerPanel(
           PanelInfo(
@@ -175,7 +175,7 @@ void main() {
     });
 
     test('respects minSize constraints on trailing panels', () {
-      final controller = ResizableController();
+      final controller = UnaResizableController();
       controller.registerPanel(
         PanelInfo(id: 0, defaultSize: 0.50, maxSize: 1),
       );
@@ -197,7 +197,7 @@ void main() {
     });
 
     test('respects maxSize constraints on leading pivot', () {
-      final controller = ResizableController();
+      final controller = UnaResizableController();
       controller.registerPanel(
         PanelInfo(id: 0, defaultSize: 0.50, maxSize: 0.60),
       );
@@ -221,7 +221,7 @@ void main() {
 
     test('Phase 3 overflow: pivot at max cascades to adjacent panels', () {
       // 3 panels, leading pivot maxSize=0.40
-      final controller = ResizableController();
+      final controller = UnaResizableController();
       controller.registerPanel(
         PanelInfo(id: 0, defaultSize: 0.20, maxSize: 1),
       );
@@ -249,7 +249,7 @@ void main() {
     });
 
     test('all panels at minSize: backward drag is a no-op', () {
-      final controller = ResizableController();
+      final controller = UnaResizableController();
       controller.registerPanel(
         PanelInfo(id: 0, defaultSize: 0.20, minSize: 0.20, maxSize: 1),
       );
@@ -276,9 +276,9 @@ void main() {
     testWidgets('Resizable matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          ResizablePanelGroup(
+          UnaResizablePanelGroup(
             children: [
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 1,
                 defaultSize: 0.5,
                 child: Container(
@@ -287,7 +287,7 @@ void main() {
                   child: const Text('One'),
                 ),
               ),
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 2,
                 defaultSize: 0.5,
                 child: Container(
@@ -302,25 +302,25 @@ void main() {
       );
 
       await expectLater(
-        find.byType(ResizablePanelGroup),
+        find.byType(UnaResizablePanelGroup),
         matchesGoldenFile('goldens/resizable.png'),
       );
     });
 
     testWidgets('drag start → update → verify layout changes', (tester) async {
-      final controller = ResizableController();
+      final controller = UnaResizableController();
 
       await tester.pumpWidget(
         createTestWidget(
-          ResizablePanelGroup(
+          UnaResizablePanelGroup(
             controller: controller,
             children: const [
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 1,
                 defaultSize: 0.5,
                 child: Text('One'),
               ),
-              ResizablePanel(
+              UnaResizablePanel(
                 id: 2,
                 defaultSize: 0.5,
                 child: Text('Two'),
@@ -356,7 +356,7 @@ void main() {
     testWidgets('the controller reads, sets and resets the sizes', (
       tester,
     ) async {
-      final controller = ResizableController();
+      final controller = UnaResizableController();
       addTearDown(controller.dispose);
       expect(controller.sizes, isEmpty);
       var notified = 0;
@@ -367,15 +367,15 @@ void main() {
           SizedBox(
             width: 400,
             height: 100,
-            child: ResizablePanelGroup(
+            child: UnaResizablePanelGroup(
               controller: controller,
               children: const [
-                ResizablePanel(
+                UnaResizablePanel(
                   id: 1,
                   defaultSize: 0.5,
                   child: SizedBox.expand(key: ValueKey('one')),
                 ),
-                ResizablePanel(
+                UnaResizablePanel(
                   id: 2,
                   defaultSize: 0.5,
                   minSize: .2,
@@ -415,12 +415,20 @@ void main() {
       Widget group({Widget? handleIcon}) => SizedBox(
         width: 400,
         height: 100,
-        child: ResizablePanelGroup(
+        child: UnaResizablePanelGroup(
           showHandle: true,
           handleIcon: handleIcon,
           children: const [
-            ResizablePanel(id: 1, defaultSize: 0.5, child: SizedBox.expand()),
-            ResizablePanel(id: 2, defaultSize: 0.5, child: SizedBox.expand()),
+            UnaResizablePanel(
+              id: 1,
+              defaultSize: 0.5,
+              child: SizedBox.expand(),
+            ),
+            UnaResizablePanel(
+              id: 2,
+              defaultSize: 0.5,
+              child: SizedBox.expand(),
+            ),
           ],
         ),
       );
@@ -430,8 +438,8 @@ void main() {
 
       await tester.pumpWidget(
         UnaApp(
-          theme: f.ThemeData(
-            resizableTheme: const ResizableTheme(handleIcon: icon),
+          theme: f.UnaThemeData(
+            resizableTheme: const UnaResizableTheme(handleIcon: icon),
           ),
           home: group(),
         ),
@@ -443,8 +451,8 @@ void main() {
       // The widget's own handle wins over the theme's.
       await tester.pumpWidget(
         UnaApp(
-          theme: f.ThemeData(
-            resizableTheme: const ResizableTheme(handleIcon: icon),
+          theme: f.UnaThemeData(
+            resizableTheme: const UnaResizableTheme(handleIcon: icon),
           ),
           home: group(
             handleIcon: const SizedBox(key: ValueKey('own'), width: 4),

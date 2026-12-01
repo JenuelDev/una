@@ -20,7 +20,7 @@ enum ColorTokenGroup {
   final String label;
 }
 
-/// One colour of a [ColorScheme]: how to read it (fallbacks resolved) and
+/// One colour of a [UnaColorScheme]: how to read it (fallbacks resolved) and
 /// how to set it.
 @immutable
 class ColorToken {
@@ -28,8 +28,8 @@ class ColorToken {
 
   final String name;
   final ColorTokenGroup group;
-  final Color Function(ColorScheme scheme) read;
-  final ColorScheme Function(ColorScheme scheme, Color color) write;
+  final Color Function(UnaColorScheme scheme) read;
+  final UnaColorScheme Function(UnaColorScheme scheme, Color color) write;
 
   /// The name in words: `primaryForeground` is "Primary foreground".
   String get label {
@@ -43,7 +43,7 @@ class ColorToken {
       colorTokens.firstWhere((t) => t.name == name);
 }
 
-/// Every colour of a [ColorScheme], grouped.
+/// Every colour of a [UnaColorScheme], grouped.
 final colorTokens = <ColorToken>[
   ColorToken(
     'primary',
@@ -329,9 +329,9 @@ enum ColorSource {
 /// [base] with [own] edits applied and every edit made only in the other
 /// brightness carried over: the other side's change from its scheme
 /// ([otherBase] to the edit) re-applied to this side's colour.
-ColorScheme applyColorEdits({
-  required ColorScheme base,
-  required ColorScheme otherBase,
+UnaColorScheme applyColorEdits({
+  required UnaColorScheme base,
+  required UnaColorScheme otherBase,
   required ColorEdits own,
   required ColorEdits other,
 }) {

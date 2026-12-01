@@ -1,6 +1,6 @@
 # Time Picker
 
-A field that shows a time and opens a way to change it, which is a `TimeField` in a popover on a desktop and wheels in a bottom sheet on a phone. It is the counterpart of `DatePicker`. `presentation` forces either one, `TimeWheelPicker` is the wheels on their own, and `TimePickerFormField` puts the picker in a form.
+A field that shows a time and opens a way to change it, which is a `UnaTimeField` in a popover on a desktop and wheels in a bottom sheet on a phone. It is the counterpart of `UnaDatePicker`. `presentation` forces either one, `UnaTimeWheelPicker` is the wheels on their own, and `UnaTimePickerFormField` puts the picker in a form.
 
 ## Basic
 
@@ -24,7 +24,7 @@ class _TimePickerBasicExampleState extends State<TimePickerBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    return TimePicker(
+    return UnaTimePicker(
       value: time,
       onChanged: (value) => setState(() => time = value),
     );
@@ -55,7 +55,7 @@ class _TimePickerSheetExampleState extends State<TimePickerSheetExample> {
 
   @override
   Widget build(BuildContext context) {
-    return TimePicker(
+    return UnaTimePicker(
       value: time,
       onChanged: (value) => setState(() => time = value),
       presentation: PickerPresentation.sheet,
@@ -71,13 +71,13 @@ class _TimePickerSheetExampleState extends State<TimePickerSheetExample> {
 
 ## Wheels in the page
 
-`TimeWheelPicker` is controlled like any wheel and reports as it turns.
+`UnaTimeWheelPicker` is controlled like any wheel and reports as it turns.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// The wheels on their own, in the page: `TimeWheelPicker`. Here on the
+/// The wheels on their own, in the page: `UnaTimeWheelPicker`. Here on the
 /// 12-hour clock with seconds.
 class TimePickerWheelsExample extends StatefulWidget {
   const TimePickerWheelsExample({super.key});
@@ -92,12 +92,12 @@ class _TimePickerWheelsExampleState extends State<TimePickerWheelsExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        TimeWheelPicker(
+        UnaTimeWheelPicker(
           value: time,
           use24HourFormat: false,
           showSeconds: true,
@@ -141,10 +141,10 @@ class _TimePickerTriggerExampleState extends State<TimePickerTriggerExample> {
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        TimePicker(
+        UnaTimePicker(
           value: reminder,
           onChanged: (value) => setState(() => reminder = value),
-          triggerBuilder: (context, value, toggle) => Chip(
+          triggerBuilder: (context, value, toggle) => UnaChip(
             leading: const PhosphorIcon(PhosphorIconsRegular.bell),
             label: Text(
               value == null ? 'Remind me' : formatTimeOfDay(context, value),
@@ -153,7 +153,7 @@ class _TimePickerTriggerExampleState extends State<TimePickerTriggerExample> {
             onPressed: toggle,
           ),
         ),
-        TimePicker(
+        UnaTimePicker(
           value: bedtime,
           onChanged: (value) => setState(() => bedtime = value),
           leading: const PhosphorIcon(PhosphorIconsRegular.moon),

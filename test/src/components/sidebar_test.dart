@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide Theme;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -14,9 +14,9 @@ void main() {
   const desktopSize = Size(1200, 800);
 
   Widget createTestWidget({
-    SidebarController? controller,
-    SidebarCollapsible collapsible = SidebarCollapsible.offcanvas,
-    SidebarVariant variant = SidebarVariant.sidebar,
+    UnaSidebarController? controller,
+    UnaSidebarCollapsible collapsible = UnaSidebarCollapsible.offcanvas,
+    UnaSidebarVariant variant = UnaSidebarVariant.sidebar,
     List<Widget> children = const [],
     Widget? header,
     Widget? footer,
@@ -25,9 +25,9 @@ void main() {
     return UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
       home: Scaffold(
-        body: SidebarScaffold(
+        body: UnaSidebarScaffold(
           controller: controller,
-          sidebar: Sidebar(
+          sidebar: UnaSidebar(
             collapsible: collapsible,
             variant: variant,
             header: header,
@@ -56,12 +56,12 @@ void main() {
           header: const Text('Acme'),
           footer: const Text('Account'),
           children: [
-            SidebarGroup(
+            UnaSidebarGroup(
               label: const Text('Platform'),
               children: [
-                SidebarMenu(
+                UnaSidebarMenu(
                   children: [
-                    SidebarMenuButton(
+                    UnaSidebarMenuButton(
                       onPressed: () {},
                       child: const Text('Home'),
                     ),
@@ -82,11 +82,11 @@ void main() {
 
     testWidgets('lays out at the theme width', (tester) async {
       await pumpDesktop(tester, createTestWidget());
-      final theme = Theme.of(
-        tester.element(find.byType(SidebarScaffold)),
+      final theme = UnaTheme.of(
+        tester.element(find.byType(UnaSidebarScaffold)),
       );
       expect(
-        tester.getSize(find.byType(Sidebar)).width,
+        tester.getSize(find.byType(UnaSidebar)).width,
         theme.sidebarTheme.width,
       );
     });
@@ -94,7 +94,7 @@ void main() {
     testWidgets('offcanvas collapse animates the width to zero', (
       tester,
     ) async {
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await pumpDesktop(tester, createTestWidget(controller: controller));
 
@@ -102,17 +102,17 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(tester.getSize(find.byType(Sidebar)).width, 0);
+      expect(tester.getSize(find.byType(UnaSidebar)).width, 0);
     });
 
     testWidgets('icon collapse stops at the collapsed width', (tester) async {
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await pumpDesktop(
         tester,
         createTestWidget(
           controller: controller,
-          collapsible: SidebarCollapsible.icon,
+          collapsible: UnaSidebarCollapsible.icon,
         ),
       );
 
@@ -120,28 +120,28 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      final theme = Theme.of(
-        tester.element(find.byType(SidebarScaffold)),
+      final theme = UnaTheme.of(
+        tester.element(find.byType(UnaSidebarScaffold)),
       );
       expect(
-        tester.getSize(find.byType(Sidebar)).width,
+        tester.getSize(find.byType(UnaSidebar)).width,
         theme.sidebarTheme.collapsedWidth,
       );
     });
 
     testWidgets('the trigger toggles the controller', (tester) async {
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await pumpDesktop(
         tester,
         createTestWidget(
           controller: controller,
-          child: const SidebarTrigger(),
+          child: const UnaSidebarTrigger(),
         ),
       );
 
       expect(controller.isOpen, isTrue);
-      await tester.tap(find.byType(SidebarTrigger));
+      await tester.tap(find.byType(UnaSidebarTrigger));
       await tester.pump();
       expect(controller.isOpen, isFalse);
     });
@@ -154,11 +154,11 @@ void main() {
         tester,
         createTestWidget(
           children: [
-            SidebarGroup(
+            UnaSidebarGroup(
               children: [
-                SidebarMenu(
+                UnaSidebarMenu(
                   children: [
-                    SidebarMenuButton(
+                    UnaSidebarMenuButton(
                       selected: true,
                       onPressed: () => pressed = true,
                       child: const Text('Home'),
@@ -175,12 +175,12 @@ void main() {
       expect(pressed, isTrue);
 
       // The active row keeps the sidebar accent as its fill.
-      final theme = Theme.of(
-        tester.element(find.byType(SidebarScaffold)),
+      final theme = UnaTheme.of(
+        tester.element(find.byType(UnaSidebarScaffold)),
       );
       final containers = tester.widgetList<AnimatedContainer>(
         find.descendant(
-          of: find.byType(SidebarMenuButton),
+          of: find.byType(UnaSidebarMenuButton),
           matching: find.byType(AnimatedContainer),
         ),
       );
@@ -192,25 +192,25 @@ void main() {
     });
 
     testWidgets('sub-menus hide in the icon rail', (tester) async {
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await pumpDesktop(
         tester,
         createTestWidget(
           controller: controller,
-          collapsible: SidebarCollapsible.icon,
+          collapsible: UnaSidebarCollapsible.icon,
           children: [
-            SidebarGroup(
+            UnaSidebarGroup(
               children: [
-                SidebarMenu(
+                UnaSidebarMenu(
                   children: [
-                    SidebarMenuButton(
+                    UnaSidebarMenuButton(
                       onPressed: () {},
                       child: const Text('Docs'),
                     ),
-                    SidebarMenuSub(
+                    UnaSidebarMenuSub(
                       children: [
-                        SidebarMenuSubButton(
+                        UnaSidebarMenuSubButton(
                           onPressed: () {},
                           child: const Text('Installation'),
                         ),
@@ -244,11 +244,11 @@ void main() {
       await tester.pumpWidget(
         createTestWidget(
           children: [
-            SidebarGroup(
+            UnaSidebarGroup(
               children: [
-                SidebarMenu(
+                UnaSidebarMenu(
                   children: [
-                    SidebarMenuButton(
+                    UnaSidebarMenuButton(
                       onPressed: () {},
                       child: const Text('Home'),
                     ),
@@ -272,18 +272,18 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         createTestWidget(
           controller: controller,
-          collapsible: SidebarCollapsible.icon,
+          collapsible: UnaSidebarCollapsible.icon,
           children: [
-            SidebarGroup(
+            UnaSidebarGroup(
               children: [
-                SidebarMenu(
+                UnaSidebarMenu(
                   children: [
-                    SidebarMenuButton(
+                    UnaSidebarMenuButton(
                       leading: const Icon(Icons.home),
                       onPressed: () {},
                       child: const Text('Home'),
@@ -293,7 +293,7 @@ void main() {
               ],
             ),
           ],
-          child: const Row(children: [SidebarTrigger()]),
+          child: const Row(children: [UnaSidebarTrigger()]),
         ),
       );
       await tester.pump();
@@ -307,9 +307,9 @@ void main() {
       );
       await gesture.addPointer(location: Offset.zero);
       addTearDown(gesture.removePointer);
-      await gesture.moveTo(tester.getCenter(find.byType(SidebarTrigger)));
+      await gesture.moveTo(tester.getCenter(find.byType(UnaSidebarTrigger)));
       await tester.pump();
-      await gesture.down(tester.getCenter(find.byType(SidebarTrigger)));
+      await gesture.down(tester.getCenter(find.byType(UnaSidebarTrigger)));
       await tester.pump(const Duration(milliseconds: 50));
       await gesture.up();
       for (var i = 0; i < 12; i++) {
@@ -318,7 +318,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(controller.isMobileOpen, isTrue);
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       // The sheet shows the full sidebar, never the icon rail.
       expect(find.text('Home'), findsOneWidget);
 
@@ -327,7 +327,7 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -338,13 +338,13 @@ void main() {
       // nothing about collapsing. In CSS they would just be clipped by
       // overflow-hidden; the sidebar reproduces that by laying content out at
       // the expanded width, so neither may throw a RenderFlex overflow.
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await pumpDesktop(
         tester,
         createTestWidget(
           controller: controller,
-          collapsible: SidebarCollapsible.icon,
+          collapsible: UnaSidebarCollapsible.icon,
           header: Row(
             children: [
               Container(width: 32, height: 32, color: const Color(0xFF000000)),
@@ -355,18 +355,18 @@ void main() {
             ],
           ),
           children: [
-            SidebarGroup(
+            UnaSidebarGroup(
               label: const Text('Platform'),
               children: [
-                SidebarMenu(
+                UnaSidebarMenu(
                   children: [
-                    SidebarMenuButton(
+                    UnaSidebarMenuButton(
                       leading: const Icon(Icons.home),
                       trailing: const Icon(Icons.chevron_right),
                       onPressed: () {},
                       child: const Text('Home'),
                     ),
-                    const SidebarMenuSkeleton(showIcon: true),
+                    const UnaSidebarMenuSkeleton(showIcon: true),
                   ],
                 ),
               ],
@@ -393,19 +393,19 @@ void main() {
     testWidgets('collapsed menu buttons are squares at the start edge', (
       tester,
     ) async {
-      final controller = SidebarController(isOpen: false);
+      final controller = UnaSidebarController(isOpen: false);
       addTearDown(controller.dispose);
       await pumpDesktop(
         tester,
         createTestWidget(
           controller: controller,
-          collapsible: SidebarCollapsible.icon,
+          collapsible: UnaSidebarCollapsible.icon,
           children: [
-            SidebarGroup(
+            UnaSidebarGroup(
               children: [
-                SidebarMenu(
+                UnaSidebarMenu(
                   children: [
-                    SidebarMenuButton(
+                    UnaSidebarMenuButton(
                       leading: const Icon(Icons.home),
                       onPressed: () {},
                       child: const Text('Home'),
@@ -420,12 +420,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       // `size-8! p-2!`: rail 48 minus the group's p-2 → a 32px square.
-      final theme = Theme.of(
-        tester.element(find.byType(SidebarScaffold)),
+      final theme = UnaTheme.of(
+        tester.element(find.byType(UnaSidebarScaffold)),
       );
       final collapsedWidth = theme.sidebarTheme.collapsedWidth ?? 48;
       final button = find.descendant(
-        of: find.byType(SidebarMenuButton),
+        of: find.byType(UnaSidebarMenuButton),
         matching: find.byType(AnimatedContainer),
       );
       expect(
@@ -435,7 +435,7 @@ void main() {
       // Flush with the rail's padding, not centered in the expanded width.
       expect(
         tester.getTopLeft(button.first).dx,
-        tester.getTopLeft(find.byType(Sidebar)).dx + 8,
+        tester.getTopLeft(find.byType(UnaSidebar)).dx + 8,
       );
       expect(tester.takeException(), isNull);
     });
@@ -447,7 +447,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       final label = ValueNotifier('First');
       addTearDown(label.dispose);
@@ -464,7 +464,7 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
       expect(find.text('First'), findsOneWidget);
 
       // The scaffold is rebuilt with another sidebar: the sheet, a route of
@@ -485,7 +485,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(createTestWidget(controller: controller));
       await tester.pump();
@@ -494,14 +494,14 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
 
       // Well clear of the 288px drawer.
       await tester.tapAt(const Offset(450, 400));
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
       // ...and the controller learned about it, so the trigger reopens.
       expect(controller.isMobileOpen, isFalse);
       expect(tester.takeException(), isNull);
@@ -515,7 +515,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       var taps = 0;
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         createTestWidget(
@@ -540,7 +540,7 @@ void main() {
       for (final kind in [PointerDeviceKind.touch, PointerDeviceKind.mouse]) {
         controller.openMobile();
         await settle();
-        expect(find.byType(Sheet), findsOneWidget);
+        expect(find.byType(UnaSheet), findsOneWidget);
 
         // A click with a hand that is not quite still.
         final click = await tester.startGesture(
@@ -561,7 +561,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
         await drag.up();
         await settle();
-        expect(find.byType(Sheet), findsNothing, reason: '$kind');
+        expect(find.byType(UnaSheet), findsNothing, reason: '$kind');
         expect(controller.isMobileOpen, isFalse);
       }
       expect(taps, 2);
@@ -575,7 +575,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       final show = ValueNotifier<bool>(true);
       addTearDown(show.dispose);
@@ -586,9 +586,9 @@ void main() {
           home: ValueListenableBuilder<bool>(
             valueListenable: show,
             builder: (context, value, _) => value
-                ? SidebarScaffold(
+                ? UnaSidebarScaffold(
                     controller: controller,
-                    sidebar: const Sidebar(children: [Text('menu')]),
+                    sidebar: const UnaSidebar(children: [Text('menu')]),
                     body: const Text('content'),
                   )
                 : const Text('gone'),
@@ -601,7 +601,7 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
 
       // Swap the scaffold out from under its open drawer, then change the
       // window metrics: the route's builder re-runs on MediaQuery changes
@@ -616,7 +616,7 @@ void main() {
       expect(tester.takeException(), isNull);
       // The drawer went down with its scaffold, as unmounting the provider
       // does in the reference.
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
     });
 
     testWidgets('growing past the breakpoint closes the mobile sheet', (
@@ -627,7 +627,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(createTestWidget(controller: controller));
       await tester.pump();
@@ -636,7 +636,7 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(Sheet), findsOneWidget);
+      expect(find.byType(UnaSheet), findsOneWidget);
 
       // Resize to desktop: the drawer belongs to the mobile layout and goes
       // with it, as unmounting does in the reference.
@@ -644,7 +644,7 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(Sheet), findsNothing);
+      expect(find.byType(UnaSheet), findsNothing);
       expect(controller.isMobileOpen, isFalse);
       expect(tester.takeException(), isNull);
     });
@@ -658,9 +658,9 @@ void main() {
             child: SizedBox(
               width: 700,
               height: 400,
-              child: SidebarScaffold(
+              child: UnaSidebarScaffold(
                 borderRadius: BorderRadius.circular(12),
-                sidebar: const Sidebar(),
+                sidebar: const UnaSidebar(),
                 body: const Text('content'),
               ),
             ),
@@ -670,7 +670,7 @@ void main() {
 
       final clip = tester.widget<ClipRRect>(
         find.descendant(
-          of: find.byType(SidebarScaffold),
+          of: find.byType(UnaSidebarScaffold),
           matching: find.byType(ClipRRect),
         ),
       );
@@ -678,26 +678,26 @@ void main() {
     });
   });
 
-  group('Sidebar.rail', () {
+  group('UnaSidebar.rail', () {
     Widget railWidget(
-      SidebarController controller, {
-      SidebarCollapsible collapsible = SidebarCollapsible.icon,
+      UnaSidebarController controller, {
+      UnaSidebarCollapsible collapsible = UnaSidebarCollapsible.icon,
     }) {
       return UnaApp(
         builder: (context, child) => UnaMaterial(child: child!),
         home: Scaffold(
-          body: SidebarScaffold(
+          body: UnaSidebarScaffold(
             controller: controller,
-            sidebar: Sidebar(
+            sidebar: UnaSidebar(
               rail: true,
               collapsible: collapsible,
               children: [
-                SidebarGroup(
+                UnaSidebarGroup(
                   label: const Text('Group'),
                   children: [
-                    SidebarMenu(
+                    UnaSidebarMenu(
                       children: [
-                        SidebarMenuButton(
+                        UnaSidebarMenuButton(
                           onPressed: () {},
                           child: const Text('Home'),
                         ),
@@ -725,7 +725,7 @@ void main() {
 
     testWidgets('clicking the edge toggles the sidebar, and the cursor '
         'points where the edge will go', (tester) async {
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await pumpDesktop(tester, railWidget(controller));
 
@@ -745,11 +745,11 @@ void main() {
     });
 
     testWidgets('only accompanies the icon collapse mode', (tester) async {
-      final controller = SidebarController();
+      final controller = UnaSidebarController();
       addTearDown(controller.dispose);
       await pumpDesktop(
         tester,
-        railWidget(controller, collapsible: SidebarCollapsible.offcanvas),
+        railWidget(controller, collapsible: UnaSidebarCollapsible.offcanvas),
       );
 
       expect(railFinder(), findsNothing);
@@ -760,23 +760,23 @@ void main() {
     testWidgets('pop up on the inner side of the rail, arrow pointing back', (
       tester,
     ) async {
-      final controller = SidebarController(isOpen: false);
+      final controller = UnaSidebarController(isOpen: false);
       addTearDown(controller.dispose);
       await pumpDesktop(
         tester,
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: Scaffold(
-            body: SidebarScaffold(
+            body: UnaSidebarScaffold(
               controller: controller,
-              sidebar: Sidebar(
-                collapsible: SidebarCollapsible.icon,
+              sidebar: UnaSidebar(
+                collapsible: UnaSidebarCollapsible.icon,
                 children: [
-                  SidebarGroup(
+                  UnaSidebarGroup(
                     children: [
-                      SidebarMenu(
+                      UnaSidebarMenu(
                         children: [
-                          SidebarMenuButton(
+                          UnaSidebarMenuButton(
                             onPressed: () {},
                             tooltip: 'Home',
                             leading: const Icon(IconData(0x2302)),
@@ -797,7 +797,7 @@ void main() {
 
       // The button's layout box keeps the expanded width inside the rail's
       // clip, so aim at the visible square on the left.
-      final button = find.byType(SidebarMenuButton);
+      final button = find.byType(UnaSidebarMenuButton);
       final buttonRect = tester.getRect(button);
       final gesture = await tester.createGesture(
         kind: PointerDeviceKind.mouse,
@@ -820,7 +820,7 @@ void main() {
     });
   });
 
-  group('Sidebar.scrollController', () {
+  group('UnaSidebar.scrollController', () {
     testWidgets('drives the content area between header and footer', (
       tester,
     ) async {
@@ -832,19 +832,19 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: Scaffold(
-            body: SidebarScaffold(
-              sidebar: Sidebar(
+            body: UnaSidebarScaffold(
+              sidebar: UnaSidebar(
                 scrollController: controller,
                 header: const Text('Header'),
                 children: [
                   for (var group = 0; group < 20; group++)
-                    SidebarGroup(
+                    UnaSidebarGroup(
                       label: Text('Group $group'),
                       children: [
-                        SidebarMenu(
+                        UnaSidebarMenu(
                           children: [
                             for (var item = 0; item < 4; item++)
-                              SidebarMenuButton(
+                              UnaSidebarMenuButton(
                                 onPressed: () {},
                                 child: Text('Item $group.$item'),
                               ),

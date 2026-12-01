@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart' hide DateTimeRange, IconButton;
+import 'package:flutter/material.dart' hide DateTimeRange;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -37,7 +37,7 @@ void main() {
       final initialMonth = DateTime(now.year, now.month);
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: initialMonth,
           ),
         ),
@@ -48,7 +48,7 @@ void main() {
       expect(find.text(monthYearText), findsOneWidget);
 
       // Check navigation buttons are present
-      expect(find.byType(IconButton), findsNWidgets(2));
+      expect(find.byType(UnaIconButton), findsNWidgets(2));
 
       // Check weekday names are rendered (default 7 days)
       expect(_dayGrid, findsOneWidget);
@@ -99,7 +99,7 @@ void main() {
       final now = DateTime(2024);
       await tester.pumpWidget(
         createTestWidget(
-          Calendar.multiple(
+          UnaCalendar.multiple(
             initialMonth: DateTime(2024),
             values: const [],
           ),
@@ -118,7 +118,7 @@ void main() {
       final now = DateTime(2024);
       await tester.pumpWidget(
         createTestWidget(
-          Calendar.range(
+          UnaCalendar.range(
             initialMonth: DateTime(2024),
           ),
         ),
@@ -138,7 +138,7 @@ void main() {
       final initialMonth = DateTime(2023, 10);
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: initialMonth,
           ),
         ),
@@ -156,7 +156,7 @@ void main() {
       DateTime? selectedDate;
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: DateTime(2024),
             onChanged: (date) => selectedDate = date,
           ),
@@ -174,10 +174,10 @@ void main() {
       // Check the selected day button has the primary variant
       final selectedButtonFinder = find.ancestor(
         of: find.text('15'),
-        matching: find.byType(Button),
+        matching: find.byType(UnaButton),
       );
-      final selectedButton = tester.widget<Button>(selectedButtonFinder);
-      expect(selectedButton.variant, ButtonVariant.primary);
+      final selectedButton = tester.widget<UnaButton>(selectedButtonFinder);
+      expect(selectedButton.variant, UnaButtonVariant.primary);
     });
 
     testWidgets('selects multiple dates in multiple variant', (
@@ -186,7 +186,7 @@ void main() {
       var selectedDates = <DateTime>[];
       await tester.pumpWidget(
         createTestWidget(
-          Calendar.multiple(
+          UnaCalendar.multiple(
             initialMonth: DateTime(2024),
             onValuesChanged: (dates) => selectedDates = dates,
           ),
@@ -211,7 +211,7 @@ void main() {
       DateTimeRange? selectedRange;
       await tester.pumpWidget(
         createTestWidget(
-          Calendar.range(
+          UnaCalendar.range(
             initialMonth: DateTime(2024),
             onRangeChanged: (range) => selectedRange = range,
           ),
@@ -232,19 +232,19 @@ void main() {
       // Check start and end buttons have the selected variant
       final startButtonFinder = find.ancestor(
         of: find.text('10'),
-        matching: find.byType(Button),
+        matching: find.byType(UnaButton),
       );
       final endButtonFinder = find.ancestor(
         of: find.text('15'),
-        matching: find.byType(Button),
+        matching: find.byType(UnaButton),
       );
       expect(
-        tester.widget<Button>(startButtonFinder).variant,
-        ButtonVariant.primary,
+        tester.widget<UnaButton>(startButtonFinder).variant,
+        UnaButtonVariant.primary,
       );
       expect(
-        tester.widget<Button>(endButtonFinder).variant,
-        ButtonVariant.primary,
+        tester.widget<UnaButton>(endButtonFinder).variant,
+        UnaButtonVariant.primary,
       );
     });
 
@@ -254,7 +254,7 @@ void main() {
       final initialMonth = DateTime(2023, 10);
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: initialMonth,
           ),
         ),
@@ -324,7 +324,7 @@ void main() {
           'THEN focus moves to the next day', (WidgetTester tester) async {
         await tester.pumpWidget(
           createTestWidget(
-            Calendar(initialMonth: DateTime(2025, 9)),
+            UnaCalendar(initialMonth: DateTime(2025, 9)),
           ),
         );
 
@@ -342,7 +342,7 @@ void main() {
           'THEN focus moves to the previous day', (WidgetTester tester) async {
         await tester.pumpWidget(
           createTestWidget(
-            Calendar(initialMonth: DateTime(2025, 9)),
+            UnaCalendar(initialMonth: DateTime(2025, 9)),
           ),
         );
 
@@ -364,7 +364,7 @@ void main() {
       ) async {
         await tester.pumpWidget(
           createTestWidget(
-            Calendar(initialMonth: DateTime(2025, 9)),
+            UnaCalendar(initialMonth: DateTime(2025, 9)),
           ),
         );
 
@@ -388,7 +388,7 @@ void main() {
       ) async {
         await tester.pumpWidget(
           createTestWidget(
-            Calendar(
+            UnaCalendar(
               initialMonth: DateTime(2025, 9),
             ),
           ),
@@ -410,9 +410,9 @@ void main() {
       const customDayButtonSize = 50.0;
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: DateTime(2024),
-            calendarTheme: const CalendarTheme(
+            calendarTheme: const UnaCalendarTheme(
               dayButtonSize: customDayButtonSize,
             ),
           ),
@@ -422,10 +422,10 @@ void main() {
       // Check a day button has the custom size
       final dayButtonFinder = find.ancestor(
         of: find.text('15'),
-        matching: find.byType(Button),
+        matching: find.byType(UnaButton),
       );
       expect(dayButtonFinder, findsOneWidget);
-      final dayButton = tester.widget<Button>(dayButtonFinder);
+      final dayButton = tester.widget<UnaButton>(dayButtonFinder);
       expect(dayButton.style?.width, customDayButtonSize);
       expect(dayButton.style?.height, customDayButtonSize);
     });
@@ -436,7 +436,7 @@ void main() {
       final date = DateTime(2025, 2);
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             value: DateTime(2024, 12),
             showWeekNumbers: true,
             initialMonth: DateTime(2024),
@@ -466,12 +466,12 @@ void main() {
     testWidgets('Calendar matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: DateTime(2024),
             min: DateTime(2023),
             max: DateTime(2024, 12, 31),
             showNavigation: false,
-            captionLayout: CalendarCaptionLayout.label,
+            captionLayout: UnaCalendarCaptionLayout.label,
             showWeekNumbers: false,
             showOutsideDays: false,
             fixedWeeks: false,
@@ -481,7 +481,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Calendar),
+        find.byType(UnaCalendar),
         matchesGoldenFile('goldens/calendar.png'),
       );
     });
@@ -492,14 +492,14 @@ void main() {
       Iterable<Offstage> hidden() => tester
           .widgetList<Offstage>(
             find.descendant(
-              of: find.byType(Calendar),
+              of: find.byType(UnaCalendar),
               matching: find.byType(Offstage, skipOffstage: false),
             ),
           )
           .where((offstage) => offstage.offstage);
 
       await tester.pumpWidget(
-        createTestWidget(Calendar(initialMonth: DateTime(2024))),
+        createTestWidget(UnaCalendar(initialMonth: DateTime(2024))),
       );
       expect(find.byIcon(PhosphorIconsRegular.caretLeft), findsOneWidget);
       expect(find.byIcon(PhosphorIconsRegular.caretRight), findsOneWidget);
@@ -507,7 +507,7 @@ void main() {
 
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: DateTime(2024),
             showNavigation: false,
             showWeekdayNames: false,
@@ -525,7 +525,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: DateTime(2024),
             min: DateTime(2023),
             max: DateTime(2024, 12, 31),
@@ -535,7 +535,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Calendar),
+        find.byType(UnaCalendar),
         matchesGoldenFile('goldens/calendar_no_hide_navigation.png'),
       );
     });
@@ -543,7 +543,7 @@ void main() {
     testWidgets('Calendar showWeekNumbers matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: DateTime(2024),
             min: DateTime(2023),
             max: DateTime(2024, 12, 31),
@@ -553,7 +553,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Calendar),
+        find.byType(UnaCalendar),
         matchesGoldenFile('goldens/calendar_show_week_numbers.png'),
       );
     });
@@ -561,18 +561,18 @@ void main() {
     testWidgets('Calendar fixedWeeks matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: DateTime(2024),
             min: DateTime(2023),
             max: DateTime(2024, 12, 31),
-            captionLayout: CalendarCaptionLayout.label,
+            captionLayout: UnaCalendarCaptionLayout.label,
             fixedWeeks: true,
           ),
         ),
       );
 
       await expectLater(
-        find.byType(Calendar),
+        find.byType(UnaCalendar),
         matchesGoldenFile('goldens/calendar_fixed_weeks.png'),
       );
     });
@@ -582,26 +582,26 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          Calendar(
+          UnaCalendar(
             initialMonth: DateTime(2024),
             min: DateTime(2023),
             max: DateTime(2024, 12, 31),
-            captionLayout: CalendarCaptionLayout.label,
+            captionLayout: UnaCalendarCaptionLayout.label,
             showWeekdayNames: false,
           ),
         ),
       );
 
       await expectLater(
-        find.byType(Calendar),
+        find.byType(UnaCalendar),
         matchesGoldenFile('goldens/calendar_hide_weekday_names.png'),
       );
     });
 
-    testWidgets('Calendar.multiple matches goldens', (tester) async {
+    testWidgets('UnaCalendar.multiple matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Calendar.multiple(
+          UnaCalendar.multiple(
             initialMonth: DateTime(2024),
             numberOfMonths: 2,
             min: DateTime(2024),
@@ -613,15 +613,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Calendar),
+        find.byType(UnaCalendar),
         matchesGoldenFile('goldens/calendar_multiple.png'),
       );
     });
 
-    testWidgets('Calendar.range matches goldens', (tester) async {
+    testWidgets('UnaCalendar.range matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Calendar.range(
+          UnaCalendar.range(
             initialMonth: DateTime(2024),
             numberOfMonths: 2,
             min: DateTime(2024),
@@ -633,7 +633,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Calendar),
+        find.byType(UnaCalendar),
         matchesGoldenFile('goldens/calendar_range.png'),
       );
     });
@@ -645,7 +645,7 @@ void main() {
           createTestWidget(
             Directionality(
               textDirection: direction,
-              child: Calendar.range(
+              child: UnaCalendar.range(
                 initialMonth: DateTime(2024, 3),
                 range: DateTimeRange(
                   start: DateTime(2024, 3, 2),
@@ -657,7 +657,7 @@ void main() {
         );
         final days = find.descendant(
           of: _dayGrid,
-          matching: find.byType(Button),
+          matching: find.byType(UnaButton),
         );
         final rects = [
           for (final e in days.evaluate())
@@ -669,7 +669,7 @@ void main() {
         final right = rects.map((r) => r.right).reduce(math.max);
         var rounded = 0;
         for (final (i, element) in days.evaluate().indexed) {
-          final button = element.widget as Button;
+          final button = element.widget as UnaButton;
           final radius = button.style?.decoration?.border?.borderRadius
               ?.resolve(direction);
           if (radius == null) continue;

@@ -14,7 +14,7 @@ void main() {
   Widget field({bool error = false}) => Center(
     child: SizedBox(
       width: 200,
-      child: TextField(
+      child: UnaTextField(
         autofocus: true,
         decoration: UnaDecoration(
           border: UnaBorder.all(borderRadius: pill),
@@ -51,7 +51,7 @@ void main() {
     await pumpUna(
       tester,
       field(),
-      theme: ThemeData(disableSecondaryBorder: true),
+      theme: UnaThemeData(disableSecondaryBorder: true),
     );
     await tester.pump(const Duration(milliseconds: 300));
     final decorated = tester

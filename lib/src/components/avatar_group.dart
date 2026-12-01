@@ -7,10 +7,10 @@ import 'package:una/src/theme/theme.dart';
 /// behind it: the people who reacted, the mutual connections.
 ///
 /// ```dart
-/// AvatarGroup(
+/// UnaAvatarGroup(
 ///   size: 20,
 ///   children: [
-///     for (final person in mutuals) Avatar(person.photo),
+///     for (final person in mutuals) UnaAvatar(person.photo),
 ///   ],
 /// )
 /// ```
@@ -18,9 +18,9 @@ import 'package:una/src/theme/theme.dart';
 /// The first child is painted on top. Every child is forced to [size] and
 /// clipped to a circle, so anything works as a child — an avatar, an image, a
 /// coloured reaction icon.
-class AvatarGroup extends StatelessWidget {
+class UnaAvatarGroup extends StatelessWidget {
   /// Creates a group of overlapping avatars.
-  const AvatarGroup({
+  const UnaAvatarGroup({
     required this.children,
     this.size = 24,
     this.overlap,
@@ -58,7 +58,7 @@ class AvatarGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (children.isEmpty) return const SizedBox.shrink();
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final ring = ringColor ?? theme.colorScheme.card;
     final step = size - (overlap ?? size / 4);
     final rtl = Directionality.of(context) == TextDirection.rtl;
@@ -97,11 +97,11 @@ class AvatarGroup extends StatelessWidget {
   }
 }
 
-/// Tells the [Avatar] that fills an [AvatarGroup]'s place that the group
+/// Tells the [UnaAvatar] that fills a [UnaAvatarGroup]'s place that the group
 /// already clips it to a circle, so it does not clip itself a second time:
 /// two clips of one shape around every avatar in a row of them.
 ///
-/// The first square, round [Avatar] below claims it and puts `clipped:
+/// The first square, round [UnaAvatar] below claims it and puts `clipped:
 /// false` around its own content, so an avatar nested deeper (a badge on
 /// a badge) still clips itself.
 @internal

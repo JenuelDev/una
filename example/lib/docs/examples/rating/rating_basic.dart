@@ -17,12 +17,12 @@ class _RatingBasicExampleState extends State<RatingBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.sm,
       children: [
-        Rating(
+        UnaRating(
           semanticLabel: 'Your rating',
           value: stars,
           onChanged: (value) => setState(() => stars = value),

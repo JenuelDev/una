@@ -80,7 +80,7 @@ class _PageSwitchState extends State<PageSwitch>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final motion = Motion.of(context);
     final distance = motion.reduced ? 0.0 : motion.overlayTravel * 2;
     final rtl = Directionality.maybeOf(context) == TextDirection.rtl;

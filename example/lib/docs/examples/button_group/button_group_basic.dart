@@ -6,13 +6,13 @@ class ButtonGroupBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ButtonGroup(
+    return UnaButtonGroup(
       semanticLabel: 'Message actions',
       children: [
-        Button.outline(onPressed: () {}, child: const Text('Archive')),
-        Button.outline(onPressed: () {}, child: const Text('Report')),
-        Button.outline(onPressed: () {}, child: const Text('Snooze')),
-        IconButton.outline(
+        UnaButton.outline(onPressed: () {}, child: const Text('Archive')),
+        UnaButton.outline(onPressed: () {}, child: const Text('Report')),
+        UnaButton.outline(onPressed: () {}, child: const Text('Snooze')),
+        UnaIconButton.outline(
           tooltip: 'More',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.dotsThree),

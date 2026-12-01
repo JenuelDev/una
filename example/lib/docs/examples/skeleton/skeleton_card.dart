@@ -9,15 +9,15 @@ class SkeletonCardExample extends StatelessWidget {
     return const Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Skeleton.circle(size: 48),
+        UnaSkeleton.circle(size: 48),
         SizedBox(width: 12),
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Skeleton(width: 220, height: 16),
+            UnaSkeleton(width: 220, height: 16),
             SizedBox(height: 8),
-            Skeleton(width: 160, height: 16),
+            UnaSkeleton(width: 160, height: 16),
           ],
         ),
       ],

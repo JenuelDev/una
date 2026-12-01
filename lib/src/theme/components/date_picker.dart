@@ -5,16 +5,16 @@ import 'package:una/src/raw_components/portal.dart';
 
 part 'date_picker.g.theme.dart';
 
-/// The theme of `DatePicker` and `DateRangePicker`: the button that shows
+/// The theme of `UnaDatePicker` and `UnaDateRangePicker`: the button that shows
 /// the date, and the popover or sheet it opens.
 ///
-/// How the calendar inside looks is the theme's `CalendarTheme`; a picker's
+/// How the calendar inside looks is the theme's `UnaCalendarTheme`; a picker's
 /// `calendarTheme` overrides it for one picker.
 @themeGen
 @immutable
-class DatePickerTheme with _$DatePickerTheme {
+class UnaDatePickerTheme with _$UnaDatePickerTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const DatePickerTheme({
+  const UnaDatePickerTheme({
     bool canMerge = true,
     this.buttonVariant,
     this.width,
@@ -33,7 +33,7 @@ class DatePickerTheme with _$DatePickerTheme {
   bool get canMerge => _canMerge;
 
   /// The button the trigger is; null makes it a field.
-  final ButtonVariant? buttonVariant;
+  final UnaButtonVariant? buttonVariant;
 
   /// The width of the trigger; null makes it as wide as its content.
   final double? width;
@@ -58,9 +58,9 @@ class DatePickerTheme with _$DatePickerTheme {
   final int? sheetWheelItems;
 
   /// Linearly interpolates between two themes.
-  static DatePickerTheme? lerp(
-    DatePickerTheme? a,
-    DatePickerTheme? b,
+  static UnaDatePickerTheme? lerp(
+    UnaDatePickerTheme? a,
+    UnaDatePickerTheme? b,
     double t,
-  ) => _$DatePickerTheme.lerp(a, b, t);
+  ) => _$UnaDatePickerTheme.lerp(a, b, t);
 }

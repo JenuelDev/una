@@ -13,11 +13,11 @@ import '../../una_harness.dart';
 /// panel.
 void main() {
   const destinations = [
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: SizedBox.square(dimension: 20),
       label: 'Home',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: SizedBox.square(dimension: 20),
       label: 'Jobs',
     ),
@@ -42,7 +42,7 @@ void main() {
         tester,
         Column(
           children: [
-            const NavigationBar(
+            const UnaNavigationBar(
               destinations: destinations,
               selectedIndex: 0,
               semanticLabel: 'Sections',
@@ -57,7 +57,7 @@ void main() {
                 ],
               ),
             ),
-            BottomNavigationBar(
+            UnaBottomNavigationBar(
               destinations: destinations,
               selectedIndex: 0,
               onDestinationSelected: (_) {},
@@ -85,7 +85,7 @@ void main() {
           tester,
           Align(
             alignment: Alignment.bottomCenter,
-            child: BottomNavigationBar(
+            child: UnaBottomNavigationBar(
               destinations: destinations,
               selectedIndex: 0,
               onDestinationSelected: (_) {},
@@ -110,10 +110,10 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpUna(
         tester,
-        Breadcrumb(
+        UnaBreadcrumb(
           children: [
-            BreadcrumbLink(onPressed: () {}, child: const Text('Home')),
-            const BreadcrumbEllipsis(),
+            UnaBreadcrumbLink(onPressed: () {}, child: const Text('Home')),
+            const UnaBreadcrumbEllipsis(),
             const Text('Settings'),
           ],
         ),
@@ -135,23 +135,23 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpUna(
         tester,
-        Breadcrumb(
+        UnaBreadcrumb(
           children: [
-            BreadcrumbDropdown(
+            UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(
+                UnaBreadcrumbDropMenuItem(
                   onPressed: () {},
                   child: const Text('Docs'),
                 ),
               ],
-              child: const BreadcrumbEllipsis(),
+              child: const UnaBreadcrumbEllipsis(),
             ),
             const Text('Settings'),
           ],
         ),
       );
       SemanticsNode trigger() =>
-          tester.getSemantics(find.byType(BreadcrumbLink));
+          tester.getSemantics(find.byType(UnaBreadcrumbLink));
       expect(
         trigger(),
         containsSemantics(
@@ -161,7 +161,7 @@ void main() {
           isExpanded: false,
         ),
       );
-      await tester.tap(find.byType(BreadcrumbEllipsis));
+      await tester.tap(find.byType(UnaBreadcrumbEllipsis));
       await settle(tester);
       expect(trigger(), containsSemantics(isExpanded: true));
       handle.dispose();
@@ -177,9 +177,12 @@ void main() {
       );
       await pumpUna(
         tester,
-        BreadcrumbDropdown(
+        UnaBreadcrumbDropdown(
           items: [
-            BreadcrumbDropMenuItem(onPressed: () {}, child: const Text('Docs')),
+            UnaBreadcrumbDropMenuItem(
+              onPressed: () {},
+              child: const Text('Docs'),
+            ),
           ],
           child: const Text('More'),
         ),
@@ -200,8 +203,8 @@ void main() {
         tester,
         const Row(
           children: [
-            Avatar(null, semanticLabel: 'Ann Lee', fallback: Text('AL')),
-            Avatar(null, fallback: Text('BO')),
+            UnaAvatar(null, semanticLabel: 'Ann Lee', fallback: Text('AL')),
+            UnaAvatar(null, fallback: Text('BO')),
           ],
         ),
       );
@@ -227,15 +230,15 @@ void main() {
         tester,
         const Column(
           children: [
-            ProgressBar(value: .42, semanticLabel: 'Upload'),
-            ProgressRing(value: .5, semanticLabel: 'Storage'),
+            UnaProgressBar(value: .42, semanticLabel: 'Upload'),
+            UnaProgressRing(value: .5, semanticLabel: 'Storage'),
           ],
         ),
       );
       expect(tester.takeException(), isNull);
       for (final (type, value) in [
-        (ProgressBar, '42%'),
-        (ProgressRing, '50%'),
+        (UnaProgressBar, '42%'),
+        (UnaProgressRing, '50%'),
       ]) {
         final node = data(tester, find.byType(type));
         expect(node.role, SemanticsRole.progressBar, reason: '$type');
@@ -252,9 +255,9 @@ void main() {
         tester,
         const Column(
           children: [
-            ProgressBar(semanticLabel: 'Syncing'),
-            ProgressRing(value: null, semanticLabel: 'Loading'),
-            Spinner(semanticLabel: 'Saving'),
+            UnaProgressBar(semanticLabel: 'Syncing'),
+            UnaProgressRing(value: null, semanticLabel: 'Loading'),
+            UnaSpinner(semanticLabel: 'Saving'),
           ],
         ),
       );
@@ -276,14 +279,14 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpUna(
         tester,
-        const ProgressRing(
+        const UnaProgressRing(
           value: .24,
           semanticLabel: 'Storage',
           semanticValue: '12 of 50 GB',
         ),
       );
       expect(tester.takeException(), isNull);
-      final node = data(tester, find.byType(ProgressRing));
+      final node = data(tester, find.byType(UnaProgressRing));
       expect(node.value, '12 of 50 GB');
       expect(node.role, SemanticsRole.none);
       handle.dispose();
@@ -297,7 +300,7 @@ void main() {
       SizedBox(
         width: 300,
         height: 200,
-        child: TabBarView<String>(
+        child: UnaTabBarView<String>(
           value: 'a',
           pages: {
             'a': (context) => const Text('page a'),

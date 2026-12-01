@@ -4,14 +4,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'otp_field.g.theme.dart';
 
-/// {@template OtpFieldTheme}
-/// Theme for the `OtpField` widget.
+/// {@template UnaOtpFieldTheme}
+/// Theme for the `UnaOtpField` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class OtpFieldTheme with _$OtpFieldTheme {
-  /// {@macro OtpFieldTheme}
-  const OtpFieldTheme({
+class UnaOtpFieldTheme with _$UnaOtpFieldTheme {
+  /// {@macro UnaOtpFieldTheme}
+  const UnaOtpFieldTheme({
     bool canMerge = true,
     this.gap,
     this.style,
@@ -31,40 +31,40 @@ class OtpFieldTheme with _$OtpFieldTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro OtpField.gap}
+  /// {@macro UnaOtpField.gap}
   final double? gap;
 
-  /// {@macro OtpFieldSlot.style}
+  /// {@macro UnaOtpFieldSlot.style}
   final TextStyle? style;
 
-  /// {@macro OtpFieldSlot.width}
+  /// {@macro UnaOtpFieldSlot.width}
   final double? width;
 
-  /// {@macro OtpFieldSlot.height}
+  /// {@macro UnaOtpFieldSlot.height}
   final double? height;
 
-  /// {@macro OtpFieldSlot.padding}
+  /// {@macro UnaOtpFieldSlot.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro OtpFieldSlot.decoration}
+  /// {@macro UnaOtpFieldSlot.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro OtpFieldSlot.firstBorderRadius}
+  /// {@macro UnaOtpFieldSlot.firstBorderRadius}
   final BorderRadius? firstBorderRadius;
 
-  /// {@macro OtpFieldSlot.lastBorderRadius}
+  /// {@macro UnaOtpFieldSlot.lastBorderRadius}
   final BorderRadius? lastBorderRadius;
 
-  /// {@macro OtpFieldSlot.singleBorderRadius}
+  /// {@macro UnaOtpFieldSlot.singleBorderRadius}
   final BorderRadius? singleBorderRadius;
 
-  /// {@macro OtpFieldSlot.middleBorderRadius}
+  /// {@macro UnaOtpFieldSlot.middleBorderRadius}
   final BorderRadius? middleBorderRadius;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static OtpFieldTheme? lerp(
-    OtpFieldTheme? a,
-    OtpFieldTheme? b,
+  static UnaOtpFieldTheme? lerp(
+    UnaOtpFieldTheme? a,
+    UnaOtpFieldTheme? b,
     double t,
-  ) => _$OtpFieldTheme.lerp(a, b, t);
+  ) => _$UnaOtpFieldTheme.lerp(a, b, t);
 }

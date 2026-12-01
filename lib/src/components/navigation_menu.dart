@@ -26,27 +26,27 @@ import 'package:una/src/utils/moving_indicator.dart';
 import 'package:una/src/utils/spring.dart';
 import 'package:una/src/utils/spring_size.dart';
 
-/// One entry of a [NavigationMenu]: a link, or a trigger that opens a
+/// One entry of a [UnaNavigationMenu]: a link, or a trigger that opens a
 /// panel.
 ///
 /// ```dart
 /// // A link: it goes somewhere.
-/// NavigationMenuItem(
+/// UnaNavigationMenuItem(
 ///   label: const Text('Pricing'),
 ///   onPressed: () => go('/pricing'),
 /// )
 ///
 /// // A trigger: it opens a panel of links.
-/// NavigationMenuItem(
+/// UnaNavigationMenuItem(
 ///   label: const Text('Products'),
 ///   builder: (context) => const ProductLinks(),
 /// )
 /// ```
 @immutable
-class NavigationMenuItem {
+class UnaNavigationMenuItem {
   /// Creates an entry. With a [builder] it is a trigger and opens the panel
   /// the builder returns; without, it is a link and calls [onPressed].
-  const NavigationMenuItem({
+  const UnaNavigationMenuItem({
     required this.label,
     this.leading,
     this.builder,
@@ -66,7 +66,7 @@ class NavigationMenuItem {
   /// A widget before the label: an icon.
   final Widget? leading;
 
-  /// Builds the panel this entry opens: usually a few [NavigationMenuLink]s
+  /// Builds the panel this entry opens: usually a few [UnaNavigationMenuLink]s
   /// in a column or a grid. The same content is shown as a section of the
   /// sheet when the menu is collapsed, at the sheet's width, so lay it out
   /// to fit what it is given rather than to a fixed width.
@@ -87,20 +87,20 @@ class NavigationMenuItem {
 /// some open a panel of further links under the row.
 ///
 /// ```dart
-/// NavigationMenu(
+/// UnaNavigationMenu(
 ///   items: [
-///     NavigationMenuItem(
+///     UnaNavigationMenuItem(
 ///       label: const Text('Products'),
 ///       builder: (context) => SizedBox(
 ///         width: 320,
 ///         child: Column(
 ///           children: [
-///             NavigationMenuLink(
+///             UnaNavigationMenuLink(
 ///               title: const Text('Analytics'),
 ///               description: const Text('Traffic and conversion, live.'),
 ///               onPressed: () => go('/analytics'),
 ///             ),
-///             NavigationMenuLink(
+///             UnaNavigationMenuLink(
 ///               title: const Text('Automation'),
 ///               description: const Text('Rules that run while you sleep.'),
 ///               onPressed: () => go('/automation'),
@@ -109,7 +109,7 @@ class NavigationMenuItem {
 ///         ),
 ///       ),
 ///     ),
-///     NavigationMenuItem(
+///     UnaNavigationMenuItem(
 ///       label: const Text('Pricing'),
 ///       onPressed: () => go('/pricing'),
 ///     ),
@@ -122,7 +122,7 @@ class NavigationMenuItem {
 /// moving to another trigger slides it under that trigger and resizes it
 /// for the new content, rather than closing one and opening another. It
 /// closes when the pointer has left both the row and the panel, on a press
-/// outside, on Escape, and when a [NavigationMenuLink] in it is pressed.
+/// outside, on Escape, and when a [UnaNavigationMenuLink] in it is pressed.
 ///
 /// From the keyboard each entry is a Tab stop, and the left and right
 /// arrows, Home and End move along the row. With a panel open, Tab goes
@@ -133,12 +133,12 @@ class NavigationMenuItem {
 /// a sheet: the links as rows, and each trigger's content under its label
 /// as a section.
 ///
-/// The panel is a popover (`PopoverTheme` gives its surface) and the
+/// The panel is a popover (`UnaPopoverTheme` gives its surface) and the
 /// triggers are ghost buttons; what is the menu's own is in
-/// `NavigationMenuTheme`.
-class NavigationMenu extends StatefulWidget {
+/// `UnaNavigationMenuTheme`.
+class UnaNavigationMenu extends StatefulWidget {
   /// Creates a navigation menu.
-  const NavigationMenu({
+  const UnaNavigationMenu({
     required this.items,
     this.collapsed,
     this.openOnHover = true,
@@ -148,7 +148,7 @@ class NavigationMenu extends StatefulWidget {
   });
 
   /// The entries, in reading order.
-  final List<NavigationMenuItem> items;
+  final List<UnaNavigationMenuItem> items;
 
   /// Whether the menu is one button that opens a sheet holding every
   /// entry, instead of a row. Defaults to whether the theme's form factor
@@ -169,18 +169,18 @@ class NavigationMenu extends StatefulWidget {
   final String? semanticLabel;
 
   /// Closes the panel of the menu around [context], or the sheet of a
-  /// collapsed one. A [NavigationMenuLink] does it when it is pressed; call
+  /// collapsed one. A [UnaNavigationMenuLink] does it when it is pressed; call
   /// it from any other control in a panel that navigates.
   static void close(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_MenuScope>()?.close();
 
   @override
-  State<NavigationMenu> createState() => _NavigationMenuState();
+  State<UnaNavigationMenu> createState() => _NavigationMenuState();
 }
 
-class _NavigationMenuState extends State<NavigationMenu>
+class _NavigationMenuState extends State<UnaNavigationMenu>
     with SingleTickerProviderStateMixin {
-  final _popover = PopoverController();
+  final _popover = UnaPopoverController();
   final _tapGroup = Object();
   final _rowKey = GlobalKey();
   final _contentKey = GlobalKey();
@@ -191,7 +191,7 @@ class _NavigationMenuState extends State<NavigationMenu>
 
   /// Around the panel's content, to send the focus into it.
   final _panelNode = FocusNode(
-    debugLabel: 'NavigationMenu panel',
+    debugLabel: 'UnaNavigationMenu panel',
     canRequestFocus: false,
     skipTraversal: true,
   );
@@ -235,7 +235,7 @@ class _NavigationMenuState extends State<NavigationMenu>
   }
 
   @override
-  void didUpdateWidget(NavigationMenu oldWidget) {
+  void didUpdateWidget(UnaNavigationMenu oldWidget) {
     super.didUpdateWidget(oldWidget);
     _syncNodes();
     final open = _open;
@@ -269,7 +269,7 @@ class _NavigationMenuState extends State<NavigationMenu>
 
   void _syncNodes() {
     while (_nodes.length < widget.items.length) {
-      _nodes.add(FocusNode(debugLabel: 'NavigationMenu entry'));
+      _nodes.add(FocusNode(debugLabel: 'UnaNavigationMenu entry'));
       _keys.add(GlobalKey());
     }
     while (_nodes.length > widget.items.length) {
@@ -278,7 +278,7 @@ class _NavigationMenuState extends State<NavigationMenu>
     }
   }
 
-  NavigationMenuTheme get _theme => Theme.of(context).navigationMenuTheme;
+  UnaNavigationMenuTheme get _theme => UnaTheme.of(context).navigationMenuTheme;
 
   bool _isTrigger(int index) =>
       index < widget.items.length &&
@@ -529,7 +529,7 @@ class _NavigationMenuState extends State<NavigationMenu>
   // --- Build ---------------------------------------------------------------
 
   bool get _collapsed =>
-      widget.collapsed ?? Theme.of(context).formFactor == FormFactor.mobile;
+      widget.collapsed ?? UnaTheme.of(context).formFactor == FormFactor.mobile;
 
   @override
   Widget build(BuildContext context) {
@@ -550,7 +550,7 @@ class _NavigationMenuState extends State<NavigationMenu>
       );
     }
 
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final menu = theme.navigationMenuTheme;
     final strings = UnaLocalizations.of(context).navigation;
     final items = widget.items;
@@ -596,7 +596,7 @@ class _NavigationMenuState extends State<NavigationMenu>
         order: NumericFocusOrder((open ?? _shown ?? 0) + .5),
         child: _SlidingPoint(
           position: _slide,
-          child: Popover(
+          child: UnaPopover(
             controller: _popover,
             // The focus stays on the row until it is sent into the panel.
             requestFocus: false,
@@ -647,7 +647,7 @@ class _NavigationMenuState extends State<NavigationMenu>
   }
 
   Widget _buildPanel(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final menu = theme.navigationMenuTheme;
     final shown = _shown;
     final item = shown != null && shown < widget.items.length
@@ -747,7 +747,7 @@ class _Entry extends StatelessWidget {
     super.key,
   });
 
-  final NavigationMenuItem item;
+  final UnaNavigationMenuItem item;
   final bool open;
   final bool marked;
   final Color selectedColor;
@@ -758,7 +758,7 @@ class _Entry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final trigger = item.builder != null;
     final radius =
         theme.ghostButtonTheme.decoration?.border?.borderRadius ?? theme.radius;
@@ -770,7 +770,7 @@ class _Entry extends StatelessWidget {
         child: Semantics(
           expanded: trigger ? open : null,
           selected: item.selected ? true : null,
-          child: Button.ghost(
+          child: UnaButton.ghost(
             focusNode: focusNode,
             enabled: item.enabled,
             onPressed: onPressed,
@@ -921,11 +921,11 @@ class _RenderSlidingPoint extends RenderProxyBox {
   }
 }
 
-/// A link in the panel of a [NavigationMenu]: a title, a line about where
+/// A link in the panel of a [UnaNavigationMenu]: a title, a line about where
 /// it leads, and an icon.
 ///
 /// ```dart
-/// NavigationMenuLink(
+/// UnaNavigationMenuLink(
 ///   leading: const PhosphorIcon(PhosphorIconsRegular.chartLine),
 ///   title: const Text('Analytics'),
 ///   description: const Text('Traffic and conversion, live.'),
@@ -937,9 +937,9 @@ class _RenderSlidingPoint extends RenderProxyBox {
 /// focus as a menu row does, and closes the menu when it is pressed. In
 /// the sheet of a collapsed menu it is a row at least a touch target tall.
 /// Outside a navigation menu it is the same link, with nothing to close.
-class NavigationMenuLink extends StatelessWidget {
+class UnaNavigationMenuLink extends StatelessWidget {
   /// Creates a link.
-  const NavigationMenuLink({
+  const UnaNavigationMenuLink({
     required this.title,
     this.description,
     this.leading,
@@ -976,7 +976,7 @@ class NavigationMenuLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final menu = theme.navigationMenuTheme;
     final scope = context.dependOnInheritedWidgetOfExactType<_MenuScope>();
     final inSheet = scope?.inSheet ?? false;
@@ -1079,7 +1079,7 @@ class NavigationMenuLink extends StatelessWidget {
 
 /// The padding of a link in a phone's sheet: the panel's padding, with
 /// the room a row needs between its fill and its text on a phone.
-EdgeInsetsGeometry _sheetLinkPadding(ThemeData theme) {
+EdgeInsetsGeometry _sheetLinkPadding(UnaThemeData theme) {
   final link =
       (theme.navigationMenuTheme.linkPadding ?? const EdgeInsets.all(8))
           .resolve(TextDirection.ltr);
@@ -1095,7 +1095,7 @@ class _CollapsedMenu extends StatefulWidget {
     required this.onOpenChanged,
   });
 
-  final List<NavigationMenuItem> items;
+  final List<UnaNavigationMenuItem> items;
   final String? semanticLabel;
   final ValueChanged<int?>? onOpenChanged;
 
@@ -1112,7 +1112,7 @@ class _CollapsedMenuState extends State<_CollapsedMenu> {
     widget.onOpenChanged?.call(0);
     final label =
         widget.semanticLabel ?? UnaLocalizations.of(context).navigation.menu;
-    await showSheet<void>(
+    await showUnaSheet<void>(
       context: context,
       builder: (context) => _MenuSheet(items: widget.items, label: label),
     );
@@ -1130,7 +1130,7 @@ class _CollapsedMenuState extends State<_CollapsedMenu> {
       explicitChildNodes: true,
       role: SemanticsRole.navigation,
       label: widget.semanticLabel ?? strings.menu,
-      child: IconButton.ghost(
+      child: UnaIconButton.ghost(
         icon: const PhosphorIcon(PhosphorIconsRegular.list),
         semanticLabel: strings.openMenu,
         onPressed: _show,
@@ -1144,12 +1144,12 @@ class _CollapsedMenuState extends State<_CollapsedMenu> {
 class _MenuSheet extends StatelessWidget {
   const _MenuSheet({required this.items, required this.label});
 
-  final List<NavigationMenuItem> items;
+  final List<UnaNavigationMenuItem> items;
   final String label;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final menu = theme.navigationMenuTheme;
     final gap = theme.layoutTheme.gap(GapSize.md);
     // The labels line up with the links' text.
@@ -1165,7 +1165,7 @@ class _MenuSheet extends StatelessWidget {
       }
     }
 
-    return Sheet(
+    return UnaSheet(
       semanticLabel: label,
       scrollable: true,
       child: _MenuScope(
@@ -1177,7 +1177,7 @@ class _MenuSheet extends StatelessWidget {
           children: [
             for (final (index, item) in items.indexed)
               if (item.builder == null)
-                NavigationMenuLink(
+                UnaNavigationMenuLink(
                   title: item.label,
                   leading: item.leading,
                   selected: item.selected,

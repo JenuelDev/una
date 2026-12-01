@@ -31,7 +31,7 @@ void main() {
   });
 
   test('a restorable tabs controller saves the index of the current tab', () {
-    final restorable = RestorableTabsController(
+    final restorable = UnaRestorableTabsController(
       value: _Section.posts,
       values: _Section.values,
     );
@@ -53,8 +53,8 @@ void main() {
         value: value,
         onChanged: (v) => changed = v,
         items: const [
-          Radio(value: 1, label: Text('one')),
-          Radio(value: 2, label: Text('two')),
+          UnaRadio(value: 1, label: Text('one')),
+          UnaRadio(value: 2, label: Text('two')),
         ],
       ),
     );
@@ -70,13 +70,13 @@ void main() {
 
   testWidgets('a select shows a value written from outside', (tester) async {
     Widget build(String? value) => UnaApp(
-      home: Select<String>(
+      home: UnaSelect<String>(
         onChanged: (_) {},
         value: value,
         placeholder: const Text('pick'),
         options: const [
-          SelectOption(value: 'a', label: 'Option a'),
-          SelectOption(value: 'b', label: 'Option b'),
+          UnaSelectOption(value: 'a', label: 'Option a'),
+          UnaSelectOption(value: 'b', label: 'Option b'),
         ],
       ),
     );

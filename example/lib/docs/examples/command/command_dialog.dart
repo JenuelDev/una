@@ -6,18 +6,18 @@ class CommandDialogExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
-      trailing: const Kbd.group(['⌘', 'K']),
+    return UnaButton.outline(
+      trailing: const UnaKbd.group(['⌘', 'K']),
       child: const Text('Open command palette'),
       onPressed: () {
-        showCommandDialog<String>(
+        showUnaCommandDialog<String>(
           context: context,
           placeholder: const Text('Type a command or search…'),
           groups: [
-            CommandGroup(
+            UnaCommandGroup(
               heading: 'Suggestions',
               items: [
-                CommandItem(
+                UnaCommandItem(
                   label: 'Calendar',
                   value: 'calendar',
                   leading: const PhosphorIcon(
@@ -25,7 +25,7 @@ class CommandDialogExample extends StatelessWidget {
                   ),
                   onSelected: () {},
                 ),
-                CommandItem(
+                UnaCommandItem(
                   label: 'Sign out',
                   value: 'signout',
                   keywords: const ['logout', 'exit'],

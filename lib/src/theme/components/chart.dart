@@ -5,9 +5,9 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'chart.g.theme.dart';
 
-/// {@template ChartTheme}
-/// The theme of `LineChart`, `BarChart`, `DonutChart`, `Sparkline` and
-/// `ChartLegend`: every value the charts do not take themselves.
+/// {@template UnaChartTheme}
+/// The theme of `UnaLineChart`, `UnaBarChart`, `UnaDonutChart`, `UnaSparkline`
+/// and `UnaChartLegend`: every value the charts do not take themselves.
 ///
 /// The series colours are the colour scheme's `chart1`…`chart5` unless
 /// [palette] says otherwise; the tooltip is a popover surface (glass in the
@@ -15,9 +15,9 @@ part 'chart.g.theme.dart';
 /// {@endtemplate}
 @themeGen
 @immutable
-class ChartTheme with _$ChartTheme {
-  /// {@macro ChartTheme}
-  const ChartTheme({
+class UnaChartTheme with _$UnaChartTheme {
+  /// {@macro UnaChartTheme}
+  const UnaChartTheme({
     bool canMerge = true,
     this.palette,
     this.gridColor,
@@ -178,8 +178,8 @@ class ChartTheme with _$ChartTheme {
   final Size? sparklineSize;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ChartTheme? lerp(ChartTheme? a, ChartTheme? b, double t) =>
-      _$ChartTheme.lerp(a, b, t);
+  static UnaChartTheme? lerp(UnaChartTheme? a, UnaChartTheme? b, double t) =>
+      _$UnaChartTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
   // non-const palette would never equal its own rebuild. Compare the list
@@ -187,7 +187,7 @@ class ChartTheme with _$ChartTheme {
   // copy that shares it.
   @override
   bool operator ==(Object other) =>
-      other is ChartTheme &&
+      other is UnaChartTheme &&
       listEquals(palette, other.palette) &&
       super == other.copyWith(palette: palette);
 

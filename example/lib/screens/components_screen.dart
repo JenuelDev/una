@@ -7,7 +7,7 @@ import 'package:example/docs/registry.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// The documentation browser: a [Sidebar] of every doc page next to the
+/// The documentation browser: a [UnaSidebar] of every doc page next to the
 /// selected page.
 ///
 /// It holds two of the app's destinations: the guides
@@ -73,13 +73,13 @@ class ComponentsScreenState extends State<ComponentsScreen> {
   };
 
   final _sidebarScrollController = ScrollController();
-  final _sidebarController = SidebarController();
+  final _sidebarController = UnaSidebarController();
   final _searchController = TextEditingController();
 
   /// Ticks whenever what the sidebar lists changes.
   ///
   /// On a phone the sidebar is a sheet, and the sheet's route keeps the
-  /// [Sidebar] it was opened with: a rebuild of this screen does not reach
+  /// [UnaSidebar] it was opened with: a rebuild of this screen does not reach
   /// it. So the sidebar's content listens to this instead of being rebuilt
   /// from above, and a search or a category folded open shows in the sheet
   /// as it does beside the page.
@@ -237,21 +237,21 @@ class ComponentsScreenState extends State<ComponentsScreen> {
 
   /// The sidebar's groups, as [filteredGroups] lists them.
   Widget _buildSidebarGroups(BuildContext context) {
-    final gap = Theme.of(context).sidebarTheme.contentGap ?? 8;
+    final gap = UnaTheme.of(context).sidebarTheme.contentGap ?? 8;
     final groups = filteredGroups;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (index, group) in groups.indexed) ...[
           if (index > 0) SizedBox(height: gap),
-          SidebarGroup(
+          UnaSidebarGroup(
             key: _groupKeys[group.title],
             label: Text(group.title),
             children: [
-              SidebarMenu(
+              UnaSidebarMenu(
                 children: [
                   for (final item in group.items)
-                    SidebarMenuButton(
+                    UnaSidebarMenuButton(
                       selected: item.slug == selectedSlug,
                       onPressed: () => _selectFromSidebar(item.slug),
                       child: Text(item.title),
@@ -278,18 +278,18 @@ class ComponentsScreenState extends State<ComponentsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final doc = selectedDoc;
 
-    return SidebarScaffold(
+    return UnaSidebarScaffold(
       controller: _sidebarController,
-      sidebar: Sidebar(
+      sidebar: UnaSidebar(
         scrollController: _sidebarScrollController,
         // On a phone the sheet takes most of the screen: the categories and
         // their pages need the width, and the page behind is not read
         // while the sheet is open.
         mobileWidth: math.min(MediaQuery.sizeOf(context).width * .88, 400),
-        header: TextField(
+        header: UnaTextField(
           controller: _searchController,
           placeholder: const Text('Search docs'),
           leading: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
@@ -314,11 +314,11 @@ class ComponentsScreenState extends State<ComponentsScreen> {
             ),
             child: Row(
               children: [
-                const SidebarTrigger(),
+                const UnaSidebarTrigger(),
                 const SizedBox(width: 8),
                 const SizedBox(
                   height: 16,
-                  child: Divider.vertical(margin: EdgeInsets.zero),
+                  child: UnaDivider.vertical(margin: EdgeInsets.zero),
                 ),
                 const SizedBox(width: 12),
                 // Scrolls rather than overflows: on a phone a long section
@@ -326,7 +326,7 @@ class ComponentsScreenState extends State<ComponentsScreen> {
                 Expanded(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    child: Breadcrumb(
+                    child: UnaBreadcrumb(
                       children: [
                         Text(
                           selectedGroup.title,
@@ -394,7 +394,7 @@ class _SidebarCategory extends StatelessWidget {
         MergeSemantics(
           child: Semantics(
             expanded: open,
-            child: SidebarMenuButton(
+            child: UnaSidebarMenuButton(
               leading: PhosphorIcon(category.icon),
               selected: holdsSelection && !open,
               onPressed: onToggle,
@@ -419,10 +419,10 @@ class _SidebarCategory extends StatelessWidget {
             if (!open && factor <= .001) return const SizedBox.shrink();
             return ExpandReveal(factor: factor, child: child!);
           },
-          child: SidebarMenuSub(
+          child: UnaSidebarMenuSub(
             children: [
               for (final item in category.items)
-                SidebarMenuSubButton(
+                UnaSidebarMenuSubButton(
                   selected: item.slug == selectedSlug,
                   onPressed: () => onSelect(item.slug),
                   child: Text(item.title),

@@ -59,7 +59,7 @@ class _ArrowPopover extends StatefulWidget {
 }
 
 class _ArrowPopoverState extends State<_ArrowPopover> {
-  final controller = PopoverController();
+  final controller = UnaPopoverController();
 
   @override
   void dispose() {
@@ -69,8 +69,8 @@ class _ArrowPopoverState extends State<_ArrowPopover> {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Popover(
+    final textTheme = UnaTheme.of(context).textTheme;
+    return UnaPopover(
       controller: controller,
       showArrow: true,
       anchor: widget.anchor,
@@ -89,7 +89,7 @@ class _ArrowPopoverState extends State<_ArrowPopover> {
           ],
         ),
       ),
-      child: Button.outline(
+      child: UnaButton.outline(
         onPressed: controller.toggle,
         child: Text(widget.label),
       ),

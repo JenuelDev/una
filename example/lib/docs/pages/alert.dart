@@ -23,7 +23,7 @@ final alertDoc = ComponentDoc(
       id: 'alert_variants',
       title: 'Success, warning and info',
       description:
-          '`AlertVariant.success`, `.warning` and `.info` are tinted with '
+          '`UnaAlertVariant.success`, `.warning` and `.info` are tinted with '
           'the scheme\'s `success`, `warning` and `tint` colours and bring '
           'an icon of their own; `icon` replaces it. The default and '
           'destructive alerts show an icon only when given one.',

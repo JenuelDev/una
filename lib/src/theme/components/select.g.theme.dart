@@ -9,10 +9,10 @@ part of 'select.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SelectTheme {
+mixin _$UnaSelectTheme {
   bool get canMerge => true;
 
-  static SelectTheme? lerp(SelectTheme? a, SelectTheme? b, double t) {
+  static UnaSelectTheme? lerp(UnaSelectTheme? a, UnaSelectTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$SelectTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SelectTheme(
+    return UnaSelectTheme(
       decoration: UnaDecoration.lerp(a.decoration, b.decoration, t),
       placeholderStyle: TextStyle.lerp(
         a.placeholderStyle,
@@ -59,7 +59,7 @@ mixin _$SelectTheme {
     );
   }
 
-  SelectTheme copyWith({
+  UnaSelectTheme copyWith({
     UnaDecoration? decoration,
     TextStyle? placeholderStyle,
     double? minWidth,
@@ -75,9 +75,9 @@ mixin _$SelectTheme {
     UnaDecoration? popoverDecoration,
     List<BoxShadow>? shadows,
   }) {
-    final _this = (this as SelectTheme);
+    final _this = (this as UnaSelectTheme);
 
-    return SelectTheme(
+    return UnaSelectTheme(
       decoration: decoration ?? _this.decoration,
       placeholderStyle: placeholderStyle ?? _this.placeholderStyle,
       minWidth: minWidth ?? _this.minWidth,
@@ -95,8 +95,8 @@ mixin _$SelectTheme {
     );
   }
 
-  SelectTheme merge(SelectTheme? other) {
-    final _this = (this as SelectTheme);
+  UnaSelectTheme merge(UnaSelectTheme? other) {
+    final _this = (this as UnaSelectTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -138,8 +138,8 @@ mixin _$SelectTheme {
       return false;
     }
 
-    final _this = (this as SelectTheme);
-    final _other = (other as SelectTheme);
+    final _this = (this as UnaSelectTheme);
+    final _other = (other as UnaSelectTheme);
 
     return _other.decoration == _this.decoration &&
         _other.placeholderStyle == _this.placeholderStyle &&
@@ -159,7 +159,7 @@ mixin _$SelectTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SelectTheme);
+    final _this = (this as UnaSelectTheme);
 
     return Object.hash(
       runtimeType,

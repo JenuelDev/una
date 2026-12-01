@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'avatar.g.theme.dart';
 
-/// {@template AvatarTheme}
-/// Theme for the `Avatar` widget.
+/// {@template UnaAvatarTheme}
+/// Theme for the `UnaAvatar` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class AvatarTheme with _$AvatarTheme {
-  /// {@macro AvatarTheme}
-  const AvatarTheme({
+class UnaAvatarTheme with _$UnaAvatarTheme {
+  /// {@macro UnaAvatarTheme}
+  const UnaAvatarTheme({
     bool canMerge = true,
     this.size,
     this.shape,
@@ -24,22 +24,22 @@ class AvatarTheme with _$AvatarTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Avatar.size}
+  /// {@macro UnaAvatar.size}
   final Size? size;
 
-  /// {@macro Avatar.shape}
+  /// {@macro UnaAvatar.shape}
   final ShapeBorder? shape;
 
-  /// {@macro Avatar.backgroundColor}
+  /// {@macro UnaAvatar.backgroundColor}
   final Color? backgroundColor;
 
-  /// {@macro Avatar.fit}
+  /// {@macro UnaAvatar.fit}
   final BoxFit? fit;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static AvatarTheme? lerp(
-    AvatarTheme? a,
-    AvatarTheme? b,
+  static UnaAvatarTheme? lerp(
+    UnaAvatarTheme? a,
+    UnaAvatarTheme? b,
     double t,
-  ) => _$AvatarTheme.lerp(a, b, t);
+  ) => _$UnaAvatarTheme.lerp(a, b, t);
 }

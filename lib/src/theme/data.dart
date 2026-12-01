@@ -93,45 +93,45 @@ part 'data.g.theme.dart';
 /// The complete visual configuration of a Una app: colour scheme, text
 /// theme, radius, style, spacing and every component theme.
 ///
-/// The factory resolves its inputs into a [ThemeVariant], which derives the
+/// The factory resolves its inputs into a [UnaThemeVariant], which derives the
 /// component themes. An explicit component theme passed here is merged over the
-/// variant's. Provide it to the tree with `UnaApp` or `Theme` and read it
-/// back with `Theme.of(context)`.
+/// variant's. Provide it to the tree with `UnaApp` or `UnaTheme` and read it
+/// back with `UnaTheme.of(context)`.
 @immutable
 @ThemeGen()
-class ThemeData extends BaseTheme with _$ThemeData {
+class UnaThemeData extends BaseTheme with _$UnaThemeData {
   /// Creates a theme.
   ///
   /// Every argument is optional. Null values take the variant's defaults, and
   /// the variant itself defaults to [DefaultThemeVariant], or
   /// [DefaultThemeNoSecondaryBorderVariant] when [disableSecondaryBorder]
   /// is true.
-  factory ThemeData({
+  factory UnaThemeData({
     /// The color scheme to use for the theme.
     /// Defaults to [SlateColorScheme] based on the [brightness].
-    ColorScheme? colorScheme,
+    UnaColorScheme? colorScheme,
 
     /// The overall brightness of the theme, defaults to [Brightness.light].
     Brightness? brightness,
-    ButtonTheme? primaryButtonTheme,
-    ButtonTheme? secondaryButtonTheme,
-    ButtonTheme? destructiveButtonTheme,
-    ButtonTheme? outlineButtonTheme,
-    ButtonTheme? ghostButtonTheme,
-    ButtonTheme? linkButtonTheme,
-    ButtonTheme? glassButtonTheme,
-    BadgeTheme? primaryBadgeTheme,
-    BadgeTheme? secondaryBadgeTheme,
-    BadgeTheme? destructiveBadgeTheme,
-    BadgeTheme? outlineBadgeTheme,
-    BreadcrumbTheme? breadcrumbTheme,
+    UnaButtonTheme? primaryButtonTheme,
+    UnaButtonTheme? secondaryButtonTheme,
+    UnaButtonTheme? destructiveButtonTheme,
+    UnaButtonTheme? outlineButtonTheme,
+    UnaButtonTheme? ghostButtonTheme,
+    UnaButtonTheme? linkButtonTheme,
+    UnaButtonTheme? glassButtonTheme,
+    UnaBadgeTheme? primaryBadgeTheme,
+    UnaBadgeTheme? secondaryBadgeTheme,
+    UnaBadgeTheme? destructiveBadgeTheme,
+    UnaBadgeTheme? outlineBadgeTheme,
+    UnaBreadcrumbTheme? breadcrumbTheme,
     BorderRadius? radius,
-    AvatarTheme? avatarTheme,
-    ButtonSizesTheme? buttonSizesTheme,
-    TooltipTheme? tooltipTheme,
-    PopoverTheme? popoverTheme,
+    UnaAvatarTheme? avatarTheme,
+    UnaButtonSizesTheme? buttonSizesTheme,
+    UnaTooltipTheme? tooltipTheme,
+    UnaPopoverTheme? popoverTheme,
     UnaDecoration? decoration,
-    TextTheme? textTheme,
+    UnaTextTheme? textTheme,
     double? disabledOpacity,
 
     /// Whether controls give haptic feedback on a touch platform: the tick
@@ -143,77 +143,77 @@ class ThemeData extends BaseTheme with _$ThemeData {
     /// `LiquidGlassTheme()`: Liquid Glass on iOS and macOS (natively and in
     /// a browser), una's frosted glass elsewhere.
     LiquidGlassTheme? liquidGlass,
-    SelectTheme? selectTheme,
-    SelectOptionTheme? selectOptionTheme,
-    CardTheme? cardTheme,
-    CarouselTheme? carouselTheme,
-    SwitchTheme? switchTheme,
-    CheckboxTheme? checkboxTheme,
-    TextFieldTheme? textFieldTheme,
-    TextSelectionTheme? textSelectionTheme,
-    RadioTheme? radioTheme,
-    ToastTheme? toastTheme,
+    UnaSelectTheme? selectTheme,
+    UnaSelectOptionTheme? selectOptionTheme,
+    UnaCardTheme? cardTheme,
+    UnaCarouselTheme? carouselTheme,
+    UnaSwitchTheme? switchTheme,
+    UnaCheckboxTheme? checkboxTheme,
+    UnaTextFieldTheme? textFieldTheme,
+    UnaTextSelectionTheme? textSelectionTheme,
+    UnaRadioTheme? radioTheme,
+    UnaToastTheme? toastTheme,
     Breakpoints? breakpoints,
-    AlertTheme? primaryAlertTheme,
-    AlertTheme? destructiveAlertTheme,
-    DialogTheme? primaryDialogTheme,
-    DialogTheme? alertDialogTheme,
-    SliderTheme? sliderTheme,
-    SheetTheme? sheetTheme,
-    ActionSheetTheme? actionSheetTheme,
-    ProgressBarTheme? progressBarTheme,
-    RefreshIndicatorTheme? refreshIndicatorTheme,
-    AccordionTheme? accordionTheme,
-    TableTheme? tableTheme,
-    ResizableTheme? resizableTheme,
+    UnaAlertTheme? primaryAlertTheme,
+    UnaAlertTheme? destructiveAlertTheme,
+    UnaDialogTheme? primaryDialogTheme,
+    UnaDialogTheme? alertDialogTheme,
+    UnaSliderTheme? sliderTheme,
+    UnaSheetTheme? sheetTheme,
+    UnaActionSheetTheme? actionSheetTheme,
+    UnaProgressBarTheme? progressBarTheme,
+    UnaRefreshIndicatorTheme? refreshIndicatorTheme,
+    UnaAccordionTheme? accordionTheme,
+    UnaTableTheme? tableTheme,
+    UnaResizableTheme? resizableTheme,
     bool? disableSecondaryBorder,
-    TabsTheme? tabsTheme,
-    SkeletonTheme? skeletonTheme,
-    KbdTheme? kbdTheme,
-    GlassTheme? glassTheme,
-    AppBarTheme? appBarTheme,
-    FloatingActionButtonTheme? floatingActionButtonTheme,
-    NavigationBarTheme? navigationBarTheme,
-    NavigationMenuTheme? navigationMenuTheme,
-    NavigationRailTheme? navigationRailTheme,
-    BottomNavigationBarTheme? bottomNavigationBarTheme,
-    ChipTheme? chipTheme,
-    ListSectionTheme? listSectionTheme,
-    ListTileTheme? listTileTheme,
-    ChatBubbleTheme? chatBubbleTheme,
-    ChatListTheme? chatListTheme,
-    StreamingTextTheme? streamingTextTheme,
-    SwipeActionsTheme? swipeActionsTheme,
-    IndicatorBadgeTheme? indicatorBadgeTheme,
-    IconTileTheme? iconTileTheme,
+    UnaTabsTheme? tabsTheme,
+    UnaSkeletonTheme? skeletonTheme,
+    UnaKbdTheme? kbdTheme,
+    UnaGlassTheme? glassTheme,
+    UnaAppBarTheme? appBarTheme,
+    UnaFloatingActionButtonTheme? floatingActionButtonTheme,
+    UnaNavigationBarTheme? navigationBarTheme,
+    UnaNavigationMenuTheme? navigationMenuTheme,
+    UnaNavigationRailTheme? navigationRailTheme,
+    UnaBottomNavigationBarTheme? bottomNavigationBarTheme,
+    UnaChipTheme? chipTheme,
+    UnaListSectionTheme? listSectionTheme,
+    UnaListTileTheme? listTileTheme,
+    UnaChatBubbleTheme? chatBubbleTheme,
+    UnaChatListTheme? chatListTheme,
+    UnaStreamingTextTheme? streamingTextTheme,
+    UnaSwipeActionsTheme? swipeActionsTheme,
+    UnaIndicatorBadgeTheme? indicatorBadgeTheme,
+    UnaIconTileTheme? iconTileTheme,
     PhosphorIconTheme? phosphorIconTheme,
-    TimelineTheme? timelineTheme,
-    ChartTheme? chartTheme,
-    BoardTheme? boardTheme,
+    UnaTimelineTheme? timelineTheme,
+    UnaChartTheme? chartTheme,
+    UnaBoardTheme? boardTheme,
     LayoutTheme? layoutTheme,
-    ScrollAreaTheme? scrollAreaTheme,
-    SpinnerTheme? spinnerTheme,
-    ToggleTheme? toggleTheme,
-    ToggleTheme? outlineToggleTheme,
-    EmptyTheme? emptyTheme,
-    PaginationTheme? paginationTheme,
-    CollapsibleTheme? collapsibleTheme,
-    CommandTheme? commandTheme,
-    SidebarTheme? sidebarTheme,
-    ThemeVariant? variant,
-    ContextMenuTheme? contextMenuTheme,
-    CalendarTheme? calendarTheme,
-    DatePickerTheme? datePickerTheme,
-    TimePickerTheme? timePickerTheme,
-    TimeFieldTheme? timeFieldTheme,
-    WheelPickerTheme? wheelPickerTheme,
-    OtpFieldTheme? otpFieldTheme,
-    MenubarTheme? menubarTheme,
-    DividerTheme? dividerTheme,
-    StepperTheme? stepperTheme,
-    ToasterTheme? toasterTheme,
-    TextareaTheme? textareaTheme,
-    DefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme,
+    UnaScrollAreaTheme? scrollAreaTheme,
+    UnaSpinnerTheme? spinnerTheme,
+    UnaToggleTheme? toggleTheme,
+    UnaToggleTheme? outlineToggleTheme,
+    UnaEmptyTheme? emptyTheme,
+    UnaPaginationTheme? paginationTheme,
+    UnaCollapsibleTheme? collapsibleTheme,
+    UnaCommandTheme? commandTheme,
+    UnaSidebarTheme? sidebarTheme,
+    UnaThemeVariant? variant,
+    UnaContextMenuTheme? contextMenuTheme,
+    UnaCalendarTheme? calendarTheme,
+    UnaDatePickerTheme? datePickerTheme,
+    UnaTimePickerTheme? timePickerTheme,
+    UnaTimeFieldTheme? timeFieldTheme,
+    UnaWheelPickerTheme? wheelPickerTheme,
+    UnaOtpFieldTheme? otpFieldTheme,
+    UnaMenubarTheme? menubarTheme,
+    UnaDividerTheme? dividerTheme,
+    UnaStepperTheme? stepperTheme,
+    UnaToasterTheme? toasterTheme,
+    UnaTextareaTheme? textareaTheme,
+    UnaDefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme,
 
     /// The style: the radius, focus-ring and label treatment shared by every
     /// component. Defaults to [StyleTokens.fluid].
@@ -238,7 +238,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
     /// menu surface the `dark` class — the whole opposite-brightness token
     /// set — so pass the dark counterpart of [colorScheme] here and select,
     /// context-menu and menubar surfaces derive their colours from it.
-    ColorScheme? menuColorScheme,
+    UnaColorScheme? menuColorScheme,
 
     /// Whether menu surfaces are translucent.
     ///
@@ -249,14 +249,14 @@ class ThemeData extends BaseTheme with _$ThemeData {
     /// wash. False keeps menus solid even in a glass style.
     bool? menuTranslucent,
 
-    /// How strongly menus highlight their rows; see [MenuAccent].
+    /// How strongly menus highlight their rows; see [UnaMenuAccent].
     ///
     /// Bold fills the highlighted row of a menu or a select with the menu
     /// palette's primary pair. Only menus change: [colorScheme] keeps its
     /// accent, and so does everything else that is drawn with it. Null
-    /// keeps the [variant]'s, which is [MenuAccent.subtle] unless it was
+    /// keeps the [variant]'s, which is [UnaMenuAccent.subtle] unless it was
     /// built otherwise.
-    MenuAccent? menuAccent,
+    UnaMenuAccent? menuAccent,
 
     /// The motion vocabulary every component animates with, in place of the
     /// [style]'s own (`StyleTokens.motion`). [Motion.none] switches every
@@ -267,8 +267,8 @@ class ThemeData extends BaseTheme with _$ThemeData {
     /// The colours charts draw their series in, written into the colour
     /// scheme's `chart1`…`chart5` for the theme's brightness. Null keeps
     /// the scheme's own, which for the built-in schemes is
-    /// [ChartPalette.green].
-    ChartPalette? chartPalette,
+    /// [UnaChartPalette.green].
+    UnaChartPalette? chartPalette,
   }) {
     // A motion override is a style override: the variant reads its motion
     // from the style, on both form factors.
@@ -397,7 +397,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
             spacing: spacing ?? const Spacing(),
             menuColorScheme: menuColorScheme,
             menuTranslucent: menuTranslucent,
-            menuAccent: menuAccent ?? MenuAccent.subtle,
+            menuAccent: menuAccent ?? UnaMenuAccent.subtle,
           ),
           true => DefaultThemeNoSecondaryBorderVariant(
             colorScheme: effectiveColorScheme,
@@ -408,11 +408,11 @@ class ThemeData extends BaseTheme with _$ThemeData {
             spacing: spacing ?? const Spacing(),
             menuColorScheme: menuColorScheme,
             menuTranslucent: menuTranslucent,
-            menuAccent: menuAccent ?? MenuAccent.subtle,
+            menuAccent: menuAccent ?? UnaMenuAccent.subtle,
           ),
         };
 
-    return ThemeData._internal(
+    return UnaThemeData._internal(
       inputs: _ThemeInputs(
         colorScheme: colorScheme,
         brightness: brightness,
@@ -703,7 +703,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
     );
   }
 
-  const ThemeData._internal({
+  const UnaThemeData._internal({
     required _ThemeInputs inputs,
     required super.colorScheme,
     required super.brightness,
@@ -809,120 +809,120 @@ class ThemeData extends BaseTheme with _$ThemeData {
 
   /// Creates a copy of this theme with the given inputs replaced.
   ///
-  /// This runs the [ThemeData] factory again, from the inputs this theme
+  /// This runs the [UnaThemeData] factory again, from the inputs this theme
   /// was built from with the given ones replacing them. So
   /// `copyWith(radius: ...)`, `copyWith(colorScheme: ...)`,
   /// `copyWith(style: ...)` or `copyWith(disableSecondaryBorder: true)`
   /// re-derive every component theme. Component themes passed here are merged
   /// over the derived ones, exactly as in the factory.
   @override
-  ThemeData copyWith({
-    ColorScheme? colorScheme,
+  UnaThemeData copyWith({
+    UnaColorScheme? colorScheme,
     Brightness? brightness,
-    ButtonTheme? primaryButtonTheme,
-    ButtonTheme? secondaryButtonTheme,
-    ButtonTheme? destructiveButtonTheme,
-    ButtonTheme? outlineButtonTheme,
-    ButtonTheme? ghostButtonTheme,
-    ButtonTheme? linkButtonTheme,
-    ButtonTheme? glassButtonTheme,
-    BadgeTheme? primaryBadgeTheme,
-    BadgeTheme? secondaryBadgeTheme,
-    BadgeTheme? destructiveBadgeTheme,
-    BadgeTheme? outlineBadgeTheme,
-    BreadcrumbTheme? breadcrumbTheme,
+    UnaButtonTheme? primaryButtonTheme,
+    UnaButtonTheme? secondaryButtonTheme,
+    UnaButtonTheme? destructiveButtonTheme,
+    UnaButtonTheme? outlineButtonTheme,
+    UnaButtonTheme? ghostButtonTheme,
+    UnaButtonTheme? linkButtonTheme,
+    UnaButtonTheme? glassButtonTheme,
+    UnaBadgeTheme? primaryBadgeTheme,
+    UnaBadgeTheme? secondaryBadgeTheme,
+    UnaBadgeTheme? destructiveBadgeTheme,
+    UnaBadgeTheme? outlineBadgeTheme,
+    UnaBreadcrumbTheme? breadcrumbTheme,
     BorderRadius? radius,
-    AvatarTheme? avatarTheme,
-    ButtonSizesTheme? buttonSizesTheme,
-    TooltipTheme? tooltipTheme,
-    PopoverTheme? popoverTheme,
+    UnaAvatarTheme? avatarTheme,
+    UnaButtonSizesTheme? buttonSizesTheme,
+    UnaTooltipTheme? tooltipTheme,
+    UnaPopoverTheme? popoverTheme,
     UnaDecoration? decoration,
-    TextTheme? textTheme,
+    UnaTextTheme? textTheme,
     double? disabledOpacity,
     bool? haptics,
     LiquidGlassTheme? liquidGlass,
-    SelectTheme? selectTheme,
-    SelectOptionTheme? selectOptionTheme,
-    CardTheme? cardTheme,
-    CarouselTheme? carouselTheme,
-    SwitchTheme? switchTheme,
-    CheckboxTheme? checkboxTheme,
-    TextFieldTheme? textFieldTheme,
-    TextSelectionTheme? textSelectionTheme,
-    RadioTheme? radioTheme,
-    ToastTheme? toastTheme,
+    UnaSelectTheme? selectTheme,
+    UnaSelectOptionTheme? selectOptionTheme,
+    UnaCardTheme? cardTheme,
+    UnaCarouselTheme? carouselTheme,
+    UnaSwitchTheme? switchTheme,
+    UnaCheckboxTheme? checkboxTheme,
+    UnaTextFieldTheme? textFieldTheme,
+    UnaTextSelectionTheme? textSelectionTheme,
+    UnaRadioTheme? radioTheme,
+    UnaToastTheme? toastTheme,
     Breakpoints? breakpoints,
-    AlertTheme? primaryAlertTheme,
-    AlertTheme? destructiveAlertTheme,
-    DialogTheme? primaryDialogTheme,
-    DialogTheme? alertDialogTheme,
-    SliderTheme? sliderTheme,
-    SheetTheme? sheetTheme,
-    ActionSheetTheme? actionSheetTheme,
-    ProgressBarTheme? progressBarTheme,
-    RefreshIndicatorTheme? refreshIndicatorTheme,
-    AccordionTheme? accordionTheme,
-    TableTheme? tableTheme,
-    ResizableTheme? resizableTheme,
+    UnaAlertTheme? primaryAlertTheme,
+    UnaAlertTheme? destructiveAlertTheme,
+    UnaDialogTheme? primaryDialogTheme,
+    UnaDialogTheme? alertDialogTheme,
+    UnaSliderTheme? sliderTheme,
+    UnaSheetTheme? sheetTheme,
+    UnaActionSheetTheme? actionSheetTheme,
+    UnaProgressBarTheme? progressBarTheme,
+    UnaRefreshIndicatorTheme? refreshIndicatorTheme,
+    UnaAccordionTheme? accordionTheme,
+    UnaTableTheme? tableTheme,
+    UnaResizableTheme? resizableTheme,
     bool? disableSecondaryBorder,
-    TabsTheme? tabsTheme,
-    SkeletonTheme? skeletonTheme,
-    KbdTheme? kbdTheme,
-    GlassTheme? glassTheme,
-    AppBarTheme? appBarTheme,
-    FloatingActionButtonTheme? floatingActionButtonTheme,
-    NavigationBarTheme? navigationBarTheme,
-    NavigationMenuTheme? navigationMenuTheme,
-    NavigationRailTheme? navigationRailTheme,
-    BottomNavigationBarTheme? bottomNavigationBarTheme,
-    ChipTheme? chipTheme,
-    ListSectionTheme? listSectionTheme,
-    ListTileTheme? listTileTheme,
-    ChatBubbleTheme? chatBubbleTheme,
-    ChatListTheme? chatListTheme,
-    StreamingTextTheme? streamingTextTheme,
-    SwipeActionsTheme? swipeActionsTheme,
-    IndicatorBadgeTheme? indicatorBadgeTheme,
-    IconTileTheme? iconTileTheme,
+    UnaTabsTheme? tabsTheme,
+    UnaSkeletonTheme? skeletonTheme,
+    UnaKbdTheme? kbdTheme,
+    UnaGlassTheme? glassTheme,
+    UnaAppBarTheme? appBarTheme,
+    UnaFloatingActionButtonTheme? floatingActionButtonTheme,
+    UnaNavigationBarTheme? navigationBarTheme,
+    UnaNavigationMenuTheme? navigationMenuTheme,
+    UnaNavigationRailTheme? navigationRailTheme,
+    UnaBottomNavigationBarTheme? bottomNavigationBarTheme,
+    UnaChipTheme? chipTheme,
+    UnaListSectionTheme? listSectionTheme,
+    UnaListTileTheme? listTileTheme,
+    UnaChatBubbleTheme? chatBubbleTheme,
+    UnaChatListTheme? chatListTheme,
+    UnaStreamingTextTheme? streamingTextTheme,
+    UnaSwipeActionsTheme? swipeActionsTheme,
+    UnaIndicatorBadgeTheme? indicatorBadgeTheme,
+    UnaIconTileTheme? iconTileTheme,
     PhosphorIconTheme? phosphorIconTheme,
-    TimelineTheme? timelineTheme,
-    ChartTheme? chartTheme,
-    BoardTheme? boardTheme,
+    UnaTimelineTheme? timelineTheme,
+    UnaChartTheme? chartTheme,
+    UnaBoardTheme? boardTheme,
     LayoutTheme? layoutTheme,
-    ScrollAreaTheme? scrollAreaTheme,
-    SpinnerTheme? spinnerTheme,
-    ToggleTheme? toggleTheme,
-    ToggleTheme? outlineToggleTheme,
-    EmptyTheme? emptyTheme,
-    PaginationTheme? paginationTheme,
-    CollapsibleTheme? collapsibleTheme,
-    CommandTheme? commandTheme,
-    SidebarTheme? sidebarTheme,
-    ThemeVariant? variant,
-    ContextMenuTheme? contextMenuTheme,
-    CalendarTheme? calendarTheme,
-    DatePickerTheme? datePickerTheme,
-    TimePickerTheme? timePickerTheme,
-    TimeFieldTheme? timeFieldTheme,
-    WheelPickerTheme? wheelPickerTheme,
-    OtpFieldTheme? otpFieldTheme,
-    MenubarTheme? menubarTheme,
-    DividerTheme? dividerTheme,
-    StepperTheme? stepperTheme,
-    ToasterTheme? toasterTheme,
-    TextareaTheme? textareaTheme,
-    DefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme,
+    UnaScrollAreaTheme? scrollAreaTheme,
+    UnaSpinnerTheme? spinnerTheme,
+    UnaToggleTheme? toggleTheme,
+    UnaToggleTheme? outlineToggleTheme,
+    UnaEmptyTheme? emptyTheme,
+    UnaPaginationTheme? paginationTheme,
+    UnaCollapsibleTheme? collapsibleTheme,
+    UnaCommandTheme? commandTheme,
+    UnaSidebarTheme? sidebarTheme,
+    UnaThemeVariant? variant,
+    UnaContextMenuTheme? contextMenuTheme,
+    UnaCalendarTheme? calendarTheme,
+    UnaDatePickerTheme? datePickerTheme,
+    UnaTimePickerTheme? timePickerTheme,
+    UnaTimeFieldTheme? timeFieldTheme,
+    UnaWheelPickerTheme? wheelPickerTheme,
+    UnaOtpFieldTheme? otpFieldTheme,
+    UnaMenubarTheme? menubarTheme,
+    UnaDividerTheme? dividerTheme,
+    UnaStepperTheme? stepperTheme,
+    UnaToasterTheme? toasterTheme,
+    UnaTextareaTheme? textareaTheme,
+    UnaDefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme,
     StyleTokens? style,
     FormFactor? formFactor,
     Spacing? spacing,
-    ColorScheme? menuColorScheme,
+    UnaColorScheme? menuColorScheme,
     bool? menuTranslucent,
-    MenuAccent? menuAccent,
+    UnaMenuAccent? menuAccent,
     Motion? motion,
-    ChartPalette? chartPalette,
+    UnaChartPalette? chartPalette,
   }) {
     final i = _inputs;
-    return ThemeData(
+    return UnaThemeData(
       colorScheme: colorScheme ?? i.colorScheme,
       brightness: brightness ?? i.brightness,
       primaryButtonTheme: primaryButtonTheme ?? i.primaryButtonTheme,
@@ -1057,7 +1057,7 @@ class ThemeData extends BaseTheme with _$ThemeData {
   StyleTokens get style => variant.style;
 
   /// The style this theme was created with, before [formFactor] picked a set
-  /// of metrics from it. `ThemeData(style: other.baseStyle)` reproduces
+  /// of metrics from it. `UnaThemeData(style: other.baseStyle)` reproduces
   /// `other`'s style on either form factor; `other.style` would bake a
   /// phone's metrics in as the desktop ones.
   StyleTokens get baseStyle => variant.baseStyle;
@@ -1065,13 +1065,13 @@ class ThemeData extends BaseTheme with _$ThemeData {
   /// A button decoration with [radius] corners whose focus ring follows the
   /// same curve.
   ///
-  /// Pass it to a `Button` or `IconButton` to reshape one — a pill "Follow",
-  /// a square icon button — without the ring staying behind as a rounded
-  /// rectangle:
+  /// Pass it to a `UnaButton` or `UnaIconButton` to reshape one — a pill
+  /// "Follow", a square icon button — without the ring staying behind as a
+  /// rounded rectangle:
   ///
   /// ```dart
-  /// Button.outline(
-  ///   style: ButtonTheme(
+  /// UnaButton.outline(
+  ///   style: UnaButtonTheme(
   ///     decoration: theme.buttonDecoration(radius: theme.radii.full),
   ///   ),
   ///   onPressed: _follow,
@@ -1104,12 +1104,12 @@ class ThemeData extends BaseTheme with _$ThemeData {
   /// Returns this theme when it already is, and otherwise rebuilds every
   /// component theme from the style's other set of metrics. The result is
   /// cached, so `UnaApp` can call this on every build.
-  ThemeData withFormFactor(FormFactor formFactor) {
+  UnaThemeData withFormFactor(FormFactor formFactor) {
     if (formFactor == this.formFactor) return this;
     return _formFactorCache[this] ??= copyWith(formFactor: formFactor);
   }
 
-  static final _formFactorCache = Expando<ThemeData>();
+  static final _formFactorCache = Expando<UnaThemeData>();
 
   /// The spacing scale every padding and gap is a multiple of.
   ///
@@ -1119,11 +1119,11 @@ class ThemeData extends BaseTheme with _$ThemeData {
   Spacing get spacing => variant.spacing;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ThemeData? lerp(
-    ThemeData? a,
-    ThemeData? b,
+  static UnaThemeData? lerp(
+    UnaThemeData? a,
+    UnaThemeData? b,
     double t,
-  ) => _$ThemeData.lerp(a, b, t);
+  ) => _$UnaThemeData.lerp(a, b, t);
 }
 
 /// Whether [color] reads as a light or a dark background, by the same rule
@@ -1135,7 +1135,7 @@ Brightness _brightnessOf(Color color) {
       : Brightness.dark;
 }
 
-/// The arguments a [ThemeData] was created with.
+/// The arguments a [UnaThemeData] was created with.
 @immutable
 final class _ThemeInputs {
   const _ThemeInputs({
@@ -1244,115 +1244,115 @@ final class _ThemeInputs {
     this.chartPalette,
   });
 
-  final ColorScheme? colorScheme;
+  final UnaColorScheme? colorScheme;
   final Brightness? brightness;
-  final ButtonTheme? primaryButtonTheme;
-  final ButtonTheme? secondaryButtonTheme;
-  final ButtonTheme? destructiveButtonTheme;
-  final ButtonTheme? outlineButtonTheme;
-  final ButtonTheme? ghostButtonTheme;
-  final ButtonTheme? linkButtonTheme;
-  final ButtonTheme? glassButtonTheme;
-  final BadgeTheme? primaryBadgeTheme;
-  final BadgeTheme? secondaryBadgeTheme;
-  final BadgeTheme? destructiveBadgeTheme;
-  final BadgeTheme? outlineBadgeTheme;
-  final BreadcrumbTheme? breadcrumbTheme;
+  final UnaButtonTheme? primaryButtonTheme;
+  final UnaButtonTheme? secondaryButtonTheme;
+  final UnaButtonTheme? destructiveButtonTheme;
+  final UnaButtonTheme? outlineButtonTheme;
+  final UnaButtonTheme? ghostButtonTheme;
+  final UnaButtonTheme? linkButtonTheme;
+  final UnaButtonTheme? glassButtonTheme;
+  final UnaBadgeTheme? primaryBadgeTheme;
+  final UnaBadgeTheme? secondaryBadgeTheme;
+  final UnaBadgeTheme? destructiveBadgeTheme;
+  final UnaBadgeTheme? outlineBadgeTheme;
+  final UnaBreadcrumbTheme? breadcrumbTheme;
   final BorderRadius? radius;
-  final AvatarTheme? avatarTheme;
-  final ButtonSizesTheme? buttonSizesTheme;
-  final TooltipTheme? tooltipTheme;
-  final PopoverTheme? popoverTheme;
+  final UnaAvatarTheme? avatarTheme;
+  final UnaButtonSizesTheme? buttonSizesTheme;
+  final UnaTooltipTheme? tooltipTheme;
+  final UnaPopoverTheme? popoverTheme;
   final UnaDecoration? decoration;
-  final TextTheme? textTheme;
+  final UnaTextTheme? textTheme;
   final double? disabledOpacity;
   final bool? haptics;
   final LiquidGlassTheme? liquidGlass;
-  final SelectTheme? selectTheme;
-  final SelectOptionTheme? selectOptionTheme;
-  final CardTheme? cardTheme;
-  final CarouselTheme? carouselTheme;
-  final SwitchTheme? switchTheme;
-  final CheckboxTheme? checkboxTheme;
-  final TextFieldTheme? textFieldTheme;
-  final TextSelectionTheme? textSelectionTheme;
-  final RadioTheme? radioTheme;
-  final ToastTheme? toastTheme;
+  final UnaSelectTheme? selectTheme;
+  final UnaSelectOptionTheme? selectOptionTheme;
+  final UnaCardTheme? cardTheme;
+  final UnaCarouselTheme? carouselTheme;
+  final UnaSwitchTheme? switchTheme;
+  final UnaCheckboxTheme? checkboxTheme;
+  final UnaTextFieldTheme? textFieldTheme;
+  final UnaTextSelectionTheme? textSelectionTheme;
+  final UnaRadioTheme? radioTheme;
+  final UnaToastTheme? toastTheme;
   final Breakpoints? breakpoints;
-  final AlertTheme? primaryAlertTheme;
-  final AlertTheme? destructiveAlertTheme;
-  final DialogTheme? primaryDialogTheme;
-  final DialogTheme? alertDialogTheme;
-  final SliderTheme? sliderTheme;
-  final SheetTheme? sheetTheme;
-  final ActionSheetTheme? actionSheetTheme;
-  final ProgressBarTheme? progressBarTheme;
-  final RefreshIndicatorTheme? refreshIndicatorTheme;
-  final AccordionTheme? accordionTheme;
-  final TableTheme? tableTheme;
-  final ResizableTheme? resizableTheme;
+  final UnaAlertTheme? primaryAlertTheme;
+  final UnaAlertTheme? destructiveAlertTheme;
+  final UnaDialogTheme? primaryDialogTheme;
+  final UnaDialogTheme? alertDialogTheme;
+  final UnaSliderTheme? sliderTheme;
+  final UnaSheetTheme? sheetTheme;
+  final UnaActionSheetTheme? actionSheetTheme;
+  final UnaProgressBarTheme? progressBarTheme;
+  final UnaRefreshIndicatorTheme? refreshIndicatorTheme;
+  final UnaAccordionTheme? accordionTheme;
+  final UnaTableTheme? tableTheme;
+  final UnaResizableTheme? resizableTheme;
   final bool? disableSecondaryBorder;
-  final TabsTheme? tabsTheme;
-  final SkeletonTheme? skeletonTheme;
-  final KbdTheme? kbdTheme;
-  final GlassTheme? glassTheme;
-  final AppBarTheme? appBarTheme;
-  final FloatingActionButtonTheme? floatingActionButtonTheme;
-  final NavigationBarTheme? navigationBarTheme;
-  final NavigationMenuTheme? navigationMenuTheme;
-  final NavigationRailTheme? navigationRailTheme;
-  final BottomNavigationBarTheme? bottomNavigationBarTheme;
-  final ChipTheme? chipTheme;
-  final ListSectionTheme? listSectionTheme;
-  final ListTileTheme? listTileTheme;
-  final ChatBubbleTheme? chatBubbleTheme;
-  final ChatListTheme? chatListTheme;
-  final StreamingTextTheme? streamingTextTheme;
-  final SwipeActionsTheme? swipeActionsTheme;
-  final IndicatorBadgeTheme? indicatorBadgeTheme;
-  final IconTileTheme? iconTileTheme;
+  final UnaTabsTheme? tabsTheme;
+  final UnaSkeletonTheme? skeletonTheme;
+  final UnaKbdTheme? kbdTheme;
+  final UnaGlassTheme? glassTheme;
+  final UnaAppBarTheme? appBarTheme;
+  final UnaFloatingActionButtonTheme? floatingActionButtonTheme;
+  final UnaNavigationBarTheme? navigationBarTheme;
+  final UnaNavigationMenuTheme? navigationMenuTheme;
+  final UnaNavigationRailTheme? navigationRailTheme;
+  final UnaBottomNavigationBarTheme? bottomNavigationBarTheme;
+  final UnaChipTheme? chipTheme;
+  final UnaListSectionTheme? listSectionTheme;
+  final UnaListTileTheme? listTileTheme;
+  final UnaChatBubbleTheme? chatBubbleTheme;
+  final UnaChatListTheme? chatListTheme;
+  final UnaStreamingTextTheme? streamingTextTheme;
+  final UnaSwipeActionsTheme? swipeActionsTheme;
+  final UnaIndicatorBadgeTheme? indicatorBadgeTheme;
+  final UnaIconTileTheme? iconTileTheme;
   final PhosphorIconTheme? phosphorIconTheme;
-  final TimelineTheme? timelineTheme;
-  final ChartTheme? chartTheme;
-  final BoardTheme? boardTheme;
+  final UnaTimelineTheme? timelineTheme;
+  final UnaChartTheme? chartTheme;
+  final UnaBoardTheme? boardTheme;
   final LayoutTheme? layoutTheme;
-  final ScrollAreaTheme? scrollAreaTheme;
-  final SpinnerTheme? spinnerTheme;
-  final ToggleTheme? toggleTheme;
-  final ToggleTheme? outlineToggleTheme;
-  final EmptyTheme? emptyTheme;
-  final PaginationTheme? paginationTheme;
-  final CollapsibleTheme? collapsibleTheme;
-  final CommandTheme? commandTheme;
-  final SidebarTheme? sidebarTheme;
-  final ThemeVariant? variant;
-  final ContextMenuTheme? contextMenuTheme;
-  final CalendarTheme? calendarTheme;
-  final DatePickerTheme? datePickerTheme;
-  final TimePickerTheme? timePickerTheme;
-  final TimeFieldTheme? timeFieldTheme;
-  final WheelPickerTheme? wheelPickerTheme;
-  final OtpFieldTheme? otpFieldTheme;
-  final MenubarTheme? menubarTheme;
-  final DividerTheme? dividerTheme;
-  final StepperTheme? stepperTheme;
-  final ToasterTheme? toasterTheme;
-  final TextareaTheme? textareaTheme;
-  final DefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme;
+  final UnaScrollAreaTheme? scrollAreaTheme;
+  final UnaSpinnerTheme? spinnerTheme;
+  final UnaToggleTheme? toggleTheme;
+  final UnaToggleTheme? outlineToggleTheme;
+  final UnaEmptyTheme? emptyTheme;
+  final UnaPaginationTheme? paginationTheme;
+  final UnaCollapsibleTheme? collapsibleTheme;
+  final UnaCommandTheme? commandTheme;
+  final UnaSidebarTheme? sidebarTheme;
+  final UnaThemeVariant? variant;
+  final UnaContextMenuTheme? contextMenuTheme;
+  final UnaCalendarTheme? calendarTheme;
+  final UnaDatePickerTheme? datePickerTheme;
+  final UnaTimePickerTheme? timePickerTheme;
+  final UnaTimeFieldTheme? timeFieldTheme;
+  final UnaWheelPickerTheme? wheelPickerTheme;
+  final UnaOtpFieldTheme? otpFieldTheme;
+  final UnaMenubarTheme? menubarTheme;
+  final UnaDividerTheme? dividerTheme;
+  final UnaStepperTheme? stepperTheme;
+  final UnaToasterTheme? toasterTheme;
+  final UnaTextareaTheme? textareaTheme;
+  final UnaDefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme;
   final StyleTokens? style;
   final FormFactor? formFactor;
   final Spacing? spacing;
-  final ColorScheme? menuColorScheme;
+  final UnaColorScheme? menuColorScheme;
   final bool? menuTranslucent;
-  final MenuAccent? menuAccent;
+  final UnaMenuAccent? menuAccent;
   final Motion? motion;
-  final ChartPalette? chartPalette;
+  final UnaChartPalette? chartPalette;
 }
 
 /// [scheme] with its chart tokens taken from [palette] for [brightness].
-ColorScheme _withChartPalette(
-  ColorScheme scheme,
-  ChartPalette palette,
+UnaColorScheme _withChartPalette(
+  UnaColorScheme scheme,
+  UnaChartPalette palette,
   Brightness brightness,
 ) {
   final c = palette.tokensFor(brightness);

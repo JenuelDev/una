@@ -8,13 +8,13 @@ class SurfaceBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Wrap(
       spacing: 24,
       runSpacing: 24,
       alignment: WrapAlignment.center,
       children: [
-        Surface(
+        UnaSurface(
           child: SizedBox(
             width: 200,
             child: Text(
@@ -24,8 +24,8 @@ class SurfaceBasicExample extends StatelessWidget {
             ),
           ),
         ),
-        Surface(
-          kind: SurfaceKind.menu,
+        UnaSurface(
+          kind: UnaSurfaceKind.menu,
           child: SizedBox(
             width: 160,
             child: Column(

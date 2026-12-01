@@ -1,8 +1,8 @@
 # Icon Tile
 
-An `IconTile` is an icon on a soft, rounded square, the marker beside a statistic, a file type or a setting. A `StatTile` puts one on a card next to a headline number and its label.
+A `UnaIconTile` is an icon on a soft, rounded square, the marker beside a statistic, a file type or a setting. A `UnaStatTile` puts one on a card next to a headline number and its label.
 
-## IconTile
+## UnaIconTile
 
 The accent fill and tint colour are what make a tile read as part of the brand rather than as a control.
 
@@ -17,7 +17,7 @@ class IconTileBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     return Wrap(
       spacing: 16,
@@ -25,23 +25,25 @@ class IconTileBasicExample extends StatelessWidget {
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        const IconTile(icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple)),
-        const IconTile(
+        const UnaIconTile(
+          icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple),
+        ),
+        const UnaIconTile(
           size: 32,
           iconSize: 18,
           icon: PhosphorIcon(PhosphorIconsRegular.fileText),
         ),
-        const IconTile(
+        const UnaIconTile(
           size: 56,
           iconSize: 28,
           icon: PhosphorIcon(PhosphorIconsRegular.chartLineUp),
         ),
-        IconTile(
+        UnaIconTile(
           backgroundColor: scheme.successMuted,
           foregroundColor: scheme.success,
           icon: const PhosphorIcon(PhosphorIconsRegular.checkCircle),
         ),
-        IconTile(
+        UnaIconTile(
           backgroundColor: scheme.muted,
           foregroundColor: scheme.mutedForeground,
           borderRadius: theme.radii.full,
@@ -53,7 +55,7 @@ class IconTileBasicExample extends StatelessWidget {
 }
 ```
 
-## StatTile
+## UnaStatTile
 
 Wrap each tile in an `Expanded` for a summary strip. `trailing` holds a trend or a chevron, and `onTap` makes the tile focusable.
 
@@ -61,32 +63,32 @@ Wrap each tile in an `Expanded` for a summary strip. `trailing` holds a trend or
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// A summary strip of `StatTile`s: side by side where there is room, stacked
+/// A summary strip of `UnaStatTile`s: side by side where there is room, stacked
 /// where there is not. One has a trailing trend and one is tappable.
 class IconTileStatsExample extends StatelessWidget {
   const IconTileStatsExample({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
 
     final tiles = [
-      const StatTile(
+      const UnaStatTile(
         icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple),
         value: Text('6'),
         label: Text('Saved jobs'),
       ),
-      StatTile(
+      UnaStatTile(
         icon: const PhosphorIcon(PhosphorIconsRegular.eye),
         value: const Text('248'),
         label: const Text('Profile views'),
-        trailing: Badge.secondary(
+        trailing: UnaBadge.secondary(
           backgroundColor: scheme.successMuted,
           foregroundColor: scheme.success,
           child: const Text('+12%'),
         ),
       ),
-      StatTile(
+      UnaStatTile(
         icon: const PhosphorIcon(PhosphorIconsRegular.paperPlaneTilt),
         value: const Text('3'),
         label: const Text('Applications'),

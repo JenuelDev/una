@@ -6,22 +6,22 @@ class EmptyBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      style: CardTheme(
+    return UnaCard(
+      style: UnaCardTheme(
         width: 400,
         height: 320,
         columnMainAxisSize: MainAxisSize.max,
       ),
-      child: Empty(
+      child: UnaEmpty(
         icon: const PhosphorIcon(PhosphorIconsRegular.tray),
         title: const Text('No messages'),
         description: const Text('Messages you receive will show up here.'),
         actions: [
-          Button.outline(
+          UnaButton.outline(
             onPressed: () {},
             child: const Text('Refresh'),
           ),
-          Button(
+          UnaButton(
             onPressed: () {},
             child: const Text('Compose'),
           ),

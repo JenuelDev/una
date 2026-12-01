@@ -3,14 +3,14 @@ import 'package:flutter/widgets.dart';
 
 /// Turns a chart's value into the text a tooltip, an axis or assistive
 /// technology shows for it: a currency, a unit, a percentage.
-typedef ChartValueFormatter = String Function(double value);
+typedef UnaChartValueFormatter = String Function(double value);
 
 /// Something a chart draws in one colour and names in its tooltip and
-/// legend: a [ChartSeries] of a line or bar chart, or a [ChartSegment] of a
-/// donut.
+/// legend: a [UnaChartSeries] of a line or bar chart, or a [UnaChartSegment] of
+/// a donut.
 @immutable
-sealed class ChartEntry {
-  const ChartEntry({required this.label, this.color});
+sealed class UnaChartEntry {
+  const UnaChartEntry({required this.label, this.color});
 
   /// What the entry is, as the tooltip, the legend and assistive technology
   /// name it.
@@ -22,24 +22,31 @@ sealed class ChartEntry {
   final Color? color;
 }
 
-/// One series of a `LineChart` or `BarChart`: a value per category.
+/// One series of a `UnaLineChart` or `UnaBarChart`: a value per category.
 ///
 /// ```dart
-/// const ChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214])
+/// const UnaChartSeries(
+///   label: 'Desktop',
+///   values: [186, 305, 237, 73, 209, 214],
+/// )
 /// ```
 ///
 /// [values] has a value per x position of its chart, in order: per label,
 /// or per `xValues` entry of a line chart.
-class ChartSeries extends ChartEntry {
+class UnaChartSeries extends UnaChartEntry {
   /// Creates a series named [label] with a value per category.
-  const ChartSeries({required super.label, required this.values, super.color});
+  const UnaChartSeries({
+    required super.label,
+    required this.values,
+    super.color,
+  });
 
   /// The values, one per x position, in order. Every value is finite.
   final List<double> values;
 
   @override
   bool operator ==(Object other) =>
-      other is ChartSeries &&
+      other is UnaChartSeries &&
       other.label == label &&
       other.color == color &&
       listEquals(other.values, values);
@@ -48,18 +55,21 @@ class ChartSeries extends ChartEntry {
   int get hashCode => Object.hash(label, color, Object.hashAll(values));
 
   @override
-  String toString() => 'ChartSeries($label, $values)';
+  String toString() => 'UnaChartSeries($label, $values)';
 }
 
-/// One segment of a `DonutChart`: a part of the whole.
+/// One segment of a `UnaDonutChart`: a part of the whole.
 ///
 /// ```dart
-/// const ChartSegment(label: 'Chrome', value: 275)
+/// const UnaChartSegment(label: 'Chrome', value: 275)
 /// ```
-class ChartSegment extends ChartEntry {
+class UnaChartSegment extends UnaChartEntry {
   /// Creates a segment named [label] worth [value].
-  const ChartSegment({required super.label, required this.value, super.color})
-    : assert(value >= 0, 'A segment is not worth less than nothing');
+  const UnaChartSegment({
+    required super.label,
+    required this.value,
+    super.color,
+  }) : assert(value >= 0, 'A segment is not worth less than nothing');
 
   /// What the segment is worth. The donut gives each segment its share of
   /// the sum of all of them.
@@ -67,7 +77,7 @@ class ChartSegment extends ChartEntry {
 
   @override
   bool operator ==(Object other) =>
-      other is ChartSegment &&
+      other is UnaChartSegment &&
       other.label == label &&
       other.color == color &&
       other.value == value;
@@ -76,11 +86,11 @@ class ChartSegment extends ChartEntry {
   int get hashCode => Object.hash(label, color, value);
 
   @override
-  String toString() => 'ChartSegment($label, $value)';
+  String toString() => 'UnaChartSegment($label, $value)';
 }
 
-/// How a `LineChart` or `Sparkline` joins its points.
-enum LineInterpolation {
+/// How a `UnaLineChart` or `UnaSparkline` joins its points.
+enum UnaLineInterpolation {
   /// A smooth curve through every point that never overshoots it: between
   /// two points it stays between their values (a monotone cubic).
   monotone,

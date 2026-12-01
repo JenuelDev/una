@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Card, CardTheme, Theme, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -12,7 +12,7 @@ import '../../decoration_finders.dart';
 
 void main() {
   // Helper method to create a test widget wrapped in UnaApp and Scaffold
-  Widget createTestWidget(Widget child, {ThemeData? theme}) {
+  Widget createTestWidget(Widget child, {UnaThemeData? theme}) {
     return UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
       theme: theme,
@@ -26,7 +26,7 @@ void main() {
     testWidgets('renders basic content correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
+          const UnaCard(
             title: Text('Card Title'),
             description: Text('Card Description'),
             footer: Text('Card Footer'),
@@ -55,7 +55,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
+          const UnaCard(
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
             child: Text('Main Content'),
@@ -87,8 +87,8 @@ void main() {
       const customPadding = EdgeInsets.all(40);
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
-            style: CardTheme(padding: customPadding),
+          const UnaCard(
+            style: UnaCardTheme(padding: customPadding),
             child: Text('Padded Card'),
           ),
         ),
@@ -108,8 +108,8 @@ void main() {
       const customRadius = BorderRadius.all(Radius.circular(12));
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
-            style: CardTheme(
+          const UnaCard(
+            style: UnaCardTheme(
               backgroundColor: customBackgroundColor,
               borderRadius: customRadius,
             ),
@@ -134,8 +134,8 @@ void main() {
       const customHeight = 200.0;
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
-            style: CardTheme(
+          const UnaCard(
+            style: UnaCardTheme(
               width: customWidth,
               height: customHeight,
             ),
@@ -155,10 +155,10 @@ void main() {
     testWidgets('handles row alignment correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
+          const UnaCard(
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
-            style: CardTheme(
+            style: UnaCardTheme(
               rowMainAxisAlignment: MainAxisAlignment.center,
               rowCrossAxisAlignment: CrossAxisAlignment.center,
             ),
@@ -180,10 +180,10 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
+          const UnaCard(
             title: Text('Title'),
             description: Text('Description'),
-            style: CardTheme(
+            style: UnaCardTheme(
               columnMainAxisAlignment: MainAxisAlignment.center,
               columnCrossAxisAlignment: CrossAxisAlignment.center,
             ),
@@ -206,7 +206,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
+          const UnaCard(
             child: Text('Minimal Card'),
           ),
         ),
@@ -222,7 +222,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
+          const UnaCard(
             child: Text('Default Styled Card'),
           ),
         ),
@@ -235,7 +235,7 @@ void main() {
       final decoration = boxDecorationOf(container.decoration);
       // The default style is una: 20 of padding around a card colour
       // washed to 88%, which is what lets the backdrop blur show through.
-      final theme = Theme.of(tester.element(containerFinder));
+      final theme = UnaTheme.of(tester.element(containerFinder));
       expect(container.padding, const EdgeInsets.all(20));
       expect(
         decoration?.color,
@@ -244,7 +244,7 @@ void main() {
       expect(decoration?.color, theme.cardTheme.backgroundColor);
       expect(
         decoration?.borderRadius,
-        Theme.of(tester.element(containerFinder)).cardTheme.borderRadius,
+        UnaTheme.of(tester.element(containerFinder)).cardTheme.borderRadius,
       );
       expect(decoration?.border, isNotNull);
     });
@@ -254,8 +254,8 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Card(child: Text('Nova card')),
-          theme: ThemeData(style: StyleTokens.crisp),
+          const UnaCard(child: Text('Nova card')),
+          theme: UnaThemeData(style: StyleTokens.crisp),
         ),
       );
 
@@ -265,14 +265,14 @@ void main() {
       expect(container.padding, const EdgeInsets.all(16));
       expect(
         decoration?.color,
-        Theme.of(tester.element(containerFinder)).colorScheme.card,
+        UnaTheme.of(tester.element(containerFinder)).colorScheme.card,
       );
     });
 
     testWidgets('Card matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Card(
+          const UnaCard(
             title: Text('title'),
             description: Text('description'),
             footer: Text('footer'),
@@ -284,7 +284,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Card),
+        find.byType(UnaCard),
         matchesGoldenFile('goldens/card.png'),
       );
     });

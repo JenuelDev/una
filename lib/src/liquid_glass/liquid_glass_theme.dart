@@ -25,13 +25,13 @@ enum LiquidGlassMode {
 /// `liquid_glass_widgets` options it passes on.
 ///
 /// ```dart
-/// ThemeData(
+/// UnaThemeData(
 ///   liquidGlass: const LiquidGlassTheme(mode: LiquidGlassMode.always),
 /// )
 /// ```
 ///
 /// [mode] decides for the whole theme; a component theme's own
-/// `liquidGlass` (`AppBarTheme(liquidGlass: LiquidGlassMode.never)`) decides
+/// `liquidGlass` (`UnaAppBarTheme(liquidGlass: LiquidGlassMode.never)`) decides
 /// for that component. Liquid Glass is never used when the system asks for
 /// more contrast (see [respectSystemAccessibility]) or when its shaders
 /// failed to load; una's frosted glass stands in.

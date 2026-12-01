@@ -30,8 +30,8 @@ Future<void> _pump(WidgetTester tester, Widget example) async {
   addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(
     UnaApp(
-      theme: ThemeData(textTheme: TextTheme(family: _font)),
-      home: Scaffold(body: Center(child: example)),
+      theme: UnaThemeData(textTheme: UnaTextTheme(family: _font)),
+      home: UnaScaffold(body: Center(child: example)),
     ),
   );
   await tester.pumpAndSettle();
@@ -49,24 +49,24 @@ void main() {
       'full-screen dialog its close button, and both go back', (tester) async {
     await _pump(tester, const PageRoutePushExample());
     // The first page has nowhere to go back to.
-    expect(find.byType(BackButton), findsNothing);
-    expect(find.byType(CloseButton), findsNothing);
+    expect(find.byType(UnaBackButton), findsNothing);
+    expect(find.byType(UnaCloseButton), findsNothing);
 
     await tester.tap(find.text('Push a page'));
     await tester.pumpAndSettle();
     expect(find.text('Page 2'), findsWidgets);
-    expect(find.byType(BackButton), findsOneWidget);
-    await tester.tap(find.byType(BackButton));
+    expect(find.byType(UnaBackButton), findsOneWidget);
+    await tester.tap(find.byType(UnaBackButton));
     await tester.pumpAndSettle();
     expect(find.text('Page 2'), findsNothing);
-    expect(find.byType(BackButton), findsNothing);
+    expect(find.byType(UnaBackButton), findsNothing);
 
     await tester.tap(find.text('Open a full-screen dialog'));
     await tester.pumpAndSettle();
     expect(find.text('New note'), findsOneWidget);
-    expect(find.byType(CloseButton), findsOneWidget);
-    expect(find.byType(BackButton), findsNothing);
-    await tester.tap(find.byType(CloseButton));
+    expect(find.byType(UnaCloseButton), findsOneWidget);
+    expect(find.byType(UnaBackButton), findsNothing);
+    await tester.tap(find.byType(UnaCloseButton));
     await tester.pumpAndSettle();
     expect(find.text('New note'), findsNothing);
   });
@@ -74,21 +74,21 @@ void main() {
   testWidgets('page_route_pages: the bar\'s back button pops the page and '
       'the state follows', (tester) async {
     await _pump(tester, const PageRoutePagesExample());
-    expect(find.byType(BackButton), findsNothing);
-    final person = find.byType(ListTile).first;
+    expect(find.byType(UnaBackButton), findsNothing);
+    final person = find.byType(UnaListTile).first;
     await tester.tap(person);
     await tester.pumpAndSettle();
-    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.byType(UnaBackButton), findsOneWidget);
     expect(find.textContaining('Shown because the state'), findsOneWidget);
 
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.byType(UnaBackButton));
     await tester.pumpAndSettle();
-    expect(find.byType(BackButton), findsNothing);
+    expect(find.byType(UnaBackButton), findsNothing);
     expect(find.textContaining('Shown because the state'), findsNothing);
     // The state was cleared: the same person opens again.
-    await tester.tap(find.byType(ListTile).first);
+    await tester.tap(find.byType(UnaListTile).first);
     await tester.pumpAndSettle();
-    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.byType(UnaBackButton), findsOneWidget);
   });
 
   testWidgets('list_detail_layout: over the list the detail has the bar\'s '
@@ -97,21 +97,21 @@ void main() {
     // Side by side.
     await tester.tap(find.text('Ada Okafor'));
     await tester.pumpAndSettle();
-    expect(find.byType(AppBar), findsOneWidget);
-    expect(find.byType(BackButton), findsNothing);
+    expect(find.byType(UnaAppBar), findsOneWidget);
+    expect(find.byType(UnaBackButton), findsNothing);
 
     await tester.tap(find.text('Phone'));
     await tester.pumpAndSettle();
-    expect(find.byType(BackButton), findsOneWidget);
-    await tester.tap(find.byType(BackButton));
+    expect(find.byType(UnaBackButton), findsOneWidget);
+    await tester.tap(find.byType(UnaBackButton));
     await tester.pumpAndSettle();
     // Back at the list, with the choice forgotten.
-    expect(find.byType(BackButton), findsNothing);
-    expect(find.byType(AppBar), findsNothing);
+    expect(find.byType(UnaBackButton), findsNothing);
+    expect(find.byType(UnaAppBar), findsNothing);
     expect(find.text('Jonas Lind'), findsOneWidget);
 
     await tester.tap(find.text('Jonas Lind'));
     await tester.pumpAndSettle();
-    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.byType(UnaBackButton), findsOneWidget);
   });
 }

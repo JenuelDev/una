@@ -4,14 +4,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'alert.g.theme.dart';
 
-/// {@template AlertTheme}
-/// Theme for the `Alert` widget.
+/// {@template UnaAlertTheme}
+/// Theme for the `UnaAlert` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class AlertTheme with _$AlertTheme {
-  /// {@macro AlertTheme}
-  const AlertTheme({
+class UnaAlertTheme with _$UnaAlertTheme {
+  /// {@macro UnaAlertTheme}
+  const UnaAlertTheme({
     bool canMerge = true,
     this.decoration,
     this.iconPadding,
@@ -36,31 +36,31 @@ class AlertTheme with _$AlertTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Alert.decoration}
+  /// {@macro UnaAlert.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Alert.iconPadding}
+  /// {@macro UnaAlert.iconPadding}
   final EdgeInsetsGeometry? iconPadding;
 
-  /// {@macro Alert.iconColor}
+  /// {@macro UnaAlert.iconColor}
   final Color? iconColor;
 
-  /// {@macro Alert.titleStyle}
+  /// {@macro UnaAlert.titleStyle}
   final TextStyle? titleStyle;
 
-  /// {@macro Alert.descriptionStyle}
+  /// {@macro UnaAlert.descriptionStyle}
   final TextStyle? descriptionStyle;
 
-  /// {@macro Alert.mainAxisAlignment}
+  /// {@macro UnaAlert.mainAxisAlignment}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@macro Alert.crossAxisAlignment}
+  /// {@macro UnaAlert.crossAxisAlignment}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@macro Alert.iconSize}
+  /// {@macro UnaAlert.iconSize}
   final double? iconSize;
 
-  /// {@macro Alert.gap}
+  /// {@macro UnaAlert.gap}
   final double? gap;
 
   /// The colour of a success alert's icon and edge. Read from the primary
@@ -83,9 +83,9 @@ class AlertTheme with _$AlertTheme {
   final Color? infoBackgroundColor;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static AlertTheme? lerp(
-    AlertTheme? a,
-    AlertTheme? b,
+  static UnaAlertTheme? lerp(
+    UnaAlertTheme? a,
+    UnaAlertTheme? b,
     double t,
-  ) => _$AlertTheme.lerp(a, b, t);
+  ) => _$UnaAlertTheme.lerp(a, b, t);
 }

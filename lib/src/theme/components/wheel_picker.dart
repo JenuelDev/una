@@ -3,13 +3,13 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'wheel_picker.g.theme.dart';
 
-/// The theme of `WheelPicker` and `WheelPickerGroup`: every value the
+/// The theme of `UnaWheelPicker` and `UnaWheelPickerGroup`: every value the
 /// widgets do not set themselves.
 @themeGen
 @immutable
-class WheelPickerTheme with _$WheelPickerTheme {
+class UnaWheelPickerTheme with _$UnaWheelPickerTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const WheelPickerTheme({
+  const UnaWheelPickerTheme({
     bool canMerge = true,
     this.itemExtent,
     this.itemPadding,
@@ -73,17 +73,17 @@ class WheelPickerTheme with _$WheelPickerTheme {
   /// fade out towards the top and the bottom edge.
   final double? edgeFade;
 
-  /// The gap between two wheels of a `WheelPickerGroup`.
+  /// The gap between two wheels of a `UnaWheelPickerGroup`.
   final double? gap;
 
-  /// The room between the edges of a `WheelPickerGroup`'s lens and its
+  /// The room between the edges of a `UnaWheelPickerGroup`'s lens and its
   /// outermost wheels.
   final EdgeInsetsGeometry? groupPadding;
 
   /// Linearly interpolates between two themes.
-  static WheelPickerTheme? lerp(
-    WheelPickerTheme? a,
-    WheelPickerTheme? b,
+  static UnaWheelPickerTheme? lerp(
+    UnaWheelPickerTheme? a,
+    UnaWheelPickerTheme? b,
     double t,
-  ) => _$WheelPickerTheme.lerp(a, b, t);
+  ) => _$UnaWheelPickerTheme.lerp(a, b, t);
 }

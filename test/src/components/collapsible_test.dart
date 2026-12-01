@@ -7,12 +7,12 @@ void main() {
     Widget wrap(Widget child) => UnaApp(home: Center(child: child));
 
     testWidgets('hides content until opened', (tester) async {
-      final controller = CollapsibleController();
+      final controller = UnaCollapsibleController();
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         wrap(
-          Collapsible(
+          UnaCollapsible(
             controller: controller,
             child: const Text('Hidden'),
           ),
@@ -30,12 +30,12 @@ void main() {
     });
 
     testWidgets('keeps content mounted with maintainState', (tester) async {
-      final controller = CollapsibleController();
+      final controller = UnaCollapsibleController();
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
         wrap(
-          Collapsible(
+          UnaCollapsible(
             controller: controller,
             maintainState: true,
             child: const Text('Hidden'),

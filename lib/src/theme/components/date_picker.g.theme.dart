@@ -9,12 +9,12 @@ part of 'date_picker.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$DatePickerTheme {
+mixin _$UnaDatePickerTheme {
   bool get canMerge => true;
 
-  static DatePickerTheme? lerp(
-    DatePickerTheme? a,
-    DatePickerTheme? b,
+  static UnaDatePickerTheme? lerp(
+    UnaDatePickerTheme? a,
+    UnaDatePickerTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$DatePickerTheme {
       return t == 0.0 ? a : null;
     }
 
-    return DatePickerTheme(
+    return UnaDatePickerTheme(
       buttonVariant: t < 0.5 ? a.buttonVariant : b.buttonVariant,
       width: lerpDouble$(a.width, b.width, t),
       popoverPadding: EdgeInsetsGeometry.lerp(
@@ -45,8 +45,8 @@ mixin _$DatePickerTheme {
     );
   }
 
-  DatePickerTheme copyWith({
-    ButtonVariant? buttonVariant,
+  UnaDatePickerTheme copyWith({
+    UnaButtonVariant? buttonVariant,
     double? width,
     EdgeInsetsGeometry? popoverPadding,
     AnchorBase? anchor,
@@ -55,9 +55,9 @@ mixin _$DatePickerTheme {
     double? sheetMaxWidth,
     int? sheetWheelItems,
   }) {
-    final _this = (this as DatePickerTheme);
+    final _this = (this as UnaDatePickerTheme);
 
-    return DatePickerTheme(
+    return UnaDatePickerTheme(
       buttonVariant: buttonVariant ?? _this.buttonVariant,
       width: width ?? _this.width,
       popoverPadding: popoverPadding ?? _this.popoverPadding,
@@ -69,8 +69,8 @@ mixin _$DatePickerTheme {
     );
   }
 
-  DatePickerTheme merge(DatePickerTheme? other) {
-    final _this = (this as DatePickerTheme);
+  UnaDatePickerTheme merge(UnaDatePickerTheme? other) {
+    final _this = (this as UnaDatePickerTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -102,8 +102,8 @@ mixin _$DatePickerTheme {
       return false;
     }
 
-    final _this = (this as DatePickerTheme);
-    final _other = (other as DatePickerTheme);
+    final _this = (this as UnaDatePickerTheme);
+    final _other = (other as UnaDatePickerTheme);
 
     return _other.buttonVariant == _this.buttonVariant &&
         _other.width == _this.width &&
@@ -117,7 +117,7 @@ mixin _$DatePickerTheme {
 
   @override
   int get hashCode {
-    final _this = (this as DatePickerTheme);
+    final _this = (this as UnaDatePickerTheme);
 
     return Object.hash(
       runtimeType,

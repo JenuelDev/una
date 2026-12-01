@@ -15,9 +15,9 @@ void main() {
       tester,
       Builder(
         builder: (context) => Center(
-          child: Button(
+          child: UnaButton(
             onPressed: () =>
-                showDialog<void>(context: context, builder: builder),
+                showUnaDialog<void>(context: context, builder: builder),
             child: const Text('Open'),
           ),
         ),
@@ -29,7 +29,7 @@ void main() {
 
   test('no built-in dialog or sheet theme shows a close button', () {
     for (final style in StyleTokens.all) {
-      final theme = ThemeData(style: style);
+      final theme = UnaThemeData(style: style);
       expect(theme.primaryDialogTheme.showCloseButton, isNull);
       expect(theme.alertDialogTheme.showCloseButton, isNull);
       expect(theme.sheetTheme.showCloseButton, isNull);
@@ -39,7 +39,7 @@ void main() {
   testWidgets('a dialog shows no close button by default', (tester) async {
     await open(
       tester,
-      (context) => const Dialog(title: Text('Edit profile')),
+      (context) => const UnaDialog(title: Text('Edit profile')),
     );
     expect(find.text('Edit profile'), findsOneWidget);
     expect(closeIcon, findsNothing);
@@ -48,7 +48,7 @@ void main() {
   testWidgets('an alert dialog shows none either', (tester) async {
     await open(
       tester,
-      (context) => const Dialog.alert(title: Text('Are you sure?')),
+      (context) => const UnaDialog.alert(title: Text('Are you sure?')),
     );
     expect(find.text('Are you sure?'), findsOneWidget);
     expect(closeIcon, findsNothing);
@@ -58,7 +58,7 @@ void main() {
     tester,
   ) async {
     Widget dialog(BuildContext context) =>
-        const Dialog(title: Text('Edit profile'));
+        const UnaDialog(title: Text('Edit profile'));
 
     await open(tester, dialog);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
@@ -78,7 +78,7 @@ void main() {
   ) async {
     await open(
       tester,
-      (context) => const Dialog(
+      (context) => const UnaDialog(
         title: Text('Edit profile'),
         showCloseButton: true,
       ),
@@ -94,7 +94,7 @@ void main() {
   ) async {
     await open(
       tester,
-      (context) => const Dialog(
+      (context) => const UnaDialog(
         title: Text('Edit profile'),
         closeIcon: PhosphorIcon(PhosphorIconsRegular.arrowLeft),
       ),
@@ -106,7 +106,7 @@ void main() {
 
     await open(
       tester,
-      (context) => const Dialog(
+      (context) => const UnaDialog(
         title: Text('Edit profile'),
         showCloseButton: true,
         closeIcon: PhosphorIcon(PhosphorIconsRegular.arrowLeft),
@@ -115,7 +115,7 @@ void main() {
     expect(closeIcon, findsNothing);
     final glyph = find.byIcon(PhosphorIconsRegular.arrowLeft);
     expect(
-      find.ancestor(of: glyph, matching: find.byType(IconButton)),
+      find.ancestor(of: glyph, matching: find.byType(UnaIconButton)),
       findsOneWidget,
     );
     await tester.tap(glyph);
@@ -127,9 +127,9 @@ void main() {
     var pressed = 0;
     await open(
       tester,
-      (context) => Dialog(
+      (context) => UnaDialog(
         title: const Text('Edit profile'),
-        closeButton: Button.ghost(
+        closeButton: UnaButton.ghost(
           onPressed: () => pressed++,
           child: const Text('Done'),
         ),
@@ -144,7 +144,7 @@ void main() {
   });
 
   testWidgets('a theme can opt every dialog back in', (tester) async {
-    final base = ThemeData();
+    final base = UnaThemeData();
     final theme = base.copyWith(
       primaryDialogTheme: base.primaryDialogTheme.copyWith(
         showCloseButton: true,
@@ -156,10 +156,11 @@ void main() {
       darkTheme: theme,
       Builder(
         builder: (context) => Center(
-          child: Button(
-            onPressed: () => showDialog<void>(
+          child: UnaButton(
+            onPressed: () => showUnaDialog<void>(
               context: context,
-              builder: (context) => const Dialog(title: Text('Edit profile')),
+              builder: (context) =>
+                  const UnaDialog(title: Text('Edit profile')),
             ),
             child: const Text('Open'),
           ),
@@ -178,11 +179,11 @@ void main() {
       tester,
       Builder(
         builder: (context) => Center(
-          child: Button(
-            onPressed: () => showSheet<void>(
+          child: UnaButton(
+            onPressed: () => showUnaSheet<void>(
               context: context,
-              side: SheetSide.right,
-              builder: (context) => const Sheet(title: Text('Filters')),
+              side: UnaSheetSide.right,
+              builder: (context) => const UnaSheet(title: Text('Filters')),
             ),
             child: const Text('Open'),
           ),
@@ -198,11 +199,11 @@ void main() {
       tester,
       Builder(
         builder: (context) => Center(
-          child: Button(
-            onPressed: () => showSheet<void>(
+          child: UnaButton(
+            onPressed: () => showUnaSheet<void>(
               context: context,
-              side: SheetSide.right,
-              builder: (context) => const Sheet(
+              side: UnaSheetSide.right,
+              builder: (context) => const UnaSheet(
                 title: Text('Filters'),
                 showCloseButton: true,
               ),
@@ -229,15 +230,15 @@ void main() {
       tester,
       Builder(
         builder: (context) => Center(
-          child: Button(
-            onPressed: () => showSheet<void>(
+          child: UnaButton(
+            onPressed: () => showUnaSheet<void>(
               context: context,
-              side: SheetSide.right,
-              builder: (context) => Sheet(
+              side: UnaSheetSide.right,
+              builder: (context) => UnaSheet(
                 title: const Text('Filters'),
                 // Shown even with the built-in button switched off.
                 showCloseButton: false,
-                closeButton: Button.ghost(
+                closeButton: UnaButton.ghost(
                   onPressed: () => pressed++,
                   child: const Text('Done'),
                 ),
@@ -263,11 +264,11 @@ void main() {
       tester,
       Builder(
         builder: (context) => Center(
-          child: Button(
-            onPressed: () => showCommandDialog<String>(
+          child: UnaButton(
+            onPressed: () => showUnaCommandDialog<String>(
               context: context,
               groups: const [
-                CommandGroup(items: [CommandItem(label: 'Calendar')]),
+                UnaCommandGroup(items: [UnaCommandItem(label: 'Calendar')]),
               ],
             ),
             child: const Text('Open'),

@@ -13,9 +13,9 @@ class ProgressBarBasicExample extends StatelessWidget {
         spacing: 24,
         children: [
           // Determinate: pass a value between 0 and 1.
-          ProgressBar(value: .5),
+          UnaProgressBar(value: .5),
           // Indeterminate: leave the value out.
-          const ProgressBar(),
+          const UnaProgressBar(),
         ],
       ),
     );

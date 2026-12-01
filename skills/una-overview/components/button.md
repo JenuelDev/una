@@ -1,6 +1,6 @@
 # Button
 
-A label that does something when pressed. Seven variants share one small API. Pick the one matching the action's weight, and say anything else about its look with one `style` object. A button that holds only an icon is an `IconButton`.
+A label that does something when pressed. Seven variants share one small API. Pick the one matching the action's weight, and say anything else about its look with one `style` object. A button that holds only an icon is a `UnaIconButton`.
 
 ## Variants
 
@@ -20,27 +20,27 @@ class ButtonVariantsExample extends StatelessWidget {
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Button(
+        UnaButton(
           onPressed: () {},
           child: const Text('Primary'),
         ),
-        Button.secondary(
+        UnaButton.secondary(
           onPressed: () {},
           child: const Text('Secondary'),
         ),
-        Button.destructive(
+        UnaButton.destructive(
           onPressed: () {},
           child: const Text('Destructive'),
         ),
-        Button.outline(
+        UnaButton.outline(
           onPressed: () {},
           child: const Text('Outline'),
         ),
-        Button.ghost(
+        UnaButton.ghost(
           onPressed: () {},
           child: const Text('Ghost'),
         ),
-        Button.link(
+        UnaButton.link(
           onPressed: () {},
           child: const Text('Link'),
         ),
@@ -52,7 +52,7 @@ class ButtonVariantsExample extends StatelessWidget {
 
 ## Over a picture
 
-`Button.glass` and `IconButton.glass` put a button on a round piece of the theme's glass, for a photograph, a map or a video that any fill would hide. It is Liquid Glass wherever the app draws Liquid Glass (iOS and macOS unless the theme says otherwise) and Una kit's frosted glass elsewhere. Disabled, it dims what is on the glass, not the glass. Each is a backdrop filter, so use a few over a picture, not one on every row of a list.
+`UnaButton.glass` and `UnaIconButton.glass` put a button on a round piece of the theme's glass, for a photograph, a map or a video that any fill would hide. It is Liquid Glass wherever the app draws Liquid Glass (iOS and macOS unless the theme says otherwise) and Una kit's frosted glass elsewhere. Disabled, it dims what is on the glass, not the glass. Each is a backdrop filter, so use a few over a picture, not one on every row of a list.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -72,7 +72,7 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       child: ClipRRect(
@@ -94,13 +94,13 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
                   children: [
                     Row(
                       children: [
-                        IconButton.glass(
+                        UnaIconButton.glass(
                           icon: const PhosphorIcon(PhosphorIconsRegular.x),
                           semanticLabel: 'Close',
                           onPressed: () {},
                         ),
                         const Spacer(),
-                        IconButton.glass(
+                        UnaIconButton.glass(
                           icon: const PhosphorIcon(
                             PhosphorIconsRegular.shareNetwork,
                           ),
@@ -114,7 +114,7 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       spacing: 8,
                       children: [
-                        Button.glass(
+                        UnaButton.glass(
                           leading: PhosphorIcon(
                             _saved
                                 ? PhosphorIconsFill.bookmarkSimple
@@ -123,7 +123,7 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
                           onPressed: () => setState(() => _saved = !_saved),
                           child: Text(_saved ? 'Saved' : 'Save'),
                         ),
-                        const Button.glass(child: Text('Book')),
+                        const UnaButton.glass(child: Text('Book')),
                       ],
                     ),
                   ],
@@ -140,7 +140,7 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
 
 ## Sizes
 
-`size` is `ButtonSize.sm`, `regular` (the default) or `lg`. The theme sets the metrics of each, larger on a phone.
+`size` is `UnaButtonSize.sm`, `regular` (the default) or `lg`. The theme sets the metrics of each, larger on a phone.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -156,17 +156,17 @@ class ButtonSizesExample extends StatelessWidget {
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Button.outline(
-          size: ButtonSize.sm,
+        UnaButton.outline(
+          size: UnaButtonSize.sm,
           onPressed: () {},
           child: const Text('Small'),
         ),
-        Button.outline(
+        UnaButton.outline(
           onPressed: () {},
           child: const Text('Regular'),
         ),
-        Button.outline(
-          size: ButtonSize.lg,
+        UnaButton.outline(
+          size: UnaButtonSize.lg,
           onPressed: () {},
           child: const Text('Large'),
         ),
@@ -194,12 +194,12 @@ class ButtonIconExample extends StatelessWidget {
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Button(
+        UnaButton(
           onPressed: () {},
           leading: const PhosphorIcon(PhosphorIconsRegular.envelopeSimple),
           child: const Text('Login with Email'),
         ),
-        Button.outline(
+        UnaButton.outline(
           onPressed: () {},
           trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
           child: const Text('Next'),
@@ -259,19 +259,19 @@ class _ButtonLoadingExampleState extends State<ButtonLoadingExample> {
       children: [
         // With no leading widget the spinner lies over the label, which
         // keeps its room: the button does not change size.
-        Button(
+        UnaButton(
           loading: _busy.contains('save'),
           onPressed: () => _run('save'),
           child: const Text('Save changes'),
         ),
         // With one, the spinner takes its place and the label stays.
-        Button.outline(
+        UnaButton.outline(
           loading: _busy.contains('export'),
           leading: const PhosphorIcon(PhosphorIconsRegular.downloadSimple),
           onPressed: () => _run('export'),
           child: const Text('Export'),
         ),
-        IconButton.outline(
+        UnaIconButton.outline(
           tooltip: 'Refresh',
           loading: _busy.contains('refresh'),
           onPressed: () => _run('refresh'),
@@ -285,7 +285,7 @@ class _ButtonLoadingExampleState extends State<ButtonLoadingExample> {
 
 ## Restyling one button
 
-A button's look is its variant's `ButtonTheme` in the theme. `style` takes the same object for one button, merged over the variant's, so it says only what is different, be that colours for each state, padding, width and height, the decoration, the text style or the icon size. `theme.buttonDecoration(radius:)` reshapes a button and its focus ring together.
+A button's look is its variant's `UnaButtonTheme` in the theme. `style` takes the same object for one button, merged over the variant's, so it says only what is different, be that colours for each state, padding, width and height, the decoration, the text style or the icon size. `theme.buttonDecoration(radius:)` reshapes a button and its focus ring together.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -296,26 +296,26 @@ class ButtonStyleExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     // The green is dark in a light theme and pale in a dark one.
-    final onSuccess = ColorScheme.contrastingForeground(scheme.success);
+    final onSuccess = UnaColorScheme.contrastingForeground(scheme.success);
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         // New corners: the outline and the focus ring follow them.
-        Button.outline(
-          style: ButtonTheme(
+        UnaButton.outline(
+          style: UnaButtonTheme(
             decoration: theme.buttonDecoration(radius: theme.radii.full),
           ),
           onPressed: () {},
           child: const Text('Follow'),
         ),
         // Colours for each state; the rest is still the primary button.
-        Button(
-          style: ButtonTheme(
+        UnaButton(
+          style: UnaButtonTheme(
             backgroundColor: scheme.success,
             hoverBackgroundColor: scheme.success.withValues(alpha: .85),
             foregroundColor: onSuccess,
@@ -326,8 +326,8 @@ class ButtonStyleExample extends StatelessWidget {
           child: const Text('Approve'),
         ),
         // A fixed width, with the label at the start.
-        Button.secondary(
-          style: const ButtonTheme(
+        UnaButton.secondary(
+          style: const UnaButtonTheme(
             width: 200,
             mainAxisAlignment: MainAxisAlignment.start,
           ),
@@ -363,7 +363,7 @@ class _ButtonGesturesExampleState extends State<ButtonGesturesExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
@@ -373,7 +373,7 @@ class _ButtonGesturesExampleState extends State<ButtonGesturesExample> {
         UnaGestureDetector(
           onDoubleTap: () => _say('Double tap'),
           onSecondaryTapDown: (_) => _say('Secondary tap'),
-          child: Button.outline(
+          child: UnaButton.outline(
             onPressed: () => _say('Pressed'),
             onLongPress: () => _say('Long press'),
             leading: const PhosphorIcon(PhosphorIconsRegular.image),

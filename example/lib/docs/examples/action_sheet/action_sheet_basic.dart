@@ -21,29 +21,29 @@ class _ActionSheetBasicExampleState extends State<ActionSheetBasicExample> {
     // Where the button is on screen: the menu's anchor on a desktop.
     final box = buttonContext.findRenderObject()! as RenderBox;
     final rect = box.localToGlobal(Offset.zero) & box.size;
-    final action = await showActionSheet<PostAction>(
+    final action = await showUnaActionSheet<PostAction>(
       context: context,
       anchorRect: rect,
       title: const Text('Post by Maya Lindqvist'),
       message: const Text('Shared with your network'),
       actions: const [
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: PostAction.save,
           isDefault: true,
           icon: PhosphorIcon(PhosphorIconsRegular.bookmarkSimple),
           label: Text('Save post'),
         ),
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: PostAction.share,
           icon: PhosphorIcon(PhosphorIconsRegular.export),
           label: Text('Share…'),
         ),
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: PostAction.copyLink,
           icon: PhosphorIcon(PhosphorIconsRegular.link),
           label: Text('Copy link'),
         ),
-        ActionSheetAction(
+        UnaActionSheetAction(
           value: PostAction.report,
           destructive: true,
           icon: PhosphorIcon(PhosphorIconsRegular.flag),
@@ -61,7 +61,7 @@ class _ActionSheetBasicExampleState extends State<ActionSheetBasicExample> {
       spacing: 12,
       children: [
         Builder(
-          builder: (buttonContext) => IconButton.outline(
+          builder: (buttonContext) => UnaIconButton.outline(
             semanticLabel: 'More actions',
             icon: const PhosphorIcon(PhosphorIconsRegular.dotsThree),
             onPressed: () => _open(buttonContext),
@@ -69,7 +69,7 @@ class _ActionSheetBasicExampleState extends State<ActionSheetBasicExample> {
         ),
         Text(
           _last == null ? 'Nothing chosen yet' : 'Chose ${_last!.name}',
-          style: Theme.of(context).textTheme.muted,
+          style: UnaTheme.of(context).textTheme.muted,
         ),
       ],
     );

@@ -4,27 +4,27 @@ import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/debug_check.dart';
 import 'package:una/src/utils/separated_iterable.dart';
 
-/// {@template Kbd}
+/// {@template UnaKbd}
 /// A keyboard key cap, used to document a shortcut.
 ///
 /// Mirrors shadcn/ui's `Kbd`. A single key:
 ///
 /// ```dart
-/// const Kbd('⌘')
+/// const UnaKbd('⌘')
 /// ```
 ///
 /// or a chord, rendered as a row of caps:
 ///
 /// ```dart
-/// const Kbd.group(['⌘', 'K'])
+/// const UnaKbd.group(['⌘', 'K'])
 /// ```
 ///
 /// This is presentational. It documents a shortcut, it does not register one —
 /// use `CallbackShortcuts` or `Shortcuts` for that.
 /// {@endtemplate}
-class Kbd extends StatelessWidget {
-  /// {@macro Kbd}
-  const Kbd(
+class UnaKbd extends StatelessWidget {
+  /// {@macro UnaKbd}
+  const UnaKbd(
     String this.label, {
     super.key,
     this.backgroundColor,
@@ -38,7 +38,7 @@ class Kbd extends StatelessWidget {
        gap = null;
 
   /// A group of keys rendered as adjacent caps, e.g. `['⌘', 'K']`.
-  const Kbd.group(
+  const UnaKbd.group(
     List<String> this.keys, {
     super.key,
     this.backgroundColor,
@@ -57,27 +57,27 @@ class Kbd extends StatelessWidget {
   /// The labels of a group of key caps.
   final List<String>? keys;
 
-  /// {@template Kbd.backgroundColor}
+  /// {@template UnaKbd.backgroundColor}
   /// The background color of the key cap.
   /// {@endtemplate}
   final Color? backgroundColor;
 
-  /// {@template Kbd.foregroundColor}
+  /// {@template UnaKbd.foregroundColor}
   /// The text color of the key cap.
   /// {@endtemplate}
   final Color? foregroundColor;
 
-  /// {@template Kbd.border}
+  /// {@template UnaKbd.border}
   /// The border of the key cap.
   /// {@endtemplate}
   final UnaBorder? border;
 
-  /// {@template Kbd.padding}
+  /// {@template UnaKbd.padding}
   /// The padding inside the key cap.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Kbd.textStyle}
+  /// {@template UnaKbd.textStyle}
   /// The text style of the key label.
   /// {@endtemplate}
   final TextStyle? textStyle;
@@ -88,13 +88,13 @@ class Kbd extends StatelessWidget {
   /// The minimum width of a single cap, so that `⌘` and `K` line up.
   final double? minWidth;
 
-  /// {@template Kbd.height}
+  /// {@template UnaKbd.height}
   /// The height of the key cap. Defaults to the theme's.
   /// {@endtemplate}
   final double? height;
 
   Widget _buildCap(BuildContext context, String text) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final kbdTheme = theme.kbdTheme;
 
     final effectiveBackgroundColor =
@@ -152,7 +152,7 @@ class Kbd extends StatelessWidget {
 
     if (label != null) return _buildCap(context, label!);
 
-    final effectiveGap = gap ?? Theme.of(context).kbdTheme.gap ?? 4.0;
+    final effectiveGap = gap ?? UnaTheme.of(context).kbdTheme.gap ?? 4.0;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: keys!

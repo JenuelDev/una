@@ -8,7 +8,7 @@ final actionSheetDoc = ComponentDoc(
   title: 'Action Sheet',
   description:
       'A short list of choices about the thing just touched. '
-      '`showActionSheet` presents it as the form factor expects, which '
+      '`showUnaActionSheet` presents it as the form factor expects, which '
       'is a sheet from the bottom on a phone and a menu or a small dialog '
       'on a desktop.',
   examples: [
@@ -35,7 +35,7 @@ final actionSheetDoc = ComponentDoc(
       id: 'action_sheet_inline',
       title: 'The list on its own',
       description:
-          '`ActionSheet` is the list without the presentation, for a card, '
+          '`UnaActionSheet` is the list without the presentation, for a card, '
           'a popover or a route of your own; `onSelected` decides what a '
           'choice does.',
       builder: (_) => const ActionSheetInlineExample(),

@@ -11,10 +11,10 @@ class GlassScrimExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     Widget label({required IconData icon, required String text}) {
-      return Glass(
+      return UnaGlass(
         color: _scrim,
         borderRadius: theme.radii.full,
         // No hairline: the scrim is the whole surface.

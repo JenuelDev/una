@@ -9,10 +9,10 @@ part of 'badge.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$BadgeTheme {
+mixin _$UnaBadgeTheme {
   bool get canMerge => true;
 
-  static BadgeTheme? lerp(BadgeTheme? a, BadgeTheme? b, double t) {
+  static UnaBadgeTheme? lerp(UnaBadgeTheme? a, UnaBadgeTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$BadgeTheme {
       return t == 0.0 ? a : null;
     }
 
-    return BadgeTheme(
+    return UnaBadgeTheme(
       borderRadius: BorderRadius.lerp(a.borderRadius, b.borderRadius, t),
       borderColor: Color.lerp(a.borderColor, b.borderColor, t),
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
@@ -36,7 +36,7 @@ mixin _$BadgeTheme {
     );
   }
 
-  BadgeTheme copyWith({
+  UnaBadgeTheme copyWith({
     BorderRadius? borderRadius,
     Color? borderColor,
     Color? backgroundColor,
@@ -45,9 +45,9 @@ mixin _$BadgeTheme {
     TextStyle? textStyle,
     double? iconSize,
   }) {
-    final _this = (this as BadgeTheme);
+    final _this = (this as UnaBadgeTheme);
 
-    return BadgeTheme(
+    return UnaBadgeTheme(
       borderRadius: borderRadius ?? _this.borderRadius,
       borderColor: borderColor ?? _this.borderColor,
       backgroundColor: backgroundColor ?? _this.backgroundColor,
@@ -58,8 +58,8 @@ mixin _$BadgeTheme {
     );
   }
 
-  BadgeTheme merge(BadgeTheme? other) {
-    final _this = (this as BadgeTheme);
+  UnaBadgeTheme merge(UnaBadgeTheme? other) {
+    final _this = (this as UnaBadgeTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -90,8 +90,8 @@ mixin _$BadgeTheme {
       return false;
     }
 
-    final _this = (this as BadgeTheme);
-    final _other = (other as BadgeTheme);
+    final _this = (this as UnaBadgeTheme);
+    final _other = (other as UnaBadgeTheme);
 
     return _other.borderRadius == _this.borderRadius &&
         _other.borderColor == _this.borderColor &&
@@ -104,7 +104,7 @@ mixin _$BadgeTheme {
 
   @override
   int get hashCode {
-    final _this = (this as BadgeTheme);
+    final _this = (this as UnaBadgeTheme);
 
     return Object.hash(
       runtimeType,

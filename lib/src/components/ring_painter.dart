@@ -5,9 +5,9 @@ import 'package:una/src/theme/motion.dart';
 
 /// Paints a ring: a track and, over it, an arc with round ends.
 ///
-/// The arc painter `Spinner` and `ProgressRing` share. Hand-painted rather
-/// than a wrapped `CircularProgressIndicator` because nothing under `lib/`
-/// may import `material.dart`.
+/// The arc painter `UnaSpinner` and `UnaProgressRing` share. Hand-painted
+/// rather than a wrapped `CircularProgressIndicator` because nothing under
+/// `lib/` may import `material.dart`.
 ///
 /// Angles are in radians, clockwise from three o'clock, as `Canvas.drawArc`
 /// takes them. The ring is inscribed in the smaller side of the box and
@@ -107,7 +107,7 @@ class RingPainter extends CustomPainter {
       oldDelegate.opacity != opacity;
 }
 
-/// The default line of a ring — a `Spinner`, a `ProgressRing` — [size]
+/// The default line of a ring — a `UnaSpinner`, a `UnaProgressRing` — [size]
 /// points across: a tenth of it
 /// on a large ring, the same 3 points on a smaller one — a line that thins
 /// with the ring reads as fainter than the text beside it — and a sixth of

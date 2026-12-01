@@ -9,10 +9,14 @@ part of 'time_field.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TimeFieldTheme {
+mixin _$UnaTimeFieldTheme {
   bool get canMerge => true;
 
-  static TimeFieldTheme? lerp(TimeFieldTheme? a, TimeFieldTheme? b, double t) {
+  static UnaTimeFieldTheme? lerp(
+    UnaTimeFieldTheme? a,
+    UnaTimeFieldTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$TimeFieldTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TimeFieldTheme(
+    return UnaTimeFieldTheme(
       axis: t < 0.5 ? a.axis : b.axis,
       spacing: lerpDouble$(a.spacing, b.spacing, t),
       runSpacing: lerpDouble$(a.runSpacing, b.runSpacing, t),
@@ -60,7 +64,7 @@ mixin _$TimeFieldTheme {
     );
   }
 
-  TimeFieldTheme copyWith({
+  UnaTimeFieldTheme copyWith({
     Axis? axis,
     double? spacing,
     double? runSpacing,
@@ -79,9 +83,9 @@ mixin _$TimeFieldTheme {
     UnaDecoration? fieldDecoration,
     UnaDecoration? periodDecoration,
   }) {
-    final _this = (this as TimeFieldTheme);
+    final _this = (this as UnaTimeFieldTheme);
 
-    return TimeFieldTheme(
+    return UnaTimeFieldTheme(
       axis: axis ?? _this.axis,
       spacing: spacing ?? _this.spacing,
       runSpacing: runSpacing ?? _this.runSpacing,
@@ -103,8 +107,8 @@ mixin _$TimeFieldTheme {
     );
   }
 
-  TimeFieldTheme merge(TimeFieldTheme? other) {
-    final _this = (this as TimeFieldTheme);
+  UnaTimeFieldTheme merge(UnaTimeFieldTheme? other) {
+    final _this = (this as UnaTimeFieldTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -151,8 +155,8 @@ mixin _$TimeFieldTheme {
       return false;
     }
 
-    final _this = (this as TimeFieldTheme);
-    final _other = (other as TimeFieldTheme);
+    final _this = (this as UnaTimeFieldTheme);
+    final _other = (other as UnaTimeFieldTheme);
 
     return _other.axis == _this.axis &&
         _other.spacing == _this.spacing &&
@@ -175,7 +179,7 @@ mixin _$TimeFieldTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TimeFieldTheme);
+    final _this = (this as UnaTimeFieldTheme);
 
     return Object.hash(
       runtimeType,

@@ -11,13 +11,13 @@ import 'package:una/src/utils/shadow.dart';
 
 /// A card: a surface for structured content.
 ///
-/// The [Card] widget provides a container with a title, description, main
+/// The [UnaCard] widget provides a container with a title, description, main
 /// content, and optional footer, styled with a background, border, and shadows.
-/// It integrates with [Theme] for consistent styling and supports leading
+/// It integrates with [UnaTheme] for consistent styling and supports leading
 /// and trailing widgets for additional layout flexibility.
-class Card extends StatelessWidget {
+class UnaCard extends StatelessWidget {
   /// Creates a card widget with optional content and styling.
-  const Card({
+  const UnaCard({
     super.key,
     this.onTap,
     this.selected = false,
@@ -32,43 +32,43 @@ class Card extends StatelessWidget {
     this.style,
   });
 
-  /// {@template Card.title}
+  /// {@template UnaCard.title}
   /// The title widget displayed at the top of the card.
   /// Typically a [Text] widget, styled with the theme’s h3 style.
   /// {@endtemplate}
   final Widget? title;
 
-  /// {@template Card.description}
+  /// {@template UnaCard.description}
   /// The description widget displayed below the title.
   /// Typically a [Text] widget, styled with the theme’s muted style.
   /// {@endtemplate}
   final Widget? description;
 
-  /// {@template Card.child}
+  /// {@template UnaCard.child}
   /// The main content widget of the card, displayed below the description.
   /// Expands flexibly within the card’s column layout.
   /// {@endtemplate}
   final Widget? child;
 
-  /// {@template Card.footer}
+  /// {@template UnaCard.footer}
   /// The footer widget displayed at the bottom of the card.
   /// Useful for actions or additional information.
   /// {@endtemplate}
   final Widget? footer;
 
-  /// {@template Card.leading}
+  /// {@template UnaCard.leading}
   /// The widget displayed at the start of the card’s row.
   /// Typically an icon or small graphic, positioned before the main content.
   /// {@endtemplate}
   final Widget? leading;
 
-  /// {@template Card.trailing}
+  /// {@template UnaCard.trailing}
   /// The widget displayed at the end of the card’s row.
   /// Typically an icon or small graphic, positioned after the main content.
   /// {@endtemplate}
   final Widget? trailing;
 
-  /// {@template Card.action}
+  /// {@template UnaCard.action}
   /// A widget pinned to the end of the header row, shadcn/ui's `CardAction` —
   /// typically a dismiss or overflow button.
   ///
@@ -86,12 +86,12 @@ class Card extends StatelessWidget {
   /// tint outline in place of its hairline.
   final bool selected;
 
-  /// Overrides of the theme's `CardTheme` for this card: its padding,
+  /// Overrides of the theme's `UnaCardTheme` for this card: its padding,
   /// size, fill, border, corners, shadows, the gaps between its sections,
   /// the styles of [title] and [description] and how its row and column
   /// are laid out. It is merged over the theme, so only the fields that are
   /// set change anything.
-  final CardTheme? style;
+  final UnaCardTheme? style;
 
   /// What assistive technology reads for a tappable card. The card's content,
   /// including any buttons inside it, is still read after it.
@@ -99,7 +99,7 @@ class Card extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final cardTheme = theme.cardTheme.merge(style);
     final effectiveGap = cardTheme.gap ?? 0;
     // Sections sit `--card-spacing` apart; the small [gap] only separates the

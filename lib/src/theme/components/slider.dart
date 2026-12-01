@@ -4,14 +4,14 @@ import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 
 part 'slider.g.theme.dart';
 
-/// {@template SliderTheme}
-/// Theme for the `Slider` widget.
+/// {@template UnaSliderTheme}
+/// Theme for the `UnaSlider` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class SliderTheme with _$SliderTheme {
-  /// {@macro SliderTheme}
-  const SliderTheme({
+class UnaSliderTheme with _$UnaSliderTheme {
+  /// {@macro UnaSliderTheme}
+  const UnaSliderTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.min,
@@ -38,49 +38,49 @@ class SliderTheme with _$SliderTheme {
   bool get canMerge => _canMerge;
 
   /// Whether the slider draws with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
-  /// {@macro Slider.min}
+  /// {@macro UnaSlider.min}
   final double? min;
 
-  /// {@macro Slider.max}
+  /// {@macro UnaSlider.max}
   final double? max;
 
-  /// {@macro Slider.mouseCursor}
+  /// {@macro UnaSlider.mouseCursor}
   final MouseCursor? mouseCursor;
 
-  /// {@macro Slider.disabledMouseCursor}
+  /// {@macro UnaSlider.disabledMouseCursor}
   final MouseCursor? disabledMouseCursor;
 
-  /// {@macro Slider.thumbColor}
+  /// {@macro UnaSlider.thumbColor}
   final Color? thumbColor;
 
-  /// {@macro Slider.disabledThumbColor}
+  /// {@macro UnaSlider.disabledThumbColor}
   final Color? disabledThumbColor;
 
-  /// {@macro Slider.thumbBorderColor}
+  /// {@macro UnaSlider.thumbBorderColor}
   final Color? thumbBorderColor;
 
-  /// {@macro Slider.disabledThumbBorderColor}
+  /// {@macro UnaSlider.disabledThumbBorderColor}
   final Color? disabledThumbBorderColor;
 
-  /// {@macro Slider.activeTrackColor}
+  /// {@macro UnaSlider.activeTrackColor}
   final Color? activeTrackColor;
 
-  /// {@macro Slider.inactiveTrackColor}
+  /// {@macro UnaSlider.inactiveTrackColor}
   final Color? inactiveTrackColor;
 
-  /// {@macro Slider.disabledActiveTrackColor}
+  /// {@macro UnaSlider.disabledActiveTrackColor}
   final Color? disabledActiveTrackColor;
 
-  /// {@macro Slider.disabledInactiveTrackColor}
+  /// {@macro UnaSlider.disabledInactiveTrackColor}
   final Color? disabledInactiveTrackColor;
 
-  /// {@macro Slider.trackHeight}
+  /// {@macro UnaSlider.trackHeight}
   final double? trackHeight;
 
-  /// {@macro Slider.thumbRadius}
+  /// {@macro UnaSlider.thumbRadius}
   final double? thumbRadius;
 
   /// The scale of a thumb while it is dragged; a paint-time transform that
@@ -89,9 +89,9 @@ class SliderTheme with _$SliderTheme {
   final double? thumbPressScale;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SliderTheme? lerp(
-    SliderTheme? a,
-    SliderTheme? b,
+  static UnaSliderTheme? lerp(
+    UnaSliderTheme? a,
+    UnaSliderTheme? b,
     double t,
-  ) => _$SliderTheme.lerp(a, b, t);
+  ) => _$UnaSliderTheme.lerp(a, b, t);
 }

@@ -10,8 +10,8 @@ final textFieldDoc = ComponentDoc(
   slug: 'text_field',
   title: 'Text Field',
   description:
-      'A single-line text field. `TextField` is the control; '
-      '`TextFormField` is the same field inside a `UnaForm`.',
+      'A single-line text field. `UnaTextField` is the control; '
+      '`UnaTextFormField` is the same field inside a `UnaForm`.',
   examples: [
     ComponentExample(
       id: 'text_field_basic',
@@ -22,7 +22,7 @@ final textFieldDoc = ComponentDoc(
       id: 'text_field_password',
       title: 'Password',
       description:
-          '`TextField.password` obscures the text and adds a button that '
+          '`UnaTextField.password` obscures the text and adds a button that '
           'reveals it. `leading` and `trailing` hold icons and actions.',
       builder: (_) => const TextFieldPasswordExample(),
     ),
@@ -35,7 +35,7 @@ final textFieldDoc = ComponentDoc(
       id: 'text_field_counter',
       title: 'Character count',
       description:
-          '`showCounter` counts against `maxLength`. `Textarea` takes it '
+          '`showCounter` counts against `maxLength`. `UnaTextarea` takes it '
           'too.',
       builder: (_) => const TextFieldCounterExample(),
     ),
@@ -49,8 +49,8 @@ final textFieldDoc = ComponentDoc(
       title: 'Selection on touch',
       description:
           'On iOS and Android every field has selection handles, a '
-          'horizontal `TextSelectionToolbar` and a `TextMagnifier`, styled '
-          'by `ThemeData.textSelectionTheme`; a desktop keeps its pointer '
+          'horizontal `UnaTextSelectionToolbar` and a `UnaTextMagnifier`, styled '
+          'by `UnaThemeData.textSelectionTheme`; a desktop keeps its pointer '
           'selection and menu. This field asks for the touch controls by '
           'name so they show here too.',
       builder: (_) => const TextFieldTouchSelectionExample(),

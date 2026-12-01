@@ -8,14 +8,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'select.g.theme.dart';
 
-/// {@template SelectTheme}
-/// Theme for the `Select` widget.
+/// {@template UnaSelectTheme}
+/// Theme for the `UnaSelect` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class SelectTheme with _$SelectTheme {
-  /// {@macro SelectTheme}
-  const SelectTheme({
+class UnaSelectTheme with _$UnaSelectTheme {
+  /// {@macro UnaSelectTheme}
+  const UnaSelectTheme({
     bool canMerge = true,
     this.decoration,
     this.placeholderStyle,
@@ -39,65 +39,65 @@ class SelectTheme with _$SelectTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Select.decoration}
+  /// {@macro UnaSelect.decoration}
   final UnaDecoration? decoration;
 
-  /// {@macro Select.placeholderStyle}
+  /// {@macro UnaSelect.placeholderStyle}
   final TextStyle? placeholderStyle;
 
-  /// {@macro Select.minWidth}
+  /// {@macro UnaSelect.minWidth}
   final double? minWidth;
 
-  /// {@macro Select.maxWidth}
+  /// {@macro UnaSelect.maxWidth}
   final double? maxWidth;
 
-  /// {@macro Select.maxHeight}
+  /// {@macro UnaSelect.maxHeight}
   final double? maxHeight;
 
-  /// {@macro Select.minHeight}
+  /// {@macro UnaSelect.minHeight}
   final double? minHeight;
 
-  /// {@macro Select.padding}
+  /// {@macro UnaSelect.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Select.optionsPadding}
+  /// {@macro UnaSelect.optionsPadding}
   final EdgeInsetsGeometry? optionsPadding;
 
-  /// {@macro Select.anchor}
+  /// {@macro UnaSelect.anchor}
   final AnchorBase? anchor;
 
-  /// {@macro Select.searchPadding}
+  /// {@macro UnaSelect.searchPadding}
   final EdgeInsetsGeometry? searchPadding;
 
-  /// {@macro Select.clearSearchOnClose}
+  /// {@macro UnaSelect.clearSearchOnClose}
   final bool? clearSearchOnClose;
 
-  /// {@macro Popover.filter}
+  /// {@macro UnaPopover.filter}
   final ImageFilter? filter;
 
   /// The decoration of the options popover, as opposed to [decoration] which
   /// styles the trigger. Menus can carry their own palette (see
-  /// `ThemeData.menuColorScheme`), so the options surface cannot simply
-  /// fall back to the page's `PopoverTheme`.
+  /// `UnaThemeData.menuColorScheme`), so the options surface cannot simply
+  /// fall back to the page's `UnaPopoverTheme`.
   final UnaDecoration? popoverDecoration;
 
-  /// {@macro Popover.shadows}
+  /// {@macro UnaPopover.shadows}
   final List<BoxShadow>? shadows;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static SelectTheme? lerp(
-    SelectTheme? a,
-    SelectTheme? b,
+  static UnaSelectTheme? lerp(
+    UnaSelectTheme? a,
+    UnaSelectTheme? b,
     double t,
-  ) => _$SelectTheme.lerp(a, b, t);
+  ) => _$UnaSelectTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is SelectTheme &&
+      other is UnaSelectTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 

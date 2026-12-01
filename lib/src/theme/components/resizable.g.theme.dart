@@ -9,10 +9,14 @@ part of 'resizable.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ResizableTheme {
+mixin _$UnaResizableTheme {
   bool get canMerge => true;
 
-  static ResizableTheme? lerp(ResizableTheme? a, ResizableTheme? b, double t) {
+  static UnaResizableTheme? lerp(
+    UnaResizableTheme? a,
+    UnaResizableTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$ResizableTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ResizableTheme(
+    return UnaResizableTheme(
       mainAxisAlignment: t < 0.5 ? a.mainAxisAlignment : b.mainAxisAlignment,
       crossAxisAlignment: t < 0.5 ? a.crossAxisAlignment : b.crossAxisAlignment,
       mainAxisSize: t < 0.5 ? a.mainAxisSize : b.mainAxisSize,
@@ -50,7 +54,7 @@ mixin _$ResizableTheme {
     );
   }
 
-  ResizableTheme copyWith({
+  UnaResizableTheme copyWith({
     MainAxisAlignment? mainAxisAlignment,
     CrossAxisAlignment? crossAxisAlignment,
     MainAxisSize? mainAxisSize,
@@ -65,9 +69,9 @@ mixin _$ResizableTheme {
     double? dividerThickness,
     Color? dividerColor,
   }) {
-    final _this = (this as ResizableTheme);
+    final _this = (this as UnaResizableTheme);
 
-    return ResizableTheme(
+    return UnaResizableTheme(
       mainAxisAlignment: mainAxisAlignment ?? _this.mainAxisAlignment,
       crossAxisAlignment: crossAxisAlignment ?? _this.crossAxisAlignment,
       mainAxisSize: mainAxisSize ?? _this.mainAxisSize,
@@ -84,8 +88,8 @@ mixin _$ResizableTheme {
     );
   }
 
-  ResizableTheme merge(ResizableTheme? other) {
-    final _this = (this as ResizableTheme);
+  UnaResizableTheme merge(UnaResizableTheme? other) {
+    final _this = (this as UnaResizableTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -124,8 +128,8 @@ mixin _$ResizableTheme {
       return false;
     }
 
-    final _this = (this as ResizableTheme);
-    final _other = (other as ResizableTheme);
+    final _this = (this as UnaResizableTheme);
+    final _other = (other as UnaResizableTheme);
 
     return _other.mainAxisAlignment == _this.mainAxisAlignment &&
         _other.crossAxisAlignment == _this.crossAxisAlignment &&
@@ -144,7 +148,7 @@ mixin _$ResizableTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ResizableTheme);
+    final _this = (this as UnaResizableTheme);
 
     return Object.hash(
       runtimeType,

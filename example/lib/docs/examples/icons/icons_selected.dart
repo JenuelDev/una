@@ -17,12 +17,12 @@ class _IconsSelectedExampleState extends State<IconsSelectedExample> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = UnaTheme.of(context).colorScheme;
     return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: 8,
       children: [
-        IconButton.ghost(
+        UnaIconButton.ghost(
           icon: PhosphorIcon(
             liked ? PhosphorIconsFill.heart : PhosphorIconsRegular.heart,
             color: liked ? scheme.destructive : null,
@@ -30,7 +30,7 @@ class _IconsSelectedExampleState extends State<IconsSelectedExample> {
           semanticLabel: liked ? 'Unlike' : 'Like',
           onPressed: () => setState(() => liked = !liked),
         ),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           icon: PhosphorIcon(
             saved
                 ? PhosphorIconsFill.bookmarkSimple
@@ -40,7 +40,7 @@ class _IconsSelectedExampleState extends State<IconsSelectedExample> {
           semanticLabel: saved ? 'Remove from saved' : 'Save',
           onPressed: () => setState(() => saved = !saved),
         ),
-        IconButton.ghost(
+        UnaIconButton.ghost(
           icon: PhosphorIcon(
             following ? PhosphorIconsFill.bell : PhosphorIconsRegular.bell,
             color: following ? scheme.tint : null,

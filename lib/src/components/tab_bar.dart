@@ -5,23 +5,23 @@ import 'package:una/src/theme/theme.dart';
 
 /// A row of tabs for switching between the views of a page. It reports
 /// which tab was chosen; showing the matching view is up to the caller, a
-/// `TabBarView` or — with the two put together — a `Tabs`.
+/// `UnaTabBarView` or — with the two put together — a `UnaTabs`.
 ///
 /// ```dart
-/// TabBar<Section>(
+/// UnaTabBar<Section>(
 ///   value: section,
 ///   onChanged: (value) => setState(() => section = value),
 ///   tabs: const [
-///     Tab(value: Section.posts, child: Text('Posts')),
-///     Tab(value: Section.about, child: Text('About')),
-///     Tab(value: Section.experience, child: Text('Experience')),
+///     UnaTab(value: Section.posts, child: Text('Posts')),
+///     UnaTab(value: Section.about, child: Text('About')),
+///     UnaTab(value: Section.experience, child: Text('Experience')),
 ///   ],
 /// )
 /// ```
 ///
-/// It has two looks. [TabBarVariant.underline], the default, is text tabs
+/// It has two looks. [UnaTabBarVariant.underline], the default, is text tabs
 /// on the page with a line under the selected one: the sections of a page,
-/// or the `bottom` of an `AppBar`. [TabBarVariant.segmented] is a filled
+/// or the `bottom` of a `UnaAppBar`. [UnaTabBarVariant.segmented] is a filled
 /// strip with a raised pill on the selected tab: a few views of the same
 /// thing. In both the selection is one shape that slides to the tab that
 /// was chosen, stretching a little on the way — the theme's `Motion` sets
@@ -32,21 +32,21 @@ import 'package:una/src/theme/theme.dart';
 /// it is a list of tabs and which one is selected.
 ///
 /// To pick a value rather than show a view — a unit, a density, light or
-/// dark — use a `SegmentedControl`: it looks like the segmented bar and is
+/// dark — use a `UnaSegmentedControl`: it looks like the segmented bar and is
 /// announced as a set of radio buttons.
 ///
 /// See also:
 ///
-///  * `TabBarView`, the pages that go with a bar placed apart from them.
-///  * [TabsController], which links the two.
-class TabBar<T> extends StatefulWidget {
+///  * `UnaTabBarView`, the pages that go with a bar placed apart from them.
+///  * [UnaTabsController], which links the two.
+class UnaTabBar<T> extends StatefulWidget {
   /// Creates a tab bar.
-  const TabBar({
+  const UnaTabBar({
     required this.tabs,
     this.value,
     this.onChanged,
     this.controller,
-    this.variant = TabBarVariant.underline,
+    this.variant = UnaTabBarVariant.underline,
     this.expandTabs,
     this.tabAlignment,
     this.scrollable = false,
@@ -58,7 +58,7 @@ class TabBar<T> extends StatefulWidget {
        );
 
   /// The tabs, in order. A tab's `content` is not shown here.
-  final List<Tab<T>> tabs;
+  final List<UnaTab<T>> tabs;
 
   /// The value of the selected tab, when there is no [controller]. With a
   /// value no tab has, none is selected and the indicator fades out.
@@ -69,18 +69,18 @@ class TabBar<T> extends StatefulWidget {
   final ValueChanged<T>? onChanged;
 
   /// Holds the selection in place of [value], and makes the indicator
-  /// follow a `TabBarView` on the same controller while it is dragged.
-  final TabsController<T>? controller;
+  /// follow a `UnaTabBarView` on the same controller while it is dragged.
+  final UnaTabsController<T>? controller;
 
   /// How the bar is drawn.
-  final TabBarVariant variant;
+  final UnaTabBarVariant variant;
 
   /// Whether the tabs share the available width equally.
   ///
   /// Underline tabs do by default; without it each is as wide as its label
   /// plus its padding and the row scrolls when it does not fit. The
   /// segmented strip is as wide as its tabs by default, or as the theme's
-  /// `TabsTheme.expandTabs` says.
+  /// `UnaTabsTheme.expandTabs` says.
   final bool? expandTabs;
 
   /// Where a segmented strip that does not [expandTabs] sits in a parent
@@ -96,10 +96,10 @@ class TabBar<T> extends StatefulWidget {
   final bool showBorder;
 
   @override
-  State<TabBar<T>> createState() => _TabBarState<T>();
+  State<UnaTabBar<T>> createState() => _TabBarState<T>();
 }
 
-class _TabBarState<T> extends State<TabBar<T>> {
+class _TabBarState<T> extends State<UnaTabBar<T>> {
   @override
   void initState() {
     super.initState();
@@ -107,7 +107,7 @@ class _TabBarState<T> extends State<TabBar<T>> {
   }
 
   @override
-  void didUpdateWidget(TabBar<T> oldWidget) {
+  void didUpdateWidget(UnaTabBar<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(widget.controller, oldWidget.controller)) {
       oldWidget.controller?.removeListener(_changed);
@@ -134,7 +134,7 @@ class _TabBarState<T> extends State<TabBar<T>> {
     final controller = widget.controller;
     final value = controller != null ? controller.value : widget.value;
     final selected = widget.tabs.indexWhere((tab) => tab.value == value);
-    final segmented = widget.variant == TabBarVariant.segmented;
+    final segmented = widget.variant == UnaTabBarVariant.segmented;
     return TabList(
       items: tabListItems(widget.tabs),
       selectedIndex: selected < 0 ? null : selected,
@@ -144,7 +144,7 @@ class _TabBarState<T> extends State<TabBar<T>> {
       variant: widget.variant,
       expand:
           widget.expandTabs ??
-          (!segmented || (Theme.of(context).tabsTheme.expandTabs ?? false)),
+          (!segmented || (UnaTheme.of(context).tabsTheme.expandTabs ?? false)),
       scrollable: widget.scrollable,
       showBorder: widget.showBorder,
       alignment: widget.tabAlignment,

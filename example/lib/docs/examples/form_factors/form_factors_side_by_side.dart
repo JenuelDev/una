@@ -8,12 +8,12 @@ class FormFactorsSideBySideExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     Widget column(FormFactor formFactor) {
       return SizedBox(
         width: 260,
-        child: Theme(
+        child: UnaTheme(
           data: theme.withFormFactor(formFactor),
           child: _Controls(
             title: switch (formFactor) {
@@ -43,7 +43,7 @@ class _Controls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final style = theme.style;
     return UnaColumn(
       gap: GapSize.lg,
@@ -57,17 +57,17 @@ class _Controls extends StatelessWidget {
           'body text ${style.body.fontSize.round()}.',
           style: theme.textTheme.p,
         ),
-        const TextField(placeholder: Text('Email')),
-        Button(onPressed: () {}, child: const Text('Continue')),
+        const UnaTextField(placeholder: Text('Email')),
+        UnaButton(onPressed: () {}, child: const Text('Continue')),
         const Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            Chip(label: Text('Remote'), selected: true),
-            Chip(label: Text('Hybrid')),
+            UnaChip(label: Text('Remote'), selected: true),
+            UnaChip(label: Text('Hybrid')),
           ],
         ),
-        const Checkbox(value: true, label: Text('Remember me')),
+        const UnaCheckbox(value: true, label: Text('Remember me')),
       ],
     );
   }

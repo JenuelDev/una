@@ -9,12 +9,12 @@ import 'package:una/src/utils/early_escape.dart';
 import 'package:una/src/utils/focus_visibility.dart';
 import 'package:una/src/utils/pointer_kinds.dart';
 
-/// {@template HoverCard}
+/// {@template UnaHoverCard}
 /// Shows a card of supplementary content when the pointer rests on its
 /// [child]: who is behind a name, where a link leads, what a term means.
 /// shadcn/ui's `HoverCard`.
 ///
-/// The card is a `Popover` that nobody has to open:
+/// The card is a `UnaPopover` that nobody has to open:
 ///
 /// * **A mouse** opens it by resting on the child for [openDelay] and
 ///   closes it [closeDelay] after leaving. Child and card are one hover
@@ -29,11 +29,11 @@ import 'package:una/src/utils/pointer_kinds.dart';
 /// What the card shows is for looking something up, not for getting
 /// something done: whatever it offers has to be reachable some other way,
 /// since a card that opens on hover is easy to miss. For a panel the user
-/// opens on purpose, use a `Popover`; for a line of text naming a control,
-/// a `Tooltip`.
+/// opens on purpose, use a `UnaPopover`; for a line of text naming a control,
+/// a `UnaTooltip`.
 ///
 /// ```dart
-/// HoverCard(
+/// UnaHoverCard(
 ///   builder: (context) => const SizedBox(
 ///     width: 260,
 ///     child: Text('Maya Lindqvist designs type at Acme.'),
@@ -42,9 +42,9 @@ import 'package:una/src/utils/pointer_kinds.dart';
 /// )
 /// ```
 /// {@endtemplate}
-class HoverCard extends StatefulWidget {
-  /// {@macro HoverCard}
-  const HoverCard({
+class UnaHoverCard extends StatefulWidget {
+  /// {@macro UnaHoverCard}
+  const UnaHoverCard({
     super.key,
     required this.child,
     required this.builder,
@@ -79,7 +79,7 @@ class HoverCard extends StatefulWidget {
   final AnchorBase? anchor;
 
   /// Whether the card has an arrow pointing at [child]. Defaults to the
-  /// popover theme's, and then to false. See `Popover.showArrow`.
+  /// popover theme's, and then to false. See `UnaPopover.showArrow`.
   final bool? showArrow;
 
   /// The space between the edge of the card and its content. Defaults to
@@ -94,15 +94,15 @@ class HoverCard extends StatefulWidget {
   final ValueChanged<bool>? onOpenChanged;
 
   @override
-  State<HoverCard> createState() => _HoverCardState();
+  State<UnaHoverCard> createState() => _HoverCardState();
 }
 
-class _HoverCardState extends State<HoverCard> {
-  final _controller = PopoverController();
+class _HoverCardState extends State<UnaHoverCard> {
+  final _controller = UnaPopoverController();
 
   /// Around child and card: it has the focus while either does.
   final _focusNode = FocusNode(
-    debugLabel: 'HoverCard',
+    debugLabel: 'UnaHoverCard',
     canRequestFocus: false,
     skipTraversal: true,
   );
@@ -144,7 +144,7 @@ class _HoverCardState extends State<HoverCard> {
   }
 
   @override
-  void didUpdateWidget(HoverCard oldWidget) {
+  void didUpdateWidget(UnaHoverCard oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!widget.enabled && oldWidget.enabled) _closeNow();
   }
@@ -179,7 +179,7 @@ class _HoverCardState extends State<HoverCard> {
     widget.onOpenChanged?.call(open);
   }
 
-  /// Opens after [HoverCard.openDelay], unless the reason to has gone by
+  /// Opens after [UnaHoverCard.openDelay], unless the reason to has gone by
   /// then.
   void _scheduleOpen() {
     _closeTimer?.cancel();
@@ -192,7 +192,7 @@ class _HoverCardState extends State<HoverCard> {
     });
   }
 
-  /// Closes after [HoverCard.closeDelay], unless the pointer or the focus
+  /// Closes after [UnaHoverCard.closeDelay], unless the pointer or the focus
   /// has come back by then.
   void _scheduleClose() {
     _openTimer?.cancel();
@@ -232,7 +232,7 @@ class _HoverCardState extends State<HoverCard> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final padding =
         widget.padding ??
         theme.popoverTheme.padding ??
@@ -242,7 +242,7 @@ class _HoverCardState extends State<HoverCard> {
       focusNode: _focusNode,
       includeSemantics: false,
       onFocusChange: _onFocusChange,
-      child: Popover(
+      child: UnaPopover(
         controller: _controller,
         // It assists the child; the caret and the focus stay where they
         // are.

@@ -7,12 +7,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// `Button(loading:)`, `IconButton(loading:)` and `IconButton(tooltip:)`.
+/// `UnaButton(loading:)`, `UnaIconButton(loading:)` and
+/// `UnaIconButton(tooltip:)`.
 void main() {
   Future<void> pump(
     WidgetTester tester,
     Widget child, {
-    ThemeData? theme,
+    UnaThemeData? theme,
     double textScale = 1,
     Size size = const Size(800, 400),
   }) async {
@@ -59,7 +60,7 @@ void main() {
     return opacity;
   }
 
-  group('Button(loading:)', () {
+  group('UnaButton(loading:)', () {
     for (final (name, leading) in <(String, Widget?)>[
       ('a label alone', null),
       ('a leading icon', const PhosphorIcon(PhosphorIconsRegular.floppyDisk)),
@@ -73,7 +74,7 @@ void main() {
           StatefulBuilder(
             builder: (context, setState) {
               rebuild = setState;
-              return Button(
+              return UnaButton(
                 loading: loading,
                 leading: leading,
                 onPressed: () {},
@@ -82,17 +83,17 @@ void main() {
             },
           ),
         );
-        final button = find.byType(Button);
+        final button = find.byType(UnaButton);
         final rest = tester.getSize(button);
         final label = tester.getRect(find.text('Save changes'));
-        expect(find.byType(Spinner), findsNothing);
+        expect(find.byType(UnaSpinner), findsNothing);
 
         rebuild(() => loading = true);
         expect(await frames(tester, button), everyElement(rest));
-        expect(find.byType(Spinner), findsOneWidget);
+        expect(find.byType(UnaSpinner), findsOneWidget);
         // The label has not moved, whether or not it still shows.
         expect(tester.getRect(find.text('Save changes')), label);
-        final spinner = tester.getRect(find.byType(Spinner));
+        final spinner = tester.getRect(find.byType(UnaSpinner));
         if (leading == null) {
           // Over the label, which is out of sight.
           expect(spinner.center.dx, moreOrLessEquals(label.center.dx));
@@ -107,7 +108,7 @@ void main() {
 
         rebuild(() => loading = false);
         expect(await frames(tester, button), everyElement(rest));
-        expect(find.byType(Spinner), findsNothing);
+        expect(find.byType(UnaSpinner), findsNothing);
         expect(opacityOf(tester, find.text('Save changes')), 1);
         // Nothing is left running.
         await tester.pumpAndSettle();
@@ -124,7 +125,7 @@ void main() {
         StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return Button(
+            return UnaButton(
               loading: loading,
               onPressed: () {},
               child: const Text('Save'),
@@ -137,7 +138,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pump(const Duration(milliseconds: 40));
       expect(opacityOf(tester, find.text('Save')), inExclusiveRange(0, 1));
-      await frames(tester, find.byType(Button));
+      await frames(tester, find.byType(UnaButton));
       expect(opacityOf(tester, find.text('Save')), 0);
     });
 
@@ -153,7 +154,7 @@ void main() {
         StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return Button(
+            return UnaButton(
               focusNode: focusNode,
               loading: loading,
               onPressed: () => presses++,
@@ -169,10 +170,10 @@ void main() {
       expect(presses, 1);
 
       rebuild(() => loading = true);
-      await frames(tester, find.byType(Button));
+      await frames(tester, find.byType(UnaButton));
       expect(focusNode.hasFocus, isTrue);
-      await tester.tap(find.byType(Button));
-      await tester.longPress(find.byType(Button));
+      await tester.tap(find.byType(UnaButton));
+      await tester.longPress(find.byType(UnaButton));
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.sendKeyEvent(LogicalKeyboardKey.space);
       await tester.pump();
@@ -183,7 +184,7 @@ void main() {
             .widget<Opacity>(
               find
                   .descendant(
-                    of: find.byType(Button),
+                    of: find.byType(UnaButton),
                     matching: find.byType(Opacity),
                   )
                   .first,
@@ -193,8 +194,8 @@ void main() {
       );
 
       rebuild(() => loading = false);
-      await frames(tester, find.byType(Button));
-      await tester.tap(find.byType(Button));
+      await frames(tester, find.byType(UnaButton));
+      await tester.tap(find.byType(UnaButton));
       expect(presses, 2);
     });
 
@@ -203,26 +204,26 @@ void main() {
     ) async {
       await pump(
         tester,
-        Button.outline(
+        UnaButton.outline(
           loading: true,
           onPressed: () {},
           child: const Text('Save'),
         ),
       );
-      await frames(tester, find.byType(Button));
+      await frames(tester, find.byType(UnaButton));
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: Offset.zero);
       addTearDown(mouse.removePointer);
-      await mouse.moveTo(tester.getCenter(find.byType(Button)));
-      await frames(tester, find.byType(Button));
+      await mouse.moveTo(tester.getCenter(find.byType(UnaButton)));
+      await frames(tester, find.byType(UnaButton));
       expect(
         RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1),
         SystemMouseCursors.basic,
       );
-      final theme = Theme.of(tester.element(find.byType(Button)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaButton)));
       final decorator = tester.widget<Decorator>(
         find.descendant(
-          of: find.byType(Button),
+          of: find.byType(UnaButton),
           matching: find.byType(Decorator),
         ),
       );
@@ -236,9 +237,9 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        Button(loading: true, onPressed: () {}, child: const Text('Save')),
+        UnaButton(loading: true, onPressed: () {}, child: const Text('Save')),
       );
-      await frames(tester, find.byType(Button));
+      await frames(tester, find.byType(UnaButton));
       // One node: the button, by its label, busy and not to be pressed.
       final data = tester.getSemantics(find.text('Save')).getSemanticsData();
       expect(data.label, 'Save');
@@ -258,7 +259,7 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
         await pump(
           tester,
-          Button(
+          UnaButton(
             loading: true,
             leading: const PhosphorIcon(PhosphorIconsRegular.floppyDisk),
             onPressed: () {},
@@ -266,10 +267,10 @@ void main() {
           ),
           textScale: scale,
         );
-        await frames(tester, find.byType(Button));
+        await frames(tester, find.byType(UnaButton));
         expect(tester.takeException(), isNull);
-        final theme = Theme.of(tester.element(find.byType(Button)));
-        final height = tester.getSize(find.byType(Button)).height;
+        final theme = UnaTheme.of(tester.element(find.byType(UnaButton)));
+        final height = tester.getSize(find.byType(UnaButton)).height;
         final floor = theme.buttonSizesTheme.regular!.height;
         if (scale == 1) {
           expect(height, floor);
@@ -293,26 +294,26 @@ void main() {
         StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return Button(
+            return UnaButton(
               loading: loading,
               onPressed: () {},
               child: const Text('Save'),
             );
           },
         ),
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
       );
       rebuild(() => loading = true);
       await tester.pump();
       await tester.pump();
       await tester.pump();
       expect(tester.takeException(), isNull);
-      expect(find.byType(Spinner), findsOneWidget);
+      expect(find.byType(UnaSpinner), findsOneWidget);
       expect(opacityOf(tester, find.text('Save')), 0);
       rebuild(() => loading = false);
       await tester.pump();
       await tester.pump();
-      expect(find.byType(Spinner), findsNothing);
+      expect(find.byType(UnaSpinner), findsNothing);
     });
 
     for (final expands in [false, true]) {
@@ -327,10 +328,10 @@ void main() {
             child: StatefulBuilder(
               builder: (context, setState) {
                 rebuild = setState;
-                return Button(
+                return UnaButton(
                   loading: loading,
                   expands: expands,
-                  style: const ButtonTheme(width: double.infinity),
+                  style: const UnaButtonTheme(width: double.infinity),
                   onPressed: () {},
                   child: const Flexible(
                     child: Text(
@@ -343,19 +344,25 @@ void main() {
             ),
           ),
         );
-        final rest = tester.getSize(find.byType(Button));
+        final rest = tester.getSize(find.byType(UnaButton));
         rebuild(() => loading = true);
-        expect(await frames(tester, find.byType(Button)), everyElement(rest));
+        expect(
+          await frames(tester, find.byType(UnaButton)),
+          everyElement(rest),
+        );
         expect(tester.takeException(), isNull);
-        expect(find.byType(Spinner), findsOneWidget);
+        expect(find.byType(UnaSpinner), findsOneWidget);
         rebuild(() => loading = false);
-        expect(await frames(tester, find.byType(Button)), everyElement(rest));
+        expect(
+          await frames(tester, find.byType(UnaButton)),
+          everyElement(rest),
+        );
         expect(tester.takeException(), isNull);
       });
     }
   });
 
-  group('IconButton', () {
+  group('UnaIconButton', () {
     testWidgets('loading: the spinner takes the place of the icon in a '
         'button that stays square', (tester) async {
       var loading = false;
@@ -365,7 +372,7 @@ void main() {
         StatefulBuilder(
           builder: (context, setState) {
             rebuild = setState;
-            return IconButton.outline(
+            return UnaIconButton.outline(
               loading: loading,
               tooltip: 'Refresh',
               onPressed: () {},
@@ -374,13 +381,16 @@ void main() {
           },
         ),
       );
-      final rest = tester.getSize(find.byType(IconButton));
+      final rest = tester.getSize(find.byType(UnaIconButton));
       expect(rest.width, rest.height);
       rebuild(() => loading = true);
-      expect(await frames(tester, find.byType(IconButton)), everyElement(rest));
       expect(
-        tester.getCenter(find.byType(Spinner)),
-        tester.getCenter(find.byType(IconButton)),
+        await frames(tester, find.byType(UnaIconButton)),
+        everyElement(rest),
+      );
+      expect(
+        tester.getCenter(find.byType(UnaSpinner)),
+        tester.getCenter(find.byType(UnaIconButton)),
       );
       expect(opacityOf(tester, find.bySubtype<Icon>()), 0);
     });
@@ -395,7 +405,7 @@ void main() {
       addTearDown(focusNode.dispose);
       await pump(
         tester,
-        IconButton.ghost(
+        UnaIconButton.ghost(
           focusNode: focusNode,
           tooltip: 'Archive',
           onPressed: () => presses++,
@@ -423,7 +433,7 @@ void main() {
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       await mouse.addPointer(location: Offset.zero);
       addTearDown(mouse.removePointer);
-      await mouse.moveTo(tester.getCenter(find.byType(IconButton)));
+      await mouse.moveTo(tester.getCenter(find.byType(UnaIconButton)));
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
@@ -440,7 +450,7 @@ void main() {
       }
       expect(find.text('Archive'), findsOneWidget);
       // The tap still goes to the button.
-      await tester.tap(find.byType(IconButton));
+      await tester.tap(find.byType(UnaIconButton));
       await tester.pump();
       expect(presses, 2);
       handle.dispose();
@@ -450,7 +460,7 @@ void main() {
         'node', (tester) async {
       await pump(
         tester,
-        IconButton(
+        UnaIconButton(
           tooltip: 'Archive',
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.archive),
@@ -471,7 +481,7 @@ void main() {
       addTearDown(node.dispose);
       await pump(
         tester,
-        IconButton(
+        UnaIconButton(
           tooltip: 'Archive',
           focusNode: node,
           onPressed: () {},
@@ -491,7 +501,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        IconButton(
+        UnaIconButton(
           tooltip: 'Sync',
           semanticLabel: 'Synchronise the library',
           loading: true,
@@ -499,7 +509,7 @@ void main() {
           icon: const PhosphorIcon(PhosphorIconsRegular.arrowsClockwise),
         ),
       );
-      await frames(tester, find.byType(IconButton));
+      await frames(tester, find.byType(UnaIconButton));
       expect(find.bySemanticsLabel('Sync'), findsNothing);
       final data = tester
           .getSemantics(find.bySemanticsLabel(RegExp('Synchronise')))
@@ -515,12 +525,12 @@ void main() {
     ) async {
       await pump(
         tester,
-        IconButton(
+        UnaIconButton(
           onPressed: () {},
           icon: const PhosphorIcon(PhosphorIconsRegular.archive),
         ),
       );
-      expect(find.byType(Tooltip), findsNothing);
+      expect(find.byType(UnaTooltip), findsNothing);
       expect(find.byType(MergeSemantics), findsNothing);
     });
   });

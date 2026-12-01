@@ -20,16 +20,16 @@ class _ButtonGroupVerticalExampleState
       mainAxisSize: MainAxisSize.min,
       children: [
         // Zoom controls, stacked.
-        ButtonGroup(
+        UnaButtonGroup(
           axis: Axis.vertical,
           semanticLabel: 'Zoom',
           children: [
-            IconButton.outline(
+            UnaIconButton.outline(
               tooltip: 'Zoom in',
               onPressed: () {},
               icon: const PhosphorIcon(PhosphorIconsRegular.plus),
             ),
-            IconButton.outline(
+            UnaIconButton.outline(
               tooltip: 'Zoom out',
               onPressed: () {},
               icon: const PhosphorIcon(PhosphorIconsRegular.minus),
@@ -37,23 +37,23 @@ class _ButtonGroupVerticalExampleState
           ],
         ),
         // A toggle group with no gap is joined the same way.
-        ToggleGroup<String>.multiple(
+        UnaToggleGroup<String>.multiple(
           gap: 0,
-          variant: ToggleVariant.outline,
+          variant: UnaToggleVariant.outline,
           values: _marks,
           onValuesChanged: (marks) => setState(() => _marks = marks),
           items: const [
-            ToggleGroupItem(
+            UnaToggleGroupItem(
               value: 'bold',
               semanticLabel: 'Bold',
               child: PhosphorIcon(PhosphorIconsRegular.textB),
             ),
-            ToggleGroupItem(
+            UnaToggleGroupItem(
               value: 'italic',
               semanticLabel: 'Italic',
               child: PhosphorIcon(PhosphorIconsRegular.textItalic),
             ),
-            ToggleGroupItem(
+            UnaToggleGroupItem(
               value: 'underline',
               semanticLabel: 'Underline',
               child: PhosphorIcon(PhosphorIconsRegular.textUnderline),

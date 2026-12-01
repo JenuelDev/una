@@ -37,7 +37,7 @@ class ShowcaseDemos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -68,9 +68,9 @@ class _DemoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
-    return ListTile(
+    return UnaListTile(
       padding: const EdgeInsets.symmetric(
         horizontal: ShowcaseDemos._inset,
         vertical: 8,

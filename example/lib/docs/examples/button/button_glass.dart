@@ -15,7 +15,7 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       child: ClipRRect(
@@ -37,13 +37,13 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
                   children: [
                     Row(
                       children: [
-                        IconButton.glass(
+                        UnaIconButton.glass(
                           icon: const PhosphorIcon(PhosphorIconsRegular.x),
                           semanticLabel: 'Close',
                           onPressed: () {},
                         ),
                         const Spacer(),
-                        IconButton.glass(
+                        UnaIconButton.glass(
                           icon: const PhosphorIcon(
                             PhosphorIconsRegular.shareNetwork,
                           ),
@@ -57,7 +57,7 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       spacing: 8,
                       children: [
-                        Button.glass(
+                        UnaButton.glass(
                           leading: PhosphorIcon(
                             _saved
                                 ? PhosphorIconsFill.bookmarkSimple
@@ -66,7 +66,7 @@ class _ButtonGlassExampleState extends State<ButtonGlassExample> {
                           onPressed: () => setState(() => _saved = !_saved),
                           child: Text(_saved ? 'Saved' : 'Save'),
                         ),
-                        const Button.glass(child: Text('Book')),
+                        const UnaButton.glass(child: Text('Book')),
                       ],
                     ),
                   ],

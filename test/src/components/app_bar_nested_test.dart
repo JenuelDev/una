@@ -11,12 +11,12 @@ import '../../una_harness.dart';
 void main() {
   final navigator = GlobalKey<NavigatorState>();
 
-  Widget page(String title) => Scaffold(
-    appBar: AppBar(title: Text(title)),
+  Widget page(String title) => UnaScaffold(
+    appBar: UnaAppBar(title: Text(title)),
     body: const SizedBox.expand(),
   );
 
-  Widget shell({bool drawer = true, bool endDrawer = false}) => Scaffold(
+  Widget shell({bool drawer = true, bool endDrawer = false}) => UnaScaffold(
     drawer: drawer ? const Text('Menu') : null,
     endDrawer: endDrawer ? const Text('Filters') : null,
     body: Navigator(
@@ -28,7 +28,7 @@ void main() {
   );
 
   Finder button(String label) => find.byWidgetPredicate(
-    (w) => w is IconButton && w.semanticLabel == label,
+    (w) => w is UnaIconButton && w.semanticLabel == label,
   );
 
   testWidgets("a page's own bar opens the shell's drawer", (tester) async {
@@ -51,12 +51,12 @@ void main() {
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.byType(UnaBackButton), findsOneWidget);
     expect(
       find.descendant(
         of: find.ancestor(
           of: find.text('Lofoten'),
-          matching: find.byType(AppBar),
+          matching: find.byType(UnaAppBar),
         ),
         matching: button('Open menu'),
       ),
@@ -80,8 +80,8 @@ void main() {
       formFactor: FormFactor.mobile,
     );
     final context = tester.element(find.text('Trips'));
-    expect(Scaffold.withDrawerOf(context), isNull);
-    final shellState = Scaffold.withDrawerOf(context, end: true);
+    expect(UnaScaffold.withDrawerOf(context), isNull);
+    final shellState = UnaScaffold.withDrawerOf(context, end: true);
     expect(shellState, isNotNull);
     expect(shellState!.hasEndDrawer, isTrue);
   });

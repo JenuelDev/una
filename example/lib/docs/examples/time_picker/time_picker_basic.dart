@@ -15,7 +15,7 @@ class _TimePickerBasicExampleState extends State<TimePickerBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    return TimePicker(
+    return UnaTimePicker(
       value: time,
       onChanged: (value) => setState(() => time = value),
     );

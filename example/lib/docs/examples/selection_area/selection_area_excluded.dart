@@ -15,7 +15,7 @@ class _SelectionAreaExcludedExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
@@ -23,7 +23,7 @@ class _SelectionAreaExcludedExampleState
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SelectionArea(
+          UnaSelectionArea(
             onSelectionChanged: (content) {
               setState(() => selected = content?.plainText ?? '');
             },
@@ -40,7 +40,7 @@ class _SelectionAreaExcludedExampleState
                 const Gap.sm(),
                 // Chrome that should not end up on the clipboard.
                 const SelectionContainer.disabled(
-                  child: Badge.secondary(child: Text('Expires in 3 days')),
+                  child: UnaBadge.secondary(child: Text('Expires in 3 days')),
                 ),
               ],
             ),

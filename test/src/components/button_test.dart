@@ -1,6 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart'
-    hide ButtonTheme, IconButton, Theme, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +19,7 @@ import '../../una_harness.dart';
 
 void main() {
   // Helper method to create a test widget wrapped in UnaApp and Scaffold
-  Widget createTestWidget(Widget child, {ThemeData? theme}) {
+  Widget createTestWidget(Widget child, {UnaThemeData? theme}) {
     return UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
       theme: theme,
@@ -38,8 +37,8 @@ void main() {
         createTestWidget(
           const SizedBox(
             width: 120,
-            child: Button(
-              style: ButtonTheme(width: double.infinity),
+            child: UnaButton(
+              style: UnaButtonTheme(width: double.infinity),
               expands: true,
               child: Flexible(
                 child: Text(
@@ -61,7 +60,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button(
+          const UnaButton(
             child: Text('Primary Button'),
           ),
         ),
@@ -75,8 +74,8 @@ void main() {
       expect(rowFinder, findsOneWidget);
 
       // Verify the button is enabled by default
-      expect(find.byType(Button), findsOneWidget);
-      final button = tester.widget<Button>(find.byType(Button));
+      expect(find.byType(UnaButton), findsOneWidget);
+      final button = tester.widget<UnaButton>(find.byType(UnaButton));
       expect(button.enabled, true);
     });
 
@@ -85,7 +84,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.destructive(
+          const UnaButton.destructive(
             child: Text('Destructive Button'),
           ),
         ),
@@ -104,7 +103,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.outline(
+          const UnaButton.outline(
             child: Text('Outline Button'),
           ),
         ),
@@ -123,7 +122,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.secondary(
+          const UnaButton.secondary(
             child: Text('Secondary Button'),
           ),
         ),
@@ -140,7 +139,7 @@ void main() {
     testWidgets('renders ghost variant correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.ghost(
+          const UnaButton.ghost(
             child: Text('Ghost Button'),
           ),
         ),
@@ -157,7 +156,7 @@ void main() {
     testWidgets('renders link variant correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.link(
+          const UnaButton.link(
             child: Text('Link Button'),
           ),
         ),
@@ -176,7 +175,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button(
+          const UnaButton(
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
             child: Text('Button with Icons'),
@@ -212,8 +211,8 @@ void main() {
 
       await tester.pumpWidget(
         createTestWidget(
-          const Button(
-            style: ButtonTheme(
+          const UnaButton(
+            style: UnaButtonTheme(
               backgroundColor: customBackgroundColor,
               padding: customPadding,
               width: customWidth,
@@ -224,7 +223,7 @@ void main() {
       );
 
       // Find the Button widget
-      final buttonFinder = find.byType(Button);
+      final buttonFinder = find.byType(UnaButton);
       expect(buttonFinder, findsOneWidget);
 
       // Find the ConstrainedBox that applies width constraints
@@ -267,7 +266,7 @@ void main() {
       var pressed = false;
       await tester.pumpWidget(
         createTestWidget(
-          Button(
+          UnaButton(
             enabled: false,
             onPressed: () => pressed = true,
             child: const Text('Disabled Button'),
@@ -284,7 +283,7 @@ void main() {
       // Check opacity is reduced for disabled state
       final opacityFinder = find
           .descendant(
-            of: find.byType(Button),
+            of: find.byType(UnaButton),
             matching: find.byType(Opacity),
           )
           .first;
@@ -294,7 +293,7 @@ void main() {
 
       // Verify AbsorbPointer is present and absorbing events
       final absorbPointerFinder = find.descendant(
-        of: find.byType(Button),
+        of: find.byType(UnaButton),
         matching: find.byType(AbsorbPointer),
       );
       expect(absorbPointerFinder, findsOneWidget);
@@ -307,14 +306,14 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          Button(enabled: false, onPressed: () {}, child: const Text('X')),
-          theme: ThemeData(disabledOpacity: .3),
+          UnaButton(enabled: false, onPressed: () {}, child: const Text('X')),
+          theme: UnaThemeData(disabledOpacity: .3),
         ),
       );
       final opacity = tester.widget<Opacity>(
         find
             .descendant(
-              of: find.byType(Button),
+              of: find.byType(UnaButton),
               matching: find.byType(Opacity),
             )
             .first,
@@ -324,10 +323,13 @@ void main() {
 
     group('with no onPressed, no onLongPress and not loading', () {
       for (final (name, button) in <(String, Widget Function(FocusNode))>[
-        ('Button', (node) => Button(focusNode: node, child: const Text('X'))),
         (
-          'IconButton',
-          (node) => IconButton(
+          'Button',
+          (node) => UnaButton(focusNode: node, child: const Text('X')),
+        ),
+        (
+          'UnaIconButton',
+          (node) => UnaIconButton(
             focusNode: node,
             icon: const PhosphorIcon(PhosphorIconsRegular.archive),
           ),
@@ -349,7 +351,7 @@ void main() {
           );
           await mouse.addPointer(location: Offset.zero);
           addTearDown(mouse.removePointer);
-          await mouse.moveTo(tester.getCenter(find.byType(Button)));
+          await mouse.moveTo(tester.getCenter(find.byType(UnaButton)));
           await tester.pump();
           expect(
             RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1),
@@ -358,12 +360,12 @@ void main() {
           final opacity = tester.widget<Opacity>(
             find
                 .descendant(
-                  of: find.byType(Button),
+                  of: find.byType(UnaButton),
                   matching: find.byType(Opacity),
                 )
                 .first,
           );
-          expect(opacity.opacity, ThemeData().disabledOpacity);
+          expect(opacity.opacity, UnaThemeData().disabledOpacity);
         });
       }
 
@@ -378,12 +380,12 @@ void main() {
           createTestWidget(
             Column(
               children: [
-                Button(
+                UnaButton(
                   focusNode: nodes[0],
                   onLongPress: () {},
                   child: const Text('Hold'),
                 ),
-                Button(
+                UnaButton(
                   focusNode: nodes[1],
                   loading: true,
                   child: const Text('Busy'),
@@ -408,7 +410,7 @@ void main() {
       addTearDown(focusNode.dispose);
       await tester.pumpWidget(
         createTestWidget(
-          Button(
+          UnaButton(
             focusNode: focusNode,
             onPressed: () {},
             child: const Text('Focusable Button'),
@@ -425,7 +427,7 @@ void main() {
 
       // Check that Decorator reflects the focused state
       final decoratorFinder = find.descendant(
-        of: find.byType(Button),
+        of: find.byType(UnaButton),
         matching: find.byType(Decorator),
       );
       expect(decoratorFinder, findsOneWidget);
@@ -443,13 +445,13 @@ void main() {
         createTestWidget(
           Column(
             children: [
-              Button(
+              UnaButton(
                 focusNode: focusNode,
                 onFocusChange: changes.add,
                 onPressed: () {},
                 child: const Text('First'),
               ),
-              Button(onPressed: () {}, child: const Text('Second')),
+              UnaButton(onPressed: () {}, child: const Text('Second')),
             ],
           ),
         ),
@@ -483,7 +485,7 @@ void main() {
         createTestWidget(
           const Directionality(
             textDirection: TextDirection.rtl,
-            child: Button(
+            child: UnaButton(
               leading: Icon(Icons.arrow_back),
               trailing: Icon(Icons.arrow_forward),
               child: Text('RTL Button'),
@@ -521,7 +523,7 @@ void main() {
         createTestWidget(
           SizedBox(
             width: 120,
-            child: Button(
+            child: UnaButton(
               leading: const Icon(Icons.arrow_back),
               onPressed: () {},
               child: const Text('A label far too long for this button'),
@@ -530,7 +532,7 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-      final button = tester.getRect(find.byType(Button));
+      final button = tester.getRect(find.byType(UnaButton));
       final label = tester.getRect(find.byType(Text));
       expect(button.width, 120);
       expect(label.right, lessThanOrEqualTo(button.right));
@@ -552,7 +554,7 @@ void main() {
     ) async {
       Future<double> widthOf(Widget child) async {
         await tester.pumpWidget(
-          createTestWidget(Button(onPressed: () {}, child: child)),
+          createTestWidget(UnaButton(onPressed: () {}, child: child)),
         );
         return tester.getSize(find.text('Deploy')).width;
       }
@@ -568,8 +570,8 @@ void main() {
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button(
-            size: ButtonSize.lg,
+          const UnaButton(
+            size: UnaButtonSize.lg,
             child: Text('Large Button'),
           ),
         ),
@@ -577,14 +579,14 @@ void main() {
 
       // Verify the button renders with large size
       final constrainedBoxFinder = find.descendant(
-        of: find.byType(Button),
+        of: find.byType(UnaButton),
         matching: find.byType(ConstrainedBox),
       );
       expect(constrainedBoxFinder, findsOneWidget);
       final constrainedBox = tester.widget<ConstrainedBox>(
         constrainedBoxFinder,
       );
-      final theme = Theme.of(tester.element(find.byType(Button)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaButton)));
       expect(
         constrainedBox.constraints.minHeight,
         theme.buttonSizesTheme.lg?.height,
@@ -597,7 +599,7 @@ void main() {
       var pressed = false;
       await tester.pumpWidget(
         createTestWidget(
-          Button(
+          UnaButton(
             child: const Text('Press Me'),
             onPressed: () => pressed = true,
           ),
@@ -615,7 +617,7 @@ void main() {
     testWidgets('Button matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button(
+          const UnaButton(
             onPressed: _noop,
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
@@ -625,15 +627,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Button),
+        find.byType(UnaButton),
         matchesGoldenFile('goldens/button.png'),
       );
     });
 
-    testWidgets('Button.destructive matches goldens', (tester) async {
+    testWidgets('UnaButton.destructive matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.destructive(
+          const UnaButton.destructive(
             onPressed: _noop,
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
@@ -643,15 +645,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Button),
+        find.byType(UnaButton),
         matchesGoldenFile('goldens/button_destructive.png'),
       );
     });
 
-    testWidgets('Button.outline matches goldens', (tester) async {
+    testWidgets('UnaButton.outline matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.outline(
+          const UnaButton.outline(
             onPressed: _noop,
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
@@ -661,15 +663,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Button),
+        find.byType(UnaButton),
         matchesGoldenFile('goldens/button_outline.png'),
       );
     });
 
-    testWidgets('Button.secondary matches goldens', (tester) async {
+    testWidgets('UnaButton.secondary matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.secondary(
+          const UnaButton.secondary(
             onPressed: _noop,
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
@@ -679,15 +681,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Button),
+        find.byType(UnaButton),
         matchesGoldenFile('goldens/button_secondary.png'),
       );
     });
 
-    testWidgets('Button.ghost matches goldens', (tester) async {
+    testWidgets('UnaButton.ghost matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.ghost(
+          const UnaButton.ghost(
             onPressed: _noop,
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
@@ -697,15 +699,15 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Button),
+        find.byType(UnaButton),
         matchesGoldenFile('goldens/button_ghost.png'),
       );
     });
 
-    testWidgets('Button.link matches goldens', (tester) async {
+    testWidgets('UnaButton.link matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          const Button.link(
+          const UnaButton.link(
             onPressed: _noop,
             leading: Icon(Icons.star),
             trailing: Icon(Icons.arrow_forward),
@@ -715,14 +717,14 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Button),
+        find.byType(UnaButton),
         matchesGoldenFile('goldens/button_link.png'),
       );
     });
 
     group('icon sizing', () {
       // The `.cn-button` sizes quoted below are shadcn's nova.
-      final nova = ThemeData(style: StyleTokens.crisp);
+      final nova = UnaThemeData(style: StyleTokens.crisp);
 
       testWidgets('leading and trailing icons take the style default', (
         tester,
@@ -732,7 +734,7 @@ void main() {
         // Flutter's 24.
         await tester.pumpWidget(
           createTestWidget(
-            const Button(
+            const UnaButton(
               leading: Icon(Icons.star),
               trailing: Icon(Icons.arrow_forward),
               child: Text('Button'),
@@ -754,8 +756,8 @@ void main() {
         // nova's `.cn-button-size-sm` is `[&_svg…]:size-3.5`.
         await tester.pumpWidget(
           createTestWidget(
-            const Button(
-              size: ButtonSize.sm,
+            const UnaButton(
+              size: UnaButtonSize.sm,
               leading: Icon(Icons.star),
               child: Text('Button'),
             ),
@@ -769,7 +771,7 @@ void main() {
       testWidgets('an explicit size on the icon wins', (tester) async {
         await tester.pumpWidget(
           createTestWidget(
-            const Button(
+            const UnaButton(
               leading: Icon(Icons.star, size: 22),
               child: Text('Button'),
             ),
@@ -784,8 +786,8 @@ void main() {
       ) async {
         await tester.pumpWidget(
           createTestWidget(
-            const Button(
-              style: ButtonTheme(iconSize: 10),
+            const UnaButton(
+              style: UnaButtonTheme(iconSize: 10),
               leading: Icon(Icons.star),
               child: Text('Button'),
             ),
@@ -795,13 +797,13 @@ void main() {
         expect(tester.getSize(find.byIcon(Icons.star)), const Size.square(10));
       });
 
-      testWidgets('an icon-only button is an IconButton: the square size '
+      testWidgets('an icon-only button is a UnaIconButton: the square size '
           'with its own glyph size', (tester) async {
         // shadcn has no separate IconButton — it is `<Button size="icon">`.
-        // Here that size is IconButton's alone.
+        // Here that size is UnaIconButton's alone.
         await tester.pumpWidget(
           createTestWidget(
-            const IconButton(
+            const UnaIconButton(
               semanticLabel: 'Favourite',
               icon: Icon(Icons.star),
             ),
@@ -809,7 +811,7 @@ void main() {
           ),
         );
 
-        expect(tester.getSize(find.byType(Button)), const Size.square(32));
+        expect(tester.getSize(find.byType(UnaButton)), const Size.square(32));
         expect(tester.getSize(find.byIcon(Icons.star)), const Size.square(16));
       });
     });

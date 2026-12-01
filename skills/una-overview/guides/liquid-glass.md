@@ -16,15 +16,15 @@ itself at build time. So:
   `defaultTargetPlatform`, `kIsWeb` or `LiquidGlass.isActive` in a screen
   to pick a widget, a padding or a colour. Write the una widget and the
   theme decides. (The demo apps, which run on all of them, have none.)
-- **Do not build glass yourself** for chrome: use `AppBar`,
-  `BottomNavigationBar`, `Toolbar`, `Glass`, `Surface`, `showSheet`,
-  `showDialog`. A hand-made `BackdropFilter` stays frosted on iOS and
-  looks wrong beside the real glass.
-- **Leave bar buttons without a variant** (`IconButton(icon: ...)`), so a
+- **Do not build glass yourself** for chrome: use `UnaAppBar`,
+  `UnaBottomNavigationBar`, `UnaToolbar`, `UnaGlass`, `UnaSurface`,
+  `showUnaSheet`, `showUnaDialog`. A hand-made `BackdropFilter` stays frosted on
+  iOS and looks wrong beside the real glass.
+- **Leave bar buttons without a variant** (`UnaIconButton(icon: ...)`), so a
   bar can put them on a glass capsule; see
   [app-structure.md](app-structure.md).
-- **Let content scroll under the bars.** Use the `Scaffold` and a
-  `PageContainer`/`ListView`, which inset by the bars' heights; the glass
+- **Let content scroll under the bars.** Use the `UnaScaffold` and a
+  `UnaPageContainer`/`ListView`, which inset by the bars' heights; the glass
   only looks like glass with the page moving beneath it.
 - **Never wrap glass in `Opacity`** or a `FadeTransition`; the shader
   does not survive an opacity layer any better than a blur.
@@ -33,13 +33,13 @@ To decide for the app or for one kind of component, set the theme:
 
 ```dart
 // The whole app: always (preview it anywhere), never, or auto (default).
-ThemeData(liquidGlass: const LiquidGlassTheme(mode: LiquidGlassMode.always));
+UnaThemeData(liquidGlass: const LiquidGlassTheme(mode: LiquidGlassMode.always));
 
 // One component kind, over the theme's mode: a frosted app bar in a
 // Liquid Glass app, Liquid Glass on a desktop's top bar.
-ThemeData(
-  appBarTheme: const AppBarTheme(liquidGlass: LiquidGlassMode.never),
-  sheetTheme: const SheetTheme(liquidGlass: LiquidGlassMode.always),
+UnaThemeData(
+  appBarTheme: const UnaAppBarTheme(liquidGlass: LiquidGlassMode.never),
+  sheetTheme: const UnaSheetTheme(liquidGlass: LiquidGlassMode.always),
 );
 ```
 
@@ -63,7 +63,7 @@ life of the app. Never call it in a widget test.
 ## The switch
 
 ```dart
-ThemeData(
+UnaThemeData(
   liquidGlass: const LiquidGlassTheme(
     mode: LiquidGlassMode.auto, // auto (default) | always | never
     style: GlassStyle.ios27,    // or GlassStyle.ios26
@@ -78,13 +78,13 @@ ThemeData(
 - `auto` is Liquid Glass when `defaultTargetPlatform` is iOS or macOS —
   Flutter web reports the browser's platform, so Safari on an iPhone or a
   Mac counts.
-- Every component that switches has a nullable `liquidGlass` on its
-  component theme that wins over the theme's mode:
-  `AppBarTheme`, `BottomNavigationBarTheme` (also `Toolbar`),
-  `NavigationRailTheme`, `FloatingActionButtonTheme`, `GlassTheme`,
-  `PopoverTheme` (popovers, menus, select lists, `Surface`), `CommandTheme`,
-  `DialogTheme`, `SheetTheme`, `ToastTheme`, `SwitchTheme`, `SliderTheme`,
-  `TabsTheme` (`SegmentedControl`).
+- Every component that switches has a nullable `liquidGlass` on its component
+  theme that wins over the theme's mode: `UnaAppBarTheme`,
+  `UnaBottomNavigationBarTheme` (also `UnaToolbar`), `UnaNavigationRailTheme`,
+  `UnaFloatingActionButtonTheme`, `UnaGlassTheme`, `UnaPopoverTheme` (popovers,
+  menus, select lists, `UnaSurface`), `UnaCommandTheme`, `UnaDialogTheme`,
+  `UnaSheetTheme`, `UnaToastTheme`, `UnaSwitchTheme`, `UnaSliderTheme`,
+  `UnaTabsTheme` (`UnaSegmentedControl`).
 - Under Increase Contrast (`MediaQuery.highContrastOf`) una draws
   frosted glass unless `respectSystemAccessibility: false` (which also
   stops the package honouring Reduce Motion).
@@ -95,15 +95,15 @@ ThemeData(
 
 | una | On Liquid Glass |
 | --- | --- |
-| `AppBar` (phone and tablet) | A leading button and the actions sit on glass capsules (round buttons, no clip, so a badge hangs over the edge); a logo or title stands bare. No hairline. With a title the bar is frosted glass with a straight lower edge (`translucent: false`: the bar colour, opaque). With no title it is only the capsules, and the content under them is blurred more the nearer the top, a little past the bar, once the page scrolls: a blur only, with no wash of the page colour over it. A `SliverAppBar.large` is bare until its title is in the toolbar. A desktop top bar stays una's own unless `AppBarTheme(liquidGlass: LiquidGlassMode.always)`. |
-| `BottomNavigationBar` (floating, with a selection) | The package's `GlassTabBar.bottom`: a lens slides between tabs; `action` floats beside the tabs on its own capsule. |
-| `Toolbar` and a docked bottom bar | No slab: the page under them blurred from the bottom up, with no wash of the page colour, the controls standing on it (without shader filters, solid with a hairline). A floating `Toolbar` is a glass capsule. |
-| `NavigationScaffold`'s rail | Glass material, una layout. |
-| `Glass` (frosted, no custom `color`) | Glass material. Scrims and `frosted: false` stay. |
-| `DropdownMenu`, a root `ContextMenu` (phone and tablet) | Morphs out of its trigger on a spring (the package's `GlassPopover`), driven by its `PopoverController`. Desktop, right-click, long-press and submenus stay una popovers. |
-| `Popover`, menus, `Select` list, `Surface`, `Command` in a dialog, `Dialog`, `Sheet`, toasts | Glass material, una layout and behaviour; the entrance fade drives the glass's visibility. A popover with an arrow stays frosted. |
-| `Switch`, `Slider`, `SegmentedControl` | The package's `GlassSwitch`, `GlassSlider`, `GlassSegmentedControl` (lens under the finger). A slider with a value bubble always shown or division marks, and a segmented control with no selection or with a non-`Text` label and no `semanticLabel`, stay una's. |
-| `Tooltip`, cards, list tiles, fields, content buttons | Unchanged. |
+| `UnaAppBar` (phone and tablet) | A leading button and the actions sit on glass capsules (round buttons, no clip, so a badge hangs over the edge); a logo or title stands bare. No hairline. With a title the bar is frosted glass with a straight lower edge (`translucent: false`: the bar colour, opaque). With no title it is only the capsules, and the content under them is blurred more the nearer the top, a little past the bar, once the page scrolls: a blur only, with no wash of the page colour over it. A `UnaSliverAppBar.large` is bare until its title is in the toolbar. A desktop top bar stays una's own unless `UnaAppBarTheme(liquidGlass: LiquidGlassMode.always)`. |
+| `UnaBottomNavigationBar` (floating, with a selection) | The package's `GlassTabBar.bottom`: a lens slides between tabs; `action` floats beside the tabs on its own capsule. |
+| `UnaToolbar` and a docked bottom bar | No slab: the page under them blurred from the bottom up, with no wash of the page colour, the controls standing on it (without shader filters, solid with a hairline). A floating `UnaToolbar` is a glass capsule. |
+| `UnaNavigationScaffold`'s rail | Glass material, una layout. |
+| `UnaGlass` (frosted, no custom `color`) | Glass material. Scrims and `frosted: false` stay. |
+| `UnaDropdownMenu`, a root `UnaContextMenu` (phone and tablet) | Morphs out of its trigger on a spring (the package's `GlassPopover`), driven by its `UnaPopoverController`. Desktop, right-click, long-press and submenus stay una popovers. |
+| `UnaPopover`, menus, `UnaSelect` list, `UnaSurface`, `UnaCommand` in a dialog, `UnaDialog`, `UnaSheet`, toasts | Glass material, una layout and behaviour; the entrance fade drives the glass's visibility. A popover with an arrow stays frosted. |
+| `UnaSwitch`, `UnaSlider`, `UnaSegmentedControl` | The package's `GlassSwitch`, `GlassSlider`, `GlassSegmentedControl` (lens under the finger). A slider with a value bubble always shown or division marks, and a segmented control with no selection or with a non-`Text` label and no `semanticLabel`, stay una's. |
+| `UnaTooltip`, cards, list tiles, fields, content buttons | Unchanged. |
 
 ## Sizes
 

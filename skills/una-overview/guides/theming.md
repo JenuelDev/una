@@ -1,15 +1,15 @@
 # Theming
 
-One `ThemeData` drives every component: colour scheme, radius, typography
-and per-component overrides.
+One `UnaThemeData` drives every component: colour scheme, radius,
+typography and per-component overrides.
 
 ## Reading the theme
 
-Every component resolves its appearance from the nearest `Theme`. Your own
-widgets read it the same way:
+Every component resolves its appearance from the nearest `UnaTheme`. Your
+own widgets read it the same way:
 
 ```dart
-final theme = Theme.of(context);
+final theme = UnaTheme.of(context);
 
 final primary = theme.colorScheme.primary; // the palette
 final body = theme.textTheme.p; // the type scale
@@ -20,7 +20,7 @@ final margins = theme.layoutTheme.pagePadding; // page margins, gaps
 ```
 
 Build themes once (in the app's root widget is fine; they compare by
-value), never in a `build` that runs often: each `ThemeData(...)` or
+value), never in a `build` that runs often: each `UnaThemeData(...)` or
 `copyWith` re-derives some seventy component themes
 ([performance.md](performance.md)).
 
@@ -43,10 +43,10 @@ different colour.
 | `border`, `borderStrong`, `input` | Hairlines; `borderStrong` for outline buttons and key caps on a surface of nearly the same colour; `input` for field outlines. |
 | `success` / `successMuted`, `warning`, `destructive` | Status ink and its soft fill. |
 | `bar` | The solid colour under app and navigation bars (the style makes it translucent). |
-| `chart1`...`chart5` | The series of a chart: `ChartPalette.green` in every built-in scheme, or `ThemeData(chartPalette:)`'s. |
+| `chart1`...`chart5` | The series of a chart: `UnaChartPalette.green` in every built-in scheme, or `UnaThemeData(chartPalette:)`'s. |
 
 ```dart
-final theme = Theme.of(context);
+final theme = UnaTheme.of(context);
 final scheme = theme.colorScheme;
 
 final verified = PhosphorIcon(PhosphorIconsFill.sealCheck, color: scheme.tint);
@@ -76,22 +76,23 @@ lightness, so none is louder than another:
 | `rose` | `RoseColorScheme` | A rose red on soft, warm greys. |
 
 Each supplies the whole palette, every optional token included. With no
-`colorScheme`, `ThemeData` uses Slate in the theme's brightness.
-`ColorScheme.fromSeed(color, brightness:, neutral:)` builds a scheme of the
-same kind from one colour (its hue, tuned for contrast; `neutral` sets the
-greys).
+`colorScheme`, `UnaThemeData` uses Slate in the theme's brightness.
+`UnaColorScheme.fromSeed(color, brightness:, neutral:)` builds a scheme of
+the same kind from one colour (its hue, tuned for contrast; `neutral` sets
+the greys).
 
 Charts draw in `chart1`…`chart5`, which every built-in scheme (and every
-`ColorScheme.fromSeed`) sets to `ChartPalette.green`. `ThemeData(chartPalette:
-ChartPalette.blue)` picks another preset — `multicolor`, `slate`, and one
-per Tailwind colour from `red` to `rose`, shadcn/ui's chart themes — and
-`ChartPalette(light: [...], dark: [...])` is your own. `ChartTheme(palette:)`
-sets the colours of the charts under it, any number of them.
+`UnaColorScheme.fromSeed`) sets to `UnaChartPalette.green`.
+`UnaThemeData(chartPalette: UnaChartPalette.blue)` picks another preset —
+`multicolor`, `slate`, and one per Tailwind colour from `red` to `rose`,
+shadcn/ui's chart themes — and `UnaChartPalette(light: [...], dark: [...])`
+is your own. `UnaChartTheme(palette:)` sets the colours of the charts under
+it, any number of them.
 
 ```dart
 UnaApp(
-  theme: ThemeData(colorScheme: const IrisColorScheme.light()),
-  darkTheme: ThemeData(
+  theme: UnaThemeData(colorScheme: const IrisColorScheme.light()),
+  darkTheme: UnaThemeData(
     brightness: Brightness.dark,
     colorScheme: const IrisColorScheme.dark(),
   ),
@@ -99,14 +100,14 @@ UnaApp(
 ```
 
 For a picker, `ColorSchemes` lists them with a display name and both
-palettes, and `ColorScheme.fromName` looks one up:
+palettes, and `UnaColorScheme.fromName` looks one up:
 
 ```dart
 for (final scheme in ColorSchemes.values) {
   scheme.label; // 'Ocean', 'Graphite', ...
   scheme.of(Brightness.dark); // its dark palette
 }
-final forest = ColorScheme.fromName('forest', brightness: Brightness.dark);
+final forest = UnaColorScheme.fromName('forest', brightness: Brightness.dark);
 ```
 
 There is no `AccentScheme` or `applyAccentScheme`: a brand colour is
@@ -118,17 +119,17 @@ There is no `AccentScheme` or `applyAccentScheme`: a brand colour is
 neutral palette (page, surfaces, borders, muted tones) alone:
 
 ```dart
-ThemeData(
+UnaThemeData(
   colorScheme: const GraphiteColorScheme.light()
       .applyAccent(const Color(0xFF6D28D9)),
 )
 ```
 
-It sets `primary`, a readable `primaryForeground`, the focus `ring` and the
-text `selection` (unless `tintSelection: false`). It also moves `tint`, `tintForeground` and
-`accentBorder` when the colour has a contrast of at least 4.5:1 against
-both `background` and `card`. A colour too faint for that (a light yellow,
-or a dark navy on a dark page) leaves the tint alone, so give the dark
+It sets `primary`, a readable `primaryForeground`, the focus `ring` and the text
+`selection` (unless `tintSelection: false`). It also moves `tint`,
+`tintForeground` and `accentBorder` when the colour has a contrast of at least
+4.5:1 against both `background` and `card`. A colour too faint for that (a light
+yellow, or a dark navy on a dark page) leaves the tint alone, so give the dark
 scheme a lighter tint yourself:
 
 ```dart
@@ -151,7 +152,7 @@ final scheme = const OceanColorScheme.light().copyWith(
   custom: {'highlight': const Color(0xFFFACC15)},
 );
 
-final theme = ThemeData(
+final theme = UnaThemeData(
   colorScheme: const OceanColorScheme.light(
     primary: Color(0xFF16A34A),
     custom: {'highlight': Color(0xFFFACC15)},
@@ -159,13 +160,13 @@ final theme = ThemeData(
 );
 
 // Read it back anywhere:
-final highlight = Theme.of(context).colorScheme.custom['highlight'];
+final highlight = UnaTheme.of(context).colorScheme.custom['highlight'];
 ```
 
 An extension keeps custom colours as convenient as the built-in ones:
 
 ```dart
-extension AppColors on ColorScheme {
+extension AppColors on UnaColorScheme {
   Color get highlight => custom['highlight']!;
 }
 ```
@@ -175,14 +176,15 @@ dark mode on the stock colours.
 
 ## Component themes
 
-Every component has a theme slot on `ThemeData`: `primaryButtonTheme` (and
-`outlineButtonTheme`, `ghostButtonTheme`, ... per variant), `cardTheme`,
-`textFieldTheme`, `sheetTheme`, and so on. Values you pass are merged over what
-the style derives, so an override touches only the property you name:
+Every component has a theme slot on `UnaThemeData`: `primaryButtonTheme`
+(and `outlineButtonTheme`, `ghostButtonTheme`, ... per variant),
+`cardTheme`, `textFieldTheme`, `sheetTheme`, and so on. Values you pass are
+merged over what the style derives, so an override touches only the
+property you name:
 
 ```dart
-ThemeData(
-  primaryButtonTheme: const ButtonTheme(
+UnaThemeData(
+  primaryButtonTheme: const UnaButtonTheme(
     backgroundColor: Color(0xFF16A34A),
   ),
 )
@@ -195,11 +197,11 @@ steps derive from it by the style's `radiusScale`. In `fluid` the base is 10
 and the scale runs sm 6, md 10, lg 12, xl 16, 2xl 18, 3xl 20, 4xl 24;
 `crisp`, `pebble` and `sharp` use a base of 8 and Tailwind's factors (6, 8,
 10, 14, 16, 24, 32). Each component picks the step its style prescribes.
-Read the scale with `Theme.of(context).radii` (`radii.lg`, `radii.xl2`,
+Read the scale with `UnaTheme.of(context).radii` (`radii.lg`, `radii.xl2`,
 `radii.full`).
 
 ```dart
-ThemeData(
+UnaThemeData(
   radius: const BorderRadius.all(Radius.circular(14)),
 )
 ```
@@ -209,14 +211,15 @@ ThemeData(
 `menuColorScheme` renders menu surfaces on another palette (pass the dark
 counterpart for the "Inverted" look). `menuTranslucent` is three-state: null
 follows the style (glass in `fluid`, solid in `crisp`, `pebble` and
-`sharp`), `true` is shadcn's blurred 70% finish, `false` keeps menus solid. `menuAccent: MenuAccent.bold` fills a highlighted row with
-the primary colour; it changes menus only, never the scheme's `accent`.
+`sharp`), `true` is shadcn's blurred 70% finish, `false` keeps menus
+solid. `menuAccent: UnaMenuAccent.bold` fills a highlighted row with the
+primary colour; it changes menus only, never the scheme's `accent`.
 
 ```dart
-ThemeData(
+UnaThemeData(
   menuColorScheme: const OceanColorScheme.dark(),
   menuTranslucent: true,
-  menuAccent: MenuAccent.bold,
+  menuAccent: UnaMenuAccent.bold,
 )
 ```
 
@@ -227,7 +230,7 @@ Focus is shown as an outward ring, only for keyboard focus.
 which stays visible where an outward ring would be clipped.
 
 ```dart
-ThemeData(
+UnaThemeData(
   disableSecondaryBorder: true,
 )
 ```
@@ -235,7 +238,7 @@ ThemeData(
 ## Other theme switches
 
 ```dart
-final theme = ThemeData(
+final theme = UnaThemeData(
   motion: Motion.calm, // see motion.md
   haptics: false, // no ticks under a finger (on by default on phones)
   spacing: const Spacing(step: 5), // the spacing unit, 4 by default
@@ -245,7 +248,7 @@ final theme = ThemeData(
 
 `UnaApp` switches between `theme` and `darkTheme` (and any other theme
 change) with one rebuild and a cross-fade of the previous frame
-(`CrossFadeTheme`), not a per-frame interpolation; an unequal theme per
+(`UnaCrossFadeTheme`), not a per-frame interpolation; an unequal theme per
 build is a rebuild and a fade for nothing.
 
 ## Interop with Material and Cupertino
@@ -263,16 +266,19 @@ import 'package:una/material.dart';
 import 'package:flutter/widgets.dart';
 
 final app = UnaApp(
-  themeMode: ThemeMode.system,
+  themeMode: UnaThemeMode.system,
   builder: (context, child) => UnaMaterial(child: child!),
   home: const HomePage(),
 );
 ```
 
-`UnaMaterial.themeBuilder` adjusts the derived Material `ThemeData`. A file
-that imports both `package:flutter/material.dart` and una must hide one
-side's clashing names (`Theme`, `ThemeData`, `ColorScheme`, `TextTheme`,
-`ButtonTheme`, `IconButton`, `Tab`, ...) or import Material with a prefix.
+`UnaMaterial.themeBuilder` adjusts the derived Material `ThemeData`. Every
+una component and theme type has the `Una` prefix, so a file can import
+both `package:flutter/material.dart` and una: `UnaThemeData` and
+Material's `ThemeData`, `UnaCard` and Material's `Card` are different
+names. Only `InputDecorator` and three value types (`TimeOfDay`,
+`DateTimeRange`, `DayPeriod`) are in both; a file that uses one hides it
+from one side, or imports Material with a prefix.
 Flutter 3.47 and later mark the SDK's Material and Cupertino libraries
 deprecated in favour of the `material_ui` and `cupertino_ui` packages;
 `package:una/material.dart` still uses the SDK libraries.
@@ -294,14 +300,14 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return UnaApp.custom(
-      themeMode: ThemeMode.dark,
-      darkTheme: ThemeData(
+      themeMode: UnaThemeMode.dark,
+      darkTheme: UnaThemeData(
         brightness: Brightness.dark,
         colorScheme: const OceanColorScheme.dark(),
       ),
       appBuilder: (context) {
         return m.MaterialApp(
-          theme: materialThemeFrom(Theme.of(context)),
+          theme: materialThemeFrom(UnaTheme.of(context)),
           localizationsDelegates: const [
             GlobalUnaLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,

@@ -25,13 +25,13 @@ class _SelectBasicExampleState extends State<SelectBasicExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 180),
-      child: Select<String>(
+      child: UnaSelect<String>(
         placeholder: const Text('Select a fruit'),
         value: fruit,
         onChanged: (value) => setState(() => fruit = value),
         options: [
           for (final MapEntry(:key, :value) in _fruits.entries)
-            SelectOption(value: key, label: value),
+            UnaSelectOption(value: key, label: value),
         ],
       ),
     );

@@ -20,18 +20,18 @@ class _DatePickerSheetExampleState extends State<DatePickerSheetExample> {
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        DatePicker(
+        UnaDatePicker(
           value: appointment,
           onChanged: (value) => setState(() => appointment = value),
           presentation: PickerPresentation.sheet,
           placeholder: const Text('Appointment'),
           title: const Text('Choose a day'),
         ),
-        DatePicker(
+        UnaDatePicker(
           value: birthday,
           onChanged: (value) => setState(() => birthday = value),
           presentation: PickerPresentation.sheet,
-          mode: DatePickerMode.wheel,
+          mode: UnaDatePickerMode.wheel,
           max: DateTime.now(),
           placeholder: const Text('Date of birth'),
           leading: const PhosphorIcon(PhosphorIconsRegular.cake),

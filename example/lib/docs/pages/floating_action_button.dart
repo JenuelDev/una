@@ -11,7 +11,7 @@ final floatingActionButtonDoc = ComponentDoc(
   description:
       'A button that floats over the page for the screen\'s main action, '
       'such as compose, add or start. A pill with a label, a circle '
-      'without. Give it to a `Scaffold`, which keeps it clear of the bars '
+      'without. Give it to a `UnaScaffold`, which keeps it clear of the bars '
       'and the keyboard.',
   examples: [
     ComponentExample(
@@ -51,7 +51,7 @@ final floatingActionButtonDoc = ComponentDoc(
       title: 'A menu of actions',
       description:
           'There is no separate speed-dial widget. Wrap the button in a '
-          '`DropdownMenu` and anchor the menu above it.',
+          '`UnaDropdownMenu` and anchor the menu above it.',
       minPreviewHeight: 300,
       builder: (_) => const FloatingActionButtonMenuExample(),
     ),

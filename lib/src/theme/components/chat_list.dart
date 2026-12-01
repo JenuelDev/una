@@ -4,16 +4,16 @@ import 'package:una/src/theme/motion.dart';
 
 part 'chat_list.g.theme.dart';
 
-/// The theme of `ChatList`: every value the widget does not set itself.
+/// The theme of `UnaChatList`: every value the widget does not set itself.
 ///
 /// The motion knobs are null by default and are resolved from the theme's
-/// motion when the list builds, so they follow `ThemeData(motion: ...)` and
+/// motion when the list builds, so they follow `UnaThemeData(motion: ...)` and
 /// the platform's reduced-motion setting.
 @themeGen
 @immutable
-class ChatListTheme with _$ChatListTheme {
+class UnaChatListTheme with _$UnaChatListTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const ChatListTheme({
+  const UnaChatListTheme({
     bool canMerge = true,
     this.padding,
     this.spacing,
@@ -78,6 +78,9 @@ class ChatListTheme with _$ChatListTheme {
   final double? jumpToLatestMargin;
 
   /// Linearly interpolates between two themes.
-  static ChatListTheme? lerp(ChatListTheme? a, ChatListTheme? b, double t) =>
-      _$ChatListTheme.lerp(a, b, t);
+  static UnaChatListTheme? lerp(
+    UnaChatListTheme? a,
+    UnaChatListTheme? b,
+    double t,
+  ) => _$UnaChatListTheme.lerp(a, b, t);
 }

@@ -1,6 +1,6 @@
 # Table
 
-`UnaTable` is the grid itself, with header, body and footer rows of cells you build, laid out lazily in both directions, with sizes per row and column. It knows nothing about your data. For sorting, selection, filtering and paging over a list of rows, use `DataTable`, which is built on it.
+`UnaTable` is the grid itself, with header, body and footer rows of cells you build, laid out lazily in both directions, with sizes per row and column. It knows nothing about your data. For sorting, selection, filtering and paging over a list of rows, use `UnaDataTable`, which is built on it.
 
 ## Invoices
 
@@ -36,7 +36,7 @@ class TableInvoicesExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final rowHeight = theme.tableTheme.cellHeight ?? 48;
     // Header row + one row per invoice + footer row, so the card hugs the
     // table exactly instead of leaving space below the last row.
@@ -46,8 +46,8 @@ class TableInvoicesExample extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 600),
       child: SizedBox(
         width: double.infinity,
-        child: Card(
-          style: CardTheme(
+        child: UnaCard(
+          style: UnaCardTheme(
             padding: EdgeInsets.zero,
             clipBehavior: Clip.antiAlias,
           ),

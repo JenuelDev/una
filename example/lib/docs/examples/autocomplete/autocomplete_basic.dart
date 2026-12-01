@@ -27,7 +27,7 @@ class _AutocompleteBasicExampleState extends State<AutocompleteBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
@@ -35,7 +35,7 @@ class _AutocompleteBasicExampleState extends State<AutocompleteBasicExample> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Autocomplete<String>(
+          UnaAutocomplete<String>(
             placeholder: const Text('City'),
             clearable: true,
             // Asked on every change. Arrow keys walk the list, Enter takes

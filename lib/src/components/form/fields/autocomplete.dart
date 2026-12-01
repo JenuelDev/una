@@ -5,12 +5,12 @@ import 'package:una/src/components/form/field.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 
-/// An [Autocomplete] that takes part in a `UnaForm`, with a label, a
+/// A [UnaAutocomplete] that takes part in a `UnaForm`, with a label, a
 /// description and validation. Its value is the text in the field, typed or
 /// taken from an option.
 ///
 /// ```dart
-/// AutocompleteFormField<String>(
+/// UnaAutocompleteFormField<String>(
 ///   id: 'city',
 ///   label: const Text('City'),
 ///   optionsBuilder: (value) => cities.where(
@@ -20,9 +20,9 @@ import 'package:una/src/theme/theme.dart';
 ///       cities.contains(text) ? null : 'Pick a city from the list',
 /// )
 /// ```
-class AutocompleteFormField<T extends Object> extends UnaFormField<String> {
+class UnaAutocompleteFormField<T extends Object> extends UnaFormField<String> {
   /// Creates an autocomplete form field.
-  AutocompleteFormField({
+  UnaAutocompleteFormField({
     super.id,
     super.key,
     super.onSaved,
@@ -39,7 +39,7 @@ class AutocompleteFormField<T extends Object> extends UnaFormField<String> {
     super.focusNode,
 
     /// Returns the options for what is in the field; see
-    /// [Autocomplete.optionsBuilder].
+    /// [UnaAutocomplete.optionsBuilder].
     required AutocompleteOptionsBuilder<T> optionsBuilder,
 
     /// The text the field starts with.
@@ -109,12 +109,12 @@ class AutocompleteFormField<T extends Object> extends UnaFormField<String> {
          validator: validator == null ? null : (text) => validator(text ?? ''),
          onChanged: onChanged == null ? null : (text) => onChanged(text ?? ''),
          decorationBuilder: (context) =>
-             (Theme.of(context).textFieldTheme.decoration ??
+             (UnaTheme.of(context).textFieldTheme.decoration ??
                      const UnaDecoration())
                  .merge(decoration),
          builder: (field) {
            final state = field as _AutocompleteFormFieldState<T>;
-           return Autocomplete<T>(
+           return UnaAutocomplete<T>(
              optionsBuilder: optionsBuilder,
              controller: state.controller,
              focusNode: state.focusNode,
@@ -141,13 +141,13 @@ class AutocompleteFormField<T extends Object> extends UnaFormField<String> {
        );
 
   @override
-  UnaFormFieldState<AutocompleteFormField<T>, String> createState() =>
+  UnaFormFieldState<UnaAutocompleteFormField<T>, String> createState() =>
       _AutocompleteFormFieldState<T>();
 }
 
-/// The state of an [AutocompleteFormField].
+/// The state of a [UnaAutocompleteFormField].
 class _AutocompleteFormFieldState<T extends Object>
-    extends UnaFormFieldState<AutocompleteFormField<T>, String> {
+    extends UnaFormFieldState<UnaAutocompleteFormField<T>, String> {
   /// The controller of the field's text.
   late final TextEditingController controller = TextEditingController(
     text: value,

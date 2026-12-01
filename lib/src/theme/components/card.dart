@@ -5,14 +5,14 @@ import 'package:una/src/utils/border.dart';
 
 part 'card.g.theme.dart';
 
-/// {@template CardTheme}
-/// Theme for the `Card` widget.
+/// {@template UnaCardTheme}
+/// Theme for the `UnaCard` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class CardTheme with _$CardTheme {
-  /// {@macro CardTheme}
-  const CardTheme({
+class UnaCardTheme with _$UnaCardTheme {
+  /// {@macro UnaCardTheme}
+  const UnaCardTheme({
     bool canMerge = true,
     this.backgroundColor,
     this.padding,
@@ -125,19 +125,19 @@ class CardTheme with _$CardTheme {
   final double? pressScale;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static CardTheme? lerp(
-    CardTheme? a,
-    CardTheme? b,
+  static UnaCardTheme? lerp(
+    UnaCardTheme? a,
+    UnaCardTheme? b,
     double t,
-  ) => _$CardTheme.lerp(a, b, t);
+  ) => _$UnaCardTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is CardTheme &&
+      other is UnaCardTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 

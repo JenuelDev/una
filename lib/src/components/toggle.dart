@@ -14,8 +14,8 @@ import 'package:una/src/utils/moving_indicator.dart';
 import 'package:una/src/utils/provider.dart';
 import 'package:una/src/utils/text_scaled_height.dart';
 
-/// Variants available for the [Toggle] widget.
-enum ToggleVariant {
+/// Variants available for the [UnaToggle] widget.
+enum UnaToggleVariant {
   /// A borderless toggle with a muted fill when pressed.
   primary,
 
@@ -23,33 +23,33 @@ enum ToggleVariant {
   outline,
 }
 
-/// {@template Toggle}
+/// {@template UnaToggle}
 /// A two-state button that stays pressed when on.
 ///
 /// Mirrors shadcn/ui's `Toggle`. Use it for a single on/off control that reads
 /// as a button rather than a checkbox — bold/italic in a text toolbar, for
-/// example. For a set of related toggles, use [ToggleGroup].
+/// example. For a set of related toggles, use [UnaToggleGroup].
 ///
 /// ```dart
-/// Toggle(
+/// UnaToggle(
 ///   value: bold,
 ///   onChanged: (v) => setState(() => bold = v),
 ///   child: const PhosphorIcon(PhosphorIconsRegular.textB),
 /// )
 /// ```
 ///
-/// Prefer `Switch` when the control turns a *setting* on and off, and
-/// `Checkbox` when it selects an item. This is for a formatting-style
+/// Prefer `UnaSwitch` when the control turns a *setting* on and off, and
+/// `UnaCheckbox` when it selects an item. This is for a formatting-style
 /// action.
 ///
-/// How it looks comes from the variant's `ToggleTheme` in the theme; a
+/// How it looks comes from the variant's `UnaToggleTheme` in the theme; a
 /// [style] restyles one toggle, merged over it.
 /// {@endtemplate}
-class Toggle extends StatelessWidget {
-  /// {@macro Toggle}
-  const Toggle({
+class UnaToggle extends StatelessWidget {
+  /// {@macro UnaToggle}
+  const UnaToggle({
     super.key,
-    this.variant = ToggleVariant.primary,
+    this.variant = UnaToggleVariant.primary,
     required this.value,
     required this.child,
     this.leading,
@@ -66,7 +66,7 @@ class Toggle extends StatelessWidget {
   });
 
   /// A bordered toggle, matching shadcn/ui's `variant="outline"`.
-  const Toggle.outline({
+  const UnaToggle.outline({
     super.key,
     required this.value,
     required this.child,
@@ -81,12 +81,12 @@ class Toggle extends StatelessWidget {
     this.mouseCursor,
     this.semanticLabel,
     this.style,
-  }) : variant = ToggleVariant.outline;
+  }) : variant = UnaToggleVariant.outline;
 
   /// The visual style of the toggle. Set by the constructor:
-  /// [ToggleVariant.primary] for [Toggle.new] and
-  /// [ToggleVariant.outline] for [Toggle.outline].
-  final ToggleVariant variant;
+  /// [UnaToggleVariant.primary] for [UnaToggle.new] and
+  /// [UnaToggleVariant.outline] for [UnaToggle.outline].
+  final UnaToggleVariant variant;
 
   /// Whether the toggle is on.
   final bool value;
@@ -133,17 +133,17 @@ class Toggle extends StatelessWidget {
   /// Overrides of the variant's look for this one toggle: colours, padding,
   /// decoration, size, text style.
   ///
-  /// It is merged over the variant's `ToggleTheme` from the theme, so only
+  /// It is merged over the variant's `UnaToggleTheme` from the theme, so only
   /// the fields that are set change anything.
-  final ToggleTheme? style;
+  final UnaToggleTheme? style;
 
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final toggleTheme = switch (variant) {
-      ToggleVariant.primary => theme.toggleTheme,
-      ToggleVariant.outline => theme.outlineToggleTheme,
+      UnaToggleVariant.primary => theme.toggleTheme,
+      UnaToggleVariant.outline => theme.outlineToggleTheme,
     }.merge(style);
 
     final enabled = this.enabled && onChanged != null;
@@ -155,9 +155,9 @@ class Toggle extends StatelessWidget {
     final width = toggleTheme.width;
     final gap = toggleTheme.gap ?? 8.0;
     var decoration = toggleTheme.decoration ?? const UnaDecoration();
-    // In a `ButtonGroup` — a toggle group with no gap is one — the corners
+    // In a `UnaButtonGroup` — a toggle group with no gap is one — the corners
     // and the edge towards a neighbour are the group's to decide.
-    final joined = ButtonGroupScope.maybeOf(context);
+    final joined = UnaButtonGroupScope.maybeOf(context);
     if (joined != null) {
       decoration = joined.join(
         decoration,
@@ -320,22 +320,22 @@ class Toggle extends StatelessWidget {
   }
 }
 
-/// {@template ToggleGroup}
-/// A set of [Toggle]s sharing a selection.
+/// {@template UnaToggleGroup}
+/// A set of [UnaToggle]s sharing a selection.
 ///
 /// Mirrors shadcn/ui's `ToggleGroup`. The unnamed constructor holds one
-/// value, [ToggleGroup.multiple] a set of them.
+/// value, [UnaToggleGroup.multiple] a set of them.
 ///
 /// ```dart
-/// ToggleGroup<String>(
+/// UnaToggleGroup<String>(
 ///   value: alignment,
 ///   onChanged: (value) => setState(() => alignment = value),
 ///   items: const [
-///     ToggleGroupItem(
+///     UnaToggleGroupItem(
 ///       value: 'left',
 ///       child: PhosphorIcon(PhosphorIconsRegular.textAlignLeft),
 ///     ),
-///     ToggleGroupItem(
+///     UnaToggleGroupItem(
 ///       value: 'center',
 ///       child: PhosphorIcon(PhosphorIconsRegular.textAlignCenter),
 ///     ),
@@ -349,9 +349,9 @@ class Toggle extends StatelessWidget {
 /// value, for a group that keeps its own selection. With no callback the
 /// group is disabled.
 /// {@endtemplate}
-class ToggleGroup<T> extends StatefulWidget {
+class UnaToggleGroup<T> extends StatefulWidget {
   /// A group where at most one item is selected.
-  const ToggleGroup({
+  const UnaToggleGroup({
     super.key,
     required this.items,
     this.value,
@@ -359,7 +359,7 @@ class ToggleGroup<T> extends StatefulWidget {
     this.onChanged,
     this.allowDeselection = true,
     this.enabled = true,
-    this.variant = ToggleVariant.primary,
+    this.variant = UnaToggleVariant.primary,
     this.gap,
     this.axis = Axis.horizontal,
     this.mainAxisSize = MainAxisSize.min,
@@ -374,7 +374,7 @@ class ToggleGroup<T> extends StatefulWidget {
        );
 
   /// A group where any number of items may be selected.
-  const ToggleGroup.multiple({
+  const UnaToggleGroup.multiple({
     super.key,
     required this.items,
     this.values,
@@ -382,7 +382,7 @@ class ToggleGroup<T> extends StatefulWidget {
     this.onValuesChanged,
     this.allowDeselection = true,
     this.enabled = true,
-    this.variant = ToggleVariant.primary,
+    this.variant = UnaToggleVariant.primary,
     this.gap,
     this.axis = Axis.horizontal,
     this.mainAxisSize = MainAxisSize.min,
@@ -396,14 +396,14 @@ class ToggleGroup<T> extends StatefulWidget {
          'Give values (controlled) or initialValues (uncontrolled), not both',
        );
 
-  /// Whether the group was made by [ToggleGroup.multiple].
+  /// Whether the group was made by [UnaToggleGroup.multiple].
   final bool _multiple;
 
   /// The visual style shared by every toggle in the group.
-  final ToggleVariant variant;
+  final UnaToggleVariant variant;
 
   /// The items in the group.
-  final List<ToggleGroupItem<T>> items;
+  final List<UnaToggleGroupItem<T>> items;
 
   /// The selected value of a single-selection group, for a controlled
   /// group: a tap changes nothing until the parent passes the new value
@@ -419,15 +419,15 @@ class ToggleGroup<T> extends StatefulWidget {
   /// tapped again and [allowDeselection] is true. Null disables the group.
   final ValueChanged<T?>? onChanged;
 
-  /// The selected values of a [ToggleGroup.multiple], for a controlled
+  /// The selected values of a [UnaToggleGroup.multiple], for a controlled
   /// group: a tap changes nothing until the parent passes the new set back.
   final Set<T>? values;
 
-  /// The values selected at first, for a [ToggleGroup.multiple] that keeps
+  /// The values selected at first, for a [UnaToggleGroup.multiple] that keeps
   /// its own selection. Give this or [values], not both.
   final Set<T>? initialValues;
 
-  /// Called with what the selection of a [ToggleGroup.multiple] becomes
+  /// Called with what the selection of a [UnaToggleGroup.multiple] becomes
   /// when an item is tapped. Null disables the group.
   final ValueChanged<Set<T>>? onValuesChanged;
 
@@ -442,7 +442,7 @@ class ToggleGroup<T> extends StatefulWidget {
   /// The gap between items, 4 by default.
   ///
   /// With a gap of 0 the items are joined into one bar, as in a
-  /// `ButtonGroup`: the corners between them are squared and, in the
+  /// `UnaButtonGroup`: the corners between them are squared and, in the
   /// outline variant, neighbours share one hairline. A joined group is as
   /// small as its items, whatever [mainAxisSize] says.
   final double? gap;
@@ -458,10 +458,10 @@ class ToggleGroup<T> extends StatefulWidget {
   final String? semanticLabel;
 
   @override
-  State<ToggleGroup<T>> createState() => _ToggleGroupState<T>();
+  State<UnaToggleGroup<T>> createState() => _ToggleGroupState<T>();
 }
 
-class _ToggleGroupState<T> extends State<ToggleGroup<T>> {
+class _ToggleGroupState<T> extends State<UnaToggleGroup<T>> {
   /// The selection of a group that keeps its own.
   late Set<T> _own = widget._multiple
       ? {...?widget.initialValues}
@@ -492,10 +492,10 @@ class _ToggleGroupState<T> extends State<ToggleGroup<T>> {
   }
 
   @override
-  void didUpdateWidget(ToggleGroup<T> oldWidget) {
+  void didUpdateWidget(UnaToggleGroup<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     // A value taken away by the parent is an empty selection, as in a
-    // `Select`: the group does not fall back on what it held before.
+    // `UnaSelect`: the group does not fall back on what it held before.
     if (!widget._multiple && widget.value != oldWidget.value) {
       _own = {?widget.value};
     }
@@ -517,7 +517,7 @@ class _ToggleGroupState<T> extends State<ToggleGroup<T>> {
     }
     while (_nodes.length < count) {
       late final FocusNode node;
-      node = FocusNode(debugLabel: 'ToggleGroup item ${_nodes.length}')
+      node = FocusNode(debugLabel: 'UnaToggleGroup item ${_nodes.length}')
         ..addListener(() {
           final index = _nodes.indexOf(node);
           if (node.hasFocus && index >= 0 && _current != index) {
@@ -635,7 +635,7 @@ class _ToggleGroupState<T> extends State<ToggleGroup<T>> {
       final item = widget.items[i];
       _nodes[i].skipTraversal = i != stop;
       items.add(
-        Toggle(
+        UnaToggle(
           focusNode: _nodes[i],
           variant: widget.variant,
           value: _values.contains(item.value),
@@ -649,11 +649,11 @@ class _ToggleGroupState<T> extends State<ToggleGroup<T>> {
     }
 
     final toggleTheme = switch (widget.variant) {
-      ToggleVariant.primary => Theme.of(context).toggleTheme,
-      ToggleVariant.outline => Theme.of(context).outlineToggleTheme,
+      UnaToggleVariant.primary => UnaTheme.of(context).toggleTheme,
+      UnaToggleVariant.outline => UnaTheme.of(context).outlineToggleTheme,
     };
     final list = joined
-        ? ButtonGroup(axis: widget.axis, children: items)
+        ? UnaButtonGroup(axis: widget.axis, children: items)
         : widget.axis == Axis.horizontal
         ? Row(mainAxisSize: widget.mainAxisSize, children: items)
         : Column(mainAxisSize: widget.mainAxisSize, children: items);
@@ -683,14 +683,14 @@ class _ToggleGroupState<T> extends State<ToggleGroup<T>> {
   }
 }
 
-/// A single item within a [ToggleGroup].
+/// A single item within a [UnaToggleGroup].
 ///
 /// This is a description, not a widget that builds itself — the group renders
-/// a [Toggle] from it so that selection stays in one place.
+/// a [UnaToggle] from it so that selection stays in one place.
 @immutable
-class ToggleGroupItem<T> {
+class UnaToggleGroupItem<T> {
   /// Creates an item for [value] that shows [child].
-  const ToggleGroupItem({
+  const UnaToggleGroupItem({
     required this.value,
     required this.child,
     this.leading,

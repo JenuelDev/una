@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// One `NavigationScaffold`, three arrangements. Desktop and Phone switch
+/// One `UnaNavigationScaffold`, three arrangements. Desktop and Phone switch
 /// the frame's form factor, which is what `UnaApp` does from the window
 /// width, and leave the layout to it; Tablet asks for the rail.
 class ScaffoldNavigationExample extends StatefulWidget {
@@ -14,24 +14,24 @@ class ScaffoldNavigationExample extends StatefulWidget {
 
 class _ScaffoldNavigationExampleState extends State<ScaffoldNavigationExample> {
   static const _destinations = [
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.house),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
       label: 'Home',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.usersThree),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.usersThree),
       label: 'Network',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.chatCircleDots),
       label: 'Messages',
       badgeCount: 3,
     ),
     // In the top bar on a desktop; behind an app bar button on a phone.
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.bell),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.bell),
       label: 'Notifications',
@@ -45,7 +45,7 @@ class _ScaffoldNavigationExampleState extends State<ScaffoldNavigationExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final frame =
         chosen ??
         (theme.formFactor == FormFactor.desktop ? 'desktop' : 'phone');
@@ -62,20 +62,20 @@ class _ScaffoldNavigationExampleState extends State<ScaffoldNavigationExample> {
         Semantics(
           label: 'Frame',
           container: true,
-          child: SegmentedControl<String>(
+          child: UnaSegmentedControl<String>(
             value: frame,
             onChanged: (value) => setState(() => chosen = value),
             segments: const [
-              Segment(value: 'desktop', label: Text('Desktop')),
-              Segment(value: 'tablet', label: Text('Tablet')),
-              Segment(value: 'phone', label: Text('Phone')),
+              UnaSegment(value: 'desktop', label: Text('Desktop')),
+              UnaSegment(value: 'tablet', label: Text('Tablet')),
+              UnaSegment(value: 'phone', label: Text('Phone')),
             ],
           ),
         ),
         // The desktop frame is wider than a phone's screen, so it scrolls.
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: Theme(
+          child: UnaTheme(
             data: theme.withFormFactor(formFactor),
             child: Container(
               width: isDesktop
@@ -98,11 +98,11 @@ class _ScaffoldNavigationExampleState extends State<ScaffoldNavigationExample> {
                   context: context,
                   removeTop: true,
                   removeBottom: true,
-                  child: NavigationScaffold(
+                  child: UnaNavigationScaffold(
                     // Auto follows the form factor; the rail is asked for.
                     layout: isTablet
-                        ? NavigationLayout.rail
-                        : NavigationLayout.auto,
+                        ? UnaNavigationLayout.rail
+                        : UnaNavigationLayout.auto,
                     destinations: _destinations,
                     selectedIndex: index,
                     onDestinationSelected: (i) => setState(() => index = i),
@@ -113,20 +113,20 @@ class _ScaffoldNavigationExampleState extends State<ScaffoldNavigationExample> {
                     ),
                     title: const Text('Demo'),
                     actions: [
-                      IconButton.ghost(
+                      UnaIconButton.ghost(
                         icon: const PhosphorIcon(PhosphorIconsRegular.gear),
                         semanticLabel: 'Settings',
                         onPressed: () {},
                       ),
                     ],
                     mobileActions: [
-                      IconButton.ghost(
+                      UnaIconButton.ghost(
                         icon: const PhosphorIcon(PhosphorIconsRegular.bell),
                         semanticLabel: 'Notifications',
                         onPressed: () => setState(() => index = 3),
                       ),
                     ],
-                    action: NavigationAction(
+                    action: UnaNavigationAction(
                       icon: const PhosphorIcon(PhosphorIconsBold.plus),
                       label: 'Create post',
                       onPressed: () {},
@@ -138,14 +138,14 @@ class _ScaffoldNavigationExampleState extends State<ScaffoldNavigationExample> {
                       axis: isTablet ? Axis.vertical : Axis.horizontal,
                       builders: [
                         for (final destination in _destinations)
-                          (context) => PageContainer(
+                          (context) => UnaPageContainer(
                             scrollable: true,
                             child: UnaColumn(
                               gap: GapSize.lg,
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 for (var i = 1; i <= 4; i++)
-                                  Card(
+                                  UnaCard(
                                     title: Text('${destination.label} $i'),
                                     description: const Text(
                                       'The page scrolls beneath the bars.',

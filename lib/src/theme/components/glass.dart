@@ -4,12 +4,12 @@ import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 
 part 'glass.g.theme.dart';
 
-/// The theme of `Glass`: every value the widget does not set itself.
+/// The theme of `UnaGlass`: every value the widget does not set itself.
 @themeGen
 @immutable
-class GlassTheme with _$GlassTheme {
+class UnaGlassTheme with _$UnaGlassTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const GlassTheme({
+  const UnaGlassTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.blur,
@@ -28,8 +28,8 @@ class GlassTheme with _$GlassTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// Whether `Glass` draws with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// Whether `UnaGlass` draws with Liquid Glass, over
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
   /// The sigma of the backdrop blur.
@@ -41,10 +41,10 @@ class GlassTheme with _$GlassTheme {
   /// The tint laid over the blurred backdrop, before [opacity] is applied.
   final Color? color;
 
-  /// The tint's opacity at `GlassLevel.regular`.
+  /// The tint's opacity at `UnaGlassLevel.regular`.
   final double? opacity;
 
-  /// The tint's opacity at `GlassLevel.strong`.
+  /// The tint's opacity at `UnaGlassLevel.strong`.
   final double? strongOpacity;
 
   /// The colour of the hairline around the surface.
@@ -57,6 +57,6 @@ class GlassTheme with _$GlassTheme {
   final BorderRadius? borderRadius;
 
   /// Linearly interpolates between two themes.
-  static GlassTheme? lerp(GlassTheme? a, GlassTheme? b, double t) =>
-      _$GlassTheme.lerp(a, b, t);
+  static UnaGlassTheme? lerp(UnaGlassTheme? a, UnaGlassTheme? b, double t) =>
+      _$UnaGlassTheme.lerp(a, b, t);
 }

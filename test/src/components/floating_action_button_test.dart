@@ -12,9 +12,9 @@ const _icon = PhosphorIcon(PhosphorIconsRegular.plus);
 void main() {
   Widget centred(Widget child) => Center(child: child);
 
-  Finder fab() => find.byType(FloatingActionButton);
+  Finder fab() => find.byType(UnaFloatingActionButton);
 
-  group('FloatingActionButton', () {
+  group('UnaFloatingActionButton', () {
     testWidgets('builds in every layout, with and without a label, in every '
         'variant and size', (tester) async {
       await expectBuildsInEveryLayout(
@@ -24,16 +24,16 @@ void main() {
             spacing: 12,
             runSpacing: 12,
             children: [
-              for (final variant in FloatingActionButtonVariant.values)
-                for (final size in FloatingActionButtonSize.values) ...[
-                  FloatingActionButton(
+              for (final variant in UnaFloatingActionButtonVariant.values)
+                for (final size in UnaFloatingActionButtonSize.values) ...[
+                  UnaFloatingActionButton(
                     icon: _icon,
                     label: const Text('New'),
                     variant: variant,
                     size: size,
                     onPressed: () {},
                   ),
-                  FloatingActionButton(
+                  UnaFloatingActionButton(
                     icon: _icon,
                     semanticLabel: 'New',
                     variant: variant,
@@ -53,15 +53,16 @@ void main() {
         (FormFactor.desktop, [40.0, 48.0, 64.0]),
         (FormFactor.mobile, [44.0, 56.0, 72.0]),
       ]) {
-        for (final variant in FloatingActionButtonVariant.values) {
-          for (final (index, size) in FloatingActionButtonSize.values.indexed) {
+        for (final variant in UnaFloatingActionButtonVariant.values) {
+          for (final (index, size)
+              in UnaFloatingActionButtonSize.values.indexed) {
             await pumpUna(
               tester,
               centred(
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    FloatingActionButton(
+                    UnaFloatingActionButton(
                       key: const Key('bare'),
                       icon: _icon,
                       semanticLabel: 'New',
@@ -69,7 +70,7 @@ void main() {
                       size: size,
                       onPressed: () {},
                     ),
-                    FloatingActionButton(
+                    UnaFloatingActionButton(
                       key: const Key('labelled'),
                       icon: _icon,
                       label: const Text('New'),
@@ -101,7 +102,7 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          FloatingActionButton(
+          UnaFloatingActionButton(
             icon: _icon,
             label: const Text('New post'),
             onPressed: () {},
@@ -123,12 +124,12 @@ void main() {
     testWidgets('primary and secondary are filled from the scheme and '
         'shadowed outside the fill; glass is the strong glass', (tester) async {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
-        for (final variant in FloatingActionButtonVariant.values) {
+        final theme = UnaThemeData(brightness: brightness);
+        for (final variant in UnaFloatingActionButtonVariant.values) {
           await pumpUna(
             tester,
             centred(
-              FloatingActionButton(
+              UnaFloatingActionButton(
                 icon: _icon,
                 label: const Text('New'),
                 variant: variant,
@@ -154,10 +155,10 @@ void main() {
           );
           final glass = find.descendant(
             of: fab(),
-            matching: find.byType(Glass),
+            matching: find.byType(UnaGlass),
           );
-          if (variant == FloatingActionButtonVariant.glass) {
-            expect(tester.widget<Glass>(glass).level, GlassLevel.strong);
+          if (variant == UnaFloatingActionButtonVariant.glass) {
+            expect(tester.widget<UnaGlass>(glass).level, UnaGlassLevel.strong);
             // Glass in the default style: it blurs what is behind it.
             expect(
               find.descendant(of: fab(), matching: find.byType(BackdropFilter)),
@@ -170,7 +171,7 @@ void main() {
             );
             expect(
               fill.color,
-              variant == FloatingActionButtonVariant.primary
+              variant == UnaFloatingActionButtonVariant.primary
                   ? scheme.primary
                   // Over the card: a scheme's secondary may be a wash, and
                   // the page must not show through a floating button.
@@ -191,13 +192,13 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          FloatingActionButton(
+          UnaFloatingActionButton(
             icon: _icon,
             semanticLabel: 'New',
             onPressed: () {},
           ),
         ),
-        theme: ThemeData(style: StyleTokens.sharp),
+        theme: UnaThemeData(style: StyleTokens.sharp),
       );
       final fill = tester.widget<AnimatedFill>(
         find.descendant(of: fab(), matching: find.byType(AnimatedFill)),
@@ -212,7 +213,7 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          FloatingActionButton(
+          UnaFloatingActionButton(
             icon: _icon,
             label: const Text('New'),
             onPressed: () => pressed++,
@@ -242,7 +243,7 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          const FloatingActionButton(
+          const UnaFloatingActionButton(
             icon: _icon,
             label: Text('New'),
             onPressed: null,
@@ -268,7 +269,7 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          FloatingActionButton(
+          UnaFloatingActionButton(
             icon: _icon,
             label: const Text('New'),
             focusNode: node,
@@ -285,7 +286,7 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          FloatingActionButton(
+          UnaFloatingActionButton(
             icon: _icon,
             label: const Text('New'),
             onPressed: () {},
@@ -313,7 +314,7 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          FloatingActionButton(
+          UnaFloatingActionButton(
             icon: _icon,
             label: const Text('New post'),
             onPressed: () {},
@@ -331,7 +332,7 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          FloatingActionButton(
+          UnaFloatingActionButton(
             icon: _icon,
             label: const Text('New post'),
             semanticLabel: 'Write a new post',
@@ -346,7 +347,7 @@ void main() {
 
     testWidgets('without a label it must be given a name', (tester) async {
       expect(
-        () => FloatingActionButton(icon: _icon, onPressed: () {}),
+        () => UnaFloatingActionButton(icon: _icon, onPressed: () {}),
         throwsAssertionError,
       );
     });
@@ -360,7 +361,7 @@ void main() {
           MediaQuery(
             data: MediaQueryData(textScaler: TextScaler.linear(scale)),
             child: centred(
-              FloatingActionButton(
+              UnaFloatingActionButton(
                 icon: _icon,
                 label: const Text('New', key: Key('label')),
                 onPressed: () {},
@@ -383,7 +384,7 @@ void main() {
         await pumpUna(
           tester,
           centred(
-            FloatingActionButton(
+            UnaFloatingActionButton(
               icon: _icon,
               label: const Text('New'),
               onPressed: () {},
@@ -403,14 +404,14 @@ void main() {
       await pumpUna(
         tester,
         centred(
-          FloatingActionButton(
+          UnaFloatingActionButton(
             icon: _icon,
             semanticLabel: 'New',
             onPressed: () {},
           ),
         ),
-        theme: ThemeData(
-          floatingActionButtonTheme: FloatingActionButtonTheme(
+        theme: UnaThemeData(
+          floatingActionButtonTheme: UnaFloatingActionButtonTheme(
             size: 60,
             iconSize: 30,
             backgroundColor: fill,
@@ -445,7 +446,7 @@ void main() {
   group('extended', () {
     Widget button({required bool extended}) => Align(
       alignment: AlignmentDirectional.centerEnd,
-      child: FloatingActionButton(
+      child: UnaFloatingActionButton(
         icon: _icon,
         label: const Text('New post'),
         extended: extended,
@@ -515,7 +516,7 @@ void main() {
         'once', (tester) async {
       for (final (reduce, theme) in [
         (true, null),
-        (false, ThemeData(motion: Motion.none)),
+        (false, UnaThemeData(motion: Motion.none)),
       ]) {
         Widget app({required bool extended}) => UnaApp(
           formFactor: FormFactor.desktop,
@@ -558,11 +559,11 @@ void main() {
         StatefulBuilder(
           builder: (context, setState) {
             setShown = setState;
-            return Scaffold(
+            return UnaScaffold(
               floatingActionButton: shown
-                  ? FloatingActionButton(
+                  ? UnaFloatingActionButton(
                       icon: _icon,
-                      variant: FloatingActionButtonVariant.glass,
+                      variant: UnaFloatingActionButtonVariant.glass,
                       semanticLabel: 'New post',
                       onPressed: () {},
                     )
@@ -607,8 +608,8 @@ void main() {
       addTearDown(tester.view.reset);
       Widget app({required bool extended}) => UnaApp(
         formFactor: FormFactor.mobile,
-        home: Scaffold(
-          floatingActionButton: FloatingActionButton(
+        home: UnaScaffold(
+          floatingActionButton: UnaFloatingActionButton(
             icon: _icon,
             label: const Text('New post'),
             extended: extended,

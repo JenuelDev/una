@@ -1,6 +1,6 @@
 # Kbd
 
-Shows a keyboard key, or with `Kbd.group` a chord. It only displays a shortcut; it does not register one.
+Shows a keyboard key, or with `UnaKbd.group` a chord. It only displays a shortcut; it does not register one.
 
 ## Default
 
@@ -17,8 +17,8 @@ class KbdBasicExample extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 16,
       children: [
-        Kbd('K'),
-        Kbd.group(['⌘', 'K']),
+        UnaKbd('K'),
+        UnaKbd.group(['⌘', 'K']),
         // A Wrap, so the sentence breaks around the keys on a narrow screen.
         Wrap(
           alignment: WrapAlignment.center,
@@ -26,7 +26,7 @@ class KbdBasicExample extends StatelessWidget {
           runSpacing: 4,
           children: [
             Text('Press '),
-            Kbd.group(['Ctrl', 'Shift', 'P']),
+            UnaKbd.group(['Ctrl', 'Shift', 'P']),
             Text(' to open the palette'),
           ],
         ),

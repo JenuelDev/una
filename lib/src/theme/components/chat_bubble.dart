@@ -4,12 +4,12 @@ import 'package:una/src/theme/motion.dart';
 
 part 'chat_bubble.g.theme.dart';
 
-/// The theme of `ChatBubble`: every value the widget does not set itself.
+/// The theme of `UnaChatBubble`: every value the widget does not set itself.
 @themeGen
 @immutable
-class ChatBubbleTheme with _$ChatBubbleTheme {
+class UnaChatBubbleTheme with _$UnaChatBubbleTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const ChatBubbleTheme({
+  const UnaChatBubbleTheme({
     bool canMerge = true,
     this.radius,
     this.tailRadius,
@@ -62,9 +62,9 @@ class ChatBubbleTheme with _$ChatBubbleTheme {
   final MotionSpring? sizeSpring;
 
   /// Linearly interpolates between two themes.
-  static ChatBubbleTheme? lerp(
-    ChatBubbleTheme? a,
-    ChatBubbleTheme? b,
+  static UnaChatBubbleTheme? lerp(
+    UnaChatBubbleTheme? a,
+    UnaChatBubbleTheme? b,
     double t,
-  ) => _$ChatBubbleTheme.lerp(a, b, t);
+  ) => _$UnaChatBubbleTheme.lerp(a, b, t);
 }

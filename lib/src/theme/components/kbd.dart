@@ -4,14 +4,14 @@ import 'package:una/src/utils/border.dart';
 
 part 'kbd.g.theme.dart';
 
-/// {@template KbdTheme}
-/// Theme for the `Kbd` widget.
+/// {@template UnaKbdTheme}
+/// Theme for the `UnaKbd` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class KbdTheme with _$KbdTheme {
-  /// {@macro KbdTheme}
-  const KbdTheme({
+class UnaKbdTheme with _$UnaKbdTheme {
+  /// {@macro UnaKbdTheme}
+  const UnaKbdTheme({
     bool canMerge = true,
     this.backgroundColor,
     this.foregroundColor,
@@ -29,22 +29,22 @@ class KbdTheme with _$KbdTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Kbd.backgroundColor}
+  /// {@macro UnaKbd.backgroundColor}
   final Color? backgroundColor;
 
-  /// {@macro Kbd.foregroundColor}
+  /// {@macro UnaKbd.foregroundColor}
   final Color? foregroundColor;
 
-  /// {@macro Kbd.border}
+  /// {@macro UnaKbd.border}
   final UnaBorder? border;
 
-  /// {@macro Kbd.padding}
+  /// {@macro UnaKbd.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Kbd.textStyle}
+  /// {@macro UnaKbd.textStyle}
   final TextStyle? textStyle;
 
-  /// The gap between adjacent keys in a `Kbd` group.
+  /// The gap between adjacent keys in a `UnaKbd` group.
   final double? gap;
 
   /// The minimum width of a single key cap.
@@ -57,6 +57,6 @@ class KbdTheme with _$KbdTheme {
   final double? height;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static KbdTheme? lerp(KbdTheme? a, KbdTheme? b, double t) =>
-      _$KbdTheme.lerp(a, b, t);
+  static UnaKbdTheme? lerp(UnaKbdTheme? a, UnaKbdTheme? b, double t) =>
+      _$UnaKbdTheme.lerp(a, b, t);
 }

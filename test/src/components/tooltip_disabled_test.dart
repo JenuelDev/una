@@ -10,9 +10,9 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         home: Center(
-          child: Tooltip(
+          child: UnaTooltip(
             builder: (_) => const Text('why it is disabled'),
-            child: const Button(
+            child: const UnaButton(
               enabled: false,
               child: Text('save'),
             ),

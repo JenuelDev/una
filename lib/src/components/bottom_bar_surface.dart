@@ -7,10 +7,10 @@ import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/shadow.dart';
 
 /// The surface of a bar at the bottom of a screen, shared by
-/// `BottomNavigationBar` and `Toolbar`: a floating glass pill above the
+/// `UnaBottomNavigationBar` and `UnaToolbar`: a floating glass pill above the
 /// page, or a bar docked along the bottom edge with a hairline over it.
 ///
-/// It is styled by the theme's `BottomNavigationBarTheme` — fill, blur,
+/// It is styled by the theme's `UnaBottomNavigationBarTheme` — fill, blur,
 /// outline, rim, shadow, padding, margin — and keeps clear of the bottom
 /// safe area either way. Internal.
 class BottomBarSurface extends StatelessWidget {
@@ -38,12 +38,12 @@ class BottomBarSurface extends StatelessWidget {
 
   /// Whether a bar in [context] floats when it is not told.
   static bool floatsIn(BuildContext context) =>
-      Theme.of(context).bottomNavigationBarTheme.floating ?? true;
+      UnaTheme.of(context).bottomNavigationBarTheme.floating ?? true;
 
   /// How much height the surface adds around its content in [context]:
   /// padding, margin, outline and the bottom safe area.
   static double extentAround(BuildContext context, {required bool floating}) {
-    final bar = Theme.of(context).bottomNavigationBarTheme;
+    final bar = UnaTheme.of(context).bottomNavigationBarTheme;
     final direction = Directionality.of(context);
     final padding = (bar.padding ?? const EdgeInsets.all(6)).resolve(
       direction,
@@ -61,7 +61,7 @@ class BottomBarSurface extends StatelessWidget {
 
   /// The corner radius of the surface in [context].
   static BorderRadius radiusIn(BuildContext context, {required bool floating}) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return floating
         ? theme.bottomNavigationBarTheme.borderRadius ?? theme.radii.full
         : BorderRadius.zero;
@@ -69,7 +69,7 @@ class BottomBarSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final bar = theme.bottomNavigationBarTheme;
     final radius = radiusIn(context, floating: floating);
     final bottomInset = MediaQuery.paddingOf(context).bottom;
@@ -78,7 +78,7 @@ class BottomBarSurface extends StatelessWidget {
       return _buildLiquid(context, bottomInset);
     }
     // A floating bar's hairline can catch the light along its top edge;
-    // see `BottomNavigationBarTheme.rimColor`.
+    // see `UnaBottomNavigationBarTheme.rimColor`.
     final rimColor = floating ? bar.rimColor : null;
     Widget surface(Widget child, BorderRadius radius) {
       Widget content = Container(
@@ -167,7 +167,7 @@ extension on BottomBarSurface {
     BuildContext context,
     double bottomInset,
   ) {
-    final bar = Theme.of(context).bottomNavigationBarTheme;
+    final bar = UnaTheme.of(context).bottomNavigationBarTheme;
     final content = Padding(
       padding: (bar.padding ?? const EdgeInsets.all(6))
           .add(EdgeInsets.all(floating ? 1 : 0))
@@ -176,7 +176,7 @@ extension on BottomBarSurface {
       child: child,
     );
     if (!floating) {
-      final theme = Theme.of(context);
+      final theme = UnaTheme.of(context);
       // Docked, the bar is drawn as the top bar is on Liquid Glass: no slab
       // of glass with a rim along the screen's edges, but the page under it
       // blurred, more the nearer the bottom, with the controls standing on

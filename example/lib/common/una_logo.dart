@@ -20,10 +20,10 @@ class UnaLogo extends StatelessWidget {
   static const _wordmarkGap = 10.0;
   static const _tileRadius = 9.0;
 
-  static double _tileSize(ThemeData theme) =>
+  static double _tileSize(UnaThemeData theme) =>
       theme.formFactor == FormFactor.mobile ? 30 : 32;
 
-  static TextStyle _wordmarkStyle(ThemeData theme) =>
+  static TextStyle _wordmarkStyle(UnaThemeData theme) =>
       theme.textTheme.large.copyWith(
         fontSize: 19,
         height: 1,
@@ -34,7 +34,7 @@ class UnaLogo extends StatelessWidget {
 
   /// The width the logo takes in [context], with or without its wordmark.
   static double widthOf(BuildContext context, {bool showWordmark = true}) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tile = _tileSize(theme);
     if (!showWordmark) return tile;
     final painter = TextPainter(
@@ -50,7 +50,7 @@ class UnaLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final tile = _tileSize(theme);
     final scheme = theme.colorScheme;
     final logo = Row(

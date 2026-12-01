@@ -34,9 +34,9 @@ void main() {
       tester,
       Builder(
         builder: (context) => Center(
-          child: Button(
+          child: UnaButton(
             onPressed: () =>
-                showDialog<void>(context: context, builder: builder),
+                showUnaDialog<void>(context: context, builder: builder),
             child: const Text('Open'),
           ),
         ),
@@ -63,7 +63,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await open(
         tester,
-        (context) => const Dialog(title: Text('Edit profile')),
+        (context) => const UnaDialog(title: Text('Edit profile')),
       );
       expect(dialogNode(tester).getSemanticsData().role, SemanticsRole.dialog);
       expect(
@@ -77,7 +77,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await open(
         tester,
-        (context) => const Dialog.alert(title: Text('Edit profile')),
+        (context) => const UnaDialog.alert(title: Text('Edit profile')),
       );
       expect(
         dialogNode(tester).getSemanticsData().role,
@@ -92,7 +92,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await open(
         tester,
-        (context) => const Dialog(
+        (context) => const UnaDialog(
           semanticLabel: 'Profile editor',
           title: Text('Edit profile'),
         ),
@@ -121,11 +121,13 @@ void main() {
         tester,
         Builder(
           builder: (context) => Center(
-            child: Button(
-              onPressed: () => showCommandDialog<void>(
+            child: UnaButton(
+              onPressed: () => showUnaCommandDialog<void>(
                 context: context,
                 groups: [
-                  const CommandGroup(items: [CommandItem(label: 'Settings')]),
+                  const UnaCommandGroup(
+                    items: [UnaCommandItem(label: 'Settings')],
+                  ),
                 ],
               ),
               child: const Text('Open'),
@@ -147,11 +149,11 @@ void main() {
     testWidgets('goes to the first control', (tester) async {
       await open(
         tester,
-        (context) => Dialog(
+        (context) => UnaDialog(
           title: const Text('Edit profile'),
           actions: [
-            Button.outline(onPressed: () {}, child: const Text('Cancel')),
-            Button(onPressed: () {}, child: const Text('Save')),
+            UnaButton.outline(onPressed: () {}, child: const Text('Cancel')),
+            UnaButton(onPressed: () {}, child: const Text('Save')),
           ],
         ),
       );
@@ -161,12 +163,12 @@ void main() {
     testWidgets('passes over a text field', (tester) async {
       await open(
         tester,
-        (context) => Dialog(
+        (context) => UnaDialog(
           title: const Text('Edit profile'),
           actions: [
-            Button(onPressed: () {}, child: const Text('Save')),
+            UnaButton(onPressed: () {}, child: const Text('Save')),
           ],
-          child: const TextField(placeholder: Text('Name')),
+          child: const UnaTextField(placeholder: Text('Name')),
         ),
       );
       expect(_focused('Save'), isTrue);
@@ -175,12 +177,12 @@ void main() {
     testWidgets('leaves a field that asked for it alone', (tester) async {
       await open(
         tester,
-        (context) => Dialog(
+        (context) => UnaDialog(
           title: const Text('Edit profile'),
           actions: [
-            Button(onPressed: () {}, child: const Text('Save')),
+            UnaButton(onPressed: () {}, child: const Text('Save')),
           ],
-          child: const TextField(autofocus: true, placeholder: Text('Name')),
+          child: const UnaTextField(autofocus: true, placeholder: Text('Name')),
         ),
       );
       expect(
@@ -194,11 +196,14 @@ void main() {
         'destructive', (tester) async {
       await open(
         tester,
-        (context) => Dialog.alert(
+        (context) => UnaDialog.alert(
           title: const Text('Delete the file?'),
           actions: [
-            Button.destructive(onPressed: () {}, child: const Text('Delete')),
-            Button.outline(onPressed: () {}, child: const Text('Keep')),
+            UnaButton.destructive(
+              onPressed: () {},
+              child: const Text('Delete'),
+            ),
+            UnaButton.outline(onPressed: () {}, child: const Text('Keep')),
           ],
         ),
       );
@@ -208,11 +213,11 @@ void main() {
     testWidgets('not with autofocus false', (tester) async {
       await open(
         tester,
-        (context) => Dialog(
+        (context) => UnaDialog(
           autofocus: false,
           title: const Text('Edit profile'),
           actions: [
-            Button(onPressed: () {}, child: const Text('Save')),
+            UnaButton(onPressed: () {}, child: const Text('Save')),
           ],
         ),
       );
@@ -230,7 +235,7 @@ void main() {
         var closed = 0;
         await open(
           tester,
-          (context) => Dialog(
+          (context) => UnaDialog(
             showCloseButton: true,
             onDismissed: () => closed++,
             title: const Text('Edit profile'),
@@ -239,7 +244,7 @@ void main() {
         );
         final icon = find.byIcon(PhosphorIconsRegular.x);
         final button = tester.getRect(
-          find.ancestor(of: icon, matching: find.byType(IconButton)),
+          find.ancestor(of: icon, matching: find.byType(UnaIconButton)),
         );
         expect(button.size, const Size(20, 20));
 

@@ -18,7 +18,7 @@ import 'package:una/src/icons/phosphor_icons_thin.dart';
 /// five complete — 2.6 MB of fonts it never uses, all of which a web build
 /// downloads before its first frame.
 ///
-/// `Theme` puts this widget above its child, and it holds one constant of
+/// `UnaTheme` puts this widget above its child, and it holds one constant of
 /// each family, so every font has at least one glyph in use and is cut
 /// down to it (a kilobyte or two) unless the app uses more.
 ///

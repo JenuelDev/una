@@ -17,7 +17,7 @@ class _RatingVariantsExampleState extends State<RatingVariantsExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
@@ -26,17 +26,17 @@ class _RatingVariantsExampleState extends State<RatingVariantsExample> {
           mainAxisSize: MainAxisSize.min,
           gap: GapSize.sm,
           children: [
-            const Rating(value: 4.3, size: 16, semanticLabel: 'Average'),
+            const UnaRating(value: 4.3, size: 16, semanticLabel: 'Average'),
             Text('4.3 · 1,284 reviews', style: theme.textTheme.muted),
           ],
         ),
-        Rating(
+        UnaRating(
           semanticLabel: 'In halves',
           value: halves,
           allowHalf: true,
           onChanged: (value) => setState(() => halves = value),
         ),
-        Rating(
+        UnaRating(
           semanticLabel: 'Hearts',
           value: hearts,
           count: 3,

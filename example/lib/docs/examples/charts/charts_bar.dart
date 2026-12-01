@@ -15,16 +15,16 @@ class ChartsBarExample extends StatefulWidget {
 class _ChartsBarExampleState extends State<ChartsBarExample> {
   static const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
   final random = math.Random(7);
-  List<ChartSeries> series = const [
-    ChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
-    ChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
+  List<UnaChartSeries> series = const [
+    UnaChartSeries(label: 'Desktop', values: [186, 305, 237, 73, 209, 214]),
+    UnaChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 140]),
   ];
 
   void shuffle() {
     setState(() {
       series = [
         for (final s in series)
-          ChartSeries(
+          UnaChartSeries(
             label: s.label,
             values: [
               for (var i = 0; i < months.length; i++)
@@ -39,10 +39,10 @@ class _ChartsBarExampleState extends State<ChartsBarExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 560),
-      child: Card(
+      child: UnaCard(
         title: const Text('Sessions'),
         description: const Text('By device, January – June'),
-        action: Button.outline(
+        action: UnaButton.outline(
           onPressed: shuffle,
           leading: const PhosphorIcon(PhosphorIconsRegular.shuffle),
           child: const Text('New data'),
@@ -50,12 +50,12 @@ class _ChartsBarExampleState extends State<ChartsBarExample> {
         child: UnaColumn(
           gap: GapSize.md,
           children: [
-            BarChart(
+            UnaBarChart(
               labels: months,
               series: series,
               semanticLabel: 'Sessions by month',
             ),
-            ChartLegend(entries: series),
+            UnaChartLegend(entries: series),
           ],
         ),
       ),

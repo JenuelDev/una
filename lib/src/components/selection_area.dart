@@ -5,7 +5,7 @@ import 'package:una/src/components/selection_context_menu.dart';
 import 'package:una/src/components/text_magnifier.dart';
 import 'package:una/src/components/text_selection.dart';
 
-// What `SelectionArea.onSelectionChanged` reports; the widgets library
+// What `UnaSelectionArea.onSelectionChanged` reports; the widgets library
 // does not export it.
 export 'package:flutter/rendering.dart' show SelectedContent;
 
@@ -15,12 +15,12 @@ export 'package:flutter/rendering.dart' show SelectedContent;
 /// With a mouse the text is selected by dragging, double-click selects a
 /// word and a right-click opens a menu with Copy and Select all. On a touch
 /// screen a long press selects a word and shows this system's handles
-/// ([UnaTextSelectionControls]), toolbar ([TextSelectionToolbar]) and
-/// magnifier ([TextMagnifier]). On the web the browser's own menu is used
+/// ([UnaTextSelectionControls]), toolbar ([UnaTextSelectionToolbar]) and
+/// magnifier ([UnaTextMagnifier]). On the web the browser's own menu is used
 /// unless the app has disabled it.
 ///
 /// ```dart
-/// SelectionArea(
+/// UnaSelectionArea(
 ///   child: Column(
 ///     children: [
 ///       Text('Terms of service', style: theme.textTheme.h3),
@@ -32,14 +32,14 @@ export 'package:flutter/rendering.dart' show SelectedContent;
 ///
 /// Wrap what should stay out of a selection — a button's label, a badge —
 /// in `SelectionContainer.disabled`. A `Text` is selectable under an area
-/// without further ado; a `TextField` keeps its own selection.
+/// without further ado; a `UnaTextField` keeps its own selection.
 ///
 /// One area per page is the usual arrangement. An area keeps a focus node
 /// of its own and takes the keyboard focus when a selection starts, so that
 /// the copy shortcut reaches it.
-class SelectionArea extends StatefulWidget {
+class UnaSelectionArea extends StatefulWidget {
   /// Makes the text under [child] selectable.
-  const SelectionArea({
+  const UnaSelectionArea({
     required this.child,
     this.focusNode,
     this.selectionControls,
@@ -65,22 +65,22 @@ class SelectionArea extends StatefulWidget {
   final SelectableRegionContextMenuBuilder? contextMenuBuilder;
 
   /// The magnifier shown while a handle is dragged. Defaults to
-  /// [TextMagnifier.adaptiveConfiguration].
+  /// [UnaTextMagnifier.adaptiveConfiguration].
   final TextMagnifierConfiguration? magnifierConfiguration;
 
   /// Called when the selected content changes; null when nothing is
   /// selected any more.
   final ValueChanged<SelectedContent?>? onSelectionChanged;
 
-  /// The default menu of a selection: a [TextSelectionToolbar] on a touch
-  /// platform and a [ContextMenu] at the pointer on a desktop, with the
+  /// The default menu of a selection: a [UnaTextSelectionToolbar] on a touch
+  /// platform and a [UnaContextMenu] at the pointer on a desktop, with the
   /// region's own actions (Copy, Select all).
   static Widget defaultContextMenuBuilder(
     BuildContext context,
     SelectableRegionState selectableRegionState,
   ) {
     if (UnaTextSelectionControls.usesTouchSelection) {
-      return TextSelectionToolbar.selectableRegion(
+      return UnaTextSelectionToolbar.selectableRegion(
         selectableRegionState: selectableRegionState,
       );
     }
@@ -92,13 +92,13 @@ class SelectionArea extends StatefulWidget {
   }
 
   @override
-  State<SelectionArea> createState() => SelectionAreaState();
+  State<UnaSelectionArea> createState() => UnaSelectionAreaState();
 }
 
-/// The state of a [SelectionArea]. Reach it with a
-/// `GlobalKey<SelectionAreaState>` to act on the selection from outside —
+/// The state of a [UnaSelectionArea]. Reach it with a
+/// `GlobalKey<UnaSelectionAreaState>` to act on the selection from outside —
 /// `selectableRegion.selectAll()`, `selectableRegion.clearSelection()`.
-class SelectionAreaState extends State<SelectionArea> {
+class UnaSelectionAreaState extends State<UnaSelectionArea> {
   final _regionKey = GlobalKey<SelectableRegionState>();
 
   /// The state of the [SelectableRegion] the area is built on.
@@ -115,7 +115,8 @@ class SelectionAreaState extends State<SelectionArea> {
           _noHandles,
       contextMenuBuilder: widget.contextMenuBuilder,
       magnifierConfiguration:
-          widget.magnifierConfiguration ?? TextMagnifier.adaptiveConfiguration,
+          widget.magnifierConfiguration ??
+          UnaTextMagnifier.adaptiveConfiguration,
       onSelectionChanged: widget.onSelectionChanged,
       child: widget.child,
     );

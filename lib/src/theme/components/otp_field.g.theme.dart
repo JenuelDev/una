@@ -9,10 +9,14 @@ part of 'otp_field.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$OtpFieldTheme {
+mixin _$UnaOtpFieldTheme {
   bool get canMerge => true;
 
-  static OtpFieldTheme? lerp(OtpFieldTheme? a, OtpFieldTheme? b, double t) {
+  static UnaOtpFieldTheme? lerp(
+    UnaOtpFieldTheme? a,
+    UnaOtpFieldTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$OtpFieldTheme {
       return t == 0.0 ? a : null;
     }
 
-    return OtpFieldTheme(
+    return UnaOtpFieldTheme(
       gap: lerpDouble$(a.gap, b.gap, t),
       style: TextStyle.lerp(a.style, b.style, t),
       width: lerpDouble$(a.width, b.width, t),
@@ -55,7 +59,7 @@ mixin _$OtpFieldTheme {
     );
   }
 
-  OtpFieldTheme copyWith({
+  UnaOtpFieldTheme copyWith({
     double? gap,
     TextStyle? style,
     double? width,
@@ -67,9 +71,9 @@ mixin _$OtpFieldTheme {
     BorderRadius? singleBorderRadius,
     BorderRadius? middleBorderRadius,
   }) {
-    final _this = (this as OtpFieldTheme);
+    final _this = (this as UnaOtpFieldTheme);
 
-    return OtpFieldTheme(
+    return UnaOtpFieldTheme(
       gap: gap ?? _this.gap,
       style: style ?? _this.style,
       width: width ?? _this.width,
@@ -83,8 +87,8 @@ mixin _$OtpFieldTheme {
     );
   }
 
-  OtpFieldTheme merge(OtpFieldTheme? other) {
-    final _this = (this as OtpFieldTheme);
+  UnaOtpFieldTheme merge(UnaOtpFieldTheme? other) {
+    final _this = (this as UnaOtpFieldTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -118,8 +122,8 @@ mixin _$OtpFieldTheme {
       return false;
     }
 
-    final _this = (this as OtpFieldTheme);
-    final _other = (other as OtpFieldTheme);
+    final _this = (this as UnaOtpFieldTheme);
+    final _other = (other as UnaOtpFieldTheme);
 
     return _other.gap == _this.gap &&
         _other.style == _this.style &&
@@ -135,7 +139,7 @@ mixin _$OtpFieldTheme {
 
   @override
   int get hashCode {
-    final _this = (this as OtpFieldTheme);
+    final _this = (this as UnaOtpFieldTheme);
 
     return Object.hash(
       runtimeType,

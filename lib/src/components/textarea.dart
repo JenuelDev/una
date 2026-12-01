@@ -11,11 +11,11 @@ import 'package:una/src/utils/clipboard/clipboard_service.dart';
 /// A customizable multiline textarea widget with
 /// adjustable height and optional resizing grip.
 ///
-/// The [Textarea] widget builds on [TextField] to provide a rich, multiline
-/// text input experience with support for theming, placeholder content, and
-/// resize interaction.
+/// The [UnaTextarea] widget builds on [UnaTextField] to provide a rich,
+/// multiline text input experience with support for theming, placeholder
+/// content, and resize interaction.
 ///
-/// It integrates with [Theme] for consistent appearance, and includes
+/// It integrates with [UnaTheme] for consistent appearance, and includes
 /// properties for min/max height, editable behavior, styling, and decoration.
 ///
 /// The field grows or shrinks based on content height (number of lines),
@@ -24,9 +24,9 @@ import 'package:una/src/utils/clipboard/clipboard_service.dart';
 ///
 /// See also:
 /// - [resizeHandleBuilder], for customizing the drag handle
-class Textarea extends StatefulWidget {
+class UnaTextarea extends StatefulWidget {
   /// Creates a multi-line text field.
-  const Textarea({
+  const UnaTextarea({
     super.key,
     this.initialValue,
     this.controller,
@@ -110,36 +110,36 @@ class Textarea extends StatefulWidget {
          'Either initialValue or controller must be specified',
        );
 
-  /// {@template Textarea.initialValue}
+  /// {@template UnaTextarea.initialValue}
   /// The initial text value of the textarea.
   /// Used if [controller] is null; cannot be used with [controller].
   /// {@endtemplate}
   final String? initialValue;
 
-  /// {@template Textarea.controller}
+  /// {@template UnaTextarea.controller}
   /// Controls the text being edited. If null, an internal controller is created
   /// and initialized with [initialValue].
   /// {@endtemplate}
   final TextEditingController? controller;
 
-  /// {@template Textarea.focusNode}
+  /// {@template UnaTextarea.focusNode}
   /// Defines the keyboard focus for this widget.
   /// If null, one will be created automatically.
   /// {@endtemplate}
   final FocusNode? focusNode;
 
-  /// {@template Textarea.placeholder}
+  /// {@template UnaTextarea.placeholder}
   /// The widget shown when the textarea is empty. Typically a [Text] widget.
   /// {@endtemplate}
   final Widget? placeholder;
 
-  /// {@template Textarea.placeholderStyle}
+  /// {@template UnaTextarea.placeholderStyle}
   /// The text style to use for the placeholder.
   /// If not specified, uses the theme's muted style.
   /// {@endtemplate}
   final TextStyle? placeholderStyle;
 
-  /// {@template Textarea.placeholderAlignment}
+  /// {@template UnaTextarea.placeholderAlignment}
   /// Alignment for the placeholder inside the field.
   ///
   /// Defaults to direction-aware top start:
@@ -147,340 +147,340 @@ class Textarea extends StatefulWidget {
   /// {@endtemplate}
   final AlignmentGeometry? placeholderAlignment;
 
-  /// {@template Textarea.alignment}
+  /// {@template UnaTextarea.alignment}
   /// Alignment for the input field.
   /// Defaults to [Alignment.topLeft].
   /// {@endtemplate}
   final AlignmentGeometry? alignment;
 
-  /// {@template Textarea.decoration}
+  /// {@template UnaTextarea.decoration}
   /// Optional visual decoration for the textarea.
   /// Merged with the theme’s default decoration if provided.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Textarea.undoController}
+  /// {@template UnaTextarea.undoController}
   /// Optional controller for undo/redo functionality inside the text field.
   /// {@endtemplate}
   final UndoHistoryController? undoController;
 
-  /// {@template Textarea.onChanged}
+  /// {@template UnaTextarea.onChanged}
   /// Called when the text being edited changes.
   /// {@endtemplate}
   final ValueChanged<String>? onChanged;
 
-  /// {@template Textarea.onEditingComplete}
+  /// {@template UnaTextarea.onEditingComplete}
   /// Called when the user indicates they are done editing the text.
   /// {@endtemplate}
   final VoidCallback? onEditingComplete;
 
-  /// {@template Textarea.onSubmitted}
+  /// {@template UnaTextarea.onSubmitted}
   /// Called when the user submits the text (e.g. presses "done").
   /// {@endtemplate}
   final ValueChanged<String>? onSubmitted;
 
-  /// {@template Textarea.onAppPrivateCommand}
+  /// {@template UnaTextarea.onAppPrivateCommand}
   /// Called for platform-specific app commands sent to the input field.
   /// {@endtemplate}
   final AppPrivateCommandCallback? onAppPrivateCommand;
 
-  /// {@template Textarea.style}
+  /// {@template UnaTextarea.style}
   /// The text style used for the input text inside the textarea.
   /// {@endtemplate}
   final TextStyle? style;
 
-  /// {@template Textarea.strutStyle}
+  /// {@template UnaTextarea.strutStyle}
   /// The strut style used to determine the line height.
   /// {@endtemplate}
   final StrutStyle? strutStyle;
 
-  /// {@template Textarea.textAlign}
+  /// {@template UnaTextarea.textAlign}
   /// How the text inside the textarea is aligned horizontally.
   /// {@endtemplate}
   final TextAlign textAlign;
 
-  /// {@template Textarea.textDirection}
+  /// {@template UnaTextarea.textDirection}
   /// The direction of the text. Defaults to the inherited direction.
   /// {@endtemplate}
   final TextDirection? textDirection;
 
-  /// {@template Textarea.readOnly}
+  /// {@template UnaTextarea.readOnly}
   /// Whether the text field is read-only.
   /// {@endtemplate}
   final bool readOnly;
 
-  /// {@template Textarea.enabled}
+  /// {@template UnaTextarea.enabled}
   /// Whether the textarea is enabled and can be interacted with.
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template Textarea.autofocus}
+  /// {@template UnaTextarea.autofocus}
   /// Whether the field should focus itself
   /// automatically when the widget is built.
   /// {@endtemplate}
   final bool autofocus;
 
-  /// {@template Textarea.showCursor}
+  /// {@template UnaTextarea.showCursor}
   /// Whether to show the cursor.
   /// {@endtemplate}
   final bool? showCursor;
 
-  /// {@template Textarea.cursorColor}
+  /// {@template UnaTextarea.cursorColor}
   /// Color of the cursor.
   /// {@endtemplate}
   final Color? cursorColor;
 
-  /// {@template Textarea.cursorWidth}
+  /// {@template UnaTextarea.cursorWidth}
   /// Width of the cursor.
   /// {@endtemplate}
   final double? cursorWidth;
 
-  /// {@template Textarea.cursorHeight}
+  /// {@template UnaTextarea.cursorHeight}
   /// Height of the cursor.
   /// {@endtemplate}
   final double? cursorHeight;
 
-  /// {@template Textarea.cursorRadius}
+  /// {@template UnaTextarea.cursorRadius}
   /// Radius of the cursor for rounded corners.
   /// {@endtemplate}
   final Radius? cursorRadius;
 
-  /// {@template Textarea.cursorOpacityAnimates}
+  /// {@template UnaTextarea.cursorOpacityAnimates}
   /// Whether the cursor opacity should animate.
   /// {@endtemplate}
   final bool? cursorOpacityAnimates;
 
-  /// {@template Textarea.keyboardAppearance}
+  /// {@template UnaTextarea.keyboardAppearance}
   /// Appearance (light/dark) for the keyboard.
   /// {@endtemplate}
   final Brightness? keyboardAppearance;
 
-  /// {@template Textarea.selectionColor}
+  /// {@template UnaTextarea.selectionColor}
   /// Color used to highlight selected text when focused.
   /// {@endtemplate}
   final Color? selectionColor;
 
-  /// {@template Textarea.selectionHeightStyle}
+  /// {@template UnaTextarea.selectionHeightStyle}
   /// Style used to calculate height of text selection highlight.
   /// {@endtemplate}
   final ui.BoxHeightStyle selectionHeightStyle;
 
-  /// {@template Textarea.selectionWidthStyle}
+  /// {@template UnaTextarea.selectionWidthStyle}
   /// Style used to calculate width of text selection highlight.
   /// {@endtemplate}
   final ui.BoxWidthStyle selectionWidthStyle;
 
-  /// {@macro TextField.scrollPadding}
+  /// {@macro UnaTextField.scrollPadding}
   final EdgeInsets? scrollPadding;
 
-  /// {@template Textarea.scrollController}
+  /// {@template UnaTextarea.scrollController}
   /// Optional controller for managing scroll position.
   /// {@endtemplate}
   final ScrollController? scrollController;
 
-  /// {@template Textarea.scrollPhysics}
+  /// {@template UnaTextarea.scrollPhysics}
   /// The physics applied to the textarea's scroll behavior.
   /// {@endtemplate}
   final ScrollPhysics? scrollPhysics;
 
-  /// {@template Textarea.clipBehavior}
+  /// {@template UnaTextarea.clipBehavior}
   /// Clip behavior of the textarea's content. Default is [Clip.hardEdge].
   /// {@endtemplate}
   final Clip clipBehavior;
 
-  /// {@template Textarea.dragStartBehavior}
+  /// {@template UnaTextarea.dragStartBehavior}
   /// The kind of drag behavior this widget uses for text selection.
   /// {@endtemplate}
   final DragStartBehavior dragStartBehavior;
 
-  /// {@template Textarea.enableInteractiveSelection}
+  /// {@template UnaTextarea.enableInteractiveSelection}
   /// Whether to allow interactive text selection.
   /// {@endtemplate}
   final bool enableInteractiveSelection;
 
-  /// {@template Textarea.selectionControls}
+  /// {@template UnaTextarea.selectionControls}
   /// Controls for displaying custom selection handles.
   /// {@endtemplate}
   final TextSelectionControls? selectionControls;
 
-  /// {@template Textarea.onTap}
+  /// {@template UnaTextarea.onTap}
   /// Called when the user taps the textarea.
   /// {@endtemplate}
   final GestureTapCallback? onTap;
 
-  /// {@template Textarea.onTapOutside}
+  /// {@template UnaTextarea.onTapOutside}
   /// Called when a pointer tap happens outside this widget.
   /// {@endtemplate}
   final TapRegionCallback? onTapOutside;
 
-  /// {@template Textarea.onTapAlwaysCalled}
+  /// {@template UnaTextarea.onTapAlwaysCalled}
   /// Whether [onTap] is called even when text is selected.
   /// {@endtemplate}
   final bool onTapAlwaysCalled;
 
-  /// {@template Textarea.mouseCursor}
+  /// {@template UnaTextarea.mouseCursor}
   /// The mouse cursor to use when hovering over this widget.
   /// {@endtemplate}
   final MouseCursor? mouseCursor;
 
-  /// {@template Textarea.contextMenuBuilder}
+  /// {@template UnaTextarea.contextMenuBuilder}
   /// Builds the context menu that appears
   /// when text is long-pressed or selected.
   /// {@endtemplate}
   final EditableTextContextMenuBuilder? contextMenuBuilder;
 
-  /// {@template Textarea.spellCheckConfiguration}
+  /// {@template UnaTextarea.spellCheckConfiguration}
   /// Configuration for enabling spell check support.
   /// {@endtemplate}
   final SpellCheckConfiguration? spellCheckConfiguration;
 
-  /// {@template Textarea.magnifierConfiguration}
+  /// {@template UnaTextarea.magnifierConfiguration}
   /// The magnifier shown above the finger while the caret or a selection
-  /// handle is dragged. Defaults to `TextMagnifier.adaptiveConfiguration`:
+  /// handle is dragged. Defaults to `UnaTextMagnifier.adaptiveConfiguration`:
   /// this system's loupe on iOS and Android, none on a desktop.
   /// {@endtemplate}
   final TextMagnifierConfiguration? magnifierConfiguration;
 
-  /// {@template Textarea.contentInsertionConfiguration}
+  /// {@template UnaTextarea.contentInsertionConfiguration}
   /// Platform-specific configuration for handling content insertion.
   /// {@endtemplate}
   final ContentInsertionConfiguration? contentInsertionConfiguration;
 
-  /// {@template Textarea.restorationId}
+  /// {@template UnaTextarea.restorationId}
   /// Restoration ID used to save the textarea’s state.
   /// {@endtemplate}
   final String? restorationId;
 
-  /// {@template Textarea.scribbleEnabled}
+  /// {@template UnaTextarea.scribbleEnabled}
   /// Enables or disables Apple Pencil Scribble input on iPad.
   /// {@endtemplate}
   final bool scribbleEnabled;
 
-  /// {@template Textarea.stylusHandwritingEnabled}
+  /// {@template UnaTextarea.stylusHandwritingEnabled}
   /// Enables handwriting input using a stylus on supported platforms.
   /// {@endtemplate}
   final bool stylusHandwritingEnabled;
 
-  /// {@template Textarea.enableIMEPersonalizedLearning}
+  /// {@template UnaTextarea.enableIMEPersonalizedLearning}
   /// Enables IME (Input Method Editor) to personalize learning.
   /// {@endtemplate}
   final bool enableIMEPersonalizedLearning;
 
-  /// {@template Textarea.padding}
+  /// {@template UnaTextarea.padding}
   /// Padding around the field.
   /// This is outer padding including borders and input.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Textarea.inputPadding}
+  /// {@template UnaTextarea.inputPadding}
   /// Inner padding between text and decoration inside the textarea.
   /// {@endtemplate}
   final EdgeInsetsGeometry? inputPadding;
 
-  /// {@template Textarea.gap}
+  /// {@template UnaTextarea.gap}
   /// Horizontal spacing between text and any leading/trailing elements.
   /// {@endtemplate}
   final double? gap;
 
-  /// {@template Textarea.mainAxisAlignment}
+  /// {@template UnaTextarea.mainAxisAlignment}
   /// Layout alignment along the horizontal axis (e.g. leading, text, trailing).
   /// {@endtemplate}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@template Textarea.crossAxisAlignment}
+  /// {@template UnaTextarea.crossAxisAlignment}
   /// Layout alignment along the vertical axis of the row.
   /// {@endtemplate}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@template Textarea.constraints}
+  /// {@template UnaTextarea.constraints}
   /// Constraints to control layout of the field (e.g. minHeight).
   /// {@endtemplate}
   final BoxConstraints? constraints;
 
-  /// {@template Textarea.groupId}
+  /// {@template UnaTextarea.groupId}
   /// ID used to group text fields for focus/interaction.
   /// {@endtemplate}
   final Object? groupId;
 
-  /// {@template Textarea.maxLength}
+  /// {@template UnaTextarea.maxLength}
   /// The maximum length of the textarea.
   /// Defaults to null (no limit).
   /// {@endtemplate}
   final int? maxLength;
 
-  /// {@template Textarea.minHeight}
+  /// {@template UnaTextarea.minHeight}
   /// The minimum height of the textarea (default is 80).
   /// {@endtemplate}
   final double minHeight;
 
-  /// {@template Textarea.maxHeight}
+  /// {@template UnaTextarea.maxHeight}
   /// The maximum height of the textarea (default is 500).
   /// {@endtemplate}
   final double maxHeight;
 
-  /// {@template Textarea.resizable}
+  /// {@template UnaTextarea.resizable}
   /// Whether the textarea can be resized by the user (default is true).
   /// {@endtemplate}
   final bool resizable;
 
-  /// {@template Textarea.onHeightChanged}
+  /// {@template UnaTextarea.onHeightChanged}
   /// Callback triggered whenever the textarea is resized.
   /// {@endtemplate}
   final ValueChanged<double>? onHeightChanged;
 
-  /// {@template Textarea.resizeHandleBuilder}
+  /// {@template UnaTextarea.resizeHandleBuilder}
   /// Allows customizing the resize handle (shown at bottom-right).
   /// {@endtemplate}
   final WidgetBuilder? resizeHandleBuilder;
 
-  /// {@template Textarea.scrollbarPadding}
+  /// {@template UnaTextarea.scrollbarPadding}
   /// The padding around the scrollbar.
   ///
   /// Defaults to `EdgeInsets.only(bottom: 10)`.
   /// {@endtemplate}
   final EdgeInsetsGeometry? scrollbarPadding;
 
-  /// {@macro KeyboardToolbar.toolbarBuilder}
+  /// {@macro UnaKeyboardToolbar.toolbarBuilder}
   final WidgetBuilder? keyboardToolbarBuilder;
 
-  /// {@macro TextField.leading}
+  /// {@macro UnaTextField.leading}
   final Widget? leading;
 
-  /// {@macro TextField.trailing}
+  /// {@macro UnaTextField.trailing}
   final Widget? trailing;
 
-  /// {@macro TextField.top}
+  /// {@macro UnaTextField.top}
   final Widget? top;
 
-  /// {@macro TextField.bottom}
+  /// {@macro UnaTextField.bottom}
   final Widget? bottom;
 
-  /// {@macro TextField.verticalGap}
+  /// {@macro UnaTextField.verticalGap}
   final double? verticalGap;
 
-  /// {@macro TextField.onLineCountChanged}
+  /// {@macro UnaTextField.onLineCountChanged}
   final ValueChanged<int>? onLineCountChanged;
 
-  /// {@macro TextField.useBrowserContextMenu}
+  /// {@macro UnaTextField.useBrowserContextMenu}
   final bool? useBrowserContextMenu;
 
-  /// {@macro TextField.onPasteFiles}
+  /// {@macro UnaTextField.onPasteFiles}
   final ValueChanged<List<ClipboardItem>>? onPasteFiles;
 
-  /// {@macro TextField.onPasteFilesError}
+  /// {@macro UnaTextField.onPasteFilesError}
   final ValueChanged<Object>? onPasteFilesError;
 
-  /// {@macro TextField.showCounter}
+  /// {@macro UnaTextField.showCounter}
   final bool showCounter;
 
-  /// {@macro TextField.semanticLabel}
+  /// {@macro UnaTextField.semanticLabel}
   final String? semanticLabel;
 
   @override
-  State<Textarea> createState() => _TextareaState();
+  State<UnaTextarea> createState() => _TextareaState();
 }
 
-class _TextareaState extends State<Textarea> {
+class _TextareaState extends State<UnaTextarea> {
   late double _textareaHeight;
   FocusNode? _focusNode;
 
@@ -496,7 +496,7 @@ class _TextareaState extends State<Textarea> {
   }
 
   @override
-  void didUpdateWidget(covariant Textarea oldWidget) {
+  void didUpdateWidget(covariant UnaTextarea oldWidget) {
     super.didUpdateWidget(oldWidget);
     final clamped = _textareaHeight.clamp(widget.minHeight, widget.maxHeight);
     if (clamped != _textareaHeight) {
@@ -530,8 +530,8 @@ class _TextareaState extends State<Textarea> {
   /// Calculates the number of visible text lines that can fit in
   /// the current [_textareaHeight], based on the given [TextStyle].
   ///
-  /// Falls back to the theme's [Theme.of(context).textTheme.bodyMedium] style
-  /// or a default
+  /// Falls back to the theme's [UnaTheme.of(context).textTheme.bodyMedium]
+  /// style or a default
   /// size of 14px and line height of 20/4 if not provided.
   ///
   /// Returns a clamped value between 1 and 100.
@@ -544,7 +544,7 @@ class _TextareaState extends State<Textarea> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     final effectiveTextStyle = theme.textTheme.muted
         .copyWith(
@@ -622,7 +622,7 @@ class _TextareaState extends State<Textarea> {
       children: [
         ScrollConfiguration(
           behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
-          child: TextField(
+          child: UnaTextField(
             editableTextSize: Size(double.infinity, _textareaHeight),
             initialValue: widget.initialValue,
             controller: widget.controller,
@@ -722,7 +722,7 @@ class _TextareaState extends State<Textarea> {
   }
 }
 
-/// A small visual grip used to indicate that the [Textarea]
+/// A small visual grip used to indicate that the [UnaTextarea]
 /// is resizable by the user.
 ///
 /// This widget appears in the bottom-right corner and allows
@@ -733,7 +733,7 @@ class _DefaultResizeGrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return SizedBox(
       width: 8,
@@ -746,7 +746,7 @@ class _DefaultResizeGrip extends StatelessWidget {
 }
 
 /// Paints the diagonal lines of the resize grip in the bottom-right corner
-/// of a resizable [Textarea].
+/// of a resizable [UnaTextarea].
 class _ResizeGripPainter extends CustomPainter {
   const _ResizeGripPainter({required this.color});
 

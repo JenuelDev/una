@@ -4,8 +4,8 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/shadow.dart';
 
-/// How much of the backdrop a [Glass] surface lets through.
-enum GlassLevel {
+/// How much of the backdrop a [UnaGlass] surface lets through.
+enum UnaGlassLevel {
   /// A light tint: the backdrop stays clearly visible. For chrome that floats
   /// over photographs and for secondary panels.
   regular,
@@ -25,31 +25,31 @@ enum GlassLevel {
 /// backdrop, with a hairline border.
 ///
 /// ```dart
-/// Glass(
+/// UnaGlass(
 ///   padding: const EdgeInsets.all(12),
 ///   child: const Text('Floating above the feed'),
 /// )
 /// ```
 ///
 /// Blur, saturation, tint and both opacities come from the theme's
-/// `GlassTheme`, which the style's `glass*` tokens feed, so glass follows the
-/// colour scheme and the brightness. [color] replaces the tint outright —
-/// `Glass(color: Color(0x52090909))` is the dark scrim used for labels over a
-/// photo — and is then used at its own alpha.
+/// `UnaGlassTheme`, which the style's `glass*` tokens feed, so glass follows
+/// the colour scheme and the brightness. [color] replaces the tint outright —
+/// `UnaGlass(color: Color(0x52090909))` is the dark scrim used for labels over
+/// a photo — and is then used at its own alpha.
 ///
 /// A backdrop filter reads back and blurs everything behind the surface on
 /// every frame the surface is on screen. A handful of them — the bars, an
 /// open menu, a floating composer — is what glass is for; one per item of a
-/// scrolling list is not, which is why `Card` only blurs when the style
+/// scrolling list is not, which is why `UnaCard` only blurs when the style
 /// asks for it. Where the blur would show nothing (the surface lies on a
 /// flat fill) or is repeated down a list (a label on every photograph of a
 /// feed), pass `frosted: false`: the same tint, border and shadow with no
 /// filter and no layer.
-class Glass extends StatelessWidget {
+class UnaGlass extends StatelessWidget {
   /// Creates a glass surface.
-  const Glass({
+  const UnaGlass({
     this.child,
-    this.level = GlassLevel.regular,
+    this.level = UnaGlassLevel.regular,
     this.color,
     this.frosted = true,
     this.blur,
@@ -69,7 +69,7 @@ class Glass extends StatelessWidget {
   final Widget? child;
 
   /// How heavy the tint is. Ignored when [color] is given.
-  final GlassLevel level;
+  final UnaGlassLevel level;
 
   /// The tint, used at its own alpha. Defaults to the theme's glass colour at
   /// the opacity [level] names.
@@ -97,7 +97,7 @@ class Glass extends StatelessWidget {
   final BoxBorder? border;
 
   /// Shadows cast by the surface. They are painted outside it and never show
-  /// through the glass. Default to none — at the [GlassLevel.bar] level, to
+  /// through the glass. Default to none — at the [UnaGlassLevel.bar] level, to
   /// the floating bottom bar's.
   final List<BoxShadow>? shadows;
 
@@ -118,18 +118,18 @@ class Glass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final glass = theme.glassTheme;
     final bar = theme.bottomNavigationBarTheme;
     // At the bar level, the floating bottom bar's shape and shadow too.
     final radius =
         borderRadius ??
-        (level == GlassLevel.bar
+        (level == UnaGlassLevel.bar
             ? bar.borderRadius ?? theme.radii.full
             : glass.borderRadius ?? theme.radius);
     final shadows =
         this.shadows ??
-        (level == GlassLevel.bar
+        (level == UnaGlassLevel.bar
             ? bar.shadows ?? theme.style.floatingShadow
             : const <BoxShadow>[]);
     // A scrim (an explicit colour) and unfrosted glass stay as they are:
@@ -144,15 +144,15 @@ class Glass extends StatelessWidget {
     final tint =
         color ??
         switch (level) {
-          GlassLevel.bar =>
+          UnaGlassLevel.bar =>
             theme.bottomNavigationBarTheme.backgroundColor ??
                 base.withValues(alpha: base.a * (glass.opacity ?? .7)),
           // Multiplied, so a scheme whose card is already translucent keeps
           // that.
-          GlassLevel.regular => base.withValues(
+          UnaGlassLevel.regular => base.withValues(
             alpha: base.a * (glass.opacity ?? .7),
           ),
-          GlassLevel.strong => base.withValues(
+          UnaGlassLevel.strong => base.withValues(
             alpha: base.a * (glass.strongOpacity ?? .9),
           ),
         };
@@ -160,7 +160,7 @@ class Glass extends StatelessWidget {
     if (frosted &&
         color == null &&
         LiquidGlass.isActive(context, glass.liquidGlass)) {
-      if (level == GlassLevel.bar) {
+      if (level == UnaGlassLevel.bar) {
         // The bottom bar's glass, with nothing of its own on it.
         return LiquidGlassSurface(
           radius: radius.topLeft.x,

@@ -18,7 +18,7 @@ class _SidebarSubmenuExampleState extends State<SidebarSubmenuExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 700,
       height: 420,
@@ -27,28 +27,28 @@ class _SidebarSubmenuExampleState extends State<SidebarSubmenuExample> {
           border: Border.all(color: theme.colorScheme.border),
           borderRadius: theme.radii.lg,
         ),
-        child: SidebarScaffold(
+        child: UnaSidebarScaffold(
           borderRadius: theme.radii.lg,
-          sidebar: Sidebar(
-            variant: SidebarVariant.floating,
+          sidebar: UnaSidebar(
+            variant: UnaSidebarVariant.floating,
             children: [
-              SidebarGroup(
+              UnaSidebarGroup(
                 label: const Text('Documentation'),
                 children: [
-                  SidebarMenu(
+                  UnaSidebarMenu(
                     children: [
                       for (final entry in _sections.entries) ...[
-                        SidebarMenuButton(
+                        UnaSidebarMenuButton(
                           leading: const PhosphorIcon(
                             PhosphorIconsRegular.bookOpen,
                           ),
                           onPressed: () {},
                           child: Text(entry.key),
                         ),
-                        SidebarMenuSub(
+                        UnaSidebarMenuSub(
                           children: [
                             for (final page in entry.value)
-                              SidebarMenuSubButton(
+                              UnaSidebarMenuSubButton(
                                 selected: selected == page,
                                 onPressed: () =>
                                     setState(() => selected = page),

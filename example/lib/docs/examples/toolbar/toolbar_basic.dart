@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// A toolbar under a message, as a `Scaffold`'s bottom bar: icon actions,
+/// A toolbar under a message, as a `UnaScaffold`'s bottom bar: icon actions,
 /// and the one labelled button at the end.
 class ToolbarBasicExample extends StatefulWidget {
   const ToolbarBasicExample({super.key});
@@ -18,8 +18,8 @@ class _ToolbarBasicExampleState extends State<ToolbarBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Theme(
+    final theme = UnaTheme.of(context);
+    return UnaTheme(
       data: theme.withFormFactor(FormFactor.mobile),
       child: Container(
         width: 340,
@@ -34,20 +34,20 @@ class _ToolbarBasicExampleState extends State<ToolbarBasicExample> {
           context: context,
           removeTop: true,
           removeBottom: true,
-          child: Scaffold(
-            appBar: const AppBar(title: Text('Release notes')),
-            bottomNavigationBar: Toolbar(
-              trailing: Button(
+          child: UnaScaffold(
+            appBar: const UnaAppBar(title: Text('Release notes')),
+            bottomNavigationBar: UnaToolbar(
+              trailing: UnaButton(
                 onPressed: () => _did('Replied'),
                 child: const Text('Reply'),
               ),
               children: [
-                IconButton.ghost(
+                UnaIconButton.ghost(
                   icon: const PhosphorIcon(PhosphorIconsRegular.archive),
                   semanticLabel: 'Archive',
                   onPressed: () => _did('Archived'),
                 ),
-                IconButton.ghost(
+                UnaIconButton.ghost(
                   icon: PhosphorIcon(
                     flagged
                         ? PhosphorIconsFill.flag
@@ -59,14 +59,14 @@ class _ToolbarBasicExampleState extends State<ToolbarBasicExample> {
                     last = flagged ? 'Flagged' : 'Flag removed';
                   }),
                 ),
-                IconButton.ghost(
+                UnaIconButton.ghost(
                   icon: const PhosphorIcon(PhosphorIconsRegular.trash),
                   semanticLabel: 'Delete',
                   onPressed: () => _did('Deleted'),
                 ),
               ],
             ),
-            body: PageContainer(
+            body: UnaPageContainer(
               scrollable: true,
               child: UnaColumn(
                 gap: GapSize.md,
@@ -74,7 +74,7 @@ class _ToolbarBasicExampleState extends State<ToolbarBasicExample> {
                 children: [
                   Text(last, style: theme.textTheme.muted),
                   for (var i = 1; i <= 5; i++)
-                    Card(
+                    UnaCard(
                       title: Text('Note $i'),
                       description: const Text(
                         'The page scrolls beneath the toolbar.',

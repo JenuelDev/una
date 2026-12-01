@@ -8,7 +8,7 @@ class PageContainerBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       width: 640,
       height: 340,
@@ -22,7 +22,7 @@ class PageContainerBasicExample extends StatelessWidget {
         border: Border.all(color: theme.colorScheme.border),
         borderRadius: theme.radii.xl,
       ),
-      child: PageContainer(
+      child: UnaPageContainer(
         scrollable: true,
         // The theme's page width is 1280; narrowed so the cap shows here.
         maxWidth: 440,
@@ -37,7 +37,7 @@ class PageContainerBasicExample extends StatelessWidget {
               'UX researcher',
               'Content designer',
             ])
-              Card(
+              UnaCard(
                 title: Text(role),
                 description: const Text('Copenhagen, hybrid'),
               ),

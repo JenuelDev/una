@@ -15,21 +15,21 @@ class _ToggleGroupMultipleExampleState
 
   @override
   Widget build(BuildContext context) {
-    return ToggleGroup<String>.multiple(
+    return UnaToggleGroup<String>.multiple(
       values: formatting,
       onValuesChanged: (values) => setState(() => formatting = values),
       items: const [
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'bold',
           semanticLabel: 'Bold',
           child: PhosphorIcon(PhosphorIconsRegular.textB),
         ),
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'italic',
           semanticLabel: 'Italic',
           child: PhosphorIcon(PhosphorIconsRegular.textItalic),
         ),
-        ToggleGroupItem(
+        UnaToggleGroupItem(
           value: 'underline',
           semanticLabel: 'Underline',
           child: PhosphorIcon(PhosphorIconsRegular.textUnderline),

@@ -15,7 +15,7 @@ class _AppBarMiddleExampleState extends State<AppBarMiddleExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     // A desktop arrangement: it needs the width, so on a narrow screen the
     // frame scrolls sideways rather than squeezing the three zones together.
     return SingleChildScrollView(
@@ -35,7 +35,7 @@ class _AppBarMiddleExampleState extends State<AppBarMiddleExample> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            AppBar(
+            UnaAppBar(
               primary: false,
               leading: Container(
                 width: 32,
@@ -51,25 +51,25 @@ class _AppBarMiddleExampleState extends State<AppBarMiddleExample> {
                   color: theme.colorScheme.primaryForeground,
                 ),
               ),
-              title: const TextField(
+              title: const UnaTextField(
                 placeholder: Text('Search'),
                 leading: PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
               ),
-              middle: NavigationBar(
+              middle: UnaNavigationBar(
                 selectedIndex: index,
                 onDestinationSelected: (i) => setState(() => index = i),
                 destinations: const [
-                  NavigationDestination(
+                  UnaNavigationDestination(
                     icon: PhosphorIcon(PhosphorIconsRegular.house),
                     selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
                     label: 'Home',
                   ),
-                  NavigationDestination(
+                  UnaNavigationDestination(
                     icon: PhosphorIcon(PhosphorIconsRegular.usersThree),
                     selectedIcon: PhosphorIcon(PhosphorIconsFill.usersThree),
                     label: 'Network',
                   ),
-                  NavigationDestination(
+                  UnaNavigationDestination(
                     icon: PhosphorIcon(PhosphorIconsRegular.briefcase),
                     selectedIcon: PhosphorIcon(PhosphorIconsFill.briefcase),
                     label: 'Jobs',
@@ -77,12 +77,12 @@ class _AppBarMiddleExampleState extends State<AppBarMiddleExample> {
                 ],
               ),
               actions: [
-                IconButton(
+                UnaIconButton(
                   icon: const PhosphorIcon(PhosphorIconsRegular.bell),
                   semanticLabel: 'Notifications',
                   onPressed: () {},
                 ),
-                const Avatar('', fallback: Text('NH')),
+                const UnaAvatar('', fallback: Text('NH')),
               ],
             ),
             SizedBox(

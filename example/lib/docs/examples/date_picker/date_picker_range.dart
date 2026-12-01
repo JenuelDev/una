@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `DateRangePicker` picks a first and a last day. The popover stays open
+/// `UnaDateRangePicker` picks a first and a last day. The popover stays open
 /// until the range has both, and closes then; a sheet waits for Done.
 class DatePickerRangeExample extends StatefulWidget {
   const DatePickerRangeExample({super.key});
@@ -15,7 +15,7 @@ class _DatePickerRangeExampleState extends State<DatePickerRangeExample> {
 
   @override
   Widget build(BuildContext context) {
-    return DateRangePicker(
+    return UnaDateRangePicker(
       value: stay,
       onChanged: (value) => setState(() => stay = value),
       min: DateTime.now(),

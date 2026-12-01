@@ -3,12 +3,12 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'chip.g.theme.dart';
 
-/// The theme of `Chip`: every value the widget does not set itself.
+/// The theme of `UnaChip`: every value the widget does not set itself.
 @themeGen
 @immutable
-class ChipTheme with _$ChipTheme {
+class UnaChipTheme with _$UnaChipTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const ChipTheme({
+  const UnaChipTheme({
     bool canMerge = true,
     this.height,
     this.padding,
@@ -81,17 +81,17 @@ class ChipTheme with _$ChipTheme {
   /// Whether a selected chip shows a check before its label.
   final bool? showCheckmark;
 
-  /// The gap between two chips of a `ChipGroup`.
+  /// The gap between two chips of a `UnaChipGroup`.
   final double? groupSpacing;
 
-  /// The gap between two rows of a `ChipGroup` that wraps.
+  /// The gap between two rows of a `UnaChipGroup` that wraps.
   final double? groupRunSpacing;
 
-  /// How far, in logical pixels, the chips of a scrolling `ChipGroup` fade
+  /// How far, in logical pixels, the chips of a scrolling `UnaChipGroup` fade
   /// out at an edge they continue beyond.
   final double? groupFade;
 
   /// Linearly interpolates between two themes.
-  static ChipTheme? lerp(ChipTheme? a, ChipTheme? b, double t) =>
-      _$ChipTheme.lerp(a, b, t);
+  static UnaChipTheme? lerp(UnaChipTheme? a, UnaChipTheme? b, double t) =>
+      _$UnaChipTheme.lerp(a, b, t);
 }

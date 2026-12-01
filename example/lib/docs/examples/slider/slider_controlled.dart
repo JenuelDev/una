@@ -24,20 +24,20 @@ class _SliderControlledExampleState extends State<SliderControlledExample> {
       child: UnaRow(
         gap: GapSize.sm,
         children: [
-          IconButton.ghost(
+          UnaIconButton.ghost(
             semanticLabel: 'Dimmer',
             icon: const PhosphorIcon(PhosphorIconsRegular.sunDim),
             onPressed: () => _set(brightness - 10),
           ),
           Expanded(
-            child: Slider(
+            child: UnaSlider(
               semanticLabel: 'Brightness',
               value: brightness,
               max: 100,
               onChanged: _set,
             ),
           ),
-          IconButton.ghost(
+          UnaIconButton.ghost(
             semanticLabel: 'Brighter',
             icon: const PhosphorIcon(PhosphorIconsRegular.sun),
             onPressed: () => _set(brightness + 10),

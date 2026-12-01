@@ -16,12 +16,12 @@ class _CalendarMultipleExampleState extends State<CalendarMultipleExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Calendar.multiple(
+    return UnaCalendar.multiple(
       values: days,
       onValuesChanged: (value) => setState(() => days = value),
       maxSelected: 3,
       selectableDayPredicate: (day) => day.weekday <= DateTime.friday,
-      captionLayout: CalendarCaptionLayout.dropdown,
+      captionLayout: UnaCalendarCaptionLayout.dropdown,
       showWeekNumbers: true,
     );
   }

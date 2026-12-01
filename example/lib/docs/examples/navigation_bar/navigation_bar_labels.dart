@@ -14,23 +14,23 @@ class NavigationBarLabelsExample extends StatefulWidget {
 class _NavigationBarLabelsExampleState
     extends State<NavigationBarLabelsExample> {
   static const _destinations = [
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.house),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
       label: 'Home',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
       selectedIcon: PhosphorIcon(PhosphorIconsBold.magnifyingGlass),
       label: 'Search',
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.chatCircleDots),
       label: 'Messages',
       badgeCount: 3,
     ),
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: PhosphorIcon(PhosphorIconsRegular.user),
       selectedIcon: PhosphorIcon(PhosphorIconsFill.user),
       label: 'Profile',
@@ -41,7 +41,7 @@ class _NavigationBarLabelsExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 390),
       child: Column(
@@ -54,7 +54,7 @@ class _NavigationBarLabelsExampleState
             MediaQuery.removePadding(
               context: context,
               removeBottom: true,
-              child: BottomNavigationBar(
+              child: UnaBottomNavigationBar(
                 showLabels: true,
                 floating: floating,
                 selectedIndex: index,

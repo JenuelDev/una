@@ -16,7 +16,7 @@ void main() {
     // app's six fonts come to 6 kB with the anchor and 2.6 MB without);
     // this holds the anchor in place and in step with the pubspec.
     await tester.pumpWidget(
-      Theme(data: ThemeData(), child: const SizedBox.shrink()),
+      UnaTheme(data: UnaThemeData(), child: const SizedBox.shrink()),
     );
     final anchor = tester.widget<PhosphorFontAnchor>(
       find.byType(PhosphorFontAnchor),

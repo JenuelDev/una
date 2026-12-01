@@ -20,7 +20,7 @@ class _CheckboxBasicExampleState extends State<CheckboxBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Checkbox(
+    return UnaCheckbox(
       value: value,
       onChanged: (v) => setState(() => value = v),
       label: const Text('Accept terms and conditions'),
@@ -45,7 +45,7 @@ class CheckboxDisabledExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Checkbox(
+    return UnaCheckbox(
       value: true,
       enabled: false,
       onChanged: (v) {},
@@ -90,7 +90,7 @@ class _CheckboxTristateExampleState extends State<CheckboxTristateExample> {
       crossAxisAlignment: CrossAxisAlignment.start,
       gap: GapSize.sm,
       children: [
-        Checkbox(
+        UnaCheckbox(
           value: _all,
           tristate: true,
           label: const Text('All notifications'),
@@ -100,7 +100,7 @@ class _CheckboxTristateExampleState extends State<CheckboxTristateExample> {
         for (final name in channels.keys)
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 24),
-            child: Checkbox(
+            child: UnaCheckbox(
               value: channels[name],
               label: Text(name),
               onChanged: (value) => setState(() => channels[name] = value),

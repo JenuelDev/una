@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
 /// A long list as sections of a scroll view: every country, grouped by its
-/// first letter. Each `SliverListSection.builder` builds only the rows that
+/// first letter. Each `UnaSliverListSection.builder` builds only the rows that
 /// are in view, and its card is painted once behind them.
 class ListSectionSliverExample extends StatefulWidget {
   const ListSectionSliverExample({super.key});
@@ -34,12 +34,12 @@ class _ListSectionSliverExampleState extends State<ListSectionSliverExample> {
       child: CustomScrollView(
         slivers: [
           for (final MapEntry(key: letter, value: countries) in groups.entries)
-            SliverListSection.builder(
+            UnaSliverListSection.builder(
               header: Text(letter),
               itemCount: countries.length,
               itemBuilder: (context, index) {
                 final country = countries[index];
-                return ListTile(
+                return UnaListTile(
                   title: Text(country),
                   selected: country == selected,
                   trailing: country == selected

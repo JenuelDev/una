@@ -24,7 +24,7 @@ void main() {
     double keyboard = 0,
     EdgeInsets padding = const EdgeInsets.only(top: 44, bottom: 34),
     bool disableAnimations = false,
-    ThemeData? theme,
+    UnaThemeData? theme,
   }) {
     return pumpUna(
       tester,
@@ -65,8 +65,8 @@ void main() {
       final seen = <MediaQueryData>[];
       await pump(
         tester,
-        Scaffold(
-          appBar: const AppBar(title: Text('Inbox')),
+        UnaScaffold(
+          appBar: const UnaAppBar(title: Text('Inbox')),
           banner: box(_banner, 40),
           bottomNavigationBar: box(_bar, 80),
           footer: box(_footer, 56),
@@ -75,7 +75,7 @@ void main() {
           body: probe(seen.add),
         ),
       );
-      final appBar = tester.getRect(find.byType(AppBar));
+      final appBar = tester.getRect(find.byType(UnaAppBar));
       // Top to bottom: app bar, banner; bottom to top: bar, footer, sheet.
       expect(appBar.top, 0);
       expect(rect(tester, _banner).top, appBar.bottom);
@@ -93,7 +93,7 @@ void main() {
       final margin =
           themeOf(
             tester,
-            find.byType(Scaffold),
+            find.byType(UnaScaffold),
           ).layoutTheme.pagePadding!.horizontal /
           2;
       final fab = rect(tester, _fab);
@@ -113,7 +113,7 @@ void main() {
       );
       await pump(
         tester,
-        Scaffold(
+        UnaScaffold(
           footer: reader((p) => footer = p),
           bottomSheet: reader((p) => sheet = p),
           body: const SizedBox.expand(),
@@ -126,7 +126,7 @@ void main() {
 
       await pump(
         tester,
-        Scaffold(
+        UnaScaffold(
           bottomNavigationBar: box(_bar, 80),
           footer: reader((p) => footer = p),
           body: const SizedBox.expand(),
@@ -140,7 +140,7 @@ void main() {
       final seen = <MediaQueryData>[];
       await pump(
         tester,
-        Scaffold(
+        UnaScaffold(
           floatingActionButton: box(_fab, 56, width: 56),
           body: probe(seen.add),
         ),
@@ -152,10 +152,10 @@ void main() {
     testWidgets('the button sits at the start, the centre or the end, '
         'mirrored in a right-to-left language', (tester) async {
       for (final direction in TextDirection.values) {
-        for (final location in FloatingActionButtonLocation.values) {
+        for (final location in UnaFloatingActionButtonLocation.values) {
           await pump(
             tester,
-            Scaffold(
+            UnaScaffold(
               floatingActionButton: box(_fab, 56, width: 56),
               floatingActionButtonLocation: location,
               body: const SizedBox.expand(),
@@ -164,10 +164,11 @@ void main() {
           );
           final fab = rect(tester, _fab);
           final onLeft = switch (location) {
-            FloatingActionButtonLocation.start =>
+            UnaFloatingActionButtonLocation.start =>
               direction == TextDirection.ltr,
-            FloatingActionButtonLocation.end => direction == TextDirection.rtl,
-            FloatingActionButtonLocation.center => null,
+            UnaFloatingActionButtonLocation.end =>
+              direction == TextDirection.rtl,
+            UnaFloatingActionButtonLocation.center => null,
           };
           final reason = '$direction $location';
           if (onLeft == null) {
@@ -188,7 +189,7 @@ void main() {
       final seen = <MediaQueryData>[];
       await pump(
         tester,
-        Scaffold(banner: box(_banner, 40), body: probe(seen.add)),
+        UnaScaffold(banner: box(_banner, 40), body: probe(seen.add)),
       );
       expect(rect(tester, _banner).top, 44);
       expect(seen.last.padding.top, 44 + 40);
@@ -200,8 +201,8 @@ void main() {
       final seen = <MediaQueryData>[];
       await pump(
         tester,
-        Scaffold(
-          appBar: const AppBar(title: Text('Inbox')),
+        UnaScaffold(
+          appBar: const UnaAppBar(title: Text('Inbox')),
           appBarHeight: 10,
           bottomNavigationBar: box(_bar, 80),
           bottomNavigationBarHeight: 20,
@@ -214,14 +215,14 @@ void main() {
 
     testWidgets('works without a navigator or an app above it', (tester) async {
       await tester.pumpWidget(
-        Theme(
-          data: ThemeData(),
+        UnaTheme(
+          data: UnaThemeData(),
           child: Directionality(
             textDirection: TextDirection.ltr,
             child: MediaQuery(
               data: const MediaQueryData(size: Size(400, 600)),
-              child: Scaffold(
-                appBar: const AppBar(title: Text('Bare')),
+              child: UnaScaffold(
+                appBar: const UnaAppBar(title: Text('Bare')),
                 footer: box(_footer, 40),
                 body: const SizedBox.expand(key: _body),
               ),
@@ -239,7 +240,7 @@ void main() {
         'own; the footer, the sheet and the button ride above it; the '
         'bottom bar stays under it', (tester) async {
       final seen = <MediaQueryData>[];
-      Widget scaffold() => Scaffold(
+      Widget scaffold() => UnaScaffold(
         bottomNavigationBar: box(_bar, 80),
         footer: box(_footer, 56),
         bottomSheet: box(_sheet, 100),
@@ -263,7 +264,7 @@ void main() {
       for (final keyboard in [0.0, 40.0, 120.0, 300.0, 120.0, 0.0]) {
         await pump(
           tester,
-          Scaffold(
+          UnaScaffold(
             bottomNavigationBar: box(_bar, 80),
             footer: box(_footer, 56),
             floatingActionButton: box(_fab, 56, width: 56),
@@ -288,13 +289,13 @@ void main() {
         'the keyboard and the footer that rides on it', (tester) async {
       final focus = FocusNode();
       addTearDown(focus.dispose);
-      Widget scaffold() => Scaffold(
+      Widget scaffold() => UnaScaffold(
         footer: box(_footer, 56),
         body: Builder(
           builder: (context) => ListView(
             children: [
               const SizedBox(height: 900),
-              TextField(focusNode: focus, placeholder: const Text('Reply')),
+              UnaTextField(focusNode: focus, placeholder: const Text('Reply')),
             ],
           ),
         ),
@@ -303,7 +304,7 @@ void main() {
       focus.requestFocus();
       await pump(tester, scaffold(), keyboard: 300);
       await tester.pump(const Duration(milliseconds: 400));
-      final field = tester.getRect(find.byType(TextField));
+      final field = tester.getRect(find.byType(UnaTextField));
       // Above the keyboard, and above the footer too: the footer lies over
       // the end of the viewport, and the field's scroll padding takes in
       // the inset the scaffold tells its page about.
@@ -317,7 +318,7 @@ void main() {
       final seen = <MediaQueryData>[];
       await pump(
         tester,
-        Scaffold(
+        UnaScaffold(
           resizeToAvoidBottomInset: false,
           footer: box(_footer, 56),
           body: probe(seen.add),
@@ -334,8 +335,8 @@ void main() {
     ) async {
       await pump(
         tester,
-        Scaffold(
-          body: Scaffold(
+        UnaScaffold(
+          body: UnaScaffold(
             footer: box(_footer, 56),
             body: const SizedBox.expand(key: _body),
           ),
@@ -366,7 +367,7 @@ void main() {
       tester.view.physicalSize = const Size(390, 844);
       addTearDown(tester.view.reset);
       final seen = <MediaQueryData>[];
-      Widget scaffold({required bool banner}) => Scaffold(
+      Widget scaffold({required bool banner}) => UnaScaffold(
         banner: banner ? box(_banner, 40) : null,
         body: probe(seen.add),
       );
@@ -408,7 +409,7 @@ void main() {
       for (final banner in [false, true, false]) {
         await tester.pumpWidget(
           app(
-            Scaffold(
+            UnaScaffold(
               banner: banner ? box(_banner, 40) : null,
               body: probe(seen.add),
             ),
@@ -426,7 +427,7 @@ void main() {
   });
 
   group('the floating action button', () {
-    Widget app(Widget scaffold, {bool reduce = false, ThemeData? theme}) =>
+    Widget app(Widget scaffold, {bool reduce = false, UnaThemeData? theme}) =>
         UnaApp(
           formFactor: FormFactor.mobile,
           theme: theme,
@@ -442,8 +443,9 @@ void main() {
     Widget scaffold({
       bool footer = false,
       Widget? fab = const SizedBox(key: _fab, width: 56, height: 56),
-      FloatingActionButtonLocation location = FloatingActionButtonLocation.end,
-    }) => Scaffold(
+      UnaFloatingActionButtonLocation location =
+          UnaFloatingActionButtonLocation.end,
+    }) => UnaScaffold(
       footer: footer ? box(_footer, 80) : null,
       floatingActionButton: fab,
       floatingActionButtonLocation: location,
@@ -504,7 +506,7 @@ void main() {
       await tester.pumpWidget(app(scaffold()));
       await settle(tester);
       await tester.pumpWidget(
-        app(scaffold(location: FloatingActionButtonLocation.start)),
+        app(scaffold(location: UnaFloatingActionButtonLocation.start)),
       );
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pump(const Duration(milliseconds: 64));
@@ -520,7 +522,7 @@ void main() {
       addTearDown(tester.view.reset);
       for (final (reduce, theme) in [
         (true, null),
-        (false, ThemeData(motion: Motion.none)),
+        (false, UnaThemeData(motion: Motion.none)),
       ]) {
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pumpWidget(
@@ -621,8 +623,8 @@ void main() {
       for (final brightness in Brightness.values) {
         await pump(
           tester,
-          const Scaffold(body: SizedBox.expand()),
-          theme: ThemeData(brightness: brightness),
+          const UnaScaffold(body: SizedBox.expand()),
+          theme: UnaThemeData(brightness: brightness),
         );
         final style = styleAt(tester, const Offset(195, 10))!;
         final icons = brightness == Brightness.light
@@ -642,7 +644,7 @@ void main() {
     testWidgets('follows the page colour it is given', (tester) async {
       await pump(
         tester,
-        const Scaffold(
+        const UnaScaffold(
           backgroundColor: Color(0xff101010),
           body: SizedBox.expand(),
         ),
@@ -656,7 +658,7 @@ void main() {
     testWidgets('systemOverlayStyle overrides it', (tester) async {
       await pump(
         tester,
-        const Scaffold(
+        const UnaScaffold(
           systemOverlayStyle: SystemUiOverlayStyle.light,
           body: SizedBox.expand(),
         ),
@@ -685,8 +687,8 @@ void main() {
       );
       await pump(
         tester,
-        Scaffold(
-          appBar: AppBar(title: stop('bar')),
+        UnaScaffold(
+          appBar: UnaAppBar(title: stop('bar')),
           banner: stop('banner'),
           bottomNavigationBar: stop('bottom'),
           footer: stop('footer'),
@@ -710,8 +712,8 @@ void main() {
       final handle = tester.ensureSemantics();
       await pump(
         tester,
-        const Scaffold(
-          appBar: AppBar(title: Text('bar')),
+        const UnaScaffold(
+          appBar: UnaAppBar(title: Text('bar')),
           banner: Text('banner'),
           bottomNavigationBar: Text('bottom'),
           footer: Text('footer'),
@@ -727,7 +729,7 @@ void main() {
             .forEach(visit);
       }
 
-      visit(tester.getSemantics(find.byType(Scaffold)));
+      visit(tester.getSemantics(find.byType(UnaScaffold)));
       expect(labels, ['bar', 'banner', 'page', 'fab', 'footer', 'bottom']);
       handle.dispose();
     });
@@ -752,8 +754,8 @@ void main() {
             size: const Size(390, 844),
             viewInsets: EdgeInsets.only(bottom: keyboard),
           ),
-          child: Scaffold(
-            appBar: const AppBar(title: Text('Inbox')),
+          child: UnaScaffold(
+            appBar: const UnaAppBar(title: Text('Inbox')),
             bottomNavigationBar: box(_bar, 80),
             footer: box(_footer, 56),
             floatingActionButton: fab ? box(_fab, 56, width: 56) : null,
@@ -767,7 +769,7 @@ void main() {
 
       await tester.pumpWidget(app());
       await tester.pump();
-      final bar = tester.getSize(find.byType(AppBar)).height;
+      final bar = tester.getSize(find.byType(UnaAppBar)).height;
       expect(
         insets!.insets,
         EdgeInsets.only(top: bar, bottom: 80 + 56 + 16 + 56),
@@ -817,13 +819,13 @@ void main() {
               },
             ),
           ),
-          home: Scaffold(
+          home: UnaScaffold(
             footer: box(_footer, 56),
             body: Center(
               child: SizedBox(
                 width: 300,
                 height: 300,
-                child: Scaffold(
+                child: UnaScaffold(
                   footer: box(_sheet, 200),
                   body: const SizedBox.expand(),
                 ),
@@ -864,7 +866,10 @@ void main() {
         home: IndexedStack(
           index: index,
           children: [
-            Scaffold(footer: box(_footer, 56), body: const SizedBox.expand()),
+            UnaScaffold(
+              footer: box(_footer, 56),
+              body: const SizedBox.expand(),
+            ),
             const SizedBox.expand(),
           ],
         ),

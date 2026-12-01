@@ -31,9 +31,9 @@ final introductionDoc = ComponentDoc(
             items: [
               'Components such as buttons, forms, menus, dialogs and sheets, '
                   'the command palette, data table, calendar and '
-                  'sidebar, plus app structure (`Scaffold`, `AppBar`, '
-                  '`NavigationBar`) and content pieces (`ListTile`, '
-                  '`Chip`, `ChatBubble`, `Timeline`).',
+                  'sidebar, plus app structure (`UnaScaffold`, `UnaAppBar`, '
+                  '`UnaNavigationBar`) and content pieces (`UnaListTile`, '
+                  '`UnaChip`, `UnaChatBubble`, `UnaTimeline`).',
               'Four styles (`fluid`, the default, and `crisp`, `pebble`, '
                   '`sharp`) as complete presets of geometry, typography, '
                   'shadows and translucency, switchable with one '

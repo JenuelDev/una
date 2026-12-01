@@ -14,7 +14,7 @@ class _PaginationSimpleExampleState extends State<PaginationSimpleExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Pagination(
+    return UnaPagination(
       page: page,
       pageCount: 5,
       showEdges: false,

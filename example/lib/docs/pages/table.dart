@@ -9,7 +9,7 @@ final tableDoc = ComponentDoc(
       'cells you build, laid out lazily in both directions, with sizes per '
       'row and column. It knows nothing about your data. For sorting, '
       'selection, filtering and paging over a list of rows, use '
-      '`DataTable`, which is built on it.',
+      '`UnaDataTable`, which is built on it.',
   examples: [
     ComponentExample(
       id: 'table_invoices',

@@ -5,7 +5,7 @@ import 'package:una/una.dart';
 
 import '../../frame_sampler.dart';
 
-/// The success, warning and info variants of `Alert`, and dismissal.
+/// The success, warning and info variants of `UnaAlert`, and dismissal.
 void main() {
   const styles = [
     StyleTokens.fluid,
@@ -25,7 +25,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester,
     Widget child, {
-    ThemeData? theme,
+    UnaThemeData? theme,
     bool reduceMotion = false,
     double textScale = 1,
     TextDirection direction = TextDirection.ltr,
@@ -58,14 +58,14 @@ void main() {
 
   Decorator decoratorOf(WidgetTester tester) => tester.widget<Decorator>(
     find.descendant(
-      of: find.byType(Alert),
+      of: find.byType(UnaAlert),
       matching: find.byType(Decorator),
     ),
   );
 
   group('the tinted variants', () {
     test('take their colours from the scheme, and the theme says so', () {
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       final scheme = theme.colorScheme;
       final alert = theme.primaryAlertTheme;
       expect(alert.successColor, scheme.success);
@@ -86,7 +86,7 @@ void main() {
         'brightness', () {
       for (final style in styles) {
         for (final brightness in Brightness.values) {
-          final theme = ThemeData(style: style, brightness: brightness);
+          final theme = UnaThemeData(style: style, brightness: brightness);
           final alert = theme.primaryAlertTheme;
           final where = '${style.name} ${brightness.name}';
           for (final (name, accent, fill) in [
@@ -118,27 +118,27 @@ void main() {
     testWidgets('each shows its own icon in its accent on its fill, with '
         'the metrics of the primary alert', (tester) async {
       for (final (variant, icon) in [
-        (AlertVariant.success, PhosphorIconsFill.checkCircle),
-        (AlertVariant.warning, PhosphorIconsFill.warning),
-        (AlertVariant.info, PhosphorIconsFill.info),
+        (UnaAlertVariant.success, PhosphorIconsFill.checkCircle),
+        (UnaAlertVariant.warning, PhosphorIconsFill.warning),
+        (UnaAlertVariant.info, PhosphorIconsFill.info),
       ]) {
         await tester.pumpWidget(const SizedBox.shrink());
         await pump(
           tester,
-          Alert(
+          UnaAlert(
             variant: variant,
             title: const Text('Title'),
             description: const Text('Description'),
           ),
         );
-        final theme = Theme.of(tester.element(find.byType(Alert)));
+        final theme = UnaTheme.of(tester.element(find.byType(UnaAlert)));
         final alert = theme.primaryAlertTheme;
         final (accent, fill) = switch (variant) {
-          AlertVariant.success => (
+          UnaAlertVariant.success => (
             alert.successColor,
             alert.successBackgroundColor,
           ),
-          AlertVariant.warning => (
+          UnaAlertVariant.warning => (
             alert.warningColor,
             alert.warningBackgroundColor,
           ),
@@ -167,13 +167,13 @@ void main() {
         'a theme override recolours it', (tester) async {
       await pump(
         tester,
-        const Alert(
-          variant: AlertVariant.success,
+        const UnaAlert(
+          variant: UnaAlertVariant.success,
           icon: PhosphorIcon(PhosphorIconsRegular.confetti),
           title: Text('Done'),
         ),
-        theme: ThemeData(
-          primaryAlertTheme: const AlertTheme(
+        theme: UnaThemeData(
+          primaryAlertTheme: const UnaAlertTheme(
             successColor: Color(0xff00aa00),
             successBackgroundColor: Color(0xffeeffee),
           ),
@@ -190,15 +190,15 @@ void main() {
 
     testWidgets('the primary and destructive alerts are as they were: no '
         'icon unless given one', (tester) async {
-      await pump(tester, const Alert(title: Text('Plain')));
+      await pump(tester, const UnaAlert(title: Text('Plain')));
       expect(
         find.descendant(
-          of: find.byType(Alert),
+          of: find.byType(UnaAlert),
           matching: find.bySubtype<Icon>(),
         ),
         findsNothing,
       );
-      final theme = Theme.of(tester.element(find.byType(Alert)));
+      final theme = UnaTheme.of(tester.element(find.byType(UnaAlert)));
       expect(decoratorOf(tester).decoration!.color, theme.colorScheme.card);
     });
   });
@@ -206,8 +206,8 @@ void main() {
   group('dismissal', () {
     testWidgets('without onDismissed there is no close button and nothing '
         'around the alert', (tester) async {
-      await pump(tester, const Alert(title: Text('Plain')));
-      expect(find.byType(IconButton), findsNothing);
+      await pump(tester, const UnaAlert(title: Text('Plain')));
+      expect(find.byType(UnaIconButton), findsNothing);
       expect(find.byType(ExpandReveal), findsNothing);
     });
 
@@ -216,18 +216,18 @@ void main() {
       var dismissed = 0;
       await pump(
         tester,
-        Alert(
-          variant: AlertVariant.info,
+        UnaAlert(
+          variant: UnaAlertVariant.info,
           title: const Text('Maintenance'),
           description: const Text('Saturday at two.'),
           onDismissed: () => dismissed++,
         ),
       );
-      final height = tester.getSize(find.byType(Alert)).height;
+      final height = tester.getSize(find.byType(UnaAlert)).height;
       expect(height, greaterThan(40));
       final below = tester.getTopLeft(find.text('below')).dy;
 
-      await tester.tap(find.byType(IconButton));
+      await tester.tap(find.byType(UnaIconButton));
       await tester.pump();
       expect(dismissed, 0);
       var last = below;
@@ -255,9 +255,9 @@ void main() {
       var dismissed = 0;
       await pump(
         tester,
-        Alert(title: const Text('T'), onDismissed: () => dismissed++),
+        UnaAlert(title: const Text('T'), onDismissed: () => dismissed++),
       );
-      final button = tester.getCenter(find.byType(IconButton));
+      final button = tester.getCenter(find.byType(UnaIconButton));
       await tester.tapAt(button);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 16));
@@ -274,12 +274,12 @@ void main() {
         var dismissed = 0;
         await pump(
           tester,
-          Alert(title: const Text('T'), onDismissed: () => dismissed++),
+          UnaAlert(title: const Text('T'), onDismissed: () => dismissed++),
           reduceMotion: reduce,
-          theme: motion == null ? null : ThemeData(motion: motion),
+          theme: motion == null ? null : UnaThemeData(motion: motion),
         );
         final below = tester.getTopLeft(find.text('below')).dy;
-        await tester.tap(find.byType(IconButton));
+        await tester.tap(find.byType(UnaIconButton));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 16));
         expect(tester.takeException(), isNull);
@@ -296,10 +296,10 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
         await pump(
           tester,
-          Alert(title: const Text('Title'), onDismissed: () => dismissed++),
+          UnaAlert(title: const Text('Title'), onDismissed: () => dismissed++),
           direction: direction,
         );
-        final button = tester.getCenter(find.byType(IconButton)).dx;
+        final button = tester.getCenter(find.byType(UnaIconButton)).dx;
         final title = tester.getCenter(find.text('Title')).dx;
         expect(
           direction == TextDirection.ltr ? button > title : button < title,
@@ -319,8 +319,8 @@ void main() {
     testWidgets('twice the text size: nothing overflows', (tester) async {
       await pump(
         tester,
-        Alert(
-          variant: AlertVariant.warning,
+        UnaAlert(
+          variant: UnaAlertVariant.warning,
           title: const Text('A title that is long enough to wrap around'),
           description: const Text('And a description that does the same.'),
           onDismissed: () {},

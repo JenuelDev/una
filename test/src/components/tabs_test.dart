@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart'
-    hide Card, Tab, TextFormField, Theme, ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -15,8 +14,8 @@ void main() {
   // Helper method to create a test widget wrapped in UnaApp and Scaffold
   Widget createTestWidget(Widget child) {
     return UnaApp(
-      theme: ThemeData(
-        tabsTheme: const TabsTheme(
+      theme: UnaThemeData(
+        tabsTheme: const UnaTabsTheme(
           tabBarConstraints: BoxConstraints(maxWidth: 400),
           contentConstraints: BoxConstraints(maxWidth: 400),
         ),
@@ -31,10 +30,10 @@ void main() {
   }) {
     return UnaApp(
       builder: (context, child) => UnaMaterial(child: child!),
-      theme: ThemeData(
+      theme: UnaThemeData(
         colorScheme: const IrisColorScheme.light(),
         brightness: Brightness.light,
-        tabsTheme: TabsTheme(
+        tabsTheme: UnaTabsTheme(
           tabBarConstraints: const BoxConstraints(maxWidth: 400),
           contentConstraints: const BoxConstraints(maxWidth: 400),
           tabSelectedForegroundColor: themeForegroundColor?.selected,
@@ -42,19 +41,19 @@ void main() {
         ),
       ),
       home: Scaffold(
-        body: Tabs<String>(
+        body: UnaTabs<String>(
           value: 'account',
           // Without it the tabs are inert, and drawn so.
           onChanged: (_) {},
           tabs: [
-            Tab(
+            UnaTab(
               value: 'account',
-              content: Card(
+              content: UnaCard(
                 title: const Text('Account'),
                 description: const Text(
                   """Make changes to your account here. Click save when you're done.""",
                 ),
-                footer: const Button(
+                footer: const UnaButton(
                   onPressed: _noop,
                   child: Text('Save changes'),
                 ),
@@ -62,12 +61,12 @@ void main() {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const SizedBox(height: 16),
-                    TextFormField(
+                    UnaTextFormField(
                       label: const Text('Name'),
                       initialValue: 'Ale',
                     ),
                     const SizedBox(height: 8),
-                    TextFormField(
+                    UnaTextFormField(
                       label: const Text('Username'),
                       initialValue: 'nank1ro',
                     ),
@@ -77,26 +76,26 @@ void main() {
               ),
               child: const Text('AccountTab'),
             ),
-            Tab(
+            UnaTab(
               value: 'password',
-              content: Card(
+              content: UnaCard(
                 title: const Text('Password'),
                 description: const Text(
                   """Change your password here. After saving, you'll be logged out.""",
                 ),
-                footer: const Button(
+                footer: const UnaButton(
                   onPressed: _noop,
                   child: Text('Save password'),
                 ),
                 child: Column(
                   children: [
                     const SizedBox(height: 16),
-                    TextFormField(
+                    UnaTextFormField(
                       label: const Text('Current password'),
                       obscureText: true,
                     ),
                     const SizedBox(height: 8),
-                    TextFormField(
+                    UnaTextFormField(
                       label: const Text('New password'),
                       obscureText: true,
                     ),
@@ -116,19 +115,19 @@ void main() {
     testWidgets('Tabs matches goldens', (tester) async {
       await tester.pumpWidget(
         createTestWidget(
-          Tabs<String>(
+          UnaTabs<String>(
             value: 'account',
             // Without it the tabs are inert, and drawn so.
             onChanged: (_) {},
             tabs: [
-              Tab(
+              UnaTab(
                 value: 'account',
-                content: Card(
+                content: UnaCard(
                   title: const Text('Account'),
                   description: const Text(
                     """Make changes to your account here. Click save when you're done.""",
                   ),
-                  footer: const Button(
+                  footer: const UnaButton(
                     onPressed: _noop,
                     child: Text('Save changes'),
                   ),
@@ -136,12 +135,12 @@ void main() {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const SizedBox(height: 16),
-                      TextFormField(
+                      UnaTextFormField(
                         label: const Text('Name'),
                         initialValue: 'Ale',
                       ),
                       const SizedBox(height: 8),
-                      TextFormField(
+                      UnaTextFormField(
                         label: const Text('Username'),
                         initialValue: 'nank1ro',
                       ),
@@ -151,26 +150,26 @@ void main() {
                 ),
                 child: const Text('Account'),
               ),
-              Tab(
+              UnaTab(
                 value: 'password',
-                content: Card(
+                content: UnaCard(
                   title: const Text('Password'),
                   description: const Text(
                     """Change your password here. After saving, you'll be logged out.""",
                   ),
-                  footer: const Button(
+                  footer: const UnaButton(
                     onPressed: _noop,
                     child: Text('Save password'),
                   ),
                   child: Column(
                     children: [
                       const SizedBox(height: 16),
-                      TextFormField(
+                      UnaTextFormField(
                         label: const Text('Current password'),
                         obscureText: true,
                       ),
                       const SizedBox(height: 8),
-                      TextFormField(
+                      UnaTextFormField(
                         label: const Text('New password'),
                         obscureText: true,
                       ),
@@ -186,7 +185,7 @@ void main() {
       );
 
       await expectLater(
-        find.byType(Tabs<String>),
+        find.byType(UnaTabs<String>),
         matchesGoldenFile('goldens/tabs.png'),
       );
       await tester.pumpAndSettle();

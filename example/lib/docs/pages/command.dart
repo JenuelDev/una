@@ -7,7 +7,7 @@ final commandDoc = ComponentDoc(
   title: 'Command',
   description:
       'A command palette, which is a search field over grouped '
-      '`CommandItem`s, filtered as you type and walked with the keyboard.',
+      '`UnaCommandItem`s, filtered as you type and walked with the keyboard.',
   examples: [
     ComponentExample(
       id: 'command_inline',
@@ -23,7 +23,7 @@ final commandDoc = ComponentDoc(
       id: 'command_dialog',
       title: 'Dialog',
       description:
-          '`showCommandDialog` opens the palette over the page, the ⌘K '
+          '`showUnaCommandDialog` opens the palette over the page, the ⌘K '
           'pattern. Its future completes with the chosen item\'s `value`, '
           'or null when dismissed. Binding the shortcut is up to the app.',
       builder: (_) => const CommandDialogExample(),

@@ -18,7 +18,7 @@ class _MotionIndicatorExampleState extends State<MotionIndicatorExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final pill = BoxDecoration(
       color: scheme.primary,

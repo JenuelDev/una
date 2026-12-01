@@ -8,7 +8,7 @@ void main() {
     addTearDown(external.dispose);
     String? seen;
     Widget build(TextEditingController? controller) => UnaApp(
-      home: TextFormField(
+      home: UnaTextFormField(
         controller: controller,
         onChanged: (v) => seen = v,
       ),

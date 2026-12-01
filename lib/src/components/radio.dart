@@ -16,11 +16,11 @@ import 'package:una/src/utils/pop_in.dart';
 /// What a radio reads from the [UnaRadioGroup] around it: the selected
 /// value, whether the group is enabled, and how to select another value.
 ///
-/// `Radio` uses it; so can a row or a card of your own that should act as
+/// `UnaRadio` uses it; so can a row or a card of your own that should act as
 /// one of the group's options (see [UnaRadioGroup.maybeOf]).
 @immutable
-class RadioGroupScope<T> {
-  const RadioGroupScope._({
+class UnaRadioGroupScope<T> {
+  const UnaRadioGroupScope._({
     required this.value,
     required this.enabled,
     required this.select,
@@ -36,15 +36,15 @@ class RadioGroupScope<T> {
   final ValueChanged<T> select;
 }
 
-/// A set of [Radio]s of which one is selected.
+/// A set of [UnaRadio]s of which one is selected.
 ///
 /// ```dart
 /// UnaRadioGroup<String>(
 ///   value: _plan,
 ///   onChanged: (plan) => setState(() => _plan = plan),
 ///   items: const [
-///     Radio(value: 'free', label: Text('Free')),
-///     Radio(value: 'pro', label: Text('Pro')),
+///     UnaRadio(value: 'free', label: Text('Free')),
+///     UnaRadio(value: 'pro', label: Text('Pro')),
 ///   ],
 /// )
 /// ```
@@ -53,7 +53,7 @@ class RadioGroupScope<T> {
 /// or [initialValue] to let the group keep it.
 ///
 /// [items] are laid out in a wrap along [axis]. To lay the radios out any
-/// other way — in a `ListSection`, a grid, a row, with other widgets
+/// other way — in a `UnaListSection`, a grid, a row, with other widgets
 /// between them — give the group a [child] instead and put the radios
 /// wherever they belong in it:
 ///
@@ -61,10 +61,10 @@ class RadioGroupScope<T> {
 /// UnaRadioGroup<Plan>(
 ///   value: _plan,
 ///   onChanged: (plan) => setState(() => _plan = plan),
-///   child: ListSection(
+///   child: UnaListSection(
 ///     children: const [
-///       RadioListTile(value: Plan.free, title: Text('Free')),
-///       RadioListTile(value: Plan.pro, title: Text('Pro')),
+///       UnaRadioListTile(value: Plan.free, title: Text('Free')),
+///       UnaRadioListTile(value: Plan.pro, title: Text('Pro')),
 ///     ],
 ///   ),
 /// )
@@ -116,8 +116,8 @@ class UnaRadioGroup<T> extends StatefulWidget {
   final Iterable<Widget>? items;
 
   /// {@template UnaRadioGroup.child}
-  /// The content of the group, for radios laid out freely: every `Radio`
-  /// and `RadioListTile` below it, however deep, belongs to the group. The
+  /// The content of the group, for radios laid out freely: every `UnaRadio`
+  /// and `UnaRadioListTile` below it, however deep, belongs to the group. The
   /// group adds no layout of its own, so [axis], [spacing] and the other
   /// wrap parameters do not apply. Give this or [items], not both.
   /// {@endtemplate}
@@ -171,11 +171,11 @@ class UnaRadioGroup<T> extends StatefulWidget {
   ///
   /// [context] is rebuilt when the selection or the enabled state changes.
   /// `T` has to be the group's own type argument, or a supertype of it.
-  static RadioGroupScope<T>? maybeOf<T>(BuildContext context) {
+  static UnaRadioGroupScope<T>? maybeOf<T>(BuildContext context) {
     final scope = context
         .dependOnInheritedWidgetOfExactType<_RadioGroupMarker>();
     if (scope == null) return null;
-    return RadioGroupScope<T>._(
+    return UnaRadioGroupScope<T>._(
       value: scope.value as T?,
       enabled: scope.enabled,
       select: scope.select,
@@ -197,7 +197,7 @@ class _RadioGroupState<T> extends State<UnaRadioGroup<T>> {
     if (widget.value != oldWidget.value) _value = widget.value;
   }
 
-  /// Whether the radios take input: [UnaRadioGroup.enabled], and an
+  /// Whether the radios take input: [UnaRadioGroup.enabled], and a
   /// [UnaRadioGroup.onChanged] to report to.
   bool get _enabled => widget.enabled && widget.onChanged != null;
 
@@ -316,7 +316,7 @@ class _RadioGroupState<T> extends State<UnaRadioGroup<T>> {
       );
     }
 
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveAxis = widget.axis ?? theme.radioTheme.axis ?? Axis.vertical;
     final effectiveSpacing = widget.spacing ?? theme.radioTheme.spacing ?? 4;
     final effectiveRunSpacing =
@@ -375,7 +375,7 @@ class _RadioGroupMarker extends InheritedWidget {
 /// Makes [focusNode] one of the radios of the [UnaRadioGroup] around it,
 /// for the group's one Tab stop and its arrow keys.
 ///
-/// `Radio` and `RadioListTile` put one around themselves; not exported.
+/// `UnaRadio` and `UnaRadioListTile` put one around themselves; not exported.
 class RadioGroupFocus extends StatefulWidget {
   /// Joins [focusNode], standing for [value], to the group around it.
   const RadioGroupFocus({
@@ -455,16 +455,16 @@ class _RadioGroupFocusState extends State<RadioGroupFocus> {
 /// A customizable radio button widget that represents a single option in a
 /// radio group.
 ///
-/// The [Radio] widget can be used to create individual radio buttons
+/// The [UnaRadio] widget can be used to create individual radio buttons
 /// with various customization options such as size, color, and labels.
-class Radio<T> extends StatefulWidget {
-  /// Creates a [Radio] with the specified [value] and optional parameters.
+class UnaRadio<T> extends StatefulWidget {
+  /// Creates a [UnaRadio] with the specified [value] and optional parameters.
   ///
   /// The [value] parameter is required and represents the value of the radio
   /// button. The [enabled] parameter determines if the radio button is
   /// interactive. Other parameters allow for customization of appearance and
   /// behavior.
-  const Radio({
+  const UnaRadio({
     super.key,
     required this.value,
     this.enabled = true,
@@ -482,17 +482,17 @@ class Radio<T> extends StatefulWidget {
     this.radioPadding,
   });
 
-  /// {@template Radio.value}
+  /// {@template UnaRadio.value}
   /// The value of the radio.
   /// {@endtemplate}
   final T value;
 
-  /// {@template Radio.enabled}
+  /// {@template UnaRadio.enabled}
   /// Whether the radio is enabled, defaults to true.
   /// {@endtemplate}
   final bool enabled;
 
-  /// {@template Radio.focusNode}
+  /// {@template UnaRadio.focusNode}
   /// The focus node of the radio.
   /// {@endtemplate}
   final FocusNode? focusNode;
@@ -508,61 +508,61 @@ class Radio<T> extends StatefulWidget {
   /// {@endtemplate}
   final ValueChanged<bool>? onFocusChange;
 
-  /// {@template Radio.decoration}
+  /// {@template UnaRadio.decoration}
   /// The decoration of the radio.
   /// {@endtemplate}
   final UnaDecoration? decoration;
 
-  /// {@template Radio.size}
+  /// {@template UnaRadio.size}
   /// The size of the radio, defaults to 16.
   /// {@endtemplate}
   final double? size;
 
-  /// {@template Radio.circleSize}
+  /// {@template UnaRadio.circleSize}
   /// The circle size of the radio, defaults to 10.
   /// {@endtemplate}
   final double? circleSize;
 
-  /// {@template Radio.color}
+  /// {@template UnaRadio.color}
   /// The color of the radio.
   /// {@endtemplate}
   final Color? color;
 
-  /// {@template Radio.label}
+  /// {@template UnaRadio.label}
   /// An optional label for the radio, on the side [controlAffinity] leaves
   /// free.
   /// {@endtemplate}
   final Widget? label;
 
-  /// {@template Radio.description}
+  /// {@template UnaRadio.description}
   /// An optional line under the label, in the muted colour. It is shown
   /// with or without a label.
   /// {@endtemplate}
   final Widget? description;
 
-  /// {@template Radio.padding}
+  /// {@template UnaRadio.padding}
   /// The padding between the radio and the label, defaults to
   /// `EdgeInsetsDirectional.only(start: 8)`.
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Radio.radioPadding}
+  /// {@template UnaRadio.radioPadding}
   /// The padding around the radio field only.
   ///
   /// Defaults to `EdgeInsets.only(top: 1)` if not specified.
   /// {@endtemplate}
   final EdgeInsetsGeometry? radioPadding;
 
-  /// {@template Radio.controlAffinity}
+  /// {@template UnaRadio.controlAffinity}
   /// Whether the radio comes before the label or after it.
   /// {@endtemplate}
   final ControlAffinity controlAffinity;
 
   @override
-  State<Radio<T>> createState() => _RadioState<T>();
+  State<UnaRadio<T>> createState() => _RadioState<T>();
 }
 
-class _RadioState<T> extends State<Radio<T>> {
+class _RadioState<T> extends State<UnaRadio<T>> {
   FocusNode? _focusNode;
 
   FocusNode get focusNode => widget.focusNode ?? _focusNode!;
@@ -582,12 +582,12 @@ class _RadioState<T> extends State<Radio<T>> {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final group = context
         .dependOnInheritedWidgetOfExactType<_RadioGroupMarker>();
     assert(
       group != null,
-      'A Radio has to be inside a UnaRadioGroup, which holds the '
+      'A UnaRadio has to be inside a UnaRadioGroup, which holds the '
       'selection.',
     );
 

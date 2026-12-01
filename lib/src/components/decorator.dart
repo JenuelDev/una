@@ -8,7 +8,7 @@ import 'package:una/src/utils/shadow.dart';
 ///
 /// Picks the normal, focused or error form of each border from [focused] and
 /// `decoration.hasError`, and merges [decoration] over
-/// `ThemeData.decoration`.
+/// `UnaThemeData.decoration`.
 class Decorator extends StatelessWidget {
   /// Creates a decorator.
   const Decorator({
@@ -29,7 +29,7 @@ class Decorator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final textDirection = Directionality.of(context);
 
     final effectiveDecoration = theme.decoration.merge(decoration);

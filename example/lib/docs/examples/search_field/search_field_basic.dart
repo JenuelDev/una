@@ -16,7 +16,7 @@ class _SearchFieldBasicExampleState extends State<SearchFieldBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final matches = [
       for (final fruit in fruits)
         if (fruit.toLowerCase().contains(query.toLowerCase())) fruit,
@@ -29,7 +29,7 @@ class _SearchFieldBasicExampleState extends State<SearchFieldBasicExample> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // The clear button and Escape both empty the field.
-          SearchField(
+          UnaSearchField(
             placeholder: const Text('Search fruit'),
             onChanged: (value) => setState(() => query = value),
           ),

@@ -17,19 +17,19 @@ class _SwipeActionsConfirmExampleState
   final files = ['Brand guidelines.pdf', 'Q3 roadmap.key', 'Interview notes'];
 
   Future<bool> _confirm(String file) async {
-    final sure = await showDialog<bool>(
+    final sure = await showUnaDialog<bool>(
       context: context,
-      builder: (context) => Dialog.alert(
+      builder: (context) => UnaDialog.alert(
         title: Text('Delete "$file"?'),
         description: const Text(
           'It is removed for everyone it is shared with.',
         ),
         actions: [
-          Button.outline(
+          UnaButton.outline(
             child: const Text('Cancel'),
             onPressed: () => Navigator.of(context).pop(false),
           ),
-          Button.destructive(
+          UnaButton.destructive(
             child: const Text('Delete'),
             onPressed: () => Navigator.of(context).pop(true),
           ),
@@ -43,29 +43,29 @@ class _SwipeActionsConfirmExampleState
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: ListSection(
-        variant: ListSectionVariant.plain,
+      child: UnaListSection(
+        variant: UnaListSectionVariant.plain,
         children: [
           for (final file in files)
-            SwipeActions(
+            UnaSwipeActions(
               key: ValueKey(file),
               fullSwipe: false,
               trailing: [
-                SwipeAction(
+                UnaSwipeAction(
                   icon: const PhosphorIcon(PhosphorIconsRegular.trash),
                   label: 'Delete',
                   destructive: true,
                   onPressed: () => _confirm(file),
                 ),
-                SwipeAction(
+                UnaSwipeAction(
                   icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork),
                   label: 'Share',
                   onPressed: () => false,
                 ),
               ],
               onRemoved: () => setState(() => files.remove(file)),
-              child: ListTile(
-                leading: const IconTile(
+              child: UnaListTile(
+                leading: const UnaIconTile(
                   icon: PhosphorIcon(PhosphorIconsRegular.file),
                 ),
                 title: Text(file),

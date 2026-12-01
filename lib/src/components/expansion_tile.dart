@@ -14,14 +14,14 @@ import 'package:una/src/utils/spring.dart';
 /// message.
 ///
 /// ```dart
-/// ListSection(
+/// UnaListSection(
 ///   children: [
-///     ExpansionTile(
+///     UnaExpansionTile(
 ///       leading: const PhosphorIcon(PhosphorIconsRegular.bell),
 ///       title: const Text('Notifications'),
 ///       value: const Text('3 on'),
 ///       children: [
-///         SwitchListTile(
+///         UnaSwitchListTile(
 ///           title: const Text('Mentions'),
 ///           value: mentions,
 ///           onChanged: (value) => setState(() => mentions = value),
@@ -33,20 +33,20 @@ import 'package:una/src/utils/spring.dart';
 /// )
 /// ```
 ///
-/// The heading is a `ListTile` that ends in a caret; tapping it, or Enter
+/// The heading is a `UnaListTile` that ends in a caret; tapping it, or Enter
 /// or Space while it has the focus, opens or closes the row. The rows under
 /// it unfold on the theme's `smooth` spring while the caret turns, and fold
 /// away the same way; a change halfway carries on from where it was.
 ///
-/// Inside a `ListSection` the heading and the rows under it read the
-/// section's `ListSectionScope`, so they take its padding and fill to the
+/// Inside a `UnaListSection` the heading and the rows under it read the
+/// section's `UnaListSectionScope`, so they take its padding and fill to the
 /// card's corners where they meet them; outside one they are plain tiles.
 ///
 /// Give [open] to hold the state yourself, or [initiallyOpen] to let the
 /// row keep it; [onOpenChanged] is called either way.
-class ExpansionTile extends StatefulWidget {
+class UnaExpansionTile extends StatefulWidget {
   /// Creates a row that opens to show [children].
-  const ExpansionTile({
+  const UnaExpansionTile({
     required this.title,
     required this.children,
     this.leading,
@@ -66,10 +66,10 @@ class ExpansionTile extends StatefulWidget {
          'both.',
        );
 
-  /// The heading, as a `ListTile`'s title.
+  /// The heading, as a `UnaListTile`'s title.
   final Widget title;
 
-  /// The rows shown while the row is open, usually `ListTile`s.
+  /// The rows shown while the row is open, usually `UnaListTile`s.
   final List<Widget> children;
 
   /// A widget before the heading: an icon, an avatar.
@@ -78,7 +78,7 @@ class ExpansionTile extends StatefulWidget {
   /// A line under the heading.
   final Widget? subtitle;
 
-  /// A short value before the caret, as a `ListTile`'s value: a count, the
+  /// A short value before the caret, as a `UnaListTile`'s value: a count, the
   /// current choice.
   final Widget? value;
 
@@ -107,10 +107,10 @@ class ExpansionTile extends StatefulWidget {
   final FocusNode? focusNode;
 
   @override
-  State<ExpansionTile> createState() => _ExpansionTileState();
+  State<UnaExpansionTile> createState() => _ExpansionTileState();
 }
 
-class _ExpansionTileState extends State<ExpansionTile> {
+class _ExpansionTileState extends State<UnaExpansionTile> {
   late bool _open = widget.open ?? widget.initiallyOpen;
 
   bool get _isOpen => widget.open ?? _open;
@@ -123,12 +123,12 @@ class _ExpansionTileState extends State<ExpansionTile> {
 
   /// [scope] for a row at [position] of the section the tile is in.
   static Widget _scoped(
-    ListSectionScope? scope,
-    ListSectionPosition position,
+    UnaListSectionScope? scope,
+    UnaListSectionPosition position,
     Widget child,
   ) {
     if (scope == null) return child;
-    return ListSectionScope(
+    return UnaListSectionScope(
       position: position,
       variant: scope.variant,
       borderRadius: scope.borderRadius,
@@ -142,22 +142,22 @@ class _ExpansionTileState extends State<ExpansionTile> {
   @override
   Widget build(BuildContext context) {
     final motion = Motion.of(context);
-    final scope = ListSectionScope.maybeOf(context);
+    final scope = UnaListSectionScope.maybeOf(context);
     final open = _isOpen;
     final hasRows = widget.children.isNotEmpty;
 
     // While it is open the heading is not the bottom of the row, and the
     // last of the rows under it is.
-    final position = scope?.position ?? ListSectionPosition.only;
+    final position = scope?.position ?? UnaListSectionPosition.only;
     final headingPosition = open && hasRows
         ? (position.isFirst
-              ? ListSectionPosition.first
-              : ListSectionPosition.middle)
+              ? UnaListSectionPosition.first
+              : UnaListSectionPosition.middle)
         : position;
 
     final heading = Semantics(
       expanded: open,
-      child: ListTile(
+      child: UnaListTile(
         leading: widget.leading,
         title: widget.title,
         subtitle: widget.subtitle,
@@ -186,8 +186,8 @@ class _ExpansionTileState extends State<ExpansionTile> {
             _scoped(
               scope,
               i == count - 1 && position.isLast
-                  ? ListSectionPosition.last
-                  : ListSectionPosition.middle,
+                  ? UnaListSectionPosition.last
+                  : UnaListSectionPosition.middle,
               widget.children[i],
             ),
         ],

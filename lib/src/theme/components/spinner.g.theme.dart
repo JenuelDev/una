@@ -9,10 +9,14 @@ part of 'spinner.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$SpinnerTheme {
+mixin _$UnaSpinnerTheme {
   bool get canMerge => true;
 
-  static SpinnerTheme? lerp(SpinnerTheme? a, SpinnerTheme? b, double t) {
+  static UnaSpinnerTheme? lerp(
+    UnaSpinnerTheme? a,
+    UnaSpinnerTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$SpinnerTheme {
       return t == 0.0 ? a : null;
     }
 
-    return SpinnerTheme(
+    return UnaSpinnerTheme(
       variant: t < 0.5 ? a.variant : b.variant,
       color: Color.lerp(a.color, b.color, t),
       trackColor: Color.lerp(a.trackColor, b.trackColor, t),
@@ -35,17 +39,17 @@ mixin _$SpinnerTheme {
     );
   }
 
-  SpinnerTheme copyWith({
-    SpinnerVariant? variant,
+  UnaSpinnerTheme copyWith({
+    UnaSpinnerVariant? variant,
     Color? color,
     Color? trackColor,
     double? size,
     double? strokeWidth,
     Duration? duration,
   }) {
-    final _this = (this as SpinnerTheme);
+    final _this = (this as UnaSpinnerTheme);
 
-    return SpinnerTheme(
+    return UnaSpinnerTheme(
       variant: variant ?? _this.variant,
       color: color ?? _this.color,
       trackColor: trackColor ?? _this.trackColor,
@@ -55,8 +59,8 @@ mixin _$SpinnerTheme {
     );
   }
 
-  SpinnerTheme merge(SpinnerTheme? other) {
-    final _this = (this as SpinnerTheme);
+  UnaSpinnerTheme merge(UnaSpinnerTheme? other) {
+    final _this = (this as UnaSpinnerTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -86,8 +90,8 @@ mixin _$SpinnerTheme {
       return false;
     }
 
-    final _this = (this as SpinnerTheme);
-    final _other = (other as SpinnerTheme);
+    final _this = (this as UnaSpinnerTheme);
+    final _other = (other as UnaSpinnerTheme);
 
     return _other.variant == _this.variant &&
         _other.color == _this.color &&
@@ -99,7 +103,7 @@ mixin _$SpinnerTheme {
 
   @override
   int get hashCode {
-    final _this = (this as SpinnerTheme);
+    final _this = (this as UnaSpinnerTheme);
 
     return Object.hash(
       runtimeType,

@@ -16,15 +16,15 @@ class _ScaffoldBannerExampleState extends State<ScaffoldBannerExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
-      child: Scaffold(
-        appBar: const AppBar(title: Text('Inbox')),
+      child: UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Inbox')),
         banner: _offline
             ? Padding(
                 padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.sm)),
-                child: Glass(
-                  level: GlassLevel.strong,
+                child: UnaGlass(
+                  level: UnaGlassLevel.strong,
                   frosted: false,
                   borderRadius: theme.radii.lg,
                   padding: EdgeInsetsDirectional.only(
@@ -41,8 +41,8 @@ class _ScaffoldBannerExampleState extends State<ScaffoldBannerExample> {
                           style: theme.textTheme.small,
                         ),
                       ),
-                      Button.ghost(
-                        size: ButtonSize.sm,
+                      UnaButton.ghost(
+                        size: UnaButtonSize.sm,
                         onPressed: () => setState(() => _offline = false),
                         child: const Text('Dismiss'),
                       ),
@@ -53,14 +53,14 @@ class _ScaffoldBannerExampleState extends State<ScaffoldBannerExample> {
             : null,
         body: ListView(
           children: [
-            ListTile(
+            UnaListTile(
               title: const Text('Go offline'),
               subtitle: const Text('Shows the banner again'),
               leading: const PhosphorIcon(PhosphorIconsRegular.wifiSlash),
               onTap: () => setState(() => _offline = true),
             ),
             for (var i = 1; i <= 8; i++)
-              ListTile(
+              UnaListTile(
                 title: Text('Message $i'),
                 subtitle: const Text('Saved on this phone'),
               ),

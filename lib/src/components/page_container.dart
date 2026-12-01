@@ -5,9 +5,9 @@ import 'package:una/src/theme/theme.dart';
 /// margins.
 ///
 /// ```dart
-/// Scaffold(
-///   appBar: const AppBar(title: Text('Jobs')),
-///   body: PageContainer(
+/// UnaScaffold(
+///   appBar: const UnaAppBar(title: Text('Jobs')),
+///   body: UnaPageContainer(
 ///     scrollable: true,
 ///     child: UnaColumn(gap: GapSize.lg, children: sections),
 ///   ),
@@ -16,13 +16,13 @@ import 'package:una/src/theme/theme.dart';
 ///
 /// The content is as wide as the window allows, up to the maximum width.
 /// The margins and the maximum width come from the theme's `LayoutTheme`, so
-/// they tighten on a phone and every screen built on a `PageContainer` lines
-/// up with the app bar. The safe area — which inside a `Scaffold` includes
+/// they tighten on a phone and every screen built on a `UnaPageContainer` lines
+/// up with the app bar. The safe area — which inside a `UnaScaffold` includes
 /// the app and navigation bars — is added to the padding, so content starts
 /// below the bar and can still scroll beneath it when [scrollable].
-class PageContainer extends StatelessWidget {
+class UnaPageContainer extends StatelessWidget {
   /// Creates a page container.
-  const PageContainer({
+  const UnaPageContainer({
     required this.child,
     this.scrollable = false,
     this.maxWidth,
@@ -53,7 +53,7 @@ class PageContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final layout = Theme.of(context).layoutTheme;
+    final layout = UnaTheme.of(context).layoutTheme;
     final safeArea = MediaQuery.paddingOf(context);
     final effectivePadding =
         (padding ?? layout.pagePadding ?? const EdgeInsets.all(24)).add(

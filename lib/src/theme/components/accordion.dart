@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'accordion.g.theme.dart';
 
-/// {@template AccordionTheme}
-/// Theme for the `Accordion` widget.
+/// {@template UnaAccordionTheme}
+/// Theme for the `UnaAccordion` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class AccordionTheme with _$AccordionTheme {
-  /// {@macro AccordionTheme}
-  const AccordionTheme({
+class UnaAccordionTheme with _$UnaAccordionTheme {
+  /// {@macro UnaAccordionTheme}
+  const UnaAccordionTheme({
     bool canMerge = true,
     this.icon,
     this.padding,
@@ -25,29 +25,29 @@ class AccordionTheme with _$AccordionTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro AccordionItem.icon}
+  /// {@macro UnaAccordionItem.icon}
   ///
   /// A theme is compared on every rebuild, so a widget given here has to be
   /// a constant. It is drawn 16 points large in the foreground colour unless
   /// it says otherwise.
   final Widget? icon;
 
-  /// {@macro AccordionItem.padding}
+  /// {@macro UnaAccordionItem.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro AccordionItem.underlineTitleOnHover}
+  /// {@macro UnaAccordionItem.underlineTitleOnHover}
   final bool? underlineTitleOnHover;
 
-  /// {@macro AccordionItem.titleStyle}
+  /// {@macro UnaAccordionItem.titleStyle}
   final TextStyle? titleStyle;
 
-  /// {@macro Accordion.maintainState}
+  /// {@macro UnaAccordion.maintainState}
   final bool? maintainState;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static AccordionTheme? lerp(
-    AccordionTheme? a,
-    AccordionTheme? b,
+  static UnaAccordionTheme? lerp(
+    UnaAccordionTheme? a,
+    UnaAccordionTheme? b,
     double t,
-  ) => _$AccordionTheme.lerp(a, b, t);
+  ) => _$UnaAccordionTheme.lerp(a, b, t);
 }

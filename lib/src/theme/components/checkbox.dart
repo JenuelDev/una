@@ -4,14 +4,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'checkbox.g.theme.dart';
 
-/// {@template CheckboxTheme}
-/// Theme for the `Checkbox` widget.
+/// {@template UnaCheckboxTheme}
+/// Theme for the `UnaCheckbox` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class CheckboxTheme with _$CheckboxTheme {
-  /// {@macro CheckboxTheme}
-  const CheckboxTheme({
+class UnaCheckboxTheme with _$UnaCheckboxTheme {
+  /// {@macro UnaCheckboxTheme}
+  const UnaCheckboxTheme({
     bool canMerge = true,
     this.color,
     this.uncheckedColor,
@@ -29,16 +29,16 @@ class CheckboxTheme with _$CheckboxTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Checkbox.color}
+  /// {@macro UnaCheckbox.color}
   final Color? color;
 
-  /// {@macro Checkbox.uncheckedColor}
+  /// {@macro UnaCheckbox.uncheckedColor}
   final Color? uncheckedColor;
 
-  /// {@macro Checkbox.size}
+  /// {@macro UnaCheckbox.size}
   final double? size;
 
-  /// {@macro Checkbox.decoration}
+  /// {@macro UnaCheckbox.decoration}
   final UnaDecoration? decoration;
 
   /// The decoration while checked, when it differs from [decoration] —
@@ -46,19 +46,19 @@ class CheckboxTheme with _$CheckboxTheme {
   /// so a checked control has no pale halo. Null means "same as [decoration]".
   final UnaDecoration? checkedDecoration;
 
-  /// {@macro Checkbox.padding}
+  /// {@macro UnaCheckbox.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Checkbox.crossAxisAlignment}
+  /// {@macro UnaCheckbox.crossAxisAlignment}
   final CrossAxisAlignment? crossAxisAlignment;
 
-  /// {@macro Checkbox.checkboxPadding}
+  /// {@macro UnaCheckbox.checkboxPadding}
   final EdgeInsetsGeometry? checkboxPadding;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static CheckboxTheme? lerp(
-    CheckboxTheme? a,
-    CheckboxTheme? b,
+  static UnaCheckboxTheme? lerp(
+    UnaCheckboxTheme? a,
+    UnaCheckboxTheme? b,
     double t,
-  ) => _$CheckboxTheme.lerp(a, b, t);
+  ) => _$UnaCheckboxTheme.lerp(a, b, t);
 }

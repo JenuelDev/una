@@ -9,10 +9,10 @@ part of 'alert.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$AlertTheme {
+mixin _$UnaAlertTheme {
   bool get canMerge => true;
 
-  static AlertTheme? lerp(AlertTheme? a, AlertTheme? b, double t) {
+  static UnaAlertTheme? lerp(UnaAlertTheme? a, UnaAlertTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$AlertTheme {
       return t == 0.0 ? a : null;
     }
 
-    return AlertTheme(
+    return UnaAlertTheme(
       decoration: UnaDecoration.lerp(a.decoration, b.decoration, t),
       iconPadding: EdgeInsetsGeometry.lerp(a.iconPadding, b.iconPadding, t),
       iconColor: Color.lerp(a.iconColor, b.iconColor, t),
@@ -60,7 +60,7 @@ mixin _$AlertTheme {
     );
   }
 
-  AlertTheme copyWith({
+  UnaAlertTheme copyWith({
     UnaDecoration? decoration,
     EdgeInsetsGeometry? iconPadding,
     Color? iconColor,
@@ -77,9 +77,9 @@ mixin _$AlertTheme {
     Color? infoColor,
     Color? infoBackgroundColor,
   }) {
-    final _this = (this as AlertTheme);
+    final _this = (this as UnaAlertTheme);
 
-    return AlertTheme(
+    return UnaAlertTheme(
       decoration: decoration ?? _this.decoration,
       iconPadding: iconPadding ?? _this.iconPadding,
       iconColor: iconColor ?? _this.iconColor,
@@ -100,8 +100,8 @@ mixin _$AlertTheme {
     );
   }
 
-  AlertTheme merge(AlertTheme? other) {
-    final _this = (this as AlertTheme);
+  UnaAlertTheme merge(UnaAlertTheme? other) {
+    final _this = (this as UnaAlertTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -142,8 +142,8 @@ mixin _$AlertTheme {
       return false;
     }
 
-    final _this = (this as AlertTheme);
-    final _other = (other as AlertTheme);
+    final _this = (this as UnaAlertTheme);
+    final _other = (other as UnaAlertTheme);
 
     return _other.decoration == _this.decoration &&
         _other.iconPadding == _this.iconPadding &&
@@ -164,7 +164,7 @@ mixin _$AlertTheme {
 
   @override
   int get hashCode {
-    final _this = (this as AlertTheme);
+    final _this = (this as UnaAlertTheme);
 
     return Object.hash(
       runtimeType,

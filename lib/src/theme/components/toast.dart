@@ -8,8 +8,8 @@ import 'package:una/src/utils/border.dart';
 
 part 'toast.g.theme.dart';
 
-/// {@template ToastTheme}
-/// The theme of a `Toast`: its surface, its text and the colours its
+/// {@template UnaToastTheme}
+/// The theme of a `UnaToast`: its surface, its text and the colours its
 /// variants give their icon.
 ///
 /// Every variant is a popover surface — glass in a style whose popovers
@@ -18,9 +18,9 @@ part 'toast.g.theme.dart';
 /// {@endtemplate}
 @themeGen
 @immutable
-class ToastTheme with _$ToastTheme {
-  /// {@macro ToastTheme}
-  const ToastTheme({
+class UnaToastTheme with _$UnaToastTheme {
+  /// {@macro UnaToastTheme}
+  const UnaToastTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.backgroundColor,
@@ -48,7 +48,7 @@ class ToastTheme with _$ToastTheme {
   bool get canMerge => _canMerge;
 
   /// Whether toasts draw with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
   /// The fill of the toast. Translucent in a style with glass popovers.
@@ -105,11 +105,11 @@ class ToastTheme with _$ToastTheme {
   final Duration? duration;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ToastTheme? lerp(
-    ToastTheme? a,
-    ToastTheme? b,
+  static UnaToastTheme? lerp(
+    UnaToastTheme? a,
+    UnaToastTheme? b,
     double t,
-  ) => _$ToastTheme.lerp(a, b, t);
+  ) => _$UnaToastTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
   // non-const list would never equal its own rebuild, and the theme would
@@ -117,7 +117,7 @@ class ToastTheme with _$ToastTheme {
   // generated `==` compare everything else against a copy that shares it.
   @override
   bool operator ==(Object other) =>
-      other is ToastTheme &&
+      other is UnaToastTheme &&
       listEquals(shadows, other.shadows) &&
       super == other.copyWith(shadows: shadows);
 
@@ -129,8 +129,8 @@ class ToastTheme with _$ToastTheme {
   );
 }
 
-/// {@template ToasterTheme}
-/// The theme of the `Toaster`: where the stack of toasts sits and how it is
+/// {@template UnaToasterTheme}
+/// The theme of the `UnaToaster`: where the stack of toasts sits and how it is
 /// stacked.
 ///
 /// There are no durations or curves here: the stack moves on the theme's
@@ -138,9 +138,9 @@ class ToastTheme with _$ToastTheme {
 /// {@endtemplate}
 @themeGen
 @immutable
-class ToasterTheme with _$ToasterTheme {
-  /// {@macro ToasterTheme}
-  const ToasterTheme({
+class UnaToasterTheme with _$UnaToasterTheme {
+  /// {@macro UnaToasterTheme}
+  const UnaToasterTheme({
     bool canMerge = true,
     this.alignment,
     this.padding,
@@ -185,9 +185,9 @@ class ToasterTheme with _$ToasterTheme {
   final double? stackScale;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ToasterTheme? lerp(
-    ToasterTheme? a,
-    ToasterTheme? b,
+  static UnaToasterTheme? lerp(
+    UnaToasterTheme? a,
+    UnaToasterTheme? b,
     double t,
-  ) => _$ToasterTheme.lerp(a, b, t);
+  ) => _$UnaToasterTheme.lerp(a, b, t);
 }

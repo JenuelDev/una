@@ -17,9 +17,9 @@ final _motion = Motion.lively.copyWith(
 
 const _names = ['Home', 'Jobs', 'Chat', 'Me'];
 
-List<NavigationDestination> _destinations({int? chatCount}) => [
+List<UnaNavigationDestination> _destinations({int? chatCount}) => [
   for (final name in _names)
-    NavigationDestination(
+    UnaNavigationDestination(
       icon: SizedBox.square(key: Key('$name-icon'), dimension: 24),
       selectedIcon: SizedBox.square(key: Key('$name-selected'), dimension: 24),
       label: name,
@@ -34,7 +34,7 @@ Widget _app(
   FormFactor formFactor = FormFactor.desktop,
 }) {
   return UnaApp(
-    theme: ThemeData(motion: motion ?? _motion),
+    theme: UnaThemeData(motion: motion ?? _motion),
     formFactor: formFactor,
     home: Builder(
       builder: (context) => MediaQuery(
@@ -90,8 +90,8 @@ double _iconScale(WidgetTester tester, Finder icon) => tester
     .storage[0];
 
 void main() {
-  group('NavigationBar', () {
-    Widget bar(int? selected, {int? chatCount}) => NavigationBar(
+  group('UnaNavigationBar', () {
+    Widget bar(int? selected, {int? chatCount}) => UnaNavigationBar(
       selectedIndex: selected,
       onDestinationSelected: (_) {},
       destinations: _destinations(chatCount: chatCount),
@@ -101,7 +101,7 @@ void main() {
         'on the way', (tester) async {
       await tester.pumpWidget(_app(bar(0)));
       await tester.pump(_frame);
-      final indicator = _indicator(tester, NavigationBar);
+      final indicator = _indicator(tester, UnaNavigationBar);
       final start = indicator.indicatorRect!;
 
       await tester.pumpWidget(_app(bar(2)));
@@ -132,7 +132,7 @@ void main() {
         'indicator is', (tester) async {
       await tester.pumpWidget(_app(bar(0)));
       await tester.pump(_frame);
-      final indicator = _indicator(tester, NavigationBar);
+      final indicator = _indicator(tester, UnaNavigationBar);
       await tester.pumpWidget(_app(bar(3)));
       for (var i = 0; i < 5; i++) {
         await tester.pump(_frame);
@@ -256,7 +256,7 @@ void main() {
         'once', (tester) async {
       await tester.pumpWidget(_app(bar(0), reduceMotion: true));
       await tester.pump(_frame);
-      final indicator = _indicator(tester, NavigationBar);
+      final indicator = _indicator(tester, UnaNavigationBar);
       final start = indicator.indicatorRect!;
       await tester.pumpWidget(_app(bar(2), reduceMotion: true));
       await tester.pump(_frame);
@@ -268,11 +268,11 @@ void main() {
     });
   });
 
-  group('BottomNavigationBar', () {
-    Widget bar(int? selected) => BottomNavigationBar(
+  group('UnaBottomNavigationBar', () {
+    Widget bar(int? selected) => UnaBottomNavigationBar(
       selectedIndex: selected,
       onDestinationSelected: (_) {},
-      action: NavigationAction(
+      action: UnaNavigationAction(
         icon: const SizedBox.square(dimension: 22),
         label: 'Create',
         onPressed: () {},
@@ -284,7 +284,7 @@ void main() {
         'settles on the new one', (tester) async {
       await tester.pumpWidget(_app(bar(0), formFactor: FormFactor.mobile));
       await tester.pump(_frame);
-      final lens = _indicator(tester, BottomNavigationBar);
+      final lens = _indicator(tester, UnaBottomNavigationBar);
       final start = lens.indicatorRect!;
       final home = tester.getRect(find.bySemanticsLabel('Home'));
       expect(
@@ -329,7 +329,7 @@ void main() {
       await tester.pumpWidget(
         _app(
           StatefulBuilder(
-            builder: (context, setState) => BottomNavigationBar(
+            builder: (context, setState) => UnaBottomNavigationBar(
               selectedIndex: index,
               onDestinationSelected: (i) => setState(() => index = i),
               destinations: _destinations(),
@@ -339,7 +339,7 @@ void main() {
         ),
       );
       await tester.pump(_frame);
-      final lens = _indicator(tester, BottomNavigationBar);
+      final lens = _indicator(tester, UnaBottomNavigationBar);
       final size = lens.indicatorRect!.size;
 
       double pressScale() => tester

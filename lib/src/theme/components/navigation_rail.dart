@@ -4,14 +4,14 @@ import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 
 part 'navigation_rail.g.theme.dart';
 
-/// The look of `NavigationScaffold`'s rail layout
-/// (`NavigationLayout.rail`): the destinations down the start edge of a
+/// The look of `UnaNavigationScaffold`'s rail layout
+/// (`UnaNavigationLayout.rail`): the destinations down the start edge of a
 /// wide screen.
 @themeGen
 @immutable
-class NavigationRailTheme with _$NavigationRailTheme {
+class UnaNavigationRailTheme with _$UnaNavigationRailTheme {
   /// Creates a navigation rail theme.
-  const NavigationRailTheme({
+  const UnaNavigationRailTheme({
     bool canMerge = true,
     this.liquidGlass,
     this.width,
@@ -46,7 +46,7 @@ class NavigationRailTheme with _$NavigationRailTheme {
   bool get canMerge => _canMerge;
 
   /// Whether the navigation rail draws with Liquid Glass, over
-  /// `ThemeData.liquidGlass.mode`; null follows the theme.
+  /// `UnaThemeData.liquidGlass.mode`; null follows the theme.
   final LiquidGlassMode? liquidGlass;
 
   /// The rail's width with its labels under the icons.
@@ -122,9 +122,9 @@ class NavigationRailTheme with _$NavigationRailTheme {
   final Color? actionForegroundColor;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static NavigationRailTheme? lerp(
-    NavigationRailTheme? a,
-    NavigationRailTheme? b,
+  static UnaNavigationRailTheme? lerp(
+    UnaNavigationRailTheme? a,
+    UnaNavigationRailTheme? b,
     double t,
-  ) => _$NavigationRailTheme.lerp(a, b, t);
+  ) => _$UnaNavigationRailTheme.lerp(a, b, t);
 }

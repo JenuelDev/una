@@ -10,21 +10,21 @@ import 'package:una/una.dart';
 import '../../una_harness.dart';
 
 /// [NavigationRail]: the destinations down the start edge, and the three
-/// places a [NavigationScaffold] can put them.
+/// places a [UnaNavigationScaffold] can put them.
 const _frame = Duration(milliseconds: 16);
 
 const _destinations = [
-  NavigationDestination(
+  UnaNavigationDestination(
     icon: PhosphorIcon(PhosphorIconsRegular.house),
     selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
     label: 'Home',
   ),
-  NavigationDestination(
+  UnaNavigationDestination(
     icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
     label: 'Messages',
     badgeCount: 3,
   ),
-  NavigationDestination(
+  UnaNavigationDestination(
     icon: PhosphorIcon(PhosphorIconsRegular.bell),
     label: 'Alerts',
     showInBottomBar: false,
@@ -37,7 +37,7 @@ Widget _rail({
   bool extended = false,
   Widget? leading,
   Widget? trailing,
-  NavigationAction? action,
+  UnaNavigationAction? action,
   double height = 600,
 }) {
   return Align(
@@ -82,7 +82,7 @@ void main() {
               _rail(onSelected: (_) {}, extended: extended),
               formFactor: layout.formFactor,
               textDirection: layout.textDirection,
-              theme: ThemeData(style: style),
+              theme: UnaThemeData(style: style),
             );
             expect(tester.takeException(), isNull);
             await tester.pumpWidget(const SizedBox.shrink());
@@ -99,7 +99,7 @@ void main() {
           _rail(onSelected: (_) {}),
           textDirection: direction,
         );
-        final theme = Theme.of(tester.element(find.byType(NavigationRail)));
+        final theme = UnaTheme.of(tester.element(find.byType(NavigationRail)));
         final rail = tester.getRect(find.byType(NavigationRail));
         expect(rail.width, theme.navigationRailTheme.width! + 1);
         expect(rail.height, 600);
@@ -144,7 +144,7 @@ void main() {
           ),
         ),
       );
-      final theme = Theme.of(tester.element(find.byType(NavigationRail)));
+      final theme = UnaTheme.of(tester.element(find.byType(NavigationRail)));
       final width = theme.navigationRailTheme.width!;
       expect(tester.getSize(find.byType(NavigationRail)).width, width + 31);
       final leading = tester.getRect(find.byKey(const Key('leading')));
@@ -164,7 +164,7 @@ void main() {
             onSelected: (i) => setState(() => index = i),
           ),
         ),
-        theme: ThemeData(
+        theme: UnaThemeData(
           motion: Motion.lively.copyWith(snappy: const MotionSpring()),
         ),
       );
@@ -201,7 +201,7 @@ void main() {
           },
         ),
       );
-      final theme = Theme.of(tester.element(find.byType(NavigationRail)));
+      final theme = UnaTheme.of(tester.element(find.byType(NavigationRail)));
       final style = theme.navigationRailTheme;
       final iconBefore = tester.getCenter(find.byType(PhosphorIcon).first);
       final labelBefore = tester.getRect(find.text('Home'));
@@ -260,7 +260,7 @@ void main() {
       rebuild(() => extended = true);
       await tester.pump();
       await tester.pump(_frame);
-      final theme = Theme.of(tester.element(find.byType(NavigationRail)));
+      final theme = UnaTheme.of(tester.element(find.byType(NavigationRail)));
       expect(
         tester.getSize(find.byType(NavigationRail)).width,
         theme.navigationRailTheme.extendedWidth! + 1,
@@ -276,7 +276,7 @@ void main() {
           onSelected: (_) {},
           leading: const SizedBox.square(key: Key('leading'), dimension: 24),
           trailing: const SizedBox.square(key: Key('trailing'), dimension: 24),
-          action: NavigationAction(
+          action: UnaNavigationAction(
             icon: const PhosphorIcon(PhosphorIconsBold.plus),
             label: 'Compose',
             onPressed: () => composed++,
@@ -384,8 +384,8 @@ void main() {
       await pumpUna(
         tester,
         _rail(onSelected: (_) {}),
-        theme: ThemeData(
-          navigationRailTheme: const NavigationRailTheme(
+        theme: UnaThemeData(
+          navigationRailTheme: const UnaNavigationRailTheme(
             width: 96,
             indicatorColor: colour,
             indicatorWidth: 5,
@@ -409,34 +409,34 @@ void main() {
       // The default style's bars are glass; the rail is beside the page,
       // not over it, and a blur of a flat fill costs a layer per frame for
       // nothing.
-      final theme = ThemeData();
+      final theme = UnaThemeData();
       expect(theme.navigationRailTheme.backgroundColor!.a, lessThan(1));
       await pumpUna(tester, _rail(onSelected: (_) {}), theme: theme);
       expect(filter(), findsNothing);
       await pumpUna(
         tester,
         _rail(onSelected: (_) {}),
-        theme: ThemeData(
-          navigationRailTheme: const NavigationRailTheme(blur: 12),
+        theme: UnaThemeData(
+          navigationRailTheme: const UnaNavigationRailTheme(blur: 12),
         ),
       );
       expect(filter(), findsOneWidget);
     });
   });
 
-  group('NavigationScaffold layouts', () {
+  group('UnaNavigationScaffold layouts', () {
     Widget scaffold({
-      NavigationLayout layout = NavigationLayout.auto,
+      UnaNavigationLayout layout = UnaNavigationLayout.auto,
       int index = 0,
       ValueChanged<int>? onSelected,
     }) {
-      return NavigationScaffold(
+      return UnaNavigationScaffold(
         layout: layout,
         destinations: _destinations,
         selectedIndex: index,
         onDestinationSelected: onSelected,
         leading: const SizedBox.square(key: Key('logo'), dimension: 24),
-        action: NavigationAction(
+        action: UnaNavigationAction(
           icon: const PhosphorIcon(PhosphorIconsBold.plus),
           label: 'Compose',
           onPressed: () {},
@@ -450,14 +450,14 @@ void main() {
     testWidgets('auto is the top bar on a desktop and the bottom bar on a '
         'phone', (tester) async {
       await pumpUna(tester, scaffold());
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.byType(UnaNavigationBar), findsOneWidget);
+      expect(find.byType(UnaBottomNavigationBar), findsNothing);
       expect(find.byType(NavigationRail), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());
 
       await pumpUna(tester, scaffold(), formFactor: FormFactor.mobile);
-      expect(find.byType(NavigationBar), findsNothing);
-      expect(find.byType(BottomNavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsNothing);
+      expect(find.byType(UnaBottomNavigationBar), findsOneWidget);
     });
 
     testWidgets('a layout can be asked for on either form factor', (
@@ -465,17 +465,17 @@ void main() {
     ) async {
       await pumpUna(
         tester,
-        scaffold(layout: NavigationLayout.bottomBar),
+        scaffold(layout: UnaNavigationLayout.bottomBar),
       );
-      expect(find.byType(BottomNavigationBar), findsOneWidget);
+      expect(find.byType(UnaBottomNavigationBar), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
       await pumpUna(
         tester,
-        scaffold(layout: NavigationLayout.topBar),
+        scaffold(layout: UnaNavigationLayout.topBar),
         formFactor: FormFactor.mobile,
         surfaceSize: const Size(900, 700),
       );
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(UnaNavigationBar), findsOneWidget);
     });
 
     testWidgets('the rail sits under the app bar, beside the page, in both '
@@ -484,13 +484,13 @@ void main() {
         final chosen = <int>[];
         await pumpUna(
           tester,
-          scaffold(layout: NavigationLayout.rail, onSelected: chosen.add),
+          scaffold(layout: UnaNavigationLayout.rail, onSelected: chosen.add),
           textDirection: direction,
         );
         expect(find.byType(NavigationRail), findsOneWidget);
-        expect(find.byType(NavigationBar), findsNothing);
-        expect(find.byType(BottomNavigationBar), findsNothing);
-        final bar = tester.getRect(find.byType(AppBar));
+        expect(find.byType(UnaNavigationBar), findsNothing);
+        expect(find.byType(UnaBottomNavigationBar), findsNothing);
+        final bar = tester.getRect(find.byType(UnaAppBar));
         final rail = tester.getRect(find.byType(NavigationRail));
         // The app bar keeps its leading widget and spans the window.
         expect(find.byKey(const Key('logo')), findsOneWidget);
@@ -522,27 +522,27 @@ void main() {
         'follows showInTopBar', (tester) async {
       await pumpUna(
         tester,
-        NavigationScaffold(
-          layout: NavigationLayout.rail,
+        UnaNavigationScaffold(
+          layout: UnaNavigationLayout.rail,
           selectedIndex: 2,
           onDestinationSelected: (_) {},
           destinations: const [
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.house),
               label: 'Home',
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.bell),
               label: 'Alerts',
               showInTopBar: false,
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.gear),
               label: 'Settings',
               showInTopBar: false,
               showInRail: true,
             ),
-            NavigationDestination(
+            UnaNavigationDestination(
               icon: PhosphorIcon(PhosphorIconsRegular.user),
               label: 'Me',
               showInRail: false,
@@ -566,14 +566,14 @@ void main() {
 
     testWidgets('the page keeps its state when the layout changes to or '
         'from the rail', (tester) async {
-      var layout = NavigationLayout.topBar;
+      var layout = UnaNavigationLayout.topBar;
       late StateSetter setLayout;
       await pumpUna(
         tester,
         StatefulBuilder(
           builder: (context, setState) {
             setLayout = setState;
-            return NavigationScaffold(
+            return UnaNavigationScaffold(
               layout: layout,
               destinations: _destinations,
               selectedIndex: 0,
@@ -584,10 +584,10 @@ void main() {
       );
       tester.state<_CounterState>(find.byType(_Counter)).count = 7;
       for (final next in [
-        NavigationLayout.rail,
-        NavigationLayout.bottomBar,
-        NavigationLayout.rail,
-        NavigationLayout.topBar,
+        UnaNavigationLayout.rail,
+        UnaNavigationLayout.bottomBar,
+        UnaNavigationLayout.rail,
+        UnaNavigationLayout.topBar,
       ]) {
         setLayout(() => layout = next);
         await tester.pump();

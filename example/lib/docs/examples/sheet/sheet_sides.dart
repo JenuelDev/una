@@ -7,28 +7,28 @@ import 'package:una/una.dart';
 class SheetSidesExample extends StatelessWidget {
   const SheetSidesExample({super.key});
 
-  void _open(BuildContext context, SheetSide side) {
-    showSheet<void>(
+  void _open(BuildContext context, UnaSheetSide side) {
+    showUnaSheet<void>(
       context: context,
       side: side,
-      builder: (context) => Sheet(
+      builder: (context) => UnaSheet(
         title: const Text('Edit profile'),
         description: const Text(
           "Make changes to your profile here. Save when you're done.",
         ),
         actions: [
-          Button.outline(
+          UnaButton.outline(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Cancel'),
           ),
-          Button(
+          UnaButton(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Save changes'),
           ),
         ],
         child: const Padding(
           padding: EdgeInsets.symmetric(vertical: 12),
-          child: TextField(placeholder: Text('Name')),
+          child: UnaTextField(placeholder: Text('Name')),
         ),
       ),
     );
@@ -40,8 +40,8 @@ class SheetSidesExample extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (final side in SheetSide.values)
-          Button.outline(
+        for (final side in UnaSheetSide.values)
+          UnaButton.outline(
             onPressed: () => _open(context, side),
             child: Text(side.name),
           ),

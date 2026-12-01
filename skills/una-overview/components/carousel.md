@@ -25,10 +25,10 @@ class CarouselPhotosExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Carousel(
+      child: UnaCarousel(
         height: 240,
         loop: true,
         showIndicator: true,
@@ -46,7 +46,7 @@ class CarouselPhotosExample extends StatelessWidget {
 
 ## Cards with the next one showing
 
-`viewportFraction` below 1 lets the neighbours show, the theme's gap apart unless `spacing` says otherwise. A `CarouselController` moves the carousel from outside and notifies on each change of page, so the `PageIndicator` under it follows along and takes taps.
+`viewportFraction` below 1 lets the neighbours show, the theme's gap apart unless `spacing` says otherwise. A `UnaCarouselController` moves the carousel from outside and notifies on each change of page, so the `UnaPageIndicator` under it follows along and takes taps.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -63,7 +63,7 @@ class CarouselCardsExample extends StatefulWidget {
 }
 
 class _CarouselCardsExampleState extends State<CarouselCardsExample> {
-  final controller = CarouselController();
+  final controller = UnaCarouselController();
 
   static const _jobs = [
     ('Staff Product Designer', 'Birchline · Copenhagen'),
@@ -87,18 +87,18 @@ class _CarouselCardsExampleState extends State<CarouselCardsExample> {
         gap: GapSize.md,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Carousel(
+          UnaCarousel(
             controller: controller,
             height: 176,
             viewportFraction: .78,
             semanticLabel: 'Recommended jobs',
             children: [
               for (final (title, company) in _jobs)
-                Card(
+                UnaCard(
                   title: Text(title, maxLines: 1),
                   description: Text(company, maxLines: 1),
-                  footer: Button.outline(
-                    size: ButtonSize.sm,
+                  footer: UnaButton.outline(
+                    size: UnaButtonSize.sm,
                     onPressed: () {},
                     child: const Text('View'),
                   ),
@@ -108,7 +108,7 @@ class _CarouselCardsExampleState extends State<CarouselCardsExample> {
           // The controller reports each change of page.
           ListenableBuilder(
             listenable: controller,
-            builder: (context, _) => PageIndicator(
+            builder: (context, _) => UnaPageIndicator(
               count: _jobs.length,
               index: controller.page,
               onSelected: controller.animateToPage,
@@ -147,7 +147,7 @@ class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
     ('“It feels like it was made by people who listen.”', 'Claire Dubois'),
   ];
 
-  final controller = CarouselController();
+  final controller = UnaCarouselController();
 
   @override
   void dispose() {
@@ -157,12 +157,12 @@ class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final gap = theme.layoutTheme.gap(GapSize.xl);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Card(
-        style: CardTheme(
+      child: UnaCard(
+        style: UnaCardTheme(
           padding: EdgeInsets.zero,
           columnCrossAxisAlignment: CrossAxisAlignment.stretch,
           rowMainAxisSize: MainAxisSize.max,
@@ -170,7 +170,7 @@ class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Carousel(
+            UnaCarousel(
               controller: controller,
               height: 132,
               loop: true,
@@ -200,7 +200,7 @@ class _CarouselAutoplayExampleState extends State<CarouselAutoplayExample> {
             // is for photographs.
             ListenableBuilder(
               listenable: controller,
-              builder: (context, _) => PageIndicator(
+              builder: (context, _) => UnaPageIndicator(
                 count: _quotes.length,
                 index: controller.page,
                 onSelected: controller.animateToPage,

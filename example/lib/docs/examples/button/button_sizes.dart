@@ -11,17 +11,17 @@ class ButtonSizesExample extends StatelessWidget {
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Button.outline(
-          size: ButtonSize.sm,
+        UnaButton.outline(
+          size: UnaButtonSize.sm,
           onPressed: () {},
           child: const Text('Small'),
         ),
-        Button.outline(
+        UnaButton.outline(
           onPressed: () {},
           child: const Text('Regular'),
         ),
-        Button.outline(
-          size: ButtonSize.lg,
+        UnaButton.outline(
+          size: UnaButtonSize.lg,
           onPressed: () {},
           child: const Text('Large'),
         ),

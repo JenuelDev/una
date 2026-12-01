@@ -10,10 +10,10 @@ class SpinnerBasicExample extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 24,
       children: [
-        Spinner(),
-        Spinner(size: 24),
-        Spinner(size: 32),
-        Spinner(size: 48),
+        UnaSpinner(),
+        UnaSpinner(size: 24),
+        UnaSpinner(size: 32),
+        UnaSpinner(size: 48),
       ],
     );
   }

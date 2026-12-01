@@ -11,14 +11,14 @@ class TextFieldTouchSelectionExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
-      child: TextField(
+      child: UnaTextField(
         initialValue: 'Long-press a word to select it',
         // The handles at the ends of a selection.
         selectionControls: unaTextSelectionControls,
         // The horizontal toolbar over it, in place of the desktop menu.
         useBrowserContextMenu: false,
         contextMenuBuilder: (context, editableTextState) {
-          return TextSelectionToolbar.editableText(
+          return UnaTextSelectionToolbar.editableText(
             editableTextState: editableTextState,
           );
         },
@@ -26,7 +26,7 @@ class TextFieldTouchSelectionExample extends StatelessWidget {
         magnifierConfiguration: TextMagnifierConfiguration(
           shouldDisplayHandlesInMagnifier: false,
           magnifierBuilder: (context, controller, magnifierInfo) {
-            return TextMagnifier(magnifierInfo: magnifierInfo);
+            return UnaTextMagnifier(magnifierInfo: magnifierInfo);
           },
         ),
       ),

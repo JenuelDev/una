@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/una.dart';
 
-/// `showMenu` puts a `ContextMenu` in a route of its own, for a menu with
+/// `showUnaMenu` puts a `UnaContextMenu` in a route of its own, for a menu with
 /// no widget to hang on. These hold what the route adds: where the menu
 /// lands, what the future completes with, and that closing it — by a row,
 /// a tap outside, Escape, or a pop from elsewhere — takes exactly one
@@ -44,9 +44,9 @@ void main() {
   );
 
   const items = <Widget>[
-    MenuItem(value: 'copy', child: Text('Copy')),
-    MenuItem(value: 'paste', child: Text('Paste')),
-    MenuItem(child: Text('Nothing')),
+    UnaMenuItem(value: 'copy', child: Text('Copy')),
+    UnaMenuItem(value: 'paste', child: Text('Paste')),
+    UnaMenuItem(child: Text('Nothing')),
   ];
 
   group('placement', () {
@@ -54,7 +54,7 @@ void main() {
       tester,
     ) async {
       final context = await pumpPage(tester);
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(200, 150),
         items: items,
@@ -71,7 +71,7 @@ void main() {
         tester,
         textDirection: TextDirection.rtl,
       );
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(500, 150),
         items: items,
@@ -85,7 +85,7 @@ void main() {
       tester,
     ) async {
       final context = await pumpPage(tester);
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(790, 590),
         items: items,
@@ -100,7 +100,7 @@ void main() {
     ) async {
       final context = await pumpPage(tester);
       const anchor = Rect.fromLTWH(100, 80, 60, 30);
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         anchorRect: anchor,
         items: items,
@@ -116,7 +116,7 @@ void main() {
     ) async {
       final context = await pumpPage(tester);
       const anchor = Rect.fromLTWH(100, 560, 60, 30);
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         anchorRect: anchor,
         items: items,
@@ -145,7 +145,7 @@ void main() {
           ),
         ),
       );
-      showMenu<String>(
+      showUnaMenu<String>(
         context: inner,
         position: const Offset(300, 200),
         items: items,
@@ -162,7 +162,7 @@ void main() {
       final context = await pumpPage(tester);
       String? result = 'unset';
       var done = false;
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: items,
@@ -183,11 +183,11 @@ void main() {
       final context = await pumpPage(tester);
       Object? result = 'unset';
       var pressed = 0;
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: [
-          MenuItem(
+          UnaMenuItem(
             onPressed: () => pressed++,
             child: const Text('Run'),
           ),
@@ -203,7 +203,7 @@ void main() {
     testWidgets('a value of another type completes with null', (tester) async {
       final context = await pumpPage(tester);
       Object? result = 'unset';
-      showMenu<int>(
+      showUnaMenu<int>(
         context: context,
         position: const Offset(100, 100),
         items: items,
@@ -217,12 +217,12 @@ void main() {
     testWidgets('a row in a submenu hands its value back too', (tester) async {
       final context = await pumpPage(tester);
       Object? result = 'unset';
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: const [
-          MenuItem(
-            items: [MenuItem(value: 'pdf', child: Text('PDF'))],
+          UnaMenuItem(
+            items: [UnaMenuItem(value: 'pdf', child: Text('PDF'))],
             child: Text('Export'),
           ),
         ],
@@ -243,12 +243,12 @@ void main() {
     ) async {
       final context = await pumpPage(tester);
       Object? result = 'unset';
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: [
           Builder(
-            builder: (context) => MenuItem(
+            builder: (context) => UnaMenuItem(
               onPressed: () => Navigator.of(context).pop('own'),
               child: const Text('Pop'),
             ),
@@ -269,7 +269,7 @@ void main() {
   ) async {
     final context = await pumpPage(tester);
     Object? result = 'unset';
-    showMenu<String>(
+    showUnaMenu<String>(
       context: context,
       position: const Offset(100, 100),
       items: const [],
@@ -287,14 +287,14 @@ void main() {
         tester,
         child: Align(
           alignment: Alignment.bottomRight,
-          child: Button(
+          child: UnaButton(
             onPressed: () => pressed++,
             child: const Text('Under'),
           ),
         ),
       );
       Object? result = 'unset';
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: items,
@@ -314,13 +314,13 @@ void main() {
 
     testWidgets('Escape closes the menu and nothing under it', (tester) async {
       final context = await pumpPage(tester);
-      showDialog<void>(
+      showUnaDialog<void>(
         context: context,
-        builder: (context) => Dialog(
+        builder: (context) => UnaDialog(
           title: const Text('Dialog'),
           child: Builder(
-            builder: (context) => Button(
-              onPressed: () => showMenu<String>(
+            builder: (context) => UnaButton(
+              onPressed: () => showUnaMenu<String>(
                 context: context,
                 position: const Offset(300, 300),
                 items: items,
@@ -347,12 +347,12 @@ void main() {
 
     testWidgets('Escape in a submenu closes the submenu first', (tester) async {
       final context = await pumpPage(tester);
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: const [
-          MenuItem(
-            items: [MenuItem(value: 'pdf', child: Text('PDF'))],
+          UnaMenuItem(
+            items: [UnaMenuItem(value: 'pdf', child: Text('PDF'))],
             child: Text('Export'),
           ),
         ],
@@ -386,7 +386,7 @@ void main() {
     ) async {
       final context = await pumpPage(tester);
       var done = false;
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: items,
@@ -406,16 +406,16 @@ void main() {
         'menu away', (tester) async {
       final context = await pumpPage(tester);
       Object? result = 'unset';
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: [
           Builder(
-            builder: (context) => MenuItem(
+            builder: (context) => UnaMenuItem(
               value: 'opened',
-              onPressed: () => showDialog<void>(
+              onPressed: () => showUnaDialog<void>(
                 context: context,
-                builder: (context) => const Dialog(title: Text('Rename')),
+                builder: (context) => const UnaDialog(title: Text('Rename')),
               ),
               child: const Text('Rename…'),
             ),
@@ -442,7 +442,7 @@ void main() {
         tester,
         child: Align(
           alignment: Alignment.bottomLeft,
-          child: Button(
+          child: UnaButton(
             focusNode: node,
             onPressed: () {},
             child: const Text('Opener'),
@@ -452,7 +452,7 @@ void main() {
       node.requestFocus();
       await tester.pump();
       Object? result = 'unset';
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: items,
@@ -476,7 +476,7 @@ void main() {
     ) async {
       final handle = tester.ensureSemantics();
       final context = await pumpPage(tester);
-      showMenu<String>(
+      showUnaMenu<String>(
         context: context,
         position: const Offset(100, 100),
         items: items,
@@ -503,13 +503,13 @@ void main() {
     tester,
   ) async {
     late BuildContext themed;
-    final local = ThemeData(
+    final local = UnaThemeData(
       colorScheme: const GraphiteColorScheme.dark(),
       style: StyleTokens.crisp,
     );
     await pumpPage(
       tester,
-      child: ThemeScope(
+      child: UnaThemeScope(
         data: local,
         child: Builder(
           builder: (context) {
@@ -519,13 +519,13 @@ void main() {
         ),
       ),
     );
-    showMenu<String>(
+    showUnaMenu<String>(
       context: themed,
       position: const Offset(100, 100),
       items: items,
     ).ignore();
     await settle(tester);
-    expect(Theme.of(tester.element(find.text('Copy'))), local);
+    expect(UnaTheme.of(tester.element(find.text('Copy'))), local);
   });
 
   testWidgets('with motion switched off it is there and gone at once', (
@@ -537,7 +537,7 @@ void main() {
     late BuildContext context;
     await tester.pumpWidget(
       UnaApp(
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
         home: Builder(
           builder: (c) {
             context = c;
@@ -547,7 +547,7 @@ void main() {
       ),
     );
     Object? result = 'unset';
-    showMenu<String>(
+    showUnaMenu<String>(
       context: context,
       position: const Offset(100, 100),
       items: items,

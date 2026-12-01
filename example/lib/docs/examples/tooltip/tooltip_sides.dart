@@ -52,7 +52,7 @@ class _SideTooltip extends StatelessWidget {
       ),
     };
 
-    return Tooltip(
+    return UnaTooltip(
       anchor: anchor,
       // The arrow points back at the trigger, opposite the placement side.
       arrowDirection: switch (direction) {
@@ -62,7 +62,7 @@ class _SideTooltip extends StatelessWidget {
         AxisDirection.right => AxisDirection.left,
       },
       builder: (context) => const Text('Add to library'),
-      child: Button.outline(onPressed: () {}, child: Text(label)),
+      child: UnaButton.outline(onPressed: () {}, child: Text(label)),
     );
   }
 }

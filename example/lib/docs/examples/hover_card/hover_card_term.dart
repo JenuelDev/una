@@ -10,7 +10,7 @@ class HoverCardTermExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final textTheme = theme.textTheme;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
@@ -22,7 +22,7 @@ class HoverCardTermExample extends StatelessWidget {
             WidgetSpan(
               alignment: PlaceholderAlignment.baseline,
               baseline: TextBaseline.alphabetic,
-              child: HoverCard(
+              child: UnaHoverCard(
                 showArrow: true,
                 openDelay: const Duration(milliseconds: 400),
                 closeDelay: const Duration(milliseconds: 150),

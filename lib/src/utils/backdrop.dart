@@ -6,8 +6,8 @@ import 'package:flutter/widgets.dart';
 /// Blurs and saturates whatever is painted behind [child], clipped to
 /// [borderRadius].
 ///
-/// This is the filter half of a frosted-glass surface: `Glass`, `AppBar`,
-/// `BottomNavigationBar` and translucent `Card`s put their tint on top of
+/// This is the filter half of a frosted-glass surface: `UnaGlass`, `UnaAppBar`,
+/// `UnaBottomNavigationBar` and translucent `UnaCard`s put their tint on top of
 /// one. With no [blur] and a [saturation] of 1 it builds nothing and returns
 /// [child] as is, so an opaque style pays for no backdrop layer.
 ///
@@ -288,8 +288,8 @@ class _UnclaimedOpacity extends Animation<double> {
 /// whatever is behind it after [filter], clipped to its shape, with its
 /// [shadow] outside the clip.
 ///
-/// It is what `Popover`, menus, `Tooltip` and `Dialog` paint glass with.
-/// Unlike a bare [Backdrop] it takes part in entrance animations: under a
+/// It is what `UnaPopover`, menus, `UnaTooltip` and `UnaDialog` paint glass
+/// with. Unlike a bare [Backdrop] it takes part in entrance animations: under a
 /// [BackdropFadeHost] it claims the fade (see [BackdropFade]), so the glass
 /// stays glass while it fades in and out. Without a [filter] it adds nothing
 /// but the optional shadow.

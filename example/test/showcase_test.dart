@@ -111,7 +111,7 @@ void main() {
         find
             .ancestor(
               of: find.textContaining(text, skipOffstage: false),
-              matching: find.byType(Card, skipOffstage: false),
+              matching: find.byType(UnaCard, skipOffstage: false),
             )
             .first,
       );
@@ -150,7 +150,7 @@ void main() {
         await tester.drag(scrollable, const Offset(0, -600));
         await settle(tester);
       }
-      themeModeProvider.of(appContext(tester)).value = ThemeMode.dark;
+      themeModeProvider.of(appContext(tester)).value = UnaThemeMode.dark;
       await settle(tester);
       expect(find.text('Quick actions'), findsOneWidget);
       expect(tester.takeException(), isNull);

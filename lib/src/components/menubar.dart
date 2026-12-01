@@ -18,10 +18,10 @@ import 'package:una/src/utils/provider.dart';
 import 'package:una/src/utils/provider_index.dart';
 import 'package:una/src/utils/shadow.dart';
 
-/// {@template MenubarController}
+/// {@template UnaMenubarController}
 /// The controller for managing the selected item of the menubar
 /// {@endtemplate}
-class MenubarController extends ChangeNotifier {
+class UnaMenubarController extends ChangeNotifier {
   int? _selectedIndex;
 
   /// Returns the selected index of the menubar
@@ -36,10 +36,10 @@ class MenubarController extends ChangeNotifier {
 }
 
 /// A menubar that contains a list of items, typically a list of
-/// [MenubarItem].
-class Menubar extends StatefulWidget {
+/// [UnaMenubarItem].
+class UnaMenubar extends StatefulWidget {
   /// Creates the menubar with the given [items].
-  const Menubar({
+  const UnaMenubar({
     super.key,
     required this.items,
     this.borderRadius,
@@ -51,45 +51,45 @@ class Menubar extends StatefulWidget {
     this.stripShadows,
   });
 
-  /// {@template Menubar.stripShadows}
+  /// {@template UnaMenubar.stripShadows}
   /// The shadow of the menubar strip itself. Defaults to the style's control
   /// shadow (`shadow-xs` in the styles that shadow their controls); pass an
   /// empty list for a flat strip.
   ///
-  /// `MenubarTheme.shadows` is the shadow of the menus that open from it.
+  /// `UnaMenubarTheme.shadows` is the shadow of the menus that open from it.
   /// {@endtemplate}
   final List<BoxShadow>? stripShadows;
 
-  /// {@template Menubar.items}
+  /// {@template UnaMenubar.items}
   /// The items of the menubar
   /// {@endtemplate}
   final Iterable<Widget> items;
 
-  /// {@template Menubar.borderRadius}
+  /// {@template UnaMenubar.borderRadius}
   /// The radius of the menubar, default to `theme.radius`
   /// {@endtemplate}
   final BorderRadiusGeometry? borderRadius;
 
-  /// {@macro MenubarController}
-  final MenubarController? controller;
+  /// {@macro UnaMenubarController}
+  final UnaMenubarController? controller;
 
-  /// {@template Menubar.padding}
+  /// {@template UnaMenubar.padding}
   /// The padding of the menubar, default to `EdgeInsets.all(4)`
   /// {@endtemplate}
   final EdgeInsetsGeometry? padding;
 
-  /// {@template Menubar.backgroundColor}
+  /// {@template UnaMenubar.backgroundColor}
   /// The background color of the menubar, default to `null`
   /// {@endtemplate}
   final Color? backgroundColor;
 
-  /// {@template Menubar.border}
+  /// {@template UnaMenubar.border}
   /// The border of the menubar, default to
   /// `UnaBorder.all(color: theme.colorScheme.border, width: 1)`
   /// {@endtemplate}
   final UnaBorder? border;
 
-  /// {@template Menubar.selectOnHover}
+  /// {@template UnaMenubar.selectOnHover}
   /// Whether hovering a trigger moves the selection *while a menu is already
   /// open*, defaults to `true`.
   ///
@@ -100,10 +100,10 @@ class Menubar extends StatefulWidget {
   final bool? selectOnHover;
 
   @override
-  State<Menubar> createState() => _MenubarState();
+  State<UnaMenubar> createState() => _MenubarState();
 }
 
-class _MenubarState extends State<Menubar> {
+class _MenubarState extends State<UnaMenubar> {
   int? focusedIndex;
 
   /// The pointer that last went down on one of this menubar's triggers.
@@ -114,14 +114,14 @@ class _MenubarState extends State<Menubar> {
   /// the next instead of through "none" — which is what lets the second
   /// menu take over from the first rather than open afresh.
   int? _triggerPointer;
-  MenubarController? _controller;
-  MenubarController get controller => widget.controller ?? _controller!;
+  UnaMenubarController? _controller;
+  UnaMenubarController get controller => widget.controller ?? _controller!;
 
   @override
   void initState() {
     super.initState();
     if (widget.controller == null) {
-      _controller = MenubarController();
+      _controller = UnaMenubarController();
     }
   }
 
@@ -133,7 +133,7 @@ class _MenubarState extends State<Menubar> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveRadius =
         widget.borderRadius ?? theme.menubarTheme.borderRadius ?? theme.radius;
     final effectivePadding =
@@ -162,7 +162,7 @@ class _MenubarState extends State<Menubar> {
           border: effectiveBorder.toBorder(),
           borderRadius: effectiveRadius,
           // The strip's `shadow-xs`; only styles that shadow their controls
-          // keep it. `MenubarTheme.shadows` belongs to the item popovers.
+          // keep it. `UnaMenubarTheme.shadows` belongs to the item popovers.
           shadows:
               widget.stripShadows ??
               theme.menubarTheme.stripShadows ??
@@ -192,23 +192,23 @@ class _MenubarState extends State<Menubar> {
   }
 }
 
-/// {@template MenubarItem}
-/// One menu of a [Menubar]: a trigger in the strip and the menu that opens
+/// {@template UnaMenubarItem}
+/// One menu of a [UnaMenubar]: a trigger in the strip and the menu that opens
 /// under it.
 ///
-/// The [items] are a menu's rows — [MenuItem], [MenuCheckboxItem],
-/// [MenuRadioGroup], [MenuLabel], [MenuDivider], submenus. How the trigger
-/// and its menu look is the theme's (`MenubarTheme`); re-theme the subtree
-/// for a menubar that looks different.
+/// The [items] are a menu's rows — [UnaMenuItem], [UnaMenuCheckboxItem],
+/// [UnaMenuRadioGroup], [UnaMenuLabel], [UnaMenuDivider], submenus. How the
+/// trigger and its menu look is the theme's (`UnaMenubarTheme`); re-theme the
+/// subtree for a menubar that looks different.
 ///
 /// ```dart
-/// Menubar(
+/// UnaMenubar(
 ///   items: [
-///     MenubarItem(
+///     UnaMenubarItem(
 ///       items: [
-///         MenuItem(child: const Text('New tab'), onPressed: () {}),
-///         const MenuDivider(),
-///         MenuItem(child: const Text('Print…'), onPressed: () {}),
+///         UnaMenuItem(child: const Text('New tab'), onPressed: () {}),
+///         const UnaMenuDivider(),
+///         UnaMenuItem(child: const Text('Print…'), onPressed: () {}),
 ///       ],
 ///       child: const Text('File'),
 ///     ),
@@ -216,9 +216,9 @@ class _MenubarState extends State<Menubar> {
 /// )
 /// ```
 /// {@endtemplate}
-class MenubarItem extends StatefulWidget {
-  /// {@macro MenubarItem}
-  const MenubarItem({
+class UnaMenubarItem extends StatefulWidget {
+  /// {@macro UnaMenubarItem}
+  const UnaMenubarItem({
     super.key,
     required this.child,
     required this.items,
@@ -231,31 +231,31 @@ class MenubarItem extends StatefulWidget {
   /// The trigger's label.
   final Widget child;
 
-  /// {@macro ContextMenu.items}
+  /// {@macro UnaContextMenu.items}
   final List<Widget> items;
 
-  /// {@macro Button.leading}
+  /// {@macro UnaButton.leading}
   final Widget? leading;
 
-  /// {@macro Button.trailing}
+  /// {@macro UnaButton.trailing}
   final Widget? trailing;
 
   /// Whether the trigger can be pressed and focused. Defaults to true.
   final bool enabled;
 
-  /// {@macro Button.focusNode}
+  /// {@macro UnaButton.focusNode}
   final FocusNode? focusNode;
 
   @override
-  State<MenubarItem> createState() => _MenubarItemState();
+  State<UnaMenubarItem> createState() => _MenubarItemState();
 }
 
-class _MenubarItemState extends State<MenubarItem> {
-  final PopoverController popoverController = PopoverController();
+class _MenubarItemState extends State<UnaMenubarItem> {
+  final UnaPopoverController popoverController = UnaPopoverController();
 
-  MenubarController? _menubarController;
+  UnaMenubarController? _menubarController;
 
-  MenubarController get menubarController => _menubarController!;
+  UnaMenubarController get menubarController => _menubarController!;
 
   late int index;
 
@@ -304,7 +304,7 @@ class _MenubarItemState extends State<MenubarItem> {
     for (var i = 1; i < count; i++) {
       final next = (index + step * i) % count;
       final item = items[next];
-      if (item is MenubarItem && !item.enabled) continue;
+      if (item is UnaMenubarItem && !item.enabled) continue;
       menubarController.selectedIndex = next;
       return;
     }
@@ -341,7 +341,7 @@ class _MenubarItemState extends State<MenubarItem> {
 
     // Detach from the previous controller before adopting the new one. The
     // old code reassigned the field first and then removed the listener from
-    // the *new* controller, so swapping Menubar.controller left the
+    // the *new* controller, so swapping UnaMenubar.controller left the
     // listener attached to the old one forever — and it would later call
     // setOpen on a disposed popover controller.
     if (!identical(newController, _menubarController)) {
@@ -363,7 +363,7 @@ class _MenubarItemState extends State<MenubarItem> {
   @override
   Widget build(BuildContext context) {
     final inherited = context.watch<_MenubarState>();
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final menubarTheme = theme.menubarTheme;
     final effectiveAnchor =
         menubarTheme.anchor ??
@@ -374,14 +374,15 @@ class _MenubarItemState extends State<MenubarItem> {
         );
 
     final effectiveHeight = menubarTheme.buttonHeight ?? 32;
-    final effectiveVariant = menubarTheme.buttonVariant ?? ButtonVariant.ghost;
+    final effectiveVariant =
+        menubarTheme.buttonVariant ?? UnaButtonVariant.ghost;
     final effectiveSelectedBackgroundColor =
         menubarTheme.buttonSelectedBackgroundColor ?? theme.colorScheme.accent;
     final effectiveButtonDecoration = const UnaDecoration(
       disableSecondaryBorder: true,
     ).merge(menubarTheme.buttonDecoration);
     // The shape of the trigger, for the fill that marks the open menu.
-    final variantDecoration = Button.variantTheme(
+    final variantDecoration = UnaButton.variantTheme(
       theme,
       effectiveVariant,
     ).decoration;
@@ -392,7 +393,7 @@ class _MenubarItemState extends State<MenubarItem> {
       listenable: menubarController,
       builder: (context, child) {
         final selected = menubarController.selectedIndex == index;
-        return ContextMenu.internal(
+        return UnaContextMenu.internal(
           anchor: effectiveAnchor,
           controller: popoverController,
           items: widget.items,
@@ -431,9 +432,9 @@ class _MenubarItemState extends State<MenubarItem> {
                 skipTraversal: true,
                 includeSemantics: false,
                 onKeyEvent: _onTriggerKey,
-                child: Button(
+                child: UnaButton(
                   variant: effectiveVariant,
-                  style: ButtonTheme(
+                  style: UnaButtonTheme(
                     pressScale: 1,
                     height: effectiveHeight,
                     backgroundColor: menubarTheme.buttonBackgroundColor,

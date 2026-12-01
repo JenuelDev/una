@@ -36,14 +36,14 @@ class _ProgressRingBasicExampleState extends State<ProgressRingBasicExample> {
             gap: GapSize.xl,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              ProgressRing(value: value, semanticLabel: 'Upload'),
-              ProgressRing(
+              UnaProgressRing(value: value, semanticLabel: 'Upload'),
+              UnaProgressRing(
                 value: value,
                 size: 72,
                 semanticLabel: 'Upload',
                 child: Text('$percent%'),
               ),
-              ProgressRing(
+              UnaProgressRing(
                 value: value,
                 size: 72,
                 semanticLabel: 'Upload',
@@ -55,7 +55,7 @@ class _ProgressRingBasicExampleState extends State<ProgressRingBasicExample> {
               ),
             ],
           ),
-          Slider(
+          UnaSlider(
             value: value,
             semanticLabel: 'Progress',
             onChanged: (next) => setState(() => value = next),
@@ -69,7 +69,7 @@ class _ProgressRingBasicExampleState extends State<ProgressRingBasicExample> {
 
 ## Gauges and unknown length
 
-A `sweepAngle` of less than a full turn opens the ring at the bottom. With `value: null` the ring spins. The arc turns while it grows and shrinks, as Material's indeterminate indicator does, and under reduced motion it holds still and breathes. `Spinner` is the small inline indicator for a button or a line of text, this same ring by default.
+A `sweepAngle` of less than a full turn opens the ring at the bottom. With `value: null` the ring spins. The arc turns while it grows and shrinks, as Material's indeterminate indicator does, and under reduced motion it holds still and breathes. `UnaSpinner` is the small inline indicator for a button or a line of text, this same ring by default.
 
 ```dart
 import 'dart:math' as math;
@@ -84,12 +84,12 @@ class ProgressRingGaugeExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaRow(
       gap: GapSize.xl,
       mainAxisSize: MainAxisSize.min,
       children: [
-        ProgressRing(
+        UnaProgressRing(
           value: .72,
           size: 104,
           strokeWidth: 8,
@@ -108,7 +108,7 @@ class ProgressRingGaugeExample extends StatelessWidget {
             ],
           ),
         ),
-        ProgressRing(
+        UnaProgressRing(
           value: .9,
           size: 104,
           strokeWidth: 8,
@@ -118,7 +118,7 @@ class ProgressRingGaugeExample extends StatelessWidget {
           semanticValue: '45 of 50 GB',
           child: const Text('45 GB'),
         ),
-        const ProgressRing(value: null, size: 56, semanticLabel: 'Syncing'),
+        const UnaProgressRing(value: null, size: 56, semanticLabel: 'Syncing'),
       ],
     );
   }

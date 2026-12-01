@@ -153,11 +153,11 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('the selection checkboxes of a DataTable are named', (
+  testWidgets('the selection checkboxes of a UnaDataTable are named', (
     tester,
   ) async {
     final handle = tester.ensureSemantics();
-    final controller = DataTableController<_User>(
+    final controller = UnaDataTableController<_User>(
       rows: const [_User('1', 'Ann'), _User('2', 'Bob')],
     );
     addTearDown(controller.dispose);
@@ -165,13 +165,13 @@ void main() {
       tester,
       SizedBox(
         height: 400,
-        child: DataTable<_User>(
+        child: UnaDataTable<_User>(
           controller: controller,
           height: 300,
           keyOf: (user) => user.id,
           selectable: true,
           columns: [
-            DataTableColumn(
+            UnaDataTableColumn(
               id: 'name',
               header: 'Name',
               cellBuilder: (context, user) => Text(user.name),

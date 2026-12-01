@@ -9,20 +9,20 @@ class HoverCardBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final textTheme = theme.textTheme;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text('Reviewed by ', style: textTheme.p),
-        HoverCard(
+        UnaHoverCard(
           builder: (context) => SizedBox(
             width: 260,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 12,
               children: [
-                const Avatar(null, fallback: Text('ML')),
+                const UnaAvatar(null, fallback: Text('ML')),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

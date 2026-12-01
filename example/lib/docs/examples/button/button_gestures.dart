@@ -15,7 +15,7 @@ class _ButtonGesturesExampleState extends State<ButtonGesturesExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 12,
@@ -25,7 +25,7 @@ class _ButtonGesturesExampleState extends State<ButtonGesturesExample> {
         UnaGestureDetector(
           onDoubleTap: () => _say('Double tap'),
           onSecondaryTapDown: (_) => _say('Secondary tap'),
-          child: Button.outline(
+          child: UnaButton.outline(
             onPressed: () => _say('Pressed'),
             onLongPress: () => _say('Long press'),
             leading: const PhosphorIcon(PhosphorIconsRegular.image),

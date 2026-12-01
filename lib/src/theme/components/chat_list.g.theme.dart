@@ -9,10 +9,14 @@ part of 'chat_list.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ChatListTheme {
+mixin _$UnaChatListTheme {
   bool get canMerge => true;
 
-  static ChatListTheme? lerp(ChatListTheme? a, ChatListTheme? b, double t) {
+  static UnaChatListTheme? lerp(
+    UnaChatListTheme? a,
+    UnaChatListTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$ChatListTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ChatListTheme(
+    return UnaChatListTheme(
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       spacing: lerpDouble$(a.spacing, b.spacing, t),
       groupSpacing: lerpDouble$(a.groupSpacing, b.groupSpacing, t),
@@ -44,7 +48,7 @@ mixin _$ChatListTheme {
     );
   }
 
-  ChatListTheme copyWith({
+  UnaChatListTheme copyWith({
     EdgeInsetsGeometry? padding,
     double? spacing,
     double? groupSpacing,
@@ -57,9 +61,9 @@ mixin _$ChatListTheme {
     int? maxStaggerSteps,
     double? jumpToLatestMargin,
   }) {
-    final _this = (this as ChatListTheme);
+    final _this = (this as UnaChatListTheme);
 
-    return ChatListTheme(
+    return UnaChatListTheme(
       padding: padding ?? _this.padding,
       spacing: spacing ?? _this.spacing,
       groupSpacing: groupSpacing ?? _this.groupSpacing,
@@ -74,8 +78,8 @@ mixin _$ChatListTheme {
     );
   }
 
-  ChatListTheme merge(ChatListTheme? other) {
-    final _this = (this as ChatListTheme);
+  UnaChatListTheme merge(UnaChatListTheme? other) {
+    final _this = (this as UnaChatListTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -110,8 +114,8 @@ mixin _$ChatListTheme {
       return false;
     }
 
-    final _this = (this as ChatListTheme);
-    final _other = (other as ChatListTheme);
+    final _this = (this as UnaChatListTheme);
+    final _other = (other as UnaChatListTheme);
 
     return _other.padding == _this.padding &&
         _other.spacing == _this.spacing &&
@@ -128,7 +132,7 @@ mixin _$ChatListTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ChatListTheme);
+    final _this = (this as UnaChatListTheme);
 
     return Object.hash(
       runtimeType,

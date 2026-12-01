@@ -7,7 +7,7 @@ import 'package:una/una.dart';
 void main() {
   Future<void> pumpMenu(
     WidgetTester tester, {
-    required PopoverController controller,
+    required UnaPopoverController controller,
     List<Widget> items = const [],
     List<Widget> Function(BuildContext)? itemsBuilder,
     Size size = const Size(800, 600),
@@ -19,7 +19,7 @@ void main() {
       UnaApp(
         home: Align(
           alignment: Alignment.topLeft,
-          child: ContextMenu(
+          child: UnaContextMenu(
             controller: controller,
             items: items,
             itemsBuilder: itemsBuilder,
@@ -41,12 +41,12 @@ void main() {
 
   group('showAt', () {
     testWidgets('opens with its corner at the point', (tester) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await pumpMenu(
         tester,
         controller: controller,
-        items: const [MenuItem(child: Text('Copy'))],
+        items: const [UnaMenuItem(child: Text('Copy'))],
       );
 
       controller.openAt(const Offset(200, 150));
@@ -59,12 +59,12 @@ void main() {
     testWidgets('mirrors to stay on screen near the far corner', (
       tester,
     ) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await pumpMenu(
         tester,
         controller: controller,
-        items: const [MenuItem(child: Text('Copy'))],
+        items: const [UnaMenuItem(child: Text('Copy'))],
       );
 
       controller.openAt(const Offset(795, 595));
@@ -81,14 +81,14 @@ void main() {
   testWidgets('a long menu is capped to the screen and scrolls', (
     tester,
   ) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     await pumpMenu(
       tester,
       controller: controller,
       size: const Size(400, 300),
       items: [
-        for (var i = 0; i < 40; i++) MenuItem(child: Text('Item $i')),
+        for (var i = 0; i < 40; i++) UnaMenuItem(child: Text('Item $i')),
       ],
     );
     controller.openAt(const Offset(10, 10));
@@ -108,7 +108,7 @@ void main() {
   testWidgets('itemsBuilder runs only while the menu is open', (
     tester,
   ) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     var builds = 0;
     await pumpMenu(
@@ -116,7 +116,7 @@ void main() {
       controller: controller,
       itemsBuilder: (_) {
         builds++;
-        return const [MenuItem(child: Text('Lazy'))];
+        return const [UnaMenuItem(child: Text('Lazy'))];
       },
     );
     expect(builds, 0);
@@ -128,21 +128,21 @@ void main() {
   });
 
   group('keyboard', () {
-    Future<PopoverController> openMenu(WidgetTester tester) async {
-      final controller = PopoverController();
+    Future<UnaPopoverController> openMenu(WidgetTester tester) async {
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await pumpMenu(
         tester,
         controller: controller,
         items: const [
           // A leading icon renders a glyph as text; type-ahead must skip it.
-          MenuItem(
+          UnaMenuItem(
             leading: Icon(IconData(0x41)),
             child: Text('Back'),
           ),
-          MenuItem(child: Text('Copy')),
-          MenuItem(child: Text('Cut')),
-          MenuItem(child: Text('Paste')),
+          UnaMenuItem(child: Text('Copy')),
+          UnaMenuItem(child: Text('Cut')),
+          UnaMenuItem(child: Text('Paste')),
         ],
       );
       controller.open();
@@ -220,14 +220,14 @@ void main() {
   testWidgets('a submenu near the right edge opens on the left', (
     tester,
   ) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     await pumpMenu(
       tester,
       controller: controller,
       items: const [
-        MenuItem(
-          items: [MenuItem(child: Text('Nested'))],
+        UnaMenuItem(
+          items: [UnaMenuItem(child: Text('Nested'))],
           child: Text('More'),
         ),
       ],
@@ -258,25 +258,25 @@ void main() {
     expect(submenu.right, lessThanOrEqualTo(parent.left + 9));
   });
 
-  testWidgets('ContextMenuTheme.subMenuPadding pads a submenu, and only a '
+  testWidgets('UnaContextMenuTheme.subMenuPadding pads a submenu, and only a '
       'submenu', (tester) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       UnaApp(
-        theme: ThemeData(
-          contextMenuTheme: const ContextMenuTheme(
+        theme: UnaThemeData(
+          contextMenuTheme: const UnaContextMenuTheme(
             padding: EdgeInsets.symmetric(vertical: 4),
             subMenuPadding: EdgeInsets.symmetric(vertical: 20),
           ),
         ),
         home: Align(
           alignment: Alignment.topLeft,
-          child: ContextMenu(
+          child: UnaContextMenu(
             controller: controller,
             items: const [
-              MenuItem(
-                items: [MenuItem(child: Text('Nested'))],
+              UnaMenuItem(
+                items: [UnaMenuItem(child: Text('Nested'))],
                 child: Text('More'),
               ),
             ],
@@ -313,26 +313,26 @@ void main() {
 
   group('moving to another row', () {
     Future<TestGesture> openFirst(WidgetTester tester) async {
-      final controller = PopoverController();
+      final controller = UnaPopoverController();
       addTearDown(controller.dispose);
       await pumpMenu(
         tester,
         controller: controller,
         items: const [
-          MenuItem(
+          UnaMenuItem(
             items: [
-              MenuItem(
-                items: [MenuItem(child: Text('Deep'))],
+              UnaMenuItem(
+                items: [UnaMenuItem(child: Text('Deep'))],
                 child: Text('Nested'),
               ),
             ],
             child: Text('First'),
           ),
-          MenuItem(
-            items: [MenuItem(child: Text('Second nested'))],
+          UnaMenuItem(
+            items: [UnaMenuItem(child: Text('Second nested'))],
             child: Text('Second'),
           ),
-          MenuItem(child: Text('Leaf')),
+          UnaMenuItem(child: Text('Leaf')),
         ],
       );
       controller.openAt(const Offset(100, 100));
@@ -385,18 +385,18 @@ void main() {
   testWidgets('a submenu closes on time while the pointer keeps moving', (
     tester,
   ) async {
-    final controller = PopoverController();
+    final controller = UnaPopoverController();
     addTearDown(controller.dispose);
     await pumpMenu(
       tester,
       controller: controller,
       items: const [
-        MenuItem(
-          items: [MenuItem(child: Text('First nested'))],
+        UnaMenuItem(
+          items: [UnaMenuItem(child: Text('First nested'))],
           child: Text('First'),
         ),
-        MenuItem(
-          items: [MenuItem(child: Text('Second nested'))],
+        UnaMenuItem(
+          items: [UnaMenuItem(child: Text('Second nested'))],
           child: Text('Second'),
         ),
       ],

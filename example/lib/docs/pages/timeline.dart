@@ -13,7 +13,7 @@ final timelineDoc = ComponentDoc(
       id: 'timeline_experience',
       title: 'Default',
       description:
-          'Each `TimelineEntry` pairs a `marker` in the gutter with a '
+          'Each `UnaTimelineEntry` pairs a `marker` in the gutter with a '
           '`child` beside it. The line stops at the last entry.',
       minPreviewHeight: 320,
       builder: (_) => const TimelineExperienceExample(),

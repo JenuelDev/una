@@ -75,7 +75,8 @@ class PhosphorIcon extends Icon {
     final icon = this.icon;
     if (icon == null || !adapts(icon)) return super.build(context);
     final policy =
-        Theme.maybeOf(context)?.phosphorIconTheme ?? const PhosphorIconTheme();
+        UnaTheme.maybeOf(context)?.phosphorIconTheme ??
+        const PhosphorIconTheme();
 
     // From here to the style, this is Icon.build: the same size, colour and
     // font, so that the glyph beneath the outline is the one an Icon draws.

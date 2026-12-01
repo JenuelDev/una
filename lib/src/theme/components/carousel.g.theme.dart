@@ -9,10 +9,14 @@ part of 'carousel.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$CarouselTheme {
+mixin _$UnaCarouselTheme {
   bool get canMerge => true;
 
-  static CarouselTheme? lerp(CarouselTheme? a, CarouselTheme? b, double t) {
+  static UnaCarouselTheme? lerp(
+    UnaCarouselTheme? a,
+    UnaCarouselTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$CarouselTheme {
       return t == 0.0 ? a : null;
     }
 
-    return CarouselTheme(
+    return UnaCarouselTheme(
       spacing: lerpDouble$(a.spacing, b.spacing, t),
       arrowSize: lerpDouble$(a.arrowSize, b.arrowSize, t),
       arrowIconSize: lerpDouble$(a.arrowIconSize, b.arrowIconSize, t),
@@ -59,7 +63,7 @@ mixin _$CarouselTheme {
     );
   }
 
-  CarouselTheme copyWith({
+  UnaCarouselTheme copyWith({
     double? spacing,
     double? arrowSize,
     double? arrowIconSize,
@@ -79,9 +83,9 @@ mixin _$CarouselTheme {
     Color? overlayActiveDotColor,
     EdgeInsetsGeometry? overlayPadding,
   }) {
-    final _this = (this as CarouselTheme);
+    final _this = (this as UnaCarouselTheme);
 
-    return CarouselTheme(
+    return UnaCarouselTheme(
       spacing: spacing ?? _this.spacing,
       arrowSize: arrowSize ?? _this.arrowSize,
       arrowIconSize: arrowIconSize ?? _this.arrowIconSize,
@@ -104,8 +108,8 @@ mixin _$CarouselTheme {
     );
   }
 
-  CarouselTheme merge(CarouselTheme? other) {
-    final _this = (this as CarouselTheme);
+  UnaCarouselTheme merge(UnaCarouselTheme? other) {
+    final _this = (this as UnaCarouselTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -147,8 +151,8 @@ mixin _$CarouselTheme {
       return false;
     }
 
-    final _this = (this as CarouselTheme);
-    final _other = (other as CarouselTheme);
+    final _this = (this as UnaCarouselTheme);
+    final _other = (other as UnaCarouselTheme);
 
     return _other.spacing == _this.spacing &&
         _other.arrowSize == _this.arrowSize &&
@@ -172,7 +176,7 @@ mixin _$CarouselTheme {
 
   @override
   int get hashCode {
-    final _this = (this as CarouselTheme);
+    final _this = (this as UnaCarouselTheme);
 
     return Object.hash(
       runtimeType,

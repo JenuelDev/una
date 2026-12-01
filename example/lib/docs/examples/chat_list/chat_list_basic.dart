@@ -74,27 +74,27 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
         children: [
           SizedBox(
             height: 320,
-            child: ChatList<_Message>(
+            child: UnaChatList<_Message>(
               messages: _messages,
               idOf: (message) => message.id,
               directionOf: (message) => message.mine
-                  ? ChatBubbleDirection.outgoing
-                  : ChatBubbleDirection.incoming,
+                  ? UnaChatBubbleDirection.outgoing
+                  : UnaChatBubbleDirection.incoming,
               // A run of one sender is set tighter and shares one tail.
               sameGroup: (a, b) => a.mine == b.mine,
               itemBuilder: (context, item) {
                 final (id: _, :text, :mine) = item.message;
-                return ChatBubble(
+                return UnaChatBubble(
                   direction: mine
-                      ? ChatBubbleDirection.outgoing
-                      : ChatBubbleDirection.incoming,
+                      ? UnaChatBubbleDirection.outgoing
+                      : UnaChatBubbleDirection.incoming,
                   showTail: item.isLastInGroup,
                   child: mine
                       ? Text(text!)
-                      : StreamingText(
+                      : UnaStreamingText(
                           text ?? '',
                           streaming: text == null,
-                          placeholder: const TypingIndicator(),
+                          placeholder: const UnaTypingIndicator(),
                         ),
                 );
               },
@@ -104,8 +104,11 @@ class _ChatListBasicExampleState extends State<ChatListBasicExample> {
             mainAxisAlignment: MainAxisAlignment.end,
             gap: GapSize.sm,
             children: [
-              Button.outline(onPressed: _receive, child: const Text('Receive')),
-              Button(onPressed: _send, child: const Text('Send')),
+              UnaButton.outline(
+                onPressed: _receive,
+                child: const Text('Receive'),
+              ),
+              UnaButton(onPressed: _send, child: const Text('Send')),
             ],
           ),
         ],

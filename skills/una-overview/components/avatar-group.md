@@ -24,15 +24,15 @@ class AvatarGroupBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
+    final theme = UnaTheme.of(context);
+    return UnaCard(
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          AvatarGroup(
+          UnaAvatarGroup(
             size: 28,
-            children: [for (final photo in _photos) Avatar(photo)],
+            children: [for (final photo in _photos) UnaAvatar(photo)],
           ),
           Flexible(
             child: Text(
@@ -63,7 +63,7 @@ class AvatarGroupMixedExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
 
     Widget reaction(IconData icon, Color color) {
@@ -80,7 +80,7 @@ class AvatarGroupMixedExample extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 20,
       children: [
-        AvatarGroup(
+        UnaAvatarGroup(
           size: 22,
           // On the page rather than on a card.
           ringColor: scheme.background,
@@ -90,14 +90,14 @@ class AvatarGroupMixedExample extends StatelessWidget {
             reaction(PhosphorIconsFill.lightbulb, scheme.warning),
           ],
         ),
-        AvatarGroup(
+        UnaAvatarGroup(
           size: 40,
           overlap: 8,
           ringColor: scheme.background,
           children: [
-            const Avatar('', fallback: Text('NH')),
-            const Avatar('', fallback: Text('OR')),
-            const Avatar('', fallback: Text('MT')),
+            const UnaAvatar('', fallback: Text('NH')),
+            const UnaAvatar('', fallback: Text('OR')),
+            const UnaAvatar('', fallback: Text('MT')),
             Container(
               width: 40,
               height: 40,

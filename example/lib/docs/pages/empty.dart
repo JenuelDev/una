@@ -18,7 +18,7 @@ final emptyDoc = ComponentDoc(
       id: 'empty_states',
       title: 'Loading, failed and empty',
       description:
-          'Each of the three is an `Empty`, with a `Spinner` as the icon '
+          'Each of the three is a `UnaEmpty`, with a `UnaSpinner` as the icon '
           'while the content loads, a way to try again when it failed, and '
           'a way forward when there is nothing yet.',
       builder: (_) => const EmptyStatesExample(),

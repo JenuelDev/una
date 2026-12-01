@@ -12,14 +12,14 @@ final colorPickerDoc = ComponentDoc(
       'in nine shades, and red, green and blue sliders. Then come an '
       'opacity track, a hex field and swatches. `modes` picks which of the '
       'three are offered (all by default), and a null `onChanged` disables '
-      'the picker. `ColorPickerButton` puts it behind a swatch, in a '
+      'the picker. `UnaColorPickerButton` puts it behind a swatch, in a '
       'popover or, on a phone, a bottom sheet.',
   examples: [
     ComponentExample(
       id: 'color_picker_button',
       title: 'Behind a swatch',
       description:
-          '`ColorPickerButton` is controlled like the picker. '
+          '`UnaColorPickerButton` is controlled like the picker. '
           '`presentation` forces the popover or the sheet.',
       builder: (_) => const ColorPickerButtonExample(),
     ),

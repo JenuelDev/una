@@ -8,7 +8,7 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-/// The pages of a tab bar: [TabBarView] on its own, and inside [Tabs],
+/// The pages of a tab bar: [UnaTabBarView] on its own, and inside [UnaTabs],
 /// where a finger swipes from one tab's content to the next and the bar's
 /// indicator goes with it.
 const _frame = Duration(milliseconds: 16);
@@ -16,7 +16,7 @@ const _frame = Duration(milliseconds: 16);
 const _values = ['a', 'b', 'c'];
 
 /// No bounce, so "does not turn back" can be asked of every frame.
-final _theme = ThemeData(
+final _theme = UnaThemeData(
   motion: Motion.lively.copyWith(snappy: const MotionSpring()),
 );
 
@@ -28,7 +28,7 @@ class _Apart extends StatelessWidget {
     this.maintainState = true,
   });
 
-  final TabsController<String> controller;
+  final UnaTabsController<String> controller;
   final List<double> heights;
   final bool maintainState;
 
@@ -41,14 +41,14 @@ class _Apart extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TabBar<String>(
+            UnaTabBar<String>(
               controller: controller,
               tabs: [
                 for (final value in _values)
-                  Tab(value: value, child: Text('tab $value')),
+                  UnaTab(value: value, child: Text('tab $value')),
               ],
             ),
-            TabBarView<String>(
+            UnaTabBarView<String>(
               controller: controller,
               maintainState: maintainState,
               pages: {
@@ -92,7 +92,7 @@ List<Rect> _targets(WidgetTester tester) {
 /// two.
 double _apart(WidgetTester tester) =>
     300 +
-    Theme.of(
+    UnaTheme.of(
       tester.element(find.byType(MovingIndicatorTarget).first),
     ).layoutTheme.gap(GapSize.lg);
 
@@ -109,9 +109,9 @@ void _expectMonotone(List<double> values, {required String reason}) {
 }
 
 void main() {
-  late TabsController<String> controller;
+  late UnaTabsController<String> controller;
 
-  setUp(() => controller = TabsController(value: 'a'));
+  setUp(() => controller = UnaTabsController(value: 'a'));
   tearDown(() => controller.dispose());
 
   group('a drag', () {
@@ -310,7 +310,7 @@ void main() {
         _Apart(controller: controller, heights: const [100, 300, 100]),
         theme: _theme,
       );
-      final view = find.byType(TabBarView<String>);
+      final view = find.byType(UnaTabBarView<String>);
       expect(tester.getSize(view).height, 100);
       final gesture = await tester.startGesture(
         tester.getCenter(_page('a')),
@@ -402,7 +402,7 @@ void main() {
     });
   });
 
-  group('TabBarView', () {
+  group('UnaTabBarView', () {
     testWidgets('controlled by value: a swipe that the value does not follow '
         'comes back', (tester) async {
       final asked = <String>[];
@@ -413,7 +413,7 @@ void main() {
           child: SizedBox(
             width: 300,
             height: 200,
-            child: TabBarView<String>(
+            child: UnaTabBarView<String>(
               value: 'a',
               onChanged: asked.add,
               pages: {
@@ -453,7 +453,7 @@ void main() {
       final pages = <String, WidgetBuilder>{
         'a': (context) => const SizedBox.shrink(),
       };
-      expect(() => TabBarView<String>(pages: pages), throwsAssertionError);
+      expect(() => UnaTabBarView<String>(pages: pages), throwsAssertionError);
     });
 
     testWidgets('given a height it fills it and so does each page', (
@@ -466,7 +466,7 @@ void main() {
           child: SizedBox(
             width: 300,
             height: 240,
-            child: TabBarView<String>(
+            child: UnaTabBarView<String>(
               value: 'a',
               pages: {
                 'a': (context) => const ColoredBox(
@@ -485,7 +485,7 @@ void main() {
     testWidgets('keeps the state of a page that is not showing, or builds '
         'only what shows with maintainState: false', (tester) async {
       for (final maintain in [true, false]) {
-        final controller = TabsController<String>(value: 'a');
+        final controller = UnaTabsController<String>(value: 'a');
         addTearDown(controller.dispose);
         await pumpUna(
           tester,
@@ -517,7 +517,7 @@ void main() {
         'animation and is not read', (tester) async {
       final handle = tester.ensureSemantics();
       final ticking = <String, bool>{};
-      final controller = TabsController<String>(value: 'a');
+      final controller = UnaTabsController<String>(value: 'a');
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
@@ -526,7 +526,7 @@ void main() {
           child: SizedBox(
             width: 300,
             height: 200,
-            child: TabBarView<String>(
+            child: UnaTabBarView<String>(
               controller: controller,
               pages: {
                 for (final value in _values)
@@ -577,13 +577,13 @@ void main() {
         alignment: Alignment.topLeft,
         child: SizedBox(
           width: 300,
-          child: Tabs<String>(
+          child: UnaTabs<String>(
             value: value,
             onChanged: onChanged,
             swipeable: swipeable,
             tabs: [
               for (final v in _values)
-                Tab(
+                UnaTab(
                   value: v,
                   enabled: !(disableB && v == 'b'),
                   content: SizedBox(
@@ -685,11 +685,11 @@ void main() {
           alignment: Alignment.topLeft,
           child: SizedBox(
             width: 300,
-            child: Tabs<String>(
+            child: UnaTabs<String>(
               value: 'a',
               onChanged: changes.add,
               tabs: [
-                Tab(
+                UnaTab(
                   value: 'a',
                   content: SizedBox(
                     height: 100,
@@ -701,7 +701,7 @@ void main() {
                   ),
                   child: const Text('A'),
                 ),
-                const Tab(value: 'b', content: Text('B'), child: Text('B')),
+                const UnaTab(value: 'b', content: Text('B'), child: Text('B')),
               ],
             ),
           ),
@@ -717,15 +717,15 @@ void main() {
     testWidgets('controlled by a controller shared with nothing else', (
       tester,
     ) async {
-      final controller = TabsController<String>(value: 'b');
+      final controller = UnaTabsController<String>(value: 'b');
       addTearDown(controller.dispose);
       await pumpUna(
         tester,
-        Tabs<String>(
+        UnaTabs<String>(
           controller: controller,
           tabs: const [
-            Tab(value: 'a', content: Text('page a'), child: Text('A')),
-            Tab(value: 'b', content: Text('page b'), child: Text('B')),
+            UnaTab(value: 'a', content: Text('page a'), child: Text('A')),
+            UnaTab(value: 'b', content: Text('page b'), child: Text('B')),
           ],
         ),
       );
@@ -759,7 +759,7 @@ void main() {
       expect(find.text('page b').hitTestable(), findsNothing);
     });
 
-    testWidgets('with a value and no onChanged is inert, as TabBar is', (
+    testWidgets('with a value and no onChanged is inert, as UnaTabBar is', (
       tester,
     ) async {
       await pumpUna(tester, tabs(), theme: _theme);
@@ -780,23 +780,23 @@ void main() {
     testWidgets('restores a selection whose values are not primitives', (
       tester,
     ) async {
-      var value = TabBarVariant.segmented;
+      var value = UnaTabBarVariant.segmented;
       await tester.pumpWidget(
         UnaApp(
           restorationScopeId: 'app',
           home: StatefulBuilder(
-            builder: (context, setState) => Tabs<TabBarVariant>(
+            builder: (context, setState) => UnaTabs<UnaTabBarVariant>(
               value: value,
               onChanged: (next) => setState(() => value = next),
               restorationId: 'tabs',
               tabs: const [
-                Tab(
-                  value: TabBarVariant.segmented,
+                UnaTab(
+                  value: UnaTabBarVariant.segmented,
                   content: Text('page segmented'),
                   child: Text('Segmented'),
                 ),
-                Tab(
-                  value: TabBarVariant.underline,
+                UnaTab(
+                  value: UnaTabBarVariant.underline,
                   content: Text('page underline'),
                   child: Text('Underline'),
                 ),
@@ -809,7 +809,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text('page underline').hitTestable(), findsOneWidget);
-      value = TabBarVariant.segmented;
+      value = UnaTabBarVariant.segmented;
       await tester.restartAndRestore();
       expect(find.text('page underline').hitTestable(), findsOneWidget);
     });
@@ -819,16 +819,16 @@ void main() {
       await pumpUna(
         tester,
         const SingleChildScrollView(
-          child: Tabs<String>(
+          child: UnaTabs<String>(
             value: 'a',
             expandContent: true,
             tabs: [
-              Tab(
+              UnaTab(
                 value: 'a',
                 content: SizedBox(height: 120, child: Text('page a')),
                 child: Text('A'),
               ),
-              Tab(value: 'b', content: Text('page b'), child: Text('B')),
+              UnaTab(value: 'b', content: Text('page b'), child: Text('B')),
             ],
           ),
         ),
@@ -843,12 +843,12 @@ void main() {
         tester,
         const SizedBox(
           width: 300,
-          child: Tabs<String>(
+          child: UnaTabs<String>(
             value: 'a',
-            variant: TabBarVariant.underline,
+            variant: UnaTabBarVariant.underline,
             tabs: [
-              Tab(value: 'a', content: Text('page a'), child: Text('A')),
-              Tab(value: 'b', content: Text('page b'), child: Text('B')),
+              UnaTab(value: 'a', content: Text('page a'), child: Text('A')),
+              UnaTab(value: 'b', content: Text('page b'), child: Text('B')),
             ],
           ),
         ),

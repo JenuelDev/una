@@ -5,11 +5,11 @@ import 'package:una/src/utils/browser_context_menu/browser_context_menu_stub.dar
 /// Suppresses the browser's native context menu for the right-click that is
 /// currently being handled.
 ///
-/// `ContextMenuRegion` used to reach for
+/// `UnaContextMenuRegion` used to reach for
 /// `BrowserContextMenu.disableContextMenu()`/`enableContextMenu()` around
 /// each right-click instead. That flips a **global** flag that
 /// `SelectableRegion.build` reads to decide whether to wrap its content in a
-/// `PlatformSelectableRegionContextMenu` — so every `SelectionArea` that
+/// `PlatformSelectableRegionContextMenu` — so every `UnaSelectionArea` that
 /// rebuilt inside the disable→enable window changed tree shape and remounted
 /// its internal `SelectionContainer`. The new container registers in
 /// `initState` while the old one only unregisters in its end-of-frame

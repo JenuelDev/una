@@ -32,14 +32,14 @@ Future<void> main() async {
     LiquidGlass.initialize(),
     // The app's right-clicks open menus of its own, and the browser's menu
     // would open on top of them. Turned off once, before the first frame:
-    // toggling it later remounts every `SelectionArea`.
+    // toggling it later remounts every `UnaSelectionArea`.
     if (kIsWeb) BrowserContextMenu.disableContextMenu(),
   ]);
   runApp(const App());
 }
 
 /// Named styles the app adds on top of whatever the editor produces — an
-/// example of extending [TextTheme]; see the `/typography` page for how
+/// example of extending [UnaTextTheme]; see the `/typography` page for how
 /// they are read back.
 Map<String, TextStyle> appCustomTextStyles(Brightness brightness) => {
   'myCustomStyle': TextStyle(
@@ -65,8 +65,8 @@ class _AppState extends State<App> {
   /// themes, so they are rebuilt when the configuration changes and not when
   /// the window is resized or the editor panel is toggled.
   ThemeEditorConfig? _builtFrom;
-  late ThemeData _theme;
-  late ThemeData _darkTheme;
+  late UnaThemeData _theme;
+  late UnaThemeData _darkTheme;
 
   void _buildThemes(ThemeEditorConfig config) {
     // The text scale is applied through `MediaQuery` below, not through the

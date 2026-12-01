@@ -17,7 +17,7 @@ class _BuildingBlocksBackdropExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final radius = theme.radii.xl;
 
@@ -68,7 +68,7 @@ class _BuildingBlocksBackdropExampleState
               ),
             ),
           ),
-          Slider(
+          UnaSlider(
             value: _blur,
             max: 32,
             semanticLabel: 'Blur',

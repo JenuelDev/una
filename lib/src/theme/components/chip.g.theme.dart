@@ -9,10 +9,10 @@ part of 'chip.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ChipTheme {
+mixin _$UnaChipTheme {
   bool get canMerge => true;
 
-  static ChipTheme? lerp(ChipTheme? a, ChipTheme? b, double t) {
+  static UnaChipTheme? lerp(UnaChipTheme? a, UnaChipTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$ChipTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ChipTheme(
+    return UnaChipTheme(
       height: lerpDouble$(a.height, b.height, t),
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       gap: lerpDouble$(a.gap, b.gap, t),
@@ -63,7 +63,7 @@ mixin _$ChipTheme {
     );
   }
 
-  ChipTheme copyWith({
+  UnaChipTheme copyWith({
     double? height,
     EdgeInsetsGeometry? padding,
     double? gap,
@@ -83,9 +83,9 @@ mixin _$ChipTheme {
     double? groupRunSpacing,
     double? groupFade,
   }) {
-    final _this = (this as ChipTheme);
+    final _this = (this as UnaChipTheme);
 
-    return ChipTheme(
+    return UnaChipTheme(
       height: height ?? _this.height,
       padding: padding ?? _this.padding,
       gap: gap ?? _this.gap,
@@ -109,8 +109,8 @@ mixin _$ChipTheme {
     );
   }
 
-  ChipTheme merge(ChipTheme? other) {
-    final _this = (this as ChipTheme);
+  UnaChipTheme merge(UnaChipTheme? other) {
+    final _this = (this as UnaChipTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -152,8 +152,8 @@ mixin _$ChipTheme {
       return false;
     }
 
-    final _this = (this as ChipTheme);
-    final _other = (other as ChipTheme);
+    final _this = (this as UnaChipTheme);
+    final _other = (other as UnaChipTheme);
 
     return _other.height == _this.height &&
         _other.padding == _this.padding &&
@@ -177,7 +177,7 @@ mixin _$ChipTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ChipTheme);
+    final _this = (this as UnaChipTheme);
 
     return Object.hash(
       runtimeType,

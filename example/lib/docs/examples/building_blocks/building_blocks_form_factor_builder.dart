@@ -17,7 +17,7 @@ class _BuildingBlocksFormFactorBuilderExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     const list = _Panel(
       icon: PhosphorIconsRegular.tray,
@@ -32,19 +32,19 @@ class _BuildingBlocksFormFactorBuilderExampleState
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.lg,
       children: [
-        SegmentedControl<FormFactor>(
+        UnaSegmentedControl<FormFactor>(
           value: _formFactor,
           onChanged: (value) => setState(() => _formFactor = value),
           segments: const [
-            Segment(value: FormFactor.desktop, label: Text('Desktop')),
-            Segment(value: FormFactor.mobile, label: Text('Mobile')),
+            UnaSegment(value: FormFactor.desktop, label: Text('Desktop')),
+            UnaSegment(value: FormFactor.mobile, label: Text('Mobile')),
           ],
         ),
         SizedBox(
           width: _formFactor == FormFactor.mobile ? 220 : 440,
           height: 180,
           // Cached per theme and form factor: fine to call in `build`.
-          child: Theme(
+          child: UnaTheme(
             data: theme.withFormFactor(_formFactor),
             child: FormFactorBuilder(
               // A phone shows the list alone…
@@ -73,8 +73,8 @@ class _Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
+    final theme = UnaTheme.of(context);
+    return UnaCard(
       child: Center(
         child: UnaColumn(
           mainAxisSize: MainAxisSize.min,

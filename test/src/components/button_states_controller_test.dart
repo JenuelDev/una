@@ -33,7 +33,7 @@ void main() {
               StatefulBuilder(
                 builder: (context, setState) {
                   setOuter = setState;
-                  return Button(
+                  return UnaButton(
                     enabled: enabled,
                     statesController: controller,
                     onPressed: () {},
@@ -93,7 +93,7 @@ void main() {
           child: StatefulBuilder(
             builder: (context, setState) {
               setOuter = setState;
-              return Button(
+              return UnaButton(
                 enabled: enabled,
                 statesController: controller,
                 focusNode: focusNode,
@@ -161,9 +161,9 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         home: Center(
-          child: Button(
+          child: UnaButton(
             statesController: controller,
-            style: const ButtonTheme(
+            style: const UnaButtonTheme(
               backgroundColor: rest,
               hoverBackgroundColor: hover,
             ),
@@ -177,7 +177,7 @@ void main() {
     bool painted(Color color) => tester
         .widgetList<DecoratedBox>(
           find.descendant(
-            of: find.byType(Button),
+            of: find.byType(UnaButton),
             matching: find.byType(DecoratedBox),
           ),
         )

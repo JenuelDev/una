@@ -11,12 +11,12 @@ class ButtonIconExample extends StatelessWidget {
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Button(
+        UnaButton(
           onPressed: () {},
           leading: const PhosphorIcon(PhosphorIconsRegular.envelopeSimple),
           child: const Text('Login with Email'),
         ),
-        Button.outline(
+        UnaButton.outline(
           onPressed: () {},
           trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
           child: const Text('Next'),

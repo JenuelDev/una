@@ -20,11 +20,11 @@ class _ToastLoadingExampleState extends State<ToastLoadingExample> {
   }
 
   void _start() {
-    final toaster = Toaster.of(context);
+    final toaster = UnaToaster.of(context);
     // A loading toast stays until it is replaced or dismissed.
     final id = toaster.show(
-      const Toast(
-        variant: ToastVariant.loading,
+      const UnaToast(
+        variant: UnaToastVariant.loading,
         title: Text('Uploading 3 photos…'),
         dismissible: false,
       ),
@@ -34,8 +34,8 @@ class _ToastLoadingExampleState extends State<ToastLoadingExample> {
       // The same toast, where it is, with its result.
       toaster.update(
         id,
-        const Toast(
-          variant: ToastVariant.success,
+        const UnaToast(
+          variant: UnaToastVariant.success,
           title: Text('3 photos uploaded'),
         ),
       );
@@ -44,7 +44,7 @@ class _ToastLoadingExampleState extends State<ToastLoadingExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
+    return UnaButton.outline(
       onPressed: _start,
       child: const Text('Upload'),
     );

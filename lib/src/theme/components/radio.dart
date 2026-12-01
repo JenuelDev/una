@@ -4,14 +4,14 @@ import 'package:una/src/theme/components/decorator.dart';
 
 part 'radio.g.theme.dart';
 
-/// {@template RadioTheme}
-/// Theme for the `Radio` widget.
+/// {@template UnaRadioTheme}
+/// Theme for the `UnaRadio` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class RadioTheme with _$RadioTheme {
-  /// {@macro RadioTheme}
-  const RadioTheme({
+class UnaRadioTheme with _$UnaRadioTheme {
+  /// {@macro UnaRadioTheme}
+  const UnaRadioTheme({
     bool canMerge = true,
     this.color,
     this.decoration,
@@ -34,13 +34,13 @@ class RadioTheme with _$RadioTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro Radio.color}
+  /// {@macro UnaRadio.color}
   final Color? color;
 
-  /// {@macro Radio.size}
+  /// {@macro UnaRadio.size}
   final double? size;
 
-  /// {@macro Radio.decoration}
+  /// {@macro UnaRadio.decoration}
   final UnaDecoration? decoration;
 
   /// The decoration while selected, when it differs from [decoration]: the
@@ -50,10 +50,10 @@ class RadioTheme with _$RadioTheme {
   /// [decoration]".
   final UnaDecoration? checkedDecoration;
 
-  /// {@macro Radio.padding}
+  /// {@macro UnaRadio.padding}
   final EdgeInsetsGeometry? padding;
 
-  /// {@macro Radio.circleSize}
+  /// {@macro UnaRadio.circleSize}
   final double? circleSize;
 
   /// {@macro UnaRadioGroup.axis}
@@ -74,13 +74,13 @@ class RadioTheme with _$RadioTheme {
   /// {@macro UnaRadioGroup.crossAxisAlignment}
   final WrapCrossAlignment? crossAxisAlignment;
 
-  /// {@macro Radio.radioPadding}
+  /// {@macro UnaRadio.radioPadding}
   final EdgeInsetsGeometry? radioPadding;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static RadioTheme? lerp(
-    RadioTheme? a,
-    RadioTheme? b,
+  static UnaRadioTheme? lerp(
+    UnaRadioTheme? a,
+    UnaRadioTheme? b,
     double t,
-  ) => _$RadioTheme.lerp(a, b, t);
+  ) => _$UnaRadioTheme.lerp(a, b, t);
 }

@@ -7,12 +7,12 @@ import '../../fixture_styles.dart';
 /// A style carries two sets of metrics, and the theme's form factor picks
 /// one. These lock the numbers that make a phone layout a phone layout —
 /// 44-point controls, 15-point body text, 16-point page margins — and the
-/// plumbing that gets them from `StyleTokens` through `ThemeData` to
+/// plumbing that gets them from `StyleTokens` through `UnaThemeData` to
 /// `UnaApp`.
 void main() {
-  group('una through ThemeData(formFactor:)', () {
-    final desktop = ThemeData();
-    final mobile = ThemeData(formFactor: FormFactor.mobile);
+  group('una through UnaThemeData(formFactor:)', () {
+    final desktop = UnaThemeData();
+    final mobile = UnaThemeData(formFactor: FormFactor.mobile);
 
     test('a theme is desktop unless told otherwise', () {
       expect(desktop.formFactor, FormFactor.desktop);
@@ -68,7 +68,7 @@ void main() {
       expect(desktop.textTheme.small.fontSize, 13);
       expect(desktop.textTheme.muted.fontSize, 13);
       // vega names none of them, so its prose stays the shadcn scale.
-      final vega = ThemeData(style: FixtureStyles.vega);
+      final vega = UnaThemeData(style: FixtureStyles.vega);
       expect(vega.textTheme.p.fontSize, 16);
       expect(vega.textTheme.small.fontSize, 14);
       expect(vega.textTheme.large.fontSize, 18);
@@ -117,7 +117,7 @@ void main() {
     });
 
     test('the mobile metrics apply to both variants', () {
-      final noRing = ThemeData(
+      final noRing = UnaThemeData(
         formFactor: FormFactor.mobile,
         disableSecondaryBorder: true,
       );
@@ -129,7 +129,7 @@ void main() {
     });
 
     test('the spacing unit scales the unit-based metrics on a phone too', () {
-      final wide = ThemeData(
+      final wide = UnaThemeData(
         formFactor: FormFactor.mobile,
         spacing: const Spacing(step: 5),
       );
@@ -231,7 +231,7 @@ void main() {
     });
 
     test('the derived metrics reach the component themes', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         style: StyleTokens.crisp,
         formFactor: FormFactor.mobile,
       );
@@ -249,7 +249,7 @@ void main() {
       // A style that names none of them keeps shadcn's prose scale, which is
       // not the style's to change: its body role still grows, its `p` does
       // not follow.
-      final bare = ThemeData(
+      final bare = UnaThemeData(
         style: FixtureStyles.vega,
         formFactor: FormFactor.mobile,
       );
@@ -260,7 +260,7 @@ void main() {
 
     test('every shipped style is at least touch-sized on a phone', () {
       for (final style in StyleTokens.all) {
-        final theme = ThemeData(style: style, formFactor: FormFactor.mobile);
+        final theme = UnaThemeData(style: style, formFactor: FormFactor.mobile);
         expect(
           theme.buttonSizesTheme.regular!.height,
           greaterThanOrEqualTo(44),
@@ -280,16 +280,16 @@ void main() {
     });
   });
 
-  group('ThemeData.withFormFactor', () {
+  group('UnaThemeData.withFormFactor', () {
     test('returns this when the form factor is unchanged', () {
-      final desktop = ThemeData();
-      final mobile = ThemeData(formFactor: FormFactor.mobile);
+      final desktop = UnaThemeData();
+      final mobile = UnaThemeData(formFactor: FormFactor.mobile);
       expect(desktop.withFormFactor(FormFactor.desktop), same(desktop));
       expect(mobile.withFormFactor(FormFactor.mobile), same(mobile));
     });
 
     test('called twice it returns an equal theme, and the same instance', () {
-      final desktop = ThemeData();
+      final desktop = UnaThemeData();
       final first = desktop.withFormFactor(FormFactor.mobile);
       final second = desktop.withFormFactor(FormFactor.mobile);
       expect(first, second);
@@ -299,8 +299,8 @@ void main() {
     });
 
     test('equals a theme built for that form factor directly', () {
-      final direct = ThemeData(formFactor: FormFactor.mobile);
-      final derived = ThemeData().withFormFactor(FormFactor.mobile);
+      final direct = UnaThemeData(formFactor: FormFactor.mobile);
+      final derived = UnaThemeData().withFormFactor(FormFactor.mobile);
       expect(derived.formFactor, FormFactor.mobile);
       expect(derived, direct);
       expect(derived.hashCode, direct.hashCode);
@@ -309,14 +309,14 @@ void main() {
     test('two equal themes derive equal themes without sharing a cache', () {
       // An app that builds its theme inline hands `UnaApp` a new
       // instance per build; the derived themes must still be `==`.
-      final a = ThemeData().withFormFactor(FormFactor.mobile);
-      final b = ThemeData().withFormFactor(FormFactor.mobile);
+      final a = UnaThemeData().withFormFactor(FormFactor.mobile);
+      final b = UnaThemeData().withFormFactor(FormFactor.mobile);
       expect(identical(a, b), isFalse);
       expect(a, b);
     });
 
     test('a round trip restores the original metrics', () {
-      final desktop = ThemeData();
+      final desktop = UnaThemeData();
       final back = desktop
           .withFormFactor(FormFactor.mobile)
           .withFormFactor(FormFactor.desktop);
@@ -325,13 +325,13 @@ void main() {
     });
 
     test('keeps the inputs the theme was built from', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         colorScheme: const IrisColorScheme.dark(),
         style: StyleTokens.pebble,
         radius: const BorderRadius.all(Radius.circular(4)),
         spacing: const Spacing(step: 5),
         disableSecondaryBorder: true,
-        cardTheme: const CardTheme(padding: EdgeInsets.all(3)),
+        cardTheme: const UnaCardTheme(padding: EdgeInsets.all(3)),
       );
       final mobile = theme.withFormFactor(FormFactor.mobile);
 
@@ -353,7 +353,7 @@ void main() {
         effectiveTextTheme: DefaultThemeVariant.defaultTextTheme,
         style: StyleTokens.crisp,
       );
-      final theme = ThemeData(variant: variant);
+      final theme = UnaThemeData(variant: variant);
       expect(theme.variant, same(variant));
       expect(theme.formFactor, FormFactor.desktop);
 
@@ -365,7 +365,7 @@ void main() {
     });
 
     test('a variant built for mobile makes a mobile theme', () {
-      final theme = ThemeData(
+      final theme = UnaThemeData(
         variant: DefaultThemeVariant(
           colorScheme: const OceanColorScheme.light(),
           radius: const BorderRadius.all(Radius.circular(10)),
@@ -383,15 +383,15 @@ void main() {
     test('does not throw anywhere along the way', () {
       for (final disableSecondaryBorder in [false, true]) {
         for (final brightness in Brightness.values) {
-          final desktop = ThemeData(
+          final desktop = UnaThemeData(
             brightness: brightness,
             disableSecondaryBorder: disableSecondaryBorder,
           );
           final mobile = desktop.withFormFactor(FormFactor.mobile);
           for (final t in [0.0, .1, .25, .49, .5, .75, .99, 1.0]) {
-            final mid = ThemeData.lerp(desktop, mobile, t);
+            final mid = UnaThemeData.lerp(desktop, mobile, t);
             expect(mid, isNotNull, reason: 't=$t');
-            final back = ThemeData.lerp(mobile, desktop, t);
+            final back = UnaThemeData.lerp(mobile, desktop, t);
             expect(back, isNotNull, reason: 't=$t');
           }
         }
@@ -399,11 +399,11 @@ void main() {
     });
 
     test('the metrics move continuously and the form factor flips halfway', () {
-      final desktop = ThemeData();
-      final mobile = ThemeData(formFactor: FormFactor.mobile);
+      final desktop = UnaThemeData();
+      final mobile = UnaThemeData(formFactor: FormFactor.mobile);
 
-      final early = ThemeData.lerp(desktop, mobile, .25)!;
-      final late = ThemeData.lerp(desktop, mobile, .75)!;
+      final early = UnaThemeData.lerp(desktop, mobile, .25)!;
+      final late = UnaThemeData.lerp(desktop, mobile, .75)!;
       expect(early.formFactor, FormFactor.desktop);
       expect(late.formFactor, FormFactor.mobile);
       // 36 -> 44.
@@ -412,19 +412,19 @@ void main() {
       // 32 -> 36.
       expect(early.chipTheme.height, closeTo(33, 1e-6));
       expect(
-        ThemeData.lerp(desktop, mobile, .5)!.layoutTheme.pagePadding,
+        UnaThemeData.lerp(desktop, mobile, .5)!.layoutTheme.pagePadding,
         const EdgeInsets.all(20),
       );
     });
 
     test('also between two different styles', () {
-      final a = ThemeData(style: StyleTokens.crisp);
-      final b = ThemeData(
+      final a = UnaThemeData(style: StyleTokens.crisp);
+      final b = UnaThemeData(
         style: StyleTokens.sharp,
         formFactor: FormFactor.mobile,
       );
       for (final t in [0.0, .3, .5, .7, 1.0]) {
-        expect(ThemeData.lerp(a, b, t), isNotNull, reason: 't=$t');
+        expect(UnaThemeData.lerp(a, b, t), isNotNull, reason: 't=$t');
       }
     });
   });
@@ -434,20 +434,20 @@ void main() {
       WidgetTester tester,
       double width, {
       FormFactor? formFactor,
-      ThemeData? theme,
+      UnaThemeData? theme,
     }) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = Size(width, 800);
       addTearDown(tester.view.reset);
 
-      late ThemeData seen;
+      late UnaThemeData seen;
       await tester.pumpWidget(
         UnaApp(
           theme: theme,
           formFactor: formFactor,
           home: Builder(
             builder: (context) {
-              seen = Theme.of(context);
+              seen = UnaTheme.of(context);
               return const SizedBox.shrink();
             },
           ),
@@ -459,7 +459,7 @@ void main() {
       return seen.formFactor;
     }
 
-    void expectSameMetrics(ThemeData actual, ThemeData expected) {
+    void expectSameMetrics(UnaThemeData actual, UnaThemeData expected) {
       expect(actual.variant, expected.variant);
       expect(actual.style, expected.style);
       expect(actual.textTheme, expected.textTheme);
@@ -493,12 +493,12 @@ void main() {
       tester.view.physicalSize = const Size(1170, 2532);
       addTearDown(tester.view.reset);
 
-      late ThemeData seen;
+      late UnaThemeData seen;
       await tester.pumpWidget(
         UnaApp(
           home: Builder(
             builder: (context) {
-              seen = Theme.of(context);
+              seen = UnaTheme.of(context);
               return const SizedBox.shrink();
             },
           ),
@@ -510,7 +510,7 @@ void main() {
     });
 
     testWidgets("uses the theme's own md breakpoint", (tester) async {
-      final theme = ThemeData(breakpoints: Breakpoints(md: 1000));
+      final theme = UnaThemeData(breakpoints: Breakpoints(md: 1000));
       expect(await pumpAt(tester, 900, theme: theme), FormFactor.mobile);
       expect(await pumpAt(tester, 1000, theme: theme), FormFactor.desktop);
     });
@@ -532,12 +532,12 @@ void main() {
       tester.view.physicalSize = const Size(1280, 800);
       addTearDown(tester.view.reset);
 
-      final seen = <ThemeData>[];
+      final seen = <UnaThemeData>[];
       await tester.pumpWidget(
         UnaApp(
           home: Builder(
             builder: (context) {
-              seen.add(Theme.of(context));
+              seen.add(UnaTheme.of(context));
               return const SizedBox.shrink();
             },
           ),
@@ -558,7 +558,7 @@ void main() {
         expect(theme.buttonSizesTheme.regular!.height, 44);
       }
       // Settled exactly on the mobile theme, not somewhere between the two.
-      expectSameMetrics(seen.last, ThemeData(formFactor: FormFactor.mobile));
+      expectSameMetrics(seen.last, UnaThemeData(formFactor: FormFactor.mobile));
 
       // And nothing moves afterwards: two form factors are two layouts, not
       // the ends of a range to animate across.
@@ -576,7 +576,7 @@ void main() {
       await tester.pump();
       expect(seen.last.formFactor, FormFactor.desktop);
       expect(seen.last.buttonSizesTheme.regular!.height, 36);
-      expectSameMetrics(seen.last, ThemeData());
+      expectSameMetrics(seen.last, UnaThemeData());
     });
 
     testWidgets('never shows a metric between the two form factors', (
@@ -591,7 +591,9 @@ void main() {
         UnaApp(
           home: Builder(
             builder: (context) {
-              heights.add(Theme.of(context).buttonSizesTheme.regular!.height);
+              heights.add(
+                UnaTheme.of(context).buttonSizesTheme.regular!.height,
+              );
               return const SizedBox.shrink();
             },
           ),
@@ -612,27 +614,27 @@ void main() {
       tester.view.physicalSize = const Size(1280, 800);
       addTearDown(tester.view.reset);
 
-      final light = ThemeData(brightness: Brightness.light);
-      final dark = ThemeData(brightness: Brightness.dark);
-      late ThemeData seen;
-      Widget app(ThemeMode mode) => UnaApp(
+      final light = UnaThemeData(brightness: Brightness.light);
+      final dark = UnaThemeData(brightness: Brightness.dark);
+      late UnaThemeData seen;
+      Widget app(UnaThemeMode mode) => UnaApp(
         theme: light,
         darkTheme: dark,
         themeMode: mode,
         home: Builder(
           builder: (context) {
-            seen = Theme.of(context);
+            seen = UnaTheme.of(context);
             return const SizedBox.shrink();
           },
         ),
       );
 
-      await tester.pumpWidget(app(ThemeMode.light));
+      await tester.pumpWidget(app(UnaThemeMode.light));
       expect(seen.colorScheme.background, light.colorScheme.background);
 
-      await tester.pumpWidget(app(ThemeMode.dark));
+      await tester.pumpWidget(app(UnaThemeMode.dark));
       // The app is never built with a theme between the two: the old look
-      // fades out over the new one as a picture (`CrossFadeTheme`).
+      // fades out over the new one as a picture (`UnaCrossFadeTheme`).
       expect(seen.colorScheme.background, dark.colorScheme.background);
       expect(seen.formFactor, FormFactor.desktop);
       expect(seen.buttonSizesTheme.regular!.height, 36);
@@ -654,24 +656,24 @@ void main() {
       tester.view.physicalSize = const Size(1280, 800);
       addTearDown(tester.view.reset);
 
-      final light = ThemeData(brightness: Brightness.light);
-      final dark = ThemeData(brightness: Brightness.dark);
-      late ThemeData seen;
-      Widget app(ThemeMode mode) => UnaApp(
+      final light = UnaThemeData(brightness: Brightness.light);
+      final dark = UnaThemeData(brightness: Brightness.dark);
+      late UnaThemeData seen;
+      Widget app(UnaThemeMode mode) => UnaApp(
         theme: light,
         darkTheme: dark,
         themeMode: mode,
         home: Builder(
           builder: (context) {
-            seen = Theme.of(context);
+            seen = UnaTheme.of(context);
             return const SizedBox.shrink();
           },
         ),
       );
 
-      await tester.pumpWidget(app(ThemeMode.light));
+      await tester.pumpWidget(app(UnaThemeMode.light));
       tester.view.physicalSize = const Size(390, 800);
-      await tester.pumpWidget(app(ThemeMode.dark));
+      await tester.pumpWidget(app(UnaThemeMode.dark));
       expect(seen.formFactor, FormFactor.mobile);
       expect(seen.colorScheme.background, dark.colorScheme.background);
     });
@@ -683,15 +685,15 @@ void main() {
       tester.view.physicalSize = const Size(390, 800);
       addTearDown(tester.view.reset);
 
-      late ThemeData seen;
+      late UnaThemeData seen;
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(brightness: Brightness.light),
-          darkTheme: ThemeData(brightness: Brightness.dark),
-          themeMode: ThemeMode.dark,
+          theme: UnaThemeData(brightness: Brightness.light),
+          darkTheme: UnaThemeData(brightness: Brightness.dark),
+          themeMode: UnaThemeMode.dark,
           home: Builder(
             builder: (context) {
-              seen = Theme.of(context);
+              seen = UnaTheme.of(context);
               return const SizedBox.shrink();
             },
           ),
@@ -707,11 +709,11 @@ void main() {
       tester.view.physicalSize = const Size(390, 800);
       addTearDown(tester.view.reset);
 
-      late ThemeData seen;
+      late UnaThemeData seen;
       await tester.pumpWidget(
         UnaApp.custom(
           appBuilder: (context) {
-            seen = Theme.of(context);
+            seen = UnaTheme.of(context);
             return const SizedBox.shrink();
           },
         ),
@@ -723,7 +725,7 @@ void main() {
       tester,
     ) async {
       // `withFormFactor` caches per instance, and an inline theme is a new
-      // instance per build; what keeps `AnimatedTheme` still is that the
+      // instance per build; what keeps `UnaAnimatedTheme` still is that the
       // derived themes are equal by value.
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 800);
@@ -731,17 +733,17 @@ void main() {
 
       final rebuild = ValueNotifier(0);
       addTearDown(rebuild.dispose);
-      final seen = <ThemeData>[];
+      final seen = <UnaThemeData>[];
 
       await tester.pumpWidget(
         ValueListenableBuilder<int>(
           valueListenable: rebuild,
           builder: (context, value, _) {
             return UnaApp(
-              theme: ThemeData(),
+              theme: UnaThemeData(),
               home: Builder(
                 builder: (context) {
-                  seen.add(Theme.of(context));
+                  seen.add(UnaTheme.of(context));
                   return const SizedBox.shrink();
                 },
               ),
@@ -763,11 +765,11 @@ void main() {
     });
   });
 
-  group('ThemeDataTween', () {
+  group('UnaThemeDataTween', () {
     test('snaps to the end when the form factor changes — at t = 0 too', () {
-      final desktop = ThemeData();
-      final mobile = ThemeData(formFactor: FormFactor.mobile);
-      final tween = ThemeDataTween(begin: desktop, end: mobile);
+      final desktop = UnaThemeData();
+      final mobile = UnaThemeData(formFactor: FormFactor.mobile);
+      final tween = UnaThemeDataTween(begin: desktop, end: mobile);
 
       // `Tween.transform` hands back `begin` at 0 without calling `lerp`,
       // and an implicit animation's first frame is t = 0: that frame has to
@@ -776,14 +778,14 @@ void main() {
         expect(tween.transform(t), same(mobile), reason: 't=$t');
         expect(tween.lerp(t), same(mobile), reason: 't=$t');
       }
-      final back = ThemeDataTween(begin: mobile, end: desktop);
+      final back = UnaThemeDataTween(begin: mobile, end: desktop);
       expect(back.transform(0), same(desktop));
     });
 
     test('interpolates when only something else changes', () {
-      final light = ThemeData();
-      final dark = ThemeData(brightness: Brightness.dark);
-      final tween = ThemeDataTween(begin: light, end: dark);
+      final light = UnaThemeData();
+      final dark = UnaThemeData(brightness: Brightness.dark);
+      final tween = UnaThemeDataTween(begin: light, end: dark);
 
       expect(tween.transform(0), same(light));
       expect(tween.transform(1), same(dark));
@@ -800,9 +802,9 @@ void main() {
     });
 
     test('a style change within one form factor still interpolates', () {
-      final tween = ThemeDataTween(
-        begin: ThemeData(style: StyleTokens.crisp),
-        end: ThemeData(style: StyleTokens.pebble),
+      final tween = UnaThemeDataTween(
+        begin: UnaThemeData(style: StyleTokens.crisp),
+        end: UnaThemeData(style: StyleTokens.pebble),
       );
       // 32 -> 36.
       expect(

@@ -21,20 +21,20 @@ class _Source {
     for (var i = 1; i <= 23; i++) _Order(i, 'Customer $i', (i * 37) % 100),
   ];
 
-  final requests = <DataTablePageRequest>[];
-  final _pending = <Completer<DataTablePage<_Order>>>[];
+  final requests = <UnaDataTablePageRequest>[];
+  final _pending = <Completer<UnaDataTablePage<_Order>>>[];
 
   /// Set to answer each page with the total.
   bool reportTotal = false;
 
-  Future<DataTablePage<_Order>> fetch(DataTablePageRequest request) {
+  Future<UnaDataTablePage<_Order>> fetch(UnaDataTablePageRequest request) {
     requests.add(request);
-    final completer = Completer<DataTablePage<_Order>>();
+    final completer = Completer<UnaDataTablePage<_Order>>();
     _pending.add(completer);
     return completer.future;
   }
 
-  DataTablePage<_Order> rowsFor(DataTablePageRequest request) {
+  UnaDataTablePage<_Order> rowsFor(UnaDataTablePageRequest request) {
     var rows = all.toList();
     final query = request.query as String?;
     if (query != null) {
@@ -46,7 +46,7 @@ class _Source {
         rows = rows.reversed.toList();
       }
     }
-    return DataTablePage(
+    return UnaDataTablePage(
       rows: rows.skip(request.offset).take(request.pageSize).toList(),
       rowCount: reportTotal ? rows.length : null,
     );
@@ -67,13 +67,13 @@ class _Source {
 }
 
 void main() {
-  List<DataTableColumn<_Order>> columns() => [
-    DataTableColumn(
+  List<UnaDataTableColumn<_Order>> columns() => [
+    UnaDataTableColumn(
       id: 'customer',
       header: 'Customer',
       cellBuilder: (context, order) => Text(order.customer),
     ),
-    DataTableColumn(
+    UnaDataTableColumn(
       id: 'total',
       header: 'Total',
       sortable: true,
@@ -84,7 +84,7 @@ void main() {
 
   Future<void> pumpTable(
     WidgetTester tester,
-    DataTableController<_Order> controller, {
+    UnaDataTableController<_Order> controller, {
     bool selectable = false,
     Widget Function(BuildContext, Object, VoidCallback)? errorBuilder,
   }) => pumpUna(
@@ -93,7 +93,7 @@ void main() {
       child: SizedBox(
         width: 600,
         height: 420,
-        child: DataTable<_Order>(
+        child: UnaDataTable<_Order>(
           controller: controller,
           columns: columns(),
           selectable: selectable,
@@ -110,10 +110,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
   }
 
-  group('DataTableController.remote', () {
+  group('UnaDataTableController.remote', () {
     test('asks for the first page when a listener attaches', () async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -128,7 +128,7 @@ void main() {
       var notified = 0;
       controller.addListener(() => notified++);
       expect(source.requests, [
-        const DataTablePageRequest(page: 1, pageSize: 10),
+        const UnaDataTablePageRequest(page: 1, pageSize: 10),
       ]);
       expect(source.requests.single.offset, 0);
       // Attaching is not a change.
@@ -146,7 +146,7 @@ void main() {
 
     test('a page, a sort and a query are each a request, not local work', () {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -168,7 +168,7 @@ void main() {
       controller.sortBy('total');
       expect(
         source.requests.last,
-        const DataTablePageRequest(
+        const UnaDataTablePageRequest(
           page: 1,
           pageSize: 10,
           sortColumnId: 'total',
@@ -191,7 +191,7 @@ void main() {
 
     test('an answer overtaken by a newer request is dropped', () async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -217,7 +217,7 @@ void main() {
 
     test('a failure is held as the error, and reload asks again', () async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -239,7 +239,7 @@ void main() {
     });
 
     test('a source that throws at once is a failure too', () async {
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         onPageRequested: (request) => throw StateError('no network'),
       )..addListener(() {});
@@ -252,7 +252,7 @@ void main() {
     test('with no row count, there is a next page while pages come back '
         'full', () async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         onPageRequested: source.fetch,
       )..addListener(() {});
@@ -277,7 +277,7 @@ void main() {
 
     test('the source can set the row count with each page', () async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         onPageRequested: source.fetch,
       )..addListener(() {});
@@ -300,7 +300,7 @@ void main() {
 
     test('an overtaken answer does not change the row count either', () async {
       final source = _Source()..reportTotal = true;
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         onPageRequested: source.fetch,
       )..addListener(() {});
@@ -320,7 +320,7 @@ void main() {
       'an answer whose total ends before its page goes to the last page',
       () async {
         final source = _Source()..reportTotal = true;
-        final controller = DataTableController<_Order>.remote(
+        final controller = UnaDataTableController<_Order>.remote(
           pageSize: 10,
           rowCount: 50,
           onPageRequested: source.fetch,
@@ -342,7 +342,7 @@ void main() {
 
     test('a row count that puts the page past the end goes to the last', () {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 50,
         onPageRequested: source.fetch,
@@ -356,7 +356,7 @@ void main() {
 
     test('nothing is reported after dispose', () async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         onPageRequested: source.fetch,
       )..addListener(() {});
@@ -367,14 +367,14 @@ void main() {
     });
 
     test('rows and filter belong to a controller that holds its rows', () {
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
-        onPageRequested: (request) async => const DataTablePage(rows: []),
+        onPageRequested: (request) async => const UnaDataTablePage(rows: []),
       );
       addTearDown(controller.dispose);
       expect(() => controller.rows = const [], throwsAssertionError);
       expect(() => controller.filter = (_) => true, throwsAssertionError);
-      final local = DataTableController<_Order>();
+      final local = UnaDataTableController<_Order>();
       addTearDown(local.dispose);
       expect(local.isRemote, isFalse);
       expect(local.isLoading, isFalse);
@@ -384,12 +384,12 @@ void main() {
     });
   });
 
-  group('DataTable with a remote controller', () {
+  group('UnaDataTable with a remote controller', () {
     testWidgets('shows skeleton rows while a page loads, then the rows', (
       tester,
     ) async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -398,14 +398,14 @@ void main() {
       await pumpTable(tester, controller);
       expect(source.requests.length, 1);
       // A full page of placeholders, two cells a row; the header is real.
-      expect(find.byType(Skeleton), findsNWidgets(20));
+      expect(find.byType(UnaSkeleton), findsNWidgets(20));
       expect(find.text('Customer'), findsOneWidget);
       expect(find.text('Customer 1'), findsNothing);
-      expect(find.byType(Empty), findsNothing);
+      expect(find.byType(UnaEmpty), findsNothing);
 
       source.answer();
       await frames(tester);
-      expect(find.byType(Skeleton), findsNothing);
+      expect(find.byType(UnaSkeleton), findsNothing);
       expect(find.text('Customer 1'), findsOneWidget);
       expect(find.text('Customer 10'), findsOneWidget);
       expect(find.text('Customer 11'), findsNothing);
@@ -415,7 +415,7 @@ void main() {
     testWidgets('the last page loads with as many placeholders as it has '
         'rows', (tester) async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -427,7 +427,7 @@ void main() {
 
       controller.page = 3;
       await frames(tester);
-      expect(find.byType(Skeleton), findsNWidgets(6));
+      expect(find.byType(UnaSkeleton), findsNWidgets(6));
       source.answer();
       await frames(tester);
       expect(find.text('Customer 21'), findsOneWidget);
@@ -438,7 +438,7 @@ void main() {
       tester,
     ) async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -451,7 +451,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Next'));
       await frames(tester);
       expect(source.requests.last.page, 2);
-      expect(find.byType(Skeleton), findsWidgets);
+      expect(find.byType(UnaSkeleton), findsWidgets);
       source.answer();
       await frames(tester);
       expect(find.text('Customer 11'), findsOneWidget);
@@ -477,7 +477,7 @@ void main() {
 
     testWidgets('a failure shows a message and a retry', (tester) async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -486,13 +486,13 @@ void main() {
       await pumpTable(tester, controller);
       source.fail();
       await frames(tester);
-      expect(find.byType(Skeleton), findsNothing);
+      expect(find.byType(UnaSkeleton), findsNothing);
       expect(find.text('These rows could not be loaded.'), findsOneWidget);
 
       await tester.tap(find.text('Try again'));
       await frames(tester);
       expect(source.requests.length, 2);
-      expect(find.byType(Skeleton), findsWidgets);
+      expect(find.byType(UnaSkeleton), findsWidgets);
       source.answer();
       await frames(tester);
       expect(find.text('Customer 1'), findsOneWidget);
@@ -500,7 +500,7 @@ void main() {
 
     testWidgets('errorBuilder replaces the message', (tester) async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         onPageRequested: source.fetch,
       );
@@ -509,7 +509,7 @@ void main() {
         tester,
         controller,
         errorBuilder: (context, error, retry) => Center(
-          child: Button(onPressed: retry, child: Text('Failed: $error')),
+          child: UnaButton(onPressed: retry, child: Text('Failed: $error')),
         ),
       );
       source.fail();
@@ -523,22 +523,22 @@ void main() {
     testWidgets('no rows at all is the empty state, not a skeleton', (
       tester,
     ) async {
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
-        onPageRequested: (request) async => const DataTablePage(rows: []),
+        onPageRequested: (request) async => const UnaDataTablePage(rows: []),
       );
       addTearDown(controller.dispose);
       await pumpTable(tester, controller);
       await frames(tester);
-      expect(find.byType(Skeleton), findsNothing);
-      expect(find.byType(Empty), findsOneWidget);
+      expect(find.byType(UnaSkeleton), findsNothing);
+      expect(find.byType(UnaEmpty), findsOneWidget);
     });
 
     testWidgets('selection is by key and survives a change of page', (
       tester,
     ) async {
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         rowCount: 23,
         onPageRequested: source.fetch,
@@ -546,9 +546,9 @@ void main() {
       addTearDown(controller.dispose);
       await pumpTable(tester, controller, selectable: true);
       // Nothing to select yet: the checkbox column is placeholders.
-      expect(find.byType(Checkbox), findsOneWidget);
+      expect(find.byType(UnaCheckbox), findsOneWidget);
       expect(
-        tester.widget<Checkbox>(find.byType(Checkbox)).enabled,
+        tester.widget<UnaCheckbox>(find.byType(UnaCheckbox)).enabled,
         isFalse,
       );
       source.answer();
@@ -568,9 +568,9 @@ void main() {
 
     testWidgets('a source that answers at once, and sets the row count while '
         'the table is being built, is fine', (tester) async {
-      late final DataTableController<_Order> controller;
+      late final UnaDataTableController<_Order> controller;
       final source = _Source();
-      controller = DataTableController<_Order>.remote(
+      controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         onPageRequested: (request) {
           // Synchronously, inside the build that attaches the table.
@@ -589,7 +589,7 @@ void main() {
     testWidgets('loading is announced once', (tester) async {
       final handle = tester.ensureSemantics();
       final source = _Source();
-      final controller = DataTableController<_Order>.remote(
+      final controller = UnaDataTableController<_Order>.remote(
         pageSize: 10,
         onPageRequested: source.fetch,
       );

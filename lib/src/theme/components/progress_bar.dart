@@ -4,14 +4,14 @@ import 'package:una/src/theme/motion.dart';
 
 part 'progress_bar.g.theme.dart';
 
-/// {@template ProgressBarTheme}
-/// Theme for the `ProgressBar` widget.
+/// {@template UnaProgressBarTheme}
+/// Theme for the `UnaProgressBar` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class ProgressBarTheme with _$ProgressBarTheme {
-  /// {@macro ProgressBarTheme}
-  const ProgressBarTheme({
+class UnaProgressBarTheme with _$UnaProgressBarTheme {
+  /// {@macro UnaProgressBarTheme}
+  const UnaProgressBarTheme({
     bool canMerge = true,
     this.trackColor,
     this.color,
@@ -27,29 +27,29 @@ class ProgressBarTheme with _$ProgressBarTheme {
   @override
   bool get canMerge => _canMerge;
 
-  /// {@macro ProgressBar.trackColor}
+  /// {@macro UnaProgressBar.trackColor}
   final Color? trackColor;
 
-  /// {@macro ProgressBar.color}
+  /// {@macro UnaProgressBar.color}
   final Color? color;
 
-  /// {@macro ProgressBar.borderRadius}
+  /// {@macro UnaProgressBar.borderRadius}
   final BorderRadius? borderRadius;
 
-  /// {@macro ProgressBar.innerBorderRadius}
+  /// {@macro UnaProgressBar.innerBorderRadius}
   final BorderRadius? innerBorderRadius;
 
   /// The spring a determinate bar glides to a new value with. Defaults to the
   /// theme's `Motion.smooth`; `MotionSpring.instant` moves it at once.
   final MotionSpring? spring;
 
-  /// {@macro ProgressBar.height}
+  /// {@macro UnaProgressBar.height}
   final double? height;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static ProgressBarTheme? lerp(
-    ProgressBarTheme? a,
-    ProgressBarTheme? b,
+  static UnaProgressBarTheme? lerp(
+    UnaProgressBarTheme? a,
+    UnaProgressBarTheme? b,
     double t,
-  ) => _$ProgressBarTheme.lerp(a, b, t);
+  ) => _$UnaProgressBarTheme.lerp(a, b, t);
 }

@@ -5,8 +5,8 @@ import 'package:una/una.dart';
 import '../../una_harness.dart';
 
 void main() {
-  TimelineEntry entry(int i, {double marker = 40, double content = 30}) {
-    return TimelineEntry(
+  UnaTimelineEntry entry(int i, {double marker = 40, double content = 30}) {
+    return UnaTimelineEntry(
       marker: SizedBox(key: Key('marker$i'), width: marker, height: marker),
       child: SizedBox(key: Key('content$i'), height: content),
     );
@@ -14,26 +14,26 @@ void main() {
 
   /// The joining lines, top to bottom.
   Finder lines() => find.descendant(
-    of: find.byType(Timeline),
+    of: find.byType(UnaTimeline),
     matching: find.byWidgetPredicate(
       (w) => w is Container && w.decoration is BoxDecoration,
     ),
   );
 
-  Widget timeline(List<TimelineEntry> entries, {double width = 320}) {
+  Widget timeline(List<UnaTimelineEntry> entries, {double width = 320}) {
     return Align(
       alignment: Alignment.topCenter,
       child: SizedBox(
         width: width,
-        child: Timeline(entries: entries),
+        child: UnaTimeline(entries: entries),
       ),
     );
   }
 
-  group('TimelineTheme', () {
+  group('UnaTimelineTheme', () {
     test('draws a 2px line in the strong border colour', () {
       for (final brightness in Brightness.values) {
-        final theme = ThemeData(brightness: brightness);
+        final theme = UnaThemeData(brightness: brightness);
         expect(theme.timelineTheme.lineColor, theme.colorScheme.borderStrong);
         expect(theme.timelineTheme.lineWidth, 2);
         expect(theme.timelineTheme.gap, 14);
@@ -55,7 +55,7 @@ void main() {
         expect(style.timelineLineGap, 6, reason: style.name);
         for (final formFactor in FormFactor.values) {
           expect(
-            ThemeData(
+            UnaThemeData(
               style: style,
               formFactor: formFactor,
             ).timelineTheme.lineGap,
@@ -65,17 +65,17 @@ void main() {
         }
       }
       expect(
-        ThemeData(formFactor: FormFactor.mobile).timelineTheme.lineGap,
+        UnaThemeData(formFactor: FormFactor.mobile).timelineTheme.lineGap,
         8,
       );
       expect(
-        ThemeData(
+        UnaThemeData(
           style: StyleTokens.fluid.copyWith(timelineLineGap: 12),
         ).timelineTheme.lineGap,
         12,
       );
       expect(
-        ThemeData(spacing: const Spacing(step: 6)).timelineTheme.lineGap,
+        UnaThemeData(spacing: const Spacing(step: 6)).timelineTheme.lineGap,
         12,
       );
     });
@@ -89,11 +89,11 @@ void main() {
         tester,
         (layout) => SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          child: Timeline(
+          child: UnaTimeline(
             entries: [
               for (var i = 0; i < 3; i++)
-                TimelineEntry(
-                  marker: const IconTile(
+                UnaTimelineEntry(
+                  marker: const UnaIconTile(
                     icon: Icon(PhosphorIconsRegular.briefcase),
                   ),
                   child: Column(
@@ -121,7 +121,7 @@ void main() {
     testWidgets('no entries build nothing and take no height', (tester) async {
       await pumpUna(tester, timeline(const []));
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(find.byType(Timeline)).height, 0);
+      expect(tester.getSize(find.byType(UnaTimeline)).height, 0);
     });
 
     testWidgets('puts the marker in the gutter and the content beside it', (
@@ -133,7 +133,7 @@ void main() {
           timeline([entry(0), entry(1)]),
           textDirection: direction,
         );
-        final box = tester.getRect(find.byType(Timeline));
+        final box = tester.getRect(find.byType(UnaTimeline));
         final marker = tester.getRect(find.byKey(const Key('marker0')));
         final content = tester.getRect(find.byKey(const Key('content0')));
 
@@ -176,7 +176,7 @@ void main() {
       // 120 of content and 20 of spacing.
       expect(second.top - first.top, 140);
       // The last entry has no spacing under it.
-      final box = tester.getRect(find.byType(Timeline));
+      final box = tester.getRect(find.byType(UnaTimeline));
       expect(box.bottom, second.bottom);
     });
 
@@ -212,7 +212,7 @@ void main() {
       await pumpUna(
         tester,
         timeline([entry(0, content: 120), entry(1)]),
-        theme: ThemeData(style: StyleTokens.crisp),
+        theme: UnaThemeData(style: StyleTokens.crisp),
       );
       final first = tester.getRect(find.byKey(const Key('marker0')));
       final second = tester.getRect(find.byKey(const Key('marker1')));
@@ -233,7 +233,7 @@ void main() {
           alignment: Alignment.topCenter,
           child: SizedBox(
             width: 320,
-            child: Timeline(
+            child: UnaTimeline(
               spacing: 0,
               entries: [entry(0, content: 10), entry(1, content: 10)],
             ),
@@ -265,9 +265,9 @@ void main() {
         await pumpUna(
           tester,
           timeline([entry(0), entry(1)]),
-          theme: ThemeData(brightness: brightness),
+          theme: UnaThemeData(brightness: brightness),
         );
-        final theme = themeOf(tester, find.byType(Timeline));
+        final theme = themeOf(tester, find.byType(UnaTimeline));
         expect(
           (tester.widget<Container>(lines()).decoration! as BoxDecoration)
               .color,
@@ -283,7 +283,10 @@ void main() {
           alignment: Alignment.topCenter,
           child: SizedBox(
             width: 320,
-            child: Timeline(lineColor: colour, entries: [entry(0), entry(1)]),
+            child: UnaTimeline(
+              lineColor: colour,
+              entries: [entry(0), entry(1)],
+            ),
           ),
         ),
       );
@@ -300,7 +303,7 @@ void main() {
           alignment: Alignment.topCenter,
           child: SizedBox(
             width: 320,
-            child: Timeline(
+            child: UnaTimeline(
               gap: 30,
               spacing: 50,
               entries: [entry(0, content: 100), entry(1)],
@@ -319,8 +322,8 @@ void main() {
       await pumpUna(
         tester,
         timeline([entry(0, content: 100), entry(1)]),
-        theme: ThemeData(
-          timelineTheme: const TimelineTheme(
+        theme: UnaThemeData(
+          timelineTheme: const UnaTimelineTheme(
             lineWidth: 4,
             gap: 8,
             spacing: 10,
@@ -367,10 +370,10 @@ void main() {
           alignment: Alignment.topCenter,
           child: SizedBox(
             width: 200,
-            child: Timeline(
+            child: UnaTimeline(
               entries: [
                 for (var i = 0; i < 2; i++)
-                  TimelineEntry(
+                  UnaTimelineEntry(
                     marker: SizedBox(
                       key: Key('marker$i'),
                       width: 40,
@@ -396,11 +399,11 @@ void main() {
       await pumpUna(
         tester,
         SingleChildScrollView(
-          child: Timeline(entries: [entry(0), entry(1), entry(2)]),
+          child: UnaTimeline(entries: [entry(0), entry(1), entry(2)]),
         ),
       );
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(find.byType(Timeline)).height, greaterThan(120));
+      expect(tester.getSize(find.byType(UnaTimeline)).height, greaterThan(120));
     });
   });
 }

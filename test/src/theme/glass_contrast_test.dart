@@ -21,13 +21,13 @@ void main() {
   const black = Color(0xff000000);
   const white = Color(0xffffffff);
 
-  ThemeData themeOf(
+  UnaThemeData themeOf(
     Brightness brightness, {
     bool? translucent,
     bool inverted = false,
-    MenuAccent accent = MenuAccent.subtle,
+    UnaMenuAccent accent = UnaMenuAccent.subtle,
     StyleTokens style = StyleTokens.fluid,
-  }) => ThemeData(
+  }) => UnaThemeData(
     brightness: brightness,
     style: style,
     menuTranslucent: translucent,
@@ -133,7 +133,7 @@ void main() {
     for (final brightness in Brightness.values) {
       for (final translucent in [null, true, false]) {
         for (final inverted in [false, true]) {
-          for (final accent in MenuAccent.values) {
+          for (final accent in UnaMenuAccent.values) {
             final theme = themeOf(
               brightness,
               translucent: translucent,
@@ -310,7 +310,7 @@ void main() {
       expect(solid.contextMenuTheme.selectedBackgroundColor, wash);
 
       // A bold accent asks for a filled row and gets one, on glass too.
-      final bold = themeOf(brightness, accent: MenuAccent.bold);
+      final bold = themeOf(brightness, accent: UnaMenuAccent.bold);
       expect(bold.contextMenuTheme.selectedBackgroundColor, scheme.primary);
       expect(
         bold.contextMenuTheme.selectedTextStyle!.color,
@@ -423,7 +423,7 @@ void main() {
 
   test('a glass theme is equal to its own rebuild', () {
     // The filters come from a cache, so two builds share them; a fresh
-    // filter per build would make AnimatedTheme re-animate for ever.
+    // filter per build would make UnaAnimatedTheme re-animate for ever.
     for (final brightness in Brightness.values) {
       expect(themeOf(brightness), themeOf(brightness));
       expect(

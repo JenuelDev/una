@@ -21,29 +21,29 @@ class _NavigationBarTopExampleState extends State<NavigationBarTopExample> {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(vertical: 2),
-      child: NavigationBar(
+      child: UnaNavigationBar(
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => index = i),
         destinations: const [
-          NavigationDestination(
+          UnaNavigationDestination(
             icon: PhosphorIcon(PhosphorIconsRegular.house),
             selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
             label: 'Home',
           ),
-          NavigationDestination(
+          UnaNavigationDestination(
             icon: PhosphorIcon(PhosphorIconsRegular.usersThree),
             selectedIcon: PhosphorIcon(PhosphorIconsFill.usersThree),
             label: 'Network',
             // A dot: something is new, without saying how much.
             showBadge: true,
           ),
-          NavigationDestination(
+          UnaNavigationDestination(
             icon: PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
             selectedIcon: PhosphorIcon(PhosphorIconsFill.chatCircleDots),
             label: 'Messages',
             badgeCount: 3,
           ),
-          NavigationDestination(
+          UnaNavigationDestination(
             icon: PhosphorIcon(PhosphorIconsRegular.bell),
             selectedIcon: PhosphorIcon(PhosphorIconsFill.bell),
             label: 'Notifications',

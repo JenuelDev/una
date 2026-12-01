@@ -25,15 +25,15 @@ import 'package:una/src/utils/route_theme.dart';
 import 'package:una/src/utils/separated_iterable.dart';
 import 'package:una/src/utils/shadow.dart';
 
-/// {@template DialogRoute}
+/// {@template UnaDialogRoute}
 /// A custom dialog route that allows specifying a `reverseTransitionDuration`.
 /// Tapping the barrier pops the route when [barrierDismissible] is true.
 ///
-/// Used internally by [showDialog].
+/// Used internally by [showUnaDialog].
 /// {@endtemplate}
-class DialogRoute<T> extends PopupRoute<T> {
-  /// {@macro DialogRoute}
-  DialogRoute({
+class UnaDialogRoute<T> extends PopupRoute<T> {
+  /// {@macro UnaDialogRoute}
+  UnaDialogRoute({
     required this.pageBuilder,
     this.barrierDismissible = true,
     this.barrierLabel,
@@ -47,7 +47,7 @@ class DialogRoute<T> extends PopupRoute<T> {
     super.settings,
   });
 
-  /// Builds the content of the route, usually a [Dialog].
+  /// Builds the content of the route, usually a [UnaDialog].
   final WidgetBuilder pageBuilder;
 
   @override
@@ -59,7 +59,7 @@ class DialogRoute<T> extends PopupRoute<T> {
   @override
   final Color? barrierColor;
 
-  /// {@template Dialog.barrierBlurSigma}
+  /// {@template UnaDialog.barrierBlurSigma}
   /// The gaussian blur applied to whatever is behind the barrier, shadcn/ui's
   /// `backdrop-blur-xs`.
   ///
@@ -78,7 +78,7 @@ class DialogRoute<T> extends PopupRoute<T> {
   final RouteTransitionsBuilder? transitionBuilder;
 
   /// Not used by this route. It is kept to match the arguments of
-  /// [showDialog].
+  /// [showUnaDialog].
   final Offset? anchorPoint;
 
   @override
@@ -387,17 +387,17 @@ class _RouteChildSlot extends StatelessWidget {
       context.dependOnInheritedWidgetOfExactType<_RouteChild>()!.routeChild;
 }
 
-/// Shows a [Dialog] as a modal route.
+/// Shows a [UnaDialog] as a modal route.
 ///
 /// The dialog scales up out of the middle of the screen and leaves faster
 /// than it came, on the theme's motion tokens (`Motion.of`); the barrier's
 /// tint and blur ramp with the route. The future completes with the value
 /// the route was popped with.
 ///
-/// The [builder] returns the dialog — `Dialog(...)` or `Dialog.alert(...)`;
-/// the variant is the widget's to state. The barrier is styled by
-/// `ThemeData.primaryDialogTheme` for both.
-Future<T?> showDialog<T>({
+/// The [builder] returns the dialog — `UnaDialog(...)` or
+/// `UnaDialog.alert(...)`; the variant is the widget's to state. The barrier is
+/// styled by `UnaThemeData.primaryDialogTheme` for both.
+Future<T?> showUnaDialog<T>({
   /// The build context in which to show the dialog.
   required BuildContext context,
 
@@ -410,13 +410,13 @@ Future<T?> showDialog<T>({
 
   /// The color of the barrier behind the dialog.
   ///
-  /// Defaults to `DialogTheme.barrierColor` — shadcn's `bg-black/10`,
+  /// Defaults to `UnaDialogTheme.barrierColor` — shadcn's `bg-black/10`,
   /// which works because the barrier is also blurred.
   Color? barrierColor,
 
   /// The gaussian blur applied behind the barrier.
   ///
-  /// Defaults to `DialogTheme.barrierBlurSigma`.
+  /// Defaults to `UnaDialogTheme.barrierBlurSigma`.
   double? barrierBlurSigma,
 
   /// The accessibility label for the barrier, which dismisses the dialog.
@@ -446,11 +446,11 @@ Future<T?> showDialog<T>({
   final enter = EntranceSpec.of(motion);
   final exit = _DialogExit.of(motion);
 
-  final ambientTheme = Theme.of(context, listen: false);
+  final ambientTheme = UnaTheme.of(context, listen: false);
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
 
   return navigator.push(
-    DialogRoute(
+    UnaDialogRoute(
       // Themed like the place it was opened from, or following the app's
       // theme live; see [routeThemedBuilder].
       pageBuilder: routeThemedBuilder(
@@ -486,8 +486,8 @@ Future<T?> showDialog<T>({
   );
 }
 
-/// Variants available for the [Dialog] widget.
-enum DialogVariant {
+/// Variants available for the [UnaDialog] widget.
+enum UnaDialogVariant {
   /// A standard dialog. Like an alert it has no close button unless it is
   /// given one (`showCloseButton` or `closeButton`): it is dismissed by a tap
   /// on the barrier, by Escape, or by one of its actions.
@@ -500,15 +500,16 @@ enum DialogVariant {
 
 /// A customizable dialog widget for displaying content and actions.
 ///
-/// The [Dialog] widget provides a styled container for presenting a title,
+/// The [UnaDialog] widget provides a styled container for presenting a title,
 /// description, custom content, and actions in a modal format. It supports
-/// variants (primary and alert) and integrates with [Theme] for styling.
-/// Pass `variant:` or use [Dialog.alert], the shortcut for the alert variant.
-class Dialog extends StatelessWidget {
+/// variants (primary and alert) and integrates with [UnaTheme] for styling.
+/// Pass `variant:` or use [UnaDialog.alert], the shortcut for the alert
+/// variant.
+class UnaDialog extends StatelessWidget {
   /// Creates a dialog: the primary variant unless [variant] says otherwise.
-  const Dialog({
+  const UnaDialog({
     super.key,
-    this.variant = DialogVariant.primary,
+    this.variant = UnaDialogVariant.primary,
     this.title,
     this.description,
     this.child,
@@ -529,7 +530,7 @@ class Dialog extends StatelessWidget {
 
   /// Creates an alert variant dialog widget, typically for warnings or
   /// critical messages.
-  const Dialog.alert({
+  const UnaDialog.alert({
     super.key,
     this.title,
     this.description,
@@ -547,41 +548,41 @@ class Dialog extends StatelessWidget {
     this.descriptionPinned,
     this.actionsPinned,
     this.style,
-  }) : variant = DialogVariant.alert;
+  }) : variant = UnaDialogVariant.alert;
 
-  /// {@template Dialog.title}
+  /// {@template UnaDialog.title}
   /// The title widget displayed at the top of the dialog.
   /// Typically a [Text] widget, styled with the theme’s large text style.
   /// {@endtemplate}
   final Widget? title;
 
-  /// {@template Dialog.description}
+  /// {@template UnaDialog.description}
   /// The description widget displayed below the title.
   /// Typically a [Text] widget, styled with the theme’s muted style.
   /// {@endtemplate}
   final Widget? description;
 
-  /// {@template Dialog.child}
+  /// {@template UnaDialog.child}
   /// The main content widget of the dialog, displayed below the description.
   /// Expands to fill available space if scrollable.
   /// {@endtemplate}
   final Widget? child;
 
-  /// {@template Dialog.variant}
-  /// The variant of the dialog, either [DialogVariant.primary] or
-  /// [DialogVariant.alert]. Determines the visual style applied through the
-  /// [Theme].
+  /// {@template UnaDialog.variant}
+  /// The variant of the dialog, either [UnaDialogVariant.primary] or
+  /// [UnaDialogVariant.alert]. Determines the visual style applied through the
+  /// [UnaTheme].
   /// {@endtemplate}
-  final DialogVariant variant;
+  final UnaDialogVariant variant;
 
-  /// {@template Dialog.actions}
+  /// {@template UnaDialog.actions}
   /// The list of action widgets displayed at the bottom of the dialog.
   /// Typically buttons, laid out along the theme's `actionsAxis`.
   /// Defaults to an empty list if not specified.
   /// {@endtemplate}
   final List<Widget> actions;
 
-  /// {@template Dialog.showCloseButton}
+  /// {@template UnaDialog.showCloseButton}
   /// Whether the dialog has a close button in its top end corner.
   ///
   /// Null, the default, follows the theme, and the built-in themes say no:
@@ -592,34 +593,34 @@ class Dialog extends StatelessWidget {
   /// {@endtemplate}
   final bool? showCloseButton;
 
-  /// {@template Dialog.closeIcon}
+  /// {@template UnaDialog.closeIcon}
   /// The icon of the close button; a cross by default. Shown when
   /// [showCloseButton] is true.
   /// {@endtemplate}
   final Widget? closeIcon;
 
-  /// {@template Dialog.closeButton}
+  /// {@template UnaDialog.closeButton}
   /// A widget that stands in for the close button, shown in the dialog's
   /// top end corner whatever [showCloseButton] says. It closes the dialog
   /// itself; [closeIcon] and [onDismissed] are not used.
   /// {@endtemplate}
   final Widget? closeButton;
 
-  /// {@template Dialog.onDismissed}
+  /// {@template UnaDialog.onDismissed}
   /// Called when the user dismisses the dialog with the default close
   /// button, in place of `Navigator.maybePop`, which respects a `PopScope`
   /// around the dialog. Not used when [closeButton] replaces the button.
   /// {@endtemplate}
   final VoidCallback? onDismissed;
 
-  /// {@template Dialog.semanticLabel}
+  /// {@template UnaDialog.semanticLabel}
   /// The accessible name of the dialog, announced when it opens.
   ///
   /// Defaults to null, in which case the [title] names it.
   /// {@endtemplate}
   final String? semanticLabel;
 
-  /// {@template Dialog.autofocus}
+  /// {@template UnaDialog.autofocus}
   /// Whether the dialog puts the keyboard focus on one of its controls when
   /// it opens, defaults to true: the first one, or in an alert dialog the
   /// first action that is not destructive (a Cancel before a Delete).
@@ -630,21 +631,21 @@ class Dialog extends StatelessWidget {
   /// {@endtemplate}
   final bool autofocus;
 
-  /// Overrides of the variant's `DialogTheme` for this dialog: its size
+  /// Overrides of the variant's `UnaDialogTheme` for this dialog: its size
   /// and placement, padding and gaps, fill, filter, border, corners,
   /// shadows, the styles and alignment of its text, how its actions are
   /// laid out and where its close button sits. It is merged over the
   /// theme, so only the fields that are set change anything.
-  final DialogTheme? style;
+  final UnaDialogTheme? style;
 
-  /// {@template Dialog.scrollable}
+  /// {@template UnaDialog.scrollable}
   /// Whether the dialog content is scrollable.
   ///
   /// Defaults to true if not specified.
   /// {@endtemplate}
   final bool? scrollable;
 
-  /// {@template Dialog.useSafeArea}
+  /// {@template UnaDialog.useSafeArea}
   /// Whether to wrap the dialog in a SafeArea widget to avoid system UI
   /// intrusions.
   ///
@@ -652,21 +653,21 @@ class Dialog extends StatelessWidget {
   /// {@endtemplate}
   final bool? useSafeArea;
 
-  /// {@template Dialog.titlePinned}
+  /// {@template UnaDialog.titlePinned}
   /// Whether the title is pinned when scrolling and [scrollable] is true.
   ///
   /// Defaults to false if not specified.
   /// {@endtemplate}
   final bool? titlePinned;
 
-  /// {@template Dialog.descriptionPinned}
+  /// {@template UnaDialog.descriptionPinned}
   /// Whether the description is pinned when scrolling and [scrollable] is true.
   ///
   /// Defaults to false if not specified.
   /// {@endtemplate}
   final bool? descriptionPinned;
 
-  /// {@template Dialog.actionsPinned}
+  /// {@template UnaDialog.actionsPinned}
   /// Whether the actions are pinned when scrolling and [scrollable] is true.
   ///
   /// Defaults to true if not specified.
@@ -682,10 +683,10 @@ class Dialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final effectiveDialogTheme = switch (variant) {
-      DialogVariant.primary => theme.primaryDialogTheme,
-      DialogVariant.alert => theme.alertDialogTheme,
+      UnaDialogVariant.primary => theme.primaryDialogTheme,
+      UnaDialogVariant.alert => theme.alertDialogTheme,
     }.merge(style);
 
     final effectiveBackgroundColor =
@@ -704,12 +705,12 @@ class Dialog extends StatelessWidget {
             : HitArea(
                 minSize: theme.formFactor == FormFactor.mobile ? 44 : 24,
                 alignment: const AlignmentDirectional(1 / 3, -1 / 3),
-                child: IconButton.ghost(
+                child: UnaIconButton.ghost(
                   icon:
                       closeIcon ??
                       effectiveDialogTheme.closeIcon ??
                       const PhosphorIcon(PhosphorIconsRegular.x, size: 16),
-                  style: ButtonTheme(
+                  style: UnaButtonTheme(
                     width: 20,
                     height: 20,
                     padding: EdgeInsets.zero,
@@ -869,7 +870,7 @@ class Dialog extends StatelessWidget {
                         // is handed the width and lays out its own. In a
                         // wrap each button takes a run of its own.
                         if (expandedTheme != null && !_isRow(action))
-                          Theme(data: expandedTheme, child: action)
+                          UnaTheme(data: expandedTheme, child: action)
                         else
                           action,
                     ],
@@ -1046,7 +1047,7 @@ class Dialog extends StatelessWidget {
     );
     if (autofocus) {
       result = _DialogAutofocus(
-        alert: variant == DialogVariant.alert,
+        alert: variant == UnaDialogVariant.alert,
         child: result,
       );
     }
@@ -1054,15 +1055,15 @@ class Dialog extends StatelessWidget {
     return Semantics(
       // Matches what Flutter's own AlertDialog publishes: the dialog names the
       // route it scopes, and its children are described explicitly rather than
-      // being flattened into one label. DialogRoute extends PopupRoute, so
+      // being flattened into one label. UnaDialogRoute extends PopupRoute, so
       // the focus trap and focus restoration already come from ModalRoute.
       scopesRoute: true,
       explicitChildNodes: true,
       namesRoute: semanticLabel != null,
       label: semanticLabel,
       role: switch (variant) {
-        DialogVariant.primary => SemanticsRole.dialog,
-        DialogVariant.alert => SemanticsRole.alertDialog,
+        UnaDialogVariant.primary => SemanticsRole.dialog,
+        UnaDialogVariant.alert => SemanticsRole.alertDialog,
       },
       child: result,
     );
@@ -1081,7 +1082,7 @@ class _DialogActions extends StatelessWidget {
 }
 
 /// Puts the focus on one of the dialog's controls after the frame that
-/// first builds it; see [Dialog.autofocus].
+/// first builds it; see [UnaDialog.autofocus].
 class _DialogAutofocus extends StatefulWidget {
   const _DialogAutofocus({required this.alert, required this.child});
 
@@ -1141,7 +1142,7 @@ class _DialogAutofocusState extends State<_DialogAutofocus> {
     }
     target ??= controls.firstOrNull;
     // As an autofocus: a control that asked for the focus itself in the
-    // same frame — `TextField(autofocus: true)` — is applied first, and
+    // same frame — `UnaTextField(autofocus: true)` — is applied first, and
     // this then gives way to it.
     if (target != null) scope.autofocus(target);
   }
@@ -1152,10 +1153,10 @@ class _DialogAutofocusState extends State<_DialogAutofocus> {
     if (context.findAncestorWidgetOfExactType<_DialogActions>() == null) {
       return false;
     }
-    final button = context.findAncestorWidgetOfExactType<Button>();
-    if (button?.variant == ButtonVariant.destructive) return false;
-    final iconButton = context.findAncestorWidgetOfExactType<IconButton>();
-    return iconButton?.variant != ButtonVariant.destructive;
+    final button = context.findAncestorWidgetOfExactType<UnaButton>();
+    if (button?.variant == UnaButtonVariant.destructive) return false;
+    final iconButton = context.findAncestorWidgetOfExactType<UnaIconButton>();
+    return iconButton?.variant != UnaButtonVariant.destructive;
   }
 
   static bool _isWithin(BuildContext? inner, BuildContext outer) {

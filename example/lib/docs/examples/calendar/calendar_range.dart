@@ -16,7 +16,7 @@ class _CalendarRangeExampleState extends State<CalendarRangeExample> {
 
   @override
   Widget build(BuildContext context) {
-    return Calendar.range(
+    return UnaCalendar.range(
       range: stay,
       onRangeChanged: (value) => setState(() => stay = value),
       min: DateTime.now(),

@@ -18,12 +18,12 @@ final chartsDoc = ComponentDoc(
       id: 'charts_line',
       title: 'Line chart',
       description:
-          '`LineChart` draws a `ChartSeries` per line over `labels`. Each '
+          '`UnaLineChart` draws a `UnaChartSeries` per line over `labels`. Each '
           'series takes the next of the scheme\'s `chart1`…`chart5` unless '
           'it names a `color`; the built-in schemes chart in shades of '
-          'green, and `ThemeData(chartPalette:)` picks another palette. '
+          'green, and `UnaThemeData(chartPalette:)` picks another palette. '
           '`area` fills under the line, fading to the baseline, and '
-          '`ChartLegend` takes the same list. The chart needs a bounded '
+          '`UnaChartLegend` takes the same list. The chart needs a bounded '
           'width and is 240 high unless its parent sets a height. Hover, '
           'touch or Tab into it. The tooltip follows the pointer, and the '
           'arrow keys step from point to point.',
@@ -46,7 +46,7 @@ final chartsDoc = ComponentDoc(
       id: 'charts_bar',
       title: 'Bar chart',
       description:
-          '`BarChart` stands the series side by side per category, the '
+          '`UnaBarChart` stands the series side by side per category, the '
           'ends rounded to the style\'s row radius. Give it new data and '
           'every bar moves from where it was, the axis with it.',
       minPreviewHeight: 420,
@@ -67,7 +67,7 @@ final chartsDoc = ComponentDoc(
       id: 'charts_donut',
       title: 'Donut chart',
       description:
-          '`DonutChart` shares out its `ChartSegment`s clockwise from the '
+          '`UnaDonutChart` shares out its `UnaChartSegment`s clockwise from the '
           'top, parted by small gaps. `center` puts a widget in the hole; '
           '`holeRatio` (0.6 by default) sizes the hole, and 0 makes a '
           'pie. The segment under the pointer comes out of the ring.',

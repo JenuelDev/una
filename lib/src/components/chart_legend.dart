@@ -11,8 +11,8 @@ import 'package:una/src/utils/debug_check.dart';
 /// ```dart
 /// Column(
 ///   children: [
-///     LineChart(labels: months, series: series),
-///     ChartLegend(entries: series),
+///     UnaLineChart(labels: months, series: series),
+///     UnaChartLegend(entries: series),
 ///   ],
 /// )
 /// ```
@@ -21,16 +21,16 @@ import 'package:una/src/utils/debug_check.dart';
 /// colour of its own takes the palette colour of its place in the list, as
 /// it does in the chart. The entries wrap onto more lines when they do not
 /// fit, and follow the reading direction.
-class ChartLegend extends StatelessWidget {
+class UnaChartLegend extends StatelessWidget {
   /// Creates a legend for [entries].
-  const ChartLegend({
+  const UnaChartLegend({
     required this.entries,
     this.alignment = WrapAlignment.center,
     super.key,
   });
 
   /// The series of a line or bar chart, or the segments of a donut.
-  final List<ChartEntry> entries;
+  final List<UnaChartEntry> entries;
 
   /// How the entries are placed along each line.
   final WrapAlignment alignment;
@@ -38,7 +38,7 @@ class ChartLegend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final chart = theme.chartTheme;
     final swatch = chart.legendSwatchSize ?? 10;
     final radius = BorderRadius.circular(

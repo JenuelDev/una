@@ -93,19 +93,19 @@ import 'package:una/src/utils/backdrop.dart';
 import 'package:una/src/utils/border.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 
-/// The default [ThemeVariant]: shadcn/ui's v4 components, rendered in one
+/// The default [UnaThemeVariant]: shadcn/ui's v4 components, rendered in one
 /// of its styles.
 ///
-/// Shows focus as an outward ring. `ThemeData` uses it unless
+/// Shows focus as an outward ring. `UnaThemeData` uses it unless
 /// `disableSecondaryBorder` is true.
-class DefaultThemeVariant extends ThemeVariant {
+class DefaultThemeVariant extends UnaThemeVariant {
   /// Creates the variant.
   ///
   /// [style] defaults to [StyleTokens.fluid], [formFactor] to
   /// [FormFactor.desktop] and [spacing] to the 4px step. A null
   /// [menuColorScheme] makes menus follow [colorScheme], and a null
   /// [menuTranslucent] makes them follow the style. [menuAccent] defaults
-  /// to [MenuAccent.subtle].
+  /// to [UnaMenuAccent.subtle].
   DefaultThemeVariant({
     required this.colorScheme,
     required this.radius,
@@ -115,19 +115,19 @@ class DefaultThemeVariant extends ThemeVariant {
     this.spacing = const Spacing(),
     this.menuColorScheme,
     this.menuTranslucent,
-    this.menuAccent = MenuAccent.subtle,
+    this.menuAccent = UnaMenuAccent.subtle,
   }) : baseStyle = style,
        style = style.forFormFactor(formFactor);
 
   @override
-  final ColorScheme colorScheme;
+  final UnaColorScheme colorScheme;
 
   /// The component ("md") radius. The rest of the scale derives from it.
   @override
   final BorderRadius radius;
 
   @override
-  final TextTheme effectiveTextTheme;
+  final UnaTextTheme effectiveTextTheme;
 
   /// The style this variant was created with, before its [formFactor] was
   /// applied.
@@ -153,7 +153,7 @@ class DefaultThemeVariant extends ThemeVariant {
   /// that scheme here and the menu component themes are derived from it while
   /// everything else keeps using [colorScheme]. Null means menus follow the
   /// page.
-  final ColorScheme? menuColorScheme;
+  final UnaColorScheme? menuColorScheme;
 
   /// Whether menu surfaces are translucent.
   ///
@@ -165,14 +165,14 @@ class DefaultThemeVariant extends ThemeVariant {
   /// menus solid even in a glass style.
   final bool? menuTranslucent;
 
-  /// How strongly menus highlight their rows; see [MenuAccent].
+  /// How strongly menus highlight their rows; see [UnaMenuAccent].
   ///
   /// It is carried here, as a choice, and read where the menu colours are
   /// derived ([menuItemHighlight]). It used to be written into the colour
   /// scheme instead — `accent = primary` — which recoloured everything
   /// else that draws with the accent: selected cards and chips, incoming
   /// chat bubbles, icon tiles.
-  final MenuAccent menuAccent;
+  final UnaMenuAccent menuAccent;
 
   /// The radius scale derived from [radius].
   @override
@@ -180,15 +180,15 @@ class DefaultThemeVariant extends ThemeVariant {
 
   @override
   DefaultThemeVariant rebuild({
-    ColorScheme? colorScheme,
+    UnaColorScheme? colorScheme,
     BorderRadius? radius,
-    TextTheme? effectiveTextTheme,
+    UnaTextTheme? effectiveTextTheme,
     StyleTokens? style,
     FormFactor? formFactor,
     Spacing? spacing,
     Object? menuColorScheme = unsetMenuColorScheme,
     Object? menuTranslucent = unsetMenuTranslucent,
-    MenuAccent? menuAccent,
+    UnaMenuAccent? menuAccent,
   }) {
     return DefaultThemeVariant(
       colorScheme: colorScheme ?? this.colorScheme,
@@ -201,7 +201,7 @@ class DefaultThemeVariant extends ThemeVariant {
       // sentinel distinguishes "not passed" from "reset to null".
       menuColorScheme: identical(menuColorScheme, unsetMenuColorScheme)
           ? this.menuColorScheme
-          : menuColorScheme as ColorScheme?,
+          : menuColorScheme as UnaColorScheme?,
       menuTranslucent: identical(menuTranslucent, unsetMenuTranslucent)
           ? this.menuTranslucent
           : menuTranslucent as bool?,
@@ -272,7 +272,7 @@ class DefaultThemeVariant extends ThemeVariant {
   /// A variant is built from a scheme, not a [Brightness], so dark-only
   /// treatments (`dark:bg-input/30`, `dark:ring-foreground/10`) key off the
   /// background's luminance.
-  static bool _schemeIsDark(ColorScheme scheme) =>
+  static bool _schemeIsDark(UnaColorScheme scheme) =>
       scheme.background.computeLuminance() < .5;
 
   bool get _isDark => _schemeIsDark(colorScheme);
@@ -285,18 +285,18 @@ class DefaultThemeVariant extends ThemeVariant {
       color.withValues(alpha: color.a * factor);
 
   /// Resolves one of the named washes a style can paint, against [scheme].
-  Color? _fill(SurfaceFill fill, ColorScheme scheme) => switch (fill) {
-    SurfaceFill.none => null,
-    SurfaceFill.background => scheme.background,
-    SurfaceFill.muted => scheme.muted,
-    SurfaceFill.muted50 => _wash(scheme.muted, .5),
-    SurfaceFill.input20 => _wash(scheme.input, .2),
-    SurfaceFill.input30 => _wash(scheme.input, .3),
-    SurfaceFill.input50 => _wash(scheme.input, .5),
-    SurfaceFill.input90 => _wash(scheme.input, .9),
-    SurfaceFill.glass => _wash(scheme.card, style.glassStrongOpacity),
-    SurfaceFill.secondary => scheme.secondary,
-    SurfaceFill.card => scheme.card,
+  Color? _fill(UnaSurfaceFill fill, UnaColorScheme scheme) => switch (fill) {
+    UnaSurfaceFill.none => null,
+    UnaSurfaceFill.background => scheme.background,
+    UnaSurfaceFill.muted => scheme.muted,
+    UnaSurfaceFill.muted50 => _wash(scheme.muted, .5),
+    UnaSurfaceFill.input20 => _wash(scheme.input, .2),
+    UnaSurfaceFill.input30 => _wash(scheme.input, .3),
+    UnaSurfaceFill.input50 => _wash(scheme.input, .5),
+    UnaSurfaceFill.input90 => _wash(scheme.input, .9),
+    UnaSurfaceFill.glass => _wash(scheme.card, style.glassStrongOpacity),
+    UnaSurfaceFill.secondary => scheme.secondary,
+    UnaSurfaceFill.card => scheme.card,
   };
 
   /// A card's hairline outline, shadcn's `ring-foreground/10`.
@@ -310,7 +310,7 @@ class DefaultThemeVariant extends ThemeVariant {
   /// A popover or menu outline on the page palette.
   Color get surfaceBorderColor => _surfaceBorderColorOf(colorScheme);
 
-  Color _surfaceBorderColorOf(ColorScheme scheme) => _wash(
+  Color _surfaceBorderColorOf(UnaColorScheme scheme) => _wash(
     scheme.foreground,
     _schemeIsDark(scheme)
         ? style.surfaceBorderOpacityDark ?? style.surfaceBorderOpacity
@@ -351,14 +351,14 @@ class DefaultThemeVariant extends ThemeVariant {
   // --- Menus ---------------------------------------------------------------
 
   /// The palette menu surfaces are derived from; see [menuColorScheme].
-  ColorScheme get menuScheme => menuColorScheme ?? colorScheme;
+  UnaColorScheme get menuScheme => menuColorScheme ?? colorScheme;
 
   bool get _menuIsDark => _schemeIsDark(menuScheme);
 
   // --- Glass -----------------------------------------------------------
 
   /// [StyleTokens.popoverOpacity] for [scheme]'s brightness.
-  double _popoverOpacityOf(ColorScheme scheme) => _schemeIsDark(scheme)
+  double _popoverOpacityOf(UnaColorScheme scheme) => _schemeIsDark(scheme)
       ? style.popoverOpacityDark ?? style.popoverOpacity
       : style.popoverOpacity;
 
@@ -398,8 +398,8 @@ class DefaultThemeVariant extends ThemeVariant {
   /// The style's [StyleTokens.menuHighlightOpacity] for the scheme's
   /// brightness — unless [menuAccent] is bold: that asks for a filled
   /// highlight, and gets one.
-  double? _highlightWashOf(ColorScheme scheme) {
-    if (menuAccent == MenuAccent.bold) return null;
+  double? _highlightWashOf(UnaColorScheme scheme) {
+    if (menuAccent == UnaMenuAccent.bold) return null;
     return _schemeIsDark(scheme)
         ? style.menuHighlightOpacityDark ?? style.menuHighlightOpacity
         : style.menuHighlightOpacity;
@@ -424,7 +424,7 @@ class DefaultThemeVariant extends ThemeVariant {
   Color get menuItemHighlight {
     final wash = _menuHighlightWash;
     if (wash != null) return _wash(menuScheme.foreground, wash);
-    return menuAccent == MenuAccent.bold
+    return menuAccent == UnaMenuAccent.bold
         ? menuScheme.primary
         : menuScheme.accent;
   }
@@ -434,7 +434,7 @@ class DefaultThemeVariant extends ThemeVariant {
   /// on a bold highlight, and the row's resting colour on a wash.
   Color get menuItemHighlightForeground {
     if (_menuHighlightWash != null) return menuScheme.popoverForeground;
-    return menuAccent == MenuAccent.bold
+    return menuAccent == UnaMenuAccent.bold
         ? menuScheme.primaryForeground
         : menuScheme.accentForeground;
   }
@@ -551,8 +551,8 @@ class DefaultThemeVariant extends ThemeVariant {
       radii.resolve(style.calendarCellRadius);
 
   @override
-  ButtonTheme primaryButtonTheme() {
-    return ButtonTheme(
+  UnaButtonTheme primaryButtonTheme() {
+    return UnaButtonTheme(
       textStyle: style.label.apply(effectiveTextTheme.small),
       backgroundColor: colorScheme.primary,
       // `hover:bg-primary/80`.
@@ -572,10 +572,10 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ButtonTheme secondaryButtonTheme() {
+  UnaButtonTheme secondaryButtonTheme() {
     final fill =
         _fill(style.secondaryButtonFill, colorScheme) ?? colorScheme.secondary;
-    return ButtonTheme(
+    return UnaButtonTheme(
       textStyle: style.label.apply(effectiveTextTheme.small),
       backgroundColor: fill,
       // `hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]`:
@@ -601,11 +601,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ButtonTheme destructiveButtonTheme() {
+  UnaButtonTheme destructiveButtonTheme() {
     // The destructive button is a *soft* tint, not a solid fill:
     // `bg-destructive/10 text-destructive hover:bg-destructive/20`, one step
     // stronger in dark mode (`dark:bg-destructive/20 dark:hover:bg-destructive/30`).
-    return ButtonTheme(
+    return UnaButtonTheme(
       textStyle: style.label.apply(effectiveTextTheme.small),
       backgroundColor: _wash(colorScheme.destructive, _isDark ? .2 : .1),
       hoverBackgroundColor: _wash(colorScheme.destructive, _isDark ? .3 : .2),
@@ -633,10 +633,10 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ButtonTheme outlineButtonTheme() {
+  UnaButtonTheme outlineButtonTheme() {
     // `border-border bg-background hover:bg-muted hover:text-foreground`,
     // with `dark:bg-input/30 dark:border-input dark:hover:bg-input/50` — and
-    // per-style fills, which is what the [SurfaceFill] tokens carry.
+    // per-style fills, which is what the [UnaSurfaceFill] tokens carry.
     final fill = _fill(
       _isDark ? style.outlineButtonFillDark : style.outlineButtonFill,
       colorScheme,
@@ -645,7 +645,7 @@ class DefaultThemeVariant extends ThemeVariant {
       _isDark ? style.outlineButtonHoverFillDark : style.outlineButtonHoverFill,
       colorScheme,
     );
-    return ButtonTheme(
+    return UnaButtonTheme(
       textStyle: style.label.apply(effectiveTextTheme.small),
       backgroundColor: fill,
       // A scheme whose hover colour is a wash (blue's `muted` is 4% of the
@@ -677,11 +677,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ButtonTheme ghostButtonTheme() {
+  UnaButtonTheme ghostButtonTheme() {
     // `hover:bg-muted hover:text-foreground dark:hover:bg-muted/50`. The rest
     // colour is simply the inherited body colour — using the primary here
     // painted ghost content in the accent hue on themed palettes.
-    return ButtonTheme(
+    return UnaButtonTheme(
       textStyle: style.label.apply(effectiveTextTheme.small),
       hoverBackgroundColor: _isDark
           ? _wash(colorScheme.muted, .5)
@@ -701,13 +701,13 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ButtonTheme glassButtonTheme() {
+  UnaButtonTheme glassButtonTheme() {
     // What lies on the glass: the foreground, and a wash of it under the
     // pointer and the finger, so the response reads over any picture. The
-    // glass is drawn by the button (`GlassTheme`, Liquid Glass where the
+    // glass is drawn by the button (`UnaGlassTheme`, Liquid Glass where the
     // app draws it), and it is round: a capsule with a label, a circle
     // without, as glass controls are on iOS.
-    return ButtonTheme(
+    return UnaButtonTheme(
       textStyle: style.label.apply(effectiveTextTheme.small),
       hoverBackgroundColor: _wash(colorScheme.foreground, .08),
       pressedBackgroundColor: _wash(colorScheme.foreground, .14),
@@ -726,8 +726,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ButtonTheme linkButtonTheme() {
-    return ButtonTheme(
+  UnaButtonTheme linkButtonTheme() {
+    return UnaButtonTheme(
       textStyle: style.label.apply(effectiveTextTheme.small),
       foregroundColor: colorScheme.primary,
       hoverForegroundColor: colorScheme.primary,
@@ -740,44 +740,44 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ButtonSizesTheme buttonSizesTheme() {
+  UnaButtonSizesTheme buttonSizesTheme() {
     // Matches shadcn/ui's button sizes: default `h-9 px-4 py-2`,
     // sm `h-8 px-3`, lg `h-10 px-6`, icon `size-9`. The icon sizes are the
     // style's `[&_svg:not([class*='size-'])]:size-*`, which is why the square
     // sizes carry their own rather than reusing sm/lg.
-    return ButtonSizesTheme(
-      regular: ButtonSizeTheme(
+    return UnaButtonSizesTheme(
+      regular: UnaButtonSizeTheme(
         height: scaled(style.buttonHeight),
         padding: EdgeInsets.symmetric(horizontal: scaled(style.buttonPaddingX)),
         iconSize: scaled(style.buttonIconSize),
       ),
-      sm: ButtonSizeTheme(
+      sm: UnaButtonSizeTheme(
         height: scaled(style.buttonHeightSm),
         padding: EdgeInsets.symmetric(
           horizontal: scaled(style.buttonPaddingXSm),
         ),
         iconSize: scaled(style.buttonIconSizeSm),
       ),
-      lg: ButtonSizeTheme(
+      lg: UnaButtonSizeTheme(
         height: scaled(style.buttonHeightLg),
         padding: EdgeInsets.symmetric(
           horizontal: scaled(style.buttonPaddingXLg),
         ),
         iconSize: scaled(style.buttonIconSizeLg),
       ),
-      icon: ButtonSizeTheme(
+      icon: UnaButtonSizeTheme(
         height: scaled(style.iconButtonSize),
         width: scaled(style.iconButtonSize),
         padding: EdgeInsets.zero,
         iconSize: scaled(style.iconButtonIconSize),
       ),
-      iconSm: ButtonSizeTheme(
+      iconSm: UnaButtonSizeTheme(
         height: scaled(style.iconButtonSizeSm),
         width: scaled(style.iconButtonSizeSm),
         padding: EdgeInsets.zero,
         iconSize: scaled(style.iconButtonIconSizeSm),
       ),
-      iconLg: ButtonSizeTheme(
+      iconLg: UnaButtonSizeTheme(
         height: scaled(style.iconButtonSizeLg),
         width: scaled(style.iconButtonSizeLg),
         padding: EdgeInsets.zero,
@@ -787,13 +787,13 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  BadgeTheme primaryBadgeTheme() {
+  UnaBadgeTheme primaryBadgeTheme() {
     if (style.flatBadges) {
       return _flatBadgeTheme(colorScheme.foreground);
     }
     // No hover: the reference only restyles badges rendered as links
     // (`[a]:hover:bg-primary/80`); a plain badge is inert.
-    return BadgeTheme(
+    return UnaBadgeTheme(
       // `[&>svg]:size-3`.
       iconSize: scaled(style.badgeIconSize),
       backgroundColor: colorScheme.primary,
@@ -805,13 +805,13 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  BadgeTheme secondaryBadgeTheme() {
+  UnaBadgeTheme secondaryBadgeTheme() {
     if (style.flatBadges) {
       return _flatBadgeTheme(colorScheme.mutedForeground);
     }
     final fill =
         _fill(style.secondaryBadgeFill, colorScheme) ?? colorScheme.secondary;
-    return BadgeTheme(
+    return UnaBadgeTheme(
       // `[&>svg]:size-3`.
       iconSize: scaled(style.badgeIconSize),
       backgroundColor: fill,
@@ -825,13 +825,13 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  BadgeTheme destructiveBadgeTheme() {
+  UnaBadgeTheme destructiveBadgeTheme() {
     if (style.flatBadges) {
       return _flatBadgeTheme(colorScheme.destructive);
     }
     // A soft tint like the destructive button:
     // `bg-destructive/10 text-destructive dark:bg-destructive/20`.
-    return BadgeTheme(
+    return UnaBadgeTheme(
       // `[&>svg]:size-3`.
       iconSize: scaled(style.badgeIconSize),
       backgroundColor: _wash(colorScheme.destructive, _isDark ? .2 : .1),
@@ -843,11 +843,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  BadgeTheme outlineBadgeTheme() {
+  UnaBadgeTheme outlineBadgeTheme() {
     if (style.flatBadges) {
       return _flatBadgeTheme(colorScheme.foreground);
     }
-    return BadgeTheme(
+    return UnaBadgeTheme(
       // `[&>svg]:size-3`.
       iconSize: scaled(style.badgeIconSize),
       foregroundColor: colorScheme.foreground,
@@ -884,7 +884,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   /// `sera`'s badges are bare uppercase captions: no fill, border or padding.
-  BadgeTheme _flatBadgeTheme(Color foreground) => BadgeTheme(
+  UnaBadgeTheme _flatBadgeTheme(Color foreground) => UnaBadgeTheme(
     // `[&>svg]:size-3`.
     iconSize: scaled(style.badgeIconSize),
     foregroundColor: foreground,
@@ -894,8 +894,8 @@ class DefaultThemeVariant extends ThemeVariant {
   );
 
   @override
-  AvatarTheme avatarTheme() {
-    return AvatarTheme(
+  UnaAvatarTheme avatarTheme() {
+    return UnaAvatarTheme(
       // `size-8`, with `size-10` as the large step.
       size: Size.square(style.avatarSize),
       shape: const CircleBorder(),
@@ -904,13 +904,13 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  BreadcrumbTheme breadcrumbTheme() {
-    return BreadcrumbTheme(
-      // No default `ellipsis` widget: [BreadcrumbEllipsis] already renders
+  UnaBreadcrumbTheme breadcrumbTheme() {
+    return UnaBreadcrumbTheme(
+      // No default `ellipsis` widget: [UnaBreadcrumbEllipsis] already renders
       // the same icon from `ellipsisSize` and `colorScheme.mutedForeground`,
       // and nothing reads this field. Defaulting it to a non-const Widget gave
-      // BreadcrumbTheme identity equality, which propagated all the way up
-      // and made every ThemeData unequal to every other.
+      // UnaBreadcrumbTheme identity equality, which propagated all the way up
+      // and made every UnaThemeData unequal to every other.
       spacing: 10,
       ellipsisSize: 16,
       separatorSize: 14,
@@ -952,8 +952,8 @@ class DefaultThemeVariant extends ThemeVariant {
       : style.tooltipOpacity;
 
   @override
-  TooltipTheme tooltipTheme() {
-    return TooltipTheme(
+  UnaTooltipTheme tooltipTheme() {
+    return UnaTooltipTheme(
       // The tooltip pops out of its trigger on the motion tokens, read
       // where it is built.
       // `px-3 py-1.5` — fixed across the styles, unlike the popover's.
@@ -996,11 +996,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  PopoverTheme popoverTheme() {
-    return PopoverTheme(
+  UnaPopoverTheme popoverTheme() {
+    return UnaPopoverTheme(
       // A popover — and every menu, select list and picker built on one —
       // arrives and leaves on the motion tokens, read where it is built so
-      // `ThemeData(motion:)` and reduced motion reach it.
+      // `UnaThemeData(motion:)` and reduced motion reach it.
       shadows: style.popoverShadow,
       textStyle: style.body.apply(effectiveTextTheme.muted),
       padding: EdgeInsets.all(scaled(style.popoverPadding)),
@@ -1014,8 +1014,8 @@ class DefaultThemeVariant extends ThemeVariant {
         ),
       ),
       filter: popoverFilter,
-      // For a popover that asks for an arrow (`Popover(showArrow: true)`,
-      // `HoverCard`): the tooltip's shape a step larger, for a surface
+      // For a popover that asks for an arrow (`UnaPopover(showArrow: true)`,
+      // `UnaHoverCard`): the tooltip's shape a step larger, for a surface
       // with wider corners — about 7 tall on a foot of 16.
       arrowSize: scaled(14),
       arrowRadius: style.itemRadius == RadiusToken.none ? 0 : 2,
@@ -1075,8 +1075,8 @@ class DefaultThemeVariant extends ThemeVariant {
 
   /// The text theme used when the caller gives none: the [TextDefaultTheme]
   /// styles in the platform font.
-  static TextTheme get defaultTextTheme {
-    return TextTheme.custom(
+  static UnaTextTheme get defaultTextTheme {
+    return UnaTextTheme.custom(
       h1Large: TextDefaultTheme.h1Large(),
       h1: TextDefaultTheme.h1(),
       h2: TextDefaultTheme.h2(),
@@ -1095,10 +1095,10 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SelectTheme selectTheme() {
-    return SelectTheme(
-      minWidth: Select.defaultMinWidth,
-      maxHeight: Select.defaultMaxHeight,
+  UnaSelectTheme selectTheme() {
+    return UnaSelectTheme(
+      minWidth: UnaSelect.defaultMinWidth,
+      maxHeight: UnaSelect.defaultMaxHeight,
       // The reference pins the trigger at the field height
       // (`data-[size=default]:h-9` and friends), which is what keeps it level
       // with inputs and buttons on a row; its `py-2` never gets to act on a
@@ -1140,10 +1140,10 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SelectOptionTheme selectOptionTheme() {
+  UnaSelectOptionTheme selectOptionTheme() {
     // `focus:bg-accent focus:text-accent-foreground`, with every descendant —
     // check icon included — following the highlight's foreground.
-    return SelectOptionTheme(
+    return UnaSelectOptionTheme(
       padding: EdgeInsets.symmetric(
         horizontal: scaled(style.itemPaddingX),
         vertical: scaled(style.itemPaddingY),
@@ -1162,8 +1162,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  CardTheme cardTheme() {
-    return CardTheme(
+  UnaCardTheme cardTheme() {
+    return UnaCardTheme(
       backgroundColor: _wash(
         colorScheme.card,
         _isDark
@@ -1193,8 +1193,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  CarouselTheme carouselTheme() {
-    return CarouselTheme(
+  UnaCarouselTheme carouselTheme() {
+    return UnaCarouselTheme(
       spacing: scaled(style.gapMd),
       // An icon button's size, so on a phone the arrows are touch targets.
       arrowSize: scaled(style.iconButtonSize),
@@ -1221,14 +1221,14 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SwitchTheme switchTheme() {
+  UnaSwitchTheme switchTheme() {
     final width = style.switchWidth;
     final height = style.switchHeight;
     // The thumb is inset by whatever is left over, so a style that specifies
     // a bigger thumb automatically gets a tighter track.
     final margin = (height - style.switchThumbSize) / 2;
     final radius = BorderRadius.all(Radius.circular(height / 2));
-    return SwitchTheme(
+    return UnaSwitchTheme(
       width: width,
       height: height,
       margin: margin,
@@ -1264,11 +1264,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  CheckboxTheme checkboxTheme() {
+  UnaCheckboxTheme checkboxTheme() {
     final checkboxRadius = BorderRadius.all(
       Radius.circular(style.checkboxRadius),
     );
-    return CheckboxTheme(
+    return UnaCheckboxTheme(
       size: scaled(style.checkboxSize),
       color: colorScheme.primary,
       uncheckedColor: uncheckedControlFill,
@@ -1296,8 +1296,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TextFieldTheme textFieldTheme() {
-    return TextFieldTheme(
+  UnaTextFieldTheme textFieldTheme() {
+    return UnaTextFieldTheme(
       style: style.field.apply(effectiveTextTheme.muted),
       placeholderStyle: style.field.apply(effectiveTextTheme.muted),
       inputPadding: EdgeInsets.zero,
@@ -1321,10 +1321,10 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TextSelectionTheme textSelectionTheme() {
-    return TextSelectionTheme(
+  UnaTextSelectionTheme textSelectionTheme() {
+    return UnaTextSelectionTheme(
       // The tint, not the primary: a handle is drawn straight on the page
-      // and the primary is tuned as a button fill (see `ColorScheme.tint`).
+      // and the primary is tuned as a button fill (see `UnaColorScheme.tint`).
       handleColor: colorScheme.tint,
       // Literals, like a caret's width: a handle is a mark on the text, not
       // a control that follows the spacing step.
@@ -1364,7 +1364,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  RadioTheme radioTheme() {
+  UnaRadioTheme radioTheme() {
     // The radio itself is a circle, so its ring is fully rounded too.
     final focusRing = UnaBorder.all(
       borderRadius: const BorderRadius.all(Radius.circular(9999)),
@@ -1376,7 +1376,7 @@ class DefaultThemeVariant extends ThemeVariant {
     // dot, no fill; every other style fills with the primary and cuts the
     // dot out of it in the primary foreground.
     final outlined = style.radioCheckedOutline;
-    return RadioTheme(
+    return UnaRadioTheme(
       size: scaled(style.radioSize),
       // The dot is `size-2`; `luma` and `rhea` grow it a step in dark mode,
       // where their filled controls would otherwise swallow it.
@@ -1448,8 +1448,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ToastTheme toastTheme() {
-    return ToastTheme(
+  UnaToastTheme toastTheme() {
+    return UnaToastTheme(
       // A toast is a popover surface (sonner's `bg-popover
       // text-popover-foreground`), not the page's: on the page colour a
       // toast is text adrift on the page. In a style whose popovers are
@@ -1533,8 +1533,8 @@ class DefaultThemeVariant extends ThemeVariant {
   );
 
   @override
-  AlertTheme primaryAlertTheme() {
-    return AlertTheme(
+  UnaAlertTheme primaryAlertTheme() {
+    return UnaAlertTheme(
       iconPadding: _alertIconPadding,
       decoration: _alertDecoration(accent: colorScheme.foreground),
       iconColor: colorScheme.cardForeground,
@@ -1570,8 +1570,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  AlertTheme destructiveAlertTheme() {
-    return AlertTheme(
+  UnaAlertTheme destructiveAlertTheme() {
+    return UnaAlertTheme(
       iconPadding: _alertIconPadding,
       decoration: _alertDecoration(accent: colorScheme.destructive),
       iconColor: colorScheme.destructive,
@@ -1593,8 +1593,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  DialogTheme primaryDialogTheme() {
-    return DialogTheme(
+  UnaDialogTheme primaryDialogTheme() {
+    return UnaDialogTheme(
       // No `showCloseButton`: a dialog has no close button unless it asks for
       // one. A sheet keeps its own; see [sheetTheme].
       borderRadius: dialogRadius,
@@ -1604,7 +1604,7 @@ class DefaultThemeVariant extends ThemeVariant {
       backgroundColor: colorScheme.popover,
       border: Border.all(color: dialogBorderColor),
       // A dialog scales up and leaves on the motion tokens, read by
-      // `showDialog`.
+      // `showUnaDialog`.
       constraints: const BoxConstraints(maxWidth: 512),
       // shadcn's overlay is `bg-black/10` with `backdrop-blur-xs`: the blur is
       // what separates the dialog from the page, so the tint can stay light
@@ -1624,13 +1624,13 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  DialogTheme alertDialogTheme() {
-    return DialogTheme(
+  UnaDialogTheme alertDialogTheme() {
+    return UnaDialogTheme(
       backgroundColor: colorScheme.popover,
       border: Border.all(color: dialogBorderColor),
       borderRadius: dialogRadius,
       // A dialog scales up and leaves on the motion tokens, read by
-      // `showDialog`.
+      // `showUnaDialog`.
       constraints: const BoxConstraints(maxWidth: 512),
       // shadcn's overlay is `bg-black/10` with `backdrop-blur-xs`: the blur is
       // what separates the dialog from the page, so the tint can stay light
@@ -1649,8 +1649,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SliderTheme sliderTheme() {
-    return SliderTheme(
+  UnaSliderTheme sliderTheme() {
+    return UnaSliderTheme(
       mouseCursor: SystemMouseCursors.click,
       disabledMouseCursor: SystemMouseCursors.forbidden,
       min: 0,
@@ -1684,8 +1684,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SheetTheme sheetTheme() {
-    return SheetTheme(
+  UnaSheetTheme sheetTheme() {
+    return UnaSheetTheme(
       // shadcn's sheet and drawer are `bg-background` with a `border`
       // hairline, not the popover surface a dialog sits on.
       backgroundColor: colorScheme.background,
@@ -1711,11 +1711,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ActionSheetTheme actionSheetTheme() {
+  UnaActionSheetTheme actionSheetTheme() {
     final label = style.body
         .apply(effectiveTextTheme.p)
         .copyWith(color: colorScheme.foreground);
-    return ActionSheetTheme(
+    return UnaActionSheetTheme(
       padding: EdgeInsets.all(scaled(8)),
       // A row is a touch target first: a control's height and a little
       // air, never under 44.
@@ -1754,8 +1754,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ProgressBarTheme progressBarTheme() {
-    return ProgressBarTheme(
+  UnaProgressBarTheme progressBarTheme() {
+    return UnaProgressBarTheme(
       height: scaled(style.progressHeight),
       color: style.progressTinted ? colorScheme.tint : colorScheme.primary,
       // `bg-muted`, not the secondary, for the same reason as the slider —
@@ -1767,8 +1767,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  RefreshIndicatorTheme refreshIndicatorTheme() {
-    return RefreshIndicatorTheme(
+  UnaRefreshIndicatorTheme refreshIndicatorTheme() {
+    return UnaRefreshIndicatorTheme(
       size: scaled(40),
       strokeWidth: 2.5,
       color: colorScheme.tint,
@@ -1782,9 +1782,9 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  AccordionTheme accordionTheme() {
+  UnaAccordionTheme accordionTheme() {
     // An item opens on the motion tokens' surface spring.
-    return AccordionTheme(
+    return UnaAccordionTheme(
       icon: const PhosphorIcon(PhosphorIconsRegular.caretDown),
       padding: spacing.symmetric(vertical: 4),
       underlineTitleOnHover: true,
@@ -1798,8 +1798,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TableTheme tableTheme() {
-    return TableTheme(
+  UnaTableTheme tableTheme() {
+    return UnaTableTheme(
       diagonalDragBehavior: DiagonalDragBehavior.none,
       dragStartBehavior: DragStartBehavior.start,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
@@ -1835,8 +1835,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ResizableTheme resizableTheme() {
-    return ResizableTheme(
+  UnaResizableTheme resizableTheme() {
+    return UnaResizableTheme(
       showHandle: false,
       dividerThickness: 1,
       dividerSize: 8,
@@ -1859,7 +1859,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TabsTheme tabsTheme() {
+  UnaTabsTheme tabsTheme() {
     final listRadius = radii.resolve(style.tabsListRadius);
     // Concentric corners: the tab's radius is the list's less the padding
     // between them, so the two curves share a centre.
@@ -1890,7 +1890,7 @@ class DefaultThemeVariant extends ThemeVariant {
     // selected tab vanished into it. So the page colour stands for the
     // surface a card has in light, and in dark (where shadcn lifts it with
     // `bg-input/30`) for a wash a step above the strip.
-    final selectedFill = style.tabSelectedFill == SurfaceFill.background
+    final selectedFill = style.tabSelectedFill == UnaSurfaceFill.background
         ? (_isDark
               ? Color.alphaBlend(
                   _wash(colorScheme.input, 1.3),
@@ -1898,7 +1898,7 @@ class DefaultThemeVariant extends ThemeVariant {
                 )
               : colorScheme.card)
         : _fill(style.tabSelectedFill, colorScheme) ?? colorScheme.background;
-    return TabsTheme(
+    return UnaTabsTheme(
       dragStartBehavior: DragStartBehavior.start,
       padding: EdgeInsets.all(style.tabsListPadding),
       // The strip is `bg-muted rounded-lg p-[3px]`; each tab sits one radius
@@ -1938,7 +1938,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TextTheme textTheme() {
+  UnaTextTheme textTheme() {
     // shadcn's typography examples are a fixed prose scale — they do not
     // change with the style preset. Style roles reach components through their
     // own theme slots (`style.label.apply(...)` on buttons, menus, and so on),
@@ -1950,9 +1950,9 @@ class DefaultThemeVariant extends ThemeVariant {
     final small = style.small;
     // `muted` is a colour as much as a size: shadcn's is
     // `text-sm text-muted-foreground`. Components build on the raw
-    // `effectiveTextTheme`, so this only reaches `Theme.of(context).textTheme`.
-    // The scheme's colour is a default: a text theme that states its own
-    // muted colour keeps it.
+    // `effectiveTextTheme`, so this only reaches
+    // `UnaTheme.of(context).textTheme`. The scheme's colour is a default: a
+    // text theme that states its own muted colour keeps it.
     final muted = (small?.apply(t.muted) ?? t.muted).fallback(
       color: colorScheme.mutedForeground,
     );
@@ -1997,8 +1997,8 @@ class DefaultThemeVariant extends ThemeVariant {
       : style.glassOpacity;
 
   @override
-  GlassTheme glassTheme() {
-    return GlassTheme(
+  UnaGlassTheme glassTheme() {
+    return UnaGlassTheme(
       blur: style.glassBlur,
       saturation: style.glassSaturation,
       color: colorScheme.card,
@@ -2011,9 +2011,9 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  AppBarTheme appBarTheme() {
+  UnaAppBarTheme appBarTheme() {
     final opacity = _barOpacity;
-    return AppBarTheme(
+    return UnaAppBarTheme(
       height: scaled(style.appBarHeight),
       backgroundColor: _wash(colorScheme.bar, opacity),
       foregroundColor: colorScheme.foreground,
@@ -2029,7 +2029,7 @@ class DefaultThemeVariant extends ThemeVariant {
       gap: scaled(style.gapXl),
       titleStyle: style.title.apply(effectiveTextTheme.large),
       centerTitle: false,
-      surfaceBehavior: AppBarSurfaceBehavior.always,
+      surfaceBehavior: UnaAppBarSurfaceBehavior.always,
       // The headline of the app type scale; a style without one keeps the
       // prose scale's third heading. `display` is too big for a bar.
       largeTitleStyle:
@@ -2040,11 +2040,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  FloatingActionButtonTheme floatingActionButtonTheme() {
+  UnaFloatingActionButtonTheme floatingActionButtonTheme() {
     // As round as the action in the floating bottom bar; a square style
     // keeps its corners.
     final square = cardRadius == BorderRadius.zero;
-    return FloatingActionButtonTheme(
+    return UnaFloatingActionButtonTheme(
       size: scaled(style.fabSize),
       sizeSm: scaled(style.fabSizeSm),
       sizeLg: scaled(style.fabSizeLg),
@@ -2072,8 +2072,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  NavigationBarTheme navigationBarTheme() {
-    return NavigationBarTheme(
+  UnaNavigationBarTheme navigationBarTheme() {
+    return UnaNavigationBarTheme(
       itemWidth: scaled(style.navigationItemWidth),
       iconSize: scaled(style.navigationIconSize),
       gap: scaled(4),
@@ -2091,7 +2091,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  NavigationMenuTheme navigationMenuTheme() {
+  UnaNavigationMenuTheme navigationMenuTheme() {
     // A highlight in the panel is a menu row's: a wash of the foreground
     // where the style's floating surfaces are glass, and otherwise the
     // `bg-muted` the reference's newer styles hover with. It is worked out
@@ -2102,7 +2102,7 @@ class DefaultThemeVariant extends ThemeVariant {
     final hover = wash != null
         ? _wash(colorScheme.popoverForeground, wash)
         : colorScheme.muted;
-    return NavigationMenuTheme(
+    return UnaNavigationMenuTheme(
       // `gap-1` between entries, `mt-1.5` under the row, `p-2` in the
       // panel and around a link.
       gap: scaled(4),
@@ -2133,11 +2133,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  NavigationRailTheme navigationRailTheme() {
+  UnaNavigationRailTheme navigationRailTheme() {
     // The top bar's destinations, turned on their side: the same icon,
     // label and line, on the same bar surface.
     final opacity = _barOpacity;
-    return NavigationRailTheme(
+    return UnaNavigationRailTheme(
       width: scaled(72),
       extendedWidth: scaled(220),
       itemHeight: scaled(style.appBarHeight),
@@ -2171,7 +2171,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  BottomNavigationBarTheme bottomNavigationBarTheme() {
+  UnaBottomNavigationBarTheme bottomNavigationBarTheme() {
     // The bars' opacity, or thinner where the style asks for it — never
     // thicker, and solid when the bars are: `barOpacity` stays the one
     // switch between glass bars and solid ones.
@@ -2200,7 +2200,7 @@ class DefaultThemeVariant extends ThemeVariant {
     final fill = lift > 0
         ? Color.alphaBlend(_wash(colorScheme.foreground, lift), colorScheme.bar)
         : colorScheme.bar;
-    return BottomNavigationBarTheme(
+    return UnaBottomNavigationBarTheme(
       floating: style.bottomNavigationFloating,
       itemWidth: scaled(style.bottomNavigationItemWidth),
       itemHeight: scaled(style.bottomNavigationItemHeight),
@@ -2235,8 +2235,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ChipTheme chipTheme() {
-    return ChipTheme(
+  UnaChipTheme chipTheme() {
+    return UnaChipTheme(
       height: scaled(style.chipHeight),
       padding: EdgeInsets.symmetric(horizontal: scaled(style.chipPaddingX)),
       gap: scaled(style.chipGap),
@@ -2246,7 +2246,7 @@ class DefaultThemeVariant extends ThemeVariant {
       textStyle: (style.small ?? style.body)
           .apply(effectiveTextTheme.small)
           .copyWith(fontWeight: FontWeight.w500, height: 1),
-      backgroundColor: _fill(SurfaceFill.glass, colorScheme),
+      backgroundColor: _fill(UnaSurfaceFill.glass, colorScheme),
       hoverBackgroundColor: colorScheme.muted,
       foregroundColor: colorScheme.foregroundSubtle,
       borderColor: colorScheme.border,
@@ -2261,11 +2261,11 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ListSectionTheme listSectionTheme() {
+  UnaListSectionTheme listSectionTheme() {
     final tileX = scaled(style.cardPadding);
-    return ListSectionTheme(
+    return UnaListSectionTheme(
       margin: EdgeInsets.zero,
-      // The card's own fill and corners: null here, so a `CardTheme`
+      // The card's own fill and corners: null here, so a `UnaCardTheme`
       // override reaches the sections too.
       headerStyle: style.overline
           .apply(effectiveTextTheme.muted)
@@ -2296,8 +2296,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ListTileTheme listTileTheme() {
-    return ListTileTheme(
+  UnaListTileTheme listTileTheme() {
+    return UnaListTileTheme(
       padding: EdgeInsets.symmetric(
         horizontal: scaled(style.listTilePaddingX),
         vertical: scaled(style.listTilePaddingY),
@@ -2321,8 +2321,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ChatBubbleTheme chatBubbleTheme() {
-    return ChatBubbleTheme(
+  UnaChatBubbleTheme chatBubbleTheme() {
+    return UnaChatBubbleTheme(
       radius: style.chatBubbleRadius,
       tailRadius: style.chatBubbleTailRadius,
       padding: EdgeInsets.symmetric(
@@ -2344,8 +2344,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ChatListTheme chatListTheme() {
-    return ChatListTheme(
+  UnaChatListTheme chatListTheme() {
+    return UnaChatListTheme(
       padding: EdgeInsets.all(scaled(style.gapMd)),
       spacing: scaled(style.gapSm + style.gapXs),
       groupSpacing: scaled(style.gapXs),
@@ -2357,8 +2357,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SwipeActionsTheme swipeActionsTheme() {
-    return SwipeActionsTheme(
+  UnaSwipeActionsTheme swipeActionsTheme() {
+    return UnaSwipeActionsTheme(
       // The row's edge over the actions, as a sheet of paper over another:
       // a soft falloff a few points wide, just enough to read as depth. A
       // dark page needs more of it to show at all.
@@ -2370,8 +2370,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  StreamingTextTheme streamingTextTheme() {
-    return const StreamingTextTheme(
+  UnaStreamingTextTheme streamingTextTheme() {
+    return const UnaStreamingTextTheme(
       revealRate: 90,
       catchUpDuration: Duration(milliseconds: 280),
       showCaret: true,
@@ -2382,8 +2382,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  IndicatorBadgeTheme indicatorBadgeTheme() {
-    return IndicatorBadgeTheme(
+  UnaIndicatorBadgeTheme indicatorBadgeTheme() {
+    return UnaIndicatorBadgeTheme(
       size: 18,
       dotSize: 10,
       padding: const EdgeInsets.symmetric(horizontal: 5),
@@ -2401,8 +2401,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  IconTileTheme iconTileTheme() {
-    return IconTileTheme(
+  UnaIconTileTheme iconTileTheme() {
+    return UnaIconTileTheme(
       size: scaled(40),
       iconSize: scaled(22),
       borderRadius: style.cardRadius == RadiusToken.none
@@ -2425,8 +2425,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TimelineTheme timelineTheme() {
-    return TimelineTheme(
+  UnaTimelineTheme timelineTheme() {
+    return UnaTimelineTheme(
       lineColor: colorScheme.borderStrong,
       lineWidth: 2,
       gap: scaled(14),
@@ -2436,7 +2436,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ChartTheme chartTheme() {
+  UnaChartTheme chartTheme() {
     // A bar's end follows the style's rows, capped so a thin bar in a round
     // style is still a bar and not a pill; a square style stays square.
     final barRadius = math.min(
@@ -2452,14 +2452,14 @@ class DefaultThemeVariant extends ThemeVariant {
     );
     final captionRole = style.caption;
     // The caption role's size and tracking at the text theme's own weight,
-    // in the muted colour (`TextTheme.caption`), with figures that line up.
+    // in the muted colour (`UnaTextTheme.caption`), with figures that line up.
     final caption = TextRole(
       fontSize: captionRole.fontSize,
       letterSpacing: captionRole.letterSpacing,
       height: captionRole.height,
     ).apply(effectiveTextTheme.caption);
     const figures = [FontFeature.tabularFigures()];
-    return ChartTheme(
+    return UnaChartTheme(
       gridColor: colorScheme.border,
       gridWidth: 1,
       axisTextStyle: caption.copyWith(
@@ -2518,7 +2518,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  BoardTheme boardTheme() {
+  UnaBoardTheme boardTheme() {
     final mobile = formFactor == FormFactor.mobile;
     // The column wraps its items concentrically: its radius is theirs plus
     // the padding between the two. A square style stays square.
@@ -2529,7 +2529,7 @@ class DefaultThemeVariant extends ThemeVariant {
         ? BorderRadius.zero
         : itemRadius + BorderRadius.circular(inset);
     final destructive = colorScheme.destructive;
-    return BoardTheme(
+    return UnaBoardTheme(
       columnWidth: scaled(mobile ? 360 : 288),
       columnMinWidth: scaled(240),
       columnMaxWidth: scaled(400),
@@ -2609,7 +2609,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ContextMenuTheme contextMenuTheme() => ContextMenuTheme(
+  UnaContextMenuTheme contextMenuTheme() => UnaContextMenuTheme(
     constraints: BoxConstraints(minWidth: scaled(style.menuMinWidth)),
     // The surface's `p-1`, split so a row's highlight stops at the padding on
     // every side: the surface takes the vertical half and each item wraps
@@ -2620,7 +2620,7 @@ class DefaultThemeVariant extends ThemeVariant {
     trailingPadding: spacing.directional(start: 2),
     showDelay: const Duration(milliseconds: 100),
     height: menuItemHeight,
-    buttonVariant: ButtonVariant.ghost,
+    buttonVariant: UnaButtonVariant.ghost,
     itemDecoration: UnaDecoration(
       border: UnaBorder.all(borderRadius: itemRadius, width: 0),
       secondaryBorder: UnaBorder.none,
@@ -2689,7 +2689,7 @@ class DefaultThemeVariant extends ThemeVariant {
   );
 
   @override
-  CalendarTheme calendarTheme() => CalendarTheme(
+  UnaCalendarTheme calendarTheme() => UnaCalendarTheme(
     dayButtonDecoration: UnaDecoration(
       // Day cells sit on a tight grid, so the ring is kept to 2px rather than
       // the global 3px to avoid neighbouring cells colliding; its opacity is
@@ -2758,13 +2758,13 @@ class DefaultThemeVariant extends ThemeVariant {
       fontWeight: FontWeight.normal,
       color: colorScheme.foreground,
     ),
-    dayButtonOutsideMonthVariant: ButtonVariant.ghost,
+    dayButtonOutsideMonthVariant: UnaButtonVariant.ghost,
     dayButtonOutsideMonthTextStyle: textTheme().muted,
-    dayButtonVariant: ButtonVariant.ghost,
-    todayButtonVariant: ButtonVariant.secondary,
-    selectedDayButtonVariant: ButtonVariant.primary,
-    selectedDayButtonOutsideMonthVariant: ButtonVariant.secondary,
-    insideRangeDayButtonVariant: ButtonVariant.secondary,
+    dayButtonVariant: UnaButtonVariant.ghost,
+    todayButtonVariant: UnaButtonVariant.secondary,
+    selectedDayButtonVariant: UnaButtonVariant.primary,
+    selectedDayButtonOutsideMonthVariant: UnaButtonVariant.secondary,
+    insideRangeDayButtonVariant: UnaButtonVariant.secondary,
     weekdaysTextStyle: textTheme().muted.copyWith(fontSize: 12.8),
     weekdaysTextAlign: TextAlign.center,
     gridMainAxisSpacing: 8,
@@ -2778,8 +2778,8 @@ class DefaultThemeVariant extends ThemeVariant {
   );
 
   @override
-  DatePickerTheme datePickerTheme() {
-    return DatePickerTheme(
+  UnaDatePickerTheme datePickerTheme() {
+    return UnaDatePickerTheme(
       width: 276,
       popoverPadding: EdgeInsets.all(scaled(style.calendarPadding)),
       allowDeselection: true,
@@ -2790,7 +2790,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  WheelPickerTheme wheelPickerTheme() {
+  UnaWheelPickerTheme wheelPickerTheme() {
     // The lens is a piece of this system's glass laid on the surface the
     // wheel is in: where menus are washed (`una`) it is the same wash
     // of the foreground under a hairline, and in a style with solid menus
@@ -2799,7 +2799,7 @@ class DefaultThemeVariant extends ThemeVariant {
         ? style.menuHighlightOpacityDark ?? style.menuHighlightOpacity
         : style.menuHighlightOpacity;
     final rowStyle = style.body.apply(effectiveTextTheme.p);
-    return WheelPickerTheme(
+    return UnaWheelPickerTheme(
       // A row is a touch target on a phone: the style's control height.
       itemExtent: scaled(style.inputHeight),
       itemPadding: EdgeInsets.symmetric(
@@ -2825,8 +2825,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TimeFieldTheme timeFieldTheme() {
-    return TimeFieldTheme(
+  UnaTimeFieldTheme timeFieldTheme() {
+    return UnaTimeFieldTheme(
       axis: Axis.horizontal,
       spacing: 8,
       runSpacing: 4,
@@ -2861,8 +2861,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TimePickerTheme timePickerTheme() {
-    return TimePickerTheme(
+  UnaTimePickerTheme timePickerTheme() {
+    return UnaTimePickerTheme(
       popoverPadding: EdgeInsets.all(scaled(style.popoverPadding)),
       allowDeselection: true,
       sheetWheelItems: 5,
@@ -2870,8 +2870,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  OtpFieldTheme otpFieldTheme() {
-    return OtpFieldTheme(
+  UnaOtpFieldTheme otpFieldTheme() {
+    return UnaOtpFieldTheme(
       width: scaled(style.inputHeight),
       height: scaled(style.inputHeight),
       style: effectiveTextTheme.muted.copyWith(
@@ -2916,12 +2916,12 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  MenubarTheme menubarTheme() {
+  UnaMenubarTheme menubarTheme() {
     // The strip is `h-9 gap-1 rounded-md border p-1 shadow-xs`; its triggers
     // highlight with `bg-muted` on hover *and* while their menu is open
     // (`aria-expanded:bg-muted`) — not with the accent, which belongs to the
     // rows inside the menus.
-    return MenubarTheme(
+    return UnaMenubarTheme(
       borderRadius: controlRadius,
       padding: EdgeInsets.all(style.menubarPadding),
       border: UnaBorder.all(color: colorScheme.border, width: 1),
@@ -2932,7 +2932,7 @@ class DefaultThemeVariant extends ThemeVariant {
       ),
       // Border-box: the strip's height minus its padding and hairline.
       buttonHeight: scaled(style.menubarHeight) - 2 * style.menubarPadding - 2,
-      buttonVariant: ButtonVariant.ghost,
+      buttonVariant: UnaButtonVariant.ghost,
       buttonForegroundColor: colorScheme.foreground,
       buttonHoverForegroundColor: colorScheme.foreground,
       buttonHoverBackgroundColor: colorScheme.muted,
@@ -2945,8 +2945,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  DividerTheme dividerTheme() {
-    return DividerTheme(
+  UnaDividerTheme dividerTheme() {
+    return UnaDividerTheme(
       thickness: 1,
       color: colorScheme.border,
       verticalMargin: EdgeInsets.symmetric(
@@ -2959,9 +2959,9 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  StepperTheme stepperTheme() {
+  UnaStepperTheme stepperTheme() {
     final mobile = formFactor == FormFactor.mobile;
-    return StepperTheme(
+    return UnaStepperTheme(
       indicatorSize: scaled(mobile ? 32 : 28),
       indicatorColor: colorScheme.muted,
       indicatorBorderColor: colorScheme.border,
@@ -2992,9 +2992,9 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ToasterTheme toasterTheme() {
+  UnaToasterTheme toasterTheme() {
     final mobile = formFactor == FormFactor.mobile;
-    return ToasterTheme(
+    return UnaToasterTheme(
       // A phone shows a toast across the bottom, as wide as the page (up
       // to a width that still reads as a toast in landscape); a desktop in
       // the corner, at sonner's width.
@@ -3011,8 +3011,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  TextareaTheme textareaTheme() {
-    return TextareaTheme(
+  UnaTextareaTheme textareaTheme() {
+    return UnaTextareaTheme(
       style: style.field.apply(effectiveTextTheme.muted),
       placeholderStyle: style.field.apply(effectiveTextTheme.muted),
       inputPadding: EdgeInsets.zero,
@@ -3036,8 +3036,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  DefaultKeyboardToolbarTheme defaultKeyboardToolbarTheme() {
-    return DefaultKeyboardToolbarTheme(
+  UnaDefaultKeyboardToolbarTheme defaultKeyboardToolbarTheme() {
+    return UnaDefaultKeyboardToolbarTheme(
       backgroundColor: colorScheme.accent,
       doneText: 'Done',
       showDoneButton: true,
@@ -3047,7 +3047,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SkeletonTheme skeletonTheme() {
+  UnaSkeletonTheme skeletonTheme() {
     // The muted wash, a little stronger so a block holds its shape on a
     // card as well as on the page. The highlight is lighter in both modes:
     // in the light it is the wash thinned towards the page, in the dark the
@@ -3067,7 +3067,7 @@ class DefaultThemeVariant extends ThemeVariant {
         : base.withValues(
             alpha: (base.a * (_isDark ? 2 : .45)).clamp(0.0, 1.0),
           );
-    return SkeletonTheme(
+    return UnaSkeletonTheme(
       color: base,
       highlightColor: highlight,
       borderRadius: radius,
@@ -3078,12 +3078,12 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  ScrollAreaTheme scrollAreaTheme() {
+  UnaScrollAreaTheme scrollAreaTheme() {
     // `.cn-scroll-area-scrollbar` is `w-2.5 p-px border-l border-transparent`:
     // a 10px track holding a 7px thumb, inset 1px from the edge.
     // `.cn-scroll-area-thumb` is `rounded-full bg-border`, square in the
     // styles whose items are square (lyra, sera).
-    return ScrollAreaTheme(
+    return UnaScrollAreaTheme(
       thickness: scaled(10) - 3,
       crossAxisMargin: 1,
       mainAxisMargin: 1,
@@ -3098,8 +3098,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  KbdTheme kbdTheme() {
-    return KbdTheme(
+  UnaKbdTheme kbdTheme() {
+    return UnaKbdTheme(
       backgroundColor: colorScheme.muted,
       foregroundColor: colorScheme.mutedForeground,
       // No outline: shadcn's kbd is a plain `bg-muted rounded-sm` chip.
@@ -3114,28 +3114,28 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SpinnerTheme spinnerTheme() {
+  UnaSpinnerTheme spinnerTheme() {
     // No colour here: the spinner is `text-current` in the reference, so it
     // follows the ambient IconTheme — a primary button's spinner spins in
     // the primary foreground, a plain one in the page foreground. A colour
     // baked into the theme would override that everywhere.
     // No stroke or duration either: the stroke follows the size and each
     // variant keeps its own pace.
-    return const SpinnerTheme(size: 16);
+    return const UnaSpinnerTheme(size: 16);
   }
 
   @override
-  ToggleTheme toggleTheme() => _toggleTheme(borderWidth: 0);
+  UnaToggleTheme toggleTheme() => _toggleTheme(borderWidth: 0);
 
   @override
-  ToggleTheme outlineToggleTheme() => _toggleTheme(borderWidth: 1);
+  UnaToggleTheme outlineToggleTheme() => _toggleTheme(borderWidth: 1);
 
   /// Shared toggle metrics; outline adds `border-input shadow-xs`.
-  ToggleTheme _toggleTheme({required double borderWidth}) {
+  UnaToggleTheme _toggleTheme({required double borderWidth}) {
     // `hover:bg-muted hover:text-foreground aria-pressed:bg-muted` — the
     // pressed state is the muted surface, not the accent, and its size
     // follows the button metrics (`h-9 min-w-9 px-2.5`).
-    return ToggleTheme(
+    return UnaToggleTheme(
       hoverBackgroundColor: colorScheme.muted,
       selectedBackgroundColor: colorScheme.muted,
       selectedHoverBackgroundColor: colorScheme.muted,
@@ -3161,8 +3161,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  EmptyTheme emptyTheme() {
-    return EmptyTheme(
+  UnaEmptyTheme emptyTheme() {
+    return UnaEmptyTheme(
       padding: spacing.symmetric(horizontal: 6, vertical: 12),
       gap: 8,
       iconSize: 40,
@@ -3176,8 +3176,8 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  PaginationTheme paginationTheme() {
-    return PaginationTheme(
+  UnaPaginationTheme paginationTheme() {
+    return UnaPaginationTheme(
       gap: 4,
       mainAxisAlignment: MainAxisAlignment.center,
       siblingCount: 1,
@@ -3188,9 +3188,9 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  CollapsibleTheme collapsibleTheme() {
+  UnaCollapsibleTheme collapsibleTheme() {
     // It opens and shuts on the motion tokens' surface spring.
-    return const CollapsibleTheme(
+    return const UnaCollapsibleTheme(
       crossAxisAlignment: CrossAxisAlignment.stretch,
     );
   }
@@ -3214,14 +3214,14 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  SidebarTheme sidebarTheme() {
+  UnaSidebarTheme sidebarTheme() {
     // `text-sm` following the style's body role, coloured with the sidebar's
     // own foreground; `lyra` and `mira` drop to 12px through the role.
     final itemTextStyle = style.body
         .apply(effectiveTextTheme.small)
         .copyWith(color: colorScheme.sidebarForeground);
     final itemPaddingX = scaled(style.sidebarItemPaddingX);
-    return SidebarTheme(
+    return UnaSidebarTheme(
       // --sidebar-width: 16rem, --sidebar-width-icon: 3rem, mobile 18rem.
       width: scaled(256),
       collapsedWidth: scaled(48),
@@ -3284,7 +3284,7 @@ class DefaultThemeVariant extends ThemeVariant {
   }
 
   @override
-  CommandTheme commandTheme() {
+  UnaCommandTheme commandTheme() {
     final pad = scaled(style.commandPadding);
     // `.cn-command-input-group`: an `--input` wash inside a soft `--input`
     // outline. The underlined styles keep only the bottom hairline (`sera`'s
@@ -3313,7 +3313,7 @@ class DefaultThemeVariant extends ThemeVariant {
             ),
       disableSecondaryBorder: true,
     );
-    return CommandTheme(
+    return UnaCommandTheme(
       backgroundColor: popoverSurfaceColor,
       surfaceFilter: popoverFilter,
       // `.cn-command` carries the surface hairline; shadow comes from the

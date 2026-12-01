@@ -9,10 +9,10 @@ part of 'app_bar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$AppBarTheme {
+mixin _$UnaAppBarTheme {
   bool get canMerge => true;
 
-  static AppBarTheme? lerp(AppBarTheme? a, AppBarTheme? b, double t) {
+  static UnaAppBarTheme? lerp(UnaAppBarTheme? a, UnaAppBarTheme? b, double t) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +25,7 @@ mixin _$AppBarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return AppBarTheme(
+    return UnaAppBarTheme(
       liquidGlass: t < 0.5 ? a.liquidGlass : b.liquidGlass,
       translucent: t < 0.5 ? a.translucent : b.translucent,
       height: lerpDouble$(a.height, b.height, t),
@@ -45,7 +45,7 @@ mixin _$AppBarTheme {
     );
   }
 
-  AppBarTheme copyWith({
+  UnaAppBarTheme copyWith({
     LiquidGlassMode? liquidGlass,
     bool? translucent,
     double? height,
@@ -59,13 +59,13 @@ mixin _$AppBarTheme {
     double? gap,
     TextStyle? titleStyle,
     bool? centerTitle,
-    AppBarSurfaceBehavior? surfaceBehavior,
+    UnaAppBarSurfaceBehavior? surfaceBehavior,
     TextStyle? largeTitleStyle,
     double? expandedHeight,
   }) {
-    final _this = (this as AppBarTheme);
+    final _this = (this as UnaAppBarTheme);
 
-    return AppBarTheme(
+    return UnaAppBarTheme(
       liquidGlass: liquidGlass ?? _this.liquidGlass,
       translucent: translucent ?? _this.translucent,
       height: height ?? _this.height,
@@ -85,8 +85,8 @@ mixin _$AppBarTheme {
     );
   }
 
-  AppBarTheme merge(AppBarTheme? other) {
-    final _this = (this as AppBarTheme);
+  UnaAppBarTheme merge(UnaAppBarTheme? other) {
+    final _this = (this as UnaAppBarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -128,8 +128,8 @@ mixin _$AppBarTheme {
       return false;
     }
 
-    final _this = (this as AppBarTheme);
-    final _other = (other as AppBarTheme);
+    final _this = (this as UnaAppBarTheme);
+    final _other = (other as UnaAppBarTheme);
 
     return _other.liquidGlass == _this.liquidGlass &&
         _other.translucent == _this.translucent &&
@@ -151,7 +151,7 @@ mixin _$AppBarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as AppBarTheme);
+    final _this = (this as UnaAppBarTheme);
 
     return Object.hash(
       runtimeType,

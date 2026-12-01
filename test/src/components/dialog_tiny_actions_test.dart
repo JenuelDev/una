@@ -11,10 +11,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       UnaApp(
-        home: Dialog(
+        home: UnaDialog(
           title: const Text('Delete'),
           actions: [
-            Button(
+            UnaButton(
               onPressed: () {},
               child: const Text(
                 'Delete this file and every one of its earlier versions now',
@@ -34,17 +34,17 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         formFactor: FormFactor.mobile,
-        home: Dialog(
+        home: UnaDialog(
           title: const Text('Share'),
           actions: [
-            Button.outline(onPressed: () {}, child: const Text('Cancel')),
+            UnaButton.outline(onPressed: () {}, child: const Text('Cancel')),
             // The theme that widens a button used to reach these two as
             // well: a button as wide as a row has no width to take.
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Button.ghost(onPressed: () {}, child: const Text('Copy')),
-                Button(onPressed: () {}, child: const Text('Send')),
+                UnaButton.ghost(onPressed: () {}, child: const Text('Copy')),
+                UnaButton(onPressed: () {}, child: const Text('Send')),
               ],
             ),
           ],
@@ -55,11 +55,11 @@ void main() {
     expect(tester.takeException(), isNull);
 
     final dialog = tester.getRect(find.byType(BackdropSurface));
-    final cancel = tester.getRect(find.widgetWithText(Button, 'Cancel'));
+    final cancel = tester.getRect(find.widgetWithText(UnaButton, 'Cancel'));
     expect(cancel.width, greaterThan(dialog.width - 60));
     // The two in the row keep their own widths, side by side.
-    final copy = tester.getRect(find.widgetWithText(Button, 'Copy'));
-    final send = tester.getRect(find.widgetWithText(Button, 'Send'));
+    final copy = tester.getRect(find.widgetWithText(UnaButton, 'Copy'));
+    final send = tester.getRect(find.widgetWithText(UnaButton, 'Send'));
     expect(copy.width, lessThan(120));
     expect(send.width, lessThan(120));
     expect(copy.center.dy, closeTo(send.center.dy, 1));
@@ -74,15 +74,18 @@ void main() {
     await tester.pumpWidget(
       UnaApp(
         formFactor: FormFactor.mobile,
-        home: Dialog(
+        home: UnaDialog(
           title: const Text('Share'),
           actions: [
             Flexible(
               child: Wrap(
                 verticalDirection: VerticalDirection.up,
                 children: [
-                  Button.outline(onPressed: () {}, child: const Text('Later')),
-                  Button(onPressed: () {}, child: const Text('Follow')),
+                  UnaButton.outline(
+                    onPressed: () {},
+                    child: const Text('Later'),
+                  ),
+                  UnaButton(onPressed: () {}, child: const Text('Follow')),
                 ],
               ),
             ),
@@ -92,8 +95,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    final later = tester.getRect(find.widgetWithText(Button, 'Later'));
-    final follow = tester.getRect(find.widgetWithText(Button, 'Follow'));
+    final later = tester.getRect(find.widgetWithText(UnaButton, 'Later'));
+    final follow = tester.getRect(find.widgetWithText(UnaButton, 'Follow'));
     expect(follow.width, later.width);
     expect(follow.center.dy, lessThan(later.center.dy));
   });
@@ -103,17 +106,17 @@ void main() {
   ) async {
     Widget app(FormFactor formFactor) => UnaApp(
       formFactor: formFactor,
-      home: Dialog(
+      home: UnaDialog(
         title: const Text('Delete'),
         actions: [
-          Button.outline(onPressed: () {}, child: const Text('Cancel')),
-          Button(onPressed: () {}, child: const Text('Delete')),
+          UnaButton.outline(onPressed: () {}, child: const Text('Cancel')),
+          UnaButton(onPressed: () {}, child: const Text('Delete')),
         ],
       ),
     );
     bool stacked() {
-      final cancel = tester.getCenter(find.widgetWithText(Button, 'Cancel'));
-      final delete = tester.getCenter(find.widgetWithText(Button, 'Delete'));
+      final cancel = tester.getCenter(find.widgetWithText(UnaButton, 'Cancel'));
+      final delete = tester.getCenter(find.widgetWithText(UnaButton, 'Delete'));
       return (cancel.dy - delete.dy).abs() > 10;
     }
 
@@ -153,7 +156,7 @@ void main() {
         formFactor: FormFactor.mobile,
         home: Padding(
           padding: EdgeInsets.all(16),
-          child: Dialog(title: Text('Floating')),
+          child: UnaDialog(title: Text('Floating')),
         ),
       ),
     );
@@ -170,7 +173,7 @@ void main() {
 BorderRadiusGeometry _radius(WidgetTester tester) => tester
     .widget<BackdropSurface>(
       find.descendant(
-        of: find.byType(Dialog),
+        of: find.byType(UnaDialog),
         matching: find.byType(BackdropSurface),
       ),
     )

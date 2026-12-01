@@ -8,9 +8,9 @@ void main() {
   group('built-in colour schemes', () {
     test('every one is reachable by name, light and dark', () {
       for (final scheme in ColorSchemes.values) {
-        expect(ColorScheme.fromName(scheme.name), scheme.light);
+        expect(UnaColorScheme.fromName(scheme.name), scheme.light);
         expect(
-          ColorScheme.fromName(scheme.name, brightness: Brightness.dark),
+          UnaColorScheme.fromName(scheme.name, brightness: Brightness.dark),
           scheme.dark,
         );
         expect(scheme.of(Brightness.dark), scheme.dark);
@@ -28,26 +28,26 @@ void main() {
 
     test("shadcn's palettes are gone", () {
       for (final name in ['blue', 'neutral', 'stone', 'zinc', 'teal']) {
-        expect(() => ColorScheme.fromName(name), throwsArgumentError);
+        expect(() => UnaColorScheme.fromName(name), throwsArgumentError);
       }
     });
 
     test('each charts in the green palette, per brightness', () {
       for (final scheme in ColorSchemes.values) {
-        expect(scheme.light.charts, ChartPalette.green.light);
-        expect(scheme.dark.charts, ChartPalette.green.dark);
+        expect(scheme.light.charts, UnaChartPalette.green.light);
+        expect(scheme.dark.charts, UnaChartPalette.green.dark);
       }
       // A seeded scheme too: the charts do not follow the accent.
       expect(
-        ColorScheme.fromSeed(const Color(0xFFE60076)).charts,
-        ChartPalette.green.light,
+        UnaColorScheme.fromSeed(const Color(0xFFE60076)).charts,
+        UnaChartPalette.green.light,
       );
       expect(
-        ColorScheme.fromSeed(
+        UnaColorScheme.fromSeed(
           const Color(0xFF808080),
           brightness: Brightness.dark,
         ).charts,
-        ChartPalette.green.dark,
+        UnaChartPalette.green.dark,
       );
     });
 
@@ -66,7 +66,7 @@ void main() {
   group('chart and sidebar fallbacks', () {
     // A hand-written scheme that sets only the required tokens: every shipped
     // palette now states its chart and sidebar tokens explicitly.
-    const bare = ColorScheme(
+    const bare = UnaColorScheme(
       background: Color(0xffffffff),
       foreground: Color(0xff020817),
       card: Color(0xfffefefe),
@@ -121,7 +121,7 @@ void main() {
     test('lerp interpolates the new tokens', () {
       final a = bare.copyWith(chart1: const Color(0xff000000));
       final b = bare.copyWith(chart1: const Color(0xffffffff));
-      final mid = ColorScheme.lerp(a, b, .5);
+      final mid = UnaColorScheme.lerp(a, b, .5);
       expect(mid.chart1.r, closeTo(.5, .05));
     });
   });

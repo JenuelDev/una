@@ -21,7 +21,7 @@ class _FormProfileExampleState extends State<FormProfileExample> {
           crossAxisAlignment: CrossAxisAlignment.start,
           gap: GapSize.lg,
           children: [
-            TextFormField(
+            UnaTextFormField(
               id: 'username',
               label: const Text('Username'),
               placeholder: const Text('Enter your username'),
@@ -33,7 +33,7 @@ class _FormProfileExampleState extends State<FormProfileExample> {
                 return null;
               },
             ),
-            CheckboxFormField(
+            UnaCheckboxFormField(
               id: 'terms',
               initialValue: false,
               inputLabel: const Text('I accept the terms and conditions'),
@@ -44,12 +44,12 @@ class _FormProfileExampleState extends State<FormProfileExample> {
                 return null;
               },
             ),
-            Button(
+            UnaButton(
               child: const Text('Submit'),
               onPressed: () {
                 if (formKey.currentState!.saveAndValidate()) {
-                  Toaster.of(context).show(
-                    Toast(
+                  UnaToaster.of(context).show(
+                    UnaToast(
                       title: const Text('Form submitted'),
                       description: Text('${formKey.currentState!.value}'),
                     ),

@@ -20,18 +20,20 @@ class AlertDefaultExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 16,
         children: [
-          Alert(
+          UnaAlert(
             icon: PhosphorIcon(PhosphorIconsRegular.checkCircle),
             title: Text('Success! Your changes have been saved'),
             description: Text(
               'This is an alert with icon, title and description.',
             ),
           ),
-          Alert(
+          UnaAlert(
             icon: PhosphorIcon(PhosphorIconsRegular.popcorn),
-            title: Text('This Alert has a title and an icon. No description.'),
+            title: Text(
+              'This Alert has a title and an icon. No description.',
+            ),
           ),
-          Alert.destructive(
+          UnaAlert.destructive(
             icon: PhosphorIcon(PhosphorIconsRegular.warningCircle),
             title: Text('Unable to process your payment.'),
             description: Column(
@@ -66,7 +68,7 @@ class AlertDestructiveExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 576),
-      child: const Alert.destructive(
+      child: const UnaAlert.destructive(
         icon: PhosphorIcon(PhosphorIconsRegular.warningCircle),
         title: Text('Error'),
         description: Text('Your session has expired. Please log in again.'),
@@ -78,7 +80,7 @@ class AlertDestructiveExample extends StatelessWidget {
 
 ## Success, warning and info
 
-`AlertVariant.success`, `.warning` and `.info` are tinted with the scheme's `success`, `warning` and `tint` colours and bring an icon of their own; `icon` replaces it. The default and destructive alerts show an icon only when given one.
+`UnaAlertVariant.success`, `.warning` and `.info` are tinted with the scheme's `success`, `warning` and `tint` colours and bring an icon of their own; `icon` replaces it. The default and destructive alerts show an icon only when given one.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -95,18 +97,18 @@ class AlertVariantsExample extends StatelessWidget {
         gap: GapSize.md,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Alert(
-            variant: AlertVariant.success,
+          UnaAlert(
+            variant: UnaAlertVariant.success,
             title: Text('Payment received'),
             description: Text('A receipt is on its way to your inbox.'),
           ),
-          Alert(
-            variant: AlertVariant.warning,
+          UnaAlert(
+            variant: UnaAlertVariant.warning,
             title: Text('Your trial ends in 3 days'),
             description: Text('Add a payment method to keep your projects.'),
           ),
-          Alert(
-            variant: AlertVariant.info,
+          UnaAlert(
+            variant: UnaAlertVariant.info,
             title: Text('A new version is available'),
             description: Text('Reload the page to get the latest changes.'),
           ),
@@ -145,8 +147,8 @@ class _AlertDismissibleExampleState extends State<AlertDismissibleExample> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (_shown)
-            Alert(
-              variant: AlertVariant.info,
+            UnaAlert(
+              variant: UnaAlertVariant.info,
               title: const Text('Scheduled maintenance'),
               description: const Text(
                 'Una Social will be read-only on Saturday from 02:00 to 03:00.',
@@ -155,7 +157,7 @@ class _AlertDismissibleExampleState extends State<AlertDismissibleExample> {
               onDismissed: () => setState(() => _shown = false),
             )
           else
-            Button.outline(
+            UnaButton.outline(
               onPressed: () => setState(() => _shown = true),
               child: const Text('Show it again'),
             ),

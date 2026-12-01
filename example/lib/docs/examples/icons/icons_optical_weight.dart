@@ -13,7 +13,7 @@ class IconsOpticalWeightExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -21,7 +21,7 @@ class IconsOpticalWeightExample extends StatelessWidget {
         const Gap.lg(),
         // Strength 0 for a subtree adds nothing: every size is the font's
         // own line, which is what a plain Icon draws.
-        Theme(
+        UnaTheme(
           data: theme.copyWith(
             phosphorIconTheme: const PhosphorIconTheme(strength: 0),
           ),
@@ -43,7 +43,7 @@ class _SizeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final caption = theme.textTheme.muted;
     final cell = _sizes.last + theme.layoutTheme.gap(GapSize.xl);
     return Column(

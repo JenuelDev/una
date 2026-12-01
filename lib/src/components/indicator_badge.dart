@@ -7,7 +7,7 @@ import 'package:una/src/utils/pop_in.dart';
 /// messages on an icon, presence on an avatar.
 ///
 /// ```dart
-/// IndicatorBadge(
+/// UnaIndicatorBadge(
 ///   count: 3,
 ///   child: const PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
 /// )
@@ -22,9 +22,9 @@ import 'package:una/src/utils/pop_in.dart';
 /// The badge pops in when it appears and out when it goes. While it is on
 /// its way out it keeps showing what it showed: a count that drops to zero
 /// leaves as the number it was, not as a `0`.
-class IndicatorBadge extends StatefulWidget {
+class UnaIndicatorBadge extends StatefulWidget {
   /// Creates a badge over [child].
-  const IndicatorBadge({
+  const UnaIndicatorBadge({
     this.child,
     this.count,
     this.label,
@@ -102,10 +102,10 @@ class IndicatorBadge extends StatefulWidget {
   }
 
   @override
-  State<IndicatorBadge> createState() => _IndicatorBadgeState();
+  State<UnaIndicatorBadge> createState() => _IndicatorBadgeState();
 }
 
-class _IndicatorBadgeState extends State<IndicatorBadge> {
+class _IndicatorBadgeState extends State<UnaIndicatorBadge> {
   // What the badge shows or, once it is hidden, what it last showed. The
   // badge pops out, so it stays on screen for the length of its exit — and
   // what hides it is usually the very value it would otherwise draw: a
@@ -114,7 +114,7 @@ class _IndicatorBadgeState extends State<IndicatorBadge> {
   late Widget? _label = widget.label;
 
   @override
-  void didUpdateWidget(IndicatorBadge oldWidget) {
+  void didUpdateWidget(UnaIndicatorBadge oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget._shown) {
       _count = widget.count;
@@ -124,7 +124,7 @@ class _IndicatorBadgeState extends State<IndicatorBadge> {
 
   @override
   Widget build(BuildContext context) {
-    final IndicatorBadge(
+    final UnaIndicatorBadge(
       :child,
       :maxCount,
       :alignment,
@@ -139,7 +139,7 @@ class _IndicatorBadgeState extends State<IndicatorBadge> {
     ) = widget;
     final count = _count;
     final label = _label;
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final badgeTheme = theme.indicatorBadgeTheme;
     final isDot = label == null && count == null;
 

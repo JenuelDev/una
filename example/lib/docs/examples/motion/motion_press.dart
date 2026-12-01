@@ -18,7 +18,7 @@ class _MotionPressExampleState extends State<MotionPressExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
 
     return Pressable(

@@ -14,7 +14,7 @@ class SkeletonTableExample extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (var row = 0; row < 5; row++)
-            SkeletonTableRow(columns: 4, flex: const [3, 2, 2, 1], row: row),
+            UnaSkeletonTableRow(columns: 4, flex: const [3, 2, 2, 1], row: row),
         ],
       ),
     );

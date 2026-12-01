@@ -9,12 +9,12 @@ part of 'context_menu.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ContextMenuTheme {
+mixin _$UnaContextMenuTheme {
   bool get canMerge => true;
 
-  static ContextMenuTheme? lerp(
-    ContextMenuTheme? a,
-    ContextMenuTheme? b,
+  static UnaContextMenuTheme? lerp(
+    UnaContextMenuTheme? a,
+    UnaContextMenuTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$ContextMenuTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ContextMenuTheme(
+    return UnaContextMenuTheme(
       constraints: BoxConstraints.lerp(a.constraints, b.constraints, t),
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       leadingPadding: EdgeInsetsGeometry.lerp(
@@ -112,7 +112,7 @@ mixin _$ContextMenuTheme {
     );
   }
 
-  ContextMenuTheme copyWith({
+  UnaContextMenuTheme copyWith({
     BoxConstraints? constraints,
     EdgeInsetsGeometry? padding,
     EdgeInsetsGeometry? leadingPadding,
@@ -122,7 +122,7 @@ mixin _$ContextMenuTheme {
     AnchorBase? anchor,
     Duration? showDelay,
     double? height,
-    ButtonVariant? buttonVariant,
+    UnaButtonVariant? buttonVariant,
     UnaDecoration? itemDecoration,
     TextStyle? textStyle,
     TextStyle? selectedTextStyle,
@@ -145,9 +145,9 @@ mixin _$ContextMenuTheme {
     Color? dividerColor,
     EdgeInsetsGeometry? dividerMargin,
   }) {
-    final _this = (this as ContextMenuTheme);
+    final _this = (this as UnaContextMenuTheme);
 
-    return ContextMenuTheme(
+    return UnaContextMenuTheme(
       constraints: constraints ?? _this.constraints,
       padding: padding ?? _this.padding,
       leadingPadding: leadingPadding ?? _this.leadingPadding,
@@ -187,8 +187,8 @@ mixin _$ContextMenuTheme {
     );
   }
 
-  ContextMenuTheme merge(ContextMenuTheme? other) {
-    final _this = (this as ContextMenuTheme);
+  UnaContextMenuTheme merge(UnaContextMenuTheme? other) {
+    final _this = (this as UnaContextMenuTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -258,8 +258,8 @@ mixin _$ContextMenuTheme {
       return false;
     }
 
-    final _this = (this as ContextMenuTheme);
-    final _other = (other as ContextMenuTheme);
+    final _this = (this as UnaContextMenuTheme);
+    final _other = (other as UnaContextMenuTheme);
 
     return _other.constraints == _this.constraints &&
         _other.padding == _this.padding &&
@@ -297,7 +297,7 @@ mixin _$ContextMenuTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ContextMenuTheme);
+    final _this = (this as UnaContextMenuTheme);
 
     return Object.hashAll([
       runtimeType,

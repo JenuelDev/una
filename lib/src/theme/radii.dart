@@ -14,7 +14,7 @@ enum RadiusToken {
   /// `rounded-sm`: 0.75 × `md`, 6px by default.
   sm,
 
-  /// The base step. `ThemeData.radius` is this one — it is what buttons,
+  /// The base step. `UnaThemeData.radius` is this one — it is what buttons,
   /// inputs and popovers use.
   md,
 

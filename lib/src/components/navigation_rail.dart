@@ -20,12 +20,12 @@ import 'package:una/src/utils/spring.dart';
 /// The destinations of an app down the start edge of a wide screen: an
 /// icon over a small label, with a line beside the selected one.
 ///
-/// `NavigationScaffold` builds it for `NavigationLayout.rail` — the middle
-/// ground between a `BottomNavigationBar` on a phone and a `NavigationBar`
-/// across the top of a desktop window — and it is not part of the
-/// package's public API: for a panel of sections down the side of a page,
-/// use a `Sidebar`, which also collapses to icons. Its look is
-/// `ThemeData.navigationRailTheme`.
+/// `UnaNavigationScaffold` builds it for `UnaNavigationLayout.rail` — the
+/// middle ground between a `UnaBottomNavigationBar` on a phone and a
+/// `UnaNavigationBar` across the top of a desktop window — and it is not part
+/// of the package's public API: for a panel of sections down the side of a
+/// page, use a `UnaSidebar`, which also collapses to icons. Its look is
+/// `UnaThemeData.navigationRailTheme`.
 ///
 /// With [extended] the labels sit beside the icons and the rail is as wide
 /// as a narrow sidebar; changing it morphs one arrangement into the other
@@ -54,7 +54,7 @@ class NavigationRail extends StatelessWidget {
   });
 
   /// The destinations, from the top.
-  final List<NavigationDestination> destinations;
+  final List<UnaNavigationDestination> destinations;
 
   /// The index of the selected destination, or null or out of range for
   /// none.
@@ -73,7 +73,7 @@ class NavigationRail extends StatelessWidget {
 
   /// A primary action between [leading] and the destinations: a round
   /// button, which carries its label when the rail is [extended].
-  final NavigationAction? action;
+  final UnaNavigationAction? action;
 
   /// Whether the labels sit beside the icons, in a wider rail.
   final bool extended;
@@ -84,7 +84,7 @@ class NavigationRail extends StatelessWidget {
   /// The width a [NavigationRail] takes in [context], including the safe
   /// area at the start edge and its hairline.
   static double widthOf(BuildContext context, {bool extended = false}) {
-    final rail = Theme.of(context).navigationRailTheme;
+    final rail = UnaTheme.of(context).navigationRailTheme;
     final padding = MediaQuery.paddingOf(context);
     final inset = Directionality.of(context) == TextDirection.rtl
         ? padding.right
@@ -118,7 +118,7 @@ class _Rail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final style = theme.navigationRailTheme;
     final compact = rail.width ?? style.width ?? 72;
     final wide = math.max(style.extendedWidth ?? 220, compact);
@@ -249,7 +249,7 @@ class _RailItem extends StatelessWidget {
     required this.compact,
   });
 
-  final NavigationDestination destination;
+  final UnaNavigationDestination destination;
   final bool selected;
   final VoidCallback? onPressed;
   final double t;
@@ -258,7 +258,7 @@ class _RailItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final style = theme.navigationRailTheme;
     final motion = Motion.of(context);
     final scheme = theme.colorScheme;
@@ -415,14 +415,14 @@ class _RailAction extends StatelessWidget {
     required this.compact,
   });
 
-  final NavigationAction action;
+  final UnaNavigationAction action;
   final double t;
   final double width;
   final double compact;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final style = theme.navigationRailTheme;
     final scheme = theme.colorScheme;
     final size = style.actionSize ?? 44;

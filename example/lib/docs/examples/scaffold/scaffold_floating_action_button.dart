@@ -15,33 +15,33 @@ class ScaffoldFloatingActionButtonExample extends StatefulWidget {
 
 class _ScaffoldFloatingActionButtonExampleState
     extends State<ScaffoldFloatingActionButtonExample> {
-  var _location = FloatingActionButtonLocation.end;
+  var _location = UnaFloatingActionButtonLocation.end;
   bool _footer = false;
   bool _button = true;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return PhoneFrame(
-      child: Scaffold(
-        appBar: const AppBar(title: Text('Notes')),
+      child: UnaScaffold(
+        appBar: const UnaAppBar(title: Text('Notes')),
         floatingActionButtonLocation: _location,
         floatingActionButton: _button
-            ? FloatingActionButton(
+            ? UnaFloatingActionButton(
                 icon: const PhosphorIcon(PhosphorIconsRegular.plus),
                 label: const Text('New note'),
                 onPressed: () {},
               )
             : null,
         footer: _footer
-            ? Glass(
+            ? UnaGlass(
                 frosted: false,
                 borderRadius: BorderRadius.zero,
                 padding: EdgeInsets.all(theme.layoutTheme.gap(GapSize.md)),
                 child: Text('3 notes selected', style: theme.textTheme.small),
               )
             : null,
-        body: PageContainer(
+        body: UnaPageContainer(
           scrollable: true,
           child: UnaColumn(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,20 +52,20 @@ class _ScaffoldFloatingActionButtonExampleState
                 spacing: theme.layoutTheme.gap(GapSize.sm),
                 runSpacing: theme.layoutTheme.gap(GapSize.sm),
                 children: [
-                  for (final location in FloatingActionButtonLocation.values)
-                    Chip(
+                  for (final location in UnaFloatingActionButtonLocation.values)
+                    UnaChip(
                       label: Text(location.name),
                       selected: location == _location,
                       onSelected: (_) => setState(() => _location = location),
                     ),
                 ],
               ),
-              Switch(
+              UnaSwitch(
                 value: _footer,
                 onChanged: (value) => setState(() => _footer = value),
                 label: const Text('Footer'),
               ),
-              Switch(
+              UnaSwitch(
                 value: _button,
                 onChanged: (value) => setState(() => _button = value),
                 label: const Text('Button'),

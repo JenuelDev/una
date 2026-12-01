@@ -45,7 +45,7 @@ const _hoverOff = {
 /// UnaGestureDetector(
 ///   onDoubleTap: _zoom,
 ///   onSecondaryTapDown: (details) => _showMenuAt(details.globalPosition),
-///   child: Button.outline(onPressed: _open, child: const Text('Photo')),
+///   child: UnaButton.outline(onPressed: _open, child: const Text('Photo')),
 /// )
 /// ```
 ///

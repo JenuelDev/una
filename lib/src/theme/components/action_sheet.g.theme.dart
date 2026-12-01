@@ -9,12 +9,12 @@ part of 'action_sheet.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ActionSheetTheme {
+mixin _$UnaActionSheetTheme {
   bool get canMerge => true;
 
-  static ActionSheetTheme? lerp(
-    ActionSheetTheme? a,
-    ActionSheetTheme? b,
+  static UnaActionSheetTheme? lerp(
+    UnaActionSheetTheme? a,
+    UnaActionSheetTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$ActionSheetTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ActionSheetTheme(
+    return UnaActionSheetTheme(
       padding: EdgeInsetsGeometry.lerp(a.padding, b.padding, t),
       rowHeight: lerpDouble$(a.rowHeight, b.rowHeight, t),
       rowPadding: EdgeInsetsGeometry.lerp(a.rowPadding, b.rowPadding, t),
@@ -67,7 +67,7 @@ mixin _$ActionSheetTheme {
     );
   }
 
-  ActionSheetTheme copyWith({
+  UnaActionSheetTheme copyWith({
     EdgeInsetsGeometry? padding,
     double? rowHeight,
     EdgeInsetsGeometry? rowPadding,
@@ -87,9 +87,9 @@ mixin _$ActionSheetTheme {
     double? cancelGap,
     BoxConstraints? dialogConstraints,
   }) {
-    final _this = (this as ActionSheetTheme);
+    final _this = (this as UnaActionSheetTheme);
 
-    return ActionSheetTheme(
+    return UnaActionSheetTheme(
       padding: padding ?? _this.padding,
       rowHeight: rowHeight ?? _this.rowHeight,
       rowPadding: rowPadding ?? _this.rowPadding,
@@ -111,8 +111,8 @@ mixin _$ActionSheetTheme {
     );
   }
 
-  ActionSheetTheme merge(ActionSheetTheme? other) {
-    final _this = (this as ActionSheetTheme);
+  UnaActionSheetTheme merge(UnaActionSheetTheme? other) {
+    final _this = (this as UnaActionSheetTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -157,8 +157,8 @@ mixin _$ActionSheetTheme {
       return false;
     }
 
-    final _this = (this as ActionSheetTheme);
-    final _other = (other as ActionSheetTheme);
+    final _this = (this as UnaActionSheetTheme);
+    final _other = (other as UnaActionSheetTheme);
 
     return _other.padding == _this.padding &&
         _other.rowHeight == _this.rowHeight &&
@@ -182,7 +182,7 @@ mixin _$ActionSheetTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ActionSheetTheme);
+    final _this = (this as UnaActionSheetTheme);
 
     return Object.hash(
       runtimeType,

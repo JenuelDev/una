@@ -16,7 +16,7 @@ class _ToolbarDockedExampleState extends State<ToolbarDockedExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       width: 380,
       clipBehavior: Clip.antiAlias,
@@ -41,7 +41,7 @@ class _ToolbarDockedExampleState extends State<ToolbarDockedExample> {
           MediaQuery.removePadding(
             context: context,
             removeBottom: true,
-            child: Toolbar(
+            child: UnaToolbar(
               floating: false,
               alignment: MainAxisAlignment.end,
               leading: Text('${formats.length} on'),
@@ -52,7 +52,7 @@ class _ToolbarDockedExampleState extends State<ToolbarDockedExample> {
                   ('underline', PhosphorIconsRegular.textUnderline),
                   ('link', PhosphorIconsRegular.link),
                 ])
-                  Toggle(
+                  UnaToggle(
                     value: formats.contains(name),
                     onChanged: (on) => setState(
                       () => on ? formats.add(name) : formats.remove(name),

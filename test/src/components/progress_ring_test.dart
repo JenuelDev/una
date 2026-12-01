@@ -13,7 +13,7 @@ void main() {
       tester
               .widget<CustomPaint>(
                 find.descendant(
-                  of: find.byType(ProgressRing),
+                  of: find.byType(UnaProgressRing),
                   matching: find.byType(CustomPaint),
                 ),
               )
@@ -30,7 +30,7 @@ void main() {
     Color? color,
     Color? trackColor,
   }) => Center(
-    child: ProgressRing(
+    child: UnaProgressRing(
       value: value,
       sweepAngle: sweepAngle,
       size: size,
@@ -42,15 +42,15 @@ void main() {
     ),
   );
 
-  group('ProgressRing', () {
+  group('UnaProgressRing', () {
     testWidgets('takes its colours from the progress bar and its size from '
         'the widget', (tester) async {
       await pumpUna(tester, ring());
-      final theme = themeOf(tester, find.byType(ProgressRing));
+      final theme = themeOf(tester, find.byType(UnaProgressRing));
       final painter = painterOf(tester);
       expect(painter.color, theme.progressBarTheme.color);
       expect(painter.trackColor, theme.progressBarTheme.trackColor);
-      expect(tester.getSize(find.byType(ProgressRing)), const Size(40, 40));
+      expect(tester.getSize(find.byType(UnaProgressRing)), const Size(40, 40));
       expect(painter.strokeWidth, 4);
 
       await pumpUna(
@@ -61,7 +61,7 @@ void main() {
           trackColor: const Color(0x00000000),
         ),
       );
-      expect(tester.getSize(find.byType(ProgressRing)), const Size(96, 96));
+      expect(tester.getSize(find.byType(UnaProgressRing)), const Size(96, 96));
       expect(painterOf(tester).strokeWidth, 6);
       expect(painterOf(tester).color, const Color(0xff112233));
     });
@@ -79,9 +79,9 @@ void main() {
       tester,
     ) async {
       Widget themed(double value) => Builder(
-        builder: (context) => Theme(
-          data: Theme.of(context).copyWith(
-            progressBarTheme: const ProgressBarTheme(
+        builder: (context) => UnaTheme(
+          data: UnaTheme.of(context).copyWith(
+            progressBarTheme: const UnaProgressBarTheme(
               spring: MotionSpring.instant,
             ),
           ),
@@ -139,11 +139,11 @@ void main() {
       await pumpUna(
         tester,
         ring(value: .2),
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
       );
       await tester.pumpWidget(
         UnaApp(
-          theme: ThemeData(motion: Motion.none),
+          theme: UnaThemeData(motion: Motion.none),
           formFactor: FormFactor.desktop,
           home: Directionality(
             textDirection: TextDirection.ltr,
@@ -170,7 +170,7 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.byType(ProgressRing));
+      await tester.tap(find.byType(UnaProgressRing));
       await tester.pump();
       expect(
         painterOf(tester).arc().sweep,
@@ -185,7 +185,7 @@ void main() {
       await pumpUna(
         tester,
         Center(
-          child: ProgressRing(
+          child: UnaProgressRing(
             value: null,
             child: Builder(
               builder: (context) {
@@ -287,7 +287,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final rect = tester.getRect(find.byType(ProgressRing));
+      final rect = tester.getRect(find.byType(UnaProgressRing));
       // On the ring at the top; nothing on it at the bottom.
       final top = await sampler.pixel(
         tester,
@@ -308,7 +308,7 @@ void main() {
       );
       expect(
         tester.getCenter(find.text('50%')),
-        tester.getCenter(find.byType(ProgressRing)),
+        tester.getCenter(find.byType(UnaProgressRing)),
       );
     });
 
@@ -318,7 +318,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await pumpUna(tester, ring(value: .42, semanticLabel: 'Uploading'));
       expect(
-        tester.getSemantics(find.byType(ProgressRing)),
+        tester.getSemantics(find.byType(UnaProgressRing)),
         matchesSemantics(label: 'Uploading', value: '42%'),
       );
       await pumpUna(
@@ -326,12 +326,12 @@ void main() {
         ring(semanticLabel: 'Storage', semanticValue: '12 of 50 GB'),
       );
       expect(
-        tester.getSemantics(find.byType(ProgressRing)),
+        tester.getSemantics(find.byType(UnaProgressRing)),
         matchesSemantics(label: 'Storage', value: '12 of 50 GB'),
       );
       await pumpUna(tester, ring(value: null, semanticLabel: 'Loading'));
       expect(
-        tester.getSemantics(find.byType(ProgressRing)),
+        tester.getSemantics(find.byType(UnaProgressRing)),
         matchesSemantics(label: 'Loading', isLiveRegion: true),
       );
       handle.dispose();
@@ -342,7 +342,7 @@ void main() {
         await expectBuildsInEveryLayout(
           tester,
           (_) => ring(child: const Text('5')),
-          theme: ThemeData(style: style),
+          theme: UnaThemeData(style: style),
         );
       }
     });
@@ -352,12 +352,12 @@ void main() {
     testWidgets('spins in paint: its arc moves and nothing is rebuilt', (
       tester,
     ) async {
-      await pumpUna(tester, const Center(child: Spinner()));
+      await pumpUna(tester, const Center(child: UnaSpinner()));
       final painter =
           tester
                   .widget<CustomPaint>(
                     find.descendant(
-                      of: find.byType(Spinner),
+                      of: find.byType(UnaSpinner),
                       matching: find.byType(CustomPaint),
                     ),
                   )

@@ -8,7 +8,7 @@ import '../../una_harness.dart';
 
 void main() {
   /// Pumps a scaffold with a titled bar at [scale] and returns the height
-  /// `AppBar.heightOf` reports under it.
+  /// `UnaAppBar.heightOf` reports under it.
   Future<double> pumpBar(
     WidgetTester tester,
     double scale, {
@@ -30,15 +30,15 @@ void main() {
         // sees is the bar itself.
         child: Builder(
           builder: (context) {
-            reported = AppBar.heightOf(context);
-            return Scaffold(
-              appBar: AppBar(
+            reported = UnaAppBar.heightOf(context);
+            return UnaScaffold(
+              appBar: UnaAppBar(
                 title: const Text('Inbox'),
                 centerTitle: centerTitle,
                 height: height,
                 automaticallyImplyLeading: false,
                 actions: [
-                  IconButton.ghost(
+                  UnaIconButton.ghost(
                     icon: const PhosphorIcon(PhosphorIconsRegular.gear),
                     onPressed: () {},
                   ),
@@ -56,14 +56,14 @@ void main() {
   }
 
   double barHeight(WidgetTester tester) =>
-      tester.getSize(find.byType(AppBar)).height;
+      tester.getSize(find.byType(UnaAppBar)).height;
 
-  group('AppBar and the text scale', () {
+  group('UnaAppBar and the text scale', () {
     testWidgets('at a scale of 1 or less it is exactly its style height', (
       tester,
     ) async {
       for (final formFactor in FormFactor.values) {
-        final theme = ThemeData(formFactor: formFactor);
+        final theme = UnaThemeData(formFactor: formFactor);
         final style = filledToolbarHeight(theme);
         // A filled bar keeps no margin above its toolbar where there is no
         // status bar, as here: its toolbar has room of its own.
@@ -89,7 +89,7 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
         await pumpBar(tester, scale);
         final title = tester.getRect(find.text('Inbox'));
-        final bar = tester.getRect(find.byType(AppBar));
+        final bar = tester.getRect(find.byType(UnaAppBar));
         expect(bar.height, 65, reason: 'scale $scale');
         // The whole line is inside the bar.
         expect(title.top, greaterThanOrEqualTo(bar.top));
@@ -111,10 +111,10 @@ void main() {
               centerTitle: centerTitle,
             );
             final reason = '$formFactor $scale centred: $centerTitle';
-            final theme = themeOf(tester, find.byType(AppBar));
+            final theme = themeOf(tester, find.byType(UnaAppBar));
             final style = theme.appBarTheme.height!;
             final title = tester.getRect(find.text('Inbox'));
-            final bar = tester.getRect(find.byType(AppBar));
+            final bar = tester.getRect(find.byType(UnaAppBar));
             expect(bar.height, greaterThan(style + 1), reason: reason);
             expect(title.height, lessThanOrEqualTo(bar.height - 1));
             expect(title.top, greaterThanOrEqualTo(bar.top), reason: reason);
@@ -156,7 +156,7 @@ void main() {
       expect(barHeight(tester), plain + 47);
     });
 
-    testWidgets('a SliverAppBar grows its toolbar as an AppBar does', (
+    testWidgets('a UnaSliverAppBar grows its toolbar as a UnaAppBar does', (
       tester,
     ) async {
       Future<double> toolbarOf(Widget bar) async {
@@ -168,7 +168,7 @@ void main() {
               data: MediaQuery.of(
                 context,
               ).copyWith(textScaler: const TextScaler.linear(3)),
-              child: Scaffold(body: bar),
+              child: UnaScaffold(body: bar),
             ),
           ),
         );
@@ -185,13 +185,13 @@ void main() {
       final plain = await toolbarOf(
         const Align(
           alignment: Alignment.topCenter,
-          child: AppBar(title: Text('Inbox')),
+          child: UnaAppBar(title: Text('Inbox')),
         ),
       );
       final sliver = await toolbarOf(
         const CustomScrollView(
           slivers: [
-            SliverAppBar(title: Text('Inbox')),
+            UnaSliverAppBar(title: Text('Inbox')),
             SliverToBoxAdapter(child: SizedBox(height: 2000)),
           ],
         ),

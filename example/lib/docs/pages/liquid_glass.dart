@@ -24,7 +24,7 @@ final liquidGlassDoc = ComponentDoc(
           id: 'liquid_glass_controls',
           title: 'One switch for the material',
           description:
-              '`ThemeData(liquidGlass: LiquidGlassTheme(mode: ...))`. '
+              '`UnaThemeData(liquidGlass: LiquidGlassTheme(mode: ...))`. '
               '`auto`, the default, is Liquid Glass on iOS and macOS — in a '
               'browser too — and frosted glass elsewhere; `always` and '
               '`never` decide for every platform.',
@@ -37,19 +37,19 @@ final liquidGlassDoc = ComponentDoc(
         children: [
           DocBullets(
             items: [
-              'Navigation chrome. On a phone or a tablet, `AppBar` has no '
+              'Navigation chrome. On a phone or a tablet, `UnaAppBar` has no '
                   'fill or edge of its own. The page under it is blurred '
                   'more the nearer the top, and only blurred, '
                   'with a leading button and the actions on glass '
                   'capsules. A desktop\'s top bar stays solid. Also the '
-                  'floating `BottomNavigationBar` and `NavigationScaffold`\'s '
-                  'bottom bar and rail, `Toolbar`, and a glass '
-                  '`FloatingActionButton`.',
+                  'floating `UnaBottomNavigationBar` and `UnaNavigationScaffold`\'s '
+                  'bottom bar and rail, `UnaToolbar`, and a glass '
+                  '`UnaFloatingActionButton`.',
               'Floating surfaces, which are popovers, menus, a select\'s '
-                  'list, `Command` in a dialog, `Dialog`, `Sheet`, toasts '
-                  'and `Glass`.',
+                  'list, `UnaCommand` in a dialog, `UnaDialog`, `UnaSheet`, toasts '
+                  'and `UnaGlass`.',
               'Lens controls, flat at rest and a lens under the finger, '
-                  'which are `Switch`, `Slider` and `SegmentedControl`.',
+                  'which are `UnaSwitch`, `UnaSlider` and `UnaSegmentedControl`.',
             ],
           ),
           DocParagraph(
@@ -57,20 +57,20 @@ final liquidGlassDoc = ComponentDoc(
             'them in glass.',
           ),
           DocParagraph(
-            'On a phone or a tablet a `DropdownMenu` morphs out of the button '
+            'On a phone or a tablet a `UnaDropdownMenu` morphs out of the button '
             'that opens it on a spring and gathers back into it when it '
-            'closes, still driven by a `PopoverController`. A desktop menu, '
+            'closes, still driven by a `UnaPopoverController`. A desktop menu, '
             'a right-click or long-press menu and a submenu are Una kit '
             'popovers on glass.',
           ),
           DocParagraph(
             'A component theme\'s `liquidGlass` field decides for that '
             'component alone, over the theme, so '
-            '`ThemeData(appBarTheme: AppBarTheme(liquidGlass: '
+            '`UnaThemeData(appBarTheme: UnaAppBarTheme(liquidGlass: '
             'LiquidGlassMode.never))` keeps a frosted app bar in a Liquid '
-            'Glass app. Menus and selects follow `PopoverTheme`\'s, '
-            '`SegmentedControl` follows `TabsTheme`\'s, and `Toolbar` '
-            'follows `BottomNavigationBarTheme`\'s.',
+            'Glass app. Menus and selects follow `UnaPopoverTheme`\'s, '
+            '`UnaSegmentedControl` follows `UnaTabsTheme`\'s, and `UnaToolbar` '
+            'follows `UnaBottomNavigationBarTheme`\'s.',
           ),
         ],
       ),
@@ -110,9 +110,9 @@ final liquidGlassDoc = ComponentDoc(
             'refraction, light, rim.',
           ),
           DocParagraph(
-            'A `Glass` panel keeps its own material on Liquid Glass, which '
+            'A `UnaGlass` panel keeps its own material on Liquid Glass, which '
             'is the tint of its `level`, and the blur and saturation of the '
-            'theme\'s `GlassTheme`, with the rim, light and refraction '
+            'theme\'s `UnaGlassTheme`, with the rim, light and refraction '
             'of Liquid Glass on top, so a panel that carries text reads the '
             'same either way.',
           ),

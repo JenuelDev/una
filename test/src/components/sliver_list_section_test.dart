@@ -16,7 +16,7 @@ void main() {
 
   Widget page({
     int count = 300,
-    ListSectionVariant variant = ListSectionVariant.card,
+    UnaListSectionVariant variant = UnaListSectionVariant.card,
     bool dividers = true,
     Widget? header = const Text('Packages'),
     Widget? footer = const Text('Read from the registry.'),
@@ -25,7 +25,7 @@ void main() {
   }) {
     Widget row(BuildContext context, int index) {
       built++;
-      return ListTile(
+      return UnaListTile(
         key: ValueKey('row $index'),
         leading: index.isEven ? const SizedBox(width: 28, height: 28) : null,
         title: Text('Package $index'),
@@ -43,7 +43,7 @@ void main() {
             slivers: [
               const SliverToBoxAdapter(child: SizedBox(height: 40)),
               if (children)
-                SliverListSection(
+                UnaSliverListSection(
                   header: header,
                   footer: footer,
                   variant: variant,
@@ -51,7 +51,7 @@ void main() {
                   children: [for (var i = 0; i < count; i++) row(context, i)],
                 )
               else
-                SliverListSection.builder(
+                UnaSliverListSection.builder(
                   header: header,
                   headerTrailing: const Text('See all'),
                   footer: footer,
@@ -70,16 +70,16 @@ void main() {
 
   // The section's own wrapper of a row carries the row's key too.
   Finder rowAt(int index) => find.byWidgetPredicate(
-    (widget) => widget is ListTile && widget.key == ValueKey('row $index'),
+    (widget) => widget is UnaListTile && widget.key == ValueKey('row $index'),
   );
 
-  ListSectionScope scopeOf(WidgetTester tester, int index) =>
-      ListSectionScope.maybeOf(tester.element(find.text('Package $index')))!;
+  UnaListSectionScope scopeOf(WidgetTester tester, int index) =>
+      UnaListSectionScope.maybeOf(tester.element(find.text('Package $index')))!;
 
   ScrollPosition position(WidgetTester tester) =>
       tester.state<ScrollableState>(find.byType(Scrollable).first).position;
 
-  group('SliverListSection', () {
+  group('UnaSliverListSection', () {
     testWidgets('builds in every layout at twice the text size', (
       tester,
     ) async {
@@ -101,7 +101,7 @@ void main() {
       position(tester).jumpTo(5000);
       await tester.pump();
       expect(rowAt(0), findsNothing);
-      expect(find.byType(ListTile), findsWidgets);
+      expect(find.byType(UnaListTile), findsWidgets);
       expect(tester.takeException(), isNull);
     });
 
@@ -109,21 +109,21 @@ void main() {
       tester,
     ) async {
       await pumpUna(tester, page(count: 4));
-      expect(scopeOf(tester, 0).position, ListSectionPosition.first);
-      expect(scopeOf(tester, 1).position, ListSectionPosition.middle);
-      expect(scopeOf(tester, 3).position, ListSectionPosition.last);
-      expect(scopeOf(tester, 0).variant, ListSectionVariant.card);
+      expect(scopeOf(tester, 0).position, UnaListSectionPosition.first);
+      expect(scopeOf(tester, 1).position, UnaListSectionPosition.middle);
+      expect(scopeOf(tester, 3).position, UnaListSectionPosition.last);
+      expect(scopeOf(tester, 0).variant, UnaListSectionVariant.card);
 
       await pumpUna(tester, page(count: 1));
-      expect(scopeOf(tester, 0).position, ListSectionPosition.only);
+      expect(scopeOf(tester, 0).position, UnaListSectionPosition.only);
     });
 
-    testWidgets('it looks as a ListSection does: the same card, the same '
+    testWidgets('it looks as a UnaListSection does: the same card, the same '
         'rows in the same places', (tester) async {
       const tiles = [
-        ListTile(key: ValueKey('row 0'), title: Text('Package 0')),
-        ListTile(key: ValueKey('row 1'), title: Text('Package 1')),
-        ListTile(key: ValueKey('row 2'), title: Text('Package 2')),
+        UnaListTile(key: ValueKey('row 0'), title: Text('Package 0')),
+        UnaListTile(key: ValueKey('row 1'), title: Text('Package 1')),
+        UnaListTile(key: ValueKey('row 2'), title: Text('Package 2')),
       ];
       await pumpUna(
         tester,
@@ -131,7 +131,7 @@ void main() {
           alignment: Alignment.topCenter,
           child: SizedBox(
             width: 360,
-            child: ListSection(
+            child: UnaListSection(
               header: Text('Packages'),
               footer: Text('Read from the registry.'),
               children: tiles,
@@ -147,7 +147,7 @@ void main() {
       final cardDecoration = tester
           .widget<Container>(
             find.descendant(
-              of: find.byType(Card),
+              of: find.byType(UnaCard),
               matching: find.byType(Container),
             ),
           )
@@ -156,7 +156,7 @@ void main() {
         tester
             .widget<Container>(
               find.descendant(
-                of: find.byType(Card),
+                of: find.byType(UnaCard),
                 matching: find.byType(Container),
               ),
             )
@@ -172,7 +172,7 @@ void main() {
             height: 500,
             child: CustomScrollView(
               slivers: [
-                SliverListSection(
+                UnaSliverListSection(
                   header: const Text('Packages'),
                   footer: const Text('Read from the registry.'),
                   children: tiles,
@@ -210,11 +210,11 @@ void main() {
         );
       }
       expect(find.byType(DecoratedSliver), findsOneWidget);
-      expect(find.byType(Card), findsNothing);
+      expect(find.byType(UnaCard), findsNothing);
     });
 
     testWidgets('the plain variant has no card', (tester) async {
-      await pumpUna(tester, page(variant: ListSectionVariant.plain));
+      await pumpUna(tester, page(variant: UnaListSectionVariant.plain));
       expect(find.byType(DecoratedSliver), findsNothing);
       expect(tester.getRect(rowAt(0)).left, tester.getRect(rowAt(1)).left);
       expect(tester.getSize(rowAt(0)).width, 360);
@@ -333,13 +333,13 @@ void main() {
             rebuild = setState;
             return CustomScrollView(
               slivers: [
-                SliverListSection.builder(
+                UnaSliverListSection.builder(
                   itemCount: order.length,
                   findChildIndexCallback: (key) {
                     final index = order.indexWhere((i) => keys[i] == key);
                     return index < 0 ? null : index;
                   },
-                  itemBuilder: (context, index) => ListTile(
+                  itemBuilder: (context, index) => UnaListTile(
                     key: keys[order[index]],
                     title: Text('Row ${order[index]}'),
                   ),

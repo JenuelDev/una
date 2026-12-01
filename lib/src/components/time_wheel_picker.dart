@@ -8,20 +8,20 @@ import 'package:una/src/theme/theme.dart';
 /// day period beside them on the 12-hour clock.
 ///
 /// ```dart
-/// TimeWheelPicker(
+/// UnaTimeWheelPicker(
 ///   value: _alarm,
 ///   onChanged: (time) => setState(() => _alarm = time),
 ///   minuteInterval: 5,
 /// )
 /// ```
 ///
-/// It is what `TimePicker` shows in its sheet on a phone, for use on its
+/// It is what `UnaTimePicker` shows in its sheet on a phone, for use on its
 /// own in a page or a dialog. The wheels share one lens (see
-/// [WheelPickerGroup]), the hours and minutes go round, and a time outside
+/// [UnaWheelPickerGroup]), the hours and minutes go round, and a time outside
 /// [min] and [max] is dimmed and cannot be rested on.
-class TimeWheelPicker extends StatelessWidget {
+class UnaTimeWheelPicker extends StatelessWidget {
   /// Creates wheels that show [value].
-  const TimeWheelPicker({
+  const UnaTimeWheelPicker({
     required this.value,
     required this.onChanged,
     this.minuteInterval = 1,
@@ -108,7 +108,7 @@ class TimeWheelPicker extends StatelessWidget {
     final minute = value.minute - value.minute % minuteInterval;
     final second = value.second - value.second % secondInterval;
 
-    final hours = WheelPicker<int>(
+    final hours = UnaWheelPicker<int>(
       semanticLabel: l.timePicker.hours,
       looping: true,
       enabled: enabled,
@@ -120,7 +120,7 @@ class TimeWheelPicker extends StatelessWidget {
             in twentyFour
                 ? [for (var h = 0; h < 24; h++) h]
                 : [12, for (var h = 1; h < 12; h++) h])
-          WheelPickerItem(
+          UnaWheelPickerItem(
             value: row,
             label: twentyFour ? two(row) : '$row',
             enabled: _reachable(
@@ -131,7 +131,7 @@ class TimeWheelPicker extends StatelessWidget {
       ],
     );
 
-    final minutes = WheelPicker<int>(
+    final minutes = UnaWheelPicker<int>(
       semanticLabel: l.timePicker.minutes,
       looping: true,
       enabled: enabled,
@@ -142,7 +142,7 @@ class TimeWheelPicker extends StatelessWidget {
       onChanged: (m) => _report(value.copyWith(minute: m)),
       items: [
         for (var m = 0; m < 60; m += minuteInterval)
-          WheelPickerItem(
+          UnaWheelPickerItem(
             value: m,
             label: two(m),
             enabled: _reachable(
@@ -155,7 +155,7 @@ class TimeWheelPicker extends StatelessWidget {
 
     final seconds = !showSeconds
         ? null
-        : WheelPicker<int>(
+        : UnaWheelPicker<int>(
             semanticLabel: l.timePicker.seconds,
             looping: true,
             enabled: enabled,
@@ -164,7 +164,7 @@ class TimeWheelPicker extends StatelessWidget {
             onChanged: (s) => _report(value.copyWith(second: s)),
             items: [
               for (var s = 0; s < 60; s += secondInterval)
-                WheelPickerItem(
+                UnaWheelPickerItem(
                   value: s,
                   label: two(s),
                   enabled: _reachable(
@@ -177,13 +177,13 @@ class TimeWheelPicker extends StatelessWidget {
 
     final periods = twentyFour
         ? null
-        : WheelPicker<DayPeriod>(
+        : UnaWheelPicker<DayPeriod>(
             semanticLabel: l.timePicker.period,
             enabled: enabled,
             value: period,
             onChanged: (p) => _report(value.withPeriod(p)),
             items: [
-              WheelPickerItem(
+              UnaWheelPickerItem(
                 value: DayPeriod.am,
                 label: l.timePicker.am,
                 enabled: _reachable(
@@ -191,7 +191,7 @@ class TimeWheelPicker extends StatelessWidget {
                   const TimeOfDay(hour: 11, minute: 59, second: 59),
                 ),
               ),
-              WheelPickerItem(
+              UnaWheelPickerItem(
                 value: DayPeriod.pm,
                 label: l.timePicker.pm,
                 enabled: _reachable(
@@ -218,14 +218,14 @@ class TimeWheelPicker extends StatelessWidget {
     );
     // Inside another group — a date beside a time — the wheels join its
     // lens.
-    if (WheelPickerGroup.encloses(context)) {
+    if (UnaWheelPickerGroup.encloses(context)) {
       return Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: Theme.of(context).wheelPickerTheme.gap ?? 0,
+        spacing: UnaTheme.of(context).wheelPickerTheme.gap ?? 0,
         children: [clock, ?periods],
       );
     }
-    return WheelPickerGroup(
+    return UnaWheelPickerGroup(
       visibleItems: visibleItems,
       mainAxisSize: mainAxisSize,
       children: [clock, ?periods],

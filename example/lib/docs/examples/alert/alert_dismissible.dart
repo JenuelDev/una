@@ -21,8 +21,8 @@ class _AlertDismissibleExampleState extends State<AlertDismissibleExample> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (_shown)
-            Alert(
-              variant: AlertVariant.info,
+            UnaAlert(
+              variant: UnaAlertVariant.info,
               title: const Text('Scheduled maintenance'),
               description: const Text(
                 'Una Social will be read-only on Saturday from 02:00 to 03:00.',
@@ -31,7 +31,7 @@ class _AlertDismissibleExampleState extends State<AlertDismissibleExample> {
               onDismissed: () => setState(() => _shown = false),
             )
           else
-            Button.outline(
+            UnaButton.outline(
               onPressed: () => setState(() => _shown = true),
               child: const Text('Show it again'),
             ),

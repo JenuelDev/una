@@ -16,11 +16,11 @@ class ShowcaseScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final gap = theme.layoutTheme.gap(GapSize.lg);
     return ColoredBox(
       color: theme.colorScheme.background,
-      child: PageContainer(
+      child: UnaPageContainer(
         scrollable: true,
         maxWidth: 1280,
         // One grid for the whole page, so every row lines up with the
@@ -64,7 +64,7 @@ class _Hero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final scheme = theme.colorScheme;
     final mobile = theme.formFactor == FormFactor.mobile;
     return Align(
@@ -95,13 +95,13 @@ class _Hero extends StatelessWidget {
               spacing: theme.layoutTheme.gap(GapSize.sm),
               runSpacing: theme.layoutTheme.gap(GapSize.sm),
               children: [
-                Button(
+                UnaButton(
                   leading: const PhosphorIcon(PhosphorIconsRegular.paintBrush),
                   onPressed: () =>
                       themeEditorOpenProvider.of(context).value = true,
                   child: const Text('Customize the theme'),
                 ),
-                Button.outline(
+                UnaButton.outline(
                   onPressed: () => appSectionProvider.of(context).value =
                       AppSection.components,
                   child: const Text('Browse components'),

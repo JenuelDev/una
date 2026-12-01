@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart' hide Theme, Tooltip;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
-import 'package:una/una.dart' hide Scaffold;
+import 'package:una/una.dart';
 
 /// The arrow points at the trigger, not at the middle of the bubble.
 ///
@@ -24,7 +24,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    final controller = PopoverController(isOpen: true);
+    final controller = UnaPopoverController(isOpen: true);
     addTearDown(controller.dispose);
 
     await tester.pumpWidget(
@@ -35,7 +35,7 @@ void main() {
             alignment: triggerAlignment,
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: triggerInset),
-              child: Tooltip(
+              child: UnaTooltip(
                 controller: controller,
                 builder: (context) => SizedBox(width: contentWidth, height: 20),
                 child: const SizedBox(
@@ -97,7 +97,7 @@ void main() {
     await pumpTooltip(tester, Alignment.centerRight, contentWidth: 380);
 
     final bubble = bubbleRect(tester);
-    final theme = Theme.of(tester.element(find.byType(Tooltip)));
+    final theme = UnaTheme.of(tester.element(find.byType(UnaTooltip)));
     final cornerRadius = theme.tooltipTheme.decoration!.border!.borderRadius!
         .resolve(TextDirection.ltr)
         .topRight

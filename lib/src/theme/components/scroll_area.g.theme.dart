@@ -9,12 +9,12 @@ part of 'scroll_area.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$ScrollAreaTheme {
+mixin _$UnaScrollAreaTheme {
   bool get canMerge => true;
 
-  static ScrollAreaTheme? lerp(
-    ScrollAreaTheme? a,
-    ScrollAreaTheme? b,
+  static UnaScrollAreaTheme? lerp(
+    UnaScrollAreaTheme? a,
+    UnaScrollAreaTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$ScrollAreaTheme {
       return t == 0.0 ? a : null;
     }
 
-    return ScrollAreaTheme(
+    return UnaScrollAreaTheme(
       thickness: lerpDouble$(a.thickness, b.thickness, t),
       crossAxisMargin: lerpDouble$(a.crossAxisMargin, b.crossAxisMargin, t),
       mainAxisMargin: lerpDouble$(a.mainAxisMargin, b.mainAxisMargin, t),
@@ -41,7 +41,7 @@ mixin _$ScrollAreaTheme {
     );
   }
 
-  ScrollAreaTheme copyWith({
+  UnaScrollAreaTheme copyWith({
     double? thickness,
     double? crossAxisMargin,
     double? mainAxisMargin,
@@ -51,9 +51,9 @@ mixin _$ScrollAreaTheme {
     Duration? fadeDuration,
     Duration? timeToFade,
   }) {
-    final _this = (this as ScrollAreaTheme);
+    final _this = (this as UnaScrollAreaTheme);
 
-    return ScrollAreaTheme(
+    return UnaScrollAreaTheme(
       thickness: thickness ?? _this.thickness,
       crossAxisMargin: crossAxisMargin ?? _this.crossAxisMargin,
       mainAxisMargin: mainAxisMargin ?? _this.mainAxisMargin,
@@ -65,8 +65,8 @@ mixin _$ScrollAreaTheme {
     );
   }
 
-  ScrollAreaTheme merge(ScrollAreaTheme? other) {
-    final _this = (this as ScrollAreaTheme);
+  UnaScrollAreaTheme merge(UnaScrollAreaTheme? other) {
+    final _this = (this as UnaScrollAreaTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -98,8 +98,8 @@ mixin _$ScrollAreaTheme {
       return false;
     }
 
-    final _this = (this as ScrollAreaTheme);
-    final _other = (other as ScrollAreaTheme);
+    final _this = (this as UnaScrollAreaTheme);
+    final _other = (other as UnaScrollAreaTheme);
 
     return _other.thickness == _this.thickness &&
         _other.crossAxisMargin == _this.crossAxisMargin &&
@@ -113,7 +113,7 @@ mixin _$ScrollAreaTheme {
 
   @override
   int get hashCode {
-    final _this = (this as ScrollAreaTheme);
+    final _this = (this as UnaScrollAreaTheme);
 
     return Object.hash(
       runtimeType,

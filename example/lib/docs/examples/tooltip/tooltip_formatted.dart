@@ -6,7 +6,7 @@ class TooltipFormattedExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) {
         final style = DefaultTextStyle.of(context).style;
         return Column(
@@ -25,7 +25,7 @@ class TooltipFormattedExample extends StatelessWidget {
           ],
         );
       },
-      child: Button.outline(onPressed: () {}, child: const Text('Status')),
+      child: UnaButton.outline(onPressed: () {}, child: const Text('Status')),
     );
   }
 }

@@ -36,7 +36,7 @@ class _SelectMultipleExampleState extends State<SelectMultipleExample> {
     );
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 220, maxWidth: 320),
-      child: Select<String>.multipleWithSearch(
+      child: UnaSelect<String>.multipleWithSearch(
         presentation: PickerPresentation.sheet,
         placeholder: const Text('Skills'),
         searchPlaceholder: const Text('Search skills'),
@@ -45,7 +45,8 @@ class _SelectMultipleExampleState extends State<SelectMultipleExample> {
         onSearchChanged: (value) => setState(() => query = value),
         allowDeselection: true,
         options: [
-          for (final skill in shown) SelectOption(value: skill, label: skill),
+          for (final skill in shown)
+            UnaSelectOption(value: skill, label: skill),
         ],
       ),
     );

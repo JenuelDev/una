@@ -7,8 +7,8 @@ final pressableDoc = ComponentDoc(
   slug: 'pressable',
   title: 'Pressable',
   description:
-      'The behaviour underneath everything that is pressed — `Button`, '
-      '`IconButton`, `Toggle`, `Chip`, `ListTile`, the navigation bars — '
+      'The behaviour underneath everything that is pressed — `UnaButton`, '
+      '`UnaIconButton`, `UnaToggle`, `UnaChip`, `UnaListTile`, the navigation bars — '
       'for building a control of your own. A `Pressable` handles pointer '
       'and keyboard activation, the press response, the cursor and button '
       'semantics, and hands its interaction states to a builder. It paints '

@@ -9,12 +9,12 @@ part of 'text_selection.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$TextSelectionTheme {
+mixin _$UnaTextSelectionTheme {
   bool get canMerge => true;
 
-  static TextSelectionTheme? lerp(
-    TextSelectionTheme? a,
-    TextSelectionTheme? b,
+  static UnaTextSelectionTheme? lerp(
+    UnaTextSelectionTheme? a,
+    UnaTextSelectionTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$TextSelectionTheme {
       return t == 0.0 ? a : null;
     }
 
-    return TextSelectionTheme(
+    return UnaTextSelectionTheme(
       handleColor: Color.lerp(a.handleColor, b.handleColor, t),
       handleSize: lerpDouble$(a.handleSize, b.handleSize, t),
       handleStemWidth: lerpDouble$(a.handleStemWidth, b.handleStemWidth, t),
@@ -76,7 +76,7 @@ mixin _$TextSelectionTheme {
     );
   }
 
-  TextSelectionTheme copyWith({
+  UnaTextSelectionTheme copyWith({
     Color? handleColor,
     double? handleSize,
     double? handleStemWidth,
@@ -93,9 +93,9 @@ mixin _$TextSelectionTheme {
     Color? magnifierBorderColor,
     List<BoxShadow>? magnifierShadows,
   }) {
-    final _this = (this as TextSelectionTheme);
+    final _this = (this as UnaTextSelectionTheme);
 
-    return TextSelectionTheme(
+    return UnaTextSelectionTheme(
       handleColor: handleColor ?? _this.handleColor,
       handleSize: handleSize ?? _this.handleSize,
       handleStemWidth: handleStemWidth ?? _this.handleStemWidth,
@@ -115,8 +115,8 @@ mixin _$TextSelectionTheme {
     );
   }
 
-  TextSelectionTheme merge(TextSelectionTheme? other) {
-    final _this = (this as TextSelectionTheme);
+  UnaTextSelectionTheme merge(UnaTextSelectionTheme? other) {
+    final _this = (this as UnaTextSelectionTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -159,8 +159,8 @@ mixin _$TextSelectionTheme {
       return false;
     }
 
-    final _this = (this as TextSelectionTheme);
-    final _other = (other as TextSelectionTheme);
+    final _this = (this as UnaTextSelectionTheme);
+    final _other = (other as UnaTextSelectionTheme);
 
     return _other.handleColor == _this.handleColor &&
         _other.handleSize == _this.handleSize &&
@@ -181,7 +181,7 @@ mixin _$TextSelectionTheme {
 
   @override
   int get hashCode {
-    final _this = (this as TextSelectionTheme);
+    final _this = (this as UnaTextSelectionTheme);
 
     return Object.hash(
       runtimeType,

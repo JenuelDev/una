@@ -7,7 +7,7 @@ class LayoutPaddingExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final spacing = theme.spacing;
 
     return ColoredBox(
@@ -15,7 +15,7 @@ class LayoutPaddingExample extends StatelessWidget {
       child: UnaPadding.symmetric(
         horizontal: 6,
         vertical: 4,
-        child: Card(
+        child: UnaCard(
           child: Text(
             'Inset by ${spacing(6)} x ${spacing(4)}',
             style: theme.textTheme.small,

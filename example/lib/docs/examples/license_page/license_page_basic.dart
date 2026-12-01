@@ -6,11 +6,11 @@ class LicensePageBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Button.outline(
+    return UnaButton.outline(
       leading: const PhosphorIcon(PhosphorIconsRegular.scroll),
       // Pushes a page that lists every package the app is built from,
       // read from Flutter's LicenseRegistry.
-      onPressed: () => showLicensePage(
+      onPressed: () => showUnaLicensePage(
         context: context,
         applicationName: 'Una Social',
         applicationVersion: '2.4.0',

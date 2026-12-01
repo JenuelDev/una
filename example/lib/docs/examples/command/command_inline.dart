@@ -8,21 +8,21 @@ class CommandInlineExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 450),
-      child: Command(
+      child: UnaCommand(
         autofocus: false,
         decoration: const UnaDecoration(shadows: Shadows.md),
         placeholder: const Text('Type a command or search…'),
         groups: [
-          CommandGroup(
+          UnaCommandGroup(
             heading: 'Suggestions',
             items: [
-              CommandItem(
+              UnaCommandItem(
                 label: 'Calendar',
                 value: 'calendar',
                 leading: const PhosphorIcon(PhosphorIconsRegular.calendarBlank),
                 onSelected: () {},
               ),
-              CommandItem(
+              UnaCommandItem(
                 label: 'Search Emoji',
                 value: 'emoji',
                 keywords: const ['smiley', 'face'],
@@ -31,21 +31,21 @@ class CommandInlineExample extends StatelessWidget {
               ),
             ],
           ),
-          CommandGroup(
+          UnaCommandGroup(
             heading: 'Settings',
             items: [
-              CommandItem(
+              UnaCommandItem(
                 label: 'Profile',
                 value: 'profile',
                 leading: const PhosphorIcon(PhosphorIconsRegular.user),
-                trailing: const Kbd.group(['⌘', 'P']),
+                trailing: const UnaKbd.group(['⌘', 'P']),
                 onSelected: () {},
               ),
-              CommandItem(
+              UnaCommandItem(
                 label: 'Billing',
                 value: 'billing',
                 leading: const PhosphorIcon(PhosphorIconsRegular.creditCard),
-                trailing: const Kbd.group(['⌘', 'B']),
+                trailing: const UnaKbd.group(['⌘', 'B']),
                 onSelected: () {},
               ),
             ],

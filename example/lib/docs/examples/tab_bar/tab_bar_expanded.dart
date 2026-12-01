@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// Underline tabs sharing the width. `TabBar` only reports the selection;
+/// Underline tabs sharing the width. `UnaTabBar` only reports the selection;
 /// showing the matching section is up to the caller.
 class TabBarExpandedExample extends StatefulWidget {
   const TabBarExpandedExample({super.key});
@@ -21,19 +21,19 @@ class _TabBarExpandedExampleState extends State<TabBarExpandedExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TabBar<String>(
+          UnaTabBar<String>(
             value: section,
             onChanged: (value) => setState(() => section = value),
             tabs: [
               for (final name in _sections.keys)
-                Tab(value: name, child: Text(name)),
+                UnaTab(value: name, child: Text(name)),
             ],
           ),
           Padding(

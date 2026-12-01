@@ -8,8 +8,8 @@ import '../../una_harness.dart';
 /// card must not open on the same press (it did: the card rose and its
 /// menu came up under the finger).
 void main() {
-  Widget menuOn(String label) => ContextMenuRegion(
-    items: [MenuItem(onPressed: () {}, child: const Text('Archive'))],
+  Widget menuOn(String label) => UnaContextMenuRegion(
+    items: [UnaMenuItem(onPressed: () {}, child: const Text('Archive'))],
     child: SizedBox(height: 56, child: Center(child: Text(label))),
   );
 
@@ -20,9 +20,9 @@ void main() {
       tester,
       SizedBox(
         height: 600,
-        child: Board<String>(
+        child: UnaBoard<String>(
           columns: const [
-            BoardColumn(id: 'a', label: 'A', items: ['Card']),
+            UnaBoardColumn(id: 'a', label: 'A', items: ['Card']),
           ],
           itemBuilder: (context, item, details) => menuOn(item),
           onMove: (_) {},

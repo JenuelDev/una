@@ -28,18 +28,19 @@ void main() {
       )
       .value;
 
-  Rect sliderRect(WidgetTester tester) => tester.getRect(find.byType(Slider));
+  Rect sliderRect(WidgetTester tester) =>
+      tester.getRect(find.byType(UnaSlider));
 
   /// How far the thumb's centre travels: the slider's width less a thumb
   /// radius at each end, where the thumb stays inside the track.
-  double travel(WidgetTester tester, [Type type = Slider]) {
+  double travel(WidgetTester tester, [Type type = UnaSlider]) {
     final slider = find.byType(type);
-    final r = Theme.of(tester.element(slider)).sliderTheme.thumbRadius!;
+    final r = UnaTheme.of(tester.element(slider)).sliderTheme.thumbRadius!;
     return tester.getSize(slider).width - 2 * r;
   }
 
   /// The centre of the thumb for [fraction] of the track.
-  Offset at(WidgetTester tester, double fraction, [Type type = Slider]) {
+  Offset at(WidgetTester tester, double fraction, [Type type = UnaSlider]) {
     final rect = tester.getRect(find.byType(type));
     final inset = (rect.width - travel(tester, type)) / 2;
     return Offset(
@@ -62,7 +63,7 @@ void main() {
           builder: (context, setState) {
             rebuild = setState;
             return boxed(
-              Slider(
+              UnaSlider(
                 value: value,
                 max: 100,
                 semanticLabel: 'Volume',
@@ -99,7 +100,7 @@ void main() {
       final reported = <double>[];
       await pumpUna(
         tester,
-        boxed(Slider(initialValue: 20, max: 100, onChanged: reported.add)),
+        boxed(UnaSlider(initialValue: 20, max: 100, onChanged: reported.add)),
       );
       await tester.tapAt(at(tester, .75));
       await tester.pump();
@@ -110,9 +111,9 @@ void main() {
     });
 
     test('asks for exactly one of value and initialValue', () {
-      expect(Slider.new, throwsAssertionError);
-      expect(() => Slider(value: 1, initialValue: 1), throwsAssertionError);
-      expect(RangeSlider.new, throwsAssertionError);
+      expect(UnaSlider.new, throwsAssertionError);
+      expect(() => UnaSlider(value: 1, initialValue: 1), throwsAssertionError);
+      expect(UnaRangeSlider.new, throwsAssertionError);
     });
 
     testWidgets('a range is controlled the same way', (tester) async {
@@ -121,7 +122,7 @@ void main() {
         tester,
         StatefulBuilder(
           builder: (context, setState) => boxed(
-            RangeSlider(
+            UnaRangeSlider(
               values: values,
               max: 100,
               onChanged: (v) => setState(() => values = v),
@@ -129,11 +130,11 @@ void main() {
           ),
         ),
       );
-      await tester.tapAt(at(tester, .9, RangeSlider));
+      await tester.tapAt(at(tester, .9, UnaRangeSlider));
       await tester.pump();
       expect(values.first, 20);
       expect(values.last, closeTo(90, 1e-9));
-      await tester.tapAt(at(tester, .1, RangeSlider));
+      await tester.tapAt(at(tester, .1, UnaRangeSlider));
       await tester.pump();
       expect(values.first, closeTo(10, 1e-9));
       expect(values.last, closeTo(90, 1e-9));
@@ -152,7 +153,7 @@ void main() {
     testWidgets('never: there is no bubble, whatever happens', (tester) async {
       await pumpUna(
         tester,
-        boxed(const Slider(initialValue: 40, max: 100)),
+        boxed(const UnaSlider(initialValue: 40, max: 100)),
       );
       final gesture = await tester.startGesture(at(tester, .4));
       await gesture.moveBy(const Offset(30, 0));
@@ -168,10 +169,10 @@ void main() {
       await pumpUna(
         tester,
         boxed(
-          Slider(
+          UnaSlider(
             initialValue: 40,
             max: 100,
-            valueIndicator: SliderValueIndicator.always,
+            valueIndicator: UnaSliderValueIndicator.always,
             valueLabel: (v) => '${v.round()}%',
           ),
         ),
@@ -195,10 +196,10 @@ void main() {
       await pumpUna(
         tester,
         boxed(
-          const Slider(
+          const UnaSlider(
             initialValue: 40,
             max: 100,
-            valueIndicator: SliderValueIndicator.whileDragging,
+            valueIndicator: UnaSliderValueIndicator.whileDragging,
           ),
         ),
       );
@@ -230,10 +231,10 @@ void main() {
       await pumpUna(
         tester,
         boxed(
-          const Slider(
+          const UnaSlider(
             initialValue: 40,
             max: 100,
-            valueIndicator: SliderValueIndicator.whileDragging,
+            valueIndicator: UnaSliderValueIndicator.whileDragging,
           ),
         ),
       );
@@ -256,16 +257,16 @@ void main() {
       await pumpUna(
         tester,
         boxed(
-          const Slider(
+          const UnaSlider(
             initialValue: 0.5,
-            valueIndicator: SliderValueIndicator.always,
+            valueIndicator: UnaSliderValueIndicator.always,
           ),
         ),
       );
       await rest(tester);
       // A value with decimals keeps them, without trailing zeros.
       final text = tester.widget<Text>(bubble('0.5'));
-      final theme = themeOf(tester, find.byType(Slider));
+      final theme = themeOf(tester, find.byType(UnaSlider));
       expect(text.style!.color, theme.tooltipTheme.textStyle!.color);
       expect(text.style!.fontSize, theme.tooltipTheme.textStyle!.fontSize);
     });
@@ -276,13 +277,13 @@ void main() {
       await pumpUna(
         tester,
         boxed(
-          const Slider(
+          const UnaSlider(
             initialValue: 40,
             max: 100,
-            valueIndicator: SliderValueIndicator.whileDragging,
+            valueIndicator: UnaSliderValueIndicator.whileDragging,
           ),
         ),
-        theme: ThemeData(motion: Motion.none),
+        theme: UnaThemeData(motion: Motion.none),
       );
       final gesture = await tester.startGesture(at(tester, .4));
       await tester.pump();
@@ -298,10 +299,10 @@ void main() {
       await pumpUna(
         tester,
         boxed(
-          const RangeSlider(
+          const UnaRangeSlider(
             initialValues: [20, 70],
             max: 100,
-            valueIndicator: SliderValueIndicator.always,
+            valueIndicator: UnaSliderValueIndicator.always,
           ),
         ),
       );
@@ -345,7 +346,7 @@ void main() {
       await pumpUna(
         tester,
         boxed(
-          Slider(
+          UnaSlider(
             initialValue: 50,
             max: 100,
             divisions: 10,
@@ -362,21 +363,21 @@ void main() {
     testWidgets('a mouse does not, nor does a smooth slider', (tester) async {
       await pumpUna(
         tester,
-        boxed(const Slider(initialValue: 50, max: 100, divisions: 10)),
+        boxed(const UnaSlider(initialValue: 50, max: 100, divisions: 10)),
       );
       await drag(tester, PointerDeviceKind.mouse);
       expect(calls, isEmpty);
 
       await pumpUna(
         tester,
-        boxed(const Slider(key: ValueKey(2), initialValue: 50, max: 100)),
+        boxed(const UnaSlider(key: ValueKey(2), initialValue: 50, max: 100)),
       );
       await drag(tester, PointerDeviceKind.touch);
       expect(calls, isEmpty);
     });
   });
 
-  group('SliderFormField', () {
+  group('UnaSliderFormField', () {
     testWidgets('validates, saves and resets', (tester) async {
       final formKey = GlobalKey<UnaFormState>();
       await pumpUna(
@@ -384,7 +385,7 @@ void main() {
         boxed(
           UnaForm(
             key: formKey,
-            child: SliderFormField(
+            child: UnaSliderFormField(
               id: 'volume',
               initialValue: 20,
               max: 100,
@@ -405,7 +406,7 @@ void main() {
       );
       formKey.currentState!.reset();
       await tester.pump();
-      expect(tester.widget<Slider>(find.byType(Slider)).value, 20);
+      expect(tester.widget<UnaSlider>(find.byType(UnaSlider)).value, 20);
     });
   });
 }

@@ -33,8 +33,8 @@ enum HapticImpact {
 /// A call does nothing
 ///
 /// * on the web and on desktop platforms: only Android and iOS tick;
-/// * under a theme with `ThemeData(haptics: false)`, which switches them off
-///   for the whole app, or for the subtree below a `Theme` that carries it;
+/// * under a theme with `UnaThemeData(haptics: false)`, which switches them off
+///   for the whole app, or for the subtree below a `UnaTheme` that carries it;
 /// * in a test, unless the test sets [debugEnabledInTests].
 ///
 /// It does not look at what kind of pointer caused the change. A control
@@ -74,7 +74,7 @@ abstract final class Haptics {
     if (runningInFlutterTest && !debugEnabledInTests) return false;
     // A callback can outlive its widget by a frame.
     if (!context.mounted) return false;
-    return Theme.maybeOf(context, listen: false)?.haptics ?? true;
+    return UnaTheme.maybeOf(context, listen: false)?.haptics ?? true;
   }
 
   /// The tick of a selection changing under the finger: a wheel's row, a

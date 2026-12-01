@@ -5,16 +5,16 @@ import 'package:una/src/theme/motion.dart';
 
 part 'board.g.theme.dart';
 
-/// The theme of `Board`: every value the widget does not set itself.
+/// The theme of `UnaBoard`: every value the widget does not set itself.
 ///
 /// The metrics follow the form factor: on a phone a column takes
 /// [columnViewportFraction] of the board's width, so the next one peeks in,
 /// and the board snaps from column to column.
 @themeGen
 @immutable
-class BoardTheme with _$BoardTheme {
+class UnaBoardTheme with _$UnaBoardTheme {
   /// Creates a theme; a null field falls back to the app theme's.
-  const BoardTheme({
+  const UnaBoardTheme({
     bool canMerge = true,
     this.columnWidth,
     this.columnMinWidth,
@@ -143,18 +143,18 @@ class BoardTheme with _$BoardTheme {
   /// The colour of the digits of a column that has reached its limit.
   final Color? fullCountForegroundColor;
 
-  /// The fill a `Card` takes inside a board. Opaque, so the lifted card
+  /// The fill a `UnaCard` takes inside a board. Opaque, so the lifted card
   /// hides what it is dragged over.
   final Color? itemColor;
 
-  /// The padding a `Card` takes inside a board.
+  /// The padding a `UnaCard` takes inside a board.
   final EdgeInsetsGeometry? itemPadding;
 
-  /// The corner radius of an item: of a `Card` inside a board, of the slot
+  /// The corner radius of an item: of a `UnaCard` inside a board, of the slot
   /// that opens for a dragged item and of the lifted item's shadow.
   final BorderRadius? itemBorderRadius;
 
-  /// The shadows a `Card` takes inside a board.
+  /// The shadows a `UnaCard` takes inside a board.
   final List<BoxShadow>? itemShadows;
 
   /// The fill of the slot that opens where a dragged item will land.
@@ -215,16 +215,16 @@ class BoardTheme with _$BoardTheme {
   final bool? snap;
 
   /// Linearly interpolates between two themes.
-  static BoardTheme? lerp(BoardTheme? a, BoardTheme? b, double t) =>
-      _$BoardTheme.lerp(a, b, t);
+  static UnaBoardTheme? lerp(UnaBoardTheme? a, UnaBoardTheme? b, double t) =>
+      _$UnaBoardTheme.lerp(a, b, t);
 
   // The generated `==` compares lists by identity, so a theme built with a
-  // non-const list would never equal its own rebuild, and AnimatedTheme
+  // non-const list would never equal its own rebuild, and UnaAnimatedTheme
   // would re-lerp on every frame. Compare the lists by value, then let the
   // generated `==` compare everything else against a copy that shares them.
   @override
   bool operator ==(Object other) =>
-      other is BoardTheme &&
+      other is UnaBoardTheme &&
       listEquals(itemShadows, other.itemShadows) &&
       listEquals(dragShadows, other.dragShadows) &&
       super ==

@@ -6,9 +6,9 @@ class TooltipLinkExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
+    return UnaTooltip(
       builder: (context) => const Text('Click to read the documentation'),
-      child: Button.link(
+      child: UnaButton.link(
         onPressed: () {},
         child: const Text('Learn more'),
       ),

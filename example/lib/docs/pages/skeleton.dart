@@ -20,7 +20,7 @@ final skeletonDoc = ComponentDoc(
       title: 'Default',
       description:
           'A block of any size, with `width` and `height` or the size its '
-          'parent gives it; `Skeleton.circle` for a round one. In the '
+          'parent gives it; `UnaSkeleton.circle` for a round one. In the '
           'default style a soft band of light sweeps across it; the other '
           'styles pulse. Every skeleton moves to one clock, and the band is '
           'laid across the whole screen, so neighbours shimmer as one '
@@ -31,7 +31,7 @@ final skeletonDoc = ComponentDoc(
       id: 'skeleton_text',
       title: 'Text',
       description:
-          '`SkeletonText` is `lines` bars in a text `style`, each as tall as '
+          '`UnaSkeletonText` is `lines` bars in a text `style`, each as tall as '
           'the text\'s capitals and spaced at its line height, so the block '
           'is as tall as the text that replaces it. The lines vary a little '
           'and the last is shorter (`lastLineWidthFactor`).',
@@ -41,7 +41,7 @@ final skeletonDoc = ComponentDoc(
       id: 'skeleton_list',
       title: 'List tiles',
       description:
-          '`SkeletonListTile` has a list tile\'s padding, gap and text '
+          '`UnaSkeletonListTile` has a list tile\'s padding, gap and text '
           'styles. It shows an avatar by default as `leading` (null for '
           'none), a title, `subtitleLines` of subtitle and an optional '
           '`trailing` placeholder.',
@@ -52,7 +52,7 @@ final skeletonDoc = ComponentDoc(
       id: 'skeleton_cards',
       title: 'Cards',
       description:
-          '`SkeletonCard` is a real card with a media block across its top '
+          '`UnaSkeletonCard` is a real card with a media block across its top '
           '(`mediaAspectRatio`, null for none), a title, `lines` of '
           'description and `actions` button placeholders.',
       minPreviewHeight: 380,
@@ -62,7 +62,7 @@ final skeletonDoc = ComponentDoc(
       id: 'skeleton_chat',
       title: 'Chat',
       description:
-          '`SkeletonChatBubble` is a bubble of the chat bubble theme\'s '
+          '`UnaSkeletonChatBubble` is a bubble of the chat bubble theme\'s '
           'corners and padding, `lines` tall, on the side its `direction` '
           'puts it, with the tail corner squared off.',
       minPreviewHeight: 300,
@@ -72,7 +72,7 @@ final skeletonDoc = ComponentDoc(
       id: 'skeleton_table',
       title: 'Table rows',
       description:
-          '`SkeletonTableRow` has the table theme\'s row height and cell '
+          '`UnaSkeletonTableRow` has the table theme\'s row height and cell '
           'padding; `flex` shares the width between the columns and `row` '
           'varies the bars from one row to the next.',
       minPreviewHeight: 300,
@@ -82,7 +82,7 @@ final skeletonDoc = ComponentDoc(
       id: 'skeleton_controls',
       title: 'Avatars, chips and buttons',
       description:
-          '`Skeleton.avatar`, `Skeleton.chip` and `Skeleton.button` take '
+          '`UnaSkeleton.avatar`, `UnaSkeleton.chip` and `UnaSkeleton.button` take '
           'their size and corners from the component they stand in for.',
       builder: (_) => const SkeletonControlsExample(),
     ),

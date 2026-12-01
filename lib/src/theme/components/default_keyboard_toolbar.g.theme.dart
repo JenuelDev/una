@@ -9,12 +9,12 @@ part of 'default_keyboard_toolbar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$DefaultKeyboardToolbarTheme {
+mixin _$UnaDefaultKeyboardToolbarTheme {
   bool get canMerge => true;
 
-  static DefaultKeyboardToolbarTheme? lerp(
-    DefaultKeyboardToolbarTheme? a,
-    DefaultKeyboardToolbarTheme? b,
+  static UnaDefaultKeyboardToolbarTheme? lerp(
+    UnaDefaultKeyboardToolbarTheme? a,
+    UnaDefaultKeyboardToolbarTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$DefaultKeyboardToolbarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return DefaultKeyboardToolbarTheme(
+    return UnaDefaultKeyboardToolbarTheme(
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
       doneText: t < 0.5 ? a.doneText : b.doneText,
       showPreviousButton: t < 0.5 ? a.showPreviousButton : b.showPreviousButton,
@@ -39,7 +39,7 @@ mixin _$DefaultKeyboardToolbarTheme {
     );
   }
 
-  DefaultKeyboardToolbarTheme copyWith({
+  UnaDefaultKeyboardToolbarTheme copyWith({
     Color? backgroundColor,
     String? doneText,
     bool? showPreviousButton,
@@ -47,9 +47,9 @@ mixin _$DefaultKeyboardToolbarTheme {
     bool? showDoneButton,
     double? hideThreshold,
   }) {
-    final _this = (this as DefaultKeyboardToolbarTheme);
+    final _this = (this as UnaDefaultKeyboardToolbarTheme);
 
-    return DefaultKeyboardToolbarTheme(
+    return UnaDefaultKeyboardToolbarTheme(
       backgroundColor: backgroundColor ?? _this.backgroundColor,
       doneText: doneText ?? _this.doneText,
       showPreviousButton: showPreviousButton ?? _this.showPreviousButton,
@@ -59,8 +59,8 @@ mixin _$DefaultKeyboardToolbarTheme {
     );
   }
 
-  DefaultKeyboardToolbarTheme merge(DefaultKeyboardToolbarTheme? other) {
-    final _this = (this as DefaultKeyboardToolbarTheme);
+  UnaDefaultKeyboardToolbarTheme merge(UnaDefaultKeyboardToolbarTheme? other) {
+    final _this = (this as UnaDefaultKeyboardToolbarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -90,8 +90,8 @@ mixin _$DefaultKeyboardToolbarTheme {
       return false;
     }
 
-    final _this = (this as DefaultKeyboardToolbarTheme);
-    final _other = (other as DefaultKeyboardToolbarTheme);
+    final _this = (this as UnaDefaultKeyboardToolbarTheme);
+    final _other = (other as UnaDefaultKeyboardToolbarTheme);
 
     return _other.backgroundColor == _this.backgroundColor &&
         _other.doneText == _this.doneText &&
@@ -103,7 +103,7 @@ mixin _$DefaultKeyboardToolbarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as DefaultKeyboardToolbarTheme);
+    final _this = (this as UnaDefaultKeyboardToolbarTheme);
 
     return Object.hash(
       runtimeType,

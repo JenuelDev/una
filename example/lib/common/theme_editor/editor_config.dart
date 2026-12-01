@@ -12,8 +12,8 @@ import 'package:una/una.dart';
 /// Seven are the package's built-in schemes (Slate, the default, Graphite,
 /// Ember, Forest, Ocean, Iris and Rose stand for Tailwind's slate, a
 /// monochrome, orange, green, blue, violet and rose); the rest are made
-/// from Tailwind's 600 shade with `ColorScheme.fromSeed`, which builds them
-/// on the same ladder of lightness.
+/// from Tailwind's 600 shade with `UnaColorScheme.fromSeed`, which builds
+/// them on the same ladder of lightness.
 enum ColorPalette {
   slate('Slate', scheme: ColorSchemes.slate),
   graphite('Graphite', scheme: ColorSchemes.graphite),
@@ -68,36 +68,36 @@ enum ColorPalette {
   /// The dot shown for it: its light primary, which is what its buttons
   /// are filled with — near-black for the monochrome Graphite.
   Color get swatch => seed != null
-      ? ColorScheme.fromSeed(seed!).primary
+      ? UnaColorScheme.fromSeed(seed!).primary
       : scheme!.light.primary;
 }
 
 /// The chart palettes the editor offers: the package's presets
-/// (`ChartPalette`), shadcn/ui's chart themes.
+/// (`UnaChartPalette`), shadcn/ui's chart themes.
 enum ChartPreset {
-  multicolor('Multicolor', ChartPalette.multicolor),
-  slate('Slate', ChartPalette.slate),
-  red('Red', ChartPalette.red),
-  orange('Orange', ChartPalette.orange),
-  amber('Amber', ChartPalette.amber),
-  lime('Lime', ChartPalette.lime),
-  green('Green', ChartPalette.green),
-  emerald('Emerald', ChartPalette.emerald),
-  teal('Teal', ChartPalette.teal),
-  cyan('Cyan', ChartPalette.cyan),
-  sky('Sky', ChartPalette.sky),
-  blue('Blue', ChartPalette.blue),
-  indigo('Indigo', ChartPalette.indigo),
-  violet('Violet', ChartPalette.violet),
-  purple('Purple', ChartPalette.purple),
-  fuchsia('Fuchsia', ChartPalette.fuchsia),
-  pink('Pink', ChartPalette.pink),
-  rose('Rose', ChartPalette.rose);
+  multicolor('Multicolor', UnaChartPalette.multicolor),
+  slate('Slate', UnaChartPalette.slate),
+  red('Red', UnaChartPalette.red),
+  orange('Orange', UnaChartPalette.orange),
+  amber('Amber', UnaChartPalette.amber),
+  lime('Lime', UnaChartPalette.lime),
+  green('Green', UnaChartPalette.green),
+  emerald('Emerald', UnaChartPalette.emerald),
+  teal('Teal', UnaChartPalette.teal),
+  cyan('Cyan', UnaChartPalette.cyan),
+  sky('Sky', UnaChartPalette.sky),
+  blue('Blue', UnaChartPalette.blue),
+  indigo('Indigo', UnaChartPalette.indigo),
+  violet('Violet', UnaChartPalette.violet),
+  purple('Purple', UnaChartPalette.purple),
+  fuchsia('Fuchsia', UnaChartPalette.fuchsia),
+  pink('Pink', UnaChartPalette.pink),
+  rose('Rose', UnaChartPalette.rose);
 
   const ChartPreset(this.label, this.palette);
 
   final String label;
-  final ChartPalette palette;
+  final UnaChartPalette palette;
 
   /// The package's default: the built-in schemes chart in green.
   static const standard = green;
@@ -201,7 +201,7 @@ enum EditorMenuAccent {
 /// Where a focused control draws its ring.
 ///
 /// [outside] is the package default: a ring around the control. [inside]
-/// is `ThemeData(disableSecondaryBorder: true)`, which recolours the
+/// is `UnaThemeData(disableSecondaryBorder: true)`, which recolours the
 /// control's own border instead — the look for dense layouts where an
 /// outward ring would overlap the neighbours.
 enum FocusRingPlacement {
@@ -277,7 +277,7 @@ enum EditorFormFactor {
       (pageWidth < breakpoint ? FormFactor.mobile : FormFactor.desktop);
 }
 
-/// Everything the editor configures, and the [ThemeData] it produces.
+/// Everything the editor configures, and the [UnaThemeData] it produces.
 ///
 /// Three kinds of fields:
 ///
@@ -329,11 +329,11 @@ class ThemeEditorConfig {
   /// The colour theme every colour starts from.
   final ColorSchemes colors;
 
-  /// A seed colour the scheme is made from (`ColorScheme.fromSeed`); when
+  /// A seed colour the scheme is made from (`UnaColorScheme.fromSeed`); when
   /// set it stands in for [colors].
   final Color? seed;
 
-  /// The colour the greys lean towards (`ColorScheme.fromSeed`'s
+  /// The colour the greys lean towards (`UnaColorScheme.fromSeed`'s
   /// `neutral`), or null to follow the colour.
   final Color? neutral;
 
@@ -614,9 +614,9 @@ class ThemeEditorConfig {
 
   /// The palette, fully resolved for [brightness]: the colour theme, then
   /// the colours picked by hand.
-  ColorScheme get colorScheme => _scheme(brightness);
+  UnaColorScheme get colorScheme => _scheme(brightness);
 
-  ColorScheme _scheme(Brightness b) {
+  UnaColorScheme _scheme(Brightness b) {
     final dark = b == Brightness.dark;
     final key = (colors, seed, neutral, charts, lightColors, darkColors, dark);
     final cached = _schemes[key];
@@ -643,12 +643,12 @@ class ThemeEditorConfig {
           ColorEdits,
           bool,
         ),
-        ColorScheme
+        UnaColorScheme
       >{};
 
   /// The scheme before any colour picked by hand: the seed's, or the
   /// colour theme's, charting in [charts].
-  ColorScheme baseScheme(Brightness b) {
+  UnaColorScheme baseScheme(Brightness b) {
     final scheme = themeScheme(b);
     if (charts == ChartPreset.standard) return scheme;
     final c = charts.palette.tokensFor(b);
@@ -662,9 +662,9 @@ class ThemeEditorConfig {
   }
 
   /// The seed's scheme, or the colour theme's, as the package makes it.
-  ColorScheme themeScheme(Brightness b) {
+  UnaColorScheme themeScheme(Brightness b) {
     if (seed == null && neutral == null) return colors.of(b);
-    return _seeded[(seedColor, neutral, b)] ??= ColorScheme.fromSeed(
+    return _seeded[(seedColor, neutral, b)] ??= UnaColorScheme.fromSeed(
       seedColor,
       brightness: b,
       neutral: neutral,
@@ -684,7 +684,7 @@ class ThemeEditorConfig {
   /// primary when only a neutral is set.
   Color get seedColor => seed ?? colors.light.primary;
 
-  static final _seeded = <(Color, Color?, Brightness), ColorScheme>{};
+  static final _seeded = <(Color, Color?, Brightness), UnaColorScheme>{};
 
   /// The colour picked by hand for [token] in [b], or null.
   ColorEdits colorEditsFor(Brightness b) =>
@@ -782,7 +782,7 @@ class ThemeEditorConfig {
   /// an inverted menu is simply built from the dark counterpart of the same
   /// configuration. In dark mode that *is* the page palette, which matches
   /// the reference: inverted menus only differ in light mode.
-  ColorScheme? get menuColorScheme =>
+  UnaColorScheme? get menuColorScheme =>
       menuColor == MenuSurfaceColor.inverted && brightness == Brightness.light
       ? _scheme(Brightness.dark)
       : null;
@@ -791,9 +791,9 @@ class ThemeEditorConfig {
   /// when one is chosen.
   ///
   /// shadcn exposes body and heading fonts separately (`fontHeading:
-  /// "inherit"` means "same as body"). A [TextTheme] carries one family,
+  /// "inherit"` means "same as body"). A [UnaTextTheme] carries one family,
   /// so the heading font is applied by overriding just the h1..h4 styles.
-  TextTheme get textTheme {
+  UnaTextTheme get textTheme {
     final body = font.textTheme();
     final heading = headingFont;
     if (heading == null || heading == font) return body;
@@ -884,8 +884,8 @@ class ThemeEditorConfig {
   ///
   /// [customTextStyles] is merged into the text theme's `custom` map — the
   /// app hands its own named styles down this way, since the editor owns the
-  /// whole [TextTheme] and would otherwise drop them.
-  ThemeData build({Map<String, TextStyle> customTextStyles = const {}}) {
+  /// whole [UnaTextTheme] and would otherwise drop them.
+  UnaThemeData build({Map<String, TextStyle> customTextStyles = const {}}) {
     // Null hands the choice to the package, which reads the style's radius.
     final borderRadius = usesStyleRadius
         ? null
@@ -896,7 +896,7 @@ class ThemeEditorConfig {
     // translucent ones the blurred 70% surface, and a bold accent rewrites
     // the scheme's accent pair with its primary. Left to the style, menus
     // are glass in Una and solid in the shadcn styles.
-    return ThemeData(
+    return UnaThemeData(
       brightness: brightness,
       colorScheme: colorScheme,
       radius: borderRadius,
@@ -915,8 +915,8 @@ class ThemeEditorConfig {
         MenuSurfaceFinish.translucent => true,
       },
       menuAccent: switch (menuAccent) {
-        EditorMenuAccent.subtle => MenuAccent.subtle,
-        EditorMenuAccent.bold => MenuAccent.bold,
+        EditorMenuAccent.subtle => UnaMenuAccent.subtle,
+        EditorMenuAccent.bold => UnaMenuAccent.bold,
       },
       // Null for `auto`, so the default configuration is still exactly the
       // package's default theme.
@@ -928,11 +928,11 @@ class ThemeEditorConfig {
 
   // --- Code export ---------------------------------------------------------
 
-  /// The `ThemeData(...)` expression that reproduces this configuration for
-  /// [brightness].
+  /// The `UnaThemeData(...)` expression that reproduces this configuration
+  /// for [brightness].
   ///
   /// Only what differs from the package defaults is written, so the default
-  /// configuration is `ThemeData` with nothing but its font — the package
+  /// configuration is `UnaThemeData` with nothing but its font — the package
   /// bundles none.
   String toDartSnippet() {
     final dark = brightness == Brightness.dark;
@@ -945,7 +945,7 @@ class ThemeEditorConfig {
           !darkColors.isEmpty)
         ..._prefixed('colorScheme: ', _schemeCode(brightness)),
       if (charts != ChartPreset.standard && !chartColorsEdited)
-        'chartPalette: ChartPalette.${charts.name},',
+        'chartPalette: UnaChartPalette.${charts.name},',
       if (!usesStyleRadius)
         'radius: BorderRadius.circular(${_number(effectiveRadius)}),',
       ..._prefixed('textTheme: ', _textThemeCode()),
@@ -959,12 +959,13 @@ class ThemeEditorConfig {
         ..._prefixed('menuColorScheme: ', _schemeCode(Brightness.dark)),
       if (menuFinish == MenuSurfaceFinish.translucent) 'menuTranslucent: true,',
       if (menuFinish == MenuSurfaceFinish.solid) 'menuTranslucent: false,',
-      if (menuAccent == EditorMenuAccent.bold) 'menuAccent: MenuAccent.bold,',
+      if (menuAccent == EditorMenuAccent.bold)
+        'menuAccent: UnaMenuAccent.bold,',
       if (liquidGlass != EditorLiquidGlass.auto)
         'liquidGlass: const LiquidGlassTheme('
             'mode: LiquidGlassMode.${liquidGlass.mode.name}),',
     ];
-    return ['ThemeData(', ..._indented(lines), ')'].join('\n');
+    return ['UnaThemeData(', ..._indented(lines), ')'].join('\n');
   }
 
   /// The `UnaApp(...)` that reproduces the whole configuration: the
@@ -978,7 +979,7 @@ class ThemeEditorConfig {
     final forced = formFactor.forced;
     return [
       // Every editor font comes from Google Fonts. An app can also bundle
-      // the face itself and pass `TextTheme(family: 'Inter')`.
+      // the face itself and pass `UnaTextTheme(family: 'Inter')`.
       '// flutter pub add google_fonts',
       'UnaApp(',
       ..._indented(_prefixed('theme: ', '$light,'.split('\n'))),
@@ -1000,7 +1001,7 @@ class ThemeEditorConfig {
         : ', neutral: const Color(${hexOf(neutral!)})';
     final darkArg = b == Brightness.dark ? ', brightness: Brightness.dark' : '';
     final base = seed != null || neutral != null
-        ? 'ColorScheme.fromSeed(const Color(${hexOf(seedColor)})'
+        ? 'UnaColorScheme.fromSeed(const Color(${hexOf(seedColor)})'
               '$neutralArg$darkArg)'
         : 'const ${name[0].toUpperCase()}${name.substring(1)}ColorScheme'
               '.${b.name}()';
@@ -1021,7 +1022,7 @@ class ThemeEditorConfig {
   /// The text theme expression, ending in a comma.
   List<String> _textThemeCode() {
     String themeOf(EditorFont font) =>
-        'TextTheme.fromGoogleFont(GoogleFonts.${_camel(font.family)})';
+        'UnaTextTheme.fromGoogleFont(GoogleFonts.${_camel(font.family)})';
 
     final heading = headingFont;
     if (heading == null || heading == font) return ['${themeOf(font)},'];

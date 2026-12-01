@@ -9,12 +9,12 @@ part of 'refresh_indicator.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$RefreshIndicatorTheme {
+mixin _$UnaRefreshIndicatorTheme {
   bool get canMerge => true;
 
-  static RefreshIndicatorTheme? lerp(
-    RefreshIndicatorTheme? a,
-    RefreshIndicatorTheme? b,
+  static UnaRefreshIndicatorTheme? lerp(
+    UnaRefreshIndicatorTheme? a,
+    UnaRefreshIndicatorTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$RefreshIndicatorTheme {
       return t == 0.0 ? a : null;
     }
 
-    return RefreshIndicatorTheme(
+    return UnaRefreshIndicatorTheme(
       size: lerpDouble$(a.size, b.size, t),
       strokeWidth: lerpDouble$(a.strokeWidth, b.strokeWidth, t),
       color: Color.lerp(a.color, b.color, t),
@@ -40,7 +40,7 @@ mixin _$RefreshIndicatorTheme {
     );
   }
 
-  RefreshIndicatorTheme copyWith({
+  UnaRefreshIndicatorTheme copyWith({
     double? size,
     double? strokeWidth,
     Color? color,
@@ -49,9 +49,9 @@ mixin _$RefreshIndicatorTheme {
     double? triggerDistance,
     double? displacement,
   }) {
-    final _this = (this as RefreshIndicatorTheme);
+    final _this = (this as UnaRefreshIndicatorTheme);
 
-    return RefreshIndicatorTheme(
+    return UnaRefreshIndicatorTheme(
       size: size ?? _this.size,
       strokeWidth: strokeWidth ?? _this.strokeWidth,
       color: color ?? _this.color,
@@ -62,8 +62,8 @@ mixin _$RefreshIndicatorTheme {
     );
   }
 
-  RefreshIndicatorTheme merge(RefreshIndicatorTheme? other) {
-    final _this = (this as RefreshIndicatorTheme);
+  UnaRefreshIndicatorTheme merge(UnaRefreshIndicatorTheme? other) {
+    final _this = (this as UnaRefreshIndicatorTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -94,8 +94,8 @@ mixin _$RefreshIndicatorTheme {
       return false;
     }
 
-    final _this = (this as RefreshIndicatorTheme);
-    final _other = (other as RefreshIndicatorTheme);
+    final _this = (this as UnaRefreshIndicatorTheme);
+    final _other = (other as UnaRefreshIndicatorTheme);
 
     return _other.size == _this.size &&
         _other.strokeWidth == _this.strokeWidth &&
@@ -108,7 +108,7 @@ mixin _$RefreshIndicatorTheme {
 
   @override
   int get hashCode {
-    final _this = (this as RefreshIndicatorTheme);
+    final _this = (this as UnaRefreshIndicatorTheme);
 
     return Object.hash(
       runtimeType,

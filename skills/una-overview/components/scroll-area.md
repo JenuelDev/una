@@ -1,6 +1,6 @@
 # Scroll Area
 
-`ScrollArea` scrolls its content with a thin themed scrollbar; `Scrollbar` puts the same scrollbar on any scrollable.
+`UnaScrollArea` scrolls its content with a thin themed scrollbar; `UnaScrollbar` puts the same scrollbar on any scrollable.
 
 ## Default
 
@@ -15,7 +15,7 @@ class ScrollAreaBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return Container(
       width: 192,
       height: 288,
@@ -23,7 +23,7 @@ class ScrollAreaBasicExample extends StatelessWidget {
         border: Border.all(color: theme.colorScheme.border),
         borderRadius: theme.radius,
       ),
-      child: ScrollArea(
+      child: UnaScrollArea(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -32,7 +32,7 @@ class ScrollAreaBasicExample extends StatelessWidget {
             const SizedBox(height: 16),
             for (final tag in tags) ...[
               Text(tag, style: theme.textTheme.muted),
-              const Divider(),
+              const UnaDivider(),
             ],
           ],
         ),
@@ -44,14 +44,14 @@ class ScrollAreaBasicExample extends StatelessWidget {
 
 ## Any scrollable
 
-Wrap a `ListView`, `GridView` or `CustomScrollView` in a `Scrollbar`.
+Wrap a `ListView`, `GridView` or `CustomScrollView` in a `UnaScrollbar`.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// Scrollbar gives any scrollable — here a lazily built list — the same
-/// scrollbar as ScrollArea.
+/// `UnaScrollbar` gives any scrollable — here a lazily built list — the
+/// same scrollbar as `UnaScrollArea`.
 class ScrollAreaListExample extends StatefulWidget {
   const ScrollAreaListExample({super.key});
 
@@ -70,11 +70,11 @@ class _ScrollAreaListExampleState extends State<ScrollAreaListExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return SizedBox(
       width: 240,
       height: 240,
-      child: Scrollbar(
+      child: UnaScrollbar(
         controller: controller,
         thumbVisibility: true,
         child: ListView.builder(

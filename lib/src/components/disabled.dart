@@ -49,7 +49,7 @@ class Disabled extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(debugCheckHasTheme(context));
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final disabled = !enabled;
 
     // No pointer and no keyboard: without the second, Tab still reached a

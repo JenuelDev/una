@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide ThemeData;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:una/material.dart';
 import 'package:una/src/app.dart';
@@ -27,7 +27,7 @@ void main() {
         createTestWidget(
           UnaApp(
             builder: (context, child) => UnaMaterial(child: child!),
-            home: const Breadcrumb(
+            home: const UnaBreadcrumb(
               children: [
                 Text('Home'),
                 Text('Library'),
@@ -57,7 +57,7 @@ void main() {
         createTestWidget(
           UnaApp(
             builder: (context, child) => UnaMaterial(child: child!),
-            home: const Breadcrumb(
+            home: const UnaBreadcrumb(
               separator: Icon(Icons.arrow_forward_ios),
               children: [
                 Text('Home'),
@@ -83,13 +83,13 @@ void main() {
         createTestWidget(
           UnaApp(
             builder: (context, child) => UnaMaterial(child: child!),
-            home: Breadcrumb(
+            home: UnaBreadcrumb(
               children: [
-                BreadcrumbLink(
+                UnaBreadcrumbLink(
                   onPressed: () => homeTapped = true,
                   child: const Text('Home'),
                 ),
-                BreadcrumbLink(
+                UnaBreadcrumbLink(
                   onPressed: () => libraryTapped = true,
                   child: const Text('Library'),
                 ),
@@ -115,10 +115,10 @@ void main() {
         createTestWidget(
           UnaApp(
             builder: (context, child) => UnaMaterial(child: child!),
-            home: const Breadcrumb(
+            home: const UnaBreadcrumb(
               children: [
                 Text('Home'),
-                BreadcrumbEllipsis(),
+                UnaBreadcrumbEllipsis(),
                 Text('Library'),
                 Text('Current'),
               ],
@@ -127,7 +127,7 @@ void main() {
         ),
       );
 
-      expect(find.byType(BreadcrumbEllipsis), findsOneWidget);
+      expect(find.byType(UnaBreadcrumbEllipsis), findsOneWidget);
       expect(find.byIcon(PhosphorIconsRegular.dotsThree), findsOneWidget);
     });
 
@@ -140,7 +140,7 @@ void main() {
             builder: (context, child) => UnaMaterial(child: child!),
             home: const Directionality(
               textDirection: TextDirection.rtl,
-              child: Breadcrumb(
+              child: UnaBreadcrumb(
                 children: [
                   Text('Home'),
                   Text('Library'),
@@ -159,7 +159,7 @@ void main() {
     });
   });
 
-  group('BreadcrumbLink', () {
+  group('UnaBreadcrumbLink', () {
     testWidgets('calls onPressed when tapped', (WidgetTester tester) async {
       var wasTapped = false;
 
@@ -167,7 +167,7 @@ void main() {
         createTestWidget(
           UnaApp(
             builder: (context, child) => UnaMaterial(child: child!),
-            home: BreadcrumbLink(
+            home: UnaBreadcrumbLink(
               onPressed: () => wasTapped = true,
               child: const Text('Clickable'),
             ),
@@ -188,7 +188,7 @@ void main() {
         createTestWidget(
           UnaApp(
             builder: (context, child) => UnaMaterial(child: child!),
-            home: BreadcrumbLink(
+            home: UnaBreadcrumbLink(
               onPressed: () {},
               child: const Text('Hoverable'),
             ),
@@ -197,7 +197,7 @@ void main() {
       );
 
       expect(find.text('Hoverable'), findsOneWidget);
-      final button = find.widgetWithText(Button, 'Hoverable');
+      final button = find.widgetWithText(UnaButton, 'Hoverable');
       expect(
         find.descendant(of: button, matching: find.byType(MouseRegion)),
         findsWidgets,
@@ -205,45 +205,45 @@ void main() {
     });
   });
 
-  group('BreadcrumbSeparator', () {
+  group('UnaBreadcrumbSeparator', () {
     testWidgets('renders default separator correctly', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const BreadcrumbSeparator(),
+          const UnaBreadcrumbSeparator(),
         ),
       );
 
-      expect(find.byType(BreadcrumbSeparator), findsOneWidget);
+      expect(find.byType(UnaBreadcrumbSeparator), findsOneWidget);
       expect(find.byIcon(PhosphorIconsRegular.caretRight), findsOneWidget);
     });
   });
 
-  group('BreadcrumbEllipsis', () {
+  group('UnaBreadcrumbEllipsis', () {
     testWidgets('renders default ellipsis correctly', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
         createTestWidget(
-          const BreadcrumbEllipsis(),
+          const UnaBreadcrumbEllipsis(),
         ),
       );
 
-      expect(find.byType(BreadcrumbEllipsis), findsOneWidget);
+      expect(find.byType(UnaBreadcrumbEllipsis), findsOneWidget);
       expect(find.byIcon(PhosphorIconsRegular.dotsThree), findsOneWidget);
     });
   });
 
-  group('BreadcrumbDropdown', () {
+  group('UnaBreadcrumbDropdown', () {
     testWidgets('renders child widget', (tester) async {
       await tester.pumpWidget(
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(child: Text('Item 1')),
+                UnaBreadcrumbDropMenuItem(child: Text('Item 1')),
               ],
               child: Text('Dropdown'),
             ),
@@ -259,9 +259,9 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(child: Text('Item 1')),
+                UnaBreadcrumbDropMenuItem(child: Text('Item 1')),
               ],
               child: Text('Dropdown'),
             ),
@@ -277,10 +277,10 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(child: Text('Item 1')),
-                BreadcrumbDropMenuItem(child: Text('Item 2')),
+                UnaBreadcrumbDropMenuItem(child: Text('Item 1')),
+                UnaBreadcrumbDropMenuItem(child: Text('Item 2')),
               ],
               child: Text('Dropdown'),
             ),
@@ -306,9 +306,9 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(child: Text('Item 1')),
+                UnaBreadcrumbDropMenuItem(child: Text('Item 1')),
               ],
               child: Text('Dropdown'),
             ),
@@ -332,11 +332,11 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(child: Text('Components')),
-                BreadcrumbDropMenuItem(child: Text('Documentation')),
-                BreadcrumbDropMenuItem(child: Text('Themes')),
+                UnaBreadcrumbDropMenuItem(child: Text('Components')),
+                UnaBreadcrumbDropMenuItem(child: Text('Documentation')),
+                UnaBreadcrumbDropMenuItem(child: Text('Themes')),
               ],
               child: Text('More'),
             ),
@@ -358,16 +358,16 @@ void main() {
       await tester.pumpWidget(
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
-          theme: ThemeData(
+          theme: UnaThemeData(
             brightness: Brightness.light,
-            breadcrumbTheme: const BreadcrumbTheme(
+            breadcrumbTheme: const UnaBreadcrumbTheme(
               spacing: testSpacing,
             ),
           ),
           home: const Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(child: Text('Item 1')),
+                UnaBreadcrumbDropMenuItem(child: Text('Item 1')),
               ],
               child: Text('Dropdown'),
             ),
@@ -384,9 +384,9 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(child: Text('Item 1')),
+                UnaBreadcrumbDropMenuItem(child: Text('Item 1')),
               ],
               child: Text('Dropdown'),
             ),
@@ -398,17 +398,17 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: Scaffold()));
 
       // If we get here without errors, disposal worked correctly
-      expect(find.byType(BreadcrumbDropdown), findsNothing);
+      expect(find.byType(UnaBreadcrumbDropdown), findsNothing);
     });
   });
 
-  group('BreadcrumbDropMenuItem', () {
+  group('UnaBreadcrumbDropMenuItem', () {
     testWidgets('renders child widget', (tester) async {
       await tester.pumpWidget(
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropMenuItem(
+            body: UnaBreadcrumbDropMenuItem(
               child: Text('Menu Item'),
             ),
           ),
@@ -425,7 +425,7 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: Scaffold(
-            body: BreadcrumbDropMenuItem(
+            body: UnaBreadcrumbDropMenuItem(
               onPressed: () => wasPressed = true,
               child: const Text('Clickable Item'),
             ),
@@ -444,7 +444,7 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropMenuItem(
+            body: UnaBreadcrumbDropMenuItem(
               child: Text('Non-clickable Item'),
             ),
           ),
@@ -463,14 +463,14 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropMenuItem(
+            body: UnaBreadcrumbDropMenuItem(
               child: Text('Item'),
             ),
           ),
         ),
       );
 
-      final button = tester.widget<Button>(find.byType(Button));
+      final button = tester.widget<UnaButton>(find.byType(UnaButton));
       expect(
         button.style?.padding,
         const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -484,7 +484,7 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropMenuItem(
+            body: UnaBreadcrumbDropMenuItem(
               itemPadding: customPadding,
               child: Text('Item'),
             ),
@@ -492,7 +492,7 @@ void main() {
         ),
       );
 
-      final button = tester.widget<Button>(find.byType(Button));
+      final button = tester.widget<UnaButton>(find.byType(UnaButton));
       expect(button.style?.padding, customPadding);
     });
 
@@ -501,15 +501,15 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropMenuItem(
+            body: UnaBreadcrumbDropMenuItem(
               child: Text('Item'),
             ),
           ),
         ),
       );
 
-      final button = tester.widget<Button>(find.byType(Button));
-      expect(button.variant, ButtonVariant.ghost);
+      final button = tester.widget<UnaButton>(find.byType(UnaButton));
+      expect(button.variant, UnaButtonVariant.ghost);
     });
 
     testWidgets('renders complex child widget', (tester) async {
@@ -517,7 +517,7 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropMenuItem(
+            body: UnaBreadcrumbDropMenuItem(
               child: Row(
                 children: [
                   Icon(Icons.home),
@@ -535,7 +535,7 @@ void main() {
     });
   });
 
-  group('BreadcrumbDropdown integration', () {
+  group('UnaBreadcrumbDropdown integration', () {
     testWidgets('dropdown items respond to tap', (tester) async {
       var selectedItem = '';
 
@@ -543,13 +543,13 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [
-                BreadcrumbDropMenuItem(
+                UnaBreadcrumbDropMenuItem(
                   onPressed: () => selectedItem = 'Item 1',
                   child: const Text('Item 1'),
                 ),
-                BreadcrumbDropMenuItem(
+                UnaBreadcrumbDropMenuItem(
                   onPressed: () => selectedItem = 'Item 2',
                   child: const Text('Item 2'),
                 ),
@@ -576,7 +576,7 @@ void main() {
         UnaApp(
           builder: (context, child) => UnaMaterial(child: child!),
           home: const Scaffold(
-            body: BreadcrumbDropdown(
+            body: UnaBreadcrumbDropdown(
               items: [],
               child: Text('Empty'),
             ),

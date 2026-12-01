@@ -9,10 +9,14 @@ part of 'calendar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$CalendarTheme {
+mixin _$UnaCalendarTheme {
   bool get canMerge => true;
 
-  static CalendarTheme? lerp(CalendarTheme? a, CalendarTheme? b, double t) {
+  static UnaCalendarTheme? lerp(
+    UnaCalendarTheme? a,
+    UnaCalendarTheme? b,
+    double t,
+  ) {
     if (identical(a, b)) {
       return a;
     }
@@ -25,7 +29,7 @@ mixin _$CalendarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return CalendarTheme(
+    return UnaCalendarTheme(
       showNavigation: t < 0.5 ? a.showNavigation : b.showNavigation,
       yearSelectorMinWidth: lerpDouble$(
         a.yearSelectorMinWidth,
@@ -212,7 +216,7 @@ mixin _$CalendarTheme {
     );
   }
 
-  CalendarTheme copyWith({
+  UnaCalendarTheme copyWith({
     bool? showNavigation,
     double? yearSelectorMinWidth,
     double? monthSelectorMinWidth,
@@ -248,16 +252,16 @@ mixin _$CalendarTheme {
     TextStyle? selectedDayButtonTextStyle,
     TextStyle? insideRangeDayButtonTextStyle,
     TextStyle? dayButtonTextStyle,
-    ButtonVariant? dayButtonVariant,
-    ButtonVariant? selectedDayButtonVariant,
-    ButtonVariant? insideRangeDayButtonVariant,
-    ButtonVariant? todayButtonVariant,
+    UnaButtonVariant? dayButtonVariant,
+    UnaButtonVariant? selectedDayButtonVariant,
+    UnaButtonVariant? insideRangeDayButtonVariant,
+    UnaButtonVariant? todayButtonVariant,
     double? gridMainAxisSpacing,
     double? gridCrossAxisSpacing,
     TextStyle? dayButtonOutsideMonthTextStyle,
-    ButtonVariant? dayButtonOutsideMonthVariant,
-    ButtonVariant? selectedDayButtonOutsideMonthVariant,
-    CalendarCaptionLayout? captionLayout,
+    UnaButtonVariant? dayButtonOutsideMonthVariant,
+    UnaButtonVariant? selectedDayButtonOutsideMonthVariant,
+    UnaCalendarCaptionLayout? captionLayout,
     bool? showWeekdayNames,
     bool? showOutsideDays,
     String Function(DateTime)? formatMonthYear,
@@ -271,9 +275,9 @@ mixin _$CalendarTheme {
     bool? fixedWeeks,
     bool? allowDeselection,
   }) {
-    final _this = (this as CalendarTheme);
+    final _this = (this as UnaCalendarTheme);
 
-    return CalendarTheme(
+    return UnaCalendarTheme(
       showNavigation: showNavigation ?? _this.showNavigation,
       yearSelectorMinWidth: yearSelectorMinWidth ?? _this.yearSelectorMinWidth,
       monthSelectorMinWidth:
@@ -355,8 +359,8 @@ mixin _$CalendarTheme {
     );
   }
 
-  CalendarTheme merge(CalendarTheme? other) {
-    final _this = (this as CalendarTheme);
+  UnaCalendarTheme merge(UnaCalendarTheme? other) {
+    final _this = (this as UnaCalendarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -464,8 +468,8 @@ mixin _$CalendarTheme {
       return false;
     }
 
-    final _this = (this as CalendarTheme);
-    final _other = (other as CalendarTheme);
+    final _this = (this as UnaCalendarTheme);
+    final _other = (other as UnaCalendarTheme);
 
     return _other.showNavigation == _this.showNavigation &&
         _other.yearSelectorMinWidth == _this.yearSelectorMinWidth &&
@@ -536,7 +540,7 @@ mixin _$CalendarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as CalendarTheme);
+    final _this = (this as UnaCalendarTheme);
 
     return Object.hashAll([
       runtimeType,

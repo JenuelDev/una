@@ -18,11 +18,11 @@ import 'package:una/src/utils/spring.dart';
 /// A text field for a search: a magnifier at the start, a clear button
 /// while it has text, and the keyboard's search action.
 ///
-/// Its height, radius, padding and type are the theme's `TextField`'s, so it
+/// Its height, radius, padding and type are the theme's `UnaTextField`'s, so it
 /// lines up with every other control.
 ///
 /// ```dart
-/// SearchField(
+/// UnaSearchField(
 ///   placeholder: const Text('Search people'),
 ///   onChanged: (query) => setState(() => results = search(query)),
 ///   onSubmitted: openResults,
@@ -34,18 +34,18 @@ import 'package:una/src/utils/spring.dart';
 /// * [showCancel] is the phone pattern: while the field has the focus a
 ///   "Cancel" button slides in beside it, which clears the field and puts
 ///   the keyboard away.
-/// * [trailing] takes a hint or an action — a `Kbd` naming the shortcut
+/// * [trailing] takes a hint or an action — a `UnaKbd` naming the shortcut
 ///   ([shortcutLabel]), a filter button.
 ///
 /// Escape clears a field that has text ([clearOnEscape]). With nothing to
 /// clear the key is left for whatever encloses the field — the panel under
 /// it, a dialog, the page — which knows what dismissing means there.
 ///
-/// For a field with suggestions under it see `Autocomplete`; for a
-/// full-screen search, `showSearch`.
-class SearchField extends StatefulWidget {
+/// For a field with suggestions under it see `UnaAutocomplete`; for a
+/// full-screen search, `showUnaSearch`.
+class UnaSearchField extends StatefulWidget {
   /// Creates a search field.
-  const SearchField({
+  const UnaSearchField({
     super.key,
     this.controller,
     this.initialValue,
@@ -160,7 +160,7 @@ class SearchField extends StatefulWidget {
   final String? semanticLabel;
 
   /// The conventional search shortcut as a key cap reads it: `⌘K` on an
-  /// Apple platform, `Ctrl K` elsewhere. Show it in a `Kbd` as [trailing].
+  /// Apple platform, `Ctrl K` elsewhere. Show it in a `UnaKbd` as [trailing].
   static String get shortcutLabel => isApplePlatform() ? '⌘K' : 'Ctrl K';
 
   /// Whether [event] is the conventional search shortcut: K with Command
@@ -179,7 +179,7 @@ class SearchField extends StatefulWidget {
   ///
   /// ```dart
   /// bool onKey(KeyEvent event) {
-  ///   if (!SearchField.isSearchShortcut(event)) return false;
+  ///   if (!UnaSearchField.isSearchShortcut(event)) return false;
   ///   if (!isShownOnTop(context)) return false;
   ///   searchFocusNode.requestFocus();
   ///   return true;
@@ -197,10 +197,10 @@ class SearchField extends StatefulWidget {
   }
 
   @override
-  State<SearchField> createState() => _SearchFieldState();
+  State<UnaSearchField> createState() => _SearchFieldState();
 }
 
-class _SearchFieldState extends State<SearchField> {
+class _SearchFieldState extends State<UnaSearchField> {
   TextEditingController? _ownController;
   FocusNode? _ownFocusNode;
 
@@ -223,7 +223,7 @@ class _SearchFieldState extends State<SearchField> {
   }
 
   @override
-  void didUpdateWidget(SearchField oldWidget) {
+  void didUpdateWidget(UnaSearchField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.focusNode != oldWidget.focusNode) {
       (oldWidget.focusNode ?? _ownFocusNode)?.removeListener(_onFocusChanged);
@@ -268,7 +268,7 @@ class _SearchFieldState extends State<SearchField> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final l = UnaLocalizations.of(context);
     final colors = theme.colorScheme;
     // A glyph a little larger than the text beside it, as the designs set
@@ -280,7 +280,7 @@ class _SearchFieldState extends State<SearchField> {
         SizedBox.square(
           dimension: iconSize,
           child: widget.loading
-              ? Spinner(size: iconSize, color: colors.mutedForeground)
+              ? UnaSpinner(size: iconSize, color: colors.mutedForeground)
               : PhosphorIcon(
                   PhosphorIconsRegular.magnifyingGlass,
                   size: iconSize,
@@ -295,7 +295,7 @@ class _SearchFieldState extends State<SearchField> {
       isActive: () =>
           widget.clearOnEscape && widget.enabled && _controller.text.isNotEmpty,
       onDismiss: _clear,
-      child: TextField(
+      child: UnaTextField(
         controller: _controller,
         focusNode: _focusNode,
         autofocus: widget.autofocus,
@@ -346,9 +346,9 @@ class _SearchFieldState extends State<SearchField> {
           ),
           child: Padding(
             padding: EdgeInsetsDirectional.only(start: gap),
-            child: Button.link(
+            child: UnaButton.link(
               onPressed: _cancel,
-              style: const ButtonTheme(padding: EdgeInsets.zero),
+              style: const UnaButtonTheme(padding: EdgeInsets.zero),
               child: Text(l.search.cancel),
             ),
           ),

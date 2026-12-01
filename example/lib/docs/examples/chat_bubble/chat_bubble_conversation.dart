@@ -14,21 +14,21 @@ class ChatBubbleConversationExample extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ChatBubble(
+          UnaChatBubble(
             showTail: false,
             child: Text('Morning! Did the research summary come through?'),
           ),
           Gap.xs(),
-          ChatBubble(child: Text('I sent it late last night.')),
+          UnaChatBubble(child: Text('I sent it late last night.')),
           Gap.md(),
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             showTail: false,
             child: Text('It did, thank you.'),
           ),
           Gap.xs(),
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: Text(
               'The part about onboarding drop-off is exactly what we '
               'needed for Thursday. Can I quote it in the deck?',

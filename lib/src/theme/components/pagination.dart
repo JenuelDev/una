@@ -3,14 +3,14 @@ import 'package:theme_extensions_builder_annotation/theme_extensions_builder_ann
 
 part 'pagination.g.theme.dart';
 
-/// {@template PaginationTheme}
-/// Theme for the `Pagination` widget.
+/// {@template UnaPaginationTheme}
+/// Theme for the `UnaPagination` widget.
 /// {@endtemplate}
 @themeGen
 @immutable
-class PaginationTheme with _$PaginationTheme {
-  /// {@macro PaginationTheme}
-  const PaginationTheme({
+class UnaPaginationTheme with _$UnaPaginationTheme {
+  /// {@macro UnaPaginationTheme}
+  const UnaPaginationTheme({
     bool canMerge = true,
     this.gap,
     this.mainAxisAlignment,
@@ -29,25 +29,25 @@ class PaginationTheme with _$PaginationTheme {
   /// The gap between pagination items.
   final double? gap;
 
-  /// {@macro Pagination.mainAxisAlignment}
+  /// {@macro UnaPagination.mainAxisAlignment}
   final MainAxisAlignment? mainAxisAlignment;
 
-  /// {@macro Pagination.siblingCount}
+  /// {@macro UnaPagination.siblingCount}
   final int? siblingCount;
 
-  /// {@macro Pagination.boundaryCount}
+  /// {@macro UnaPagination.boundaryCount}
   final int? boundaryCount;
 
-  /// {@macro Pagination.showEdges}
+  /// {@macro UnaPagination.showEdges}
   final bool? showEdges;
 
   /// The style of the ellipsis shown in place of skipped pages.
   final TextStyle? ellipsisTextStyle;
 
   /// Linearly interpolates between [a] and [b] by [t].
-  static PaginationTheme? lerp(
-    PaginationTheme? a,
-    PaginationTheme? b,
+  static UnaPaginationTheme? lerp(
+    UnaPaginationTheme? a,
+    UnaPaginationTheme? b,
     double t,
-  ) => _$PaginationTheme.lerp(a, b, t);
+  ) => _$UnaPaginationTheme.lerp(a, b, t);
 }

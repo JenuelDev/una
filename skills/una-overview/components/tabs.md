@@ -1,6 +1,6 @@
 # Tabs
 
-Sections of content shown one at a time, as a `TabBar` with the selected tab's `content` under it. Controlled with `value` and `onChanged`, or by a `TabsController`. On a touch screen the content can be swiped to the next tab's, and the bar's selection follows the finger.
+Sections of content shown one at a time, as a `UnaTabBar` with the selected tab's `content` under it. Controlled with `value` and `onChanged`, or by a `UnaTabsController`. On a touch screen the content can be swiped to the next tab's, and the bar's selection follows the finger.
 
 ## Default
 
@@ -26,19 +26,19 @@ class _TabsBasicExampleState extends State<TabsBasicExample> {
     // the box around the whole control is what lines it up with its panel.
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: Tabs<String>(
+      child: UnaTabs<String>(
         value: tab,
         onChanged: (value) => setState(() => tab = value),
         tabs: [
-          Tab(
+          UnaTab(
             value: 'account',
-            content: Card(
+            content: UnaCard(
               title: const Text('Account'),
               description: const Text(
                 "Make changes to your account here. Click save when you're "
                 'done.',
               ),
-              footer: Button(
+              footer: UnaButton(
                 onPressed: () {},
                 child: const Text('Save changes'),
               ),
@@ -46,12 +46,12 @@ class _TabsBasicExampleState extends State<TabsBasicExample> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(height: 16),
-                  TextFormField(
+                  UnaTextFormField(
                     label: const Text('Name'),
                     initialValue: 'Ale',
                   ),
                   const SizedBox(height: 8),
-                  TextFormField(
+                  UnaTextFormField(
                     label: const Text('Username'),
                     initialValue: 'nank1ro',
                   ),
@@ -61,27 +61,27 @@ class _TabsBasicExampleState extends State<TabsBasicExample> {
             ),
             child: const Text('Account'),
           ),
-          Tab(
+          UnaTab(
             value: 'password',
-            content: Card(
+            content: UnaCard(
               title: const Text('Password'),
               description: const Text(
                 "Change your password here. After saving, you'll be logged "
                 'out.',
               ),
-              footer: Button(
+              footer: UnaButton(
                 onPressed: () {},
                 child: const Text('Save password'),
               ),
               child: Column(
                 children: [
                   const SizedBox(height: 16),
-                  TextFormField(
+                  UnaTextFormField(
                     label: const Text('Current password'),
                     obscureText: true,
                   ),
                   const SizedBox(height: 8),
-                  TextFormField(
+                  UnaTextFormField(
                     label: const Text('New password'),
                     obscureText: true,
                   ),
@@ -100,13 +100,13 @@ class _TabsBasicExampleState extends State<TabsBasicExample> {
 
 ## Underline
 
-`variant: TabBarVariant.underline` puts the content under a row of text tabs. The content is as tall as the tab showing; set `expandContent` to fill the height left under the bar instead. `swipeable: false` switches the swipe off.
+`variant: UnaTabBarVariant.underline` puts the content under a row of text tabs. The content is as tall as the tab showing; set `expandContent` to fill the height left under the bar instead. `swipeable: false` switches the swipe off.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `Tabs` with the underline bar. The content is as tall as the tab that
+/// `UnaTabs` with the underline bar. The content is as tall as the tab that
 /// is showing; swiped to the next tab, it goes from the one height to the
 /// other.
 class TabsUnderlineExample extends StatefulWidget {
@@ -123,14 +123,14 @@ class _TabsUnderlineExampleState extends State<TabsUnderlineExample> {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Tabs<String>(
-        variant: TabBarVariant.underline,
+      child: UnaTabs<String>(
+        variant: UnaTabBarVariant.underline,
         value: tab,
         onChanged: (value) => setState(() => tab = value),
         tabs: const [
-          Tab(
+          UnaTab(
             value: 'overview',
-            content: Card(
+            content: UnaCard(
               title: Text('Overview'),
               description: Text(
                 'Two releases this month, and the editor left beta.',
@@ -138,9 +138,9 @@ class _TabsUnderlineExampleState extends State<TabsUnderlineExample> {
             ),
             child: Text('Overview'),
           ),
-          Tab(
+          UnaTab(
             value: 'activity',
-            content: Card(
+            content: UnaCard(
               title: Text('Activity'),
               description: Text(
                 'Mei merged the tab bar. Jonas opened four issues. Ada '
@@ -150,9 +150,9 @@ class _TabsUnderlineExampleState extends State<TabsUnderlineExample> {
             ),
             child: Text('Activity'),
           ),
-          Tab(
+          UnaTab(
             value: 'settings',
-            content: Card(
+            content: UnaCard(
               title: Text('Settings'),
               description: Text('Only owners can change these.'),
             ),
@@ -167,14 +167,14 @@ class _TabsUnderlineExampleState extends State<TabsUnderlineExample> {
 
 ## Tabs list
 
-With no content, only the bar is shown. To pick a value this way, use a `SegmentedControl`, which a screen reader hears as radio buttons rather than tabs.
+With no content, only the bar is shown. To pick a value this way, use a `UnaSegmentedControl`, which a screen reader hears as radio buttons rather than tabs.
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// Tabs with no content render only their list: a segmented control that
-/// switches something elsewhere on the page.
+/// A `UnaTabs` with no content renders only its list: a segmented control
+/// that switches something elsewhere on the page.
 class TabsListExample extends StatefulWidget {
   const TabsListExample({super.key});
 
@@ -191,18 +191,18 @@ class _TabsListExampleState extends State<TabsListExample> {
       mainAxisSize: MainAxisSize.min,
       spacing: 16,
       children: [
-        Tabs<String>(
+        UnaTabs<String>(
           value: range,
           onChanged: (value) => setState(() => range = value),
           tabs: const [
-            Tab(value: 'day', child: Text('Day')),
-            Tab(value: 'week', child: Text('Week')),
-            Tab(value: 'month', child: Text('Month')),
+            UnaTab(value: 'day', child: Text('Day')),
+            UnaTab(value: 'week', child: Text('Week')),
+            UnaTab(value: 'month', child: Text('Month')),
           ],
         ),
         Text(
           'Showing one $range',
-          style: Theme.of(context).textTheme.muted,
+          style: UnaTheme.of(context).textTheme.muted,
         ),
       ],
     );

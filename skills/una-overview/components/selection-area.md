@@ -1,6 +1,6 @@
 # Selection Area
 
-Makes the text under it selectable as one selection across widgets. A mouse drags and right-clicks for Copy; a touch screen long-presses and gets the handles, the `TextSelectionToolbar` and the `TextMagnifier` that text fields use.
+Makes the text under it selectable as one selection across widgets. A mouse drags and right-clicks for Copy; a touch screen long-presses and gets the handles, the `UnaTextSelectionToolbar` and the `UnaTextMagnifier` that text fields use.
 
 ## Default
 
@@ -15,13 +15,13 @@ class SelectionAreaBasicExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       // One selection runs from the heading through the paragraph: drag
       // with a mouse, or long-press a word on a touch screen.
-      child: SelectionArea(
+      child: UnaSelectionArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,7 +68,7 @@ class _SelectionAreaExcludedExampleState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
@@ -76,7 +76,7 @@ class _SelectionAreaExcludedExampleState
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SelectionArea(
+          UnaSelectionArea(
             onSelectionChanged: (content) {
               setState(() => selected = content?.plainText ?? '');
             },
@@ -93,7 +93,7 @@ class _SelectionAreaExcludedExampleState
                 const Gap.sm(),
                 // Chrome that should not end up on the clipboard.
                 const SelectionContainer.disabled(
-                  child: Badge.secondary(child: Text('Expires in 3 days')),
+                  child: UnaBadge.secondary(child: Text('Expires in 3 days')),
                 ),
               ],
             ),

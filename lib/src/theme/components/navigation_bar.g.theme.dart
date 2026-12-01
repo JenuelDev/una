@@ -9,12 +9,12 @@ part of 'navigation_bar.dart';
 // ThemeGenGenerator
 // **************************************************************************
 
-mixin _$NavigationBarTheme {
+mixin _$UnaNavigationBarTheme {
   bool get canMerge => true;
 
-  static NavigationBarTheme? lerp(
-    NavigationBarTheme? a,
-    NavigationBarTheme? b,
+  static UnaNavigationBarTheme? lerp(
+    UnaNavigationBarTheme? a,
+    UnaNavigationBarTheme? b,
     double t,
   ) {
     if (identical(a, b)) {
@@ -29,7 +29,7 @@ mixin _$NavigationBarTheme {
       return t == 0.0 ? a : null;
     }
 
-    return NavigationBarTheme(
+    return UnaNavigationBarTheme(
       itemWidth: lerpDouble$(a.itemWidth, b.itemWidth, t),
       iconSize: lerpDouble$(a.iconSize, b.iconSize, t),
       gap: lerpDouble$(a.gap, b.gap, t),
@@ -52,7 +52,7 @@ mixin _$NavigationBarTheme {
     );
   }
 
-  NavigationBarTheme copyWith({
+  UnaNavigationBarTheme copyWith({
     double? itemWidth,
     double? iconSize,
     double? gap,
@@ -65,9 +65,9 @@ mixin _$NavigationBarTheme {
     double? indicatorHeight,
     double? indicatorInset,
   }) {
-    final _this = (this as NavigationBarTheme);
+    final _this = (this as UnaNavigationBarTheme);
 
-    return NavigationBarTheme(
+    return UnaNavigationBarTheme(
       itemWidth: itemWidth ?? _this.itemWidth,
       iconSize: iconSize ?? _this.iconSize,
       gap: gap ?? _this.gap,
@@ -82,8 +82,8 @@ mixin _$NavigationBarTheme {
     );
   }
 
-  NavigationBarTheme merge(NavigationBarTheme? other) {
-    final _this = (this as NavigationBarTheme);
+  UnaNavigationBarTheme merge(UnaNavigationBarTheme? other) {
+    final _this = (this as UnaNavigationBarTheme);
 
     if (other == null || identical(_this, other)) {
       return _this;
@@ -118,8 +118,8 @@ mixin _$NavigationBarTheme {
       return false;
     }
 
-    final _this = (this as NavigationBarTheme);
-    final _other = (other as NavigationBarTheme);
+    final _this = (this as UnaNavigationBarTheme);
+    final _other = (other as UnaNavigationBarTheme);
 
     return _other.itemWidth == _this.itemWidth &&
         _other.iconSize == _this.iconSize &&
@@ -136,7 +136,7 @@ mixin _$NavigationBarTheme {
 
   @override
   int get hashCode {
-    final _this = (this as NavigationBarTheme);
+    final _this = (this as UnaNavigationBarTheme);
 
     return Object.hash(
       runtimeType,

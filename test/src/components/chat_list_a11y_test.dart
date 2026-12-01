@@ -5,7 +5,7 @@ import 'package:una/una.dart';
 
 import '../../una_harness.dart';
 
-/// A [ChatList] for assistive technology: a message that arrives at the end
+/// A [UnaChatList] for assistive technology: a message that arrives at the end
 /// is announced in the words the app gives, a message on its way out can
 /// be neither focused nor read, and the built-in labels are localised.
 void main() {
@@ -40,7 +40,7 @@ void main() {
       height: 400,
       child: ValueListenableBuilder(
         valueListenable: messages,
-        builder: (context, messages, _) => ChatList<String>(
+        builder: (context, messages, _) => UnaChatList<String>(
           messages: messages,
           idOf: (message) => message,
           announcementOf: (message) =>
@@ -100,7 +100,7 @@ void main() {
     tester,
   ) async {
     final handle = tester.ensureSemantics();
-    await pumpUna(tester, const Center(child: TypingIndicator()));
+    await pumpUna(tester, const Center(child: UnaTypingIndicator()));
     expect(find.semantics.byLabel('Typing'), findsOne);
     handle.dispose();
   });

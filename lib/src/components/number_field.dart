@@ -17,8 +17,8 @@ import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/content_switch.dart';
 import 'package:una/src/utils/haptics.dart';
 
-/// How a [NumberField] presents itself.
-enum NumberFieldVariant {
+/// How a [UnaNumberField] presents itself.
+enum UnaNumberFieldVariant {
   /// A text field the number is typed into, with buttons that step it: a
   /// pair of stacked carets at the end on a desktop, a minus at the start
   /// and a plus at the end on a phone.
@@ -35,7 +35,7 @@ enum NumberFieldVariant {
 /// the user wants it to be.
 ///
 /// ```dart
-/// NumberField(
+/// UnaNumberField(
 ///   value: guests,
 ///   min: 1,
 ///   max: 12,
@@ -62,7 +62,7 @@ enum NumberFieldVariant {
 /// percentage, grouped thousands:
 ///
 /// ```dart
-/// NumberField(
+/// UnaNumberField(
 ///   value: price,
 ///   decimalDigits: 2,
 ///   step: .5,
@@ -74,9 +74,9 @@ enum NumberFieldVariant {
 /// To assistive technology the control is adjustable, with its formatted
 /// value: the stepper as one node, the field as a node that steps around
 /// the text field that is typed in. The buttons are not separate stops.
-class NumberField extends StatefulWidget {
+class UnaNumberField extends StatefulWidget {
   /// Creates a number field.
-  const NumberField({
+  const UnaNumberField({
     super.key,
     required this.value,
     required this.onChanged,
@@ -86,7 +86,7 @@ class NumberField extends StatefulWidget {
     this.largeStep,
     this.decimalDigits = 0,
     this.format,
-    this.variant = NumberFieldVariant.field,
+    this.variant = UnaNumberFieldVariant.field,
     this.placeholder,
     this.leading,
     this.enabled = true,
@@ -104,9 +104,9 @@ class NumberField extends StatefulWidget {
          'min cannot be greater than max.',
        );
 
-  /// Creates a [NumberFieldVariant.stepper]: a compact pill of a minus, the
+  /// Creates a [UnaNumberFieldVariant.stepper]: a compact pill of a minus, the
   /// value and a plus, with no typing.
-  const NumberField.stepper({
+  const UnaNumberField.stepper({
     super.key,
     required this.value,
     required this.onChanged,
@@ -122,7 +122,7 @@ class NumberField extends StatefulWidget {
     this.decoration,
     this.semanticLabel,
     this.size = ControlSize.regular,
-  }) : variant = NumberFieldVariant.stepper,
+  }) : variant = UnaNumberFieldVariant.stepper,
        placeholder = null,
        leading = null,
        readOnly = false,
@@ -164,7 +164,7 @@ class NumberField extends StatefulWidget {
   final NumberFormat? format;
 
   /// Whether the number is typed into a field or only stepped.
-  final NumberFieldVariant variant;
+  final UnaNumberFieldVariant variant;
 
   /// Shown while the field is empty.
   final Widget? placeholder;
@@ -200,10 +200,10 @@ class NumberField extends StatefulWidget {
   final ControlSize size;
 
   @override
-  State<NumberField> createState() => _NumberFieldState();
+  State<UnaNumberField> createState() => _NumberFieldState();
 }
 
-class _NumberFieldState extends State<NumberField> {
+class _NumberFieldState extends State<UnaNumberField> {
   late final _controller = TextEditingController(text: _write(widget.value));
   FocusNode? _ownFocusNode;
 
@@ -225,7 +225,7 @@ class _NumberFieldState extends State<NumberField> {
   }
 
   @override
-  void didUpdateWidget(NumberField oldWidget) {
+  void didUpdateWidget(UnaNumberField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.focusNode != oldWidget.focusNode) {
       (oldWidget.focusNode ?? _ownFocusNode)?.removeListener(_onFocusChanged);
@@ -309,7 +309,7 @@ class _NumberFieldState extends State<NumberField> {
   /// What the field stands at: the text when it is a number, and
   /// otherwise the value last given or reported — which may be ahead of
   /// the parent's, when steps come faster than it rebuilds.
-  num? get _current => widget.variant == NumberFieldVariant.field
+  num? get _current => widget.variant == UnaNumberFieldVariant.field
       ? _read(_controller.text) ?? _known
       : _known;
 
@@ -361,7 +361,7 @@ class _NumberFieldState extends State<NumberField> {
   }
 
   void _onFocusChanged() {
-    if (widget.variant != NumberFieldVariant.field) return;
+    if (widget.variant != UnaNumberFieldVariant.field) return;
     if (!_focusNode.hasFocus && _editable) _commit();
   }
 
@@ -390,7 +390,7 @@ class _NumberFieldState extends State<NumberField> {
     if (!_editable) return false;
     final next = _clamp(_round(value));
     if (next == _current && _controller.text == _write(next)) return false;
-    if (widget.variant == NumberFieldVariant.field) _setText(_write(next));
+    if (widget.variant == UnaNumberFieldVariant.field) _setText(_write(next));
     if (touch) Haptics.selection(context);
     _report(next);
     return true;
@@ -402,7 +402,7 @@ class _NumberFieldState extends State<NumberField> {
     if (event is KeyUpEvent || !_editable) return KeyEventResult.ignored;
     final key = event.logicalKey;
     final large = HardwareKeyboard.instance.isShiftPressed;
-    final stepper = widget.variant == NumberFieldVariant.stepper;
+    final stepper = widget.variant == UnaNumberFieldVariant.stepper;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     num? by;
     if (key == LogicalKeyboardKey.arrowUp) {
@@ -462,7 +462,7 @@ class _NumberFieldState extends State<NumberField> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final current = _current;
     final metrics = ControlMetrics.of(theme, widget.size);
     final height =
@@ -480,7 +480,7 @@ class _NumberFieldState extends State<NumberField> {
     }
 
     final Widget field;
-    if (widget.variant == NumberFieldVariant.stepper) {
+    if (widget.variant == UnaNumberFieldVariant.stepper) {
       field = _buildStepper(context, height, segment);
     } else {
       field = _buildField(context, height, segment);
@@ -511,7 +511,7 @@ class _NumberFieldState extends State<NumberField> {
     double height,
     Widget Function(int, IconData, _SegmentShape) segment,
   ) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final metrics = ControlMetrics.of(theme, widget.size);
     // A minus at the start and a plus at the end: on a phone, and wherever
     // the field is small, where stacked carets are too fine to hit.
@@ -551,7 +551,7 @@ class _NumberFieldState extends State<NumberField> {
           canRequestFocus: false,
           skipTraversal: true,
           onKeyEvent: _onKey,
-          child: TextField(
+          child: UnaTextField(
             controller: _controller,
             focusNode: _focusNode,
             autofocus: widget.autofocus,
@@ -657,7 +657,7 @@ class _NumberFieldState extends State<NumberField> {
   Widget _dimmed({required Widget child}) {
     return ExcludeSemantics(
       child: Opacity(
-        opacity: _enabled ? 1 : Theme.of(context).disabledOpacity,
+        opacity: _enabled ? 1 : UnaTheme.of(context).disabledOpacity,
         child: child,
       ),
     );
@@ -668,7 +668,7 @@ class _NumberFieldState extends State<NumberField> {
     double height,
     Widget Function(int, IconData, _SegmentShape) segment,
   ) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final direction = Directionality.of(context);
     final decoration =
         (theme.textFieldTheme.decoration ?? const UnaDecoration()).merge(
@@ -904,7 +904,7 @@ class _SegmentState extends State<_Segment> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final colors = theme.colorScheme;
     final lit = widget.enabled && (_hovered || _pressed);
     final wash = colors.foreground;

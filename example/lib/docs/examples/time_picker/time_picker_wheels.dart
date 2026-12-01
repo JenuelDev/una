@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// The wheels on their own, in the page: `TimeWheelPicker`. Here on the
+/// The wheels on their own, in the page: `UnaTimeWheelPicker`. Here on the
 /// 12-hour clock with seconds.
 class TimePickerWheelsExample extends StatefulWidget {
   const TimePickerWheelsExample({super.key});
@@ -16,12 +16,12 @@ class _TimePickerWheelsExampleState extends State<TimePickerWheelsExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     return UnaColumn(
       mainAxisSize: MainAxisSize.min,
       gap: GapSize.md,
       children: [
-        TimeWheelPicker(
+        UnaTimeWheelPicker(
           value: time,
           use24HourFormat: false,
           showSeconds: true,

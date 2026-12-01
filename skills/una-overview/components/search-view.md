@@ -1,6 +1,6 @@
 # Search View
 
-`showSearch` opens a search and returns what was chosen. The search is a page with a back button and a focused field on a phone, and a palette on the command dialog's surface on a desktop. The builder is called with the query once typing has paused. For a fixed set of actions filtered in memory, use `Command`.
+`showUnaSearch` opens a search and returns what was chosen. The search is a page with a back button and a focused field on a phone, and a palette on the command dialog's surface on a desktop. The builder is called with the query once typing has paused. For a fixed set of actions filtered in memory, use `UnaCommand`.
 
 ## Default
 
@@ -31,11 +31,11 @@ class _SearchViewBasicExampleState extends State<SearchViewBasicExample> {
   Future<void> search() async {
     // A palette on a desktop, a page of its own on a phone. The future
     // completes with what the builder closed the view with.
-    final person = await showSearch<String>(
+    final person = await showUnaSearch<String>(
       context: context,
       placeholder: const Text('Search people'),
       builder: (context, query, close) {
-        final theme = Theme.of(context);
+        final theme = UnaTheme.of(context);
         final matches = [
           for (final person in people)
             if (person.$1.toLowerCase().contains(query.toLowerCase())) person,
@@ -55,7 +55,7 @@ class _SearchViewBasicExampleState extends State<SearchViewBasicExample> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (name, field) in matches)
-              ListTile(
+              UnaListTile(
                 leading: const PhosphorIcon(PhosphorIconsRegular.user),
                 title: Text(name),
                 subtitle: Text(field),
@@ -70,12 +70,12 @@ class _SearchViewBasicExampleState extends State<SearchViewBasicExample> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Button.outline(
+        UnaButton.outline(
           leading: const PhosphorIcon(PhosphorIconsRegular.magnifyingGlass),
           onPressed: search,
           child: const Text('Search people'),

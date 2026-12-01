@@ -10,7 +10,7 @@
 // out. Graphite has no accent hue; its primary is its ink.
 //
 // Status colours (destructive, success, warning) and the chart ramp — the
-// green `ChartPalette.green`, una's default for charts — are the same in
+// green `UnaChartPalette.green`, una's default for charts — are the same in
 // every scheme.
 
 import 'dart:io';
@@ -74,7 +74,7 @@ const _specs = [
     greyHue: 257,
     greyChroma: 1.1,
     accentHue: 257,
-    // `ColorScheme.fromSeed` of Tailwind's slate-500 gives the same.
+    // `UnaColorScheme.fromSeed` of Tailwind's slate-500 gives the same.
     accentChroma: .45,
   ),
   _Spec(
@@ -155,7 +155,7 @@ const _light = <_Token>[
   ('input', 0x17161a22, _Role.neutral),
   ('ring', 0xff2563eb, _Role.accent),
   ('selection', 0x3d2563eb, _Role.accent),
-  // ChartPalette.green, light.
+  // UnaChartPalette.green, light.
   ('chart1', 0xff00a63e, _Role.fixed),
   ('chart2', 0xff05df72, _Role.fixed),
   ('chart3', 0xff016630, _Role.fixed),
@@ -202,7 +202,7 @@ const _dark = <_Token>[
   ('input', 0x14e8edf5, _Role.neutral),
   ('ring', 0xff6eb0fb, _Role.accent),
   ('selection', 0x4c6eb0fb, _Role.accent),
-  // ChartPalette.green, dark.
+  // UnaChartPalette.green, dark.
   ('chart1', 0xff00c950, _Role.fixed),
   ('chart2', 0xff7bf1a8, _Role.fixed),
   ('chart3', 0xff008236, _Role.fixed),
@@ -279,7 +279,7 @@ import 'package:una/src/theme/color_scheme/base.dart';
 /// fills, borders and muted surfaces are translucent washes of the
 /// foreground, so they sit correctly on glass.
 @immutable
-class ${spec.className} extends ColorScheme {
+class ${spec.className} extends UnaColorScheme {
   /// Creates a scheme from explicit colours.
   const ${spec.className}({
 $parameters

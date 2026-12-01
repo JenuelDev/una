@@ -29,9 +29,9 @@ void main() {
     expect(ModalRoute.of(page)!.isCurrent, isTrue);
 
     unawaited(
-      showDialog<void>(
+      showUnaDialog<void>(
         context: page,
-        builder: (_) => const Dialog(child: Text('Over it')),
+        builder: (_) => const UnaDialog(child: Text('Over it')),
       ),
     );
     await tester.pump();

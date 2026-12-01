@@ -12,13 +12,13 @@ class AppBarSurfaceBuilderExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final theme = UnaTheme.of(context);
     final gap = theme.layoutTheme.gap;
     final page = theme.colorScheme.background;
     return PhoneFrame(
       height: 460,
-      child: Scaffold(
-        appBar: AppBar(
+      child: UnaScaffold(
+        appBar: UnaAppBar(
           title: const Text('Lofoten'),
           surfaceBuilder: (context, state) => Opacity(
             // From 0, at the top of the page, to 1, 32 points on.
@@ -35,7 +35,7 @@ class AppBarSurfaceBuilderExample extends StatelessWidget {
             ),
           ),
           actions: [
-            IconButton(
+            UnaIconButton(
               icon: const PhosphorIcon(PhosphorIconsRegular.shareNetwork),
               semanticLabel: 'Share',
               onPressed: () {},
@@ -58,7 +58,7 @@ class AppBarSurfaceBuilderExample extends StatelessWidget {
                 gap: GapSize.md,
                 children: [
                   for (final day in const ['Reine', 'Hamnøy', 'Henningsvær'])
-                    Card(
+                    UnaCard(
                       title: Text(day),
                       description: const Text('One night'),
                       child: Text(

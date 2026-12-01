@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
-/// `TypingIndicator` in an incoming bubble, beside the sender's avatar.
+/// `UnaTypingIndicator` in an incoming bubble, beside the sender's avatar.
 class ChatBubbleTypingExample extends StatelessWidget {
   const ChatBubbleTypingExample({super.key});
 
@@ -14,24 +14,24 @@ class ChatBubbleTypingExample extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         gap: GapSize.md,
         children: [
-          ChatBubble(
-            direction: ChatBubbleDirection.outgoing,
+          UnaChatBubble(
+            direction: UnaChatBubbleDirection.outgoing,
             child: Text('Can I quote it in the deck?'),
           ),
           UnaRow(
             crossAxisAlignment: CrossAxisAlignment.end,
             gap: GapSize.sm,
             children: [
-              Avatar(
+              UnaAvatar(
                 'assets/images/avatar_omar_rahimi.jpg',
                 size: Size.square(28),
                 fallback: Text('O'),
               ),
               // The bubble sizes itself against the width it is given.
               Expanded(
-                child: ChatBubble(
+                child: UnaChatBubble(
                   padding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                  child: TypingIndicator(),
+                  child: UnaTypingIndicator(),
                 ),
               ),
             ],
