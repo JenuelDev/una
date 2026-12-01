@@ -5,8 +5,8 @@ final typographyDoc = ComponentDoc(
   slug: 'typography',
   title: 'Typography',
   description:
-      'Every text style in the theme: the prose scale and the per-component '
-      'styles derived from style roles.',
+      'Every text style in the theme, both the prose scale and the '
+      'per-component styles derived from style roles.',
   examples: [
     ComponentExample(
       id: 'typography_roles',

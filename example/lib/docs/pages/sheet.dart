@@ -21,7 +21,7 @@ final sheetDoc = ComponentDoc(
           'handle and is pulled down to close. On a desktop it is centred '
           'and no wider than a readable column; a sheet from a side is the '
           'usual choice there. A tap outside, a drag and Escape dismiss '
-          'it, so it has no close button: `showCloseButton` is for a sheet '
+          'it, so it has no close button. `showCloseButton` is for a sheet '
           'shown with `dismissible: false`.',
       builder: (_) => const SheetSidesExample(),
     ),
@@ -40,7 +40,7 @@ final sheetDoc = ComponentDoc(
       title: 'A list that drives the sheet',
       description:
           'With a `builder` the sheet hands its scroll controller to your '
-          'list, and one drag does both: the sheet grows before the list '
+          'list, and one drag does both. The sheet grows before the list '
           'scrolls, and comes down from the top of the list.',
       builder: (_) => const SheetListExample(),
     ),
@@ -49,8 +49,8 @@ final sheetDoc = ComponentDoc(
       title: 'Inline',
       description:
           'No route, no barrier. Use it for something that stays with the '
-          'page: a player, the results under a map, the bottom sheet of a '
-          'scaffold.',
+          'page, such as a player, the results under a map or the bottom '
+          'sheet of a scaffold.',
       builder: (_) => const SheetInlineExample(),
       minPreviewHeight: 480,
     ),

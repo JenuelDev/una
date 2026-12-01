@@ -7,8 +7,8 @@ final indicatorBadgeDoc = ComponentDoc(
   slug: 'indicator_badge',
   title: 'Indicator Badge',
   description:
-      'A small count or dot pinned to the corner of another widget: '
-      'unread messages on an icon, presence on an avatar. For a label '
+      'A small count or dot pinned to the corner of another widget, such '
+      'as unread messages on an icon or presence on an avatar. For a label '
       'that stands in the flow of text, use `Badge`.',
   examples: [
     ComponentExample(
@@ -27,7 +27,7 @@ final indicatorBadgeDoc = ComponentDoc(
       title: 'A dot on an avatar',
       description:
           '`alignment` picks the corner. `overhang` is how far the badge '
-          'hangs outside it, as a fraction of its own size: the default '
+          'hangs outside it, as a fraction of its own size. The default '
           'suits a count on an icon, and 0 keeps a presence dot on the '
           'edge of a round avatar.',
       builder: (_) => const IndicatorBadgePresenceExample(),

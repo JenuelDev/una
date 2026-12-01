@@ -12,7 +12,7 @@ final buttonDoc = ComponentDoc(
   title: 'Button',
   description:
       'A label that does something when pressed. Seven variants share one '
-      'small API: pick the one matching the action\'s weight, and say '
+      'small API. Pick the one matching the action\'s weight, and say '
       'anything else about its look with one `style` object. A button that '
       'holds only an icon is an `IconButton`.',
   examples: [
@@ -36,7 +36,7 @@ final buttonDoc = ComponentDoc(
           'draws Liquid Glass (iOS and macOS unless the theme says '
           'otherwise) and Una kit\'s frosted glass elsewhere. Disabled, it '
           'dims what is on the glass, not the glass. Each is a backdrop '
-          'filter: use a few over a picture, not one on every row of a '
+          'filter, so use a few over a picture, not one on every row of a '
           'list.',
       builder: (_) => const ButtonGlassExample(),
     ),
@@ -71,9 +71,9 @@ final buttonDoc = ComponentDoc(
       description:
           'A button\'s look is its variant\'s `ButtonTheme` in the theme. '
           '`style` takes the same object for one button, merged over the '
-          'variant\'s, so it says only what is different: '
-          'colours for each state, padding, width and height, the '
-          'decoration, the text style, the icon size. '
+          'variant\'s, so it says only what is different, be that colours '
+          'for each state, padding, width and height, the decoration, the '
+          'text style or the icon size. '
           '`theme.buttonDecoration(radius:)` reshapes a button and its '
           'focus ring together.',
       builder: (_) => const ButtonStyleExample(),
@@ -84,7 +84,7 @@ final buttonDoc = ComponentDoc(
       description:
           'A button answers a press, a long press and the keyboard. For a '
           'double tap, a secondary tap or anything rarer, put a '
-          '`UnaGestureDetector` around it: the button keeps its press.',
+          '`UnaGestureDetector` around it, and the button keeps its press.',
       builder: (_) => const ButtonGesturesExample(),
     ),
   ],

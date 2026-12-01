@@ -29,12 +29,11 @@ final scaffoldDoc = ComponentDoc(
       description:
           'The bars sit over `body`, not above and below it, so a '
           'translucent bar shows the page scrolling beneath. The '
-          '`MediaQuery` padding of the body includes their heights: a '
-          '`ListView`, a '
-          '`SafeArea` or a `PageContainer` clears them without being '
-          'told. Every slot is measured in the frame it is laid out in, '
-          'so a bar of any height works and nothing jumps on the first '
-          'frame.',
+          '`MediaQuery` padding of the body includes their heights, so a '
+          '`ListView`, a `SafeArea` or a `PageContainer` clears them '
+          'without being told. Every slot is measured in the frame it is '
+          'laid out in, so a bar of any height works and nothing jumps on '
+          'the first frame.',
       minPreviewHeight: 580,
       padding: const EdgeInsets.all(24),
       builder: (_) => const ScaffoldBasicExample(),
@@ -48,7 +47,7 @@ final scaffoldDoc = ComponentDoc(
           'body ends where the keyboard begins, so a focused field is '
           'scrolled into view, and it sees no `viewInsets` of its own. '
           'A footer on the bottom edge is told about the safe area and '
-          'should extend under it, as a bar does: wrap one that is not a '
+          'should extend under it, as a bar does. Wrap one that is not a '
           'bar in a `SafeArea`. `resizeToAvoidBottomInset: false` leaves '
           'the page as it is under the keyboard.',
       minPreviewHeight: 620,
@@ -78,10 +77,10 @@ final scaffoldDoc = ComponentDoc(
       title: 'Floating action button',
       description:
           '`floatingActionButton` floats one page margin from the corner '
-          'and from whatever is at the bottom: the bottom bar, the footer, '
-          'the sheet, the keyboard, the safe area. When those change it '
-          'travels on the surface spring; when it appears, goes or is '
-          'replaced by a button with another key it pops in and out. '
+          'and from whatever is at the bottom, be it the bottom bar, the '
+          'footer, the sheet, the keyboard or the safe area. When those '
+          'change it travels on the surface spring; when it appears, goes '
+          'or is replaced by a button with another key it pops in and out. '
           '`floatingActionButtonLocation` picks `start`, `center` or '
           '`end`.',
       minPreviewHeight: 620,
@@ -93,8 +92,8 @@ final scaffoldDoc = ComponentDoc(
       title: 'Persistent sheet',
       description:
           '`bottomSheet` stays over the end of the page without blocking '
-          'it, above the footer: a mini player, a summary. The page is '
-          'inset for it and scrolls beneath.',
+          'it, above the footer, for a mini player or a summary. The page '
+          'is inset for it and scrolls beneath.',
       minPreviewHeight: 620,
       padding: const EdgeInsets.all(24),
       builder: (_) => const ScaffoldBottomSheetExample(),
@@ -103,7 +102,7 @@ final scaffoldDoc = ComponentDoc(
       id: 'scaffold_sheet',
       title: 'An inline sheet',
       description:
-          'A `Sheet` in `bottomSheet` is an inline sheet: it rests at its '
+          'A `Sheet` in `bottomSheet` is an inline sheet. It rests at its '
           'smallest detent and is pulled up to the next, with no route and '
           'no barrier, so the page behind it stays in use.',
       minPreviewHeight: 620,
@@ -141,14 +140,15 @@ final scaffoldDoc = ComponentDoc(
           'bar. On a phone they move to a bottom bar with the `action` in '
           'its middle, and the app bar keeps `leading` and '
           '`mobileActions`. `layout` overrides the choice, or asks for '
-          'the third: `NavigationLayout.rail` puts the destinations down '
+          'the third. `NavigationLayout.rail` puts the destinations down '
           'the start edge under the app bar, an icon over a small label, '
-          'for a tablet (the Tablet frame here). A destination can opt out of a bar: Notifications is '
-          '`showInBottomBar: false` here, and is reached from the bell '
-          'instead. The body is a `DestinationStack`: scroll a page, '
-          'visit another, and come back to where you were. It is the '
-          "app's `Scaffold`, so it takes the same `drawer`, `endDrawer`, "
-          '`floatingActionButton`, `banner`, `footer` and `bottomSheet`.',
+          'for a tablet (the Tablet frame here). A destination can opt out '
+          'of a bar. Notifications is `showInBottomBar: false` here, and '
+          'is reached from the bell instead. The body is a '
+          '`DestinationStack`, so scroll a page, visit another, and come '
+          'back to where you were. It is the app\'s `Scaffold`, so it '
+          'takes the same `drawer`, `endDrawer`, `floatingActionButton`, '
+          '`banner`, `footer` and `bottomSheet`.',
       minPreviewHeight: 560,
       padding: const EdgeInsets.all(16),
       builder: (_) => const ScaffoldNavigationExample(),

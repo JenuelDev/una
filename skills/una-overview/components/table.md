@@ -1,6 +1,6 @@
 # Table
 
-`UnaTable` is the grid itself: header, body and footer rows of cells you build, laid out lazily in both directions, with sizes per row and column. It knows nothing about your data. For sorting, selection, filtering and paging over a list of rows, use `DataTable`, which is built on it.
+`UnaTable` is the grid itself, with header, body and footer rows of cells you build, laid out lazily in both directions, with sizes per row and column. It knows nothing about your data. For sorting, selection, filtering and paging over a list of rows, use `DataTable`, which is built on it.
 
 ## Invoices
 

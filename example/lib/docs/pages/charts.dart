@@ -25,7 +25,7 @@ final chartsDoc = ComponentDoc(
           '`area` fills under the line, fading to the baseline, and '
           '`ChartLegend` takes the same list. The chart needs a bounded '
           'width and is 240 high unless its parent sets a height. Hover, '
-          'touch or Tab into it: the tooltip follows the pointer, and the '
+          'touch or Tab into it. The tooltip follows the pointer, and the '
           'arrow keys step from point to point.',
       minPreviewHeight: 420,
       builder: (_) => const ChartsLineExample(),
@@ -58,8 +58,8 @@ final chartsDoc = ComponentDoc(
       description:
           '`stacked: true` piles the series into one bar and rounds only '
           'the end of the stack. `direction: Axis.horizontal` lays the bars '
-          'on their sides, with the categories down the side: for long '
-          'names or a ranking.',
+          'on their sides, with the categories down the side, which suits '
+          'long names or a ranking.',
       minPreviewHeight: 380,
       builder: (_) => const ChartsBarStackedExample(),
     ),

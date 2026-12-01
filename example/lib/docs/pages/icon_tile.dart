@@ -6,8 +6,8 @@ final iconTileDoc = ComponentDoc(
   slug: 'icon_tile',
   title: 'Icon Tile',
   description:
-      'An `IconTile` is an icon on a soft, rounded square: the marker '
-      'beside a statistic, a file type, a setting. A `StatTile` puts one '
+      'An `IconTile` is an icon on a soft, rounded square, the marker '
+      'beside a statistic, a file type or a setting. A `StatTile` puts one '
       'on a card next to a headline number and its label.',
   examples: [
     ComponentExample(

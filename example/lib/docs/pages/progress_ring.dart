@@ -15,8 +15,9 @@ final progressRingDoc = ComponentDoc(
       title: 'A value, with something in the middle',
       description:
           '`value` runs from 0 to 1 and the arc eases to each new value on '
-          'the theme\'s smooth spring. `child` is centred in the ring: a '
-          'percentage, an icon. Colours come from the progress bar\'s theme.',
+          'the theme\'s smooth spring. `child` is centred in the ring, for '
+          'a percentage or an icon. Colours come from the progress bar\'s '
+          'theme.',
       minPreviewHeight: 260,
       builder: (_) => const ProgressRingBasicExample(),
     ),
@@ -25,7 +26,7 @@ final progressRingDoc = ComponentDoc(
       title: 'Gauges and unknown length',
       description:
           'A `sweepAngle` of less than a full turn opens the ring at the '
-          'bottom. With `value: null` the ring spins: the arc turns while '
+          'bottom. With `value: null` the ring spins. The arc turns while '
           'it grows and shrinks, as Material\'s indeterminate indicator '
           'does, and under reduced motion it holds still and breathes. '
           '`Spinner` is the small inline indicator for a button or a line '

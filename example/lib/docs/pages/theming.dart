@@ -4,8 +4,8 @@ final themingDoc = ComponentDoc(
   slug: 'theming',
   title: 'Theming',
   description:
-      'One `ThemeData` drives every component: colour scheme, radius, '
-      'typography, and per-component overrides.',
+      'One `ThemeData` drives every component through its colour scheme, '
+      'radius, typography, and per-component overrides.',
   body: (context) => const DocProse(
     children: [
       DocSection(
@@ -13,7 +13,7 @@ final themingDoc = ComponentDoc(
         children: [
           DocParagraph(
             'Every component resolves its appearance from the nearest '
-            '`Theme`. Your own widgets read it the same way:',
+            '`Theme`. Your own widgets read it the same way.',
           ),
           CodeBlock(
             code: '''
@@ -31,13 +31,13 @@ theme.formFactor;            // desktop or mobile''',
         title: 'Colour schemes',
         children: [
           DocParagraph(
-            'Seven schemes ship, each a light and a dark palette: Slate '
-            '(the default, a quiet slate blue), Ocean (a standard blue), '
-            'Graphite (monochrome), Forest, Iris, Ember and Rose. Each '
-            'supplies the whole palette — page, surfaces, text, lines, the '
-            'primary and its tint, status colours and the chart colours — '
-            'and all seven are made from one ladder of lightness, so none '
-            'is louder than another.',
+            'Seven schemes ship, each a light and a dark palette. They are '
+            'Slate (the default, a quiet slate blue), Ocean (a standard '
+            'blue), Graphite (monochrome), Forest, Iris, Ember and Rose. '
+            'Each supplies the whole palette — page, surfaces, text, lines, '
+            'the primary and its tint, status colours and the chart '
+            'colours — and all seven are made from one ladder of '
+            'lightness, so none is louder than another.',
           ),
           CodeBlock(
             code: '''
@@ -53,7 +53,7 @@ UnaApp(
           ),
           DocParagraph(
             'To let users pick one at runtime, `ColorSchemes` lists them '
-            'with their names and both palettes:',
+            'with their names and both palettes.',
           ),
           CodeBlock(
             code: '''
@@ -70,13 +70,13 @@ ColorScheme.fromName('forest', brightness: Brightness.dark);''',
         children: [
           DocParagraph(
             'Charts draw their series in the scheme\'s `chart1`…`chart5`, '
-            'which every built-in scheme sets to `ChartPalette.green`: five '
-            'shades of one green, a darker one first on a light page and a '
-            'lighter one on a dark page. `ThemeData(chartPalette:)` swaps in '
-            'another. The presets are shadcn/ui\'s chart themes — '
-            '`ChartPalette.multicolor`, `slate`, and one per colour from '
-            '`red` around to `rose` — and a palette of your own is any '
-            'colours, light and dark:',
+            'which every built-in scheme sets to `ChartPalette.green`. That '
+            'is five shades of one green, a darker one first on a light '
+            'page and a lighter one on a dark page. '
+            '`ThemeData(chartPalette:)` swaps in another. The presets are '
+            'shadcn/ui\'s chart themes — `ChartPalette.multicolor`, '
+            '`slate`, and one per colour from `red` around to `rose` — and '
+            'a palette of your own is any colours, light and dark.',
           ),
           CodeBlock(
             code: '''
@@ -99,8 +99,8 @@ ThemeData(
         title: 'Accent from one colour',
         children: [
           DocParagraph(
-            '`applyAccent` recolours a scheme from a single colour: the '
-            'primary, the focus ring and the selection, with a readable '
+            '`applyAccent` recolours the primary, the focus ring and the '
+            'selection of a scheme from a single colour, with a readable '
             'foreground derived for it. It also moves the `tint` '
             '(selected icons, links, progress fills), `tintForeground` '
             'and `accentBorder` when the colour has a contrast of at '
@@ -142,7 +142,7 @@ Theme.of(context).colorScheme.custom['highlight'];''',
           ),
           DocParagraph(
             'An extension keeps custom colours as convenient as the '
-            'built-in ones:',
+            'built-in ones.',
           ),
           CodeBlock(
             code: '''
@@ -156,10 +156,10 @@ extension AppColors on ColorScheme {
         title: 'Component themes',
         children: [
           DocParagraph(
-            'Every component has a theme slot on `ThemeData`: '
-            '`primaryButtonTheme`, `cardTheme`, `textFieldTheme`, and so on. '
+            'Every component has a theme slot on `ThemeData`, such as '
+            '`primaryButtonTheme`, `cardTheme` and `textFieldTheme`. '
             'Values you pass are merged over what the style derives, so an '
-            'override touches exactly the property you name:',
+            'override touches exactly the property you name.',
           ),
           CodeBlock(
             code: '''
@@ -176,7 +176,7 @@ ThemeData(
         children: [
           DocParagraph(
             'The theme carries one base radius, the `md` step of the '
-            'scale. Everything else derives from it through the style: in '
+            'scale. Everything else derives from it through the style. In '
             'the default style the base is 10 and the scale runs sm 6, '
             'md 10, lg 12, xl 16, 2xl 18, 3xl 20, 4xl 24. Each component '
             'picks the step its style prescribes, so one setting keeps '
@@ -200,9 +200,9 @@ ThemeData(
             'and `menuAccent` picks how strongly rows highlight. Whether '
             'menus are glass is the style\'s choice — they are in '
             '`fluid`, whose `popoverOpacity` is below 1, and solid in '
-            '`crisp`, `pebble` and `sharp` — unless `menuTranslucent` says otherwise: '
-            '`true` gives any style the blurred 70% finish, `false` keeps '
-            'menus solid.',
+            '`crisp`, `pebble` and `sharp` — unless `menuTranslucent` says '
+            'otherwise. `true` gives any style the blurred 70% finish, and '
+            '`false` keeps menus solid.',
           ),
           CodeBlock(
             code: '''
@@ -220,7 +220,7 @@ ThemeData(
           DocParagraph(
             'Focus is shown as an outward ring. Set '
             '`disableSecondaryBorder: true` to switch to the alternative '
-            'treatment: a 2px border inside the control, which keeps '
+            'treatment, a 2px border inside the control, which keeps '
             'focus visible where an outward ring would be clipped.',
           ),
         ],

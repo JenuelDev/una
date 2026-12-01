@@ -7,13 +7,13 @@ final colorPickerDoc = ComponentDoc(
   title: 'Color Picker',
   description:
       'A colour chosen by eye, by number or from a list, as iOS and macOS '
-      'offer it: a spectrum (saturation and brightness over a hue track), '
-      'a grid of twelve hues in nine shades, or red, green and blue '
-      'sliders, switched by a segmented control; then an opacity track, a '
-      'hex field and swatches. `modes` picks which of the three are '
-      'offered (all by default), and a null `onChanged` disables the '
-      'picker. `ColorPickerButton` puts it behind a swatch, in a popover '
-      'or, on a phone, a bottom sheet.',
+      'offer it. A segmented control switches between a spectrum '
+      '(saturation and brightness over a hue track), a grid of twelve hues '
+      'in nine shades, and red, green and blue sliders. Then come an '
+      'opacity track, a hex field and swatches. `modes` picks which of the '
+      'three are offered (all by default), and a null `onChanged` disables '
+      'the picker. `ColorPickerButton` puts it behind a swatch, in a '
+      'popover or, on a phone, a bottom sheet.',
   examples: [
     ComponentExample(
       id: 'color_picker_button',

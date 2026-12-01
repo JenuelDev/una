@@ -9,7 +9,7 @@ final toggleGroupDoc = ComponentDoc(
   description:
       'A set of two-state buttons that can be toggled on or off. '
       '`ToggleGroup` holds one value and `ToggleGroup.multiple` a set. The '
-      'group is controlled: it shows `value` (or `values`) and reports a '
+      'group is controlled. It shows `value` (or `values`) and reports a '
       'tap through `onChanged` (or `onValuesChanged`); `initialValue` (or '
       '`initialValues`) instead makes a group that keeps its own '
       'selection, and with no callback it is disabled. With `gap: 0` the '
@@ -21,8 +21,8 @@ final toggleGroupDoc = ComponentDoc(
       id: 'toggle_group_basic',
       title: 'Single',
       description:
-          'Selecting one value clears the others; `allowDeselection: '
-          'false` keeps the last one selected.',
+          'Selecting one value clears the others; '
+          '`allowDeselection: false` keeps the last one selected.',
       builder: (_) => const ToggleGroupBasicExample(),
     ),
     ComponentExample(

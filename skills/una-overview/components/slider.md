@@ -106,7 +106,7 @@ class SliderStepsExample extends StatelessWidget {
 
 ## Value indicator
 
-`valueIndicator` shows the value in a bubble above the thumb: `whileDragging` (also on hover and keyboard focus) or `always`. `valueLabel` formats it, for the bubble and for assistive technology. On a touch screen a stepped slider ticks at each stop.
+`valueIndicator` shows the value in a bubble above the thumb, either `whileDragging` (also on hover and keyboard focus) or `always`. `valueLabel` formats it, for the bubble and for assistive technology. On a touch screen a stepped slider ticks at each stop.
 
 ```dart
 import 'package:flutter/widgets.dart';

@@ -10,12 +10,12 @@ final stylesDoc = ComponentDoc(
     children: [
       DocParagraph(
         'Styles are not colour variations. Each one is a full set of '
-        'measurements: control heights and padding, the radius of every '
-        'kind of surface, the type roles (title, label, body, caption, '
-        'field), the shadows, and how translucent cards and bars are. '
-        'Buttons, fields, menu rows, cards, sliders and switches all move '
-        'together when the style changes. Colour is a separate choice; see '
-        'Theming.',
+        'measurements, covering control heights and padding, the radius of '
+        'every kind of surface, the type roles (title, label, body, '
+        'caption, field), the shadows, and how translucent cards and bars '
+        'are. Buttons, fields, menu rows, cards, sliders and switches all '
+        'move together when the style changes. Colour is a separate '
+        'choice; see Theming.',
       ),
       DocSection(
         title: 'Choosing a style',
@@ -28,17 +28,17 @@ ThemeData(
           ),
           DocBullets(
             items: [
-              '`fluid`: the default. Soft glass: 36px buttons and 40px '
-                  'fields, controls rounded to 10 and cards to 18, with '
+              '`fluid` is the default. It is soft glass, with 36px buttons '
+                  'and 40px fields, controls rounded to 10 and cards to 18, '
                   'translucent cards and outline buttons, and bars, menus '
                   'and popovers over a blurred backdrop. It has '
                   'hand-measured phone metrics.',
-              '`crisp`: compact and neutral. 32px controls, moderate '
-                  'radii, opaque surfaces.',
-              '`pebble`: pill-shaped and roomy, with fully rounded '
+              '`crisp` is compact and neutral, with 32px controls, '
+                  'moderate radii and opaque surfaces.',
+              '`pebble` is pill-shaped and roomy, with fully rounded '
                   'controls.',
-              '`sharp`: square and compact. No radii, flat shadows, 12px '
-                  'body text.',
+              '`sharp` is square and compact, with no radii, flat shadows '
+                  'and 12px body text.',
             ],
           ),
           DocParagraph(
@@ -51,7 +51,7 @@ ThemeData(
             'addresses for the others.',
           ),
           DocParagraph(
-            'Try them live: open the theme editor with the paintbrush '
+            'To try them live, open the theme editor with the paintbrush '
             'button above and switch styles. The whole app follows.',
           ),
         ],
@@ -61,7 +61,7 @@ ThemeData(
         children: [
           DocParagraph(
             'The presets are values on `StyleTokens`, so a style '
-            'switcher is a list and a lookup:',
+            'switcher is a list and a lookup.',
           ),
           CodeBlock(
             code: '''
@@ -75,7 +75,7 @@ StyleTokens.fromName('sharp'); // one, by name''',
         children: [
           DocParagraph(
             'A style is data, a set of measured tokens. Derive your own '
-            'from the preset closest to what you want:',
+            'from the preset closest to what you want.',
           ),
           CodeBlock(
             code: '''
@@ -90,7 +90,7 @@ ThemeData(
             '`copyWith` changes the set of metrics it is called on. '
             '`crisp`, `pebble` and `sharp` derive their phone metrics '
             'from the result, so one call covers both. `fluid` has its '
-            'own, `fluidMobile`: `copyWith` carries a change to them for '
+            'own, `fluidMobile`. `copyWith` carries a change to them for '
             'every field the two share, and a field the phone sets '
             'differently (control heights, page margins) is changed '
             'there by passing `mobile:` as well.',
@@ -101,8 +101,8 @@ ThemeData(
         title: 'Desktop and phone',
         children: [
           DocParagraph(
-            'Every style carries a second set of metrics for a phone: '
-            'larger touch targets, larger body text, tighter page '
+            'Every style carries a second set of metrics for a phone, with '
+            'larger touch targets, larger body text and tighter page '
             'margins. `fluid` defines its own; the others derive '
             'theirs. `UnaApp` picks between the two from the window '
             'width. See Form Factors.',
@@ -119,7 +119,7 @@ ThemeData(
             '`glassBlur` and `glassSaturation`, with a dark override for '
             'each opacity. An opaque style such as `crisp` pays for no '
             'blur at all. To turn the default style opaque, change both '
-            'of its sets of metrics:',
+            'of its sets of metrics.',
           ),
           CodeBlock(
             code: '''
@@ -138,11 +138,11 @@ ThemeData(
           ),
           DocParagraph(
             'Bars, popovers, menus, tooltips, toasts and `Glass` filter '
-            'their backdrop. Cards do not, in any shipped style: a card '
-            'lies on the flat page, where a blur shows nothing and still '
-            'costs a backdrop filter for every card on every frame. A '
-            'style whose cards float over imagery turns it on with '
-            '`cardBlur`, on both sets of metrics:',
+            'their backdrop. Cards do not, in any shipped style, because a '
+            'card lies on the flat page, where a blur shows nothing and '
+            'still costs a backdrop filter for every card on every frame. '
+            'A style whose cards float over imagery turns it on with '
+            '`cardBlur`, on both sets of metrics.',
           ),
           CodeBlock(
             code: '''
@@ -158,7 +158,7 @@ ThemeData(
           DocParagraph(
             'Metrics a style writes in spacing units follow the '
             "theme's `Spacing` step, 4px by default. Raising it loosens "
-            'every unit-derived padding and gap in one move:',
+            'every unit-derived padding and gap in one move.',
           ),
           CodeBlock(
             code: '''

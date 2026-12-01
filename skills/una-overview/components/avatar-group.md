@@ -1,6 +1,6 @@
 # Avatar Group
 
-A row of overlapping avatars, each ringed in the colour of the surface behind it: the people who reacted, the mutual connections.
+A row of overlapping avatars, each ringed in the colour of the surface behind it, for the people who reacted or the mutual connections.
 
 ## Default
 

@@ -8,8 +8,8 @@ final searchFieldDoc = ComponentDoc(
   slug: 'search_field',
   title: 'Search Field',
   description:
-      'A text field for a search: a magnifier, a clear button while it has '
-      'text and the keyboard\'s search action, at the metrics of '
+      'A text field for a search, with a magnifier, a clear button while '
+      'it has text and the keyboard\'s search action, at the metrics of '
       '`TextField`. For suggestions under the field see `Autocomplete`; '
       'for a full-screen search, `showSearch`.',
   examples: [

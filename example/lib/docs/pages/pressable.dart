@@ -20,9 +20,9 @@ final pressableDoc = ComponentDoc(
       id: 'pressable_states',
       title: 'Interaction states',
       description:
-          'The builder receives a set of `WidgetState`s: `hovered`, '
-          '`pressed`, `focused`, `selected` and `disabled`. Activate the '
-          'focused region with Enter or Space.',
+          'The builder receives a set of `WidgetState`s, drawn from '
+          '`hovered`, `pressed`, `focused`, `selected` and `disabled`. '
+          'Activate the focused region with Enter or Space.',
       builder: (_) => const PressableStatesExample(),
     ),
     ComponentExample(
@@ -30,7 +30,7 @@ final pressableDoc = ComponentDoc(
       title: 'Selected and disabled',
       description:
           'Pass `selected` for one of a set. With no `onPressed` the '
-          'region is disabled: no focus, the basic cursor, and '
+          'region is disabled, which means no focus, the basic cursor, and '
           '`WidgetState.disabled` in the set; `enabled` says otherwise in '
           'either direction — true keeps a region with nothing to do in the '
           'focus order, as a button that is busy.',
@@ -41,7 +41,7 @@ final pressableDoc = ComponentDoc(
       id: 'pressable_toggle',
       title: 'Toggled, and states shared',
       description:
-          'Pass `toggled` for a region that stays on: it adds '
+          'Pass `toggled` for a region that stays on. It adds '
           '`WidgetState.selected` and is announced as on or off. A '
           '`statesController` shares the states with whatever else follows '
           'them — here the hint below, which shows while the region is '

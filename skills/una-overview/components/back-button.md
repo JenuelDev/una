@@ -1,6 +1,6 @@
 # Back Button
 
-The two buttons that leave a page. `BackButton` is a caret pointing at the start of the line; `CloseButton` is a cross. Each pops the page it is on, and an `AppBar` shows the right one by itself: a back button on a page that can be popped, a close button on a full-screen dialog.
+The two buttons that leave a page. `BackButton` is a caret pointing at the start of the line; `CloseButton` is a cross. Each pops the page it is on, and an `AppBar` shows the right one by itself, which is a back button on a page that can be popped and a close button on a full-screen dialog.
 
 ## Back and close
 

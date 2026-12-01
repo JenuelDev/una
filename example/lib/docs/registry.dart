@@ -271,8 +271,8 @@ final componentCategories = <DocCategory>[
     title: 'Actions',
     icon: PhosphorIconsRegular.cursorClick,
     description:
-        'Buttons, toggles and chips: what is pressed to make something '
-        'happen.',
+        'Buttons, toggles and chips, which are what is pressed to make '
+        'something happen.',
     items: [
       backButtonDoc,
       buttonDoc,
@@ -289,8 +289,8 @@ final componentCategories = <DocCategory>[
     title: 'Text input',
     icon: PhosphorIconsRegular.textbox,
     description:
-        'Fields that take typed text: words, numbers, codes, tags, dates '
-        'and times.',
+        'Fields that take typed text, from words and numbers to codes, '
+        'tags, dates and times.',
     items: [
       autocompleteDoc,
       dateFieldDoc,
@@ -308,7 +308,7 @@ final componentCategories = <DocCategory>[
     title: 'Selection & pickers',
     icon: PhosphorIconsRegular.checkSquare,
     description:
-        'Choosing a value: from a set, along a range, or on a calendar, a '
+        'Choosing a value from a set, along a range, or on a calendar, a '
         'clock, a colour wheel or a wheel of rows.',
     items: [
       calendarDoc,
@@ -329,8 +329,8 @@ final componentCategories = <DocCategory>[
     title: 'Overlays & menus',
     icon: PhosphorIconsRegular.stack,
     description:
-        'What floats over the page: dialogs, sheets, popovers, menus, '
-        'tooltips and toasts.',
+        'What floats over the page, from dialogs, sheets and popovers to '
+        'menus, tooltips and toasts.',
     items: [
       actionSheetDoc,
       commandDoc,
@@ -350,8 +350,8 @@ final componentCategories = <DocCategory>[
     title: 'Navigation',
     icon: PhosphorIconsRegular.compass,
     description:
-        'Moving between pages and sections: tabs, the bars and the rail, '
-        'the sidebar, and the route from one page to the next.',
+        'Moving between pages and sections with tabs, the bars and the '
+        'rail, the sidebar, and the route from one page to the next.',
     items: [
       breadcrumbDoc,
       navigationBarDoc,
@@ -369,8 +369,8 @@ final componentCategories = <DocCategory>[
     title: 'App structure',
     icon: PhosphorIconsRegular.layout,
     description:
-        'The frame of a screen: the scaffold and its bars, page margins, '
-        'scrolling and split layouts.',
+        'The frame of a screen, made of the scaffold and its bars, page '
+        'margins, scrolling and split layouts.',
     items: [
       appBarDoc,
       licensePageDoc,
@@ -387,8 +387,8 @@ final componentCategories = <DocCategory>[
     title: 'Surfaces',
     icon: PhosphorIconsRegular.cards,
     description:
-        'What content sits on: cards, glass and floating chrome, dividers, '
-        'and sections that open and close.',
+        'What content sits on, from cards, glass and floating chrome to '
+        'dividers and sections that open and close.',
     items: [
       accordionDoc,
       cardDoc,
@@ -421,8 +421,8 @@ final componentCategories = <DocCategory>[
     title: 'Feedback & status',
     icon: PhosphorIconsRegular.bellSimple,
     description:
-        'Telling people what is going on: alerts, badges, progress, and '
-        'placeholders for what has not arrived.',
+        'Telling people what is going on through alerts, badges, progress, '
+        'and placeholders for what has not arrived.',
     items: [
       alertDoc,
       badgeDoc,
@@ -462,8 +462,8 @@ final componentCategories = <DocCategory>[
     title: 'Chat',
     icon: PhosphorIconsRegular.chatsCircle,
     description:
-        'Conversations: message bubbles, a list that keeps its place, and '
-        'text that streams in.',
+        'Conversations, built from message bubbles, a list that keeps its '
+        'place, and text that streams in.',
     items: [chatBubbleDoc, chatListDoc, streamingTextDoc],
   ),
 ];

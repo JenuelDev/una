@@ -1,6 +1,6 @@
 # Indicator Badge
 
-A small count or dot pinned to the corner of another widget: unread messages on an icon, presence on an avatar. For a label that stands in the flow of text, use `Badge`.
+A small count or dot pinned to the corner of another widget, such as unread messages on an icon or presence on an avatar. For a label that stands in the flow of text, use `Badge`.
 
 ## Counts on icons
 
@@ -64,7 +64,7 @@ class IndicatorBadgeCountExample extends StatelessWidget {
 
 ## A dot on an avatar
 
-`alignment` picks the corner. `overhang` is how far the badge hangs outside it, as a fraction of its own size: the default suits a count on an icon, and 0 keeps a presence dot on the edge of a round avatar.
+`alignment` picks the corner. `overhang` is how far the badge hangs outside it, as a fraction of its own size. The default suits a count on an icon, and 0 keeps a presence dot on the edge of a round avatar.
 
 ```dart
 import 'package:flutter/widgets.dart';

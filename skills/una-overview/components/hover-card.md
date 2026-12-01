@@ -85,7 +85,7 @@ class HoverCardBasicExample extends StatelessWidget {
 
 ## With an arrow
 
-An arrow says which of several triggers the card belongs to. The card can hold controls: the pointer can travel into it, and Tab reaches them after the trigger.
+An arrow says which of several triggers the card belongs to. The card can hold controls. The pointer can travel into it, and Tab reaches them after the trigger.
 
 ```dart
 import 'package:flutter/widgets.dart';

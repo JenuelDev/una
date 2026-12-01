@@ -8,8 +8,8 @@ final listSectionDoc = ComponentDoc(
   slug: 'list_section',
   title: 'List Section',
   description:
-      'A group of rows under one heading: the grouped list of a settings '
-      'page, the sections of a form, a menu of destinations.',
+      'A group of rows under one heading, such as the grouped list of a '
+      'settings page, the sections of a form or a menu of destinations.',
   examples: [
     ComponentExample(
       id: 'list_section_settings',
@@ -17,7 +17,7 @@ final listSectionDoc = ComponentDoc(
       description:
           'Rows on a card with a header above and a footer below. A hairline '
           'separates two rows and starts where the text does. The rows are '
-          '`ListTile`, `SwitchListTile` and `RadioListTile`: the whole row is '
+          '`ListTile`, `SwitchListTile` and `RadioListTile`. The whole row is '
           'the target, and on a phone it is at least a touch target tall.',
       minPreviewHeight: 620,
       builder: (_) => const ListSectionSettingsExample(),
@@ -35,8 +35,8 @@ final listSectionDoc = ComponentDoc(
       id: 'list_section_plain',
       title: 'Plain',
       description:
-          '`ListSectionVariant.plain` drops the card: rows run from edge to '
-          'edge with only hairlines between them.',
+          '`ListSectionVariant.plain` drops the card, and rows run from edge '
+          'to edge with only hairlines between them.',
       minPreviewHeight: 320,
       builder: (_) => const ListSectionPlainExample(),
     ),
@@ -47,7 +47,7 @@ final listSectionDoc = ComponentDoc(
           'A `ListSection` builds all of its rows. `SliverListSection` is the '
           'same section as a sliver of a `CustomScrollView`, and '
           '`SliverListSection.builder` builds its rows as they scroll into '
-          'view: the card is one decoration behind them, and no row is '
+          'view. The card is one decoration behind them, and no row is '
           'clipped or composited on its own.',
       minPreviewHeight: 460,
       builder: (_) => const ListSectionSliverExample(),

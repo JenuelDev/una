@@ -97,8 +97,12 @@ class CaptureWindow extends StatelessWidget {
     this.dark = false,
     this.title,
     this.chrome,
+    this.shadow = true,
     super.key,
   });
+
+  /// Whether the window casts a shadow.
+  final bool shadow;
 
   /// The capture of the window's content.
   final ui.Image image;
@@ -137,16 +141,18 @@ class CaptureWindow extends StatelessWidget {
       decoration: ShadowDecoration.box(
         borderRadius: _radius,
         shadows: [
-          BoxShadow(
-            color: _ink.withValues(alpha: dark ? .45 : .22),
-            blurRadius: 80,
-            offset: const Offset(0, 36),
-          ),
-          BoxShadow(
-            color: _ink.withValues(alpha: .12),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
+          if (shadow) ...[
+            BoxShadow(
+              color: _ink.withValues(alpha: dark ? .45 : .22),
+              blurRadius: 80,
+              offset: const Offset(0, 36),
+            ),
+            BoxShadow(
+              color: _ink.withValues(alpha: .12),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ],
       ),
       child: DecoratedBox(

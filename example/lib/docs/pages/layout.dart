@@ -11,8 +11,8 @@ final layoutDoc = ComponentDoc(
   slug: 'layout',
   title: 'Layout and Spacing',
   description:
-      'Space between things comes from the theme: a scale of five named '
-      'gaps that follows the form factor, and a spacing step for '
+      'Space between things comes from the theme, which has a scale of five '
+      'named gaps that follows the form factor, and a spacing step for '
       'everything measured in units.',
   body: (context) => DocProse(
     children: [
@@ -23,16 +23,16 @@ final layoutDoc = ComponentDoc(
             'A layout rarely means "16 pixels". It means "these are two '
             'cards" or "this label belongs to that icon". `GapSize` names '
             'those relationships, and the theme decides what each one '
-            'measures:',
+            'measures.',
           ),
           DocBullets(
             items: [
-              '`GapSize.xs`, 4: between an icon and its label.',
-              '`GapSize.sm`, 8: between related controls.',
-              '`GapSize.md`, 12: between the rows of a group.',
-              '`GapSize.lg`, 16 on a desktop and 12 on a phone: between '
+              '`GapSize.xs` is 4, between an icon and its label.',
+              '`GapSize.sm` is 8, between related controls.',
+              '`GapSize.md` is 12, between the rows of a group.',
+              '`GapSize.lg` is 16 on a desktop and 12 on a phone, between '
                   'cards and sections.',
-              '`GapSize.xl`, 24 on a desktop and 16 on a phone: between '
+              '`GapSize.xl` is 24 on a desktop and 16 on a phone, between '
                   'the columns of a page.',
             ],
           ),
@@ -58,10 +58,10 @@ final layoutDoc = ComponentDoc(
           DocParagraph(
             '`UnaRow` and `UnaColumn` take a `gap` and put it '
             'between every child. In a plain `Row` or `Column`, where '
-            'only some children need space between them, use a `Gap`: '
-            '`Gap.xs()` to `Gap.xl()`, or `Gap.size(size)` for a step '
-            'held in a variable. A `Gap` sizes itself along its flex\'s '
-            'axis.',
+            'only some children need space between them, use a `Gap`, '
+            'written `Gap.xs()` to `Gap.xl()`, or `Gap.size(size)` for a '
+            'step held in a variable. A `Gap` sizes itself along its '
+            'flex\'s axis.',
           ),
           CodeBlock(
             code: '''
@@ -105,7 +105,7 @@ Row(
             'together with the page margins and the page width. The '
             'style fills it in for the current form factor. Read it for '
             'a value the layout widgets do not cover, and override it '
-            'like any other component theme:',
+            'like any other component theme.',
           ),
           CodeBlock(
             code: '''
@@ -124,7 +124,7 @@ ThemeData(
           ),
           DocParagraph(
             'To change the scale for one form factor only, set the '
-            "style's tokens instead: `gapLg` and `gapXl` on "
+            "style's tokens instead, which are `gapLg` and `gapXl` on "
             '`StyleTokens`, and on its `mobile` counterpart.',
           ),
         ],
@@ -134,7 +134,7 @@ ThemeData(
         children: [
           DocParagraph(
             '`PageContainer` is the gap scale\'s counterpart for a whole '
-            'page: it applies `layoutTheme.pagePadding` (24 on a desktop, '
+            'page. It applies `layoutTheme.pagePadding` (24 on a desktop, '
             '16 on a phone), caps the content at `pageMaxWidth` and '
             'centres it. An `AppBar` caps its content to match, so the '
             'bar and the page line up. See the Page Container page.',
@@ -203,7 +203,7 @@ ThemeData(
           id: 'layout_padding',
           title: 'Padding',
           description:
-              '`UnaPadding` takes steps, not pixels: '
+              '`UnaPadding` takes steps, not pixels, so '
               '`symmetric(horizontal: 6, vertical: 4)` is 24 by 16 at the '
               'default step.',
           builder: (_) => const LayoutPaddingExample(),

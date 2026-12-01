@@ -192,7 +192,7 @@ class _ChipRemovableExampleState extends State<ChipRemovableExample> {
 
 ## A group
 
-`ChipGroup.multiple` is controlled: `values` is the chosen set and `onValuesChanged` reports the set a tap would make. The group is one Tab stop; the arrow keys, Home and End move between its chips. `showCheckmark` marks the chosen ones.
+`ChipGroup.multiple` is controlled. `values` is the chosen set and `onValuesChanged` reports the set a tap would make. The group is one Tab stop; the arrow keys, Home and End move between its chips. `showCheckmark` marks the chosen ones.
 
 ```dart
 import 'package:flutter/widgets.dart';

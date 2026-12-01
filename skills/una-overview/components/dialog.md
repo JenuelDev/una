@@ -4,7 +4,7 @@ A modal window over the page, which is inert beneath it. `showDialog` pushes it 
 
 ## With a form
 
-A dialog has no close button of its own: its actions close it, as do Escape and a tap outside. `showCloseButton: true` is for a dialog shown with `barrierDismissible: false` that has no action to leave by.
+A dialog has no close button of its own. Its actions close it, as do Escape and a tap outside. `showCloseButton: true` is for a dialog shown with `barrierDismissible: false` that has no action to leave by.
 
 ```dart
 import 'package:flutter/widgets.dart';

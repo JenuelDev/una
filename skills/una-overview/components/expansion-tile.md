@@ -1,6 +1,6 @@
 # Expansion Tile
 
-A list row that opens to show rows of its own: settings folded under a heading, the parts of an order. The heading is a `ListTile` ending in a caret; the rows unfold on the theme's spring. For panels of content rather than rows, use `Accordion` or `Collapsible`.
+A list row that opens to show rows of its own, such as settings folded under a heading or the parts of an order. The heading is a `ListTile` ending in a caret; the rows unfold on the theme's spring. For panels of content rather than rows, use `Accordion` or `Collapsible`.
 
 ## In a section
 

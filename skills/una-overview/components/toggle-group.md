@@ -1,6 +1,6 @@
 # Toggle Group
 
-A set of two-state buttons that can be toggled on or off. `ToggleGroup` holds one value and `ToggleGroup.multiple` a set. The group is controlled: it shows `value` (or `values`) and reports a tap through `onChanged` (or `onValuesChanged`); `initialValue` (or `initialValues`) instead makes a group that keeps its own selection, and with no callback it is disabled. With `gap: 0` the items are joined into one bar, as in a `ButtonGroup`, and `ToggleGroupFormField` and `ToggleGroupMultipleFormField` put a group in a `UnaForm`.
+A set of two-state buttons that can be toggled on or off. `ToggleGroup` holds one value and `ToggleGroup.multiple` a set. The group is controlled. It shows `value` (or `values`) and reports a tap through `onChanged` (or `onValuesChanged`); `initialValue` (or `initialValues`) instead makes a group that keeps its own selection, and with no callback it is disabled. With `gap: 0` the items are joined into one bar, as in a `ButtonGroup`, and `ToggleGroupFormField` and `ToggleGroupMultipleFormField` put a group in a `UnaForm`.
 
 ## Single
 

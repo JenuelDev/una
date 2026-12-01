@@ -29,7 +29,7 @@ final checkboxDoc = ComponentDoc(
       description:
           '`tristate` allows a null value, the mixed state, drawn as a '
           'dash and announced as "mixed". `onChanged` still reports a '
-          'bool: a tap on a mixed box checks it.',
+          'bool, and a tap on a mixed box checks it.',
       builder: (_) => const CheckboxTristateExample(),
     ),
   ],

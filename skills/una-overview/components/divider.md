@@ -1,6 +1,6 @@
 # Divider
 
-A hairline between pieces of content: `Divider` across a column, `Divider.vertical` between the items of a row. `margin` overrides the space the theme puts around it.
+A hairline between pieces of content, with `Divider` across a column and `Divider.vertical` between the items of a row. `margin` overrides the space the theme puts around it.
 
 ## Default
 

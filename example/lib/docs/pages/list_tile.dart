@@ -10,8 +10,8 @@ final listTileDoc = ComponentDoc(
   title: 'List Tile',
   description:
       'A row with a leading widget, a title, a subtitle and a trailing '
-      'widget: a conversation, a person to follow, a shared file, a '
-      'settings entry.',
+      'widget, such as a conversation, a person to follow, a shared file '
+      'or a settings entry.',
   examples: [
     ComponentExample(
       id: 'list_tile_basic',
@@ -45,7 +45,7 @@ final listTileDoc = ComponentDoc(
       id: 'list_tile_value',
       title: 'Value, chevron, destructive and disabled',
       description:
-          '`value` is the quiet text before the trailing widget: it takes '
+          '`value` is the quiet text before the trailing widget. It takes '
           'the room it needs, up to a little under half the row, and never '
           'pushes the title out. `showChevron` marks a row that leads '
           'somewhere, `destructive` one that cannot be undone, and '
@@ -58,8 +58,8 @@ final listTileDoc = ComponentDoc(
       title: 'Switch, checkbox and radio rows',
       description:
           '`SwitchListTile`, `CheckboxListTile` and `RadioListTile` make '
-          'the whole row the control: one target, one focus stop, one '
-          'thing for a screen reader to announce. A tristate checkbox '
+          'the whole row the control, with one target, one focus stop and '
+          'one thing for a screen reader to announce. A tristate checkbox '
           'shows a dash for "some". Radio rows are the choices of the '
           '`UnaRadioGroup` around their section.',
       minPreviewHeight: 640,

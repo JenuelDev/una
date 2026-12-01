@@ -1,6 +1,6 @@
 # Timeline
 
-A vertical sequence of entries joined by a line: work experience, an activity log, the steps of an order.
+A vertical sequence of entries joined by a line, such as work experience, an activity log or the steps of an order.
 
 ## Default
 

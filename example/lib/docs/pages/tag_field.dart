@@ -6,9 +6,9 @@ final tagFieldDoc = ComponentDoc(
   slug: 'tag_field',
   title: 'Tag Field',
   description:
-      'A field that holds a list of tags: what is typed becomes a tag on '
+      'A field that holds a list of tags. What is typed becomes a tag on '
       'Enter or a separator, and each tag can be removed again. It is '
-      'controlled: `values` and `onChanged`.',
+      'controlled with `values` and `onChanged`.',
   examples: [
     ComponentExample(
       id: 'tag_field_basic',

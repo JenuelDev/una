@@ -8,18 +8,21 @@
 <p align="center">
   <a href="https://pub.dev/packages/una"><img src="https://img.shields.io/pub/v/una.svg" alt="pub package"></a>
   <a href="https://github.com/serverpod/una/actions/workflows/flutter-test.yaml"><img src="https://github.com/serverpod/una/actions/workflows/flutter-test.yaml/badge.svg" alt="Flutter test"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT licence"></a>
 </p>
 
 <p align="center">
   <a href="https://unakit.dev/"><b>Component library</b></a> ·
-  <a href="#built-with-una">Demo apps</a> ·
+  <a href="#live-demos">Live demos</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#theming">Theming</a> ·
   <a href="#skills-for-coding-agents">Agent skills</a>
 </p>
 
-![Una Cowork's board in a desktop window, with Una Social and Una Banking on phones in front of it](https://raw.githubusercontent.com/serverpod/una/main/doc/images/hero.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/serverpod/una/main/doc/images/components-dark.webp">
+  <img src="https://raw.githubusercontent.com/serverpod/una/main/doc/images/components-light.webp" alt="A wall of una components, among them a chart, a sign-up form, a calendar, a chat, a settings list, a command palette, toasts and a one-time code field">
+</picture>
 
 `una` is a design system for Flutter. One `ThemeData` themes every widget, the same code lays itself out for a desktop window and for a phone, and the bars, sheets and controls become Liquid Glass on iOS and macOS. It does not depend on Material.
 
@@ -27,9 +30,9 @@
 flutter pub add una
 ```
 
-## Built with una
+## Live demos
 
-Four apps, each a codebase of its own to read, run and take apart. Every screen is `una`'s widgets in the default look, with a brand colour and a font.
+Four apps that showcase what you can build with `una`. The apps adapt seamlessly to any device, so try them on different-sized windows.
 
 <table>
   <tr>
@@ -56,27 +59,11 @@ Four apps, each a codebase of its own to read, run and take apart. Every screen 
 
 A fifth, [Una Scaffolding](https://scaffolding.unakit.dev/), shows every way a `Scaffold` frames a screen, with live toggles.
 
-## Over a hundred components
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/serverpod/una/main/doc/images/components-dark.webp">
-  <img src="https://raw.githubusercontent.com/serverpod/una/main/doc/images/components-light.webp" alt="A wall of una components: a chart, a sign-up form, a calendar, a chat, a settings list, a command palette, toasts, a one-time code field and more">
-</picture>
-
-- **Inputs.** Buttons, text fields, search and autocomplete, selects, checkboxes, switches, sliders, chips, a tag field, a one-time code field, and date, time and colour pickers.
-- **App structure.** `Scaffold`, `AppBar` and `SliverAppBar`, a `NavigationScaffold` that is a bottom bar on a phone and a top bar or a rail on a desktop, a `Sidebar`, tabs, and page routes with the iOS back swipe and Android's predictive back.
-- **Overlays.** Dialogs, sheets with detents, popovers, menus, a command palette, tooltips, hover cards and toasts.
-- **Lists and data.** List sections and tiles, swipe actions, reordering, a data table with sorting, filtering and remote paging, a calendar, a timeline, and line, bar and donut charts.
-- **Whole features.** A kanban `Board` with cards you drag, a `ChatList` with `StreamingText`, a `Stepper`, a carousel.
-- **Forms.** `UnaForm` and a `*FormField` for every input.
-
-Every component has a page in the [component library](https://unakit.dev/), with live previews beside the source that renders them.
-
 ## Liquid Glass on Apple platforms
 
-![Five phone screens from the iOS Simulator: a glass tab bar over a photograph, a glass sheet over a blurred feed, a glass segmented control, switch and slider, and glass bar buttons](https://raw.githubusercontent.com/serverpod/una/main/doc/images/liquid-glass.webp)
+![Five phone screens from the iOS Simulator, with a glass tab bar over a photograph, a glass sheet over a blurred feed, a glass segmented control, switch and slider, and glass bar buttons](https://raw.githubusercontent.com/serverpod/una/main/doc/images/liquid-glass.webp)
 
-On iOS and macOS, natively and in a browser, the bars, sheets, menus and lens controls (switch, slider, segmented control, tab bar) are drawn with [`liquid_glass_widgets`](https://pub.dev/packages/liquid_glass_widgets). Nothing in your code changes: on every other platform the same surfaces are `una`'s own frosted glass. The screens above are captures from the iOS Simulator.
+On iOS and macOS, natively and in a browser, the bars, sheets, menus and lens controls (switch, slider, segmented control, tab bar) are drawn with [`liquid_glass_widgets`](https://pub.dev/packages/liquid_glass_widgets). Nothing in your code changes. On every other platform the same surfaces are `una`'s own frosted glass. The screens above are captures from the iOS Simulator.
 
 ```dart
 Future<void> main() async {
@@ -91,9 +78,9 @@ Future<void> main() async {
 
 ## One theme, two form factors
 
-![One screen of Una Banking in a desktop window and on a phone: the same widgets, with the phone's larger controls and a floating tab bar](https://raw.githubusercontent.com/serverpod/una/main/doc/images/form-factors.webp)
+![One screen of Una Banking in a desktop window and on a phone, built from the same widgets, with the phone's larger controls and a floating tab bar](https://raw.githubusercontent.com/serverpod/una/main/doc/images/form-factors.webp)
 
-Every style has desktop metrics and phone metrics, and `UnaApp` picks one from the window's width: a `Button` is 36 points tall on a desktop and 44 on a phone, with no `if (isMobile)` in your code. Where a screen is *arranged* differently on a phone, branch on the theme, not on the window:
+Every style has desktop metrics and phone metrics, and `UnaApp` picks one from the window's width. A `Button` is 36 points tall on a desktop and 44 on a phone, with no `if (isMobile)` in your code. Where a screen is *arranged* differently on a phone, branch on the theme, not on the window.
 
 ```dart
 FormFactorBuilder(
@@ -104,7 +91,7 @@ FormFactorBuilder(
 )
 ```
 
-Spacing comes from the theme too. Name the relationship between two things and the theme picks the number:
+Spacing comes from the theme too. Name the relationship between two things and the theme picks the number.
 
 ```dart
 PageContainer(
@@ -126,7 +113,7 @@ PageContainer(
 
 ![The same card in the fluid, crisp, pebble and sharp styles, light above and dark below, each on a different colour scheme](https://raw.githubusercontent.com/serverpod/una/main/doc/images/themes.webp)
 
-`ThemeData()` is the default look: the `fluid` style on the Slate colour scheme. A theme is a style, a colour scheme and a text theme, and each can be replaced on its own:
+`ThemeData()` is the default look, the `fluid` style on the Slate colour scheme. A theme is a style, a colour scheme and a text theme, and each can be replaced on its own.
 
 ```dart
 ThemeData(
@@ -138,7 +125,7 @@ ThemeData(
 )
 ```
 
-- **Four styles.** `fluid` (the default: glass, springs and soft radii), and `crisp`, `pebble` and `sharp`, made from [shadcn/ui](https://ui.shadcn.com)'s Nova, Maia and Lyra.
+- **Four styles.** `fluid` is the default, with glass, springs and soft radii. `crisp` is compact and neutral, `pebble` is round and roomy, and `sharp` is square and dense.
 - **Seven colour schemes**, each light and dark on one ladder of lightness, so none is louder than another. `ColorScheme.fromSeed` makes one from any colour.
 - **Every token is yours.** A style is a set of measured tokens (control heights, radii, shadows, type roles, glass, spacing, motion), changed with `StyleTokens.fluid.copyWith(...)`; each component also has its own theme on `ThemeData`.
 - **Motion on springs.** Durations and springs live on the style, an interrupted animation keeps its velocity, and reduced motion is honoured everywhere.
@@ -196,26 +183,26 @@ class HomePage extends StatelessWidget {
 }
 ```
 
-The [component library](https://unakit.dev/) is the full reference: a page per component, and guides on theming, layout, form factors, motion, forms and overlays.
+The [component library](https://unakit.dev/) is the full reference, with a page per component and guides on theming, layout, form factors, motion, forms and overlays.
 
 ## Skills for coding agents
 
-[`skills/una-overview/`](skills/una-overview) is an [Agent Skill](https://agentskills.io): `una`'s API as an agent reads it, with a page per component and its examples, and guides on app structure, theming, layout, forms, overlays and the mistakes to avoid. Copy the folder into your project's skills directory (`.claude/skills/` for Claude Code) and the agent writes `una` the way the documentation does. The component pages are generated from the same source as the component library, so the two do not drift.
+[`skills/una-overview/`](skills/una-overview) is an [Agent Skill](https://agentskills.io) that holds `una`'s API as an agent reads it, with a page per component and its examples, and guides on app structure, theming, layout, forms, overlays and the mistakes to avoid. Copy the folder into your project's skills directory (`.claude/skills/` for Claude Code) and the agent writes `una` the way the documentation does. The component pages are generated from the same source as the component library, so the two do not drift.
 
 ## Good to know
 
-- **Names.** Widgets have no prefix: `Button`, `Card`, `Theme`, `ThemeData`. A name that would clash with Flutter's widgets layer takes a `Una` prefix (`UnaApp`, `UnaRow`, `UnaColumn`, `UnaForm`, `UnaTable`). Some names are shared with Material (`Card`, `Switch`, `Dialog`, `Scaffold`, `AppBar`); in a file that imports both, hide one side or import one with a prefix.
-- **Icons.** The [Phosphor](https://phosphoricons.com) icons are bundled in six weights: `const PhosphorIcon(PhosphorIconsRegular.house)`. A release build keeps only the glyphs your app uses.
-- **Fonts.** `una` bundles no text fonts, so text is set in the platform's font until you choose one: `ThemeData(textTheme: TextTheme.fromGoogleFont(GoogleFonts.inter))` with [`google_fonts`](https://pub.dev/packages/google_fonts), or `TextTheme(family: 'Inter')` with your own files. The default look was designed around [Geist](https://vercel.com/font).
-- **Material and Cupertino.** Opt in with `package:una/material.dart` and a `UnaMaterial` around the app, which derives a Material theme from the `una` theme: `UnaApp(builder: (context, child) => UnaMaterial(child: child!), ...)`.
-- **Accessibility.** Reviewed against the WAI-ARIA patterns and WCAG 2.2 AA: a control is one named node, a composite is one Tab stop walked with the arrow keys, and what changes out of focus is announced.
+- **Names.** Widgets such as `Button`, `Card`, `Theme` and `ThemeData` have no prefix. A name that would clash with Flutter's widgets layer takes a `Una` prefix (`UnaApp`, `UnaRow`, `UnaColumn`, `UnaForm`, `UnaTable`). Some names are shared with Material (`Card`, `Switch`, `Dialog`, `Scaffold`, `AppBar`); in a file that imports both, hide one side or import one with a prefix.
+- **Icons.** The [Phosphor](https://phosphoricons.com) icons are bundled in six weights and drawn with `const PhosphorIcon(PhosphorIconsRegular.house)`. A release build keeps only the glyphs your app uses.
+- **Fonts.** `una` bundles no text fonts, so text is set in the platform's font until you choose one. Use `ThemeData(textTheme: TextTheme.fromGoogleFont(GoogleFonts.inter))` with [`google_fonts`](https://pub.dev/packages/google_fonts), or `TextTheme(family: 'Inter')` with your own files. The default look was designed around [Geist](https://vercel.com/font).
+- **Material and Cupertino.** Opt in with `package:una/material.dart` and wrap the app in a `UnaMaterial`, as in `UnaApp(builder: (context, child) => UnaMaterial(child: child!), ...)`. It derives a Material theme from the `una` theme.
+- **Accessibility.** Reviewed against the WAI-ARIA patterns and WCAG 2.2 AA. A control is one named node, a composite is one Tab stop walked with the arrow keys, and what changes out of focus is announced.
 - **Localized** in 82 locales.
 - **Platforms.** Android, iOS, macOS, Windows, Linux and the web, including WebAssembly. Requires Flutter 3.50 or later (Dart 3.14).
-- **Versioning.** `una` is at 0.x: the API can still change between minor versions, with no deprecation shims. Every change is in the [changelog](CHANGELOG.md).
+- **Versioning.** `una` is at 0.x, so the API can still change between minor versions, with no deprecation shims. Every change is in the [changelog](CHANGELOG.md).
 
 ## Contributing
 
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+Contributions are welcome, and [CONTRIBUTING.md](CONTRIBUTING.md) says how. To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Credits
 

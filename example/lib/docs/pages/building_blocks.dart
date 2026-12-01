@@ -16,18 +16,18 @@ final buildingBlocksDoc = ComponentDoc(
   title: 'Building Blocks',
   description:
       'The pieces the components are made of, exported for building a '
-      'control the library does not have: press and focus behaviour, the '
-      'glass filter, shadows, haptics, the screen edges the bars cover, and '
-      'the form factor.',
+      'control the library does not have. They cover press and focus '
+      'behaviour, the glass filter, shadows, haptics, the screen edges the '
+      'bars cover, and the form factor.',
   body: (context) => DocProse(
     children: [
       const DocParagraph(
         'Reach for a component first. A `Chip`, a `ListTile` or a `Card` '
         'with `onTap` already behaves, looks and animates like the rest of '
         'the system. When none fits, build on these instead of on a bare '
-        '`GestureDetector` and a `BoxDecoration`: they are where press '
-        'feedback, focus rings, reduced motion, right-to-left and the '
-        'theme are handled once.',
+        '`GestureDetector` and a `BoxDecoration`, because they are where '
+        'press feedback, focus rings, reduced motion, right-to-left and '
+        'the theme are handled once.',
       ),
       DocTable(
         columns: const ['Building block', 'What it gives you'],
@@ -108,9 +108,9 @@ final buildingBlocksDoc = ComponentDoc(
           id: 'building_blocks_pressable',
           title: 'A control of your own',
           description:
-              'A like button: `selected` makes it a toggle for assistive '
-              'technology, the builder picks a fill per state. Tab to it '
-              'and press Space.',
+              'In this like button, `selected` makes it a toggle for '
+              'assistive technology and the builder picks a fill per '
+              'state. Tab to it and press Space.',
           minPreviewHeight: 160,
           builder: (_) => const BuildingBlocksPressableExample(),
         ),
@@ -119,12 +119,12 @@ final buildingBlocksDoc = ComponentDoc(
         title: 'Disabled',
         children: [
           DocParagraph(
-            'Most controls take `enabled`. `Disabled` is for the group: '
-            'a form section waiting on a switch, a toolbar while a save is '
-            'in flight. While `enabled` is false the subtree absorbs '
-            'pointers, is excluded from focus traversal and is drawn at '
-            '`ThemeData.disabledOpacity` (0.5 by default) or its own '
-            '`disabledOpacity`. '
+            'Most controls take `enabled`. `Disabled` is for the group, '
+            'such as a form section waiting on a switch or a toolbar while '
+            'a save is in flight. While `enabled` is false the subtree '
+            'absorbs pointers, is excluded from focus traversal and is '
+            'drawn at `ThemeData.disabledOpacity` (0.5 by default) or its '
+            'own `disabledOpacity`. '
             '`showForbiddenCursor` adds the not-allowed cursor.',
           ),
         ],
@@ -144,7 +144,7 @@ final buildingBlocksDoc = ComponentDoc(
           DocParagraph(
             '`Focusable` is a `Focus` with a `builder(context, focused, '
             'child)`. Use it for something that takes the keyboard without '
-            'being a button: a meter, a canvas, a custom editor. '
+            'being a button, such as a meter, a canvas or a custom editor. '
             '`onKeyEvent` handles the keys while it has the focus, and '
             '`child` is passed through so the part that does not depend on '
             'the focus is built once. For anything that is pressed, use '
@@ -169,12 +169,12 @@ final buildingBlocksDoc = ComponentDoc(
         children: [
           DocParagraph(
             'A toolbar of twelve buttons should not take twelve presses of '
-            'Tab to cross. `RovingFocus` makes a collection one Tab stop: '
-            'the arrow keys (mirrored in a right-to-left layout), Home and '
+            'Tab to cross. `RovingFocus` makes a collection one Tab stop. '
+            'The arrow keys (mirrored in a right-to-left layout), Home and '
             'End move a highlight held by a `RovingFocusController`, Enter '
             'or Space call `onActivate`, and `typeaheadLabelAt` lets a '
             'typed letter jump to an item. It interprets keys and nothing '
-            'else: drawing the highlight is the caller\'s part. The command '
+            'else, so drawing the highlight is the caller\'s part. The command '
             'palette is built on it.',
           ),
         ],
@@ -195,8 +195,8 @@ final buildingBlocksDoc = ComponentDoc(
         title: 'Backdrop',
         children: [
           DocParagraph(
-            '`Backdrop` builds the filter behind every glass surface: a '
-            'Gaussian blur (the same number CSS takes in '
+            '`Backdrop` builds the filter behind every glass surface, which '
+            'is a Gaussian blur (the same number CSS takes in '
             '`backdrop-filter: blur()`) composed with a saturation, clipped '
             'to `borderRadius`. With a blur of 0 and a saturation of 1 it '
             'returns its child untouched, so an opaque style pays for no '
@@ -211,8 +211,8 @@ final buildingBlocksDoc = ComponentDoc(
               'Paint a shadow outside the `Backdrop` and after it. A '
                   'filter samples whatever was painted before it, so a '
                   'shadow drawn first is blurred back into the glass.',
-              'Do not fade glass with an `Opacity` around it: the filter '
-                  'samples an empty layer while it fades. `Popover`, '
+              'Do not fade glass with an `Opacity` around it, because the '
+                  'filter samples an empty layer while it fades. `Popover`, '
                   '`Tooltip` and dialogs fade their glass from the inside.',
             ],
           ),
@@ -258,10 +258,10 @@ final buildingBlocksDoc = ComponentDoc(
             'The controls that tick on a phone (the wheel, a slider\'s '
             'stops and ends, a switch, a segment under a sliding finger, '
             'the board) all ask through `Haptics`. Call it from your own '
-            'controls and they follow the same three rules: only Android '
-            'and iOS tick, never the web or the desktop; '
+            'controls and they follow the same three rules. Only Android '
+            'and iOS tick, never the web or the desktop. '
             '`ThemeData(haptics: false)` silences everything below that '
-            'theme; and a widget test hears nothing unless it sets '
+            'theme. A widget test hears nothing unless it sets '
             '`Haptics.debugEnabledInTests`.',
           ),
           CodeBlock(
@@ -280,7 +280,7 @@ UnaApp(theme: ThemeData(haptics: false), home: const Home());''',
           DocParagraph(
             '`Haptics` does not know what kind of pointer caused a change. '
             'A control that a mouse or the keyboard can also drive asks '
-            'only for a finger\'s changes: remember the `PointerDeviceKind` '
+            'only for a finger\'s changes. Remember the `PointerDeviceKind` '
             'of the drag and call it when that was `touch`.',
           ),
         ],
@@ -301,14 +301,14 @@ UnaApp(theme: ThemeData(haptics: false), home: const Home());''',
         title: 'OverlayInsets',
         children: [
           DocParagraph(
-            'A `Scaffold` reports what it puts at the edges of the screen: '
-            'its bars, footer, floating action button and the keyboard '
-            'under it. An `OverlayInsetsScope` collects the reports, and '
-            'whatever floats over every screen reads them to stay clear. '
-            'The `Toaster` in `UnaApp` is a scope and a reader already, '
-            'which is how a toast rises above a bottom bar. You need a '
-            'scope of your own only for something else that floats: a '
-            'mini player, an offline banner, a chat bubble.',
+            'A `Scaffold` reports what it puts at the edges of the screen, '
+            'namely its bars, footer, floating action button and the '
+            'keyboard under it. An `OverlayInsetsScope` collects the '
+            'reports, and whatever floats over every screen reads them to '
+            'stay clear. The `Toaster` in `UnaApp` is a scope and a reader '
+            'already, which is how a toast rises above a bottom bar. You '
+            'need a scope of your own only for something else that floats, '
+            'such as a mini player, an offline banner or a chat bubble.',
           ),
           DocBullets(
             items: [
@@ -338,12 +338,12 @@ UnaApp(theme: ThemeData(haptics: false), home: const Home());''',
           DocParagraph(
             'Sizes follow the form factor by themselves, through the '
             'component themes and the gap scale. `FormFactorBuilder` is '
-            'for a screen that is arranged differently on a phone: a '
-            'list beside its detail on a desktop, one after the other on a '
-            'phone. It reads `Theme.of(context).formFactor`, never the '
-            'window width, so it follows a pinned form factor and a '
-            're-themed subtree. See Form Factors for where the value comes '
-            'from.',
+            'for a screen that is arranged differently on a phone, for '
+            'example a list beside its detail on a desktop and one after '
+            'the other on a phone. It reads `Theme.of(context).formFactor`, '
+            'never the window width, so it follows a pinned form factor and '
+            'a re-themed subtree. See Form Factors for where the value '
+            'comes from.',
           ),
         ],
       ),

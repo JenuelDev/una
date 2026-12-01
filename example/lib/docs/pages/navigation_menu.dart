@@ -15,10 +15,10 @@ final navigationMenuDoc = ComponentDoc(
       id: 'navigation_menu_basic',
       title: 'Links and panels',
       description:
-          'A `NavigationMenuItem` with a `builder` is a trigger: its panel '
+          'A `NavigationMenuItem` with a `builder` is a trigger. Its panel '
           'opens when the pointer rests on it, on a press, and with Enter, '
-          'Space or the down arrow. There is one panel for the whole row: '
-          'moving to another trigger slides it under that trigger and '
+          'Space or the down arrow. There is one panel for the whole row, '
+          'and moving to another trigger slides it under that trigger and '
           'resizes it for the new content. An item without a builder is a '
           'link. `selected` marks where the user is, and the mark moves to '
           'the open trigger while a panel is open. A `NavigationMenuLink` '
@@ -33,10 +33,10 @@ final navigationMenuDoc = ComponentDoc(
       description:
           'A row of links has no room on a phone, and a finger does not '
           'hover. There — or anywhere with `collapsed: true` — the menu is '
-          'one button that opens a sheet: links as rows a touch target '
-          "tall, and each trigger's content as a section under its label. "
-          "The content is laid out at the sheet's width, so build it to "
-          'fit what it is given.',
+          'one button that opens a sheet, with links as rows a touch '
+          "target tall and each trigger's content as a section under its "
+          "label. The content is laid out at the sheet's width, so build it "
+          'to fit what it is given.',
       minPreviewHeight: 600,
       builder: (_) => const NavigationMenuCollapsedExample(),
     ),

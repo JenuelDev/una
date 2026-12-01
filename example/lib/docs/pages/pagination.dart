@@ -24,8 +24,8 @@ final paginationDoc = ComponentDoc(
       id: 'pagination_simple',
       title: 'Simple',
       description:
-          'Page numbers only: `showEdges: false` drops the previous and '
-          'next buttons.',
+          '`showEdges: false` drops the previous and next buttons and '
+          'leaves the page numbers only.',
       builder: (_) => const PaginationSimpleExample(),
     ),
     ComponentExample(

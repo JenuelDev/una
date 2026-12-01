@@ -67,7 +67,7 @@ class _NavigationBarTopExampleState extends State<NavigationBarTopExample> {
 
 ## Floating bottom bar with an action
 
-In the default style the bottom bar floats: a glass pill as wide as its destinations. A `NavigationAction`, for the one thing the app is for, sits between the two halves or, with `actionPlacement: NavigationActionPlacement.detached`, on a disc of its own at the end: the split bar of iOS 26, which a bar on Liquid Glass always is. Labels are read to assistive technology rather than shown.
+In the default style the bottom bar floats. It is a glass pill as wide as its destinations. A `NavigationAction`, for the one thing the app is for, sits between the two halves or, with `actionPlacement: NavigationActionPlacement.detached`, on a disc of its own at the end. That is the split bar of iOS 26, which a bar on Liquid Glass always is. Labels are read to assistive technology rather than shown.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -243,7 +243,7 @@ class _NavigationBarDockedExampleState
 
 ## With labels
 
-`showLabels` puts each label under its icon, in the caption style: the bar is no taller for them, and a floating bar's destinations widen to fit the longest label. Set it for a whole app with the theme's `bottomNavigationBarTheme`.
+`showLabels` puts each label under its icon, in the caption style. The bar is no taller for them, and a floating bar's destinations widen to fit the longest label. Set it for a whole app with the theme's `bottomNavigationBarTheme`.
 
 ```dart
 import 'package:flutter/widgets.dart';

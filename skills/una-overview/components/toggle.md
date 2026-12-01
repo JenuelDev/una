@@ -88,7 +88,7 @@ class _ToggleOutlineExampleState extends State<ToggleOutlineExample> {
 
 ## Restyling one toggle
 
-`style` takes a `ToggleTheme` that is merged over the variant's theme, so it only says what is different: here, what the toggle looks like when it is on.
+`style` takes a `ToggleTheme` that is merged over the variant's theme, so it only says what is different, which here is what the toggle looks like when it is on.
 
 ```dart
 import 'package:flutter/widgets.dart';

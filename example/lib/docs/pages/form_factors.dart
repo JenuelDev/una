@@ -12,11 +12,11 @@ final formFactorsDoc = ComponentDoc(
     children: [
       const DocParagraph(
         'A `FormFactor` is `desktop` or `mobile`. It is a property of the '
-        'theme, not of a widget: a button does not ask how wide the window '
+        'theme, not of a widget. A button does not ask how wide the window '
         'is, it reads its height from the theme. In the default style that '
-        'is a 36-point button and a 40-point field on a desktop, and 44 and 46 '
-        'on a phone, where body text also grows from 14 to 15 and page '
-        'margins tighten from 24 to 16.',
+        'is a 36-point button and a 40-point field on a desktop, and 44 '
+        'and 46 on a phone, where body text also grows from 14 to 15 and '
+        'page margins tighten from 24 to 16.',
       ),
       DocExample(
         slug: 'form_factors',
@@ -34,12 +34,12 @@ final formFactorsDoc = ComponentDoc(
         title: 'How it is chosen',
         children: [
           DocParagraph(
-            '`UnaApp` picks the form factor from the window width: '
-            'narrower than the theme\'s `md` breakpoint (768 by default) '
+            '`UnaApp` picks the form factor from the window width. '
+            'Narrower than the theme\'s `md` breakpoint (768 by default) '
             'is `mobile`, anything wider is `desktop`. Resize the window '
             'across the breakpoint and the whole app re-lays itself out '
             'through the usual theme transition. To pin one regardless of '
-            'width, pass it:',
+            'width, pass it.',
           ),
           CodeBlock(
             code: '''
@@ -50,7 +50,7 @@ UnaApp(
 )''',
           ),
           DocParagraph(
-            'Move the threshold by changing the breakpoint it reads: '
+            'Move the threshold by changing the breakpoint it reads, as in '
             '`ThemeData(breakpoints: Breakpoints(md: 600))`.',
           ),
         ],
@@ -62,7 +62,7 @@ UnaApp(
             'Most code never needs to. Sizes follow the form factor on '
             'their own, through component themes, the gap scale and '
             '`PageContainer`. Read it only where a screen is arranged '
-            'differently on a phone:',
+            'differently on a phone.',
           ),
           CodeBlock(
             code: '''
@@ -89,9 +89,10 @@ FormFactorBuilder(
         children: [
           DocParagraph(
             '`ThemeData.withFormFactor` returns the same theme laid out '
-            'for another form factor: every component theme is rebuilt '
+            'for another form factor, with every component theme rebuilt '
             'from the style\'s other set of metrics. The result is cached, '
-            'so calling it in `build` is cheap. The example above uses it:',
+            'so calling it in `build` is cheap. The example above uses it '
+            'like this.',
           ),
           CodeBlock(
             code: '''
@@ -106,19 +107,19 @@ Theme(
         title: 'Where the mobile metrics come from',
         children: [
           DocParagraph(
-            'A `StyleTokens` has a `mobile` field: a second, complete set '
-            'of tokens for a touch-sized screen. `StyleTokens.fluid` '
-            'points it at `StyleTokens.fluidMobile`, which was measured '
-            'from the phone designs. A style that leaves it null gets '
-            'derived metrics instead. `forFormFactor` is what resolves '
-            'either:',
+            'A `StyleTokens` has a `mobile` field, which holds a second, '
+            'complete set of tokens for a touch-sized screen. '
+            '`StyleTokens.fluid` points it at `StyleTokens.fluidMobile`, '
+            'which was measured from the phone designs. A style that '
+            'leaves it null gets derived metrics instead. `forFormFactor` '
+            'is what resolves either.',
           ),
           CodeBlock(
             code: '''
 StyleTokens.fluid.forFormFactor(FormFactor.mobile); // fluidMobile
 StyleTokens.crisp.forFormFactor(FormFactor.mobile); // derived from crisp''',
           ),
-          DocParagraph('The derivation sizes a style for touch:'),
+          DocParagraph('The derivation sizes a style for touch.'),
           DocBullets(
             items: [
               'Buttons, icon buttons and fields grow to at least 44, '
@@ -132,7 +133,7 @@ StyleTokens.crisp.forFormFactor(FormFactor.mobile); // derived from crisp''',
           ),
           DocParagraph(
             'For a custom style, either accept the derivation or supply '
-            'your own phone metrics:',
+            'your own phone metrics.',
           ),
           CodeBlock(
             code: '''

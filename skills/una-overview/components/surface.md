@@ -58,7 +58,7 @@ class SurfaceBasicExample extends StatelessWidget {
 
 ## Anchored to a rectangle
 
-`showPopover(anchorRect:)` takes a global `Rect`: a text selection, a table cell, a point on a canvas. With `showArrow`, an arrow points at it.
+`showPopover(anchorRect:)` takes a global `Rect`, such as a text selection, a table cell or a point on a canvas. With `showArrow`, an arrow points at it.
 
 ```dart
 import 'package:flutter/widgets.dart';

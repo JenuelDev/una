@@ -9,8 +9,8 @@ final datePickerDoc = ComponentDoc(
   slug: 'date_picker',
   title: 'Date Picker',
   description:
-      'A field that shows a date and opens a way to change it: a '
-      'calendar in a popover on a desktop, a calendar or wheels in a '
+      'A field that shows a date and opens a way to change it, which is a '
+      'calendar in a popover on a desktop and a calendar or wheels in a '
       'bottom sheet on a phone. `presentation` forces either one and '
       '`mode` chooses calendar or wheels. `DateRangePicker` picks a '
       'first and a last day, `DateWheelPicker` is the wheels on their '
@@ -21,7 +21,7 @@ final datePickerDoc = ComponentDoc(
       id: 'date_picker_single',
       title: 'A date',
       description:
-          'Controlled: `value` and `onChanged`. `min` and `max` bound the '
+          'Controlled, with `value` and `onChanged`. `min` and `max` bound the '
           'choice; tapping the selected day clears it unless '
           '`allowDeselection` is false.',
       builder: (_) => const DatePickerSingleExample(),
@@ -37,7 +37,7 @@ final datePickerDoc = ComponentDoc(
     ),
     ComponentExample(
       id: 'date_picker_sheet',
-      title: 'In a sheet: calendar and wheels',
+      title: 'Calendar and wheels in a sheet',
       description:
           '`PickerPresentation.sheet` shows on any screen what a phone '
           'gets. On the calendar a tap is the choice; with '
@@ -61,8 +61,8 @@ final datePickerDoc = ComponentDoc(
       description:
           'The trigger is a field by default, to sit among the fields of a '
           'form; `variant` makes it a button, and `triggerBuilder` any '
-          'other control. The calendar inside is set on the picker too: '
-          '`captionLayout`, `numberOfMonths`, `weekStartsOn`, '
+          'other control. The calendar inside is set on the picker too, '
+          'with `captionLayout`, `numberOfMonths`, `weekStartsOn`, '
           '`showWeekNumbers`, `selectableDayPredicate` and '
           '`calendarTheme`.',
       builder: (_) => const DatePickerTriggerExample(),

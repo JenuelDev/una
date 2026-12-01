@@ -7,7 +7,7 @@ final portalDoc = ComponentDoc(
   title: 'Portal',
   description:
       'The raw overlay primitive underneath popover, select, tooltip, and '
-      'menus: renders a follower widget anchored to its child, above '
+      'menus. It renders a follower widget anchored to its child, above '
       'everything else.',
   body: (context) => const DocParagraph(
     '`Portal` is a building block rather than an end-user component. '

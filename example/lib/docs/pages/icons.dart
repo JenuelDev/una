@@ -10,7 +10,7 @@ final iconsDoc = ComponentDoc(
   slug: 'icons',
   title: 'Icons',
   description:
-      'The Phosphor icon set ships inside the package: 1,512 icons in six '
+      'The Phosphor icon set ships inside the package as 1,512 icons in six '
       'weights, exported from the same import as everything else.',
   body: (context) => DocProse(
     children: [
@@ -18,13 +18,13 @@ final iconsDoc = ComponentDoc(
         title: 'Using an icon',
         children: [
           DocParagraph(
-            'Each weight is a class of constants named after the icon: '
-            '`PhosphorIconsThin`, `PhosphorIconsLight`, '
+            'Each weight is a class of constants named after the icon. The '
+            'classes are `PhosphorIconsThin`, `PhosphorIconsLight`, '
             '`PhosphorIconsRegular`, `PhosphorIconsBold`, '
             '`PhosphorIconsFill` and `PhosphorIconsDuotone`. Five of them '
             'hold plain `IconData`. Draw a regular icon with '
-            '`PhosphorIcon`, which is Flutter\'s `Icon` with one addition: '
-            'it keeps a small icon\'s line from thinning with its size.',
+            '`PhosphorIcon`, which is Flutter\'s `Icon` with one addition. '
+            'It keeps a small icon\'s line from thinning with its size.',
           ),
           CodeBlock(
             code: '''
@@ -36,7 +36,7 @@ const PhosphorIcon(PhosphorIconsRegular.house)''',
             'The fonts are bundled with Una kit, so there is no second '
             'dependency and nothing to declare in your pubspec. The '
             'constants are `const IconData`, which keeps Flutter\'s icon '
-            'tree-shaking working: a release build carries only the '
+            'tree-shaking working, so a release build carries only the '
             'glyphs the app uses.',
           ),
         ],
@@ -46,26 +46,27 @@ const PhosphorIcon(PhosphorIconsRegular.house)''',
         children: [
           DocParagraph(
             'The regular weight draws its line as a fixed share of the '
-            'icon: a sixteenth of its size. That is 1.5 pixels at 24 but '
+            'icon, a sixteenth of its size. That is 1.5 pixels at 24 but '
             '1 at 16 and 0.75 at 12, so small icons look thin beside '
             'large ones. `PhosphorIcon` resolves its size as an `Icon` '
             'does — its own `size`, or the `IconTheme` a button or a '
             'navigation bar hands down — and gives a `PhosphorIconsRegular` '
             'icon smaller than 24 a fine outline in its own colour, which '
             'thickens every line by the same amount. By default it makes '
-            'up half of what the font loses: 1.38 pixels at 20, 1.25 at '
-            '16, 1.13 at 12. The change is continuous, so no size is a '
-            'step heavier than its neighbour, and it needs only the '
-            'regular font.',
+            'up half of what the font loses, which gives 1.38 pixels at '
+            '20, 1.25 at 16 and 1.13 at 12. The change is continuous, so '
+            'no size is a step heavier than its neighbour, and it needs '
+            'only the regular font.',
           ),
           DocParagraph(
             'Only regular icons are thickened. `PhosphorIconsBold`, '
             '`Light`, `Thin` and `Fill` are your own choice of weight and '
             'are drawn as given, as is an icon from another font and any '
-            'icon of 24 or more. Everything else is `Icon`\'s: the same '
-            'parameters, the same box, the same semantics, and in a test '
-            '`find.byIcon(PhosphorIconsRegular.house)` finds it. To keep '
-            'one small icon at the font\'s own line, use a plain `Icon`.',
+            'icon of 24 or more. Everything else is `Icon`\'s, with the '
+            'same parameters, the same box and the same semantics, and in '
+            'a test `find.byIcon(PhosphorIconsRegular.house)` finds it. To '
+            'keep one small icon at the font\'s own line, use a plain '
+            '`Icon`.',
           ),
         ],
       ),
@@ -84,14 +85,14 @@ const PhosphorIcon(PhosphorIconsRegular.house)''',
         title: 'Changing the strength',
         children: [
           DocParagraph(
-            'Two style tokens set it: `iconOpticalSize`, the size at '
+            'Two style tokens set it. `iconOpticalSize` is the size at '
             'which an icon is drawn as the font has it (24), and '
-            '`iconOpticalStrength`, how much of the difference a smaller '
+            '`iconOpticalStrength` is how much of the difference a smaller '
             'icon makes up, from 0 (nothing, which switches it off) to 1 '
             '(every icon below 24 has the 1.5 pixel line of one at 24). '
             'The theme resolves them into `ThemeData.phosphorIconTheme`, '
             'which can also be set directly, for the app or for a '
-            'subtree:',
+            'subtree.',
           ),
           CodeBlock(
             code: '''
@@ -128,8 +129,8 @@ Theme(
           id: 'icons_selected',
           title: 'Regular and fill for selected states',
           description:
-              'The convention throughout Una kit: the regular weight at '
-              'rest, the fill weight of the same icon when selected. It '
+              'The convention throughout Una kit is the regular weight at '
+              'rest and the fill weight of the same icon when selected. It '
               'is what `NavigationDestination.selectedIcon` is for.',
           builder: (_) => const IconsSelectedExample(),
         ),
@@ -168,7 +169,7 @@ Theme(
           title: 'A sample',
           description:
               'Browse the full set at phosphoricons.com. A name there '
-              'becomes camelCase here: `chat-circle-dots` is '
+              'becomes camelCase here, so `chat-circle-dots` is '
               '`chatCircleDots`.',
           minPreviewHeight: 320,
           builder: (_) => const IconsSampleExample(),
@@ -179,10 +180,11 @@ Theme(
         children: [
           DocParagraph(
             'The constants do not mirror themselves in right-to-left '
-            'layouts: flipping every icon would also flip checkmarks and '
-            'logos. Components that need a directional chevron pick the '
-            'right one themselves; in your own code choose between '
-            '`caretLeft` and `caretRight` from `Directionality.of(context)`.',
+            'layouts, because flipping every icon would also flip '
+            'checkmarks and logos. Components that need a directional '
+            'chevron pick the right one themselves; in your own code '
+            'choose between `caretLeft` and `caretRight` from '
+            '`Directionality.of(context)`.',
           ),
         ],
       ),

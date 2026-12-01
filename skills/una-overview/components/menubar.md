@@ -4,7 +4,7 @@ A visually persistent menu, common in desktop applications.
 
 ## Default
 
-Each menu takes the rows of any other menu: shortcuts, checkbox rows under View, a radio group under Profiles.
+Each menu takes the rows of any other menu, here shortcuts, checkbox rows under View and a radio group under Profiles.
 
 ```dart
 import 'package:flutter/foundation.dart';

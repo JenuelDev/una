@@ -1,10 +1,10 @@
 # Stepper
 
-A sequence of numbered steps with the current one opened: a checkout, a sign-up, a set-up wizard. Steps before the current one show as completed, and the line between two steps fills as the first of them is completed. On a desktop the steps run across the top; on a phone they run down the page and the current step opens under its title.
+A sequence of numbered steps with the current one opened, such as a checkout, a sign-up or a set-up wizard. Steps before the current one show as completed, and the line between two steps fills as the first of them is completed. On a desktop the steps run across the top; on a phone they run down the page and the current step opens under its title.
 
 ## Default
 
-The stepper is controlled: it shows `currentStep` and reports taps on a step, Continue and Cancel. Only the current step is built, so what the user typed belongs in state above it. Every step header is a Tab stop, and a change of step is announced to a screen reader.
+The stepper is controlled. It shows `currentStep` and reports taps on a step, Continue and Cancel. Only the current step is built, so what the user typed belongs in state above it. Every step header is a Tab stop, and a change of step is announced to a screen reader.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -76,7 +76,7 @@ class _StepperBasicExampleState extends State<StepperBasicExample> {
 
 ## Vertical
 
-What a phone shows by default: the steps run down and the current step opens under its title on a spring. `axis` asks for either arrangement anywhere.
+What a phone shows by default, where the steps run down and the current step opens under its title on a spring. `axis` asks for either arrangement anywhere.
 
 ```dart
 import 'package:flutter/widgets.dart';

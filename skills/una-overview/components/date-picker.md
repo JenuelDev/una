@@ -1,10 +1,10 @@
 # Date Picker
 
-A field that shows a date and opens a way to change it: a calendar in a popover on a desktop, a calendar or wheels in a bottom sheet on a phone. `presentation` forces either one and `mode` chooses calendar or wheels. `DateRangePicker` picks a first and a last day, `DateWheelPicker` is the wheels on their own, and `DatePickerFormField` and `DateRangePickerFormField` put the pickers in a form.
+A field that shows a date and opens a way to change it, which is a calendar in a popover on a desktop and a calendar or wheels in a bottom sheet on a phone. `presentation` forces either one and `mode` chooses calendar or wheels. `DateRangePicker` picks a first and a last day, `DateWheelPicker` is the wheels on their own, and `DatePickerFormField` and `DateRangePickerFormField` put the pickers in a form.
 
 ## A date
 
-Controlled: `value` and `onChanged`. `min` and `max` bound the choice; tapping the selected day clears it unless `allowDeselection` is false.
+Controlled, with `value` and `onChanged`. `min` and `max` bound the choice; tapping the selected day clears it unless `allowDeselection` is false.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -68,7 +68,7 @@ class _DatePickerRangeExampleState extends State<DatePickerRangeExample> {
 }
 ```
 
-## In a sheet: calendar and wheels
+## Calendar and wheels in a sheet
 
 `PickerPresentation.sheet` shows on any screen what a phone gets. On the calendar a tap is the choice; with `DatePickerMode.wheel` the wheels turn a draft that Done reports and Cancel drops.
 
@@ -160,7 +160,7 @@ class _DatePickerWheelsExampleState extends State<DatePickerWheelsExample> {
 
 ## Another trigger
 
-The trigger is a field by default, to sit among the fields of a form; `variant` makes it a button, and `triggerBuilder` any other control. The calendar inside is set on the picker too: `captionLayout`, `numberOfMonths`, `weekStartsOn`, `showWeekNumbers`, `selectableDayPredicate` and `calendarTheme`.
+The trigger is a field by default, to sit among the fields of a form; `variant` makes it a button, and `triggerBuilder` any other control. The calendar inside is set on the picker too, with `captionLayout`, `numberOfMonths`, `weekStartsOn`, `showWeekNumbers`, `selectableDayPredicate` and `calendarTheme`.
 
 ```dart
 import 'package:flutter/widgets.dart';

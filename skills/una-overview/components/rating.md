@@ -4,7 +4,7 @@ A row of stars that shows a rating, and takes one when it is given `onChanged`. 
 
 ## Give a rating
 
-Controlled: `value` and `onChanged`.
+Controlled with `value` and `onChanged`.
 
 ```dart
 import 'package:flutter/widgets.dart';

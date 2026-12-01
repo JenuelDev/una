@@ -1,6 +1,6 @@
 # Time Field
 
-A time typed into small number fields: hours, minutes and, optionally, seconds, with a day period on the 12-hour clock. It is the inline, keyboard-first way to enter a time; `TimePicker` is the button that opens one in a popover, or wheels on a phone. `TimeFormField` puts it in a form.
+A time typed into small number fields for hours, minutes and, optionally, seconds, with a day period on the 12-hour clock. It is the inline, keyboard-first way to enter a time; `TimePicker` is the button that opens one in a popover, or wheels on a phone. `TimeFormField` puts it in a form.
 
 ## 24-hour
 
@@ -49,7 +49,7 @@ class _TimeFieldBasicExampleState extends State<TimeFieldBasicExample> {
 
 ## 12-hour, with a day period
 
-The time reported is always on the 24-hour clock: 4:45 PM is `TimeOfDay(hour: 16, minute: 45)`.
+The time reported is always on the 24-hour clock, so 4:45 PM is `TimeOfDay(hour: 16, minute: 45)`.
 
 ```dart
 import 'package:flutter/widgets.dart';

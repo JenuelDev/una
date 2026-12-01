@@ -4,7 +4,7 @@ Text that grows while it is on screen, such as the reply of a language model arr
 
 ## An uneven stream, evenly shown
 
-The reveal speeds up the further behind it is, so a burst does not take long and a trickle does not stutter. It never splits a grapheme cluster, and lines already showing are not laid out again by what follows. A soft caret marks the end while more is expected. `StreamingTextController.stop` is what a "stop generating" button calls: the text that arrived stays, in the same finished state as a stream that ended by itself. With reduced motion each chunk appears at once with a short fade.
+The reveal speeds up the further behind it is, so a burst does not take long and a trickle does not stutter. It never splits a grapheme cluster, and lines already showing are not laid out again by what follows. A soft caret marks the end while more is expected. `StreamingTextController.stop` is what a "stop generating" button calls. The text that arrived stays, in the same finished state as a stream that ended by itself. With reduced motion each chunk appears at once with a short fade.
 
 ```dart
 import 'dart:async';

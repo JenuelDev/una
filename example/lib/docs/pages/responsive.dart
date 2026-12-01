@@ -4,23 +4,23 @@ final responsiveDoc = ComponentDoc(
   slug: 'responsive',
   title: 'Responsive',
   description:
-      'A scale of six breakpoints, carried on the theme: a builder widget '
-      'and a context extension.',
+      'A scale of six breakpoints, carried on the theme, with a builder '
+      'widget and a context extension.',
   body: (context) => const DocProse(
     children: [
       DocParagraph(
         'Breakpoints are for layouts that change with the width of the '
         'window. Sizes that change between a desktop and a phone (control '
-        'heights, text, page margins, gaps) are not a breakpoint question: '
-        'the theme already carries them. See Form Factors, which is '
-        'switched at the `md` breakpoint below.',
+        'heights, text, page margins, gaps) are not a breakpoint question, '
+        'because the theme already carries them. See Form Factors, which '
+        'is switched at the `md` breakpoint below.',
       ),
       DocSection(
         title: 'Breakpoints',
         children: [
           DocParagraph(
             "The theme carries six breakpoints matching Tailwind's "
-            'scale. Override any of them on `ThemeData`:',
+            'scale. Override any of them on `ThemeData`.',
           ),
           CodeBlock(
             code: '''
@@ -66,7 +66,7 @@ ResponsiveBuilder(
         children: [
           DocParagraph(
             'Each band is its own type on a sealed class, so a `switch` '
-            'covers the scale exhaustively:',
+            'covers the scale exhaustively.',
           ),
           CodeBlock(
             code: '''

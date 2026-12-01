@@ -1,6 +1,6 @@
 # Icon Tile
 
-An `IconTile` is an icon on a soft, rounded square: the marker beside a statistic, a file type, a setting. A `StatTile` puts one on a card next to a headline number and its label.
+An `IconTile` is an icon on a soft, rounded square, the marker beside a statistic, a file type or a setting. A `StatTile` puts one on a card next to a headline number and its label.
 
 ## IconTile
 

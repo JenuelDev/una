@@ -8,9 +8,9 @@ final timePickerDoc = ComponentDoc(
   slug: 'time_picker',
   title: 'Time Picker',
   description:
-      'A field that shows a time and opens a way to change it: a '
-      '`TimeField` in a popover on a desktop, wheels in a bottom sheet on '
-      'a phone. It is the counterpart of `DatePicker`. `presentation` '
+      'A field that shows a time and opens a way to change it, which is a '
+      '`TimeField` in a popover on a desktop and wheels in a bottom sheet '
+      'on a phone. It is the counterpart of `DatePicker`. `presentation` '
       'forces either one, `TimeWheelPicker` is the wheels on their own, '
       'and `TimePickerFormField` puts the picker in a form.',
   examples: [
@@ -18,7 +18,7 @@ final timePickerDoc = ComponentDoc(
       id: 'time_picker_basic',
       title: 'Basic',
       description:
-          'Controlled: `value` and `onChanged`. The clock, 12- or '
+          'Controlled with `value` and `onChanged`. The clock, 12- or '
           '24-hour, follows the platform and the locale unless '
           '`use24HourFormat` says otherwise.',
       builder: (_) => const TimePickerBasicExample(),
@@ -28,8 +28,8 @@ final timePickerDoc = ComponentDoc(
       title: 'Wheels in a sheet',
       description:
           '`PickerPresentation.sheet` shows on any screen what a phone '
-          'gets. The wheels turn a draft: Done reports it, Cancel or a '
-          'tap outside drops it. `minuteInterval`, `min` and `max` shape '
+          'gets. The wheels turn a draft, which Done reports and Cancel or '
+          'a tap outside drops. `minuteInterval`, `min` and `max` shape '
           'the wheels, and Clear empties the time unless '
           '`allowDeselection` is false.',
       builder: (_) => const TimePickerSheetExample(),

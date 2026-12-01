@@ -8,8 +8,8 @@ final reorderableListViewDoc = ComponentDoc(
   slug: 'reorderable_list_view',
   title: 'Reorderable List View',
   description:
-      'A list whose rows can be dragged into a new order: a playlist, a set '
-      'of priorities, the sections of a profile.',
+      'A list whose rows can be dragged into a new order, such as a '
+      'playlist, a set of priorities or the sections of a profile.',
   examples: [
     ComponentExample(
       id: 'reorderable_list_view_basic',
@@ -29,13 +29,13 @@ final reorderableListViewDoc = ComponentDoc(
     ),
     ComponentExample(
       id: 'reorderable_list_view_no_handles',
-      title: 'No handles: the row is the grip',
+      title: 'Without handles, the row is the grip',
       description:
           'A row without a `ReorderableDragHandle` is dragged by the row '
-          'itself, as a card on a `Board` is: a mouse picks it up once a '
+          'itself, as a card on a `Board` is. A mouse picks it up once a '
           'press moves, a finger once it has been held, and a click or a '
-          'tap still goes to the row. The row is its own Tab stop: Space '
-          'picks it up for the keyboard.',
+          'tap still goes to the row. The row is its own Tab stop, and '
+          'Space picks it up for the keyboard.',
       builder: (_) => const ReorderableListViewNoHandlesExample(),
     ),
     ComponentExample(
@@ -56,7 +56,7 @@ final reorderableListViewDoc = ComponentDoc(
       description:
           '`SliverReorderableListView` is the same list among the other '
           'slivers of a `CustomScrollView`. A change the parent makes by '
-          'itself is animated too: sort or shuffle the queue and the rows '
+          'itself is animated too. Sort or shuffle the queue and the rows '
           'glide to where they now belong.',
       minPreviewHeight: 420,
       builder: (_) => const ReorderableListViewSliverExample(),

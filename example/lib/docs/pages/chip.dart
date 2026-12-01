@@ -47,7 +47,7 @@ final chipDoc = ComponentDoc(
       id: 'chip_group',
       title: 'A group',
       description:
-          '`ChipGroup.multiple` is controlled: `values` is the chosen set '
+          '`ChipGroup.multiple` is controlled. `values` is the chosen set '
           'and `onValuesChanged` reports the set a tap would make. The '
           'group is one Tab stop; the arrow keys, Home and End move between '
           'its chips. `showCheckmark` marks the chosen ones.',

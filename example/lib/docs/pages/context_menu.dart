@@ -26,7 +26,7 @@ final contextMenuDoc = ComponentDoc(
       title: 'Submenus',
       description:
           'Consecutive rows each open a submenu, and two of those nest a '
-          'second level. Sweep the pointer down the list: each submenu '
+          'second level. Sweep the pointer down the list and each submenu '
           'closes as soon as the next row is reached.',
       minPreviewHeight: 280,
       builder: (_) => const ContextMenuSubmenusExample(),
@@ -36,9 +36,9 @@ final contextMenuDoc = ComponentDoc(
       title: 'At a point',
       description:
           '`showMenu` opens a menu where there is no widget to anchor it '
-          'to: at a `position` on a canvas, or under an `anchorRect`, both '
-          'in global coordinates. Its future completes with the `value` of '
-          'the row chosen, or null.',
+          'to, either at a `position` on a canvas or under an '
+          '`anchorRect`, both in global coordinates. Its future completes '
+          'with the `value` of the row chosen, or null.',
       minPreviewHeight: 280,
       builder: (_) => const ContextMenuShowMenuExample(),
     ),

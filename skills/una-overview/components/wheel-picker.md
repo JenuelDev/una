@@ -1,10 +1,10 @@
 # Wheel Picker
 
-A wheel of rows, one of which rests under a lens: the way a phone chooses from a short, ordered list. It scrolls with momentum and settles on a row, ticks under a finger, moves a row per notch of a mouse wheel and follows the arrow keys. `TimePicker` and `DatePicker` open wheels in a sheet on a phone.
+A wheel of rows, one of which rests under a lens, the way a phone chooses from a short, ordered list. It scrolls with momentum and settles on a row, ticks under a finger, moves a row per notch of a mouse wheel and follows the arrow keys. `TimePicker` and `DatePicker` open wheels in a sheet on a phone.
 
 ## One wheel
 
-Controlled: `onChanged` reports the row under the lens as the wheel turns, and the wheel rests on `value`. Drag it, click a row, or focus it and type.
+The wheel is controlled. `onChanged` reports the row under the lens as the wheel turns, and the wheel rests on `value`. Drag it, click a row, or focus it and type.
 
 ```dart
 import 'package:flutter/widgets.dart';

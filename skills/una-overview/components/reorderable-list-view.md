@@ -1,6 +1,6 @@
 # Reorderable List View
 
-A list whose rows can be dragged into a new order: a playlist, a set of priorities, the sections of a profile.
+A list whose rows can be dragged into a new order, such as a playlist, a set of priorities or the sections of a profile.
 
 ## A playlist
 
@@ -74,9 +74,9 @@ class _ReorderableListViewBasicExampleState
 }
 ```
 
-## No handles: the row is the grip
+## Without handles, the row is the grip
 
-A row without a `ReorderableDragHandle` is dragged by the row itself, as a card on a `Board` is: a mouse picks it up once a press moves, a finger once it has been held, and a click or a tap still goes to the row. The row is its own Tab stop: Space picks it up for the keyboard.
+A row without a `ReorderableDragHandle` is dragged by the row itself, as a card on a `Board` is. A mouse picks it up once a press moves, a finger once it has been held, and a click or a tap still goes to the row. The row is its own Tab stop, and Space picks it up for the keyboard.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -228,7 +228,7 @@ class _ReorderableListViewHandlesExampleState
 
 ## A sliver, and changes made from code
 
-`SliverReorderableListView` is the same list among the other slivers of a `CustomScrollView`. A change the parent makes by itself is animated too: sort or shuffle the queue and the rows glide to where they now belong.
+`SliverReorderableListView` is the same list among the other slivers of a `CustomScrollView`. A change the parent makes by itself is animated too. Sort or shuffle the queue and the rows glide to where they now belong.
 
 ```dart
 import 'package:flutter/widgets.dart';

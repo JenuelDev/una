@@ -7,7 +7,7 @@ final toolbarDoc = ComponentDoc(
   slug: 'toolbar',
   title: 'Toolbar',
   description:
-      'A bar of actions along the bottom of a screen: what can be done '
+      'A bar of actions along the bottom of a screen, for what can be done '
       'with what is showing. It has the surface of a '
       "`BottomNavigationBar` and follows the same theme, so in a style "
       'whose bottom bar floats it is a glass pill, and otherwise it spans '
@@ -17,8 +17,8 @@ final toolbarDoc = ComponentDoc(
       id: 'toolbar_basic',
       title: 'In a Scaffold',
       description:
-          "Give it to a `Scaffold` as its `bottomNavigationBar`: the page "
-          'scrolls beneath it and is told how far to keep clear. '
+          'Give it to a `Scaffold` as its `bottomNavigationBar`, and the '
+          'page scrolls beneath it and is told how far to keep clear. '
           '`children` are the actions, usually `IconButton.ghost`s, and '
           '`trailing` the one that stands apart. The arrow keys move the '
           'focus along the bar.',

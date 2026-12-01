@@ -8,9 +8,9 @@ final backButtonDoc = ComponentDoc(
   description:
       'The two buttons that leave a page. `BackButton` is a caret pointing '
       'at the start of the line; `CloseButton` is a cross. Each pops the '
-      'page it is on, and an `AppBar` shows the right one by itself: a '
-      'back button on a page that can be popped, a close button on a '
-      'full-screen dialog.',
+      'page it is on, and an `AppBar` shows the right one by itself, which '
+      'is a back button on a page that can be popped and a close button on '
+      'a full-screen dialog.',
   examples: [
     ComponentExample(
       id: 'back_button_basic',
@@ -28,8 +28,8 @@ final backButtonDoc = ComponentDoc(
       title: 'Another icon, another name',
       description:
           '`icon` replaces the glyph and `semanticLabel` the name — "Back '
-          'to inbox" tells a screen reader more than "Back". `enabled: '
-          'false` keeps the button in place and inert.',
+          'to inbox" tells a screen reader more than "Back". '
+          '`enabled: false` keeps the button in place and inert.',
       builder: (_) => const BackButtonCustomExample(),
     ),
   ],

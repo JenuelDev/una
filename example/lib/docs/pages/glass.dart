@@ -7,9 +7,10 @@ final glassDoc = ComponentDoc(
   slug: 'glass',
   title: 'Glass',
   description:
-      'A frosted surface: a translucent tint over a blurred, saturated '
-      'backdrop, with a hairline border. Blur, saturation and opacity come '
-      'from the style, so `Glass` follows the theme and its brightness.',
+      'A frosted surface, which is a translucent tint over a blurred, '
+      'saturated backdrop, with a hairline border. Blur, saturation and '
+      'opacity come from the style, so `Glass` follows the theme and its '
+      'brightness.',
   examples: [
     ComponentExample(
       id: 'glass_levels',
@@ -37,8 +38,8 @@ final glassDoc = ComponentDoc(
       description:
           'Scroll the list beneath the toolbar. `shadows` are painted '
           'outside the surface and never show through it. Each `Glass` is '
-          'a compositing layer: a handful on screen is fine, a long list '
-          'of them is not.',
+          'a compositing layer, so a handful on screen is fine and a long '
+          'list of them is not.',
       minPreviewHeight: 360,
       builder: (_) => const GlassToolbarExample(),
     ),
@@ -51,7 +52,7 @@ final glassDoc = ComponentDoc(
           DocParagraph(
             'Three widgets draw a rounded panel, and they differ in where '
             'the panel sits. Pick by that, not by how translucent you want '
-            'it: the style decides the translucency of all three.',
+            'it, since the style decides the translucency of all three.',
           ),
           DocTable(
             columns: ['Widget', 'What it is', 'Use it for'],
@@ -63,26 +64,26 @@ final glassDoc = ComponentDoc(
                     'page of them costs nothing per frame. It has a title, '
                     'description and footer, and padding from the theme.',
 
-                'A post, a settings group, a stat, a form: anything that '
-                    'scrolls with the page.',
+                'A post, a settings group, a stat, a form, or anything '
+                    'else that scrolls with the page.',
               ],
               [
                 '`Surface`',
-                'The skin of something that floats: the popover\'s or the '
-                    'menu\'s colours, hairline, shadow and filter, exactly '
-                    'as `Popover` and the menus paint them.',
-                'An overlay you place yourself: a search panel under a '
-                    'field, a custom menu, a hover preview. `Popover` '
-                    'already wraps its content in one.',
+                'The skin of something that floats, with the popover\'s or '
+                    'the menu\'s colours, hairline, shadow and filter, '
+                    'exactly as `Popover` and the menus paint them.',
+                'An overlay you place yourself, such as a search panel '
+                    'under a field, a custom menu or a hover preview. '
+                    '`Popover` already wraps its content in one.',
               ],
               [
                 '`Glass`',
-                'The raw material: a tint over the blurred backdrop, with '
-                    'a hairline. No padding rules, no text style, no '
-                    'meaning.',
-                'Floating chrome over content that moves: a toolbar, a '
-                    'pill, a label on a photo. Pass `frosted: false` '
-                    'inside scrolling content.',
+                'The raw material, which is a tint over the blurred '
+                    'backdrop, with a hairline. No padding rules, no text '
+                    'style, no meaning.',
+                'Floating chrome over content that moves, such as a '
+                    'toolbar, a pill or a label on a photo. Pass '
+                    '`frosted: false` inside scrolling content.',
               ],
             ],
           ),

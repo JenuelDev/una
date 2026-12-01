@@ -4,7 +4,7 @@ The behaviour underneath everything that is pressed — `Button`, `IconButton`, 
 
 ## Interaction states
 
-The builder receives a set of `WidgetState`s: `hovered`, `pressed`, `focused`, `selected` and `disabled`. Activate the focused region with Enter or Space.
+The builder receives a set of `WidgetState`s, drawn from `hovered`, `pressed`, `focused`, `selected` and `disabled`. Activate the focused region with Enter or Space.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -80,7 +80,7 @@ class _PressableStatesExampleState extends State<PressableStatesExample> {
 
 ## Selected and disabled
 
-Pass `selected` for one of a set. With no `onPressed` the region is disabled: no focus, the basic cursor, and `WidgetState.disabled` in the set; `enabled` says otherwise in either direction — true keeps a region with nothing to do in the focus order, as a button that is busy.
+Pass `selected` for one of a set. With no `onPressed` the region is disabled, which means no focus, the basic cursor, and `WidgetState.disabled` in the set; `enabled` says otherwise in either direction — true keeps a region with nothing to do in the focus order, as a button that is busy.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -186,7 +186,7 @@ class _PressableChoiceExampleState extends State<PressableChoiceExample> {
 
 ## Toggled, and states shared
 
-Pass `toggled` for a region that stays on: it adds `WidgetState.selected` and is announced as on or off. A `statesController` shares the states with whatever else follows them — here the hint below, which shows while the region is hovered or focused. `onHover` and `onFocusChange` report the two as callbacks, and `semanticContainer` makes the region a semantics node of its own, as a button is.
+Pass `toggled` for a region that stays on. It adds `WidgetState.selected` and is announced as on or off. A `statesController` shares the states with whatever else follows them — here the hint below, which shows while the region is hovered or focused. `onHover` and `onFocusChange` report the two as callbacks, and `semanticContainer` makes the region a semantics node of its own, as a button is.
 
 ```dart
 import 'package:flutter/widgets.dart';

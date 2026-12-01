@@ -9,9 +9,10 @@ final floatingActionButtonDoc = ComponentDoc(
   slug: 'floating_action_button',
   title: 'Floating Action Button',
   description:
-      'A button that floats over the page for the screen\'s main action: '
-      'compose, add, start. A pill with a label, a circle without. Give it '
-      'to a `Scaffold`, which keeps it clear of the bars and the keyboard.',
+      'A button that floats over the page for the screen\'s main action, '
+      'such as compose, add or start. A pill with a label, a circle '
+      'without. Give it to a `Scaffold`, which keeps it clear of the bars '
+      'and the keyboard.',
   examples: [
     ComponentExample(
       id: 'floating_action_button_basic',
@@ -29,8 +30,8 @@ final floatingActionButtonDoc = ComponentDoc(
       title: 'Sizes',
       description:
           '`small`, `regular` and `large` come from the theme and follow '
-          'the form factor: 40, 48 and 64 on a desktop; 44, 56 and 72 on a '
-          'phone.',
+          'the form factor. They are 40, 48 and 64 on a desktop and 44, 56 '
+          'and 72 on a phone.',
       builder: (_) => const FloatingActionButtonSizesExample(),
     ),
     ComponentExample(
@@ -49,7 +50,7 @@ final floatingActionButtonDoc = ComponentDoc(
       id: 'floating_action_button_menu',
       title: 'A menu of actions',
       description:
-          'There is no separate speed-dial widget: wrap the button in a '
+          'There is no separate speed-dial widget. Wrap the button in a '
           '`DropdownMenu` and anchor the menu above it.',
       minPreviewHeight: 300,
       builder: (_) => const FloatingActionButtonMenuExample(),

@@ -45,7 +45,12 @@ class ComponentsScene extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: _Column(64, [_Visitors(), _SignUp(), _Display()]),
+                child: _Column(64, [
+                  _Visitors(),
+                  _SignUp(),
+                  _Display(),
+                  _Budget(),
+                ]),
               ),
               SizedBox(width: 20),
               Expanded(child: _Column(12, [_Stay(), _Chat(), _Filters()])),
@@ -56,6 +61,8 @@ class ComponentsScene extends StatelessWidget {
                   _Palette(),
                   _Toasts(),
                   _Format(),
+                  _Share(),
+                  _Pages(),
                 ]),
               ),
               SizedBox(width: 20),
@@ -66,6 +73,7 @@ class ComponentsScene extends StatelessWidget {
                   _Goal(),
                   _Invite(),
                   _Loading(),
+                  _Stats(),
                 ]),
               ),
             ],
@@ -709,6 +717,157 @@ class _Loading extends StatelessWidget {
             ),
           ),
           Spinner(size: 18),
+        ],
+      ),
+    );
+  }
+}
+
+class _Budget extends StatelessWidget {
+  const _Budget();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      title: const Text('Budgets'),
+      description: const Text('November'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (label, value) in const [
+            ('Groceries', .63),
+            ('Eating out', .92),
+            ('Transport', .21),
+          ]) ...[
+            Row(
+              children: [
+                Text(label, style: theme.textTheme.small),
+                const Spacer(),
+                Text(
+                  '${(value * 100).round()}%',
+                  style: theme.textTheme.muted,
+                ),
+              ],
+            ),
+            const Gap.xs(),
+            ProgressBar(value: value),
+            const Gap.md(),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Share extends StatelessWidget {
+  const _Share();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      title: const Text('Share document'),
+      description: const Text('Anyone with the link can view.'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Expanded(
+                child: TextField(
+                  initialValue: 'orbit.example/d/8f2k',
+                  readOnly: true,
+                ),
+              ),
+              const Gap.sm(),
+              IconButton.outline(
+                icon: const PhosphorIcon(PhosphorIconsRegular.copy),
+                onPressed: () {},
+              ),
+            ],
+          ),
+          const Gap.lg(),
+          for (final (i, access) in const [(0, 'Owner'), (3, 'Can edit')])
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  PersonAvatar(i, size: 32),
+                  const Gap.sm(),
+                  Expanded(
+                    child: Text(people[i].name, style: theme.textTheme.small),
+                  ),
+                  Text(access, style: theme.textTheme.muted),
+                ],
+              ),
+            ),
+          const Gap.md(),
+          Row(
+            children: [
+              Expanded(
+                child: Button.secondary(
+                  onPressed: () {},
+                  child: const Text('Cancel'),
+                ),
+              ),
+              const Gap.sm(),
+              Expanded(
+                child: Button(
+                  onPressed: () {},
+                  leading: const PhosphorIcon(PhosphorIconsRegular.shareFat),
+                  child: const Text('Share'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Pages extends StatelessWidget {
+  const _Pages();
+
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Pagination(page: 2, pageCount: 3, onPageChanged: (_) {}),
+    );
+  }
+}
+
+class _Stats extends StatelessWidget {
+  const _Stats();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    Widget stat(String value, String label, List<double> values) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(value, style: theme.textTheme.h4),
+                Text(label, style: theme.textTheme.muted),
+              ],
+            ),
+          ),
+          Sparkline(values: values),
+        ],
+      ),
+    );
+    return Card(
+      child: Column(
+        children: [
+          stat('24,816', 'Users', const [12, 18, 15, 22, 19, 28, 31]),
+          stat(r'$48.2k', 'Revenue', const [8, 9, 14, 12, 19, 21, 27]),
+          stat('3.62%', 'Conversion', const [3, 4, 3, 5, 4, 6, 6]),
         ],
       ),
     );

@@ -57,7 +57,7 @@ class CheckboxDisabledExample extends StatelessWidget {
 
 ## Mixed
 
-`tristate` allows a null value, the mixed state, drawn as a dash and announced as "mixed". `onChanged` still reports a bool: a tap on a mixed box checks it.
+`tristate` allows a null value, the mixed state, drawn as a dash and announced as "mixed". `onChanged` still reports a bool, and a tap on a mixed box checks it.
 
 ```dart
 import 'package:flutter/widgets.dart';

@@ -9,10 +9,10 @@ final motionDoc = ComponentDoc(
   slug: 'motion',
   title: 'Motion',
   description:
-      'How things move. A style carries one motion vocabulary, a `Motion`: '
-      'three durations, three curves and three springs that every component '
-      'animates with. A handful of small widgets, the ones the components '
-      'are built from, put it to work in your own.',
+      'How things move. A style carries one motion vocabulary, a `Motion`, '
+      'made of three durations, three curves and three springs that every '
+      'component animates with. A handful of small widgets, the ones the '
+      'components are built from, put it to work in your own.',
   body: (context) => DocProse(
     children: [
       const DocParagraph(
@@ -21,7 +21,7 @@ final motionDoc = ComponentDoc(
         'keeps its velocity when its target changes, so a transition that '
         'is interrupted turns around where it is instead of jumping or '
         'starting again. Fades and colour changes use the short durations '
-        'and curves. Read the vocabulary with `Motion.of(context)`: it '
+        'and curves. Read the vocabulary with `Motion.of(context)`, which '
         'returns the theme\'s motion, with the movement taken out when the '
         'platform asks for reduced motion.',
       ),
@@ -48,11 +48,12 @@ final motionDoc = ComponentDoc(
             '(something arriving) and `exit` (something leaving). `snappy` '
             'is the spring of touch response and of selection indicators, '
             '`smooth` the spring of surfaces such as sheets and accordions, '
-            'and `bouncy` the spring of small things: a switch thumb, a '
-            'check mark, a badge. `pressScale` and `surfacePressScale` say '
-            'how far a pressed control and a pressed card shrink, and '
-            '`indicatorStretch` how far a travelling selection stretches. '
-            'Change any of them with `Motion.lively.copyWith(...)`.',
+            'and `bouncy` the spring of small things such as a switch '
+            'thumb, a check mark or a badge. `pressScale` and '
+            '`surfacePressScale` say how far a pressed control and a '
+            'pressed card shrink, and `indicatorStretch` how far a '
+            'travelling selection stretches. Change any of them with '
+            '`Motion.lively.copyWith(...)`.',
           ),
           DocParagraph(
             'A component theme can still say otherwise. `TabsTheme` has an '
@@ -68,8 +69,8 @@ final motionDoc = ComponentDoc(
           id: 'motion_spring',
           title: 'SpringBuilder',
           description:
-              'The spring-driven counterpart of `TweenAnimationBuilder`: '
-              'the number handed to the builder follows `value`. Tap again '
+              'The spring-driven counterpart of `TweenAnimationBuilder`. '
+              'The number handed to the builder follows `value`. Tap again '
               'before it arrives. For several values, or to hand the '
               'animation to a render object, use a `SpringController`.',
           builder: (_) => const MotionSpringExample(),
@@ -84,7 +85,7 @@ final motionDoc = ComponentDoc(
               'The touch response of a button. A `Pressable` has it built '
               'in — `pressScale` sets how far, and 1 switches it off — and '
               '`PressScale` gives it to a control built on something else. '
-              'It is a paint-time transform: the control keeps its size '
+              'It is a paint-time transform, so the control keeps its size '
               'and its place.',
           builder: (_) => const MotionPressExample(),
         ),
@@ -97,7 +98,7 @@ final motionDoc = ComponentDoc(
           description:
               'The travelling selection of `Tabs`, `TabBar`, `ToggleGroup`, '
               'the navigation bars and the menubar. (The highlighted row '
-              'of a menu, a `Select` or a `Command` does not travel: it '
+              'of a menu, a `Select` or a `Command` does not travel. It '
               'follows the pointer and the arrow keys at once.) The '
               'indicator is painted, not laid out, so nothing is rebuilt '
               'while it moves.',
@@ -123,20 +124,20 @@ final motionDoc = ComponentDoc(
         children: [
           DocParagraph(
             'A `Popover`, a menu, a `Select` list, a date picker, a '
-            '`Tooltip` and a `Dialog` all arrive the same way: a fade with a '
-            'little growth out of the edge that faces what opened them — '
-            '`overlayScale` and `overlayTravel` on the `snappy` spring — and '
-            'they leave over `fast`, sooner than they came. The portal '
-            'publishes that edge as a `MotionOrigin`, which the entrance '
-            'reads. No component takes a duration, a curve or a list of '
-            'effects of its own: to move something differently, give its '
-            'subtree another `Motion` with `ThemeData(motion:)`, and '
-            '`Motion.none` to show it at once. A menu of a `Menubar` or a '
-            'tooltip that takes over from its neighbour only fades.',
+            '`Tooltip` and a `Dialog` all arrive the same way, in a fade '
+            'with a little growth out of the edge that faces what opened '
+            'them — `overlayScale` and `overlayTravel` on the `snappy` '
+            'spring — and they leave over `fast`, sooner than they came. '
+            'The portal publishes that edge as a `MotionOrigin`, which the '
+            'entrance reads. No component takes a duration, a curve or a '
+            'list of effects of its own. To move something differently, '
+            'give its subtree another `Motion` with `ThemeData(motion:)`, '
+            'and `Motion.none` to show it at once. A menu of a `Menubar` '
+            'or a tooltip that takes over from its neighbour only fades.',
           ),
           DocParagraph(
-            '`UnaPageRoute` brings a page in on the same tokens: from '
-            'the end side on a phone, a few pixels up on a desktop. For a '
+            '`UnaPageRoute` brings a page in on the same tokens, from the '
+            'end side on a phone and a few pixels up on a desktop. For a '
             'transition of your own, `EntranceProgress` turns a route\'s '
             '`animation` into a spring on the way in and a straight line '
             'on the way out, without a jump when a page is popped while it '
@@ -149,11 +150,12 @@ final motionDoc = ComponentDoc(
         children: [
           DocParagraph(
             'When `MediaQuery.disableAnimationsOf(context)` is true, '
-            '`Motion.of(context)` returns the reduced vocabulary: springs '
-            'arrive at once, nothing scales, stretches or travels, and what '
-            'is left is a short plain fade. Every component and every '
-            'widget on this page goes through it, so there is nothing to '
-            'do per screen. A `Skeleton` stops shimmering altogether.',
+            '`Motion.of(context)` returns the reduced vocabulary, in which '
+            'springs arrive at once, nothing scales, stretches or travels, '
+            'and what is left is a short plain fade. Every component and '
+            'every widget on this page goes through it, so there is '
+            'nothing to do per screen. A `Skeleton` stops shimmering '
+            'altogether.',
           ),
         ],
       ),

@@ -7,7 +7,7 @@ final timeFieldDoc = ComponentDoc(
   slug: 'time_field',
   title: 'Time Field',
   description:
-      'A time typed into small number fields: hours, minutes and, '
+      'A time typed into small number fields for hours, minutes and, '
       'optionally, seconds, with a day period on the 12-hour clock. It is '
       'the inline, keyboard-first way to enter a time; `TimePicker` is '
       'the button that opens one in a popover, or wheels on a phone. '
@@ -26,7 +26,7 @@ final timeFieldDoc = ComponentDoc(
       id: 'time_field_period',
       title: '12-hour, with a day period',
       description:
-          'The time reported is always on the 24-hour clock: 4:45 PM is '
+          'The time reported is always on the 24-hour clock, so 4:45 PM is '
           '`TimeOfDay(hour: 16, minute: 45)`.',
       builder: (_) => const TimeFieldPeriodExample(),
     ),

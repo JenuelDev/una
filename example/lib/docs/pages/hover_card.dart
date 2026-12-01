@@ -27,8 +27,8 @@ final hoverCardDoc = ComponentDoc(
       title: 'With an arrow',
       description:
           'An arrow says which of several triggers the card belongs to. '
-          'The card can hold controls: the pointer can travel into it, and '
-          'Tab reaches them after the trigger.',
+          'The card can hold controls. The pointer can travel into it, '
+          'and Tab reaches them after the trigger.',
       builder: (_) => const HoverCardArrowExample(),
       minPreviewHeight: 260,
     ),

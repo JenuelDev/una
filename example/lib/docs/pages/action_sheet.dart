@@ -8,8 +8,9 @@ final actionSheetDoc = ComponentDoc(
   title: 'Action Sheet',
   description:
       'A short list of choices about the thing just touched. '
-      '`showActionSheet` presents it as the form factor expects: a sheet '
-      'from the bottom on a phone, a menu or a small dialog on a desktop.',
+      '`showActionSheet` presents it as the form factor expects, which '
+      'is a sheet from the bottom on a phone and a menu or a small dialog '
+      'on a desktop.',
   examples: [
     ComponentExample(
       id: 'action_sheet_basic',

@@ -1,6 +1,6 @@
 # Segmented Control
 
-Picks one of a few values that are all in view: a filled strip with a raised thumb on the chosen segment. It is controlled with `value` and `onChanged`, and announced as a group of radio buttons. To show one of several views, use `Tabs` or a `TabBar`, which look the same and mean something else; where none or several can be on, use a `ToggleGroup`.
+Picks one of a few values that are all in view, drawn as a filled strip with a raised thumb on the chosen segment. It is controlled with `value` and `onChanged`, and announced as a group of radio buttons. To show one of several views, use `Tabs` or a `TabBar`, which look the same and mean something else; where none or several can be on, use a `ToggleGroup`.
 
 ## Default
 

@@ -29,9 +29,9 @@ final pageContainerDoc = ComponentDoc(
       id: 'form_factor_builder',
       title: 'FormFactorBuilder',
       description:
-          'Use it where the layout is rearranged, not merely resized: '
-          'sizes already follow the form factor through the theme. For a '
-          'one-off branch read `Theme.of(context).formFactor`.',
+          'Use it where the layout is rearranged, not merely resized, '
+          'because sizes already follow the form factor through the theme. '
+          'For a one-off branch read `Theme.of(context).formFactor`.',
       minPreviewHeight: 380,
       padding: const EdgeInsets.all(16),
       builder: (_) => const FormFactorBuilderExample(),

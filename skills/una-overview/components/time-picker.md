@@ -1,10 +1,10 @@
 # Time Picker
 
-A field that shows a time and opens a way to change it: a `TimeField` in a popover on a desktop, wheels in a bottom sheet on a phone. It is the counterpart of `DatePicker`. `presentation` forces either one, `TimeWheelPicker` is the wheels on their own, and `TimePickerFormField` puts the picker in a form.
+A field that shows a time and opens a way to change it, which is a `TimeField` in a popover on a desktop and wheels in a bottom sheet on a phone. It is the counterpart of `DatePicker`. `presentation` forces either one, `TimeWheelPicker` is the wheels on their own, and `TimePickerFormField` puts the picker in a form.
 
 ## Basic
 
-Controlled: `value` and `onChanged`. The clock, 12- or 24-hour, follows the platform and the locale unless `use24HourFormat` says otherwise.
+Controlled with `value` and `onChanged`. The clock, 12- or 24-hour, follows the platform and the locale unless `use24HourFormat` says otherwise.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -34,7 +34,7 @@ class _TimePickerBasicExampleState extends State<TimePickerBasicExample> {
 
 ## Wheels in a sheet
 
-`PickerPresentation.sheet` shows on any screen what a phone gets. The wheels turn a draft: Done reports it, Cancel or a tap outside drops it. `minuteInterval`, `min` and `max` shape the wheels, and Clear empties the time unless `allowDeselection` is false.
+`PickerPresentation.sheet` shows on any screen what a phone gets. The wheels turn a draft, which Done reports and Cancel or a tap outside drops. `minuteInterval`, `min` and `max` shape the wheels, and Clear empties the time unless `allowDeselection` is false.
 
 ```dart
 import 'package:flutter/widgets.dart';

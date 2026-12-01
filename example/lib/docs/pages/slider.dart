@@ -40,8 +40,8 @@ final sliderDoc = ComponentDoc(
       id: 'slider_value_indicator',
       title: 'Value indicator',
       description:
-          '`valueIndicator` shows the value in a bubble above the thumb: '
-          '`whileDragging` (also on hover and keyboard focus) or '
+          '`valueIndicator` shows the value in a bubble above the thumb, '
+          'either `whileDragging` (also on hover and keyboard focus) or '
           '`always`. `valueLabel` formats it, for the bubble and for '
           'assistive technology. On a touch screen a stepped slider '
           'ticks at each stop.',

@@ -1,6 +1,6 @@
 # Tag Field
 
-A field that holds a list of tags: what is typed becomes a tag on Enter or a separator, and each tag can be removed again. It is controlled: `values` and `onChanged`.
+A field that holds a list of tags. What is typed becomes a tag on Enter or a separator, and each tag can be removed again. It is controlled with `values` and `onChanged`.
 
 ## Default
 

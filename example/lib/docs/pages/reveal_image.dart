@@ -6,7 +6,7 @@ final revealImageDoc = ComponentDoc(
   title: 'Reveal Image',
   description:
       'A `RevealImage` shows a placeholder while its picture loads and then '
-      'reveals it. By default it develops as Material describes: it fades '
+      'reveals it. By default it develops as Material describes. It fades '
       'in quickly, starts over-exposed and without colour, and settles into '
       'its exposure and then its full colour. `reveal: ImageReveal.fade` '
       'makes it a plain fade. `RevealImage.network` and `.asset` take a URL '

@@ -22,7 +22,7 @@ final otpFieldDoc = ComponentDoc(
       id: 'otp_field_controlled',
       title: 'Controlled',
       description:
-          'With `value` the parent owns the code: it can clear it, and an '
+          'With `value` the parent owns the code, so it can clear it, and an '
           'edit it does not hand back is undone. `onCompleted` fires when '
           'the last empty slot is filled.',
       builder: (_) => const OtpFieldControlledExample(),

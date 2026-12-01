@@ -9,8 +9,8 @@ final dateFieldDoc = ComponentDoc(
   description:
       'A date typed into three small fields (day, month and year, in the '
       'order the locale writes them) with a button beside them that opens '
-      'a calendar: the keyboard-first way to enter a date someone knows by '
-      'heart. It is the sibling of `TimeField` and shares its theme, '
+      'a calendar. This is the keyboard-first way to enter a date someone '
+      'knows by heart. It is the sibling of `TimeField` and shares its theme, '
       '`TimeFieldTheme`. `DatePicker` is the button that shows a calendar '
       'or wheels; `DateFormField` puts a `DateField` in a form.',
   examples: [

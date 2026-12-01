@@ -9,10 +9,10 @@ final calendarDoc = ComponentDoc(
   title: 'Calendar',
   description:
       'A month calendar that selects a day, several days or a range. Its '
-      'parameters say what it does: bounds, how many months show, where '
-      'the week starts, how the caption is laid out. How it looks is the '
-      "theme's `CalendarTheme`, which `calendarTheme` overrides for one "
-      'calendar. Cells grow with the text scale and a month that does '
+      'parameters say what it does, namely bounds, how many months show, '
+      'where the week starts and how the caption is laid out. How it looks '
+      "is the theme's `CalendarTheme`, which `calendarTheme` overrides for "
+      'one calendar. Cells grow with the text scale and a month that does '
       'not fit its room is shown whole, smaller. `DatePicker` puts a '
       'calendar behind a button.',
   examples: [

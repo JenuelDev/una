@@ -4,7 +4,7 @@ Line, bar and donut charts and sparklines in the theme's chart colours, with rou
 
 ## Line chart
 
-`LineChart` draws a `ChartSeries` per line over `labels`. Each series takes the next of the scheme's `chart1`…`chart5` unless it names a `color`; the built-in schemes chart in shades of green, and `ThemeData(chartPalette:)` picks another palette. `area` fills under the line, fading to the baseline, and `ChartLegend` takes the same list. The chart needs a bounded width and is 240 high unless its parent sets a height. Hover, touch or Tab into it: the tooltip follows the pointer, and the arrow keys step from point to point.
+`LineChart` draws a `ChartSeries` per line over `labels`. Each series takes the next of the scheme's `chart1`…`chart5` unless it names a `color`; the built-in schemes chart in shades of green, and `ThemeData(chartPalette:)` picks another palette. `area` fills under the line, fading to the baseline, and `ChartLegend` takes the same list. The chart needs a bounded width and is 240 high unless its parent sets a height. Hover, touch or Tab into it. The tooltip follows the pointer, and the arrow keys step from point to point.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -205,7 +205,7 @@ class _ChartsBarExampleState extends State<ChartsBarExample> {
 
 ## Stacked and horizontal bars
 
-`stacked: true` piles the series into one bar and rounds only the end of the stack. `direction: Axis.horizontal` lays the bars on their sides, with the categories down the side: for long names or a ranking.
+`stacked: true` piles the series into one bar and rounds only the end of the stack. `direction: Axis.horizontal` lays the bars on their sides, with the categories down the side, which suits long names or a ranking.
 
 ```dart
 import 'package:flutter/widgets.dart';

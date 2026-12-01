@@ -146,7 +146,7 @@ const appShots = [
     name: 'dating',
     title: 'Una Dating',
     desktop: 'dating-desktop-discover',
-    phone: 'dating-phone-chat',
+    phone: 'dating-phone-discover',
     base: Color(0xFFFBEDF3),
     glows: [
       (Color(0xFFFFA9CC), Alignment.topLeft, .6),
@@ -265,6 +265,14 @@ class FormFactorsScene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final window = captures['banking-desktop-analytics']!;
+    final phone = captures['banking-phone-analytics']!;
+    // The phone is as tall as the window, band included, and both stand
+    // on the same line.
+    const windowWidth = 1050.0;
+    final height = CaptureWindow.heightFor(window, windowWidth);
+    final phoneWidth = height / CapturePhone.sizeFor(phone, 1).height;
+    final top = (formFactorsSize.height - height) / 2;
     return Aurora(
       base: const Color(0xFF131016),
       glows: const [
@@ -276,21 +284,18 @@ class FormFactorsScene extends StatelessWidget {
         children: [
           Positioned(
             left: 76,
-            top: 92,
+            top: top,
             child: CaptureWindow(
-              image: captures['banking-desktop-analytics']!,
-              width: 1050,
+              image: window,
+              width: windowWidth,
               dark: true,
               title: 'Una Banking',
             ),
           ),
           Positioned(
             right: 84,
-            top: 76,
-            child: CapturePhone(
-              image: captures['banking-phone-analytics']!,
-              width: 310,
-            ),
+            top: top,
+            child: CapturePhone(image: phone, width: phoneWidth),
           ),
         ],
       ),

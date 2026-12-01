@@ -4,7 +4,7 @@ A square button holding a single icon. It is a `Button` in the square sizes, wit
 
 ## Variants
 
-The button variants except the link. Over a photograph, `IconButton.glass` puts the icon on a disc of glass: Liquid Glass on iOS and macOS, frosted elsewhere (see Button, Over a picture).
+The button variants except the link. Over a photograph, `IconButton.glass` puts the icon on a disc of glass, which is Liquid Glass on iOS and macOS and frosted elsewhere (see Button, Over a picture).
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -92,7 +92,7 @@ class IconButtonTooltipExample extends StatelessWidget {
 
 ## Sizes and style
 
-`size` takes the three button sizes and reads them as the theme's square ones, which size the glyph on their own. Anything else is the `style`, the same `ButtonTheme` a `Button` takes: its width, height, padding and icon size replace the size's.
+`size` takes the three button sizes and reads them as the theme's square ones, which size the glyph on their own. Anything else is the `style`, the same `ButtonTheme` a `Button` takes, whose width, height, padding and icon size replace the size's.
 
 ```dart
 import 'package:flutter/widgets.dart';

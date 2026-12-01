@@ -4,7 +4,7 @@ A panel attached to an edge of the page. `showSheet` presents one over a barrier
 
 ## Sides
 
-On a phone a sheet from the bottom spans the screen, has a drag handle and is pulled down to close. On a desktop it is centred and no wider than a readable column; a sheet from a side is the usual choice there. A tap outside, a drag and Escape dismiss it, so it has no close button: `showCloseButton` is for a sheet shown with `dismissible: false`.
+On a phone a sheet from the bottom spans the screen, has a drag handle and is pulled down to close. On a desktop it is centred and no wider than a readable column; a sheet from a side is the usual choice there. A tap outside, a drag and Escape dismiss it, so it has no close button. `showCloseButton` is for a sheet shown with `dismissible: false`.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -149,7 +149,7 @@ class _TripSheetState extends State<_TripSheet> {
 
 ## A list that drives the sheet
 
-With a `builder` the sheet hands its scroll controller to your list, and one drag does both: the sheet grows before the list scrolls, and comes down from the top of the list.
+With a `builder` the sheet hands its scroll controller to your list, and one drag does both. The sheet grows before the list scrolls, and comes down from the top of the list.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -207,7 +207,7 @@ class SheetListExample extends StatelessWidget {
 
 ## Inline
 
-No route, no barrier. Use it for something that stays with the page: a player, the results under a map, the bottom sheet of a scaffold.
+No route, no barrier. Use it for something that stays with the page, such as a player, the results under a map or the bottom sheet of a scaffold.
 
 ```dart
 import 'package:flutter/widgets.dart';

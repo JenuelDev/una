@@ -16,9 +16,10 @@ final dataTableDoc = ComponentDoc(
       id: 'data_table_payments',
       title: 'Payments',
       description:
-          'A column with a `compare` sorts: tap its header to sort, again '
-          'to reverse, a third time to clear. `selectable: true` adds the '
-          'check boxes, and the controller\'s `pageSize` pages the rows.',
+          'A column with a `compare` sorts. Tap its header to sort, again '
+          'to reverse and a third time to clear. `selectable: true` adds '
+          'the check boxes, and the controller\'s `pageSize` pages the '
+          'rows.',
       minPreviewHeight: 420,
       builder: (_) => const DataTablePaymentsExample(),
     ),
@@ -27,11 +28,11 @@ final dataTableDoc = ComponentDoc(
       title: 'Rows from a server',
       description:
           '`DataTableController.remote` holds one page and asks a source '
-          'for each: `onPageRequested` gets the page, the sort and the '
+          'for each. `onPageRequested` gets the page, the sort and the '
           '`query`, and answers with a `DataTablePage` of rows and, '
           'optionally, the `rowCount`. Skeleton rows stand in while a page '
           'loads, and an answer overtaken by a newer request is dropped. '
-          'The table sorts and filters nothing itself: a column is '
+          'The table sorts and filters nothing itself. A column is '
           'sortable with `sortable: true`, and the source does the rest.',
       minPreviewHeight: 520,
       builder: (_) => const DataTableRemoteExample(),

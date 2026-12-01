@@ -8,9 +8,9 @@ final numberFieldDoc = ComponentDoc(
   slug: 'number_field',
   title: 'Number Field',
   description:
-      'A field for a number, typed or stepped. It is controlled: `value` '
-      'and `onChanged`. What is typed is clamped to `min` and `max` and '
-      'written out again when the field loses the focus.',
+      'A field for a number, typed or stepped. It is controlled with '
+      '`value` and `onChanged`. What is typed is clamped to `min` and '
+      '`max` and written out again when the field loses the focus.',
   examples: [
     ComponentExample(
       id: 'number_field_basic',

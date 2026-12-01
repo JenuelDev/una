@@ -40,7 +40,7 @@ class OtpFieldBasicExample extends StatelessWidget {
 
 ## Controlled
 
-With `value` the parent owns the code: it can clear it, and an edit it does not hand back is undone. `onCompleted` fires when the last empty slot is filled.
+With `value` the parent owns the code, so it can clear it, and an edit it does not hand back is undone. `onCompleted` fires when the last empty slot is filled.
 
 ```dart
 import 'package:flutter/widgets.dart';

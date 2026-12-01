@@ -4,7 +4,7 @@ A placeholder to show while content is loading, in the shape of the content it s
 
 ## Default
 
-A block of any size: `width` and `height`, or the size its parent gives it; `Skeleton.circle` for a round one. In the default style a soft band of light sweeps across it; the other styles pulse. Every skeleton moves to one clock, and the band is laid across the whole screen, so neighbours shimmer as one surface. Under reduced motion it holds still.
+A block of any size, with `width` and `height` or the size its parent gives it; `Skeleton.circle` for a round one. In the default style a soft band of light sweeps across it; the other styles pulse. Every skeleton moves to one clock, and the band is laid across the whole screen, so neighbours shimmer as one surface. Under reduced motion it holds still.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -37,7 +37,7 @@ class SkeletonCardExample extends StatelessWidget {
 
 ## Text
 
-`SkeletonText` is `lines` bars in a text `style`: each as tall as the text's capitals and spaced at its line height, so the block is as tall as the text that replaces it. The lines vary a little and the last is shorter (`lastLineWidthFactor`).
+`SkeletonText` is `lines` bars in a text `style`, each as tall as the text's capitals and spaced at its line height, so the block is as tall as the text that replaces it. The lines vary a little and the last is shorter (`lastLineWidthFactor`).
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -68,7 +68,7 @@ class SkeletonTextExample extends StatelessWidget {
 
 ## List tiles
 
-`SkeletonListTile` has a list tile's padding, gap and text styles: an avatar by default as `leading` (null for none), a title, `subtitleLines` of subtitle and an optional `trailing` placeholder.
+`SkeletonListTile` has a list tile's padding, gap and text styles. It shows an avatar by default as `leading` (null for none), a title, `subtitleLines` of subtitle and an optional `trailing` placeholder.
 
 ```dart
 import 'package:flutter/widgets.dart';

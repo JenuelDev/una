@@ -9,12 +9,12 @@ final tabBarDoc = ComponentDoc(
   slug: 'tab_bar',
   title: 'Tab Bar',
   description:
-      'The list of tabs, in two looks: text tabs with a line under the '
-      'selected one, and a filled strip with a raised pill. `TabBar` '
-      'reports which tab was chosen through `value` and `onChanged`; a '
-      '`TabBarView` shows the matching page, and `Tabs` is the two put '
-      'together. To pick a value rather than show a view, use a '
-      '`SegmentedControl`.',
+      'The list of tabs, in two looks. One is text tabs with a line under '
+      'the selected one, the other a filled strip with a raised pill. '
+      '`TabBar` reports which tab was chosen through `value` and '
+      '`onChanged`; a `TabBarView` shows the matching page, and `Tabs` is '
+      'the two put together. To pick a value rather than show a view, use '
+      'a `SegmentedControl`.',
   examples: [
     ComponentExample(
       id: 'tab_bar_expanded',
@@ -23,7 +23,7 @@ final tabBarDoc = ComponentDoc(
           'The default look, for the sections of a page. The tabs share '
           'the width equally, and each `Tab` has the `value` the bar '
           'reports when it is chosen. The bar is one stop for the Tab '
-          'key: the arrow keys, Home and End move the selection.',
+          'key, and the arrow keys, Home and End move the selection.',
       builder: (_) => const TabBarExpandedExample(),
     ),
     ComponentExample(

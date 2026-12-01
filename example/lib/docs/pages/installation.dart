@@ -10,12 +10,12 @@ final installationDoc = ComponentDoc(
         title: 'Install the package',
         children: [
           DocParagraph(
-            'Add `una` to your project from the command line:',
+            'Add `una` to your project from the command line.',
           ),
           CodeBlock(code: 'flutter pub add una'),
           DocParagraph(
-            'Everything ships through one import: components, theme, '
-            'Phosphor icons, and motion.',
+            'Everything ships through one import, which brings the '
+            'components, theme, Phosphor icons, and motion.',
           ),
           CodeBlock(code: "import 'package:una/una.dart';"),
         ],
@@ -82,7 +82,7 @@ UnaApp(
         children: [
           DocParagraph(
             'Components are plain widgets. Icons come from the bundled '
-            'Phosphor set:',
+            'Phosphor set.',
           ),
           CodeBlock(
             code: '''
@@ -95,7 +95,7 @@ Button(
           ),
           DocParagraph(
             'A screen is usually a `Scaffold` with an `AppBar`, and its '
-            'content a `PageContainer`, which supplies the page margins:',
+            'content a `PageContainer`, which supplies the page margins.',
           ),
           CodeBlock(
             code: '''

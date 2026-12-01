@@ -6,8 +6,8 @@ final pageIndicatorDoc = ComponentDoc(
   slug: 'page_indicator',
   title: 'Page Indicator',
   description:
-      'A row of dots, one per page, with a pill on the current one: where '
-      'you are in a carousel, an onboarding flow, a gallery.',
+      'A row of dots, one per page, with a pill on the current one. It '
+      'shows where you are in a carousel, an onboarding flow or a gallery.',
   examples: [
     ComponentExample(
       id: 'page_indicator_basic',

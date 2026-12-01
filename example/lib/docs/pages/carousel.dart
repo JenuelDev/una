@@ -7,8 +7,8 @@ final carouselDoc = ComponentDoc(
   slug: 'carousel',
   title: 'Carousel',
   description:
-      'Pages to swipe through, one or a few at a time: a post\'s '
-      'photographs, a row of cards, an onboarding flow.',
+      'Pages to swipe through, one or a few at a time, such as a post\'s '
+      'photographs, a row of cards or an onboarding flow.',
   examples: [
     ComponentExample(
       id: 'carousel_photos',

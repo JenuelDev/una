@@ -38,8 +38,8 @@ final buttonGroupDoc = ComponentDoc(
       title: 'With a label',
       description:
           '`ButtonGroupText` is a label with the outline of a button on a '
-          'muted fill: a unit, a prefix, a value between a minus and a '
-          'plus. Every child is as tall as the tallest.',
+          'muted fill, for a unit, a prefix or a value between a minus and '
+          'a plus. Every child is as tall as the tallest.',
       builder: (_) => const ButtonGroupTextExample(),
     ),
     ComponentExample(

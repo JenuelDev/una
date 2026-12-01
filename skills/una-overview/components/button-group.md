@@ -78,7 +78,7 @@ class ButtonGroupSplitExample extends StatelessWidget {
 
 ## With a label
 
-`ButtonGroupText` is a label with the outline of a button on a muted fill: a unit, a prefix, a value between a minus and a plus. Every child is as tall as the tallest.
+`ButtonGroupText` is a label with the outline of a button on a muted fill, for a unit, a prefix or a value between a minus and a plus. Every child is as tall as the tallest.
 
 ```dart
 import 'package:flutter/widgets.dart';

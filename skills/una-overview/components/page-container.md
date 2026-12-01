@@ -60,7 +60,7 @@ class PageContainerBasicExample extends StatelessWidget {
 
 ## FormFactorBuilder
 
-Use it where the layout is rearranged, not merely resized: sizes already follow the form factor through the theme. For a one-off branch read `Theme.of(context).formFactor`.
+Use it where the layout is rearranged, not merely resized, because sizes already follow the form factor through the theme. For a one-off branch read `Theme.of(context).formFactor`.
 
 ```dart
 import 'package:flutter/widgets.dart';

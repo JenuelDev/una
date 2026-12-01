@@ -1,6 +1,6 @@
 # Page Indicator
 
-A row of dots, one per page, with a pill on the current one: where you are in a carousel, an onboarding flow, a gallery.
+A row of dots, one per page, with a pill on the current one. It shows where you are in a carousel, an onboarding flow or a gallery.
 
 ## Steps of a flow
 

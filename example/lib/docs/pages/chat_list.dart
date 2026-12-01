@@ -6,9 +6,9 @@ final chatListDoc = ComponentDoc(
   slug: 'chat_list',
   title: 'Chat List',
   description:
-      'A conversation: a lazily built list of messages, anchored to the '
+      'A conversation as a lazily built list of messages, anchored to the '
       'newest. `ChatList` is generic over your message type and '
-      'controlled by its parent: give it the messages, oldest first, an '
+      'controlled by its parent. Give it the messages, oldest first, an '
       '`idOf` and an `itemBuilder`. It animates what is added, removed or '
       'resized, keeps the end in view while the reader is there, and holds '
       'the view still once they have scrolled away.',

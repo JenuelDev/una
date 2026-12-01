@@ -7,7 +7,8 @@ final avatarGroupDoc = ComponentDoc(
   title: 'Avatar Group',
   description:
       'A row of overlapping avatars, each ringed in the colour of the '
-      'surface behind it: the people who reacted, the mutual connections.',
+      'surface behind it, for the people who reacted or the mutual '
+      'connections.',
   examples: [
     ComponentExample(
       id: 'avatar_group_basic',

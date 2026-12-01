@@ -14,10 +14,10 @@ final dialogDoc = ComponentDoc(
       id: 'dialog_form',
       title: 'With a form',
       description:
-          'A dialog has no close button of its own: its actions close it, '
-          'as do Escape and a tap outside. `showCloseButton: true` is for a '
-          'dialog shown with `barrierDismissible: false` that has no action '
-          'to leave by.',
+          'A dialog has no close button of its own. Its actions close it, '
+          'as do Escape and a tap outside. `showCloseButton: true` '
+          'is for a dialog shown with `barrierDismissible: false` that has no '
+          'action to leave by.',
       builder: (_) => const DialogFormExample(),
     ),
     ComponentExample(

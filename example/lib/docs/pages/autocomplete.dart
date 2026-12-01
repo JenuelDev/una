@@ -9,8 +9,9 @@ final autocompleteDoc = ComponentDoc(
   description:
       'A text field that suggests completions under itself as the user '
       'types. The text stays free; where the value has to be one of a '
-      'list, use `Select.withSearch`. The focus never leaves the field: '
-      'arrow keys move a highlight, Enter takes it, Escape closes the list.',
+      'list, use `Select.withSearch`. The focus never leaves the field. '
+      'Arrow keys move a highlight, Enter takes it and Escape closes the '
+      'list.',
   examples: [
     ComponentExample(
       id: 'autocomplete_basic',

@@ -1,6 +1,6 @@
 # Button
 
-A label that does something when pressed. Seven variants share one small API: pick the one matching the action's weight, and say anything else about its look with one `style` object. A button that holds only an icon is an `IconButton`.
+A label that does something when pressed. Seven variants share one small API. Pick the one matching the action's weight, and say anything else about its look with one `style` object. A button that holds only an icon is an `IconButton`.
 
 ## Variants
 
@@ -52,7 +52,7 @@ class ButtonVariantsExample extends StatelessWidget {
 
 ## Over a picture
 
-`Button.glass` and `IconButton.glass` put a button on a round piece of the theme's glass, for a photograph, a map or a video that any fill would hide. It is Liquid Glass wherever the app draws Liquid Glass (iOS and macOS unless the theme says otherwise) and Una kit's frosted glass elsewhere. Disabled, it dims what is on the glass, not the glass. Each is a backdrop filter: use a few over a picture, not one on every row of a list.
+`Button.glass` and `IconButton.glass` put a button on a round piece of the theme's glass, for a photograph, a map or a video that any fill would hide. It is Liquid Glass wherever the app draws Liquid Glass (iOS and macOS unless the theme says otherwise) and Una kit's frosted glass elsewhere. Disabled, it dims what is on the glass, not the glass. Each is a backdrop filter, so use a few over a picture, not one on every row of a list.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -285,7 +285,7 @@ class _ButtonLoadingExampleState extends State<ButtonLoadingExample> {
 
 ## Restyling one button
 
-A button's look is its variant's `ButtonTheme` in the theme. `style` takes the same object for one button, merged over the variant's, so it says only what is different: colours for each state, padding, width and height, the decoration, the text style, the icon size. `theme.buttonDecoration(radius:)` reshapes a button and its focus ring together.
+A button's look is its variant's `ButtonTheme` in the theme. `style` takes the same object for one button, merged over the variant's, so it says only what is different, be that colours for each state, padding, width and height, the decoration, the text style or the icon size. `theme.buttonDecoration(radius:)` reshapes a button and its focus ring together.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -343,7 +343,7 @@ class ButtonStyleExample extends StatelessWidget {
 
 ## Other gestures
 
-A button answers a press, a long press and the keyboard. For a double tap, a secondary tap or anything rarer, put a `UnaGestureDetector` around it: the button keeps its press.
+A button answers a press, a long press and the keyboard. For a double tap, a secondary tap or anything rarer, put a `UnaGestureDetector` around it, and the button keeps its press.
 
 ```dart
 import 'package:flutter/widgets.dart';

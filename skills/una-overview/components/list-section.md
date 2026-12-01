@@ -1,10 +1,10 @@
 # List Section
 
-A group of rows under one heading: the grouped list of a settings page, the sections of a form, a menu of destinations.
+A group of rows under one heading, such as the grouped list of a settings page, the sections of a form or a menu of destinations.
 
 ## Settings
 
-Rows on a card with a header above and a footer below. A hairline separates two rows and starts where the text does. The rows are `ListTile`, `SwitchListTile` and `RadioListTile`: the whole row is the target, and on a phone it is at least a touch target tall.
+Rows on a card with a header above and a footer below. A hairline separates two rows and starts where the text does. The rows are `ListTile`, `SwitchListTile` and `RadioListTile`. The whole row is the target, and on a phone it is at least a touch target tall.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -191,7 +191,7 @@ class _ListSectionFormExampleState extends State<ListSectionFormExample> {
 
 ## Plain
 
-`ListSectionVariant.plain` drops the card: rows run from edge to edge with only hairlines between them.
+`ListSectionVariant.plain` drops the card, and rows run from edge to edge with only hairlines between them.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -234,7 +234,7 @@ class ListSectionPlainExample extends StatelessWidget {
 
 ## Long lists
 
-A `ListSection` builds all of its rows. `SliverListSection` is the same section as a sliver of a `CustomScrollView`, and `SliverListSection.builder` builds its rows as they scroll into view: the card is one decoration behind them, and no row is clipped or composited on its own.
+A `ListSection` builds all of its rows. `SliverListSection` is the same section as a sliver of a `CustomScrollView`, and `SliverListSection.builder` builds its rows as they scroll into view. The card is one decoration behind them, and no row is clipped or composited on its own.
 
 ```dart
 import 'package:flutter/widgets.dart';

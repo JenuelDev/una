@@ -4,7 +4,7 @@ Pull a list down past its top to refresh it. A small circle comes down with the 
 
 ## Pull to refresh
 
-Drag the list down with a finger or a trackpad. It follows both kinds of scroll physics: a list that stops at its top and one that bounces. A mouse wheel cannot pull, so the button in the header calls `show()` on the `RefreshIndicatorState`. A list that may be shorter than its viewport takes `AlwaysScrollableScrollPhysics`.
+Drag the list down with a finger or a trackpad. It follows both kinds of scroll physics, in a list that stops at its top and in one that bounces. A mouse wheel cannot pull, so the button in the header calls `show()` on the `RefreshIndicatorState`. A list that may be shorter than its viewport takes `AlwaysScrollableScrollPhysics`.
 
 ```dart
 import 'package:flutter/widgets.dart';

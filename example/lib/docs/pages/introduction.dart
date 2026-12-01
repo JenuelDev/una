@@ -4,7 +4,7 @@ final introductionDoc = ComponentDoc(
   slug: 'introduction',
   title: 'Introduction',
   description:
-      'A design system for Flutter: more than sixty components, four '
+      'A design system for Flutter with more than sixty components, four '
       'styles and one theme, laid out for desktop and phone alike.',
   body: (context) => const DocProse(
     children: [
@@ -13,9 +13,9 @@ final introductionDoc = ComponentDoc(
         'It began as a port of shadcn/ui and keeps its component set and '
         'three of its styles, measured from the reference CSS. On top of '
         'that it has its own default look, soft blue glass, and the pieces '
-        'an app needs beyond a web component kit: app and navigation bars, '
-        'a scaffold, list rows, chat bubbles, and a theme that knows '
-        'whether it is on a phone.',
+        'an app needs beyond a web component kit. Those are app and '
+        'navigation bars, a scaffold, list rows, chat bubbles, and a theme '
+        'that knows whether it is on a phone.',
       ),
       DocParagraph(
         'It builds on the Flutter widgets layer, with no Material '
@@ -29,25 +29,25 @@ final introductionDoc = ComponentDoc(
         children: [
           DocBullets(
             items: [
-              'Components: buttons, forms, menus, dialogs and sheets, '
+              'Components such as buttons, forms, menus, dialogs and sheets, '
                   'the command palette, data table, calendar and '
                   'sidebar, plus app structure (`Scaffold`, `AppBar`, '
                   '`NavigationBar`) and content pieces (`ListTile`, '
                   '`Chip`, `ChatBubble`, `Timeline`).',
               'Four styles (`fluid`, the default, and `crisp`, `pebble`, '
-                  '`sharp`) as complete presets: geometry, typography, '
+                  '`sharp`) as complete presets of geometry, typography, '
                   'shadows and translucency, switchable with one '
                   'setting.',
-              'Two form factors per style: the same widgets come out '
+              'Two form factors per style, so the same widgets come out '
                   'with 36-point buttons in a desktop window and '
                   '44-point ones on a phone.',
               'Seven colour schemes (Slate, the default, Ocean, Graphite, '
                   'Forest, Iris, Ember and Rose), each in light and dark '
                   'and every colour changeable; chart palettes in shades '
-                  'of any colour; and three menu finishes: inverted, '
-                  'translucent and bold accent.',
+                  'of any colour; and three menu finishes (inverted, '
+                  'translucent and bold accent).',
               'The Phosphor icon set in six weights, bundled, and one '
-                  'motion vocabulary: springs, entrances and moving '
+                  'motion vocabulary of springs, entrances and moving '
                   'indicators.',
             ],
           ),
@@ -64,7 +64,7 @@ final introductionDoc = ComponentDoc(
           DocParagraph(
             'This app is built with Una kit. Open the theme editor with the '
             'paintbrush button in the top bar and change the style, palette '
-            'or radius: every page restyles.',
+            'or radius, and every page restyles.',
           ),
           DocParagraph(
             'These docs are at `https://unakit.dev/` and the '
@@ -78,18 +78,18 @@ final introductionDoc = ComponentDoc(
           DocParagraph(
             'Five whole apps show Una kit in use. Each runs at '
             '`https://<name>.unakit.dev/`, with its source at '
-            '`https://github.com/serverpod/una_<name>`:',
+            '`https://github.com/serverpod/una_<name>`.',
           ),
           DocBullets(
             items: [
-              'Una Social (`social`): a feed, stories, groups and a '
+              'Una Social (`social`) has a feed, stories, groups and a '
                   'messenger.',
-              'Una Cowork (`cowork`): team boards with cards you drag.',
-              'Una Banking (`banking`): accounts, cards, payments and '
+              'Una Cowork (`cowork`) has team boards with cards you drag.',
+              'Una Banking (`banking`) has accounts, cards, payments and '
                   'savings.',
-              'Una Dating (`dating`): profiles to swipe, matches and '
+              'Una Dating (`dating`) has profiles to swipe, matches and '
                   'chat.',
-              'Una Scaffolding (`scaffolding`): every way to frame a '
+              'Una Scaffolding (`scaffolding`) shows every way to frame a '
                   'screen, with live toggles.',
             ],
           ),

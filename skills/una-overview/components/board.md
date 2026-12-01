@@ -4,7 +4,7 @@ Columns of cards that are dragged to reorder them and to move them between colum
 
 ## Default
 
-The board does not own the cards: it reports a `BoardMove` through `onMove` and the parent updates its lists, here with `move.apply`. A `Card` inside a board takes the tighter padding and radius of the board. Give the board a height; the columns fill it.
+The board does not own the cards. It reports a `BoardMove` through `onMove` and the parent updates its lists, here with `move.apply`. A `Card` inside a board takes the tighter padding and radius of the board. Give the board a height; the columns fill it.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -57,7 +57,7 @@ class _BoardBasicExampleState extends State<BoardBasicExample> {
 
 ## A limit, custom cards and a grip
 
-`BoardColumn.limit` caps a column: a card dragged over a full one is refused and springs back. `canAccept` on a column and `canMove` on the board refuse by any rule. With `dragTrigger: BoardDragTrigger.handle` only a `BoardDragHandle` drags, at once for a finger too. `footer` pins a row under the cards and `itemId` tells cards apart when `==` will not do.
+`BoardColumn.limit` caps a column, so a card dragged over a full one is refused and springs back. `canAccept` on a column and `canMove` on the board refuse by any rule. With `dragTrigger: BoardDragTrigger.handle` only a `BoardDragHandle` drags, at once for a finger too. `footer` pins a row under the cards and `itemId` tells cards apart when `==` will not do.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -174,7 +174,7 @@ class _BoardLimitExampleState extends State<BoardLimitExample> {
 
 ## Many cards
 
-Columns build their cards lazily and scroll on their own. A card held near an edge scrolls the column, or the board, under it. Inside a page that scrolls, pass `shrinkWrap: true` instead: the columns are then as tall as their cards and the page scrolls.
+Columns build their cards lazily and scroll on their own. A card held near an edge scrolls the column, or the board, under it. Inside a page that scrolls, pass `shrinkWrap: true` instead. The columns are then as tall as their cards and the page scrolls.
 
 ```dart
 import 'package:flutter/widgets.dart';

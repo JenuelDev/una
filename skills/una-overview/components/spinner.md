@@ -1,10 +1,10 @@
 # Spinner
 
-A small animated loading indicator for a button or a line of text. Two looks: the ring and una.
+A small animated loading indicator for a button or a line of text. It has two looks, the ring and una.
 
 ## Sizes
 
-The default spinner is the indeterminate progress ring, small: an arc that turns while it grows and shrinks. `size` is its diameter (16 by default) and the stroke follows it. It takes the ambient icon colour.
+The default spinner is the indeterminate progress ring made small, an arc that turns while it grows and shrinks. `size` is its diameter (16 by default) and the stroke follows it. It takes the ambient icon colour.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -31,7 +31,7 @@ class SpinnerBasicExample extends StatelessWidget {
 
 ## Variants
 
-`variant:` picks a look, or use `Spinner.una()`: a ring of dots with a wave running round it, each dot growing and brightening as it passes, then settling. Both read at 16 points and hold up at any size. Under reduced motion a spinner holds still and breathes.
+`variant:` picks a look, or use `Spinner.una()`, which is a ring of dots with a wave running round it, each dot growing and brightening as it passes, then settling. Both read at 16 points and hold up at any size. Under reduced motion a spinner holds still and breathes.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -75,7 +75,7 @@ class SpinnerVariantsExample extends StatelessWidget {
 
 ## In buttons and text
 
-A spinner spins in the colour of what it sits in: a button's content colour, the icon colour around a line of muted text. A button's own `loading` puts one over its label.
+A spinner spins in the colour of what it sits in, which is a button's content colour or the icon colour around a line of muted text. A button's own `loading` puts one over its label.
 
 ```dart
 import 'package:flutter/widgets.dart';

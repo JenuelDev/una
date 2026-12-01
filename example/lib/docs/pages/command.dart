@@ -6,8 +6,8 @@ final commandDoc = ComponentDoc(
   slug: 'command',
   title: 'Command',
   description:
-      'A command palette: a search field over grouped `CommandItem`s, '
-      'filtered as you type and walked with the keyboard.',
+      'A command palette, which is a search field over grouped '
+      '`CommandItem`s, filtered as you type and walked with the keyboard.',
   examples: [
     ComponentExample(
       id: 'command_inline',

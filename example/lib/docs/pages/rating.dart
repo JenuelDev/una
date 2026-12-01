@@ -13,7 +13,7 @@ final ratingDoc = ComponentDoc(
     ComponentExample(
       id: 'rating_basic',
       title: 'Give a rating',
-      description: 'Controlled: `value` and `onChanged`.',
+      description: 'Controlled with `value` and `onChanged`.',
       builder: (_) => const RatingBasicExample(),
     ),
     ComponentExample(

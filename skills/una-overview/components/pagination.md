@@ -39,7 +39,7 @@ class _PaginationBasicExampleState extends State<PaginationBasicExample> {
 
 ## Simple
 
-Page numbers only: `showEdges: false` drops the previous and next buttons.
+`showEdges: false` drops the previous and next buttons and leaves the page numbers only.
 
 ```dart
 import 'package:flutter/widgets.dart';
