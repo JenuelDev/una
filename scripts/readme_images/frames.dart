@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
@@ -66,278 +67,255 @@ class _AuroraPainter extends CustomPainter {
   bool shouldRepaint(_AuroraPainter oldDelegate) => false;
 }
 
-/// A desktop window around [child]: rounded, with a title bar and a shadow.
-class DesktopWindow extends StatelessWidget {
-  /// Creates a window of [size] (the content area) under [theme].
-  const DesktopWindow({
-    required this.theme,
-    required this.size,
-    required this.child,
-    this.title,
-    super.key,
-  });
+/// A capture of a running app, scaled to fill its box.
+class Capture extends StatelessWidget {
+  /// Shows [image].
+  const Capture(this.image, {super.key});
 
-  /// The theme of the window and its content.
-  final ThemeData theme;
-
-  /// The size of the content area, below the title bar.
-  final Size size;
-
-  /// The window's title, in the middle of its title bar.
-  final String? title;
-
-  /// The content.
-  final Widget child;
-
-  static const _titleBarHeight = 36.0;
-  static const _radius = BorderRadius.all(Radius.circular(12));
+  /// The decoded capture.
+  final ui.Image image;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = theme.colorScheme;
-    final dark = theme.brightness == Brightness.dark;
+    return RawImage(
+      image: image,
+      fit: BoxFit.cover,
+      alignment: Alignment.topCenter,
+    );
+  }
+}
+
+const _ink = Color(0xFF0B1220);
+
+/// A desktop window around a capture: a title bar, rounded corners and a
+/// shadow. Its height follows the capture's shape.
+class CaptureWindow extends StatelessWidget {
+  /// Creates a window [width] wide around [image].
+  const CaptureWindow({
+    required this.image,
+    required this.width,
+    this.dark = false,
+    this.title,
+    this.chrome,
+    super.key,
+  });
+
+  /// The capture of the window's content.
+  final ui.Image image;
+
+  /// The window's width.
+  final double width;
+
+  /// Whether the title bar is dark, for a capture of a dark screen.
+  final bool dark;
+
+  /// The title in the middle of the title bar.
+  final String? title;
+
+  /// The title bar's colour; a light or dark grey when null.
+  final Color? chrome;
+
+  static const _bar = 34.0;
+  static const _radius = BorderRadius.all(Radius.circular(14));
+
+  /// The height of a window [width] wide around [image].
+  static double heightFor(ui.Image image, double width) =>
+      _bar + width * image.height / image.width;
+
+  @override
+  Widget build(BuildContext context) {
+    final bar =
+        chrome ?? (dark ? const Color(0xFF1B1C21) : const Color(0xFFF4F5F7));
+    final ink = dark ? const Color(0xFFFFFFFF) : _ink;
     Widget light(Color color) => Container(
-      width: 12,
-      height: 12,
-      margin: const EdgeInsetsDirectional.only(end: 8),
+      width: 11,
+      height: 11,
+      margin: const EdgeInsets.only(right: 7),
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
-    final titleBar = Container(
-      height: _titleBarHeight,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: Color.alphaBlend(
-          scheme.foreground.withValues(alpha: dark ? .04 : .025),
-          scheme.background,
-        ),
-        border: Border(bottom: BorderSide(color: scheme.border)),
+    return DecoratedBox(
+      decoration: ShadowDecoration.box(
+        borderRadius: _radius,
+        shadows: [
+          BoxShadow(
+            color: _ink.withValues(alpha: dark ? .45 : .22),
+            blurRadius: 80,
+            offset: const Offset(0, 36),
+          ),
+          BoxShadow(
+            color: _ink.withValues(alpha: .12),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: _radius,
+          border: Border.all(color: ink.withValues(alpha: dark ? .16 : .12)),
+        ),
+        child: ClipRRect(
+          borderRadius: _radius,
+          child: SizedBox(
+            width: width,
+            height: heightFor(image, width),
+            child: Column(
               children: [
-                light(const Color(0xFFFF5F57)),
-                light(const Color(0xFFFEBC2E)),
-                light(const Color(0xFF28C840)),
+                Container(
+                  height: _bar,
+                  padding: const EdgeInsets.symmetric(horizontal: 13),
+                  decoration: BoxDecoration(
+                    color: bar,
+                    border: Border(
+                      bottom: BorderSide(color: ink.withValues(alpha: .08)),
+                    ),
+                  ),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            light(const Color(0xFFFF5F57)),
+                            light(const Color(0xFFFEBC2E)),
+                            light(const Color(0xFF28C840)),
+                          ],
+                        ),
+                      ),
+                      if (title case final title?)
+                        Text(
+                          title,
+                          style: TextStyle(
+                            fontFamily: fontFamily,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w500,
+                            color: ink.withValues(alpha: .55),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Expanded(child: Capture(image)),
               ],
             ),
           ),
-          if (title case final title?)
-            Text(
-              title,
-              style: theme.textTheme.small.copyWith(
-                color: scheme.mutedForeground,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-        ],
-      ),
-    );
-    return DecoratedBox(
-      decoration: ShadowDecoration.box(
-        borderRadius: _radius,
-        shadows: [
-          BoxShadow(
-            color: const Color(0xFF0B1A1A).withValues(alpha: .18),
-            blurRadius: 60,
-            offset: const Offset(0, 24),
-          ),
-          BoxShadow(
-            color: const Color(0xFF0B1A1A).withValues(alpha: .10),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: _radius,
-        child: Panel(
-          theme: theme,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(width: size.width, child: titleBar),
-              Panel(theme: theme, size: size, child: child),
-            ],
-          ),
         ),
       ),
-    ).withForegroundBorder(
-      borderRadius: _radius,
-      color: dark
-          ? const Color(0x33FFFFFF)
-          : const Color(0xFF0B1A1A).withValues(alpha: .12),
     );
   }
 }
 
-/// A phone around [child]: a 390 × 844 screen in a dark bezel, with a
-/// status bar and the system's safe area.
-class PhoneFrame extends StatelessWidget {
-  /// Creates a phone under [theme].
-  const PhoneFrame({
-    required this.theme,
-    required this.child,
+/// A phone around a capture from the iOS Simulator: a titanium band, the
+/// screen's round corners and the island the capture leaves out.
+class CapturePhone extends StatelessWidget {
+  /// Creates a phone whose screen is [width] wide.
+  const CapturePhone({
+    required this.image,
+    required this.width,
+    this.shadow = true,
     super.key,
   });
 
-  /// The theme of the screen, resolved for a phone.
-  final ThemeData theme;
+  /// The capture of the screen.
+  final ui.Image image;
 
-  /// The screen's content.
-  final Widget child;
+  /// The screen's width; the band adds to it.
+  final double width;
 
-  /// The size of the screen.
-  static const screen = Size(390, 844);
+  /// Whether the phone casts a shadow.
+  final bool shadow;
 
-  static const _bezel = 12.0;
-  static const _screenRadius = 52.0;
+  /// The band's width beside a screen [width] wide.
+  static double bandFor(double width) => width * .03;
+
+  /// The size of a phone whose screen is [width] wide around [image].
+  static Size sizeFor(ui.Image image, double width) {
+    final band = bandFor(width);
+    return Size(
+      width + band * 2,
+      width * image.height / image.width + band * 2,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final scheme = theme.colorScheme;
-    final statusStyle = TextStyle(
-      fontFamily: fontFamily,
-      fontSize: 16,
-      fontWeight: FontWeight.w600,
-      color: scheme.foreground,
-    );
-    final statusBar = SizedBox(
-      height: 54,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(44, 18, 34, 0),
-        child: Row(
-          children: [
-            Text('9:41', style: statusStyle),
-            const Spacer(),
-            PhosphorIcon(
-              PhosphorIconsFill.cellSignalFull,
-              size: 17,
-              color: scheme.foreground,
+    final band = bandFor(width);
+    final screenRadius = width * .148;
+    final outer = BorderRadius.all(Radius.circular(screenRadius + band));
+    final size = sizeFor(image, width);
+    return Container(
+      width: size.width,
+      height: size.height,
+      padding: EdgeInsets.all(band),
+      decoration: ShadowDecoration.box(
+        borderRadius: outer,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF55585E),
+            Color(0xFF1A1B1F),
+            Color(0xFF2B2D32),
+            Color(0xFF0E0F12),
+          ],
+          stops: [0, .35, .7, 1],
+        ),
+        shadows: [
+          if (shadow) ...[
+            BoxShadow(
+              color: _ink.withValues(alpha: .38),
+              blurRadius: 70,
+              offset: const Offset(0, 34),
             ),
-            const SizedBox(width: 5),
-            PhosphorIcon(
-              PhosphorIconsBold.wifiHigh,
-              size: 17,
-              color: scheme.foreground,
-            ),
-            const SizedBox(width: 5),
-            PhosphorIcon(
-              PhosphorIconsFill.batteryFull,
-              size: 22,
-              color: scheme.foreground,
+            BoxShadow(
+              color: _ink.withValues(alpha: .18),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
           ],
-        ),
-      ),
-    );
-    final island = Container(
-      width: 122,
-      height: 36,
-      margin: const EdgeInsets.only(top: 11),
-      decoration: const BoxDecoration(
-        color: Color(0xFF000000),
-        borderRadius: BorderRadius.all(Radius.circular(18)),
-      ),
-    );
-    final homeIndicator = Container(
-      width: 136,
-      height: 5,
-      margin: const EdgeInsets.only(bottom: 8),
-      decoration: BoxDecoration(
-        color: scheme.foreground,
-        borderRadius: const BorderRadius.all(Radius.circular(3)),
-      ),
-    );
-
-    return Container(
-      padding: const EdgeInsets.all(_bezel),
-      decoration: ShadowDecoration.box(
-        color: const Color(0xFF111314),
-        borderRadius: const BorderRadius.all(
-          Radius.circular(_screenRadius + _bezel),
-        ),
-        border: Border.all(color: const Color(0xFF3A3F42), width: 1.5),
-        shadows: [
-          BoxShadow(
-            color: const Color(0xFF0B1A1A).withValues(alpha: .28),
-            blurRadius: 70,
-            offset: const Offset(0, 30),
-          ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(_screenRadius)),
-        child: Stack(
-          children: [
-            Panel(
-              theme: theme,
-              formFactor: FormFactor.mobile,
-              size: screen,
-              padding: const EdgeInsets.only(top: 54, bottom: 34),
-              child: child,
-            ),
-            Positioned(top: 0, left: 0, right: 0, child: statusBar),
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: Center(child: island),
-            ),
-            Positioned(
-              bottom: 0,
-              left: 0,
-              right: 0,
-              child: Center(child: homeIndicator),
-            ),
-          ],
+      foregroundDecoration: BoxDecoration(
+        borderRadius: outer,
+        border: Border.all(color: const Color(0x38FFFFFF), width: .8),
+      ),
+      child: DecoratedBox(
+        // The black lip between the band and the glass.
+        decoration: BoxDecoration(
+          color: const Color(0xFF000000),
+          borderRadius: BorderRadius.all(
+            Radius.circular(screenRadius + band * .45),
+          ),
         ),
-      ),
-    );
-  }
-}
-
-extension on Widget {
-  Widget withForegroundBorder({
-    required BorderRadius borderRadius,
-    required Color color,
-  }) {
-    return DecoratedBox(
-      position: DecorationPosition.foreground,
-      decoration: BoxDecoration(
-        borderRadius: borderRadius,
-        border: Border.all(color: color),
-      ),
-      child: this,
-    );
-  }
-}
-
-/// A small label over an image's panel, like a caption chip.
-class SceneLabel extends StatelessWidget {
-  /// Creates a label reading [text].
-  const SceneLabel(this.text, {this.dark = false, super.key});
-
-  /// The label.
-  final String text;
-
-  /// Whether it is set on a dark background.
-  final bool dark;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: TextStyle(
-        fontFamily: fontFamily,
-        fontSize: 15,
-        fontWeight: FontWeight.w600,
-        letterSpacing: -.1,
-        color: dark ? const Color(0xFFF2F5F5) : const Color(0xFF14201F),
+        child: Padding(
+          padding: EdgeInsets.all(band * .45),
+          child: ClipRRect(
+            borderRadius: BorderRadius.all(Radius.circular(screenRadius)),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Capture(image),
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: Container(
+                    width: width * .3,
+                    height: width * .088,
+                    margin: EdgeInsets.only(top: width * .03),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF000000),
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(width * .05),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -14,7 +14,7 @@ topics:
   - material-alternative
   - widgets
 screenshots:
-  - description: A dashboard on a desktop and a conversation on a phone, both built with una.
+  - description: Team boards in a desktop window, a social feed and a banking app on phones, all built with una.
     path: assets/screenshot.webp
 
 environment:

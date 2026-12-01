@@ -46,7 +46,7 @@ It also checks imports (below), that generated files are up to date, and that th
 - **The agent skill.** `skills/una-overview/components/*.md` are generated from the docs pages by `dart run scripts/generate_skills.dart`. The root suite fails when they are stale.
 - **The theme editor's token table.** After adding or documenting a `StyleTokens` field, run `dart run scripts/generate_style_fields.dart`. The root suite fails when it is stale.
 - **The public API.** `test/public_api_test.dart` compares every name `lib/una.dart` exports with `test/public_api.txt`. After adding or removing a public name, run `UNA_UPDATE_PUBLIC_API=1 flutter test test/public_api_test.dart` and check the diff.
-- **The README's images** are rendered: `flutter test scripts/readme_images/readme_images_test.dart` writes `doc/images/*.webp` (it needs `cwebp`).
+- **The README's images** are rendered: `flutter test scripts/readme_images/readme_images_test.dart` writes `doc/images/*.webp` (it needs `cwebp`). The component and theme sheets are drawn from scenes; the app images are frames drawn around captures of the running demo apps, kept in `scripts/readme_images/captures/`.
 
 ## Adding a component
 

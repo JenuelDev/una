@@ -54,6 +54,31 @@ Future<void> loadFonts() async {
   }
 }
 
+/// Where the captures of the running apps are kept: the demo apps on an
+/// iPhone simulator and in a macOS window, and the component library in a
+/// browser. They are photographs of real screens, so they are not rendered
+/// here; the scenes put frames around them.
+const captureDirectory = 'scripts/readme_images/captures';
+
+/// Decodes the captures called [names] (without the extension).
+///
+/// A file is decoded outside the fake clock, which is why the scenes are
+/// handed decoded images rather than loading their own.
+Future<Map<String, ui.Image>> loadCaptures(
+  WidgetTester tester,
+  List<String> names,
+) async {
+  final images = <String, ui.Image>{};
+  await tester.runAsync(() async {
+    for (final name in names) {
+      final bytes = File('$captureDirectory/$name.webp').readAsBytesSync();
+      final codec = await ui.instantiateImageCodec(bytes);
+      images[name] = (await codec.getNextFrame()).image;
+    }
+  });
+  return images;
+}
+
 /// A theme for an image: [style] on [colorScheme], set in Geist.
 ThemeData imageTheme({
   StyleTokens? style,

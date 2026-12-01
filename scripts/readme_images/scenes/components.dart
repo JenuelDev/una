@@ -3,15 +3,17 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
+import '../frames.dart';
 import '../harness.dart';
 import 'common.dart';
 
-/// The size of the component gallery.
-const componentsSize = Size(1440, 820);
+/// The size of the component wall.
+const componentsSize = Size(1440, 900);
 
-/// A gallery of components, laid out as a bento of small scenes.
+/// A wall of components in the default look: four columns of small scenes
+/// over a soft wash, running off the top and the bottom.
 class ComponentsScene extends StatelessWidget {
-  /// Creates the gallery in [brightness].
+  /// Creates the wall in [brightness].
   const ComponentsScene({required this.brightness, super.key});
 
   /// Light or dark.
@@ -19,48 +21,84 @@ class ComponentsScene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Panel(
-      theme: imageTheme(brightness: brightness),
-      child: const Padding(
-        padding: EdgeInsets.all(40),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: _Column([_SignUp(), _Display(), _Notice()])),
-            SizedBox(width: 20),
-            Expanded(child: _Column([_Stay(), _Filters()])),
-            SizedBox(width: 20),
-            Expanded(
-              child: _Column([_Settings(), _Buttons(), _Format(), _Pages()]),
-            ),
-            SizedBox(width: 20),
-            Expanded(
-              child: _Column([
-                _Verify(),
-                _Goal(),
-                _Toasts(),
-                _Invite(),
-                _Loading(),
-              ]),
-            ),
-          ],
+    final dark = brightness == Brightness.dark;
+    return Aurora(
+      base: dark ? const Color(0xFF0C111C) : const Color(0xFFEDF1F7),
+      glows: dark
+          ? const [
+              (Color(0xFF27408F), Alignment.topLeft, .55),
+              (Color(0xFF0E5C63), Alignment(.3, 1.3), .5),
+              (Color(0xFF5B2A6E), Alignment(1.1, -.5), .45),
+            ]
+          : const [
+              (Color(0xFFB3C3FA), Alignment.topLeft, .55),
+              (Color(0xFFAEE9DA), Alignment(.3, 1.3), .5),
+              (Color(0xFFF3CBEA), Alignment(1.1, -.5), .45),
+              (Color(0xFFFFDDC4), Alignment(-.9, 1.2), .35),
+            ],
+      child: Panel(
+        theme: imageTheme(brightness: brightness),
+        background: false,
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 36),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _Column(64, [_Visitors(), _SignUp(), _Display()]),
+              ),
+              SizedBox(width: 20),
+              Expanded(child: _Column(12, [_Stay(), _Chat(), _Filters()])),
+              SizedBox(width: 20),
+              Expanded(
+                child: _Column(96, [
+                  _Settings(),
+                  _Palette(),
+                  _Toasts(),
+                  _Format(),
+                ]),
+              ),
+              SizedBox(width: 20),
+              Expanded(
+                child: _Column(30, [
+                  _Storage(),
+                  _Verify(),
+                  _Goal(),
+                  _Invite(),
+                  _Loading(),
+                ]),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
+/// A column of the wall, starting [lead] points above the top edge and cut
+/// off at the bottom.
 class _Column extends StatelessWidget {
-  const _Column(this.children);
+  const _Column(this.lead, this.children);
 
+  final double lead;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    return UnaColumn(
-      gap: GapSize.lg,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: children,
+    return OverflowBox(
+      alignment: Alignment.topCenter,
+      minHeight: 0,
+      maxHeight: double.infinity,
+      child: Transform.translate(
+        offset: Offset(0, -lead),
+        child: UnaColumn(
+          gap: GapSize.lg,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
+      ),
     );
   }
 }
@@ -78,6 +116,38 @@ class _Label extends StatelessWidget {
       child: Text(
         text,
         style: theme.textTheme.small.copyWith(fontWeight: FontWeight.w500),
+      ),
+    );
+  }
+}
+
+class _Visitors extends StatelessWidget {
+  const _Visitors();
+
+  static const _series = [
+    ChartSeries(label: 'Desktop', values: [186, 305, 237, 173, 209, 314]),
+    ChartSeries(label: 'Mobile', values: [80, 200, 120, 190, 130, 240]),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return const Card(
+      title: Text('Visitors'),
+      description: Text('January to June'),
+      child: UnaColumn(
+        gap: GapSize.md,
+        children: [
+          SizedBox(
+            height: 150,
+            child: LineChart(
+              labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+              series: _series,
+              area: true,
+              semanticLabel: 'Visitors by month',
+            ),
+          ),
+          ChartLegend(entries: _series),
+        ],
       ),
     );
   }
@@ -197,10 +267,10 @@ class _Stay extends StatelessWidget {
         children: [
           Center(
             child: Calendar.range(
-              initialMonth: DateTime(2025, 6),
+              initialMonth: DateTime(2027, 6),
               range: DateTimeRange(
-                start: DateTime(2025, 6, 12),
-                end: DateTime(2025, 6, 15),
+                start: DateTime(2027, 6, 10),
+                end: DateTime(2027, 6, 13),
               ),
               onRangeChanged: (_) {},
             ),
@@ -219,6 +289,65 @@ class _Stay extends StatelessWidget {
               ),
               Button(onPressed: () {}, child: const Text('Reserve')),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Chat extends StatelessWidget {
+  const _Chat();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const PersonAvatar(1, size: 36),
+              const Gap.sm(),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      people[1].name,
+                      style: theme.textTheme.small.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text('Active now', style: theme.textTheme.caption),
+                  ],
+                ),
+              ),
+              IconButton.ghost(
+                icon: const PhosphorIcon(PhosphorIconsRegular.phone),
+                onPressed: () {},
+              ),
+            ],
+          ),
+          const Gap.md(),
+          const ChatBubble(
+            child: Text('Did the new palette land in the build?'),
+          ),
+          const Gap.sm(),
+          const ChatBubble(
+            direction: ChatBubbleDirection.outgoing,
+            child: Text('It did, and dark mode came along by itself.'),
+          ),
+          const Gap.sm(),
+          const ChatBubble(child: Text('Looks great on the phone.')),
+          const Gap.md(),
+          TextField(
+            placeholder: const Text('Message'),
+            trailing: PhosphorIcon(
+              PhosphorIconsFill.paperPlaneRight,
+              color: theme.colorScheme.primary,
+            ),
           ),
         ],
       ),
@@ -270,7 +399,6 @@ class _Settings extends StatelessWidget {
     final overline = Theme.of(context).style.overline;
     return ListSection(
       header: Text(overline.applyCase('Notifications')),
-      footer: const Text('Mentions are always delivered.'),
       children: [
         SwitchListTile(
           secondary: const PhosphorIcon(PhosphorIconsRegular.bell),
@@ -304,66 +432,150 @@ class _Settings extends StatelessWidget {
   }
 }
 
-class _Buttons extends StatelessWidget {
-  const _Buttons();
+class _Palette extends StatelessWidget {
+  const _Palette();
+
+  @override
+  Widget build(BuildContext context) {
+    return Command(
+      autofocus: false,
+      decoration: const UnaDecoration(shadows: Shadows.md),
+      placeholder: const Text('Type a command or search…'),
+      groups: [
+        CommandGroup(
+          heading: 'Suggestions',
+          items: [
+            CommandItem(
+              label: 'New board',
+              value: 'board',
+              leading: const PhosphorIcon(PhosphorIconsRegular.kanban),
+              trailing: const Kbd.group(['Ctrl', 'N']),
+              onSelected: () {},
+            ),
+            CommandItem(
+              label: 'Invite people',
+              value: 'invite',
+              leading: const PhosphorIcon(PhosphorIconsRegular.userPlus),
+              onSelected: () {},
+            ),
+            CommandItem(
+              label: 'Switch theme',
+              value: 'theme',
+              leading: const PhosphorIcon(PhosphorIconsRegular.palette),
+              trailing: const Kbd.group(['Ctrl', 'T']),
+              onSelected: () {},
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _Toasts extends StatelessWidget {
+  const _Toasts();
+
+  @override
+  Widget build(BuildContext context) {
+    return UnaColumn(
+      gap: GapSize.sm,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Toast(
+          variant: ToastVariant.success,
+          title: Text('Changes saved'),
+          description: Text('Your profile is up to date.'),
+        ),
+        Toast(
+          title: const Text('Message archived'),
+          action: Button.outline(
+            size: ButtonSize.sm,
+            onPressed: () {},
+            child: const Text('Undo'),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Format extends StatelessWidget {
+  const _Format();
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      style: const CardTheme(padding: EdgeInsets.all(12)),
+      child: Row(
+        children: [
+          ToggleGroup<String>.multiple(
+            values: const {'bold', 'italic'},
+            variant: ToggleVariant.outline,
+            onValuesChanged: (_) {},
+            items: const [
+              ToggleGroupItem(
+                value: 'bold',
+                child: PhosphorIcon(PhosphorIconsRegular.textB),
+              ),
+              ToggleGroupItem(
+                value: 'italic',
+                child: PhosphorIcon(PhosphorIconsRegular.textItalic),
+              ),
+              ToggleGroupItem(
+                value: 'underline',
+                child: PhosphorIcon(PhosphorIconsRegular.textUnderline),
+              ),
+            ],
+          ),
+          const Spacer(),
+          IconButton.ghost(
+            icon: const PhosphorIcon(PhosphorIconsRegular.link),
+            onPressed: () {},
+          ),
+          IconButton.ghost(
+            icon: const PhosphorIcon(PhosphorIconsRegular.image),
+            onPressed: () {},
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Storage extends StatelessWidget {
+  const _Storage();
+
+  static const _segments = [
+    ChartSegment(label: 'Photos', value: 28),
+    ChartSegment(label: 'Apps', value: 19),
+    ChartSegment(label: 'Messages', value: 11),
+    ChartSegment(label: 'System', value: 6),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Card(
-      title: const Text('Share document'),
-      description: const Text('Anyone with the link can view.'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      title: const Text('Storage'),
+      description: const Text('64 of 128 GB used'),
+      child: UnaColumn(
+        gap: GapSize.md,
         children: [
-          Row(
-            children: [
-              const Expanded(
-                child: TextField(
-                  initialValue: 'orbit.example/d/8f2k',
-                  readOnly: true,
-                ),
-              ),
-              const Gap.sm(),
-              IconButton.outline(
-                icon: const PhosphorIcon(PhosphorIconsRegular.copy),
-                onPressed: () {},
-              ),
-            ],
-          ),
-          const Gap.lg(),
-          Text('People with access', style: theme.textTheme.small),
-          const Gap.sm(),
-          for (final (i, access) in const [(0, 'Owner'), (3, 'Can edit')])
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
+          SizedBox(
+            height: 170,
+            child: DonutChart(
+              segments: _segments,
+              semanticLabel: 'Storage by kind',
+              center: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  PersonAvatar(i, size: 32),
-                  const Gap.sm(),
-                  Expanded(
-                    child: Text(
-                      people[i].name,
-                      style: theme.textTheme.small,
-                    ),
-                  ),
-                  Text(access, style: theme.textTheme.muted),
+                  Text('64', style: theme.textTheme.h3),
+                  Text('GB', style: theme.textTheme.caption),
                 ],
               ),
             ),
-          const Gap.md(),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              Button.secondary(onPressed: () {}, child: const Text('Cancel')),
-              Button(
-                onPressed: () {},
-                leading: const PhosphorIcon(PhosphorIconsRegular.shareFat),
-                child: const Text('Share'),
-              ),
-            ],
           ),
+          const ChartLegend(entries: _segments),
         ],
       ),
     );
@@ -448,86 +660,27 @@ class _Goal extends StatelessWidget {
   }
 }
 
-class _Toasts extends StatelessWidget {
-  const _Toasts();
+class _Invite extends StatelessWidget {
+  const _Invite();
 
   @override
   Widget build(BuildContext context) {
-    return UnaColumn(
-      gap: GapSize.sm,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Toast(
-          variant: ToastVariant.success,
-          title: Text('Changes saved'),
-          description: Text('Your profile is up to date.'),
-        ),
-        Toast(
-          title: const Text('Message archived'),
-          action: Button.outline(
-            size: ButtonSize.sm,
-            onPressed: () {},
-            child: const Text('Undo'),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _Notice extends StatelessWidget {
-  const _Notice();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Alert(
-      icon: PhosphorIcon(PhosphorIconsRegular.info),
-      title: Text('Update available'),
-      description: Text('Version 2.4 adds offline mode.'),
-    );
-  }
-}
-
-class _Format extends StatelessWidget {
-  const _Format();
-
-  @override
-  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Card(
-      style: const CardTheme(padding: EdgeInsets.all(12)),
       child: Row(
         children: [
-          ToggleGroup<String>.multiple(
-            values: const {'bold', 'italic'},
-            variant: ToggleVariant.outline,
-            onValuesChanged: (_) {},
-            items: const [
-              ToggleGroupItem(
-                value: 'bold',
-                child: PhosphorIcon(PhosphorIconsRegular.textB),
-              ),
-              ToggleGroupItem(
-                value: 'italic',
-                child: PhosphorIcon(PhosphorIconsRegular.textItalic),
-              ),
-              ToggleGroupItem(
-                value: 'underline',
-                child: PhosphorIcon(PhosphorIconsRegular.textUnderline),
-              ),
-            ],
+          AvatarGroup(
+            size: 32,
+            overlap: 6,
+            children: [for (var i = 0; i < 5; i++) PersonAvatar(i, size: 32)],
           ),
-          const Spacer(),
-          IconButton.ghost(
-            icon: const PhosphorIcon(PhosphorIconsRegular.link),
+          const Gap.sm(),
+          Expanded(child: Text('+3 more', style: theme.textTheme.muted)),
+          Button.outline(
+            size: ButtonSize.sm,
             onPressed: () {},
-          ),
-          IconButton.ghost(
-            icon: const PhosphorIcon(PhosphorIconsRegular.image),
-            onPressed: () {},
-          ),
-          IconButton.ghost(
-            icon: const PhosphorIcon(PhosphorIconsRegular.dotsThree),
-            onPressed: () {},
+            leading: const PhosphorIcon(PhosphorIconsRegular.userPlus),
+            child: const Text('Invite'),
           ),
         ],
       ),
@@ -556,45 +709,6 @@ class _Loading extends StatelessWidget {
             ),
           ),
           Spinner(size: 18),
-        ],
-      ),
-    );
-  }
-}
-
-class _Pages extends StatelessWidget {
-  const _Pages();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Pagination(page: 2, pageCount: 3, onPageChanged: (_) {}),
-    );
-  }
-}
-
-class _Invite extends StatelessWidget {
-  const _Invite();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      child: Row(
-        children: [
-          AvatarGroup(
-            size: 32,
-            overlap: 6,
-            children: [for (var i = 0; i < 5; i++) PersonAvatar(i, size: 32)],
-          ),
-          const Gap.sm(),
-          Expanded(child: Text('+3 more', style: theme.textTheme.muted)),
-          Button.outline(
-            size: ButtonSize.sm,
-            onPressed: () {},
-            leading: const PhosphorIcon(PhosphorIconsRegular.userPlus),
-            child: const Text('Invite'),
-          ),
         ],
       ),
     );

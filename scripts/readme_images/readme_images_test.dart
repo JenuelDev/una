@@ -9,11 +9,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'harness.dart';
+import 'scenes/captures.dart';
 import 'scenes/components.dart';
-import 'scenes/form_factors.dart';
-import 'scenes/hero.dart';
-import 'scenes/palettes.dart';
-import 'scenes/styles.dart';
+import 'scenes/themes.dart';
 
 void main() {
   setUpAll(() async {
@@ -22,7 +20,50 @@ void main() {
   });
 
   testWidgets('hero', (tester) async {
-    await shoot(tester, 'hero', heroSize, const HeroScene());
+    final captures = await loadCaptures(tester, heroCaptures);
+    await shoot(tester, 'hero', heroSize, HeroScene(captures));
+  });
+
+  for (final shot in appShots) {
+    testWidgets('app-${shot.name}', (tester) async {
+      final captures = await loadCaptures(tester, [shot.desktop, shot.phone]);
+      await shoot(
+        tester,
+        'app-${shot.name}',
+        appSize,
+        AppScene(shot, captures),
+      );
+    });
+  }
+
+  testWidgets('liquid-glass', (tester) async {
+    final captures = await loadCaptures(tester, liquidGlassCaptures);
+    await shoot(
+      tester,
+      'liquid-glass',
+      liquidGlassSize,
+      LiquidGlassScene(captures),
+    );
+  });
+
+  testWidgets('form-factors', (tester) async {
+    final captures = await loadCaptures(tester, formFactorsCaptures);
+    await shoot(
+      tester,
+      'form-factors',
+      formFactorsSize,
+      FormFactorsScene(captures),
+    );
+  });
+
+  testWidgets('theme-editor', (tester) async {
+    final captures = await loadCaptures(tester, themeEditorCaptures);
+    await shoot(
+      tester,
+      'theme-editor',
+      themeEditorSize,
+      ThemeEditorScene(captures),
+    );
   });
 
   for (final brightness in Brightness.values) {
@@ -36,20 +77,7 @@ void main() {
     });
   }
 
-  testWidgets('styles', (tester) async {
-    await shoot(tester, 'styles', stylesSize, const StylesScene());
-  });
-
-  testWidgets('palettes', (tester) async {
-    await shoot(tester, 'palettes', palettesSize, const PalettesScene());
-  });
-
-  testWidgets('form-factors', (tester) async {
-    await shoot(
-      tester,
-      'form-factors',
-      formFactorsSize,
-      const FormFactorsScene(),
-    );
+  testWidgets('themes', (tester) async {
+    await shoot(tester, 'themes', themesSize, const ThemesScene());
   });
 }

@@ -1256,15 +1256,29 @@ weight, another font, at or above the reference — is a plain `Icon`.
 - `test/readme_snippet_test.dart` and `example/test/example_md_test.dart` hold
   verbatim copies of the README and `example/example.md` snippets and check
   they still match.
-- **The README's images are rendered, not screenshotted.**
-  `flutter test scripts/readme_images/readme_images_test.dart` (`--name
-  hero` for one) builds each scene in `scripts/readme_images/scenes/` (the
-  package only, Geist vendored there, real Phosphor fonts) and encodes
-  `doc/images/<name>.webp` with `cwebp` (`brew install webp`). Regenerate
-  them when the look changes and look at every one before committing. The
-  README links them by absolute `raw.githubusercontent.com` URL on `main`
-  (pub.dev does not resolve relative images); `.pubignore` keeps `doc/`
-  out of the package.
+- **The README's images are composed by a script, from scenes and from
+  captures.** `flutter test scripts/readme_images/readme_images_test.dart`
+  (`--name hero` for one) builds each scene in
+  `scripts/readme_images/scenes/` (the package only, Geist vendored there,
+  real Phosphor fonts) and encodes `doc/images/<name>.webp` with `cwebp`
+  (`brew install webp`); `hero` is also copied to `assets/screenshot.webp`
+  for pub.dev. The component wall and the themes grid are widgets
+  (`components.dart`, `themes.dart`). Everything showing a demo app or the
+  component library (`captures.dart`) is a frame drawn around a capture of
+  the running app, kept in `scripts/readme_images/captures/` (WebP): the
+  phones are `xcrun simctl io booted screenshot` of the iPhone simulator
+  (real Liquid Glass, status bar overridden to 9:41), the desktop windows
+  a `RepaintBoundary.toImage` at 2× of a 1440 × 900 macOS debug build, and
+  the component library a headless Chrome screenshot of a local web build
+  (`--virtual-time-budget`, or the frame is blank). The demo apps have no
+  `ios/` or `macos/` runners: capture from a scratch copy with
+  `flutter create --platforms=ios,macos .` run in it, never in the app.
+  Una Banking counts its dates back from today, so pin `DateTime.now()` in
+  the copy to late in a month or its charts are empty. Regenerate the
+  images when the look changes and look at every one before committing.
+  The README links them by absolute `raw.githubusercontent.com` URL on
+  `main` (pub.dev does not resolve relative images); `.pubignore` keeps
+  `doc/` out of the package.
 - **The repositories are in the `serverpod` organisation** (`una` and the
   five demo apps, see "The demo apps"). Each has its own custom domain
   (set in its Pages settings; `unakit.dev` is verified for the
