@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
+import 'package:una/src/utils/field_reveal.dart';
 
 /// Lays out a form field: a [label] above [child], then a [description] and an
 /// [error] below it.
@@ -149,7 +150,9 @@ class _InputDecoratorState extends State<InputDecorator> {
         ? child
         : _ExcludeWhenClaimed(claims: _claims, child: child);
 
-    return Column(
+    // What a text field inside brings on screen with its caret: the label
+    // and the error are part of the field. See `RevealField`.
+    final field = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -164,7 +167,10 @@ class _InputDecoratorState extends State<InputDecorator> {
             child: painted(
               effectiveLabelStyle == null
                   ? label
-                  : DefaultTextStyle(style: effectiveLabelStyle, child: label),
+                  : DefaultTextStyle(
+                      style: effectiveLabelStyle,
+                      child: label,
+                    ),
               labelText,
             ),
           ),
@@ -201,6 +207,7 @@ class _InputDecoratorState extends State<InputDecorator> {
           ),
       ],
     );
+    return FieldBounds(child: field);
   }
 }
 

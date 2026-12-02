@@ -1035,14 +1035,23 @@ class UnaDialog extends StatelessWidget {
       },
     );
 
-    // Get the current view padding
+    // The dialog is centred in what the keyboard leaves, and what is in it
+    // is told of no keyboard: a scaffold or a list inside would otherwise
+    // make room for it a second time.
     final viewPadding = MediaQuery.viewInsetsOf(context);
 
     Widget result = Align(
       alignment: effectiveAlignment,
       child: Padding(
         padding: viewPadding,
-        child: dialog,
+        child: MediaQuery.removeViewInsets(
+          context: context,
+          removeLeft: true,
+          removeTop: true,
+          removeRight: true,
+          removeBottom: true,
+          child: dialog,
+        ),
       ),
     );
     if (autofocus) {

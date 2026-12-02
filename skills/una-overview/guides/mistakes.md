@@ -73,6 +73,21 @@ against the list before calling it done.
 | `SingleChildScrollView` + `Column` for a feed | `ListView.builder` / slivers |
 | `HapticFeedback.selectionClick()` | `Haptics.selection(context)` |
 
+## The keyboard
+
+A widget test has no keyboard, so none of these fail one that does not
+ask ([keyboard.md](keyboard.md) has the test that does).
+
+| Wrong | Right |
+| --- | --- |
+| A screen with text fields whose body does not scroll (`UnaPageContainer(child: UnaColumn(...))`, a bare `Column`) | `UnaPageContainer(scrollable: true, ...)` or a `ListView`: the field has to have somewhere to go |
+| `Column(children: [Expanded(child: list), composer])` as a scaffold's body | `UnaScaffold(footer: composer, body: list)` |
+| `Padding(padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom))` under a `UnaScaffold`, in a sheet or a dialog | nothing: they end at the keyboard already, and the inset reads 0 inside |
+| `resizeToAvoidBottomInset: false` to stop an overflow | keep it on; make the body scroll |
+| A focus listener calling `Scrollable.ensureVisible`, a `Future.delayed` waiting for the keyboard | nothing: a focused field brings itself into view, also when the keyboard comes up later |
+| `Text('Email')`, a bare `UnaTextField` and an error `Text` in a `Column` | `UnaTextFormField(label:, description:)` with a validator, or an `InputDecorator`: revealed as one field |
+| A page or overlay with a field and no `UnaScaffold`, sheet or dialog around it | `KeyboardAvoider(child: scrollingPage)` |
+
 ## Behaviour
 
 | Wrong | Right |
@@ -84,4 +99,5 @@ against the list before calling it done.
 | `CallbackShortcuts` for Escape | `DismissShortcut(isActive:, onDismiss:)` |
 | `ModalRoute.of(context)!.isCurrent` in a key handler | `isShownOnTop(context)` |
 
-See also: [recipes.md](recipes.md), [performance.md](performance.md).
+See also: [recipes.md](recipes.md), [keyboard.md](keyboard.md),
+[performance.md](performance.md).

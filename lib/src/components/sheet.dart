@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/components/button.dart';
 import 'package:una/src/components/dialog.dart';
 import 'package:una/src/components/icon_button.dart';
+import 'package:una/src/components/keyboard_avoider.dart';
 import 'package:una/src/i18n/localizations_delegate.dart';
 import 'package:una/src/icons/phosphor_icons.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
@@ -210,20 +211,13 @@ class _SheetInsets extends StatelessWidget {
   final UnaSheetSide side;
   final Widget child;
 
+  // With the keyboard, frame by frame, as a scaffold's body is: the
+  // platform animates the inset itself. Eased after it, the sheet was
+  // still shrinking when the keyboard had stopped, which is the last a
+  // focused field hears of it: the field showed itself in a sheet that
+  // then closed over it.
   @override
-  Widget build(BuildContext context) {
-    final bottom = MediaQuery.viewInsetsOf(context).bottom;
-    return AnimatedPadding(
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.linearToEaseOut,
-      padding: EdgeInsets.only(bottom: bottom),
-      child: MediaQuery.removeViewInsets(
-        context: context,
-        removeBottom: true,
-        child: child,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => KeyboardAvoider(child: child);
 }
 
 /// The edge of the page a [UnaSheet] is attached to.

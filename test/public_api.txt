@@ -63,6 +63,7 @@ Haptics
 InputDecorator
 InputDecoratorScope
 IrisColorScheme
+KeyboardAvoider
 LayoutTheme
 LiquidGlass
 LiquidGlassMode

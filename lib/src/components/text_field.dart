@@ -26,7 +26,9 @@ import 'package:una/src/theme/components/decorator.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/utils/clipboard/clipboard_service.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
+import 'package:una/src/utils/field_reveal.dart';
 import 'package:una/src/utils/hit_slop.dart';
+import 'package:una/src/utils/keyboard_cover_check.dart';
 import 'package:una/src/utils/pop_in.dart';
 import 'package:una/src/utils/separated_iterable.dart';
 
@@ -1047,6 +1049,18 @@ class UnaTextFieldState extends State<UnaTextField>
 
   EditableTextState? get _editableText => editableTextKey.currentState;
 
+  /// The caret in global coordinates; null while there is no editable text
+  /// or no selection in it.
+  Rect? _globalCaretRect() {
+    final editable = _editableText;
+    if (editable == null || !editable.mounted) return null;
+    final selection = editable.textEditingValue.selection;
+    final render = editable.renderEditable;
+    if (!selection.isValid || !render.attached || !render.hasSize) return null;
+    final caret = render.getLocalRectForCaret(selection.extent);
+    return MatrixUtils.transformRect(render.getTransformTo(null), caret);
+  }
+
   /// Whether [UnaTextField.maxLines] is anything other than 1.
   bool get isMultiline => widget.maxLines != 1;
 
@@ -1391,7 +1405,8 @@ class UnaTextFieldState extends State<UnaTextField>
     final fieldSemantics = FieldSemantics.maybeOf(context);
     final semanticLabel = widget.semanticLabel ?? decoratorScope?.label;
 
-    return ConstrainedBox(
+    // The box brought on screen with the caret: see [RevealField].
+    final field = ConstrainedBox(
       constraints: effectiveConstraints,
       child: Disabled(
         enabled: widget.enabled,
@@ -1406,6 +1421,8 @@ class UnaTextFieldState extends State<UnaTextField>
                 return Builder(
                   builder: (context) {
                     final Widget editableText;
+                    final scrollPadding =
+                        widget.scrollPadding ?? _defaultScrollPadding(context);
                     final rawEditableText = SizedBox(
                       width: widget.editableTextSize?.width,
                       height: widget.editableTextSize?.height,
@@ -1473,9 +1490,7 @@ class UnaTextFieldState extends State<UnaTextField>
                         onSubmitted: widget.onSubmitted,
                         onAppPrivateCommand: widget.onAppPrivateCommand,
                         inputFormatters: effectiveInputFormatters,
-                        scrollPadding:
-                            widget.scrollPadding ??
-                            _defaultScrollPadding(context),
+                        scrollPadding: scrollPadding,
                         dragStartBehavior: widget.dragStartBehavior,
                         scrollPhysics: widget.scrollPhysics,
                         // Disable the internal scrollbars
@@ -1532,7 +1547,7 @@ class UnaTextFieldState extends State<UnaTextField>
                     } else {
                       editableText = rawEditableText;
                     }
-                    return Decorator(
+                    final decorated = Decorator(
                       decoration: effectiveDecoration,
                       focused: focused,
                       child: BoxyColumn(
@@ -1553,6 +1568,10 @@ class UnaTextFieldState extends State<UnaTextField>
                             ),
                             child: SingleChildScrollView(
                               controller: effectiveScrollController,
+                              // A finger scrolling the text is not leaving
+                              // it: see `UnaScrollBehavior`.
+                              keyboardDismissBehavior:
+                                  ScrollViewKeyboardDismissBehavior.manual,
                               padding: effectivePadding,
                               physics: widget.scrollPhysics,
                               child: HitSlop(
@@ -1727,6 +1746,21 @@ class UnaTextFieldState extends State<UnaTextField>
                         ].separatedBy(SizedBox(height: effectiveVerticalGap)),
                       ),
                     );
+                    // Asked for its caret, the scroll view around the field
+                    // shows the whole field, its label and its error
+                    // included, where that fits. Around the field's own
+                    // scroll view, which shows the caret in the field first.
+                    return RevealField(
+                      padding: scrollPadding,
+                      // The field's own scrolling is the field's: the page
+                      // around it is not told, or a scroll view that lets
+                      // the keyboard go when it is dragged would let it go
+                      // for this.
+                      child: NotificationListener<ScrollNotification>(
+                        onNotification: (_) => true,
+                        child: decorated,
+                      ),
+                    );
                   },
                 );
               },
@@ -1734,6 +1768,18 @@ class UnaTextFieldState extends State<UnaTextField>
           ),
         ),
       ),
+    );
+    return FieldBounds(
+      // Debug builds say so when the field is typed into behind the
+      // keyboard. The build mode is a constant: the tree has one shape.
+      child: kDebugMode
+          ? KeyboardCoverCheck(
+              focusNode: effectiveFocusNode,
+              caretRect: _globalCaretRect,
+              label: semanticLabel,
+              child: field,
+            )
+          : field,
     );
   }
 }

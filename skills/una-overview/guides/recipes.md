@@ -25,6 +25,10 @@ shape, not their numbers.
   Inside the desktop one, a `LayoutBuilder` decides how many columns fit.
 - **Content under the chrome.** Bars are laid over the page; the page
   scrolls beneath them. Never pad the top of a page by the bar's height.
+- **The keyboard has room.** A screen with a text field scrolls, and what
+  stays at the bottom is the scaffold's `footer`: the field being typed
+  in, its label and its error are in view above the keys
+  ([keyboard.md](keyboard.md)).
 - **Nothing is a dead end.** Every button does something: opens a sheet, a
   dialog, a toast with Undo. A placeholder `onPressed: () {}` ships as a
   bug.

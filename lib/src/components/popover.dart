@@ -1072,7 +1072,12 @@ class _AnchoredPopoverRoute<T> extends PopupRoute<T> {
         anchorRect: anchorRect,
         gap: gap,
         margin: margin,
-        padding: MediaQuery.paddingOf(context),
+        // What the popover is kept clear of at the bottom is the safe area
+        // or, while it is up, the software keyboard over it.
+        padding: _clearOfKeyboard(
+          MediaQuery.paddingOf(context),
+          MediaQuery.viewInsetsOf(context).bottom,
+        ),
         onPlaced: placesArrow ? _placed : null,
       ),
       child: content,
@@ -1162,6 +1167,9 @@ class _RectPlacement {
   @override
   int get hashCode => Object.hash(above, shift);
 }
+
+EdgeInsets _clearOfKeyboard(EdgeInsets padding, double keyboard) =>
+    keyboard <= padding.bottom ? padding : padding.copyWith(bottom: keyboard);
 
 class _AnchorRectLayout extends SingleChildLayoutDelegate {
   _AnchorRectLayout({

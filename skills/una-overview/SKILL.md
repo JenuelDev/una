@@ -209,6 +209,23 @@ check the result against [mistakes.md](guides/mistakes.md).**
   surface (links, selected icons), `primary` only as a fill under
   `primaryForeground`.
 
+**The keyboard** ([keyboard.md](guides/keyboard.md))
+
+- A screen with a text field scrolls: a `UnaScaffold` whose body is a
+  `UnaPageContainer(scrollable: true)`, a `ListView` or a
+  `CustomScrollView`. The scaffold ends the page at the software keyboard
+  and the focused field brings itself into view, label and error included.
+  A fixed `Column` of fields overflows or leaves a field behind the keys.
+- What stays at the bottom (a composer, Save) is the scaffold's `footer`,
+  which rides the keyboard. Sheets, dialogs and popovers keep clear of it
+  by themselves.
+- Never pad by `MediaQuery.viewInsets`, never call
+  `Scrollable.ensureVisible` on focus, never switch off
+  `resizeToAvoidBottomInset` to hide an overflow. Outside a scaffold, a
+  sheet or a dialog, wrap the screen in a `KeyboardAvoider`.
+- Test every screen with a text field with the keyboard up
+  (`expectFieldsClearTheKeyboard`, in the guide).
+
 **Motion, haptics, strings**
 
 - Read motion with `Motion.of(context)` (never `theme.motion`); it honours
@@ -245,6 +262,7 @@ check the result against [mistakes.md](guides/mistakes.md).**
 | [overlays.md](guides/overlays.md) | Popovers, anchors, menus, tooltips, dialogs, sheets and detents, action sheets, toasts, command palette, `Portal`. |
 | [lists.md](guides/lists.md) | `UnaListTile`, sections, lazy lists, reordering, swipe actions, pull to refresh, tables. |
 | [forms.md](guides/forms.md) | Controlled values, pickers, `UnaForm` and every `*FormField`, text input details. |
+| [keyboard.md](guides/keyboard.md) | The software keyboard: what makes room for it, how the focused field is brought into view, footers and composers, sheets and dialogs, `KeyboardAvoider`, dismissing it, the debug warning, a widget test that simulates it. |
 | [board-and-chat.md](guides/board-and-chat.md) | `UnaBoard`, `UnaChatList`, `UnaChatBubble`, `UnaStreamingText`. |
 | [motion.md](guides/motion.md) | The `Motion` tokens, what already moves, springs and the motion primitives, rules. |
 | [building-blocks.md](guides/building-blocks.md) | Restyling buttons, `Pressable`, `FocusRing`, `AnimatedFill`, focus helpers, haptics. |

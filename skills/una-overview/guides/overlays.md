@@ -91,6 +91,10 @@ right; set it only to place a custom overlay.
 - `Anchor(childAlignment:, overlayAlignment:)` is a fixed placement.
 - `GlobalAnchor(offset)` places the overlay at a point in global
   coordinates, as a context menu does at the pointer.
+- "The screen" ends at the software keyboard: an overlay under an anchor
+  that stands on the keyboard (the suggestions of a field) opens above it,
+  and none is taller than what the keyboard leaves. `Anchor`, the fixed
+  placement, is not moved.
 
 ## Menus
 
@@ -228,6 +232,9 @@ showUnaSheet<void>(
   (`dismissible: false` on `showUnaSheet` keeps it).
 - A `UnaSheet` placed in the tree, for example as `UnaScaffold.bottomSheet`,
   stays beside the content instead of covering it.
+- A sheet stands on the software keyboard and a dialog is centred in what
+  the keyboard leaves; both scroll their content, so a field in one needs
+  no padding and no scroll view of yours ([keyboard.md](keyboard.md)).
 
 ## Action sheets
 

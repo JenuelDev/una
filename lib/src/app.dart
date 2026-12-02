@@ -724,13 +724,54 @@ class _AppState extends State<UnaApp> {
 /// dragged past its end stretches, as it has on Android since version 12,
 /// instead of showing the glow the widgets layer falls back to.
 ///
+/// **The keyboard.** On Android, iOS and Fuchsia, natively and in a
+/// browser, a finger that drags a scroll view lets the software keyboard
+/// go: the focus leaves the field, as it does in the platforms' own lists
+/// and forms. A scroll view says otherwise with its own
+/// `keyboardDismissBehavior`, and an app for all of its scroll views with
+/// [keyboardDismissBehavior] here:
+///
+/// ```dart
+/// UnaApp(
+///   scrollBehavior: const UnaScrollBehavior(
+///     keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
+///   ),
+/// )
+/// ```
+///
+/// The text of a field scrolled inside the field, and a list in a popover
+/// (the suggestions under a field), keep the keyboard.
+///
 /// See also:
 ///
 ///  * [ScrollBehavior], the default scrolling behavior extended by this class.
 class UnaScrollBehavior extends ScrollBehavior {
   /// Creates a UnaScrollBehavior that decorates vertical [Scrollable]s with
   /// a [UnaScrollbar] based on the current platform.
-  const UnaScrollBehavior();
+  const UnaScrollBehavior({this.keyboardDismissBehavior});
+
+  /// What dragging a scroll view does to the software keyboard, in place
+  /// of the platform's: see the class documentation.
+  final ScrollViewKeyboardDismissBehavior? keyboardDismissBehavior;
+
+  @override
+  ScrollViewKeyboardDismissBehavior getKeyboardDismissBehavior(
+    BuildContext context,
+  ) {
+    if (keyboardDismissBehavior case final behavior?) return behavior;
+    return switch (getPlatform(context)) {
+      TargetPlatform.android ||
+      TargetPlatform.iOS ||
+      TargetPlatform.fuchsia => ScrollViewKeyboardDismissBehavior.onDrag,
+      TargetPlatform.linux ||
+      TargetPlatform.macOS ||
+      TargetPlatform.windows => ScrollViewKeyboardDismissBehavior.manual,
+    };
+  }
+
+  @override
+  bool shouldNotify(UnaScrollBehavior oldDelegate) =>
+      keyboardDismissBehavior != oldDelegate.keyboardDismissBehavior;
 
   @override
   Widget buildScrollbar(

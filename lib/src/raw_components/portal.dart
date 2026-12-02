@@ -269,7 +269,7 @@ class Portal extends StatefulWidget {
   State<Portal> createState() => _PortalState();
 }
 
-class _PortalState extends State<Portal> {
+class _PortalState extends State<Portal> with WidgetsBindingObserver {
   final layerLink = LayerLink();
   final overlayPortalController = OverlayPortalController();
   final overlayKey = GlobalKey();
@@ -440,16 +440,54 @@ class _PortalState extends State<Portal> {
   }
 
   void hide() {
+    _watchMetrics(false);
     if (overlayPortalController.isShowing) {
       overlayPortalController.hide();
     }
   }
 
   void show() {
+    _watchMetrics(true);
     if (!overlayPortalController.isShowing) {
       overlayPortalController.show();
     }
   }
+
+  bool _watchingMetrics = false;
+
+  /// Only a portal that is showing hears of the window's metrics: there may
+  /// be one behind every tooltip on a page.
+  void _watchMetrics(bool watch) {
+    if (watch == _watchingMetrics) return;
+    _watchingMetrics = watch;
+    if (watch) {
+      WidgetsBinding.instance.addObserver(this);
+    } else {
+      WidgetsBinding.instance.removeObserver(this);
+    }
+  }
+
+  /// The software keyboard coming or going moves the edge an overlay is
+  /// kept clear of, and often the anchor too, with no scroll to say so.
+  /// The overlay's own `MediaQuery` is the overlay's, which a rebuild of
+  /// this portal reads again.
+  @override
+  void didChangeMetrics() {
+    if (!mounted || !widget.visible) return;
+    setState(() {});
+    if (_isAutoAnchor) _scheduleAutoPositionUpdate();
+  }
+
+  /// How much of the bottom of [overlay] the software keyboard covers, as
+  /// the overlay is told: none where something above it, a scaffold's body,
+  /// already ends at the keyboard.
+  static double _keyboardOver(OverlayState overlay) =>
+      overlay.context
+          .getInheritedWidgetOfExactType<MediaQuery>()
+          ?.data
+          .viewInsets
+          .bottom ??
+      0;
 
   /// Computes the target offset for the given [anchor] configuration.
   ///
@@ -541,8 +579,14 @@ class _PortalState extends State<Portal> {
     // hangs it below `target.dy`.
     var usedFallback = false;
     var usedAnchor = anchor;
+    // The screen an overlay is kept on ends where the keyboard begins: a
+    // list under a field flips above it rather than opening behind the
+    // keys.
+    final screen = PositionDelegate.clearOfKeyboard(
+      overlayAncestor.size,
+      _keyboardOver(overlayState),
+    );
     if (anchor.fallback != null && overlay != null && overlay.hasSize) {
-      final screen = overlayAncestor.size;
       double overflowAlong(double start, double extent, double limit) =>
           math.max(0, -start) + math.max(0, start + extent - limit);
       double overflowOf(Offset t) =>
@@ -582,7 +626,7 @@ class _PortalState extends State<Portal> {
     if (overlay != null && overlay.hasSize) {
       shift =
           PositionDelegate.positionFor(
-            size: overlayAncestor.size,
+            size: screen,
             childSize: overlaySize,
             target: target,
             verticalOffset: 0,
@@ -669,6 +713,7 @@ class _PortalState extends State<Portal> {
     if (anchor.followTargetOnResize) {
       MediaQuery.sizeOf(context);
     }
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
 
     if (_calculatedTarget == null) {
       _scheduleAutoPositionUpdate();
@@ -689,6 +734,7 @@ class _PortalState extends State<Portal> {
         verticalOffset: 0,
         preferBelow: true,
         margin: _screenMargin,
+        bottomInset: keyboard,
       ),
       child: KeyedSubtree(
         key: overlayKey,
@@ -761,6 +807,7 @@ class _PortalState extends State<Portal> {
         point: point,
         followerAnchor: followerAnchor,
         margin: _screenMargin,
+        bottomInset: MediaQuery.viewInsetsOf(context).bottom,
         onPlaced: (origin) => _globalPlaced(origin, followerAnchor),
       ),
       child: MotionOrigin(
@@ -783,7 +830,7 @@ class _PortalState extends State<Portal> {
           // around the page — the long press that opens a hover card, or a
           // Select All, would otherwise paint the selection over it. Nor
           // is a field in it the form field the anchor is in.
-          return BarButtonScope.none(
+          final content = BarButtonScope.none(
             child: InputDecoratorScope.none(
               child: SelectionContainer.disabled(
                 child: Center(
@@ -804,6 +851,21 @@ class _PortalState extends State<Portal> {
               ),
             ),
           );
+          // Nor is a list in it the page's scroll view. Its scrolling is
+          // kept from the page: a page that lets the keyboard go when it
+          // is dragged would let it go for the suggestions under a field,
+          // and the field with it. What is in the overlay hears of it
+          // from an observer of its own, as a popover opened from inside
+          // one does to follow its anchor.
+          return ScrollConfiguration(
+            behavior: ScrollConfiguration.of(context).copyWith(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
+            ),
+            child: NotificationListener<ScrollNotification>(
+              onNotification: (_) => true,
+              child: ScrollNotificationObserver(child: content),
+            ),
+          );
         },
         child: widget.child,
       ),
@@ -820,6 +882,7 @@ class PositionDelegate extends SingleChildLayoutDelegate {
     required this.verticalOffset,
     required this.preferBelow,
     this.margin = 0,
+    this.bottomInset = 0,
   });
 
   /// The offset of the target the overlay is positioned near in the global
@@ -839,6 +902,16 @@ class PositionDelegate extends SingleChildLayoutDelegate {
   /// The gap kept between the overlay and the edges of the screen when it
   /// has to be moved to stay on it.
   final double margin;
+
+  /// How much of the bottom of the area the overlay is laid out in is
+  /// covered, by the software keyboard: the overlay is kept on what is
+  /// left, and is no taller than it.
+  final double bottomInset;
+
+  /// The part of [size] that [bottomInset] leaves.
+  static Size clearOfKeyboard(Size size, double bottomInset) => bottomInset <= 0
+      ? size
+      : Size(size.width, math.max(0, size.height - bottomInset));
 
   /// Where an overlay of [childSize] lands inside [size].
   ///
@@ -903,12 +976,12 @@ class PositionDelegate extends SingleChildLayoutDelegate {
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
-      constraints.loosen();
+      BoxConstraints.loose(clearOfKeyboard(constraints.biggest, bottomInset));
 
   @override
   Offset getPositionForChild(Size size, Size childSize) {
     return positionFor(
-      size: size,
+      size: clearOfKeyboard(size, bottomInset),
       childSize: childSize,
       target: target,
       verticalOffset: verticalOffset,
@@ -922,7 +995,8 @@ class PositionDelegate extends SingleChildLayoutDelegate {
     return target != oldDelegate.target ||
         verticalOffset != oldDelegate.verticalOffset ||
         preferBelow != oldDelegate.preferBelow ||
-        margin != oldDelegate.margin;
+        margin != oldDelegate.margin ||
+        bottomInset != oldDelegate.bottomInset;
   }
 }
 
@@ -935,6 +1009,7 @@ class _PointPositionDelegate extends SingleChildLayoutDelegate {
     required this.point,
     required this.followerAnchor,
     this.margin = 0,
+    this.bottomInset = 0,
     this.onPlaced,
   });
 
@@ -946,13 +1021,18 @@ class _PointPositionDelegate extends SingleChildLayoutDelegate {
   /// The gap kept from the edges of the screen.
   final double margin;
 
+  /// See [PositionDelegate.bottomInset].
+  final double bottomInset;
+
   /// Told the point of the overlay that ended up on [point]: the follower
   /// anchor, mirrored on any axis where the overlay was.
   final ValueChanged<Alignment>? onPlaced;
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
-      constraints.loosen();
+      BoxConstraints.loose(
+        PositionDelegate.clearOfKeyboard(constraints.biggest, bottomInset),
+      );
 
   /// The start of an overlay of [extent] along one axis, given where on it
   /// (-1..1) the point sits, mirrored when it does not fit between the
@@ -974,7 +1054,8 @@ class _PointPositionDelegate extends SingleChildLayoutDelegate {
       extent <= 0 ? 0 : (2 * (point - start) / extent - 1).clamp(-1.0, 1.0);
 
   @override
-  Offset getPositionForChild(Size size, Size childSize) {
+  Offset getPositionForChild(Size fullSize, Size childSize) {
+    final size = PositionDelegate.clearOfKeyboard(fullSize, bottomInset);
     final position = Offset(
       _place(point.dx, followerAnchor.x, childSize.width, size.width),
       _place(point.dy, followerAnchor.y, childSize.height, size.height),
@@ -992,5 +1073,6 @@ class _PointPositionDelegate extends SingleChildLayoutDelegate {
   bool shouldRelayout(_PointPositionDelegate oldDelegate) =>
       point != oldDelegate.point ||
       followerAnchor != oldDelegate.followerAnchor ||
-      margin != oldDelegate.margin;
+      margin != oldDelegate.margin ||
+      bottomInset != oldDelegate.bottomInset;
 }

@@ -133,6 +133,7 @@ export 'src/components/icon_tile.dart';
 export 'src/components/indicator_badge.dart';
 export 'src/components/input_decorator.dart';
 export 'src/components/kbd.dart';
+export 'src/components/keyboard_avoider.dart';
 export 'src/components/layout.dart';
 export 'src/components/license_page.dart';
 export 'src/components/line_chart.dart';

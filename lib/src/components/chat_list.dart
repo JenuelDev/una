@@ -175,8 +175,11 @@ typedef UnaChatListJumpBuilder = Widget Function(
 ///   where it is. [UnaChatListController.unseenCount] counts what arrived, and
 ///   a small button offers the way back (see [showJumpToLatest]).
 ///
-/// Give the room a floating composer and the keyboard take as bottom
-/// [padding]; the list keeps its end above it.
+/// Like a `ListView`, the list insets itself by what lies over it: under a
+/// `UnaScaffold` its newest message rests on the `footer` (a composer,
+/// which rides the keyboard) and its oldest stops under the app bar, with
+/// the messages scrolling beneath both. An explicit [padding] is used as it
+/// is given, in place of that.
 ///
 /// With reduced motion a new message fades in without moving anything, and
 /// with motion switched off it simply appears. The list must be given a
@@ -262,7 +265,9 @@ class UnaChatList<T> extends StatefulWidget {
   final ScrollController? scrollController;
 
   /// The padding around the messages, inside the scroll view. Defaults to
-  /// the theme's.
+  /// the theme's plus, at the top and the bottom, the `MediaQuery` padding:
+  /// the safe area, and under a `UnaScaffold` its bars and its footer.
+  /// Given, it is used as it is, as a `ListView`'s is.
   final EdgeInsetsGeometry? padding;
 
   /// The gap between two messages that are not in one run. Defaults to the
@@ -883,10 +888,37 @@ class _ChatListState<T> extends State<UnaChatList<T>> {
   Widget build(BuildContext context) {
     final theme = UnaTheme.of(context).chatListTheme;
     final direction = Directionality.of(context);
+    // What lies over the list's ends, as a `BoxScrollView` takes it: spent
+    // on the list's own padding, and not handed on to the messages.
+    final media = MediaQuery.maybeOf(context);
+    final insets = widget.padding == null && media != null
+        ? media.padding.copyWith(left: 0, right: 0)
+        : EdgeInsets.zero;
     final padding =
         (widget.padding ?? theme.padding ?? const EdgeInsets.all(12)).resolve(
           direction,
-        );
+        ) +
+        insets;
+
+    Widget sliver = _ChatSliverList(
+      scope: _scope,
+      alignToTop: widget.alignment == UnaChatListAlignment.top,
+      surroundingExtent: padding.vertical,
+      delegate: SliverChildBuilderDelegate(
+        _buildChild,
+        childCount: _childCount,
+        findChildIndexCallback: _findChild,
+      ),
+    );
+    // The same wrapper whether or not there is anything to take off.
+    if (media != null) {
+      sliver = MediaQuery(
+        data: widget.padding == null
+            ? media.copyWith(padding: media.padding.copyWith(top: 0, bottom: 0))
+            : media,
+        child: sliver,
+      );
+    }
 
     Widget list = CustomScrollView(
       controller: _scroll,
@@ -894,19 +926,7 @@ class _ChatListState<T> extends State<UnaChatList<T>> {
       physics: widget.physics,
       keyboardDismissBehavior: widget.keyboardDismissBehavior,
       slivers: [
-        SliverPadding(
-          padding: padding,
-          sliver: _ChatSliverList(
-            scope: _scope,
-            alignToTop: widget.alignment == UnaChatListAlignment.top,
-            surroundingExtent: padding.vertical,
-            delegate: SliverChildBuilderDelegate(
-              _buildChild,
-              childCount: _childCount,
-              findChildIndexCallback: _findChild,
-            ),
-          ),
-        ),
+        SliverPadding(padding: padding, sliver: sliver),
       ],
     );
     list = NotificationListener<ScrollNotification>(

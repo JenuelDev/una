@@ -175,8 +175,15 @@ A control of your own joins a form as a `UnaFormField<T>(id:, builder:)`
   magnifier icon, a clear button; Escape clears, `clearOnEscape: false`
   stops it).
 - A focused field scrolls itself clear of the keyboard and of a
-  scaffold's footer.
-- `UnaKeyboardToolbar` puts previous/next/done above the software keyboard.
+  scaffold's footer, whole: with the label, description and error its
+  form field gives it. The page it is in has to scroll
+  (`UnaPageContainer(scrollable: true)`, a `ListView`); see
+  [keyboard.md](keyboard.md) for the whole of it.
+- `textInputAction: TextInputAction.next` moves on to the next field;
+  dragging the page lets the keyboard go on a phone.
+- `UnaKeyboardToolbar` puts previous/next/done above the software keyboard
+  (`keyboardToolbarBuilder:` on the field), for a number pad with no
+  return key.
 
 See also: [text-field.md](../components/text-field.md),
 [select.md](../components/select.md),

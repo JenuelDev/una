@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:una/src/components/decorator.dart';
 import 'package:una/src/components/divider.dart';
+import 'package:una/src/components/keyboard_avoider.dart';
 import 'package:una/src/components/sheet.dart';
 import 'package:una/src/components/skeleton.dart';
 import 'package:una/src/components/tooltip.dart';
@@ -269,6 +270,7 @@ class UnaSidebarScaffold extends StatefulWidget {
     this.initiallyOpen = true,
     this.onOpenChanged,
     this.keyboardShortcut = true,
+    this.resizeToAvoidBottomInset = true,
     this.borderRadius,
   });
 
@@ -292,6 +294,14 @@ class UnaSidebarScaffold extends StatefulWidget {
   /// Whether `⌘B` on an Apple platform, `Ctrl+B` elsewhere, toggles the
   /// sidebar.
   final bool keyboardShortcut;
+
+  /// Whether [body] ends at the software keyboard, as a `UnaScaffold`'s
+  /// does: it is wrapped in a `KeyboardAvoider`, so a page with no scaffold
+  /// of its own is not typed into behind the keys, and a `UnaScaffold` in
+  /// it finds the room already made. Turn it off for a page that should
+  /// stay as it is under the keyboard, or that has a bottom bar of its own
+  /// the keyboard should cover.
+  final bool resizeToAvoidBottomInset;
 
   /// Rounds and clips the scaffold's corners.
   ///
@@ -537,7 +547,10 @@ class _SidebarScaffoldState extends State<UnaSidebarScaffold> {
     final isMobile = _isMobile;
     final open = controller.isOpen;
 
-    var content = widget.body;
+    Widget content = KeyboardAvoider(
+      enabled: widget.resizeToAvoidBottomInset,
+      child: widget.body,
+    );
 
     if (sidebar.variant == UnaSidebarVariant.inset && !isMobile) {
       final margin = (sidebarTheme.insetMargin ?? const EdgeInsets.all(8))

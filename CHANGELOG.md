@@ -291,6 +291,16 @@ the class's new name (`UnaPopoverController.show` was
 - **Icons and utilities**: `PhosphorIcon` keeps a small icon's line weight
   (`PhosphorIconTheme`); `Haptics` (`UnaThemeData(haptics: false)`);
   `DismissShortcut`, `isShownOnTop`, `Focusable.visibleOnly`.
+- **The software keyboard**: a focused `UnaTextField` brings its whole
+  field into view (the label, description and error of its form field
+  with it, clear of the bars and a `footer`), not the caret alone;
+  popovers, menus, select lists and `showUnaPopover` keep above the
+  keyboard and are no taller than what it leaves; `KeyboardAvoider`, for a
+  screen with no scaffold, and `UnaSidebarScaffold.resizeToAvoidBottomInset`;
+  on Android and iOS a drag on a scroll view lets the keyboard go
+  (`UnaScrollBehavior(keyboardDismissBehavior:)` says otherwise); a debug
+  build says so when a focused field is behind the keyboard
+  (`KeyboardAvoider.debugCheckCoveredFields`).
 - **Accessibility and localisation**: semantics roles and names on menus,
   tabs, dialogs, landmarks, sliders and pickers; fields named through
   `semanticLabel` or `InputDecoratorScope`; English `UnaLocalizations`
@@ -298,6 +308,15 @@ the class's new name (`UnaPopoverController.show` was
 
 ### Fixed
 
+- A field focused in a sheet could end up behind the sheet's actions: the
+  sheet eased after the keyboard and closed over the field once it had
+  shown itself. A sheet follows the keyboard frame by frame, as a scaffold
+  does.
+- A dialog told its content of the keyboard it had already made room for,
+  so a scaffold or a list inside made room again.
+- A `UnaChatList` under a `UnaScaffold` hid its newest message behind the
+  `footer` and its oldest behind the app bar. With no `padding` of its own
+  it insets itself by the `MediaQuery` padding, as a `ListView` does.
 - Popovers, menus, select lists, date pickers and tooltips stayed on screen
   when their anchor was hidden (`IndexedStack`, `Offstage`, an `Opacity` of
   zero, a kept-alive page).

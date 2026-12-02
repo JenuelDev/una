@@ -97,6 +97,9 @@ Widget conversation(List<Message> messages) {
   (`item.isFirstInGroup`, `item.isLastInGroup`); `onStartReached` is the
   place to load older messages.
 - `UnaChatListController.scrollToEnd()` scrolls to the newest message.
+- Under a `UnaScaffold` the list insets itself by the app bar and the
+  `footer` (the composer goes there and rides the keyboard:
+  [keyboard.md](keyboard.md)). Give it a `padding` only to replace that.
 - `UnaChatBubble` aligns itself to its side, wraps at a fraction of the width
   and follows its content's size on a spring. `UnaTypingIndicator` is the
   three dots that go in one while a reply is pending.

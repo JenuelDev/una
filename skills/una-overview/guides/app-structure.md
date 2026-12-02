@@ -51,8 +51,10 @@ UnaScaffold(
   is right on the first frame.
 - With `resizeToAvoidBottomInset` (the default) the body ends where the
   keyboard begins and sees no `viewInsets.bottom` of its own; the footer,
-  the bottom sheet and the FAB ride up with the keyboard. Pass `false` to
-  handle the keyboard yourself.
+  the bottom sheet and the FAB ride up with the keyboard. A body with a
+  text field in it has to scroll, so that the field can be brought into
+  what is left ([keyboard.md](keyboard.md)). Pass `false` only for a page
+  that should stay as it is under the keyboard, never to hide an overflow.
 - `systemOverlayStyle` styles the system bars; by default they are
   transparent with icons that read on the page.
 

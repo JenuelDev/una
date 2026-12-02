@@ -1626,6 +1626,79 @@ ticks only for a finger's changes, as the board and the wheel do.
 - `UnaListDetailLayout` on a phone is a nested `Navigator` under a
   `NavigatorPopHandler(enabled: detail != null)`.
 
+## The keyboard
+
+Two jobs, each done once: **room** (the screen ends at the keyboard) and
+**reveal** (the field being typed in is scrolled into what is left). The
+skill's `guides/keyboard.md` is the app-side story.
+
+- **Room is the frame's, and whoever makes it removes the inset.**
+  `UnaScaffold` (body and bottom slots), `_SheetInsets`, `UnaDialog`,
+  `UnaSidebarScaffold` and `KeyboardAvoider` each end what they hold at the
+  keyboard and hand it a `MediaQuery` with `viewInsets.bottom` 0, or the
+  next one in makes room again (a dialog did not, until it was found).
+- **Follow the keyboard rigidly.** The platform animates the inset frame
+  by frame. A sheet eased after it (`AnimatedPadding`, 200 ms) was still
+  shrinking when the keyboard had stopped, which is the last a focused
+  field hears of it: the field showed itself, then the sheet closed over
+  it. Nothing that makes room animates.
+- **Reveal is the editable text's, widened.** `EditableText` asks
+  `showOnScreen` for its caret with `scrollPadding` around it (ours takes
+  in the bars: `_defaultScrollPadding`). `RevealField`
+  (`lib/src/utils/field_reveal.dart`, internal) rewrites the request to
+  the largest `FieldBounds` around it that fits in the nearest viewport
+  with the same padding: `UnaTextField` marks its own box and
+  `InputDecorator` the label, control, description and error. Taller than
+  the view (a long text area), the caret's request is kept, since a view
+  asked for more than it can show shows one end, not the caret's. It
+  stands **outside the field's own `SingleChildScrollView`**: that
+  viewport answers first, and the walk up stops at the first viewport.
+- **An overlay's screen ends at the keyboard**
+  (`PositionDelegate.bottomInset`: the fallback chain, the shift and the
+  constraints; `_PointPositionDelegate`; `_AnchorRectLayout`'s padding).
+  The inset is the **overlay's** (`OverlayPortal` gives its child the
+  overlay's `viewInsets` since Flutter 3.50; `_keyboardOver` reads the
+  same without a dependency), not the anchor's, which under a scaffold is
+  0. A showing `Portal` observes the window's metrics, only while showing:
+  the overlay's `MediaQuery` is not its own dependency.
+- **A drag lets the keyboard go on Android, iOS and Fuchsia**
+  (`UnaScrollBehavior.getKeyboardDismissBehavior`), through Flutter's own
+  listener in every `ScrollView`, which answers to **any** scroll
+  notification from below, whatever its depth. So what must keep the
+  keyboard keeps its scroll notifications to itself: a text field (its
+  inner scroll view is `manual` too) and a `Portal`'s overlay (a
+  `ScrollConfiguration` copy that says `manual`, an absorbing
+  `NotificationListener`, and a `ScrollNotificationObserver` of its own so
+  that a popover opened from inside one still follows its anchor).
+- **The debug check** (`KeyboardCoverCheck`, internal, in debug builds
+  around every `UnaTextField`) reads the *view's* insets, since a scaffold
+  body's `MediaQuery` says 0, looks 500 ms after the keyboard last moved,
+  and starts no timer without a keyboard, so no test is left with one. It
+  is a `debugPrint`, not a reported error: it is a heuristic.
+- **Tests give the view its insets**
+  (`tester.view.viewInsets = FakeViewPadding(bottom: …)`, physical
+  pixels), not a `MediaQuery`: `EditableText` and `Portal` hear
+  `didChangeMetrics`. `test/src/components/keyboard_test.dart`;
+  `test/skill_keyboard_recipe_test.dart` holds the guide's helper verbatim
+  and fails when the two differ.
+- Checked in the iOS 27.2 Simulator, natively and in Safari (which reports
+  its keyboard, the bar over it included, as `viewInsets`). Android Chrome
+  is unchecked. `TextInputAction` and `TextInputType` are not exported by
+  `widgets.dart`: app code imports `services.dart`.
+- **A scroll view of our own takes the `MediaQuery` padding itself.** A
+  `CustomScrollView` does not, unlike a `BoxScrollView`: `UnaChatList`
+  hid its newest message behind a scaffold's `footer` and its oldest
+  behind the bar until it added the vertical padding to its own (and took
+  it off for its messages). An explicit `padding` replaces that, as a
+  `ListView`'s does. The audit of the demo apps found it.
+- **A demo app is only "tested against the local una" after `flutter pub
+  get` in it.** With a lock made against git its package config still
+  points at the pub cache, whatever `pubspec_overrides.yaml` says; a
+  green suite then says nothing about this checkout (and the lock that
+  `pub get` rewrites must not be committed there).
+- Known limit: the last field of a sheet's scrolling content ends flush
+  with the scroll view, so its focus ring is cut at the bottom.
+
 ## Overlays, sheets and pickers
 
 - **One controller.** `UnaPopoverController` drives popovers, context menus,
