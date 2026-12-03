@@ -52,7 +52,7 @@ class ButtonVariantsExample extends StatelessWidget {
 
 ## Over a picture
 
-`UnaButton.glass` and `UnaIconButton.glass` put a button on a round piece of the theme's glass, for a photograph, a map or a video that any fill would hide. It is Liquid Glass wherever the app draws Liquid Glass (iOS and macOS unless the theme says otherwise) and Una kit's frosted glass elsewhere. Disabled, it dims what is on the glass, not the glass. Each is a backdrop filter, so use a few over a picture, not one on every row of a list.
+`UnaButton.glass` and `UnaIconButton.glass` put a button on a round piece of the theme's glass, for a photograph, a map or a video that any fill would hide. It is Liquid Glass wherever the app draws Liquid Glass (iOS and macOS unless the theme says otherwise) and Serverpod Una's frosted glass elsewhere. Disabled, it dims what is on the glass, not the glass. Each is a backdrop filter, so use a few over a picture, not one on every row of a list.
 
 ```dart
 import 'package:flutter/widgets.dart';

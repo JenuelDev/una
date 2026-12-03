@@ -6,7 +6,7 @@ final liquidGlassDoc = ComponentDoc(
   slug: 'liquid_glass',
   title: 'Liquid Glass',
   description:
-      "On iOS and macOS Una kit draws its bars, its floating surfaces and its "
+      "On iOS and macOS Serverpod Una draws its bars, its floating surfaces and its "
       "lens controls with Apple's Liquid Glass, through the "
       '`liquid_glass_widgets` package, and its own frosted glass everywhere '
       'else. Nothing in your code changes. The same widgets switch material.',
@@ -14,7 +14,7 @@ final liquidGlassDoc = ComponentDoc(
     children: [
       const DocParagraph(
         'Liquid Glass bends and lights what is behind it instead of only '
-        'blurring it. Una kit uses it where Apple does, for the layer that '
+        'blurring it. Una uses it where Apple does, for the layer that '
         'floats over the content. Cards, list rows, fields and the buttons '
         'in your content stay as they are on every platform.',
       ),
@@ -60,7 +60,7 @@ final liquidGlassDoc = ComponentDoc(
             'On a phone or a tablet a `UnaDropdownMenu` morphs out of the button '
             'that opens it on a spring and gathers back into it when it '
             'closes, still driven by a `UnaPopoverController`. A desktop menu, '
-            'a right-click or long-press menu and a submenu are Una kit '
+            'a right-click or long-press menu and a submenu are Una '
             'popovers on glass.',
           ),
           DocParagraph(
@@ -96,7 +96,7 @@ final liquidGlassDoc = ComponentDoc(
             '`WidgetsFlutterBinding.ensureInitialized()`. Without it the '
             'first glass surfaces come in a frame or two late, and the '
             'package\'s progress messages reach the console. If the '
-            'shaders fail to load, Una kit draws its frosted glass instead '
+            'shaders fail to load, Una draws its frosted glass instead '
             'for the life of the app.',
           ),
           DocParagraph(
@@ -127,7 +127,7 @@ final liquidGlassDoc = ComponentDoc(
             'and popovers and dialogs with 24-point corners. A screen is '
             'laid out the same whether it is frosted or liquid, so '
             'switching material moves nothing. Desktop sizes, macOS '
-            'included, are Una kit\'s own.',
+            'included, are Una\'s own.',
           ),
         ],
       ),
@@ -147,7 +147,7 @@ final liquidGlassDoc = ComponentDoc(
             'too, at a cost in frames). Menus, popovers and dialogs get a '
             'stronger blur, a lighter body and a hairline edge, so they '
             'read over a white page and a busy one. When the system asks '
-            'for more contrast, Una kit draws its frosted glass instead '
+            'for more contrast, Una draws its frosted glass instead '
             '(`LiquidGlassTheme.respectSystemAccessibility`).',
           ),
           DocParagraph(

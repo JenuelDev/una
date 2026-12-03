@@ -19,6 +19,7 @@ dependencies:
   disco: ^1.0.3+1
   syntax_highlight: ^0.5.0
   url_launcher: ^6.3.3
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -33,6 +34,9 @@ flutter:
     # Photos, portraits and logos the docs examples show; see
     # assets/images/README.md.
     - assets/images/
+    # The Serverpod Una logo, on a dark and a light page, and its mark
+    # alone for the web icons.
+    - assets/brand/
     # Each docs example directory is bundled so the doc pages can show the
     # exact source file that renders the preview.
     - lib/docs/examples/accordion/

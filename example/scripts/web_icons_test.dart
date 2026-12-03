@@ -1,88 +1,97 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:example/common/una_logo.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:una/una.dart';
 
-/// Paints the web app's icons in `web/` from the Una mark, in the light
-/// primary of the editor's Slate palette.
+/// Paints the web app's icons in `web/icons/`: the Serverpod mark
+/// (`assets/brand/serverpod-mark.svg`) on a dark blue gradient.
 ///
 /// Not part of the suite (it is outside `test/`). From `example/`:
 ///
 ///     flutter test scripts/web_icons_test.dart
 ///
-/// The favicon and the plain icons are the [UnaLogo] widget itself,
-/// rendered at a higher pixel ratio; the full-bleed squares a platform
-/// masks itself (the maskable icons, the Apple touch icon) are its
-/// [UnaMarkPainter] with square corners.
+/// The favicon (`web/favicon.png`, `web/favicon.ico`) is serverpod.dev's
+/// and is not written here. The plain icons are a rounded tile on a
+/// transparent ground; the squares a platform masks itself (the maskable
+/// icons, the Apple touch icon) are full bleed, with the mark inside the
+/// maskable safe zone.
 void main() {
-  const slateSeed = Color(0xFF64748B);
-
   testWidgets('writes the web icons', (tester) async {
-    final scheme = UnaColorScheme.fromSeed(slateSeed);
-    final theme = UnaThemeData(colorScheme: scheme);
-    // ignore: avoid_print
-    print(
-      'Slate primary ${_hex(scheme.primary)}, ink '
-      '${_hex(scheme.primaryForeground)}, page ${_hex(scheme.background)}',
-    );
-
-    final key = GlobalKey();
-    await tester.pumpWidget(
-      UnaTheme(
-        data: theme,
-        child: Directionality(
-          textDirection: TextDirection.ltr,
-          child: Center(
-            child: RepaintBoundary(
-              key: key,
-              child: const UnaLogo(showWordmark: false),
-            ),
-          ),
-        ),
-      ),
-    );
-    final boundary =
-        key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-    final tile = boundary.size.width;
-
-    Future<void> logo(String path, int size) async {
-      final image = await boundary.toImage(pixelRatio: size / tile);
-      await _write(path, image);
-    }
-
-    Future<void> square(String path, int size, {required double glyph}) async {
-      final recorder = ui.PictureRecorder();
-      UnaMarkPainter(
-        color: scheme.primary,
-        ink: scheme.primaryForeground,
-        radius: 0,
-        glyph: glyph,
-      ).paint(Canvas(recorder), Size.square(size.toDouble()));
-      await _write(path, await recorder.endRecording().toImage(size, size));
-    }
-
     await tester.runAsync(() async {
-      await logo('web/favicon.png', 32);
-      await logo('web/icons/Icon-192.png', 192);
-      await logo('web/icons/Icon-512.png', 512);
+      final svg = File('assets/brand/serverpod-mark.svg').readAsStringSync();
+      final mark = await vg.loadPicture(SvgStringLoader(svg), null);
+
+      Future<void> icon(
+        String path,
+        int size, {
+        required double markHeight,
+        bool tile = false,
+      }) async {
+        final side = size.toDouble();
+        final box = Offset.zero & Size.square(side);
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder);
+        if (tile) {
+          canvas.clipRSuperellipse(
+            RSuperellipse.fromRectAndRadius(
+              box.deflate(side * .04),
+              Radius.circular(side * .22),
+            ),
+          );
+        }
+        canvas.drawRect(
+          box,
+          Paint()
+            ..shader = const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF173A86), Color(0xFF0B1A3A), Color(0xFF060D20)],
+              stops: [0, .55, 1],
+            ).createShader(box),
+        );
+        // A soft light from above, behind the mark.
+        canvas.drawRect(
+          box,
+          Paint()
+            ..shader = RadialGradient(
+              center: const Alignment(0, -.35),
+              radius: .7,
+              colors: [
+                const Color(0xFF3CC5FE).withValues(alpha: .22),
+                const Color(0xFF3CC5FE).withValues(alpha: 0),
+              ],
+            ).createShader(box),
+        );
+        final art = mark.size;
+        final scale = side * markHeight / art.height;
+        canvas
+          ..save()
+          ..translate(
+            (side - art.width * scale) / 2,
+            (side - art.height * scale) / 2,
+          )
+          ..scale(scale)
+          ..drawPicture(mark.picture)
+          ..restore();
+        final image = await recorder.endRecording().toImage(size, size);
+        final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+        image.dispose();
+        File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
+      }
+
+      // The mark is about two-thirds as wide as it is tall, so a height of
+      // .5 keeps it inside the maskable safe zone (a circle of .8).
+      assert(math.sqrt(.34 * .34 + .25 * .25) * .5 * 2 < .8);
+      await icon('web/icons/Icon-192.png', 192, markHeight: .56, tile: true);
+      await icon('web/icons/Icon-512.png', 512, markHeight: .56, tile: true);
       // iOS rounds the touch icon itself and fills transparency with black.
-      await square('web/icons/apple-touch-icon.png', 180, glyph: .62);
-      // The art inside the maskable safe zone, the middle 80 %.
-      await square('web/icons/Icon-maskable-192.png', 192, glyph: .5);
-      await square('web/icons/Icon-maskable-512.png', 512, glyph: .5);
+      await icon('web/icons/apple-touch-icon.png', 180, markHeight: .58);
+      await icon('web/icons/Icon-maskable-192.png', 192, markHeight: .5);
+      await icon('web/icons/Icon-maskable-512.png', 512, markHeight: .5);
+      mark.picture.dispose();
     });
   });
 }
-
-Future<void> _write(String path, ui.Image image) async {
-  final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-  image.dispose();
-  File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
-}
-
-String _hex(Color color) =>
-    '#${color.toARGB32().toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';

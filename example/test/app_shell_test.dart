@@ -74,7 +74,7 @@ void main() {
       expect(find.byType(UnaSidebar), findsOneWidget);
       expect(find.text('Components'), findsWidgets);
       expect(
-        find.textContaining('Una kit is a Flutter implementation'),
+        find.textContaining('Serverpod Una is a Flutter implementation'),
         findsOneWidget,
       );
       // The first route: nothing to go back to.

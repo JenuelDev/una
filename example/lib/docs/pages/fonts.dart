@@ -4,7 +4,7 @@ final fontsDoc = ComponentDoc(
   slug: 'fonts',
   title: 'Fonts',
   description:
-      'Una kit bundles no text fonts (only its Phosphor icons). Text uses '
+      'Serverpod Una bundles no text fonts (only its Phosphor icons). Text uses '
       'the platform font until you choose one, from Google Fonts at '
       'runtime or from your own assets.',
   body: (context) => const DocProse(

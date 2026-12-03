@@ -137,7 +137,7 @@ class HomePage extends StatelessWidget {
             'and guides on app structure, theming, layout, forms and the '
             'mistakes to avoid. Copy the folder into your project\'s skills '
             'directory (`.claude/skills/` for Claude Code) and the agent '
-            'writes Una kit the way these pages do. Its component pages are '
+            'writes Serverpod Una the way these pages do. Its component pages are '
             'generated from this documentation, so the two do not drift.',
           ),
         ],

@@ -20,7 +20,7 @@ class DividerBasicExample extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Una kit', style: theme.textTheme.small),
+          Text('Serverpod Una', style: theme.textTheme.small),
           const SizedBox(height: 4),
           Text(
             'A design system for Flutter.',

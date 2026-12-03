@@ -33,7 +33,7 @@ import 'package:una/una.dart';
 const PhosphorIcon(PhosphorIconsRegular.house)''',
           ),
           DocParagraph(
-            'The fonts are bundled with Una kit, so there is no second '
+            'The fonts are bundled with Serverpod Una, so there is no second '
             'dependency and nothing to declare in your pubspec. The '
             'constants are `const IconData`, which keeps Flutter\'s icon '
             'tree-shaking working, so a release build carries only the '
@@ -129,7 +129,7 @@ UnaTheme(
           id: 'icons_selected',
           title: 'Regular and fill for selected states',
           description:
-              'The convention throughout Una kit is the regular weight at '
+              'The convention throughout Una is the regular weight at '
               'rest and the fill weight of the same icon when selected. It '
               'is what `UnaNavigationDestination.selectedIcon` is for.',
           builder: (_) => const IconsSelectedExample(),
@@ -204,7 +204,7 @@ UnaTheme(
         children: [
           DocParagraph(
             'Phosphor Icons are MIT licensed. The notice is part of '
-            "Una kit's own `LICENSE`, which Flutter collects onto an "
+            "Una's own `LICENSE`, which Flutter collects onto an "
             "app's licence page automatically.",
           ),
         ],

@@ -571,48 +571,129 @@ class ComponentsSection extends StatelessWidget {
       builder: (context, _) {
         final section = appSectionProvider.of(context);
         final current = section.value;
-        return UnaNavigationScaffold(
-          // With the bar in the shell, the page has no bars of its own.
-          layout: inShell
-              ? UnaNavigationLayout.bottomBar
-              : UnaNavigationLayout.auto,
-          showMobileAppBar: !inShell,
-          showBottomBar: !inShell,
-          selectedIndex: current.index,
-          onDestinationSelected: (index) =>
-              section.value = AppSection.values[index],
-          destinations: _destinations,
-          // Leading, not the title: a phone's bar keeps the leading widget
-          // and its actions only.
-          leading: const UnaLogo(),
-          actions: _actions,
-          // Both stay built, so switching keeps the page you were on and
-          // the showcase's scroll; the hidden one is off stage and its
-          // tickers stop. Introduction and Components are one docs
-          // browser, which opens the page each stands for.
-          body: IndexedStack(
-            index: current.isDocs ? 1 : 0,
-            children: [
-              TickerMode(
-                enabled: !current.isDocs,
-                child: const ShowcaseScreen(),
-              ),
-              TickerMode(
-                enabled: current.isDocs,
-                // The docs browser fills its box and does not inset itself
-                // for bars laid over it: it starts below the top bar and
-                // ends above the bottom one.
-                child: _UnderBars(
-                  child: ComponentsScreen(
-                    section: current,
-                    onSectionChanged: (next) => section.value = next,
+        // Read outside the layout callback, which solidart does not track.
+        final editorOpen = themeEditorOpenProvider.of(context).value;
+        return LayoutBuilder(
+          builder: (context, constraints) => UnaNavigationScaffold(
+            // With the bar in the shell, the page has no bars of its own.
+            layout: inShell
+                ? UnaNavigationLayout.bottomBar
+                : UnaNavigationLayout.auto,
+            showMobileAppBar: !inShell,
+            showBottomBar: !inShell,
+            selectedIndex: current.index,
+            onDestinationSelected: (index) =>
+                section.value = AppSection.values[index],
+            destinations: _destinations,
+            // Leading, not the title: a phone's bar keeps the leading widget
+            // and its actions only.
+            leading: const UnaLogo(),
+            actions: _actionsFit(context, constraints.maxWidth)
+                ? _actions
+                : [_SettingsMenu(editorOpen: editorOpen)],
+            // Both stay built, so switching keeps the page you were on and
+            // the showcase's scroll; the hidden one is off stage and its
+            // tickers stop. Introduction and Components are one docs
+            // browser, which opens the page each stands for.
+            body: IndexedStack(
+              index: current.isDocs ? 1 : 0,
+              children: [
+                TickerMode(
+                  enabled: !current.isDocs,
+                  child: const ShowcaseScreen(),
+                ),
+                TickerMode(
+                  enabled: current.isDocs,
+                  // The docs browser fills its box and does not inset itself
+                  // for bars laid over it: it starts below the top bar and
+                  // ends above the bottom one.
+                  child: _UnderBars(
+                    child: ComponentsScreen(
+                      section: current,
+                      onSectionChanged: (next) => section.value = next,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
+    );
+  }
+}
+
+/// Whether the logo and the three [_actions] fit side by side in a bar
+/// [width] wide; where they do not, they fold into a [_SettingsMenu].
+bool _actionsFit(BuildContext context, double width) {
+  final theme = UnaTheme.of(context);
+  final bar = theme.appBarTheme;
+  final padding = (bar.padding ?? const EdgeInsets.symmetric(horizontal: 24))
+      .resolve(Directionality.of(context));
+  final gapSm = theme.layoutTheme.gap(GapSize.sm);
+  final needed =
+      padding.horizontal +
+      UnaLogo.widthOf(context) +
+      (bar.gap ?? 24) +
+      _actions.length * theme.style.iconButtonSize +
+      (_actions.length - 1) * gapSm;
+  return needed <= width;
+}
+
+/// The bar's settings folded into one button, for a bar too narrow for
+/// the logo and the three buttons side by side.
+class _SettingsMenu extends StatelessWidget {
+  const _SettingsMenu({required this.editorOpen});
+
+  /// Whether the theme editor is open, which the menu marks.
+  final bool editorOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final isLight = UnaTheme.of(context).brightness == Brightness.light;
+    final isLtr = Directionality.of(context) == TextDirection.ltr;
+    return UnaDropdownMenu(
+      items: [
+        UnaMenuItem(
+          leading: PhosphorIcon(
+            isLight ? PhosphorIconsRegular.moon : PhosphorIconsRegular.sun,
+          ),
+          onPressed: () => toggleThemeMode(context),
+          child: Text(isLight ? 'Dark mode' : 'Light mode'),
+        ),
+        UnaMenuItem(
+          leading: PhosphorIcon(
+            isLtr
+                ? PhosphorIconsRegular.textAlignRight
+                : PhosphorIconsRegular.textAlignLeft,
+          ),
+          onPressed: () => directionalityProvider
+              .of(context)
+              .updateValue(
+                (value) => value == TextDirection.ltr
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+              ),
+          child: Text(isLtr ? 'Right to left' : 'Left to right'),
+        ),
+        UnaMenuItem(
+          leading: const PhosphorIcon(PhosphorIconsRegular.paintBrush),
+          onPressed: () {
+            final open = themeEditorOpenProvider.of(context);
+            open.value = !open.value;
+          },
+          child: Text(
+            editorOpen ? 'Hide the theme editor' : 'Show the theme editor',
+          ),
+        ),
+      ],
+      builder: (context, controller, _) => UnaIconButton.ghost(
+        icon: const PhosphorIcon(
+          PhosphorIconsRegular.dotsThree,
+          semanticLabel: 'Settings',
+        ),
+        onPressed: controller.toggle,
+      ),
     );
   }
 }
