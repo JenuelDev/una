@@ -308,6 +308,16 @@ the class's new name (`UnaPopoverController.show` was
 
 ### Fixed
 
+- Safari on an iPhone zoomed the page in, and left it zoomed, when a text
+  field that Flutter had focused by itself (an `autofocus`, a field focused
+  after a message was sent) was then tapped: Safari zooms for a text input
+  under 16 pixels, and since Flutter 3.47 a Flutter page may zoom. A
+  `UnaTextField` keeps the engine's hidden input at 16 pixels there, so
+  there is nothing to zoom for; a pinch still zooms.
+- A field's focus ring was cut off at both sides in a sheet or a dialog
+  whose content scrolled, and over the first field and under the last: the
+  scrolling content is clipped by the surface's edges now, not by its own
+  box.
 - A field focused in a sheet could end up behind the sheet's actions: the
   sheet eased after the keyboard and closed over the field once it had
   shown itself. A sheet follows the keyboard frame by frame, as a scaffold

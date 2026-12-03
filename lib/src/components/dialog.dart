@@ -20,6 +20,7 @@ import 'package:una/src/utils/entrance.dart';
 import 'package:una/src/utils/expanded_actions_theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/hit_area.dart';
+import 'package:una/src/utils/margin_clip.dart';
 import 'package:una/src/utils/position.dart';
 import 'package:una/src/utils/route_theme.dart';
 import 'package:una/src/utils/separated_iterable.dart';
@@ -942,6 +943,9 @@ class UnaDialog extends StatelessWidget {
         );
 
         if (effectiveScrollable) {
+          final scrollSides = effectivePadding.resolve(
+            Directionality.of(context),
+          );
           widget = BoxyColumn(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: effectiveMainAxisAlignment,
@@ -954,9 +958,23 @@ class UnaDialog extends StatelessWidget {
               if (effectiveDescription != null && effectiveDescriptionPinned)
                 effectiveDescription,
               Flexible(
-                child: SingleChildScrollView(
-                  padding: effectiveScrollPadding,
-                  child: widget,
+                // The dialog's padding is around the scroll view, so its
+                // box is as wide as the content and a focus ring would be
+                // cut off at its sides: it is clipped by the dialog's edges
+                // instead, and over and under by its box and a ring's
+                // width.
+                child: MarginClip(
+                  margin: EdgeInsets.fromLTRB(
+                    scrollSides.left,
+                    theme.style.ringWidth,
+                    scrollSides.right,
+                    theme.style.ringWidth,
+                  ),
+                  child: SingleChildScrollView(
+                    padding: effectiveScrollPadding,
+                    clipBehavior: Clip.none,
+                    child: widget,
+                  ),
                 ),
               ),
               // Pinned actions

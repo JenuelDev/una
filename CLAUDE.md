@@ -1696,8 +1696,31 @@ skill's `guides/keyboard.md` is the app-side story.
   points at the pub cache, whatever `pubspec_overrides.yaml` says; a
   green suite then says nothing about this checkout (and the lock that
   `pub get` rewrites must not be committed there).
-- Known limit: the last field of a sheet's scrolling content ends flush
-  with the scroll view, so its focus ring is cut at the bottom.
+- **A sheet's and a dialog's scroll view does not clip; a `MarginClip`
+  around it does** (`lib/src/utils/margin_clip.dart`, internal). Their
+  padding is around the scroll view, so its box is as wide as the content,
+  and once the content overflows (over a keyboard, mostly) a scroll view's
+  own clip cut a field's focus ring off at both sides, over the first field
+  and under the last. The clip is the box grown to the surface's edges at
+  the sides and by `style.ringWidth` over and under
+  (`scroll_ring_clip_test.dart` reads the pixels).
+- **Safari on an iPhone zooms the page for an input under 16 pixels, and
+  Flutter's hidden input has the field's font size** (15 on a phone). Since
+  Flutter 3.47 the engine's viewport allows zoom (`maximum-scale=5.0`), so
+  it happens (flutter/flutter#196959) — but only sometimes: the engine
+  focuses with `preventScroll`, for which WebKit neither scrolls nor zooms
+  (`-[WKContentView _zoomToRevealFocusedElement]`). A focus that was not
+  the user's (an `autofocus`, a focus after a route opened or a message was
+  sent) gets no keyboard, and the next tap on the field lands on the input
+  itself: WebKit refocuses it its own way, and zooms to 16 / font size.
+  `preventTextInputZoom` (`lib/src/utils/text_input_zoom/`, internal,
+  called by every `UnaTextField`) installs one style rule on iOS browsers,
+  `.flt-text-editing { font-size: 16px !important }`: the element is
+  transparent, so the size shows nowhere, and the viewport and a pinch to
+  zoom are left alone. Not `maximum-scale=1` in an app's `index.html`: the
+  engine replaces the viewport tag at start-up. To reproduce: focus a field
+  from a `Timer`, then tap it (`text_input_zoom_web_test.dart` holds the
+  rule; the zoom itself was checked in the Simulator's Safari).
 
 ## Overlays, sheets and pickers
 

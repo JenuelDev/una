@@ -26,6 +26,7 @@ import 'package:una/src/utils/computed_animation.dart';
 import 'package:una/src/utils/expanded_actions_theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/haptics.dart';
+import 'package:una/src/utils/margin_clip.dart';
 import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/position.dart';
 import 'package:una/src/utils/release_velocity.dart';
@@ -1741,12 +1742,23 @@ class _SheetContent extends StatelessWidget {
           if (!pinActions) ?actionsWidget,
         ];
         if (scrolled.isNotEmpty) {
-          body = SingleChildScrollView(
-            controller: scrollController,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: scrolled.separatedBy(SizedBox(height: gap)),
+          // The sheet's padding is around the scroll view, so its box is as
+          // wide as the content, and a focus ring or a shadow would be cut
+          // off at its sides: it is clipped by the sheet's edges instead,
+          // and over and under by its box and a focus ring's width, which
+          // the first and the last field need.
+          final ring = theme.style.ringWidth;
+          final sides = padding + safeArea;
+          body = MarginClip(
+            margin: EdgeInsets.fromLTRB(sides.left, ring, sides.right, ring),
+            child: SingleChildScrollView(
+              controller: scrollController,
+              clipBehavior: Clip.none,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: scrolled.separatedBy(SizedBox(height: gap)),
+              ),
             ),
           );
         }

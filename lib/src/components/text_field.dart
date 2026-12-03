@@ -31,6 +31,7 @@ import 'package:una/src/utils/hit_slop.dart';
 import 'package:una/src/utils/keyboard_cover_check.dart';
 import 'package:una/src/utils/pop_in.dart';
 import 'package:una/src/utils/separated_iterable.dart';
+import 'package:una/src/utils/text_input_zoom/text_input_zoom.dart';
 
 /// The smallest pointer target, in logical pixels: WCAG 2.5.8's 24.
 const double _minTarget = 24;
@@ -912,6 +913,8 @@ class UnaTextFieldState extends State<UnaTextField>
   @override
   void initState() {
     super.initState();
+    // Safari on an iPhone zooms the page for an input under 16 pixels.
+    preventTextInputZoom();
     effectiveFocusNode.addListener(onFocusChange);
 
     if (widget.controller == null) {

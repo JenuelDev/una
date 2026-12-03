@@ -307,6 +307,12 @@ never branch on `kIsWeb` for the keyboard. Safari adds a bar of its own
 over the keys (previous, next, done), which is counted as keyboard. The
 one difference is the tap outside a field, above.
 
+Safari on an iPhone zooms a page in for a text input under 16 pixels, and
+a phone's fields are 15. A `UnaTextField` keeps it from happening, so do
+not work around it: no `maximum-scale=1` in `web/index.html` (Flutter
+replaces the viewport tag when it starts) and no 16-point fields for its
+sake.
+
 See also: [app-structure.md](app-structure.md), [forms.md](forms.md),
 [overlays.md](overlays.md), [mistakes.md](mistakes.md),
 [text-field.md](../components/text-field.md),
