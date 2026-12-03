@@ -6,7 +6,7 @@ Contributions are welcome: bug reports, triage of [existing issues](https://gith
 
 ## Setup
 
-The repository has two Flutter projects, the `una` package at the root and the component library in `example/` (deployed to <https://unakit.dev/>):
+The repository has two Flutter projects, the `una` package at the root and the component library in `example/` (deployed to <https://una.serverpod.dev/>):
 
 ```bash
 flutter pub get

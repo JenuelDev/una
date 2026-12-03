@@ -5,7 +5,7 @@ The first release of `una`, a Flutter design system forked from
 Flutter's vocabulary, form factors, motion, Liquid Glass on Apple platforms
 and many new components. It needs Flutter 3.50 or later (Dart 3.14).
 The example app is the component library, at
-<https://unakit.dev/>; the source is at
+<https://una.serverpod.dev/>; the source is at
 <https://github.com/serverpod/una>.
 
 ### Changed from shad

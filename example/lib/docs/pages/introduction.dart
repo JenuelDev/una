@@ -67,7 +67,7 @@ final introductionDoc = ComponentDoc(
             'or radius, and every page restyles.',
           ),
           DocParagraph(
-            'These docs are at `https://unakit.dev/` and the '
+            'These docs are at `https://una.serverpod.dev/` and the '
             'package source is at `https://github.com/serverpod/una`.',
           ),
         ],

@@ -1,6 +1,6 @@
 # una component library
 
-The source of <https://unakit.dev/>: a showcase, a page for every
+The source of <https://una.serverpod.dev/>: a showcase, a page for every
 component with live previews and their source, guides, and a theme editor
 that restyles it all live.
 

@@ -4,7 +4,7 @@ description: >-
   desktop and phone metrics in one theme, Liquid Glass on iOS and macOS,
   and no Material dependency.
 version: 0.1.0
-homepage: https://unakit.dev/
+homepage: https://una.serverpod.dev/
 repository: https://github.com/serverpod/una
 issue_tracker: https://github.com/serverpod/una/issues
 topics:

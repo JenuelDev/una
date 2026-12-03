@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://unakit.dev/"><b>Component library</b></a> ·
+  <a href="https://una.serverpod.dev/"><b>Component library</b></a> ·
   <a href="#live-demos">Live demos</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#theming">Theming</a> ·
@@ -128,9 +128,9 @@ UnaThemeData(
 - **Every token is yours.** A style is a set of measured tokens (control heights, radii, shadows, type roles, glass, spacing, motion), changed with `StyleTokens.fluid.copyWith(...)`; each component also has its own theme on `UnaThemeData`.
 - **Motion on springs.** Durations and springs live on the style, an interrupted animation keeps its velocity, and reduced motion is honoured everywhere.
 
-The [theme editor](https://unakit.dev/) restyles the whole component library while you pick a look, a colour and a font, then hands you the `UnaThemeData` as code.
+The [theme editor](https://una.serverpod.dev/) restyles the whole component library while you pick a look, a colour and a font, then hands you the `UnaThemeData` as code.
 
-[![The component library at unakit.dev with the theme editor docked beside it](https://raw.githubusercontent.com/serverpod/una/main/doc/images/theme-editor.webp)](https://unakit.dev/)
+[![The component library at una.serverpod.dev with the theme editor docked beside it](https://raw.githubusercontent.com/serverpod/una/main/doc/images/theme-editor.webp)](https://una.serverpod.dev/)
 
 ## Quick start
 
@@ -181,7 +181,7 @@ class HomePage extends StatelessWidget {
 }
 ```
 
-The [component library](https://unakit.dev/) is the full reference, with a page per component and guides on theming, layout, form factors, motion, forms and overlays.
+The [component library](https://una.serverpod.dev/) is the full reference, with a page per component and guides on theming, layout, form factors, motion, forms and overlays.
 
 ## Skills for coding agents
 

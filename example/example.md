@@ -82,6 +82,6 @@ UnaThemeData(textTheme: UnaTextTheme.fromGoogleFont(GoogleFonts.inter))
 
 ## More
 
-The rest of this directory is the [component library](https://unakit.dev/):
+The rest of this directory is the [component library](https://una.serverpod.dev/):
 every component with live previews and their source, guides, and a theme
 editor. [`README.md`](README.md) says how to run it.
