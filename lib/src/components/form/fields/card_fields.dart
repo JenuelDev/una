@@ -48,6 +48,9 @@ class UnaCardNumberFormField extends UnaFormField<String> {
     /// Called with the digits when the keyboard's action key is pressed.
     ValueChanged<String>? onSubmitted,
 
+    /// The most digits the number may have; 19 takes the longest cards.
+    int maxLength = 16,
+
     /// Shown while the field is empty.
     Widget? placeholder,
 
@@ -78,6 +81,7 @@ class UnaCardNumberFormField extends UnaFormField<String> {
              onChanged: state.didChange,
              onCompleted: onCompleted,
              onSubmitted: onSubmitted,
+             maxLength: maxLength,
              placeholder: placeholder,
              leading: leading,
              trailing: trailing,

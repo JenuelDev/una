@@ -2,6 +2,7 @@ import 'package:example/docs/docs.dart';
 import 'package:example/docs/examples/card_fields/card_fields_basic.dart';
 import 'package:example/docs/examples/card_fields/card_fields_brand.dart';
 import 'package:example/docs/examples/card_fields/card_fields_form.dart';
+import 'package:example/docs/examples/card_fields/card_fields_max_length.dart';
 
 final cardFieldsDoc = ComponentDoc(
   slug: 'card_fields',
@@ -28,9 +29,21 @@ final cardFieldsDoc = ComponentDoc(
       description:
           '`UnaCardBrand.of` tells the brand from the first digits, which '
           'sets the length and the grouping of the number and the length of '
-          'the security code. `UnaCardNumberField.isValid` checks the '
-          'length and the check digit.',
+          'the security code. No number runs past `maxLength`, 16 by '
+          'default; `maxLength: 19` takes the few cards with longer '
+          'numbers. `UnaCardNumberField.isValid` checks the length and the '
+          'check digit.',
       builder: (_) => const CardFieldsBrandExample(),
+    ),
+    ComponentExample(
+      id: 'card_fields_max_length',
+      title: 'Longer numbers',
+      description:
+          'A card number has sixteen digits at most unless `maxLength` '
+          'says otherwise. With 19 the field takes the longest cards; Visa '
+          'and the other sixteen-digit brands still stop at sixteen, and '
+          'American Express at fifteen.',
+      builder: (_) => const CardFieldsMaxLengthExample(),
     ),
     ComponentExample(
       id: 'card_fields_form',

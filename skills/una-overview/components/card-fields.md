@@ -81,7 +81,7 @@ class _CardFieldsBasicExampleState extends State<CardFieldsBasicExample> {
 
 ## Brand and validity
 
-`UnaCardBrand.of` tells the brand from the first digits, which sets the length and the grouping of the number and the length of the security code. `UnaCardNumberField.isValid` checks the length and the check digit.
+`UnaCardBrand.of` tells the brand from the first digits, which sets the length and the grouping of the number and the length of the security code. No number runs past `maxLength`, 16 by default; `maxLength: 19` takes the few cards with longer numbers. `UnaCardNumberField.isValid` checks the length and the check digit.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -120,6 +120,57 @@ class _CardFieldsBrandExampleState extends State<CardFieldsBrandExample> {
             UnaCardNumberField.isValid(number)
                 ? 'A whole number: the check digit adds up.'
                 : 'Not a whole card number yet.',
+            style: theme.textTheme.muted,
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+## Longer numbers
+
+A card number has sixteen digits at most unless `maxLength` says otherwise. With 19 the field takes the longest cards; Visa and the other sixteen-digit brands still stop at sixteen, and American Express at fifteen.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:una/una.dart';
+
+class CardFieldsMaxLengthExample extends StatefulWidget {
+  const CardFieldsMaxLengthExample({super.key});
+
+  @override
+  State<CardFieldsMaxLengthExample> createState() =>
+      _CardFieldsMaxLengthExampleState();
+}
+
+class _CardFieldsMaxLengthExampleState
+    extends State<CardFieldsMaxLengthExample> {
+  String number = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = UnaTheme.of(context);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 320),
+      child: UnaColumn(
+        gap: GapSize.sm,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          UnaCardNumberField(
+            value: number,
+            // Sixteen digits by default. Nineteen takes the cards with
+            // longer numbers, such as UnionPay's (62…); a brand with
+            // shorter ones still stops at its own length.
+            maxLength: 19,
+            placeholder: const Text('1234 1234 1234 1234 123'),
+            onChanged: (value) => setState(() => number = value),
+          ),
+          Text(
+            '${number.length} of '
+            '${UnaCardNumberField.lengthFor(UnaCardBrand.of(number), maxLength: 19)}'
+            ' digits',
             style: theme.textTheme.muted,
           ),
         ],

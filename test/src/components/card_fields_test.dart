@@ -119,6 +119,23 @@ void main() {
       expect(UnaCardBrand.visa.cvcLength, 3);
       expect(UnaCardBrand.unionPay.numberLengths, [16, 17, 18, 19]);
       expect(UnaCardCvcField.lengthFor(null), 4);
+      // Sixteen at most by default, and fewer where the brand has fewer.
+      expect(UnaCardNumberField.lengthFor(null), 16);
+      expect(UnaCardNumberField.lengthFor(UnaCardBrand.amex), 15);
+      expect(UnaCardNumberField.lengthFor(UnaCardBrand.unionPay), 16);
+      expect(UnaCardNumberField.lengthFor(null, maxLength: 19), 19);
+      expect(
+        UnaCardNumberField.lengthFor(UnaCardBrand.unionPay, maxLength: 19),
+        19,
+      );
+      expect(
+        UnaCardNumberField.lengthFor(UnaCardBrand.visa, maxLength: 19),
+        16,
+      );
+      expect(
+        UnaCardNumberField.lengthFor(UnaCardBrand.visa, maxLength: 12),
+        12,
+      );
       expect(UnaCardCvcField.lengthFor(UnaCardBrand.mastercard), 3);
     });
   });
@@ -140,9 +157,22 @@ void main() {
         UnaCardNumberField.format('3056930902590412'),
         '3056 9309 0259 0412',
       );
-      // No brand: up to nineteen digits, four by four.
+      // No brand: sixteen digits, four by four.
       expect(
         UnaCardNumberField.format('9999999999999999999999'),
+        '9999 9999 9999 9999',
+      );
+      // UnionPay's numbers are the long ones, taken when asked for.
+      expect(
+        UnaCardNumberField.format('6200000000000000000000'),
+        '6200 0000 0000 0000',
+      );
+      expect(
+        UnaCardNumberField.format('6200000000000000000000', maxLength: 19),
+        '6200 0000 0000 0000 000',
+      );
+      expect(
+        UnaCardNumberField.format('9999999999999999999999', maxLength: 19),
         '9999 9999 9999 9999 999',
       );
       // No more than the brand has.
@@ -207,6 +237,71 @@ void main() {
       await tester.enterText(find.byType(EditableText), '');
       await tester.pump();
       expect(changes.last, '');
+    });
+
+    testWidgets('takes sixteen digits at most by default', (tester) async {
+      await tester.pumpWidget(_app(const _NumberHost()));
+      // The placeholder's own digits, which are no brand's, and then some.
+      await tester.enterText(find.byType(EditableText), '12341234123412345678');
+      await tester.pump();
+      expect(_text(tester), '1234 1234 1234 1234');
+
+      // Whatever a number starts with.
+      for (var prefix = 0; prefix < 100; prefix++) {
+        final start = prefix.toString().padLeft(2, '0');
+        final digits = UnaCardNumberField.format(
+          '$start${'1' * 20}',
+        ).replaceAll(' ', '');
+        expect(
+          digits.length,
+          lessThanOrEqualTo(16),
+          reason: 'a number starting $start',
+        );
+      }
+    });
+
+    testWidgets('maxLength takes the longer numbers, and cuts shorter', (
+      tester,
+    ) async {
+      final changes = <String>[];
+      Widget field(int maxLength) => _app(
+        UnaCardNumberField(maxLength: maxLength, onChanged: changes.add),
+      );
+      final editable = find.byType(EditableText);
+
+      await tester.pumpWidget(field(19));
+      await tester.enterText(editable, '12341234123412345678');
+      await tester.pump();
+      expect(_text(tester), '1234 1234 1234 1234 567');
+      expect(changes.last, '1234123412341234567');
+      await tester.enterText(editable, '62001111222233334445678');
+      await tester.pump();
+      expect(_text(tester), '6200 1111 2222 3333 444');
+      // A brand's own length still holds.
+      await tester.enterText(editable, '42424242424242429999');
+      await tester.pump();
+      expect(_text(tester), '4242 4242 4242 4242');
+      await tester.enterText(editable, '3782822463100059');
+      await tester.pump();
+      expect(_text(tester), '3782 822463 10005');
+
+      await tester.pumpWidget(field(12));
+      await tester.enterText(editable, '4242424242424242');
+      await tester.pump();
+      expect(_text(tester), '4242 4242 4242');
+      expect(changes.last, '424242424242');
+    });
+
+    testWidgets('the form field passes maxLength on', (tester) async {
+      await tester.pumpWidget(
+        _app(UnaForm(child: UnaCardNumberFormField(id: 'n', maxLength: 19))),
+      );
+      await tester.enterText(
+        find.byType(EditableText),
+        '12341234123412345678',
+      );
+      await tester.pump();
+      expect(_text(tester), '1234 1234 1234 1234 567');
     });
 
     testWidgets('asks for a number keyboard and the card number autofill', (

@@ -59,10 +59,6 @@ enum UnaCardBrand {
   /// The most digits a number of this brand has.
   int get maxNumberLength => numberLengths.last;
 
-  /// The most digits any card number has, which is what a number of no
-  /// known brand may run to.
-  static const maxNumberLengthOfAny = 19;
-
   static final _amex = RegExp('^3[47]');
   static final _diners = RegExp('^3(0[0-5]|[689])');
   static final _jcb = RegExp('^35(2[89]|[3-8])');
@@ -97,12 +93,14 @@ List<int> _groupsFor(UnaCardBrand? brand, int length) => switch (brand) {
   _ => _groupsOfFour,
 };
 
-/// [number]'s digits, no more than its brand has.
-String _cleanNumber(String number) {
+/// [number]'s digits, no more than its brand has and no more than
+/// [maxLength].
+String _cleanNumber(String number, int maxLength) {
   final digits = _digitsOf(number);
-  final max =
-      UnaCardBrand.of(digits)?.maxNumberLength ??
-      UnaCardBrand.maxNumberLengthOfAny;
+  final max = UnaCardNumberField.lengthFor(
+    UnaCardBrand.of(digits),
+    maxLength: maxLength,
+  );
   return digits.length > max ? digits.substring(0, max) : digits;
 }
 
@@ -326,11 +324,6 @@ class _DigitGroupFormatter extends TextInputFormatter {
   }
 }
 
-const _numberFormatter = _DigitGroupFormatter(
-  digitsOf: _cleanNumber,
-  write: _writeNumber,
-);
-
 const _expiryFormatter = _DigitGroupFormatter(
   digitsOf: _expiryDigits,
   write: _writeExpiryDigits,
@@ -363,6 +356,12 @@ const _cvcFormatterOfFour = _DigitGroupFormatter(
 /// four, or 4, 6, 5 for American Express. A number pasted with spaces or
 /// dashes is read the same way.
 ///
+/// No number runs past [maxLength] digits, which is 16 unless the form
+/// says otherwise: a card's own length when its brand has fewer
+/// (American Express has fifteen), and sixteen for every other card and
+/// for a number whose first digits are no brand's. A form that takes the
+/// few cards with longer numbers gives `maxLength: 19`.
+///
 /// The value is the digits alone. Give [value] to control the field or
 /// [initialValue] to seed it:
 ///
@@ -385,6 +384,7 @@ class UnaCardNumberField extends StatelessWidget {
     this.onChanged,
     this.onCompleted,
     this.onSubmitted,
+    this.maxLength = 16,
     this.placeholder,
     this.leading,
     this.trailing,
@@ -401,7 +401,8 @@ class UnaCardNumberField extends StatelessWidget {
          value == null || initialValue == null,
          'Give value to control the field or initialValue to seed it, not '
          'both.',
-       );
+       ),
+       assert(maxLength > 0, 'A card number has at least one digit.');
 
   /// The number's digits. A non-null value controls the field; null leaves
   /// the text to the field. Spaces and dashes in it are skipped.
@@ -420,6 +421,14 @@ class UnaCardNumberField extends StatelessWidget {
 
   /// Called with the digits when the keyboard's action key is pressed.
   final ValueChanged<String>? onSubmitted;
+
+  /// The most digits the number may have. Defaults to 16.
+  ///
+  /// A brand with shorter numbers still stops at its own length (American
+  /// Express at fifteen), and one with longer numbers stops here: UnionPay
+  /// cards run to nineteen digits, and take them only with
+  /// `maxLength: 19`, as a number of no known brand does.
+  final int maxLength;
 
   /// Shown while the field is empty. Defaults to `1234 1234 1234 1234`.
   final Widget? placeholder;
@@ -454,9 +463,17 @@ class UnaCardNumberField extends StatelessWidget {
   /// {@macro UnaKeyboardToolbar.toolbarBuilder}
   final WidgetBuilder? keyboardToolbarBuilder;
 
-  /// [number] as the field writes it: its digits in its brand's groups,
-  /// `4242 4242 4242 4242`.
-  static String format(String number) => _writeNumber(_cleanNumber(number));
+  /// The most digits a field with [maxLength] takes for a card of
+  /// [brand]: the brand's own ([UnaCardBrand.maxNumberLength]) or
+  /// [maxLength], whichever is less, and [maxLength] while the brand is
+  /// not known.
+  static int lengthFor(UnaCardBrand? brand, {int maxLength = 16}) =>
+      math.min(brand?.maxNumberLength ?? maxLength, maxLength);
+
+  /// [number] as a field with [maxLength] writes it: its digits in its
+  /// brand's groups, `4242 4242 4242 4242`.
+  static String format(String number, {int maxLength = 16}) =>
+      _writeNumber(_cleanNumber(number, maxLength));
 
   /// Whether [number] is a whole card number: 12 to 19 digits, of a length
   /// its brand has when the brand is known, with a check digit that adds
@@ -465,13 +482,13 @@ class UnaCardNumberField extends StatelessWidget {
   /// It says the number is well formed, not that such a card exists.
   static bool isValid(String number) => _isWholeNumber(_digitsOf(number));
 
-  static String _write(String value) => format(value);
   static String _read(String text) => _digitsOf(text);
 
   @override
   Widget build(BuildContext context) {
     final onChanged = this.onChanged;
     final onSubmitted = this.onSubmitted;
+    final maxLength = this.maxLength;
     return _CardTextField<String>(
       value: value,
       initialValue: initialValue,
@@ -480,10 +497,13 @@ class UnaCardNumberField extends StatelessWidget {
       onSubmitted: onSubmitted == null
           ? null
           : (value) => onSubmitted(value ?? ''),
-      write: _write,
+      write: (value) => format(value, maxLength: maxLength),
       read: _read,
       isComplete: isValid,
-      formatter: _numberFormatter,
+      formatter: _DigitGroupFormatter(
+        digitsOf: (raw) => _cleanNumber(raw, maxLength),
+        write: _writeNumber,
+      ),
       autofillHint: AutofillHints.creditCardNumber,
       placeholder: placeholder ?? const Text('1234 1234 1234 1234'),
       leading: leading,

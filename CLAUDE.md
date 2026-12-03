@@ -1810,7 +1810,13 @@ skill's `guides/keyboard.md` is the app-side story.
   beside it too: the separator is written straight back otherwise, and
   `04/` can never be emptied. An expiry is null while it is half typed,
   and a null `value` leaves the text to the field, so its form field
-  re-keys on a reset, as the date field's does. Checked in the
+  re-keys on a reset, as the date field's does. **No number runs past
+  `maxLength`, 16 by default**, whatever its brand (a brand with fewer
+  keeps its own; `UnaCardNumberField.lengthFor`): at ISO's 19 a number of
+  no known brand ran on for most first digits, the placeholder's own
+  `1234…` among them, and read as a field with no limit. A form that
+  takes UnionPay's or Maestro's long numbers says `maxLength: 19`.
+  Checked in the
   Simulator's Safari with taps on the on-screen keys: key events the
   tooling injects (`text`, `press_key`) are dropped for a moment after
   the focus moves, which looks like a lost digit after `onCompleted`
