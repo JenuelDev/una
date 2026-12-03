@@ -634,9 +634,21 @@ class _CheckoutCard extends StatefulWidget {
 class _CheckoutCardState extends State<_CheckoutCard> {
   bool _save = true;
   String? _country = 'se';
+  String _number = '';
+
+  final _expiryFocus = FocusNode();
+  final _cvcFocus = FocusNode();
+
+  @override
+  void dispose() {
+    _expiryFocus.dispose();
+    _cvcFocus.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final brand = UnaCardBrand.of(_number);
     return UnaCard(
       title: const Text('Payment'),
       description: const Text('Pro plan, billed yearly.'),
@@ -653,15 +665,30 @@ class _CheckoutCardState extends State<_CheckoutCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const UnaTextField(placeholder: Text('Name on card')),
-          const UnaTextField(
-            placeholder: Text('1234 1234 1234 1234'),
-            leading: PhosphorIcon(PhosphorIconsRegular.creditCard),
+          UnaCardNumberField(
+            value: _number,
+            leading: const PhosphorIcon(PhosphorIconsRegular.creditCard),
+            trailing: brand == null
+                ? null
+                : Text(
+                    brand.label,
+                    style: UnaTheme.of(context).textTheme.caption,
+                  ),
+            onChanged: (value) => setState(() => _number = value),
+            onCompleted: (_) => _expiryFocus.requestFocus(),
           ),
-          const UnaRow(
+          UnaRow(
             gap: GapSize.md,
             children: [
-              Expanded(child: UnaTextField(placeholder: Text('MM / YY'))),
-              Expanded(child: UnaTextField(placeholder: Text('CVC'))),
+              Expanded(
+                child: UnaCardExpiryField(
+                  focusNode: _expiryFocus,
+                  onCompleted: (_) => _cvcFocus.requestFocus(),
+                ),
+              ),
+              Expanded(
+                child: UnaCardCvcField(focusNode: _cvcFocus, brand: brand),
+              ),
             ],
           ),
           UnaSelect<String>(

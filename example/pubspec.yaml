@@ -45,6 +45,7 @@ flutter:
     - lib/docs/examples/button_group/
     - lib/docs/examples/calendar/
     - lib/docs/examples/card/
+    - lib/docs/examples/card_fields/
     - lib/docs/examples/carousel/
     - lib/docs/examples/charts/
     - lib/docs/examples/checkbox/

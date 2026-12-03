@@ -1802,6 +1802,19 @@ skill's `guides/keyboard.md` is the app-side story.
   `clearOnEscape: false` where Escape belongs to a panel.
 - `UnaTagField`'s `Wrap` sits in `Align(heightFactor: 1)` so it fills a
   bounded width: a form field's column hands down loose constraints.
+- **The card fields are one text field behind one formatter**
+  (`card_fields.dart`: `UnaCardNumberField`, `UnaCardExpiryField`,
+  `UnaCardCvcField`, the brand and the lengths from `UnaCardBrand.of`).
+  `_DigitGroupFormatter` keeps the caret by counting the digits before
+  it, and a deletion that took only a space or the slash takes the digit
+  beside it too: the separator is written straight back otherwise, and
+  `04/` can never be emptied. An expiry is null while it is half typed,
+  and a null `value` leaves the text to the field, so its form field
+  re-keys on a reset, as the date field's does. Checked in the
+  Simulator's Safari with taps on the on-screen keys: key events the
+  tooling injects (`text`, `press_key`) are dropped for a moment after
+  the focus moves, which looks like a lost digit after `onCompleted`
+  moved it and is not one.
 
 ## Lists and rows
 

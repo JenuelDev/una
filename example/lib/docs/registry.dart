@@ -15,6 +15,7 @@ import 'package:example/docs/pages/button.dart';
 import 'package:example/docs/pages/button_group.dart';
 import 'package:example/docs/pages/calendar.dart';
 import 'package:example/docs/pages/card.dart';
+import 'package:example/docs/pages/card_fields.dart';
 import 'package:example/docs/pages/carousel.dart';
 import 'package:example/docs/pages/charts.dart';
 import 'package:example/docs/pages/chat_bubble.dart';
@@ -180,6 +181,7 @@ final componentDocs = [
   buttonGroupDoc,
   calendarDoc,
   cardDoc,
+  cardFieldsDoc,
   carouselDoc,
   chartsDoc,
   chatBubbleDoc,
@@ -293,6 +295,7 @@ final componentCategories = <DocCategory>[
         'tags, dates and times.',
     items: [
       autocompleteDoc,
+      cardFieldsDoc,
       dateFieldDoc,
       keyboardToolbarDoc,
       numberFieldDoc,

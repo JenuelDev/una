@@ -24,7 +24,7 @@ class _StepperBasicExampleState extends State<StepperBasicExample> {
   // step's content is built.
   final _name = TextEditingController(text: 'Elena Rossi');
   final _street = TextEditingController();
-  final _card = TextEditingController();
+  var _card = '';
 
   static const _last = 2;
 
@@ -32,7 +32,6 @@ class _StepperBasicExampleState extends State<StepperBasicExample> {
   void dispose() {
     _name.dispose();
     _street.dispose();
-    _card.dispose();
     super.dispose();
   }
 
@@ -63,9 +62,9 @@ class _StepperBasicExampleState extends State<StepperBasicExample> {
         ),
         UnaStep(
           title: const Text('Payment'),
-          content: UnaTextField(
-            controller: _card,
-            placeholder: const Text('Card number'),
+          content: UnaCardNumberField(
+            value: _card,
+            onChanged: (value) => setState(() => _card = value),
           ),
         ),
       ],

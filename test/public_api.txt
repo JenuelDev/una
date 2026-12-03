@@ -205,6 +205,14 @@ UnaCalendarCaptionLayout
 UnaCalendarTheme
 UnaCalendarVariant
 UnaCard
+UnaCardBrand
+UnaCardCvcField
+UnaCardCvcFormField
+UnaCardExpiry
+UnaCardExpiryField
+UnaCardExpiryFormField
+UnaCardNumberField
+UnaCardNumberFormField
 UnaCardTheme
 UnaCarousel
 UnaCarouselController

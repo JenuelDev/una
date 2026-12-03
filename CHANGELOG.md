@@ -252,6 +252,9 @@ the class's new name (`UnaPopoverController.show` was
 - **Inputs**: `UnaTextField(clearable:, revealable:, showCounter:)`,
   `UnaTextField.password`, `UnaSearchField`, `showUnaSearch`, `UnaAutocomplete`,
   `UnaNumberField`, `UnaTagField`, `UnaDateField`, `UnaRating`, `UnaColorPicker`,
+  the fields of a payment card (`UnaCardNumberField`, `UnaCardExpiryField`,
+  `UnaCardCvcField`, with `UnaCardBrand`, `UnaCardExpiry` and their form
+  fields: digits only, as many as the card has, grouped as they are typed),
   `UnaColorPickerButton`, `UnaWheelPicker`, `UnaTimeWheelPicker`, `UnaDateWheelPicker`,
   `UnaChip`, `UnaChipGroup`, `UnaCheckbox(tristate:)`, `UnaOtpField(obscureText:)`,
   `ControlSize.sm`, touch text selection (`UnaTextSelectionControls`,

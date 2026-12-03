@@ -44,6 +44,7 @@ class UnaLocalizationsData with BaseTranslations<UnaLocale, UnaLocalizationsData
 	late final UnaLocalizationsData$autocomplete$en autocomplete = UnaLocalizationsData$autocomplete$en.internal(_root);
 	late final UnaLocalizationsData$otpField$en otpField = UnaLocalizationsData$otpField$en.internal(_root);
 	late final UnaLocalizationsData$numberField$en numberField = UnaLocalizationsData$numberField$en.internal(_root);
+	late final UnaLocalizationsData$cardField$en cardField = UnaLocalizationsData$cardField$en.internal(_root);
 	late final UnaLocalizationsData$search$en search = UnaLocalizationsData$search$en.internal(_root);
 	late final UnaLocalizationsData$tagField$en tagField = UnaLocalizationsData$tagField$en.internal(_root);
 	late final UnaLocalizationsData$keyboardToolbar$en keyboardToolbar = UnaLocalizationsData$keyboardToolbar$en.internal(_root);
@@ -293,6 +294,21 @@ class UnaLocalizationsData$numberField$en {
 
 	/// en: 'Decrease'
 	String get decrease => 'Decrease';
+}
+
+// Path: cardField
+class UnaLocalizationsData$cardField$en {
+	UnaLocalizationsData$cardField$en.internal(this._root);
+
+	final UnaLocalizationsData _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'MM/YY'
+	String get expiryPlaceholder => 'MM/YY';
+
+	/// en: 'CVC'
+	String get cvcPlaceholder => 'CVC';
 }
 
 // Path: search
@@ -941,6 +957,8 @@ extension on UnaLocalizationsData {
 			'otpField.digit' => ({required Object index, required Object count}) => 'Digit ${index} of ${count}',
 			'numberField.increase' => 'Increase',
 			'numberField.decrease' => 'Decrease',
+			'cardField.expiryPlaceholder' => 'MM/YY',
+			'cardField.cvcPlaceholder' => 'CVC',
 			'search.placeholder' => 'Search',
 			'search.cancel' => 'Cancel',
 			'search.clear' => 'Clear search',
