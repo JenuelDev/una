@@ -28,6 +28,7 @@
 
 ```bash
 flutter pub add una
+dart run skills@ get una
 ```
 
 ## Live demos
@@ -136,6 +137,7 @@ The [theme editor](https://una.serverpod.dev/) restyles the whole component libr
 
 ```bash
 flutter pub add una
+dart run skills@ get una
 ```
 
 ```dart
@@ -185,7 +187,7 @@ The [component library](https://una.serverpod.dev/) is the full reference, with 
 
 ## Skills for coding agents
 
-[`skills/una-overview/`](skills/una-overview) is an [Agent Skill](https://agentskills.io) that holds `una`'s API as an agent reads it, with a page per component and its examples, and guides on app structure, theming, layout, forms, overlays and the mistakes to avoid. Copy the folder into your project's skills directory (`.claude/skills/` for Claude Code) and the agent writes `una` the way the documentation does. The component pages are generated from the same source as the component library, so the two do not drift.
+[`skills/una-overview/`](skills/una-overview) is an [Agent Skill](https://agentskills.io) that holds `una`'s API as an agent reads it, with a page per component and its examples, and guides on app structure, theming, layout, forms, overlays and the mistakes to avoid. Add it to your project with `dart run skills@ get una` after adding the package, and the agent writes `una` the way the documentation does. The component pages are generated from the same source as the component library, so the two do not drift.
 
 ## Good to know
 

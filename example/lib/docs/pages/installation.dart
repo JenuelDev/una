@@ -15,6 +15,11 @@ final installationDoc = ComponentDoc(
           ),
           CodeBlock(code: 'flutter pub add una'),
           DocParagraph(
+            'Then add its skills, so a coding agent writes `una` the way '
+            'these pages do.',
+          ),
+          CodeBlock(code: 'dart run skills@ get una'),
+          DocParagraph(
             'Everything ships through one import, which brings the '
             'components, theme, Phosphor icons, and motion.',
           ),

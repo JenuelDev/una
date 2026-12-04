@@ -6,6 +6,13 @@ Add `una` to your project:
 flutter pub add una
 ```
 
+Then add its skills, so a coding agent writes `una` the way the
+documentation does:
+
+```bash
+dart run skills@ get una
+```
+
 Everything ships through one import: components, theme, motion and the
 Phosphor icons. Nothing else is needed, and a una app imports neither
 Material nor Cupertino.
