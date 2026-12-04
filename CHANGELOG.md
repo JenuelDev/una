@@ -1,3 +1,9 @@
+## 0.1.2
+
+- The README, the component library's Installation page and the skill's
+  installation guide add una's agent skills with `dart run skills@ get una`
+  after `flutter pub add una`.
+
 ## 0.1.1
 
 The component library is now at <https://una.serverpod.dev/>, branded
