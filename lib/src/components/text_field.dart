@@ -915,8 +915,6 @@ class UnaTextFieldState extends State<UnaTextField>
   @override
   void initState() {
     super.initState();
-    // Safari on an iPhone zooms the page for an input under 16 pixels.
-    preventTextInputZoom();
     effectiveFocusNode.addListener(onFocusChange);
 
     if (widget.controller == null) {
@@ -1000,6 +998,7 @@ class UnaTextFieldState extends State<UnaTextField>
     _isEmpty.dispose();
     effectiveFocusNode.removeListener(onFocusChange);
     clearTextInputHitArea(this);
+    clearTextInputZoom(this);
     if (kIsWeb && widget.onPasteFiles != null) {
       UnaClipboard.removePasteFilesListener(_onPasteFiles);
     }
@@ -1030,6 +1029,13 @@ class UnaTextFieldState extends State<UnaTextField>
   /// Copies the focus node's state into [hasFocus].
   void onFocusChange() {
     hasFocus.value = effectiveFocusNode.hasFocus;
+    // Before `EditableText` hears of it (its listener comes after this
+    // one), so the rule is there when the engine focuses its input.
+    if (effectiveFocusNode.hasFocus) {
+      preventTextInputZoom(this, _inputFontSize);
+    } else {
+      clearTextInputZoom(this);
+    }
     if (effectiveFocusNode.hasFocus &&
         textInputHitAreaApplies &&
         !_tracksHitArea) {
@@ -1037,6 +1043,10 @@ class UnaTextFieldState extends State<UnaTextField>
       WidgetsBinding.instance.addPostFrameCallback(_updateHitArea);
     }
   }
+
+  /// The font size of the field's text as the engine is given it: see
+  /// [preventTextInputZoom].
+  double? _inputFontSize;
 
   /// The field's decorated box, which the engine's hidden input is grown
   /// over in Safari on iOS, so that a long press anywhere on the field
@@ -1334,6 +1344,12 @@ class UnaTextFieldState extends State<UnaTextField>
         )
         .merge(theme.textFieldTheme.style)
         .merge(widget.style);
+    if (effectiveTextStyle.fontSize != _inputFontSize) {
+      _inputFontSize = effectiveTextStyle.fontSize;
+      if (effectiveFocusNode.hasFocus) {
+        preventTextInputZoom(this, _inputFontSize);
+      }
+    }
 
     final effectiveDecoration =
         (theme.textFieldTheme.decoration ?? const UnaDecoration()).merge(

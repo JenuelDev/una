@@ -11,11 +11,14 @@ import 'package:web/web.dart' as web;
 
 /// Safari on an iPhone zooms the page in for a focused input whose font is
 /// under 16 CSS pixels, and Flutter's hidden input has the field's font
-/// size: 15 in the default phone style. A `UnaTextField` installs a style
-/// rule that floors it, on iOS only.
+/// size. A phone's fields are 16, so only a smaller `UnaTextField` installs a
+/// style rule that floors it, while it has the focus, on iOS only: Safari
+/// lays out its own selection in that input, which in another size no
+/// longer lines up with Flutter's.
 ///
 /// The zoom itself is Safari's: it was checked in the iOS Simulator. Here
-/// the rule is held to be there and to outrank the engine's inline font.
+/// the rule is held to be there when it should and to outrank the engine's
+/// inline font.
 void main() {
   /// An element as the engine makes one: its class, and its font set inline
   /// from the field's.
@@ -33,10 +36,30 @@ void main() {
   String fontSizeOf(web.Element element) =>
       web.window.getComputedStyle(element).fontSize;
 
-  Future<void> pumpField(WidgetTester tester) => tester.pumpWidget(
+  bool ruleInstalled() =>
+      web.document.getElementById(textInputZoomStyleId) != null;
+
+  Future<void> pumpFields(
+    WidgetTester tester, {
+    required FocusNode small,
+    required FocusNode large,
+  }) => tester.pumpWidget(
     UnaApp(
       theme: UnaThemeData(),
-      home: const UnaScaffold(body: UnaTextField()),
+      home: UnaScaffold(
+        body: Column(
+          children: [
+            UnaTextField(
+              focusNode: small,
+              style: const TextStyle(fontSize: 13),
+            ),
+            UnaTextField(
+              focusNode: large,
+              style: const TextStyle(fontSize: 16),
+            ),
+          ],
+        ),
+      ),
     ),
   );
 
@@ -46,20 +69,22 @@ void main() {
     debugResetTextInputZoom();
   });
 
-  testWidgets('on iOS a text field floors the editing element at 16 pixels', (
-    tester,
-  ) async {
+  testWidgets('on iOS a field under 16 floors the editing element while it '
+      'has the focus', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-    final small = editingElement(13);
-    final large = editingElement(28);
-    expect(fontSizeOf(small), '13px');
+    final small = FocusNode();
+    final large = FocusNode();
+    addTearDown(small.dispose);
+    addTearDown(large.dispose);
+    final element = editingElement(13);
 
-    await pumpField(tester);
+    await pumpFields(tester, small: small, large: large);
+    expect(ruleInstalled(), isFalse);
 
-    expect(web.document.getElementById(textInputZoomStyleId), isNotNull);
-    expect(fontSizeOf(small), '16px');
-    // Sixteen and up never zooms, and the element is transparent.
-    expect(fontSizeOf(large), '16px');
+    small.requestFocus();
+    await tester.pump();
+    expect(ruleInstalled(), isTrue);
+    expect(fontSizeOf(element), '16px');
     // Only the engine's editing element: an app's own input is its own.
     final other = web.HTMLInputElement()..style.font = 'normal 13px serif';
     web.document.body!.append(other);
@@ -67,26 +92,30 @@ void main() {
     addTearDown(() => other.remove());
     expect(fontSizeOf(other), '13px');
 
+    // A field of 16, as a phone's is: the engine's input keeps its size, so
+    // Safari's selection lies where Flutter draws the text.
+    large.requestFocus();
+    await tester.pump();
+    expect(ruleInstalled(), isFalse);
+
+    small.requestFocus();
+    await tester.pump();
+    expect(ruleInstalled(), isTrue);
+    small.unfocus();
+    await tester.pump();
+    expect(ruleInstalled(), isFalse);
+
     debugDefaultTargetPlatformOverride = null;
   });
 
-  testWidgets('the rule is installed once, however many fields there are', (
-    tester,
-  ) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-    await tester.pumpWidget(
-      UnaApp(
-        theme: UnaThemeData(),
-        home: const UnaScaffold(
-          body: Column(children: [UnaTextField(), UnaTextField()]),
-        ),
-      ),
-    );
-    expect(
-      web.document.querySelectorAll('#$textInputZoomStyleId').length,
-      1,
-    );
-    debugDefaultTargetPlatformOverride = null;
+  testWidgets('a phone field is 16 in every style', (tester) async {
+    for (final style in StyleTokens.all) {
+      expect(
+        style.forFormFactor(FormFactor.mobile).field.fontSize,
+        greaterThanOrEqualTo(textInputZoomFontSize),
+        reason: style.name,
+      );
+    }
   });
 
   for (final platform in [
@@ -99,12 +128,18 @@ void main() {
       tester,
     ) async {
       debugDefaultTargetPlatformOverride = platform;
-      final small = editingElement(13);
+      final element = editingElement(13);
+      final small = FocusNode();
+      final large = FocusNode();
+      addTearDown(small.dispose);
+      addTearDown(large.dispose);
 
-      await pumpField(tester);
+      await pumpFields(tester, small: small, large: large);
+      small.requestFocus();
+      await tester.pump();
 
-      expect(web.document.getElementById(textInputZoomStyleId), isNull);
-      expect(fontSizeOf(small), '13px');
+      expect(ruleInstalled(), isFalse);
+      expect(fontSizeOf(element), '13px');
       debugDefaultTargetPlatformOverride = null;
     });
   }

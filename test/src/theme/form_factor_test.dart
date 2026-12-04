@@ -53,7 +53,7 @@ void main() {
       expect(mobile.textTheme.p.height, closeTo(22 / 15, 1e-9));
       // The text inside a field follows.
       expect(desktop.textFieldTheme.style!.fontSize, 14);
-      expect(mobile.textFieldTheme.style!.fontSize, 15);
+      expect(mobile.textFieldTheme.style!.fontSize, 16);
     });
 
     test('the una style owns the prose scale', () {
@@ -182,9 +182,9 @@ void main() {
       expect(mobile.chipHeight, 36);
       expect(mobile.checkboxSize, 20);
       expect(mobile.radioSize, 20);
-      // Body and field text grow to 15 on a 22px line.
+      // Body text grows to 15 and field text to 16, on a 22px line.
       expect(mobile.body, const TextRole(fontSize: 15, height: 22 / 15));
-      expect(mobile.field, const TextRole(fontSize: 15, height: 22 / 15));
+      expect(mobile.field, const TextRole(fontSize: 16, height: 22 / 16));
       // Page chrome tightens.
       expect(mobile.pagePaddingX, 16);
       expect(mobile.pagePaddingY, 16);
@@ -240,7 +240,7 @@ void main() {
       expect(theme.buttonSizesTheme.regular!.height, 44);
       expect(theme.textFieldTheme.constraints!.minHeight, 44);
       expect(theme.chipTheme.height, 36);
-      expect(theme.textFieldTheme.style!.fontSize, 15);
+      expect(theme.textFieldTheme.style!.fontSize, 16);
       expect(theme.layoutTheme.pagePadding, const EdgeInsets.all(16));
       // nova names the app type roles, so it owns the scale and the body
       // role the phone grew to 15 is its paragraph size too.
@@ -254,7 +254,7 @@ void main() {
         formFactor: FormFactor.mobile,
       );
       expect(bare.style.body.fontSize, 15);
-      expect(bare.textFieldTheme.style!.fontSize, 15);
+      expect(bare.textFieldTheme.style!.fontSize, 16);
       expect(bare.textTheme.p.fontSize, 16);
     });
 

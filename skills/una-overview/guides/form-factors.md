@@ -108,7 +108,8 @@ final crispPhone = StyleTokens.crisp.forFormFactor(FormFactor.mobile);
 
 The derivation only loosens a style: buttons, icon buttons, fields,
 sidebar items and the menubar grow to at least 44 (small buttons 36,
-large 48), body and field text to 15 on a 22 line, chips to 36,
+large 48), body text to 15 and field text to 16, both on a 22 line,
+chips to 36,
 checkboxes and radios to 20, calendar cells to 40, the FAB to 56; the app
 bar is at most 60 tall, page margins 16, the `lg` gap 12 and `xl` 16.
 

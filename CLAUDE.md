@@ -96,7 +96,7 @@ own default look and its own rules.
 
 Every `StyleTokens` has a second set of metrics for a phone: `style.mobile`
 if it defines one (`fluid` → `fluidMobile`), otherwise derived by
-`forFormFactor` (controls ≥ 44, body 15, page margins 16). The **variant**
+`forFormFactor` (controls ≥ 44, body 15, field 16, page margins 16). The **variant**
 owns the choice: `DefaultThemeVariant(style:, formFactor:)` keeps the style it
 was given as `baseStyle` and exposes the resolved one as `style`, so every
 component theme — and a theme lerp, which carries the variant — follows.
@@ -1705,7 +1705,7 @@ skill's `guides/keyboard.md` is the app-side story.
   the sides and by `style.ringWidth` over and under
   (`scroll_ring_clip_test.dart` reads the pixels).
 - **Safari on an iPhone zooms the page for an input under 16 pixels, and
-  Flutter's hidden input has the field's font size** (15 on a phone). Since
+  Flutter's hidden input has the field's font size**. Since
   Flutter 3.47 the engine's viewport allows zoom (`maximum-scale=5.0`), so
   it happens (flutter/flutter#196959) — but only sometimes: the engine
   focuses with `preventScroll`, for which WebKit neither scrolls nor zooms
@@ -1713,14 +1713,20 @@ skill's `guides/keyboard.md` is the app-side story.
   the user's (an `autofocus`, a focus after a route opened or a message was
   sent) gets no keyboard, and the next tap on the field lands on the input
   itself: WebKit refocuses it its own way, and zooms to 16 / font size.
-  `preventTextInputZoom` (`lib/src/utils/text_input_zoom/`, internal,
-  called by every `UnaTextField`) installs one style rule on iOS browsers,
-  `.flt-text-editing { font-size: 16px !important }`: the element is
-  transparent, so the size shows nowhere, and the viewport and a pinch to
-  zoom are left alone. Not `maximum-scale=1` in an app's `index.html`: the
-  engine replaces the viewport tag at start-up. To reproduce: focus a field
-  from a `Timer`, then tap it (`text_input_zoom_web_test.dart` holds the
-  rule; the zoom itself was checked in the Simulator's Safari).
+  **So a phone's field text is 16 in every style** (`fluidMobile`, and
+  `_derivedMobile`'s floor). **Do not force the input's size instead**: it
+  was, with `.flt-text-editing { font-size: 16px !important }` for every
+  field, and Safari lays out its *own* selection, handles and lens in that
+  input, over Flutter's — at 16 over a 15-point field they drifted a few
+  pixels apart per word, two selections showed and the lens lost the
+  caret. The rule is left only as a fallback, while a `UnaTextField`
+  under 16 has the focus (`preventTextInputZoom(this, fontSize)`, set in
+  the field's focus listener, which runs before `EditableText`'s opens
+  the connection). Not `maximum-scale=1` in an app's `index.html`: the
+  engine replaces the viewport tag at start-up. To reproduce: focus a
+  field from a `Timer`, then tap it (`text_input_zoom_web_test.dart`
+  holds the rule; the zoom and the selection were checked in the
+  Simulator's Safari).
 - **Safari offers Paste only for a long press on the hidden input**, which
   the engine sizes to the `RenderEditable`, the line of text: on the
   field's padding the press reached the page, the input lost the focus

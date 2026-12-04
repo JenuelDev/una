@@ -13,6 +13,17 @@
   tap-region group, as Material's and Cupertino's fields are, so a touch
   on a selection handle is no longer a tap outside that takes the focus
   away. A tap in another text field no longer calls `onTapOutside`.
+- **One selection in a browser on an iPhone.** Safari draws its own
+  selection, handles and lens from its hidden input, which una had set
+  in 16 pixels to stop the page zooming, so they drifted from the text
+  Flutter draws. The input now keeps the field's size, and a field under
+  16 gets the 16 only while it has the focus.
+
+### Changed
+
+- **A phone's field text is 16** in every style (15 before; derived phone
+  styles are floored at 16), the size at which Safari on an iPhone does
+  not zoom the page for an input.
 
 ## 0.1.2
 

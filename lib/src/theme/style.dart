@@ -1396,7 +1396,7 @@ class StyleTokens {
   );
 
   /// [fluid] on a touch-sized screen: 44-point controls, 15-point body
-  /// text, tighter page margins and rounder cards.
+  /// text, 16-point field text, tighter page margins and rounder cards.
   static const fluidMobile = StyleTokens(
     name: 'fluid',
     radius: 10,
@@ -1448,7 +1448,7 @@ class StyleTokens {
       height: 16 / 12,
       uppercase: true,
     ),
-    field: TextRole(fontSize: 15, height: 20 / 15),
+    field: TextRole(fontSize: 16, height: 22 / 16),
     display: TextRole(
       fontSize: 28,
       fontWeight: FontWeight.w700,
@@ -1821,8 +1821,8 @@ class StyleTokens {
   ///
   /// On [FormFactor.mobile] that is [mobile] when the style defines one.
   /// Otherwise the touch metrics are derived: controls grow to at least 44
-  /// logical pixels, body and field text to 15, and page margins tighten to
-  /// 16.
+  /// logical pixels, body text to 15, field text to 16 (Safari on an iPhone
+  /// zooms the page for an input under 16), and page margins tighten to 16.
   StyleTokens forFormFactor(FormFactor formFactor) => switch (formFactor) {
     FormFactor.desktop => this,
     FormFactor.mobile => mobile ?? _derivedMobile,
@@ -1835,7 +1835,10 @@ class StyleTokens {
         : role.copyWith(fontSize: 15, height: 22 / 15);
     return copyWith(
       body: grown(body),
-      field: grown(field),
+      // Safari on an iPhone zooms the page for an input under 16.
+      field: field.fontSize >= 16
+          ? field
+          : field.copyWith(fontSize: 16, height: 22 / 16),
       buttonHeight: atLeast(buttonHeight, 44),
       buttonHeightSm: atLeast(buttonHeightSm, 36),
       buttonHeightLg: atLeast(buttonHeightLg, 48),
