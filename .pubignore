@@ -20,10 +20,16 @@
 /coverage/
 failures/
 example/build/
+# The example's platform runners: a checkout may have them (flutter create),
+# and none of them belongs in the package.
+example/android/
+example/ios/
+example/linux/
 example/macos/
-example/web/
+example/windows/
 example/test_driver/
-# It writes the web icons into example/web/, which is not in the archive.
+# It writes the web icons into example/web/; the icons it wrote are in the
+# archive, the script is not.
 example/scripts/
 .DS_Store
 *.log

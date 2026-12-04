@@ -1,3 +1,53 @@
+## 0.1.1
+
+The component library is now at <https://una.serverpod.dev/>, branded
+Serverpod Una (<https://unakit.dev/> sends its visitors there).
+
+### Added
+
+- **Payment card fields**: `UnaCardNumberField`, `UnaCardExpiryField` and
+  `UnaCardCvcField`, with `UnaCardBrand`, `UnaCardExpiry` and their form
+  fields (`UnaCardNumberFormField`, `UnaCardExpiryFormField`,
+  `UnaCardCvcFormField`). They take digits only, as many as the card has,
+  grouped as they are typed. A number has sixteen digits at most unless
+  the field's `maxLength` says otherwise (19 for UnionPay's or Maestro's
+  long numbers).
+- **The software keyboard**: a focused `UnaTextField` brings its whole
+  field into view (the label, description and error of its form field
+  with it, clear of the bars and a `footer`), not the caret alone;
+  popovers, menus, select lists and `showUnaPopover` keep above the
+  keyboard and are no taller than what it leaves; `KeyboardAvoider`, for a
+  screen with no scaffold, and `UnaSidebarScaffold.resizeToAvoidBottomInset`;
+  on Android and iOS a drag on a scroll view lets the keyboard go
+  (`UnaScrollBehavior(keyboardDismissBehavior:)` says otherwise); a debug
+  build says so when a focused field is behind the keyboard
+  (`KeyboardAvoider.debugCheckCoveredFields`).
+- The una-overview skill has a keyboard guide (`guides/keyboard.md`), with
+  `expectFieldsClearTheKeyboard`, a widget test that gives the view a
+  keyboard.
+
+### Fixed
+
+- Safari on an iPhone zoomed the page in, and left it zoomed, when a text
+  field that Flutter had focused by itself (an `autofocus`, a field focused
+  after a message was sent) was then tapped: Safari zooms for a text input
+  under 16 pixels, and since Flutter 3.47 a Flutter page may zoom. A
+  `UnaTextField` keeps the engine's hidden input at 16 pixels there, so
+  there is nothing to zoom for; a pinch still zooms.
+- A field's focus ring was cut off at both sides in a sheet or a dialog
+  whose content scrolled, and over the first field and under the last: the
+  scrolling content is clipped by the surface's edges now, not by its own
+  box.
+- A field focused in a sheet could end up behind the sheet's actions: the
+  sheet eased after the keyboard and closed over the field once it had
+  shown itself. A sheet follows the keyboard frame by frame, as a scaffold
+  does.
+- A dialog told its content of the keyboard it had already made room for,
+  so a scaffold or a list inside made room again.
+- A `UnaChatList` under a `UnaScaffold` hid its newest message behind the
+  `footer` and its oldest behind the app bar. With no `padding` of its own
+  it insets itself by the `MediaQuery` padding, as a `ListView` does.
+
 ## 0.1.0
 
 The first release of `una`, a Flutter design system forked from
@@ -252,9 +302,6 @@ the class's new name (`UnaPopoverController.show` was
 - **Inputs**: `UnaTextField(clearable:, revealable:, showCounter:)`,
   `UnaTextField.password`, `UnaSearchField`, `showUnaSearch`, `UnaAutocomplete`,
   `UnaNumberField`, `UnaTagField`, `UnaDateField`, `UnaRating`, `UnaColorPicker`,
-  the fields of a payment card (`UnaCardNumberField`, `UnaCardExpiryField`,
-  `UnaCardCvcField`, with `UnaCardBrand`, `UnaCardExpiry` and their form
-  fields: digits only, as many as the card has, grouped as they are typed),
   `UnaColorPickerButton`, `UnaWheelPicker`, `UnaTimeWheelPicker`, `UnaDateWheelPicker`,
   `UnaChip`, `UnaChipGroup`, `UnaCheckbox(tristate:)`, `UnaOtpField(obscureText:)`,
   `ControlSize.sm`, touch text selection (`UnaTextSelectionControls`,
@@ -294,16 +341,6 @@ the class's new name (`UnaPopoverController.show` was
 - **Icons and utilities**: `PhosphorIcon` keeps a small icon's line weight
   (`PhosphorIconTheme`); `Haptics` (`UnaThemeData(haptics: false)`);
   `DismissShortcut`, `isShownOnTop`, `Focusable.visibleOnly`.
-- **The software keyboard**: a focused `UnaTextField` brings its whole
-  field into view (the label, description and error of its form field
-  with it, clear of the bars and a `footer`), not the caret alone;
-  popovers, menus, select lists and `showUnaPopover` keep above the
-  keyboard and are no taller than what it leaves; `KeyboardAvoider`, for a
-  screen with no scaffold, and `UnaSidebarScaffold.resizeToAvoidBottomInset`;
-  on Android and iOS a drag on a scroll view lets the keyboard go
-  (`UnaScrollBehavior(keyboardDismissBehavior:)` says otherwise); a debug
-  build says so when a focused field is behind the keyboard
-  (`KeyboardAvoider.debugCheckCoveredFields`).
 - **Accessibility and localisation**: semantics roles and names on menus,
   tabs, dialogs, landmarks, sliders and pickers; fields named through
   `semanticLabel` or `InputDecoratorScope`; English `UnaLocalizations`
@@ -311,25 +348,6 @@ the class's new name (`UnaPopoverController.show` was
 
 ### Fixed
 
-- Safari on an iPhone zoomed the page in, and left it zoomed, when a text
-  field that Flutter had focused by itself (an `autofocus`, a field focused
-  after a message was sent) was then tapped: Safari zooms for a text input
-  under 16 pixels, and since Flutter 3.47 a Flutter page may zoom. A
-  `UnaTextField` keeps the engine's hidden input at 16 pixels there, so
-  there is nothing to zoom for; a pinch still zooms.
-- A field's focus ring was cut off at both sides in a sheet or a dialog
-  whose content scrolled, and over the first field and under the last: the
-  scrolling content is clipped by the surface's edges now, not by its own
-  box.
-- A field focused in a sheet could end up behind the sheet's actions: the
-  sheet eased after the keyboard and closed over the field once it had
-  shown itself. A sheet follows the keyboard frame by frame, as a scaffold
-  does.
-- A dialog told its content of the keyboard it had already made room for,
-  so a scaffold or a list inside made room again.
-- A `UnaChatList` under a `UnaScaffold` hid its newest message behind the
-  `footer` and its oldest behind the app bar. With no `padding` of its own
-  it insets itself by the `MediaQuery` padding, as a `ListView` does.
 - Popovers, menus, select lists, date pickers and tooltips stayed on screen
   when their anchor was hidden (`IndexedStack`, `Offstage`, an `Opacity` of
   zero, a kept-alive page).
