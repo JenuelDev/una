@@ -17,10 +17,12 @@ import 'package:una/src/utils/entrance.dart';
 /// stem the height of the line with a dot at its end, in the scheme's tint.
 ///
 /// The start handle carries its dot above the line and the end handle below
-/// it, so the two never cover each other on a one-word selection; a caret
-/// with no selection gets the dot alone, hanging under it. Each is a touch
-/// target of at least 48 points whatever its drawn size (the framework
-/// widens it).
+/// it, so the two never cover each other on a one-word selection. A caret
+/// with no selection gets the dot alone, hanging under it, on Android and
+/// Fuchsia; on iOS (and macOS, for controls passed explicitly) it gets
+/// nothing, as there: the caret is moved by dragging it or with a long
+/// press. Each is a touch target of at least 48 points whatever its drawn
+/// size (the framework widens it).
 ///
 /// `UnaTextField`, `UnaTextarea` and `UnaSelectionArea` use
 /// [UnaTextSelectionControls.adaptive] by default: these controls where
@@ -58,6 +60,16 @@ class UnaTextSelectionControls extends TextSelectionControls
     TargetPlatform.android ||
     TargetPlatform.fuchsia => true,
     TargetPlatform.macOS ||
+    TargetPlatform.windows ||
+    TargetPlatform.linux => false,
+  };
+
+  /// Whether a caret with no selection is drawn without a handle: on Apple
+  /// platforms, where it has none.
+  static bool get _caretHasNoHandle => switch (defaultTargetPlatform) {
+    TargetPlatform.iOS || TargetPlatform.macOS => true,
+    TargetPlatform.android ||
+    TargetPlatform.fuchsia ||
     TargetPlatform.windows ||
     TargetPlatform.linux => false,
   };
@@ -103,6 +115,11 @@ class UnaTextSelectionControls extends TextSelectionControls
     final theme = UnaTheme.of(context);
     final selection = theme.textSelectionTheme;
     final dot = _dot = selection.handleSize ?? _fallbackDot;
+    if (type == TextSelectionHandleType.collapsed && _caretHasNoHandle) {
+      // The box stays, and with it the framework's touch target for a drag
+      // from under the caret, as with Flutter's own iOS controls.
+      return SizedBox.fromSize(size: getHandleSize(textLineHeight));
+    }
     return SizedBox.fromSize(
       // The same box for every type — the framework sizes the touch target
       // from [getHandleSize], which is not told the type.

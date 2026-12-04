@@ -1,3 +1,14 @@
+## Unreleased
+
+### Fixed
+
+- **Paste in a browser on an iPhone.** A long press anywhere on a focused
+  `UnaTextField` brings up Safari's Paste callout, not only one on its
+  line of text, and a touch on the field's padding no longer takes the
+  focus away.
+- **No dot under the caret on iOS.** A caret with no selection has no
+  handle there, as with Flutter's own iOS controls; Android keeps its dot.
+
 ## 0.1.2
 
 - The README, the component library's Installation page and the skill's

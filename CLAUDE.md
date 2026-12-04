@@ -1721,6 +1721,22 @@ skill's `guides/keyboard.md` is the app-side story.
   engine replaces the viewport tag at start-up. To reproduce: focus a field
   from a `Timer`, then tap it (`text_input_zoom_web_test.dart` holds the
   rule; the zoom itself was checked in the Simulator's Safari).
+- **Safari offers Paste only for a long press on the hidden input**, which
+  the engine sizes to the `RenderEditable`, the line of text: on the
+  field's padding the press reached the page, the input lost the focus
+  and no callout came. A focused `UnaTextField` on an iOS browser grows it
+  over its `Decorator` (`setTextInputHitArea`,
+  `lib/src/utils/text_input_hit_area/`, internal; re-measured after each
+  frame while focused, so nothing is scheduled at rest) with one
+  `!important` rule: a transparent **border**, a negative margin and the
+  transform origin moved to the text's corner, so the text stays put.
+  Not padding: the engine places a pointer on the input from `offsetX`,
+  which counts from the padding edge, and every touch moved by the inset.
+  The whole field is also a `TextFieldTapRegion`, as Material's is: in a
+  browser a touch outside the region unfocuses, padding included
+  (`text_field_tap_region_test.dart`, `text_input_hit_area_web_test.dart`).
+  The *first* long press on an unfocused field still gets no callout, in
+  Material too: that one is Flutter's.
 
 ## Overlays, sheets and pickers
 

@@ -250,7 +250,8 @@ void main() {
         debugDefaultTargetPlatformOverride = null;
       });
 
-      testWidgets('a tap in a field with text shows the caret handle', (
+      testWidgets('a tap in a field with text shows the caret handle '
+          '${platform == TargetPlatform.iOS ? 'with no dot' : ''}', (
         tester,
       ) async {
         debugDefaultTargetPlatformOverride = platform;
@@ -261,7 +262,12 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
         expect(controller.selection.isCollapsed, isTrue);
-        expect(_handles(), findsOneWidget);
+        // iOS draws nothing under a caret (Flutter's Cupertino controls
+        // neither); Android has its dot.
+        expect(
+          _handles(),
+          platform == TargetPlatform.iOS ? findsNothing : findsOneWidget,
+        );
 
         debugDefaultTargetPlatformOverride = null;
       });

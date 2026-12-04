@@ -31,6 +31,7 @@ import 'package:una/src/utils/hit_slop.dart';
 import 'package:una/src/utils/keyboard_cover_check.dart';
 import 'package:una/src/utils/pop_in.dart';
 import 'package:una/src/utils/separated_iterable.dart';
+import 'package:una/src/utils/text_input_hit_area/text_input_hit_area.dart';
 import 'package:una/src/utils/text_input_zoom/text_input_zoom.dart';
 
 /// The smallest pointer target, in logical pixels: WCAG 2.5.8's 24.
@@ -997,6 +998,7 @@ class UnaTextFieldState extends State<UnaTextField>
     _isEmptySource?.removeListener(_updateIsEmpty);
     _isEmpty.dispose();
     effectiveFocusNode.removeListener(onFocusChange);
+    clearTextInputHitArea(this);
     if (kIsWeb && widget.onPasteFiles != null) {
       UnaClipboard.removePasteFilesListener(_onPasteFiles);
     }
@@ -1027,6 +1029,54 @@ class UnaTextFieldState extends State<UnaTextField>
   /// Copies the focus node's state into [hasFocus].
   void onFocusChange() {
     hasFocus.value = effectiveFocusNode.hasFocus;
+    if (effectiveFocusNode.hasFocus &&
+        textInputHitAreaApplies &&
+        !_tracksHitArea) {
+      _tracksHitArea = true;
+      WidgetsBinding.instance.addPostFrameCallback(_updateHitArea);
+    }
+  }
+
+  /// The field's decorated box, which the engine's hidden input is grown
+  /// over in Safari on iOS, so that a long press anywhere on the field
+  /// brings up the browser's Paste: see [setTextInputHitArea].
+  final _decoratorKey = GlobalKey();
+
+  /// Whether [_updateHitArea] is waiting for the next frame.
+  bool _tracksHitArea = false;
+
+  /// While the field has the focus, after every frame (as `EditableText`
+  /// tells the engine where the editable is), the distance from the
+  /// editable to the edges of the field. It schedules no frame of its own.
+  void _updateHitArea(Duration _) {
+    if (!mounted || !effectiveFocusNode.hasFocus) {
+      _tracksHitArea = false;
+      clearTextInputHitArea(this);
+      return;
+    }
+    final editable = _editableText?.renderEditable;
+    final field = _decoratorKey.currentContext?.findRenderObject();
+    if (editable != null &&
+        editable.attached &&
+        editable.hasSize &&
+        field is RenderBox &&
+        field.attached &&
+        field.hasSize) {
+      final rect = MatrixUtils.transformRect(
+        field.getTransformTo(editable),
+        Offset.zero & field.size,
+      );
+      setTextInputHitArea(
+        this,
+        EdgeInsets.fromLTRB(
+          max(0, -rect.left),
+          max(0, -rect.top),
+          max(0, rect.right - editable.size.width),
+          max(0, rect.bottom - editable.size.height),
+        ),
+      );
+    }
+    WidgetsBinding.instance.addPostFrameCallback(_updateHitArea);
   }
 
   @override
@@ -1413,360 +1463,373 @@ class UnaTextFieldState extends State<UnaTextField>
       constraints: effectiveConstraints,
       child: Disabled(
         enabled: widget.enabled,
-        child: _selectionGestureDetectorBuilder.buildGestureDetector(
-          behavior: HitTestBehavior.translucent,
-          child: UnaKeyboardToolbar(
-            focusNode: effectiveFocusNode,
-            toolbarBuilder: widget.keyboardToolbarBuilder,
-            child: ValueListenableBuilder(
-              valueListenable: hasFocus,
-              builder: (context, focused, _) {
-                return Builder(
-                  builder: (context) {
-                    final Widget editableText;
-                    final scrollPadding =
-                        widget.scrollPadding ?? _defaultScrollPadding(context);
-                    final rawEditableText = SizedBox(
-                      width: widget.editableTextSize?.width,
-                      height: widget.editableTextSize?.height,
-                      child: EditableText(
-                        showSelectionHandles: _showSelectionHandles,
-                        key: editableTextKey,
-                        controller: effectiveController,
-                        obscuringCharacter: widget.obscuringCharacter,
-                        readOnly: widget.readOnly,
-                        focusNode: effectiveFocusNode,
-                        // ! Selection handler section here
-                        onSelectionChanged: _handleSelectionChanged,
-                        selectionColor: focused
-                            ? widget.selectionColor ??
-                                  theme.colorScheme.selection
-                            : null,
-                        selectionHeightStyle: widget.selectionHeightStyle,
-                        selectionWidthStyle: widget.selectionWidthStyle,
-                        contextMenuBuilder: effectiveUseBrowserContextMenu
-                            ? null
-                            : (widget.contextMenuBuilder ??
-                                  defaultContextMenuBuilder),
-                        selectionControls:
-                            widget.selectionControls ??
-                            UnaTextSelectionControls.adaptive,
-                        // ! End of selection handler
-                        // ! section
-                        mouseCursor: effectiveMouseCursor,
-                        enableInteractiveSelection:
-                            widget.enableInteractiveSelection,
-                        style: effectiveTextStyle,
-                        strutStyle: widget.strutStyle,
-                        cursorColor: effectiveCursorColor,
-                        cursorWidth: effectiveCursorWidth,
-                        cursorHeight: effectiveCursorHeight,
-                        cursorRadius: effectiveCursorRadius,
-                        cursorOpacityAnimates: effectiveCursorOpacityAnimates,
-                        backgroundCursorColor: const Color(
-                          0xFF9E9E9E,
+        // The whole field is the editable's, for a tap outside: the
+        // editable's own region is its line of text, and on the web a
+        // finger put down on the field's padding unfocused it (dropping the
+        // keyboard, and the browser's Paste with it).
+        child: TextFieldTapRegion(
+          groupId: effectiveGroupId,
+          child: _selectionGestureDetectorBuilder.buildGestureDetector(
+            behavior: HitTestBehavior.translucent,
+            child: UnaKeyboardToolbar(
+              focusNode: effectiveFocusNode,
+              toolbarBuilder: widget.keyboardToolbarBuilder,
+              child: ValueListenableBuilder(
+                valueListenable: hasFocus,
+                builder: (context, focused, _) {
+                  return Builder(
+                    builder: (context) {
+                      final Widget editableText;
+                      final scrollPadding =
+                          widget.scrollPadding ??
+                          _defaultScrollPadding(context);
+                      final rawEditableText = SizedBox(
+                        width: widget.editableTextSize?.width,
+                        height: widget.editableTextSize?.height,
+                        child: EditableText(
+                          showSelectionHandles: _showSelectionHandles,
+                          key: editableTextKey,
+                          controller: effectiveController,
+                          obscuringCharacter: widget.obscuringCharacter,
+                          readOnly: widget.readOnly,
+                          focusNode: effectiveFocusNode,
+                          // ! Selection handler section here
+                          onSelectionChanged: _handleSelectionChanged,
+                          selectionColor: focused
+                              ? widget.selectionColor ??
+                                    theme.colorScheme.selection
+                              : null,
+                          selectionHeightStyle: widget.selectionHeightStyle,
+                          selectionWidthStyle: widget.selectionWidthStyle,
+                          contextMenuBuilder: effectiveUseBrowserContextMenu
+                              ? null
+                              : (widget.contextMenuBuilder ??
+                                    defaultContextMenuBuilder),
+                          selectionControls:
+                              widget.selectionControls ??
+                              UnaTextSelectionControls.adaptive,
+                          // ! End of selection handler
+                          // ! section
+                          mouseCursor: effectiveMouseCursor,
+                          enableInteractiveSelection:
+                              widget.enableInteractiveSelection,
+                          style: effectiveTextStyle,
+                          strutStyle: widget.strutStyle,
+                          cursorColor: effectiveCursorColor,
+                          cursorWidth: effectiveCursorWidth,
+                          cursorHeight: effectiveCursorHeight,
+                          cursorRadius: effectiveCursorRadius,
+                          cursorOpacityAnimates: effectiveCursorOpacityAnimates,
+                          backgroundCursorColor: const Color(
+                            0xFF9E9E9E,
+                          ),
+                          keyboardType: widget.keyboardType,
+                          keyboardAppearance:
+                              widget.keyboardAppearance ?? theme.brightness,
+                          textInputAction: widget.textInputAction,
+                          textCapitalization: widget.textCapitalization,
+                          autofocus: widget.autofocus,
+                          obscureText:
+                              widget.obscureText &&
+                              !(widget.revealable && !_obscured),
+                          autocorrect: widget.autocorrect,
+                          magnifierConfiguration:
+                              widget.magnifierConfiguration ??
+                              UnaTextMagnifier.adaptiveConfiguration,
+                          smartDashesType: widget.smartDashesType,
+                          smartQuotesType: widget.smartQuotesType,
+                          enableSuggestions: widget.enableSuggestions,
+                          maxLines: widget.maxLines,
+                          minLines: widget.minLines,
+                          expands: widget.expands,
+                          onChanged: (v) {
+                            _editableText?.hideToolbar();
+                            widget.onChanged?.call(v);
+                          },
+                          onEditingComplete: widget.onEditingComplete,
+                          onSubmitted: widget.onSubmitted,
+                          onAppPrivateCommand: widget.onAppPrivateCommand,
+                          inputFormatters: effectiveInputFormatters,
+                          scrollPadding: scrollPadding,
+                          dragStartBehavior: widget.dragStartBehavior,
+                          scrollPhysics: widget.scrollPhysics,
+                          // Disable the internal scrollbars
+                          // because there is already a
+                          // Scrollbar above.
+                          scrollBehavior:
+                              ScrollConfiguration.of(
+                                context,
+                              ).copyWith(
+                                scrollbars: false,
+                                overscroll: false,
+                              ),
+                          autofillHints: widget.autofillHints,
+                          clipBehavior: widget.clipBehavior,
+                          restorationId: 'editable',
+                          stylusHandwritingEnabled:
+                              widget.stylusHandwritingEnabled,
+                          enableIMEPersonalizedLearning:
+                              widget.enableIMEPersonalizedLearning,
+                          contentInsertionConfiguration:
+                              widget.contentInsertionConfiguration,
+                          undoController: widget.undoController,
+                          spellCheckConfiguration:
+                              widget.spellCheckConfiguration,
+                          textAlign: widget.textAlign,
+                          onTapOutside: widget.onTapOutside,
+                          rendererIgnoresPointer: true,
+                          showCursor: widget.showCursor,
+                          groupId: effectiveGroupId,
                         ),
-                        keyboardType: widget.keyboardType,
-                        keyboardAppearance:
-                            widget.keyboardAppearance ?? theme.brightness,
-                        textInputAction: widget.textInputAction,
-                        textCapitalization: widget.textCapitalization,
-                        autofocus: widget.autofocus,
-                        obscureText:
-                            widget.obscureText &&
-                            !(widget.revealable && !_obscured),
-                        autocorrect: widget.autocorrect,
-                        magnifierConfiguration:
-                            widget.magnifierConfiguration ??
-                            UnaTextMagnifier.adaptiveConfiguration,
-                        smartDashesType: widget.smartDashesType,
-                        smartQuotesType: widget.smartQuotesType,
-                        enableSuggestions: widget.enableSuggestions,
-                        maxLines: widget.maxLines,
-                        minLines: widget.minLines,
-                        expands: widget.expands,
-                        onChanged: (v) {
-                          _editableText?.hideToolbar();
-                          widget.onChanged?.call(v);
-                        },
-                        onEditingComplete: widget.onEditingComplete,
-                        onSubmitted: widget.onSubmitted,
-                        onAppPrivateCommand: widget.onAppPrivateCommand,
-                        inputFormatters: effectiveInputFormatters,
-                        scrollPadding: scrollPadding,
-                        dragStartBehavior: widget.dragStartBehavior,
-                        scrollPhysics: widget.scrollPhysics,
-                        // Disable the internal scrollbars
-                        // because there is already a
-                        // Scrollbar above.
-                        scrollBehavior:
-                            ScrollConfiguration.of(
-                              context,
-                            ).copyWith(
-                              scrollbars: false,
-                              overscroll: false,
-                            ),
-                        autofillHints: widget.autofillHints,
-                        clipBehavior: widget.clipBehavior,
-                        restorationId: 'editable',
-                        stylusHandwritingEnabled:
-                            widget.stylusHandwritingEnabled,
-                        enableIMEPersonalizedLearning:
-                            widget.enableIMEPersonalizedLearning,
-                        contentInsertionConfiguration:
-                            widget.contentInsertionConfiguration,
-                        undoController: widget.undoController,
-                        spellCheckConfiguration: widget.spellCheckConfiguration,
-                        textAlign: widget.textAlign,
-                        onTapOutside: widget.onTapOutside,
-                        rendererIgnoresPointer: true,
-                        showCursor: widget.showCursor,
-                        groupId: effectiveGroupId,
-                      ),
-                    );
-
-                    if (widget.onLineCountChanged != null) {
-                      editableText = LayoutBuilder(
-                        builder: (context, constraints) {
-                          /// Fire onLineCountChanged after the frame is rendered
-                          /// This ensures that the line count is accurate, even for
-                          /// resizes that happen outside of text changes.
-                          WidgetsBinding.instance.addPostFrameCallback((
-                            _,
-                          ) {
-                            if (mounted) {
-                              fireOnLineCountChange(
-                                effectiveController.text,
-                                textScaler: textScaler,
-                                constraints: constraints,
-                                effectiveTextStyle: effectiveTextStyle,
-                                effectiveCursorWidth: effectiveCursorWidth,
-                              );
-                            }
-                          });
-                          return rawEditableText;
-                        },
                       );
-                    } else {
-                      editableText = rawEditableText;
-                    }
-                    final decorated = Decorator(
-                      decoration: effectiveDecoration,
-                      focused: focused,
-                      child: BoxyColumn(
-                        mainAxisSize: MainAxisSize.min,
-                        // A single-line field is laid out at a fixed height,
-                        // so its content sits in the middle of it. A
-                        // multi-line one grows downwards from the top.
-                        mainAxisAlignment: isMultiline
-                            ? MainAxisAlignment.start
-                            : MainAxisAlignment.center,
-                        children: [
-                          if (widget.top != null) widget.top!,
-                          RawScrollbar(
-                            thumbVisibility: isMultiline && isScrollable,
-                            controller: effectiveScrollController,
-                            padding: effectiveScrollbarPadding?.resolve(
-                              Directionality.of(context),
-                            ),
-                            child: SingleChildScrollView(
+
+                      if (widget.onLineCountChanged != null) {
+                        editableText = LayoutBuilder(
+                          builder: (context, constraints) {
+                            /// Fire onLineCountChanged after the frame is rendered
+                            /// This ensures that the line count is accurate, even for
+                            /// resizes that happen outside of text changes.
+                            WidgetsBinding.instance.addPostFrameCallback((
+                              _,
+                            ) {
+                              if (mounted) {
+                                fireOnLineCountChange(
+                                  effectiveController.text,
+                                  textScaler: textScaler,
+                                  constraints: constraints,
+                                  effectiveTextStyle: effectiveTextStyle,
+                                  effectiveCursorWidth: effectiveCursorWidth,
+                                );
+                              }
+                            });
+                            return rawEditableText;
+                          },
+                        );
+                      } else {
+                        editableText = rawEditableText;
+                      }
+                      final decorated = Decorator(
+                        key: _decoratorKey,
+                        decoration: effectiveDecoration,
+                        focused: focused,
+                        child: BoxyColumn(
+                          mainAxisSize: MainAxisSize.min,
+                          // A single-line field is laid out at a fixed height,
+                          // so its content sits in the middle of it. A
+                          // multi-line one grows downwards from the top.
+                          mainAxisAlignment: isMultiline
+                              ? MainAxisAlignment.start
+                              : MainAxisAlignment.center,
+                          children: [
+                            if (widget.top != null) widget.top!,
+                            RawScrollbar(
+                              thumbVisibility: isMultiline && isScrollable,
                               controller: effectiveScrollController,
-                              // A finger scrolling the text is not leaving
-                              // it: see `UnaScrollBehavior`.
-                              keyboardDismissBehavior:
-                                  ScrollViewKeyboardDismissBehavior.manual,
-                              padding: effectivePadding,
-                              physics: widget.scrollPhysics,
-                              child: HitSlop(
-                                slop: adornmentSlop,
-                                child: Row(
-                                  mainAxisAlignment: effectiveMainAxisAlignment,
-                                  crossAxisAlignment:
-                                      effectiveCrossAxisAlignment,
-                                  children: [
-                                    if (widget.leading != null) ...[
-                                      widget.leading!,
-                                      SizedBox(width: effectiveGap),
-                                    ],
-                                    Flexible(
-                                      child: AbsorbPointer(
-                                        // AbsorbPointer is needed when the input is
-                                        // readOnly so the onTap callback is fired on
-                                        // each part of the input
-                                        absorbing: widget.readOnly,
-                                        child: Padding(
-                                          padding: effectiveInputPadding,
-                                          // One node for assistive
-                                          // technology: the name, the
-                                          // placeholder and the text. The
-                                          // adornments beside it stay buttons
-                                          // of their own.
-                                          child: MergeSemantics(
-                                            child: Semantics(
-                                              label: semanticLabel,
-                                              hint: decoratorScope?.hint,
-                                              validationResult:
-                                                  decoratorScope?.error != null
-                                                  ? SemanticsValidationResult
-                                                        .invalid
-                                                  : SemanticsValidationResult
-                                                        .none,
-                                              enabled: widget.enabled,
-                                              expanded:
-                                                  fieldSemantics?.expanded,
-                                              // What a pointer's tap does:
-                                              // the focus and the keyboard.
-                                              onTap: widget.enabled
-                                                  ? _handleSemanticsTap
-                                                  : null,
-                                              onFocus:
-                                                  widget.enabled &&
-                                                      !widget.readOnly
-                                                  ? effectiveFocusNode
-                                                        .requestFocus
-                                                  : null,
-                                              child: Stack(
-                                                children: [
-                                                  // placeholder. Scoped to its
-                                                  // own listener so typing
-                                                  // rebuilds only this subtree.
-                                                  if (widget.placeholder !=
-                                                      null)
-                                                    Positioned.fill(
-                                                      child: ValueListenableBuilder(
-                                                        valueListenable:
-                                                            _isEmpty,
-                                                        builder:
-                                                            (
-                                                              context,
-                                                              isEmpty,
-                                                              child,
-                                                            ) {
-                                                              // Unseen once there
-                                                              // is text, but still
-                                                              // the field's name.
-                                                              return Opacity(
-                                                                opacity: isEmpty
-                                                                    ? 1
-                                                                    : 0,
-                                                                alwaysIncludeSemantics:
-                                                                    true,
-                                                                child: child,
-                                                              );
-                                                            },
-                                                        child: Align(
-                                                          alignment:
-                                                              effectivePlaceholderAlignment,
-                                                          child: DefaultTextStyle(
-                                                            style:
-                                                                effectivePlaceholderStyle,
-                                                            child: widget
-                                                                .placeholder!,
+                              padding: effectiveScrollbarPadding?.resolve(
+                                Directionality.of(context),
+                              ),
+                              child: SingleChildScrollView(
+                                controller: effectiveScrollController,
+                                // A finger scrolling the text is not leaving
+                                // it: see `UnaScrollBehavior`.
+                                keyboardDismissBehavior:
+                                    ScrollViewKeyboardDismissBehavior.manual,
+                                padding: effectivePadding,
+                                physics: widget.scrollPhysics,
+                                child: HitSlop(
+                                  slop: adornmentSlop,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        effectiveMainAxisAlignment,
+                                    crossAxisAlignment:
+                                        effectiveCrossAxisAlignment,
+                                    children: [
+                                      if (widget.leading != null) ...[
+                                        widget.leading!,
+                                        SizedBox(width: effectiveGap),
+                                      ],
+                                      Flexible(
+                                        child: AbsorbPointer(
+                                          // AbsorbPointer is needed when the input is
+                                          // readOnly so the onTap callback is fired on
+                                          // each part of the input
+                                          absorbing: widget.readOnly,
+                                          child: Padding(
+                                            padding: effectiveInputPadding,
+                                            // One node for assistive
+                                            // technology: the name, the
+                                            // placeholder and the text. The
+                                            // adornments beside it stay buttons
+                                            // of their own.
+                                            child: MergeSemantics(
+                                              child: Semantics(
+                                                label: semanticLabel,
+                                                hint: decoratorScope?.hint,
+                                                validationResult:
+                                                    decoratorScope?.error !=
+                                                        null
+                                                    ? SemanticsValidationResult
+                                                          .invalid
+                                                    : SemanticsValidationResult
+                                                          .none,
+                                                enabled: widget.enabled,
+                                                expanded:
+                                                    fieldSemantics?.expanded,
+                                                // What a pointer's tap does:
+                                                // the focus and the keyboard.
+                                                onTap: widget.enabled
+                                                    ? _handleSemanticsTap
+                                                    : null,
+                                                onFocus:
+                                                    widget.enabled &&
+                                                        !widget.readOnly
+                                                    ? effectiveFocusNode
+                                                          .requestFocus
+                                                    : null,
+                                                child: Stack(
+                                                  children: [
+                                                    // placeholder. Scoped to its
+                                                    // own listener so typing
+                                                    // rebuilds only this subtree.
+                                                    if (widget.placeholder !=
+                                                        null)
+                                                      Positioned.fill(
+                                                        child: ValueListenableBuilder(
+                                                          valueListenable:
+                                                              _isEmpty,
+                                                          builder:
+                                                              (
+                                                                context,
+                                                                isEmpty,
+                                                                child,
+                                                              ) {
+                                                                // Unseen once there
+                                                                // is text, but still
+                                                                // the field's name.
+                                                                return Opacity(
+                                                                  opacity:
+                                                                      isEmpty
+                                                                      ? 1
+                                                                      : 0,
+                                                                  alwaysIncludeSemantics:
+                                                                      true,
+                                                                  child: child,
+                                                                );
+                                                              },
+                                                          child: Align(
+                                                            alignment:
+                                                                effectivePlaceholderAlignment,
+                                                            child: DefaultTextStyle(
+                                                              style:
+                                                                  effectivePlaceholderStyle,
+                                                              child: widget
+                                                                  .placeholder!,
+                                                            ),
                                                           ),
                                                         ),
                                                       ),
-                                                    ),
-                                                  RepaintBoundary(
-                                                    child: UnmanagedRestorationScope(
-                                                      bucket: bucket,
-                                                      child: Align(
-                                                        alignment:
-                                                            effectiveAlignemnt,
-                                                        child: editableText,
+                                                    RepaintBoundary(
+                                                      child: UnmanagedRestorationScope(
+                                                        bucket: bucket,
+                                                        child: Align(
+                                                          alignment:
+                                                              effectiveAlignemnt,
+                                                          child: editableText,
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                ],
+                                                  ],
+                                                ),
                                               ),
                                             ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    if (showClear)
-                                      // Its gap comes and goes with it.
-                                      ValueListenableBuilder(
-                                        valueListenable: _isEmpty,
-                                        builder: (context, isEmpty, child) =>
-                                            PopIn(
-                                              visible: !isEmpty,
-                                              child: child!,
+                                      if (showClear)
+                                        // Its gap comes and goes with it.
+                                        ValueListenableBuilder(
+                                          valueListenable: _isEmpty,
+                                          builder: (context, isEmpty, child) =>
+                                              PopIn(
+                                                visible: !isEmpty,
+                                                child: child!,
+                                              ),
+                                          child: Padding(
+                                            padding: EdgeInsetsDirectional.only(
+                                              start: effectiveGap,
                                             ),
-                                        child: Padding(
+                                            child: ExcludeFocus(
+                                              child: _AdornmentButton(
+                                                icon: PhosphorIconsRegular.x,
+                                                semanticLabel: l.input.clear,
+                                                extent: adornmentExtent,
+                                                slop: adornmentSlop,
+                                                onPressed: clear,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      if (showReveal)
+                                        Padding(
                                           padding: EdgeInsetsDirectional.only(
                                             start: effectiveGap,
                                           ),
-                                          child: ExcludeFocus(
-                                            child: _AdornmentButton(
-                                              icon: PhosphorIconsRegular.x,
-                                              semanticLabel: l.input.clear,
-                                              extent: adornmentExtent,
-                                              slop: adornmentSlop,
-                                              onPressed: clear,
+                                          child: _AdornmentButton(
+                                            // The icon shows the state: a
+                                            // crossed-out eye while the text is
+                                            // hidden, an open one while it shows.
+                                            icon: _obscured
+                                                ? PhosphorIconsRegular.eyeSlash
+                                                : PhosphorIconsRegular.eye,
+                                            semanticLabel: l.input.showPassword,
+                                            toggled: !_obscured,
+                                            extent: adornmentExtent,
+                                            slop: adornmentSlop,
+                                            onPressed: () => setState(
+                                              () => _obscured = !_obscured,
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    if (showReveal)
-                                      Padding(
-                                        padding: EdgeInsetsDirectional.only(
-                                          start: effectiveGap,
-                                        ),
-                                        child: _AdornmentButton(
-                                          // The icon shows the state: a
-                                          // crossed-out eye while the text is
-                                          // hidden, an open one while it shows.
-                                          icon: _obscured
-                                              ? PhosphorIconsRegular.eyeSlash
-                                              : PhosphorIconsRegular.eye,
-                                          semanticLabel: l.input.showPassword,
-                                          toggled: !_obscured,
-                                          extent: adornmentExtent,
-                                          slop: adornmentSlop,
-                                          onPressed: () => setState(
-                                            () => _obscured = !_obscured,
-                                          ),
-                                        ),
-                                      ),
-                                    if (widget.trailing != null) ...[
-                                      SizedBox(width: effectiveGap),
-                                      widget.trailing!,
+                                      if (widget.trailing != null) ...[
+                                        SizedBox(width: effectiveGap),
+                                        widget.trailing!,
+                                      ],
                                     ],
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          if (widget.showCounter)
-                            _CounterRow(
-                              controller: effectiveController,
-                              maxLength: widget.maxLength,
-                              padding: effectivePadding,
-                              bottom: widget.bottom,
-                            )
-                          else if (widget.bottom != null)
-                            widget.bottom!,
-                        ].separatedBy(SizedBox(height: effectiveVerticalGap)),
-                      ),
-                    );
-                    // Asked for its caret, the scroll view around the field
-                    // shows the whole field, its label and its error
-                    // included, where that fits. Around the field's own
-                    // scroll view, which shows the caret in the field first.
-                    return RevealField(
-                      padding: scrollPadding,
-                      // The field's own scrolling is the field's: the page
-                      // around it is not told, or a scroll view that lets
-                      // the keyboard go when it is dragged would let it go
-                      // for this.
-                      child: NotificationListener<ScrollNotification>(
-                        onNotification: (_) => true,
-                        child: decorated,
-                      ),
-                    );
-                  },
-                );
-              },
+                            if (widget.showCounter)
+                              _CounterRow(
+                                controller: effectiveController,
+                                maxLength: widget.maxLength,
+                                padding: effectivePadding,
+                                bottom: widget.bottom,
+                              )
+                            else if (widget.bottom != null)
+                              widget.bottom!,
+                          ].separatedBy(SizedBox(height: effectiveVerticalGap)),
+                        ),
+                      );
+                      // Asked for its caret, the scroll view around the field
+                      // shows the whole field, its label and its error
+                      // included, where that fits. Around the field's own
+                      // scroll view, which shows the caret in the field first.
+                      return RevealField(
+                        padding: scrollPadding,
+                        // The field's own scrolling is the field's: the page
+                        // around it is not told, or a scroll view that lets
+                        // the keyboard go when it is dragged would let it go
+                        // for this.
+                        child: NotificationListener<ScrollNotification>(
+                          onNotification: (_) => true,
+                          child: decorated,
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
           ),
         ),
