@@ -1750,6 +1750,12 @@ skill's `guides/keyboard.md` is the app-side story.
   drives the route's controller, created with `AnimationBehavior.preserve`
   (the default runs twenty times faster under reduced motion, and the
   durations given are already reduced). Size between detents is a
+- **A field's default tap-region group is `EditableText`**, as
+  Material's is: Flutter puts the selection handles and toolbar in that
+  group, so with a group of the field's own a touch on a handle was a tap
+  outside, and in a phone's browser the selection could not be dragged.
+  A field that names its own `groupId` (autocomplete, tag field, a field
+  under a popover) has Material's same limit.
   separate `SpringController`, which `_goTo` must unsettle before changing
   the index. A drag that starts in the content is handed between sheet
   and scroll in `_SheetScrollPosition` (`applyUserOffset`/`goBallistic`).

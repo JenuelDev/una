@@ -48,4 +48,58 @@ void main() {
     await tester.pump();
     expect(outside, 1);
   });
+
+  // The selection handles are in Flutter's `EditableText` group, as is a
+  // field that names no group of its own. With a group of the field's own,
+  // a touch on a handle was a tap outside, which in a browser on a phone
+  // takes the focus away: the selection could not be dragged.
+  testWidgets('a touch on a selection handle is not a tap outside', (
+    tester,
+  ) async {
+    var outside = 0;
+    final focusNode = FocusNode();
+    addTearDown(focusNode.dispose);
+    await tester.pumpWidget(
+      UnaApp(
+        theme: UnaThemeData(),
+        home: UnaScaffold(
+          body: Center(
+            child: SizedBox(
+              width: 300,
+              child: UnaTextField(
+                focusNode: focusNode,
+                initialValue: 'hello brave new world',
+                onTapOutside: (_) => outside++,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final text = tester.getRect(find.byType(EditableText));
+    final word = Offset(text.left + 4, text.center.dy);
+    await tester.tapAt(word);
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tapAt(word);
+    await tester.pumpAndSettle();
+    expect(focusNode.hasFocus, isTrue);
+
+    final handles = find.byWidgetPredicate(
+      (w) => '${w.runtimeType}' == '_SelectionHandleOverlay',
+    );
+    expect(handles, findsWidgets);
+    final handle = tester.getRect(
+      find
+          .descendant(
+            of: handles.last,
+            matching: find.byType(RawGestureDetector),
+          )
+          .first,
+    );
+    await tester.tapAt(handle.center);
+    await tester.pump();
+    expect(outside, 0);
+    expect(focusNode.hasFocus, isTrue);
+  });
 }

@@ -730,8 +730,10 @@ class UnaTextField extends StatefulWidget {
 
   /// {@template UnaTextField.groupId}
   /// The tap-region group of the field. A tap inside any region of the same
-  /// group does not count as a tap outside the field. Defaults to a group of
-  /// the field's own.
+  /// group does not count as a tap outside the field. Defaults to
+  /// [EditableText], as Material's and Cupertino's fields do: the selection
+  /// handles and toolbar are in that group, so a touch on a handle is not a
+  /// tap outside (on the web that would take the focus away).
   /// {@endtemplate}
   final Object? groupId;
 
@@ -874,7 +876,6 @@ class UnaTextFieldState extends State<UnaTextField>
   TextEditingController get effectiveController =>
       widget.controller ?? _controller!.value;
   bool _showSelectionHandles = false;
-  final _groupId = UniqueKey();
 
   /// Whether a [UnaTextField.revealable] field hides its text at the moment.
   bool _obscured = true;
@@ -1428,7 +1429,7 @@ class UnaTextFieldState extends State<UnaTextField>
         theme.textFieldTheme.constraints ??
         BoxConstraints(minHeight: maxFontSizeScaled);
 
-    final effectiveGroupId = widget.groupId ?? _groupId;
+    final effectiveGroupId = widget.groupId ?? EditableText;
 
     final effectiveScrollbarPadding =
         widget.scrollbarPadding ?? theme.textFieldTheme.scrollbarPadding;

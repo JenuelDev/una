@@ -8,6 +8,11 @@
   focus away.
 - **No dot under the caret on iOS.** A caret with no selection has no
   handle there, as with Flutter's own iOS controls; Android keeps its dot.
+- **Selection handles can be dragged in a phone's browser.** A
+  `UnaTextField` with no `groupId` is in Flutter's `EditableText`
+  tap-region group, as Material's and Cupertino's fields are, so a touch
+  on a selection handle is no longer a tap outside that takes the focus
+  away. A tap in another text field no longer calls `onTapOutside`.
 
 ## 0.1.2
 
