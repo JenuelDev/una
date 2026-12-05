@@ -49,6 +49,7 @@ class UnaDialogTheme with _$UnaDialogTheme {
     this.actionsPinned,
     this.barrierColor,
     this.barrierBlurSigma,
+    this.barrierBlurInMobileBrowser,
   }) : _canMerge = canMerge;
 
   @ignore
@@ -184,6 +185,13 @@ class UnaDialogTheme with _$UnaDialogTheme {
 
   /// {@macro UnaDialog.barrierBlurSigma}
   final double? barrierBlurSigma;
+
+  /// Whether the barrier is blurred in a phone's browser too (on the web,
+  /// in iOS or Android). Off by default: there the blur behind a dialog or
+  /// a sheet cost frames, so the page behind is only tinted, with
+  /// [barrierColor] deepened two and a half times to make up for it. A
+  /// computer's browser and a native app blur as [barrierBlurSigma] says.
+  final bool? barrierBlurInMobileBrowser;
 
   /// Linearly interpolates between [a] and [b] by [t].
   static UnaDialogTheme? lerp(

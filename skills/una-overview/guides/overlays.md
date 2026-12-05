@@ -194,7 +194,10 @@ Future<void> confirmDelete(BuildContext context) async {
 - At the phone form factor the actions stack at full width (except a row
   you build yourself) and the text is centred.
 - The barrier is a light tint over a blur; a tap on it closes the dialog
-  unless `barrierDismissible: false`.
+  unless `barrierDismissible: false`. In a phone's browser it is a deeper
+  tint with no blur, and a sheet is solid rather than Liquid Glass: the
+  blur cost frames there. `UnaDialogTheme(barrierBlurInMobileBrowser:
+  true)` keeps the blur, `LiquidGlassMode.always` the sheet's glass.
 
 ## Sheets
 

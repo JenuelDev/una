@@ -14,6 +14,7 @@ import 'package:una/src/components/keyboard_avoider.dart';
 import 'package:una/src/i18n/localizations_delegate.dart';
 import 'package:una/src/icons/phosphor_icons.dart';
 import 'package:una/src/liquid_glass/liquid_glass.dart';
+import 'package:una/src/liquid_glass/liquid_glass_theme.dart';
 import 'package:una/src/raw_components/pressable.dart';
 import 'package:una/src/theme/components/button.dart';
 import 'package:una/src/theme/components/sheet.dart';
@@ -22,11 +23,13 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/theme/themes/shadows.dart';
 import 'package:una/src/utils/backdrop.dart';
+import 'package:una/src/utils/barrier.dart';
 import 'package:una/src/utils/computed_animation.dart';
 import 'package:una/src/utils/expanded_actions_theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
 import 'package:una/src/utils/haptics.dart';
 import 'package:una/src/utils/margin_clip.dart';
+import 'package:una/src/utils/platform.dart';
 import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/position.dart';
 import 'package:una/src/utils/release_velocity.dart';
@@ -83,7 +86,8 @@ const double _handlePaddingCut = 12;
 ///
 /// The future completes with the value the route was popped with. The
 /// barrier defaults to the dialog's: `UnaDialogTheme.barrierColor` and
-/// `barrierBlurSigma`.
+/// `barrierBlurSigma`, with no blur and a deeper tint in a phone's browser
+/// (`UnaDialogTheme.barrierBlurInMobileBrowser`).
 Future<T?> showUnaSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -98,6 +102,11 @@ Future<T?> showUnaSheet<T>({
   final theme = UnaTheme.of(context, listen: false);
   final motion = Motion.of(context);
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
+  final barrier = resolveBarrier(
+    theme,
+    color: barrierColor,
+    blurSigma: barrierBlurSigma,
+  );
   // Resolved here, where the sheet is asked for: the route is built under
   // the navigator, which need not share the opener's text direction.
   final effectiveSide = (side ?? theme.sheetTheme.side ?? UnaSheetSide.bottom)
@@ -117,12 +126,8 @@ Future<T?> showUnaSheet<T>({
         ),
       ),
     ),
-    barrierColor:
-        barrierColor ??
-        theme.primaryDialogTheme.barrierColor ??
-        const Color(0x1a000000),
-    barrierBlurSigma:
-        barrierBlurSigma ?? theme.primaryDialogTheme.barrierBlurSigma ?? 2,
+    barrierColor: barrier.color,
+    barrierBlurSigma: barrier.blurSigma,
     barrierDismissible: dismissible,
     barrierLabel: barrierLabel ?? UnaLocalizations.of(context).dialog.dismiss,
     settings: routeSettings,
@@ -1324,7 +1329,7 @@ class _SheetState extends State<UnaSheet> with TickerProviderStateMixin {
     final backgroundColor =
         sheetTheme.backgroundColor ?? theme.colorScheme.background;
     final filter = sheetTheme.filter;
-    final liquid = LiquidGlass.isActive(context, sheetTheme.liquidGlass);
+    final liquid = _sheetUsesLiquidGlass(context, sheetTheme.liquidGlass);
     final border =
         sheetTheme.border ?? Border.all(color: theme.colorScheme.border);
     final shadows = sheetTheme.shadows ?? Shadows.lg;
@@ -2467,4 +2472,19 @@ class _RenderSheetLayout extends RenderShiftedBox {
           child.hitTest(result, position: transformed),
     );
   }
+}
+
+/// Whether a sheet under [context] draws with Liquid Glass.
+///
+/// In a phone's browser a sheet is solid unless the glass is asked for
+/// outright ([LiquidGlassMode.always], by the sheet's theme or, when it
+/// says nothing, by `UnaThemeData.liquidGlass`): there the package's
+/// glass over the whole lower half of the screen, moving with the finger,
+/// cost frames, as the blur behind it did. Menus, popovers and controls
+/// keep their glass.
+bool _sheetUsesLiquidGlass(BuildContext context, LiquidGlassMode? mode) {
+  if (!LiquidGlass.isActive(context, mode)) return false;
+  if (!isMobileBrowser()) return true;
+  return (mode ?? UnaTheme.of(context).liquidGlass.mode) ==
+      LiquidGlassMode.always;
 }

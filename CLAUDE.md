@@ -503,6 +503,18 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   tab capsule is as wide as its tabs (`naturalTabWidth`). A bar with
   nothing selected stays glass with the lens hidden (`showIndicator:
   false`).
+- **In a phone's browser nothing full-screen is blurred**
+  (`isMobileBrowser`, `lib/src/utils/platform.dart`: the web on iOS or
+  Android; an iPad's Safari reports macOS). A dialog's or sheet's barrier
+  is the drawer's deeper tint with no blur (`resolveBarrier`,
+  `lib/src/utils/barrier.dart`) unless
+  `UnaDialogTheme.barrierBlurInMobileBrowser`, and a sheet is solid unless
+  `LiquidGlassMode.always` (`_sheetUsesLiquidGlass`). Measured in an
+  iPhone's Safari (`performance.unakit.dev`): the barrier blur, grown with
+  the route, took 44 % of the frames of opening and closing overlays,
+  in hitches of 200 ms and more; without it 7 %, with no glass at all 4 %.
+  Menus, popovers and controls keep their glass: they cost little there
+  once their programs are compiled.
 - **Haptics stay una's rule**: the switch gets
   `enableHaptics: Haptics.enabledOf(context)`.
 - **The phone metrics are Liquid Glass's** (`fluidMobile`: app bar 44,

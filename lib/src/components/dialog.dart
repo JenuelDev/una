@@ -16,6 +16,7 @@ import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
 import 'package:una/src/theme/themes/shadows.dart';
 import 'package:una/src/utils/backdrop.dart';
+import 'package:una/src/utils/barrier.dart';
 import 'package:una/src/utils/entrance.dart';
 import 'package:una/src/utils/expanded_actions_theme.dart';
 import 'package:una/src/utils/extensions/text_style.dart';
@@ -412,12 +413,16 @@ Future<T?> showUnaDialog<T>({
   /// The color of the barrier behind the dialog.
   ///
   /// Defaults to `UnaDialogTheme.barrierColor` — shadcn's `bg-black/10`,
-  /// which works because the barrier is also blurred.
+  /// which works because the barrier is also blurred. In a phone's browser,
+  /// where the barrier is not blurred by default, it is deepened two and a
+  /// half times (see `UnaDialogTheme.barrierBlurInMobileBrowser`).
   Color? barrierColor,
 
   /// The gaussian blur applied behind the barrier.
   ///
-  /// Defaults to `UnaDialogTheme.barrierBlurSigma`.
+  /// Defaults to `UnaDialogTheme.barrierBlurSigma`, which a phone's
+  /// browser leaves out unless `UnaDialogTheme.barrierBlurInMobileBrowser`
+  /// is true. A blur given here is applied everywhere.
   double? barrierBlurSigma,
 
   /// The accessibility label for the barrier, which dismisses the dialog.
@@ -449,6 +454,11 @@ Future<T?> showUnaDialog<T>({
 
   final ambientTheme = UnaTheme.of(context, listen: false);
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
+  final barrier = resolveBarrier(
+    ambientTheme,
+    color: barrierColor,
+    blurSigma: barrierBlurSigma,
+  );
 
   return navigator.push(
     UnaDialogRoute(
@@ -459,14 +469,8 @@ Future<T?> showUnaDialog<T>({
         navigator: navigator,
         builder: builder,
       ),
-      barrierColor:
-          barrierColor ??
-          ambientTheme.primaryDialogTheme.barrierColor ??
-          const Color(0x1a000000),
-      barrierBlurSigma:
-          barrierBlurSigma ??
-          ambientTheme.primaryDialogTheme.barrierBlurSigma ??
-          2,
+      barrierColor: barrier.color,
+      barrierBlurSigma: barrier.blurSigma,
       barrierDismissible: barrierDismissible,
       barrierLabel: barrierLabel ?? UnaLocalizations.of(context).dialog.dismiss,
       anchorPoint: anchorPoint,

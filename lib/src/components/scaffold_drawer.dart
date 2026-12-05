@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:una/src/theme/data.dart';
 import 'package:una/src/theme/motion.dart';
 import 'package:una/src/theme/theme.dart';
+import 'package:una/src/utils/barrier.dart';
 import 'package:una/src/utils/platform.dart';
 import 'package:una/src/utils/pointer_kinds.dart';
 import 'package:una/src/utils/release_velocity.dart';
@@ -41,11 +42,12 @@ bool drawerSlides(Motion motion) => !motion.reduced && !motion.smooth.isInstant;
 ///
 /// The dialog's barrier is as light as it is because the page behind it is
 /// also blurred. A drawer follows a finger, and a full-screen blur on every
-/// frame of that is not worth its cost, so the scrim is deeper instead.
+/// frame of that is not worth its cost, so the scrim is deeper instead, as
+/// a dialog's is in a phone's browser ([unblurredBarrierColor]).
 Color _drawerScrimColor(UnaThemeData? theme) {
-  final barrier =
-      theme?.primaryDialogTheme.barrierColor ?? const Color(0x1a000000);
-  return barrier.withValues(alpha: math.min(barrier.a * 2.5, 1));
+  return unblurredBarrierColor(
+    theme?.primaryDialogTheme.barrierColor ?? const Color(0x1a000000),
+  );
 }
 
 /// How long a drawer at [progress] takes to shut, and on what curve.

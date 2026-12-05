@@ -78,6 +78,9 @@ mixin _$UnaDialogTheme {
       actionsPinned: t < 0.5 ? a.actionsPinned : b.actionsPinned,
       barrierColor: Color.lerp(a.barrierColor, b.barrierColor, t),
       barrierBlurSigma: lerpDouble$(a.barrierBlurSigma, b.barrierBlurSigma, t),
+      barrierBlurInMobileBrowser: t < 0.5
+          ? a.barrierBlurInMobileBrowser
+          : b.barrierBlurInMobileBrowser,
     );
   }
 
@@ -114,6 +117,7 @@ mixin _$UnaDialogTheme {
     bool? actionsPinned,
     Color? barrierColor,
     double? barrierBlurSigma,
+    bool? barrierBlurInMobileBrowser,
   }) {
     final _this = (this as UnaDialogTheme);
 
@@ -152,6 +156,8 @@ mixin _$UnaDialogTheme {
       actionsPinned: actionsPinned ?? _this.actionsPinned,
       barrierColor: barrierColor ?? _this.barrierColor,
       barrierBlurSigma: barrierBlurSigma ?? _this.barrierBlurSigma,
+      barrierBlurInMobileBrowser:
+          barrierBlurInMobileBrowser ?? _this.barrierBlurInMobileBrowser,
     );
   }
 
@@ -201,6 +207,7 @@ mixin _$UnaDialogTheme {
       actionsPinned: other.actionsPinned,
       barrierColor: other.barrierColor,
       barrierBlurSigma: other.barrierBlurSigma,
+      barrierBlurInMobileBrowser: other.barrierBlurInMobileBrowser,
     );
   }
 
@@ -248,7 +255,8 @@ mixin _$UnaDialogTheme {
         _other.descriptionPinned == _this.descriptionPinned &&
         _other.actionsPinned == _this.actionsPinned &&
         _other.barrierColor == _this.barrierColor &&
-        _other.barrierBlurSigma == _this.barrierBlurSigma;
+        _other.barrierBlurSigma == _this.barrierBlurSigma &&
+        _other.barrierBlurInMobileBrowser == _this.barrierBlurInMobileBrowser;
   }
 
   @override
@@ -289,6 +297,7 @@ mixin _$UnaDialogTheme {
       _this.actionsPinned,
       _this.barrierColor,
       _this.barrierBlurSigma,
+      _this.barrierBlurInMobileBrowser,
     ]);
   }
 }
