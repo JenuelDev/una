@@ -187,7 +187,7 @@ class UnaDialogTheme with _$UnaDialogTheme {
   final double? barrierBlurSigma;
 
   /// Whether the barrier is blurred in a phone's browser too (on the web,
-  /// in iOS or Android). Off by default: there the blur behind a dialog or
+  /// in iOS or Android, an iPad included). Off by default: there the blur behind a dialog or
   /// a sheet cost frames, so the page behind is only tinted, with
   /// [barrierColor] deepened two and a half times to make up for it. A
   /// computer's browser and a native app blur as [barrierBlurSigma] says.

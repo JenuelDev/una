@@ -22,10 +22,12 @@ bool isTouchPlatform([TargetPlatform? platform]) {
   return effective == TargetPlatform.android || effective == TargetPlatform.iOS;
 }
 
-/// Whether the app runs in a phone's browser: on the web, in iOS or
-/// Android. Flutter reports the browser's platform, so Safari on an iPhone
-/// counts and Safari on an iPad, which asks for the desktop site and
-/// reports macOS, does not.
+/// Whether the app runs in a phone's or a tablet's browser: on the web, in
+/// iOS or Android. Flutter reports the browser's platform, so Safari on an
+/// iPhone counts, and so does Safari on an iPad: it asks for the desktop
+/// site and names its platform "Mac", but Flutter's engine reads a "Mac"
+/// with more than two touch points as iOS. A Mac, a Windows or a Linux
+/// computer does not count, touch screen or not.
 ///
 /// There a phone's GPU draws every frame through WebGL, with nothing kept
 /// from the last one, and compiles each new program as it is first used:

@@ -22,9 +22,10 @@
 ### Changed
 
 - **No blur behind a dialog or a sheet in a phone's browser.** On the
-  web in iOS or Android the barrier is a deeper tint (`black/25`, as a
-  drawer's scrim) with no blur, and a sheet is solid rather than Liquid
-  Glass unless the app asks for the glass with `LiquidGlassMode.always`.
+  web in iOS or Android (an iPad's browser included) the barrier is a
+  deeper tint (`black/25`, as a drawer's scrim) with no blur, and a sheet
+  is solid rather than Liquid Glass unless the app asks for the glass
+  with `LiquidGlassMode.always`.
   An iPhone's Safari lost up to a quarter of a second at a time to the
   blur, and with it four in ten frames while dialogs and sheets came and
   went. Menus, popovers, tooltips, bars and controls keep their glass,

@@ -505,9 +505,10 @@ componentTheme.liquidGlass)` at build: never a window width, never cached.
   false`).
 - **In a phone's browser nothing full-screen is blurred**
   (`isMobileBrowser`, `lib/src/utils/platform.dart`: the web on iOS or
-  Android; an iPad's Safari reports macOS). A dialog's or sheet's barrier
-  is the drawer's deeper tint with no blur (`resolveBarrier`,
-  `lib/src/utils/barrier.dart`) unless
+  Android, iPads included: an iPad's Safari names its platform "Mac",
+  but the engine reads a "Mac" with touch points as iOS). A dialog's or
+  sheet's barrier is the drawer's deeper tint with no blur
+  (`resolveBarrier`, `lib/src/utils/barrier.dart`) unless
   `UnaDialogTheme.barrierBlurInMobileBrowser`, and a sheet is solid unless
   `LiquidGlassMode.always` (`_sheetUsesLiquidGlass`). Measured in an
   iPhone's Safari (`performance.unakit.dev`): the barrier blur, grown with

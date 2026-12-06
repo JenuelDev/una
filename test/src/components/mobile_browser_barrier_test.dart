@@ -33,7 +33,9 @@ void main() {
     addTearDown(() => debugIsWebOverride = null);
     expect(isMobileBrowser(TargetPlatform.iOS), isTrue);
     expect(isMobileBrowser(TargetPlatform.android), isTrue);
-    // An iPad's Safari asks for the desktop site and reports macOS.
+    // An iPad's Safari names its platform "Mac", but Flutter reports a
+    // "Mac" with touch points as iOS, so an iPad counts as above. A Mac
+    // does not.
     expect(isMobileBrowser(TargetPlatform.macOS), isFalse);
     expect(isMobileBrowser(TargetPlatform.windows), isFalse);
     debugIsWebOverride = false;
