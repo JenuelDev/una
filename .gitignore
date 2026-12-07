@@ -62,3 +62,7 @@ test/**/failures/
 reference/
 .claude
 .dart_skills
+
+# The demo reel and the art it renders: kept out of the repository.
+/demo/
+/scripts/reel_art/
