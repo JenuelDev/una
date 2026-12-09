@@ -1305,10 +1305,14 @@ weight, another font, at or above the reference — is a plain `Icon`.
   `doc/` out of the package.
 - **The repositories are in the `serverpod` organisation** (`una` and the
   five demo apps, see "The demo apps"). Each has its own custom domain
-  (set in its Pages settings; `unakit.dev` is verified for the
-  organisation, DNS at name.com): the docs are <https://unakit.dev/>, an
-  app `https://<name>.unakit.dev/` (`social`, `cowork`, …), never
-  `docs.serverpod.dev` or `serverpod.github.io`, which redirect. With a
+  (set in its Pages settings; `unakit.dev` and `serverpod.dev` are
+  verified for the organisation): the docs are <https://una.serverpod.dev/>
+  (DNS in Serverpod's Google Cloud DNS), an app
+  `https://<name>.unakit.dev/` (`social`, `cowork`, …; DNS at name.com),
+  never `docs.serverpod.dev` or `serverpod.github.io`, which redirect. The
+  bare `unakit.dev` (and `www.`), the docs' old address, is
+  `serverpod/unakit-redirect`, a Pages site whose every page sends the
+  browser on to the same path on `una.serverpod.dev`. With a
   custom domain `configure-pages` reports an empty base path, so every
   Pages build is `--base-href /`. After a domain or base-href change,
   Pages' edge can keep serving the old `index.html` for some minutes, per
@@ -2144,7 +2148,7 @@ layer (`ChartInteraction`) — is in `chart_support.dart`, not exported.
 `example/` is the **component library** (docs browser) under one
 `AppShell` (`common/app_shell.dart`), with the **theme editor**, a panel
 docked beside it. It is what the Pages site
-(<https://unakit.dev/>) shows. App-wide state — theme mode,
+(<https://una.serverpod.dev/>) shows. App-wide state — theme mode,
 text direction, the editor's configuration and whether its panel is open —
 is solidart signals behind disco providers in `common/app_state.dart`,
 provided above `UnaApp`. The shell hosts a nested `Navigator` for the
